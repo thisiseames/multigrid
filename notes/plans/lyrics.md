@@ -1,7 +1,7 @@
-# Lyrics in the Music player — plan (waiting for the owner's "go")
+# Lyrics in the Music player — plan (owner said "go" Nov 28; building)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
-(push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Nothing is built yet.
+(push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). 
 
 ## What it is
 A **Lyrics** view for the song playing in the Music player, like Apple Music and Spotify: the words
@@ -64,7 +64,7 @@ the song there. Songs with only plain lyrics show the words without timing. Lapt
 - Not testable here: real YouTube playback timing. Owner check: one song on the laptop.
 
 ## Steps (tick + commit + push each)
-- [ ] 1. src/lyrics.js: clean titles, parse LRC, current line for a time, length rule, LRCLIB
+- [x] 1. src/lyrics.js: clean titles, parse LRC, current line for a time, length rule, LRCLIB
        request addresses + answer parsing (incl. 429/Retry-After). Tests with saved LRCLIB answers.
 - [ ] 2. Lyrics view: laptop right column + phone sheet; follows the player's position; tap to seek;
        hand-scroll pause; credit line.
@@ -72,4 +72,5 @@ the song there. Songs with only plain lyrics show the words without timing. Lapt
 - [ ] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
-(add here as they come up)
+- lrclib.net allowed in the cloud test environment (Nov 28). LRCLIB's CORS allows the `Lrclib-Client` header (checked: access-control-allow-headers lists it).
+- LRCLIB records carry a big `lyricsfile` YAML field; test fixtures have it stripped to stay small.
