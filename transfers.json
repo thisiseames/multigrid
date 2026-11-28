@@ -1,5 +1,5 @@
 {
- "updated": 1795896492218,
+ "updated": 1795901187985,
  "window": {
   "name": "Summer 2026",
   "playlist": "4658365"
@@ -283,6 +283,22 @@
  ],
  "league": [
   {
+   "club": "Brighton & Hove Albion",
+   "player": "Femi Azeez",
+   "direction": "in",
+   "kind": "Signed",
+   "date": 1788342420000,
+   "link": "https://www.brightonandhovealbion.com/media-article/mft-transfer-news-femi-azeez-millwall-september-2026"
+  },
+  {
+   "club": "Sunderland",
+   "player": "Juan Riquelme Angulo Caicedo",
+   "direction": "in",
+   "kind": "Signed",
+   "date": 1788307440000,
+   "link": "https://www.safc.com/news/2026/september/01/sunderland-afc-sign-young-starlet-angulo/"
+  },
+  {
    "club": "Crystal Palace",
    "player": "Quinten Timber",
    "direction": "in",
@@ -300,43 +316,11 @@
   },
   {
    "club": "Everton",
-   "player": "Jack Grealish",
-   "direction": "in",
-   "kind": "Loan in",
-   "date": 1788297540000,
-   "link": "https://www.evertonfc.com/news/2026/september/01/everton-confirm-grealish-loan-return/"
-  },
-  {
-   "club": "Brentford",
-   "player": "Jayden Meghoma",
-   "direction": "in",
-   "kind": "Loan in",
-   "date": 1788296700000,
-   "link": "https://www.brentfordfc.com/en/news/article/first-team-jayden-meghoma-portsmouth-loan-transfer"
-  },
-  {
-   "club": "Chelsea",
-   "player": "Dujuan Richards",
+   "player": "Beto",
    "direction": "out",
-   "kind": "Loan out",
-   "date": 1788290160000,
-   "link": "https://www.chelseafc.com/en/news/article/dujuan-richards-seals-loan-switch"
-  },
-  {
-   "club": "Coventry City",
-   "player": "Liam Kitching",
-   "direction": "out",
-   "kind": "Loan out",
-   "date": 1788283020000,
-   "link": "https://www.ccfc.co.uk/news/2026/september/01/liam-kitching-joins-sheffield-united-on-season-long-loan/"
-  },
-  {
-   "club": "Hull City",
-   "player": "Ilyas Ansah",
-   "direction": "in",
-   "kind": "Signed",
-   "date": 1787838360000,
-   "link": "https://www.wearehullcity.co.uk/news/2026/september/01/ansah-signs-for-hull-city/"
+   "kind": "Sold",
+   "date": 1788283260000,
+   "link": "https://www.evertonfc.com/news/2026/september/01/beto-departs-everton/"
   },
   {
    "club": "Man Utd",
@@ -347,28 +331,28 @@
    "link": "https://www.manutd.com/en/news/carlos-baleba-joins-united"
   },
   {
-   "club": "Ipswich",
-   "player": "Ben Johnson",
+   "club": "Coventry City",
+   "player": "Stephen Mfuni",
+   "direction": "in",
+   "kind": "Loan in",
+   "date": 1787139840000,
+   "link": "https://www.ccfc.co.uk/news/2026/august/30/coventry-city-sign-stephen-mfuni-on-loan-from-manchester-city/"
+  },
+  {
+   "club": "Aston Villa",
+   "player": "Sam Proctor",
    "direction": "out",
    "kind": "Loan out",
-   "date": 1787310840000,
-   "link": "https://www.itfc.co.uk/news/2026/august/21/loan-move-for-ben/?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
+   "date": 1786527840000,
+   "link": "https://www.avfc.co.uk/news/2026/july/17/news-proctor-heads-to-shrewsbury-on-loan/"
   },
   {
    "club": "Nottingham Forest",
-   "player": "Daniel Munoz",
-   "direction": "in",
-   "kind": "Signed",
-   "date": 1786446300000,
-   "link": "https://www.nottinghamforest.co.uk/news/2026/august/31/forest-complete-signing-of-daniel-mu-oz/"
-  },
-  {
-   "club": "Sunderland",
-   "player": "Jenson Seelt",
+   "player": "Lamin Sillah",
    "direction": "out",
    "kind": "Loan out",
-   "date": 1785845340000,
-   "link": "https://www.safc.com/news/2026/august/27/jenson-seelt-signs-new-deal-and-joins-swansea-on-loan/"
+   "date": 1785249240000,
+   "link": "https://www.nottinghamforest.co.uk/news/2026/august/27/sillah-joins-gillingham-on-loan/"
   },
   {
    "club": "AFC Bournemouth",
@@ -379,68 +363,84 @@
    "link": "https://www.afcb.co.uk/news/2026/august/25/michele-di-gregorio-joins-afc-bournemouth-on-loan/"
   },
   {
-   "club": "Newcastle",
-   "player": "Ousmane Diabate",
-   "direction": "out",
-   "kind": "Loan out",
-   "date": 1783592580000,
-   "link": "https://www.newcastleunited.com/en/news/newcastle-united-sign-midfielder-ousmane-diabate"
+   "club": "Tottenham Hotspur",
+   "player": "Mateus Fernandes",
+   "direction": "in",
+   "kind": "Signed",
+   "date": 1781807700000,
+   "link": "https://www.tottenhamhotspur.com/news/1076042/mateus-fernandes-signs?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
   },
   {
-   "club": "Liverpool",
-   "player": "Carter Pinnington",
-   "direction": "out",
-   "kind": "Sold",
-   "date": 1781798280000,
-   "link": "https://www.liverpoolfc.com/news/carter-pinnington-joins-west-bromwich-albion?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
-  },
-  {
-   "club": "Brighton & Hove Albion",
-   "player": "Pascal Struijk",
+   "club": "Hull City",
+   "player": "Matt Targett",
    "direction": "in",
    "kind": "Signed",
    "date": 1781545140000,
-   "link": "https://www.brightonandhovealbion.com/media-article/mft-match-preview-bha-crystal-palace-pl-october-2026"
+   "link": "https://www.wearehullcity.co.uk/news/2026/july/23/targett-signs-for-hull-city/?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
   },
   {
    "club": "Leeds United",
-   "player": "Sam Byram",
+   "player": "Jack Harrison",
    "direction": "out",
-   "kind": "Released",
-   "date": 1781288040000,
-   "link": "https://www.leedsunited.com/en/news/sam-byram-departs-the-whites"
+   "kind": "Sold",
+   "date": 1781545140000,
+   "link": "https://www.leedsunited.com/en/news/jack-harrison-completes-move-to-new-england-revolution?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
   },
   {
    "club": "Fulham",
-   "player": "Harry Wilson",
+   "player": "Oliver Mayer",
    "direction": "out",
    "kind": "Released",
    "date": 1780923060000,
-   "link": "https://www.fulhamfc.com/news/2026/july/08/harry-wilson-leaves-fulham/?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
+   "link": "https://www.fulhamfc.com/news/2026/june/08/player-contract-updates/?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
   },
   {
    "club": "Arsenal",
-   "player": "Samuel Onyekachukwu",
+   "player": "Cam’ron Ismail",
    "direction": "out",
    "kind": "Released",
    "date": 1780586160000,
    "link": "https://www.arsenal.com/news/contract-updates-15-players-depart-summer?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
   },
   {
-   "club": "Aston Villa",
-   "player": "Emiliano Martinez",
+   "club": "Chelsea",
+   "player": "Liam Delap",
    "direction": "out",
    "kind": "Sold",
-   "date": 1769947380000,
-   "link": "https://www.avfc.co.uk/news/2026/august/30/news-martinez-joins-chelsea/"
+   "date": 1780483140000,
+   "link": "https://www.chelseafc.com/en/news/article/liam-delap-departs-for-nottingham-forest"
   },
   {
-   "club": "Tottenham Hotspur",
-   "player": "Maxwell Adedeji",
+   "club": "Brentford",
+   "player": "Jannik Schuster",
    "direction": "in",
    "kind": "Signed",
-   "date": 1765887480000,
-   "link": "https://www.tottenhamhotspur.com/news/1080227/adedeji-joins-under-21s"
+   "date": 1770077640000,
+   "link": "https://www.brentfordfc.com/en/news/article/first-team-brentford-jannik-schuster-red-bull-salzburg-transfer?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
+  },
+  {
+   "club": "Liverpool",
+   "player": "Andrew Robertson",
+   "direction": "out",
+   "kind": "Released",
+   "date": 1769947380000,
+   "link": "https://www.liverpoolfc.com/news/andy-robertson-leave-liverpool-end-season"
+  },
+  {
+   "club": "Ipswich",
+   "player": "Emersonn",
+   "direction": "in",
+   "kind": "Signed",
+   "date": 1766753460000,
+   "link": "https://www.itfc.co.uk/news/2026/july/08/brazilian-striker-emersonn-signs/?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
+  },
+  {
+   "club": "Newcastle",
+   "player": "Anthony Gordon",
+   "direction": "out",
+   "kind": "Sold",
+   "date": 1766753460000,
+   "link": "https://www.newcastleunited.com/en/news/anthony-gordon-signs-for-barcelona?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
   }
  ],
  "spent": "",
