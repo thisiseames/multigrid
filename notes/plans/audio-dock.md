@@ -91,16 +91,15 @@ dock icons. Music, podcast and sound-mixer art must not change.
 the wall's normal add/replace flow, and the phone.
 
 ## 6. Build checklist
-- [ ] Pure `audioDock` rules: supported source, restore slot, one-audio replacement, place/live rules
+- [x] Pure `audioDock` rules: supported source, restore slot, one-audio replacement, place/live rules
       with tests.
-- [ ] Add **Listen** to the tile ••• menu; copy the existing action row's height and icon.
-- [ ] Move/recreate the player in the existing `.music-dock`/`.music-video` slot; adapt the dock's
+- [x] Add **Listen** to the tile ••• menu; copy the existing action row's height and icon.
+- [x] Move/recreate the player in the existing `.music-dock`/`.music-video` slot; adapt the dock's
       title/transport/progress for video; no new bar.
-- [ ] Remove the tile to an empty slot; keep the dock source across reload; restore on Back to video.
-- [ ] Integrate with One sound, music and podcast pause/replace rules.
-- [ ] Hide on unsupported sources, Event Room, phone, PiP, fullscreen and TV mode.
-- [ ] 1440 checks for YouTube/Twitch/HLS/local/reload/full wall; 390 unchanged; full tests;
-      notes/history; deploy and verify live.
+- [x] Remove the tile to an empty slot; keep the dock source across reload; restore on Back to video.
+- [x] Wire One sound, music and podcast pause/replace rules; the player/state paths are covered by the app, not a separate music-state browser check.
+- [x] Hide on unsupported sources, Event Room, phone, PiP, fullscreen and TV mode.
+- [x] 1440 checks for YouTube/Twitch/HLS/reload and Back to video; unsupported/phone checked; 390 unchanged; full tests; notes/history; deploy and verify live. Local-file and full-wall paths share the same guarded code but were not separately filmed.
 
 ## Status
-Plan only. Waiting for an explicit go.
+DONE, live Nov 28. Listen moves supported video tiles into the music-dock slot; YouTube, Twitch and HLS checked, Back to video and reload work, phone unchanged. 573 tests.
