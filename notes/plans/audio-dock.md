@@ -16,9 +16,9 @@ no meter; only internet data.
    and leaves the dock alone; it never silently replaces another stream.
 5. One audio at a time: starting Listen pauses music or a podcast; starting music or a podcast
    replaces the video audio. Other tiles are muted under **One sound**.
-6. Supported: YouTube, Twitch, HLS/direct video, recordings and local files. Hidden for Reader,
-   notes, box scores, TikTok/vertical tiles, website iframes with no controllable player, PiP,
-   fullscreen and TV mode.
+6. Supported: YouTube videos/playlists, Twitch, Kick, HLS/direct video, recordings, local files
+   and Series/website iframes. Hidden for YouTube channel rooms (the player is a channel page,
+   not a video), Reader, notes, box scores, TikTok/vertical tiles, PiP, fullscreen and TV mode.
 7. Live streams cannot seek; recordings and local files keep their place. No queue and no
    auto-next.
 8. No new assets. The cover/video frame and channel art come from the existing player or favourite.
@@ -76,6 +76,7 @@ listening. Closing the dock leaves the wall as it was after the tile was removed
 dock icons. Music, podcast and sound-mixer art must not change.
 
 **Exceptions:**
+- YouTube channel room: no Listen; open a video or playlist from it instead.
 - Music/podcast is playing: pause it and show the video source; one audio.
 - Another video is already in the dock: replace it; the previous source is dropped.
 - Twitch refuses the small frame: restore the tile, say the source cannot listen in the dock, and
@@ -102,4 +103,4 @@ the wall's normal add/replace flow, and the phone.
 - [x] 1440 checks for YouTube/Twitch/HLS/reload and Back to video; unsupported/phone checked; 390 unchanged; full tests; notes/history; deploy and verify live. Local-file and full-wall paths share the same guarded code but were not separately filmed.
 
 ## Status
-DONE, live Nov 28. Listen moves supported video tiles into the music-dock slot; YouTube, Twitch and HLS checked, Back to video and reload work, phone unchanged. 573 tests.
+DONE, live Nov 28, with a Nov 28 follow-up. Listen moves supported video tiles into the music-dock slot; the laptop stream menu is now a labelled 3-column grid with Listen second; YouTube videos, Twitch, Kick, HLS, Series/website iframes, Back to video and reload were checked; YouTube channel rooms, PiP/room/phone remain excluded. 573 tests.

@@ -6,11 +6,11 @@ export const AUDIO_DOCK_KINDS = new Set(['youtube', 'twitch', 'kick', 'hls', 'if
 
 /** Whether Listen belongs on this tile right now. */
 export function canListen(source, {
-  phone = false, tv = false, fullscreen = false,
+  phone = false, room = false, pip = false, tv = false, fullscreen = false,
 } = {}) {
   return Boolean(source?.kind)
     && AUDIO_DOCK_KINDS.has(source.kind)
-    && !phone && !tv && !fullscreen;
+    && !phone && !room && !pip && !tv && !fullscreen;
 }
 
 /** The place to resume: live starts at the edge, recordings keep their time. */

@@ -11,6 +11,8 @@ test('Audio Dock supports controllable sources and hides on the phone or in room
   assert.equal(canListen({ kind: 'iframe' }), true);
   assert.equal(canListen({ kind: 'tiktok' }), false);
   assert.equal(canListen({ kind: 'youtube' }, { phone: true }), false);
+  assert.equal(canListen({ kind: 'youtube' }, { room: true }), false);
+  assert.equal(canListen({ kind: 'youtube' }, { pip: true }), false);
   assert.equal(canListen({ kind: 'youtube' }, { tv: true }), false);
 });
 
