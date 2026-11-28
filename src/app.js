@@ -9773,10 +9773,12 @@ function guideSections() {
   return { sections, total: favorites.length };
 }
 
-/** Twitch channels kept as favorites; Twitch has no TV listings, so they get their own strip. */
+/** Twitch channels kept as favorites; the TV guide's strip is deliberately Hasan-only. */
+const GUIDE_TWITCH = new Set(['hasanabi']);
 const twitchFavorites = () => listFavorites().filter((item) => {
   const source = parseSource(item.input);
-  return source.kind === 'twitch' && source.twitch?.type === 'channel';
+  return source.kind === 'twitch' && source.twitch?.type === 'channel'
+    && GUIDE_TWITCH.has(String(source.twitch.id || '').toLowerCase());
 });
 
 function syncGuideButton() {
