@@ -19,7 +19,7 @@ const pause = (ms) => new Promise((done) => setTimeout(done, ms));
 const SEARCH_QUERY = {
   all: 'trending',
   sports: 'sports highlights',
-  comedy: 'american stand up comedy',
+  comedy: 'late night comedy',
   entertainment: 'hollywood entertainment news',
   science: 'technology',
   movies: 'movie',
