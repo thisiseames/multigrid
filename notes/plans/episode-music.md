@@ -1,7 +1,7 @@
-# Music in this episode (series X-Ray) — plan (waiting for the owner's "go")
+# Music in this episode (series X-Ray) — plan (owner said "go" Nov 28; building)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
-(push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Nothing is built yet.
+(push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). 
 
 ## What it is
 A **Music in this episode** section in series X-Ray: every song used in the episode the tile is on, in
@@ -47,10 +47,15 @@ order, each with what's happening in the scene ("Sam arrives in London", "Ending
 - Not testable here: real YouTube playback (stand-in player).
 
 ## Steps (tick + commit + push each)
-- [ ] 1. src/episode-music.js: Tunefind addresses (via jina), parse episode list and songs. Tests.
+- [x] 1. src/episode-music.js: Tunefind addresses (via jina), parse episode list and songs. Tests.
 - [ ] 2. The section in series X-Ray (laptop + phone), cached per episode.
 - [ ] 3. Play: MusicBrainz link on tap, play like a trailer.
 - [ ] 4. Check at 1280 + 390 locally, push, verify live, notes, plan DONE.
 
 ## Gotchas found while building
-(add here as they come up)
+- The season page lists each episode's song count ("E3 | The Coming Night 0 Tracks"): episodes with 0
+  songs get no second read and no section.
+- An episode page also carries "Popular Songs" (other episodes' songs) after "## Music Details": only the
+  part between the episode title and "Music Details" is the episode's list.
+- A show Tunefind doesn't have comes back as its "# 404!" page (HTTP 200 from the reader).
+- Fixtures: Tunefind's long tracking links shortened to keep them small.
