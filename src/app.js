@@ -4520,14 +4520,20 @@ function dockBottom() {
   return ticker && !ticker.hidden ? ticker.getBoundingClientRect().height : 0;
 }
 
-/** The opening edge: along the bottom, in pieces that skip Twitch tiles. */
+/** The opening edge: the dock's own centered width, in pieces that skip Twitch tiles. */
 function placeDockEdge() {
   dockElements();
   const edge = $('dock-edge');
-  const off = onPhoneScreen() || !streamCount(ws);
+  const { favorites, recent } = dockSources();
+  const count = dockItems(loadDock(), favorites, recent).length;
+  const off = onPhoneScreen() || !streamCount(ws) || !count;
   edge.hidden = off;
   if (off) return;
   const width = window.innerWidth;
+  // 12 slots plus gaps and padding, with 12 px of hit padding on each side.
+  const dockWidth = Math.min(width, count * 84 + Math.max(0, count - 1) * 8 + 20 + 24);
+  const dockLeft = (width - dockWidth) / 2;
+  const dockRight = dockLeft + dockWidth;
   const twitch = ws.tiles.filter((tile) => isVisible(tile) && parseSource(tile.input).kind === 'twitch')
     .map((tile) => grid.viewFor(tile.id)?.root.getBoundingClientRect()).filter(Boolean)
     .filter((rect) => rect.bottom >= window.innerHeight - 8)
@@ -4536,9 +4542,13 @@ function placeDockEdge() {
   let from = 0;
   for (const [left, right] of twitch) { if (left > from) gaps.push([from, left]); from = Math.max(from, right); }
   if (from < width) gaps.push([from, width]);
+  const pieces = gaps
+    .map(([left, right]) => [Math.max(left, dockLeft), Math.min(right, dockRight)])
+    .filter(([left, right]) => right > left);
   // Always the very bottom of the screen (over the ticker's edge when it's on).
   edge.style.bottom = '0px';
-  edge.replaceChildren(...gaps.map(([left, right]) => el('span', { style: `left:${left}px;width:${right - left}px` })));
+  edge.hidden = !pieces.length;
+  edge.replaceChildren(...pieces.map(([left, right]) => el('span', { style: `left:${left}px;width:${right - left}px` })));
 }
 
 function showDock() {
@@ -4632,6 +4642,7 @@ function drawDock() {
   const { favorites, recent } = dockSources();
   const items = dockItems(loadDock(), favorites, recent);
   dock.replaceChildren(...items.map((item) => dockItem(item)));
+  placeDockEdge();
 }
 
 function dockItem(item) {

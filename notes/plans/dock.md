@@ -59,4 +59,4 @@ bounce), white LIVE text. No new colours (never periwinkle).
 
 ## Gotchas found while building
 - Pictures inside a dock item start Chrome's own image drag, which fires pointercancel and kills the custom drag: pointerdown calls preventDefault, dragstart is blocked, images have -webkit-user-drag:none and pointer-events:none, and a cancelled press is NOT treated as a click.
-- The opening edge is always the very bottom of the window (over the ticker's edge when it's on); the dock itself sits above the ticker.
+- The opening edge is always the very bottom of the window (over the ticker's edge when it's on), but only across the dock's centred width plus 12 px of hit padding on each side; the dock itself sits above the ticker. The edge is recalculated when the dock is drawn, so adding or removing slots updates it.
