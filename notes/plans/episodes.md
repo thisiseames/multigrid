@@ -1,4 +1,4 @@
-# Episodes in X-Ray — plan (waiting for the owner's "go")
+# Episodes in X-Ray — plan (owner said "go" Nov 28; building)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md).
@@ -54,7 +54,7 @@ the same favorite. Phone: the same list in the X-Ray sheet.
   Severance (2 seasons) the same. Phone: the list in the sheet, tap → sheet closes, tile switches.
 
 ## Steps (tick + commit + push each)
-- [ ] 1. src/episodes.js (or a new src/episode-list.js): parse TVmaze episodes → seasons; marks; the
+- [x] 1. src/episodes.js (or a new src/episode-list.js): parse TVmaze episodes → seasons; marks; the
        episode link for a site from the current link (swap season/episode in Atlantic's path). Tests.
 - [ ] 2. Show lookup: TMDB → Wikidata IMDb → TVmaze lookup, name search fallback (cached).
 - [ ] 3. X-Ray Episodes section (laptop column + phone sheet), replacing This episode / Previously on.
@@ -62,4 +62,6 @@ the same favorite. Phone: the same list in the X-Ray sheet.
 - [ ] 5. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan marked DONE.
 
 ## Gotchas found while building
-(add here as they come up)
+- Black Doves = Atlantic (TMDB) 225385, IMDb tt27995113, TVmaze 68407. Earlier test scripts used
+  atlantic.bz/watch/68407/1/3 (TVmaze's number by mistake): use 225385 for real tests.
+- Shows Wikidata can't map (no TMDB→IMDb) fall back to X-Ray's name search, as before.
