@@ -2,15 +2,15 @@
 // itself lives in app.js and reuses the music dock slot.
 
 /** Sources whose player can be recreated in the dock. Plain website iframes are left alone. */
-export const AUDIO_DOCK_KINDS = new Set(['youtube', 'twitch', 'hls', 'file']);
+export const AUDIO_DOCK_KINDS = new Set(['youtube', 'twitch', 'kick', 'hls', 'iframe', 'file']);
 
 /** Whether Listen belongs on this tile right now. */
 export function canListen(source, {
-  phone = false, room = false, pip = false, tv = false, fullscreen = false,
+  phone = false, tv = false, fullscreen = false,
 } = {}) {
   return Boolean(source?.kind)
     && AUDIO_DOCK_KINDS.has(source.kind)
-    && !phone && !room && !pip && !tv && !fullscreen;
+    && !phone && !tv && !fullscreen;
 }
 
 /** The place to resume: live starts at the edge, recordings keep their time. */

@@ -7,11 +7,11 @@ test('Audio Dock supports controllable sources and hides on the phone or in room
   assert.equal(canListen({ kind: 'twitch' }), true);
   assert.equal(canListen({ kind: 'hls' }), true);
   assert.equal(canListen({ kind: 'file' }), true);
-  assert.equal(canListen({ kind: 'iframe' }), false);
+  assert.equal(canListen({ kind: 'youtubechannel' }), false);
+  assert.equal(canListen({ kind: 'iframe' }), true);
   assert.equal(canListen({ kind: 'tiktok' }), false);
   assert.equal(canListen({ kind: 'youtube' }, { phone: true }), false);
-  assert.equal(canListen({ kind: 'youtube' }, { room: true }), false);
-  assert.equal(canListen({ kind: 'youtube' }, { pip: true }), false);
+  assert.equal(canListen({ kind: 'youtube' }, { tv: true }), false);
 });
 
 test('Audio Dock keeps a recording place and sends live to the edge', () => {

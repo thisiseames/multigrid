@@ -511,6 +511,7 @@ function buildStreamMenu(id) {
   const feedLabels = view.player?.stripLabels || ['Previous video', 'Next video'];
   const actions = [
     bigButton('crown', tile.primary ? 'Primary' : 'Make primary', then(() => togglePrimary(id)), { on: Boolean(tile.primary) }),
+    audioDockAvailable(tile, view) ? bigButton('sound', 'Listen', then(() => sendToAudioDock(id))) : null,
     view.cinemaButton ? bigButton('film', 'Cinema', then(() => view.toggleCinema()), { on: Boolean(getCinema(tile.input)) }) : null,
     view.cropButton ? bigButton('crop', 'Crop', then(() => view.editCrop())) : null,
     view.starButton ? bigButton(favorite ? 'starFilled' : 'star', favorite ? 'Favorite' : 'Add to favorites', then(() => editFavorite(favoriteInputOf(tile), labelOf(tile), null)), { on: favorite }) : null,
@@ -525,7 +526,6 @@ function buildStreamMenu(id) {
     ...pipInsetsFor(id).map((inset) => bigButton('pip', `Swap: ${labelOf(inset)}`, then(() => swapPip(inset.id)))),
     view.canPopOut ? bigButton('popout', isPoppedOut(view) ? 'Bring back' : 'Pop out', then(() => view.popOut()), { on: isPoppedOut(view) }) : null,
     xrayAvailable(view.source) ? bigButton('help', 'X-Ray', then(() => openXRay(id))) : null,
-    audioDockAvailable(tile, view) ? bigButton('sound', 'Listen', then(() => sendToAudioDock(id))) : null,
     live || room ? null : bigButton('calendar', 'Event Room', then(() => openEventRoom(id))),
     bigButton('reload', 'Reload', then(() => { view.reload(); toast(`Reloaded ${labelOf(tile)}.`); })),
     room ? null : bigButton('search', 'Fix stream', then(() => openPalette({ repair: { id } }))),
@@ -8543,13 +8543,18 @@ function audioDockPaint() {
   const length = Number(info.length) || 0;
   if (!audioDock.live && Number.isFinite(info.at)) audioDock.at = Math.max(0, info.at);
   if (!favoriteName(audioDock.input) && info.title) audioDock.title = info.title;
-  const kind = { youtube: 'YouTube', twitch: 'Twitch', hls: 'HLS', file: 'Video file' }[audioDock.source?.kind] || audioDock.source?.label || '';
+  const kind = { youtube: 'YouTube', twitch: 'Twitch', kick: 'Kick', hls: 'HLS', iframe: 'Website', file: 'Video file' }[audioDock.source?.kind] || audioDock.source?.label || '';
   ui.title.textContent = audioDock.title || 'Video';
   ui.sub.textContent = [audioDock.live ? 'LIVE' : '', info.author || kind].filter(Boolean).join(' · ');
+  const canPause = Boolean(audioDock.player?.canPause);
+  const canMute = Boolean(audioDock.player?.canMute);
   ui.play.replaceChildren(icon(audioDock.paused ? 'play' : 'pause'));
   ui.play.title = audioDock.paused ? 'Play' : 'Pause';
   ui.play.setAttribute('aria-label', ui.play.title);
+  ui.play.disabled = !canPause;
   ui.mute.replaceChildren(icon(audioDock.muted ? 'muted' : 'sound'));
+  ui.mute.disabled = !canMute;
+  ui.volume.disabled = !canMute;
   ui.volume.value = String(audioDock.muted ? 0 : audioDock.volume);
   ui.seek.max = String(Math.max(0, Math.round(length)));
   ui.seek.value = String(Math.max(0, Math.round(audioDock.at)));
@@ -8563,7 +8568,7 @@ function audioDockPaint() {
 function toggleAudioDock() {
   if (!audioDock?.player) return;
   audioDock.paused = !audioDock.paused;
-  audioDock.player.setPaused(audioDock.paused);
+  audioDock.player.setPaused?.(audioDock.paused);
   audioDockPaint();
   audioDockSave();
   renderSound();
@@ -8572,7 +8577,7 @@ function toggleAudioDock() {
 function setAudioDockMuted(next) {
   if (!audioDock?.player) return false;
   audioDock.muted = Boolean(next);
-  audioDock.player.setMuted(audioDock.muted);
+  audioDock.player.setMuted?.(audioDock.muted);
   audioDockPaint();
   audioDockSave();
   renderSound();
@@ -8583,8 +8588,8 @@ function setAudioDockVolume(value) {
   if (!audioDock?.player) return;
   audioDock.volume = Math.max(0, Math.min(100, Math.round(Number(value) || 0)));
   audioDock.muted = audioDock.volume === 0;
-  audioDock.player.setVolume(audioDock.volume);
-  audioDock.player.setMuted(audioDock.muted);
+  audioDock.player.setVolume?.(audioDock.volume);
+  audioDock.player.setMuted?.(audioDock.muted);
   audioDockPaint();
   audioDockSave();
   renderSound();
@@ -8653,9 +8658,9 @@ function drawAudioDock({ autoplay = false } = {}) {
   ui.holder.append(player.el);
   audioDock.paused = !autoplay;
   player.start();
-  player.setVolume(audioDock.volume);
-  player.setMuted(audioDock.muted);
-  if (!autoplay) player.setPaused(true);
+  player.setVolume?.(audioDock.volume);
+  player.setMuted?.(audioDock.muted);
+  if (!autoplay) player.setPaused?.(true);
   if (!audioDock.live && audioDock.at > 0) {
     const at = audioDock.at;
     setTimeout(() => {
@@ -8688,10 +8693,12 @@ function sendToAudioDock(id) {
   const view = grid.viewFor(id);
   if (!audioDockAvailable(tile, view)) return false;
   const info = view.player?.info?.() || {};
-  const place = dockPlace(info);
-  const input = tile.input;
+  const page = view.page || (tile.page?.for === tile.input ? tile.page.href : '');
+  const input = page || tile.input;
+  const source = page ? parseSource(page) : view.source;
+  if (!canListen(source)) return false;
+  const place = source.kind === 'iframe' ? { live: false, at: 0 } : dockPlace(info);
   const title = labelOf(tile);
-  const source = view.source;
   const volume = Math.max(0, Math.min(100, Number(tile.volume) || 100));
   closePopovers();
   if (musicState) musicPause();
