@@ -647,7 +647,7 @@ export function fitToStreams(source) {
 }
 
 /** Takes a stream off the grid. Layouts that fit themselves to the streams close up. */
-export function removeTile(ws, id) {
+export function removeTile(ws, id, { keepSlot = false } = {}) {
   const tile = ws.tiles.find((candidate) => candidate.id === id);
   if (!tile) return ws;
   if (!tile.place) {
@@ -666,10 +666,10 @@ export function removeTile(ws, id) {
   if (hidden) {
     hidden.place = tile.place;
     ws.tiles = ws.tiles.filter((candidate) => candidate !== tile);
-  } else if (preset && !preset.fixed) {
+  } else if (!keepSlot && preset && !preset.fixed) {
     applyPreset(ws, ws.presetId, ws.minSlots);
   }
-  restorePrevious(ws);
+  if (!keepSlot) restorePrevious(ws);
   return ws;
 }
 
