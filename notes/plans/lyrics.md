@@ -1,4 +1,4 @@
-# Lyrics in the Music player — plan (owner said "go" Nov 28; building)
+# Lyrics in the Music player — plan — DONE, live Nov 28
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). 
@@ -69,10 +69,18 @@ the song there. Songs with only plain lyrics show the words without timing. Lapt
 - [x] 2. Lyrics view: laptop right column + phone sheet; follows the player's position; tap to seek;
        hand-scroll pause; credit line.
 - [x] 3. Lyrics button in the music dock and the Music menu; hidden when no lyrics.
-- [ ] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
+- [x] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
 - lrclib.net allowed in the cloud test environment (Nov 28). LRCLIB's CORS allows the `Lrclib-Client` header (checked: access-control-allow-headers lists it).
 - The phone sheet covers the screen, so it carries the player's own controls (prev / play / next / volume) under its header.
 - Test stand-in: the YouTube API fake must honour playVideoAt / getPlaylistIndex, or the player jumps to track 1 (a skit) and the length rule correctly shows plain words.
 - LRCLIB records carry a big `lyricsfile` YAML field; test fixtures have it stripped to stay small.
+
+## Verified live (multigrid.club, Nov 28, 1280 + 390)
+- Music → KANYE WEST → LATE REGISTRATION → Heard 'Em Say: one LRCLIB ask (get, matched), Lyrics button
+  shown, 49 timed lines, the white line moves on with the (stand-in) player, tapping a line jumped
+  the song to 75 s, closing works. Laptop: 360 px column beside a 920 px grid. Phone: sheet with the
+  player's controls. No page errors.
+- Not seen here: real YouTube playback timing (YouTube won't play on the cloud test machine);
+  "no lyrics → no button" is logic-only (the button shows only when LRCLIB returned words).
