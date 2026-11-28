@@ -64,7 +64,8 @@ export function videoRow(item) {
 
 /** English metadata or no language metadata, and no non-Latin script in the title/channel. */
 const NON_LATIN = /[^\p{Script=Latin}\p{Number}\p{Punctuation}\p{Symbol}\p{Separator}\p{Mark}]/u;
-const isEnglish = (row) => (!row.language || /^en(?:[-_]|$)/i.test(row.language))
+const ENGLISH = /^(en|en-(us|gb|ca|au|ie|nz))$/i;
+const isEnglish = (row) => (!row.language || ENGLISH.test(row.language))
   && !NON_LATIN.test(row.title) && !NON_LATIN.test(row.channel);
 
 /** The best rows from one mostPopular answer, Shorts and live items removed. */

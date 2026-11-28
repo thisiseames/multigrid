@@ -49,7 +49,8 @@ test('the search fallback can keep only English/Latin-script rows', () => {
   const english = video('abcdefghij1', { snippet: { defaultAudioLanguage: 'en-US' } });
   const hindi = video('abcdefghij2', { snippet: { defaultAudioLanguage: 'hi', title: 'Hindi title' } });
   const bengali = video('abcdefghij3', { snippet: { title: 'বাংলা শিরোনাম' } });
-  const rows = categoryRows([english, hindi, bengali], 12, { englishOnly: true });
+  const indianEnglish = video('abcdefghij4', { snippet: { defaultAudioLanguage: 'en-IN', title: 'Indian stand-up' } });
+  const rows = categoryRows([english, hindi, bengali, indianEnglish], 12, { englishOnly: true });
   assert.deepEqual(rows.map((row) => row.id), ['abcdefghij1']);
   assert.equal(videoRow(english)?.language, 'en-us');
 });
