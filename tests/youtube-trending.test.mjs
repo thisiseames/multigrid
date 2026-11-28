@@ -45,6 +45,15 @@ test('mergeRows keeps chart order, adds the fallback and skips duplicates', () =
   assert.deepEqual(rows.map((item) => item.id), ['abcdefghij1', 'abcdefghij2', 'abcdefghij3']);
 });
 
+test('the search fallback can keep only English/Latin-script rows', () => {
+  const english = video('abcdefghij1', { snippet: { defaultAudioLanguage: 'en-US' } });
+  const hindi = video('abcdefghij2', { snippet: { defaultAudioLanguage: 'hi', title: 'Hindi title' } });
+  const bengali = video('abcdefghij3', { snippet: { title: 'বাংলা শিরোনাম' } });
+  const rows = categoryRows([english, hindi, bengali], 12, { englishOnly: true });
+  assert.deepEqual(rows.map((row) => row.id), ['abcdefghij1']);
+  assert.equal(videoRow(english)?.language, 'en-us');
+});
+
 test('categoryRows removes duplicates and keeps the best 12', () => {
   const items = Array.from({ length: 15 }, (_, index) => video(`abcdefghij${String.fromCharCode(97 + index)}`));
   const rows = categoryRows([...items, items[0]], 12);

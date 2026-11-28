@@ -1,9 +1,9 @@
 // Makes youtube-trending.json for the Home row. YouTube's official Data API supplies the US
 // mostPopular chart for each chosen category. The API key lives in the GitHub secret
 // YOUTUBE_API_KEY. Long videos come first; thin categories are filled from YouTube's
-// medium-length (4–20 minute) search for that category, and live/upcoming items are always
-// left out. A category that fails keeps its previous long rows; if everything fails the old
-// file stays.
+// medium-length (4–20 minute) English-language search for that category, and live/upcoming
+// items are always left out. A category that fails keeps its previous long rows; if everything
+// fails the old file stays.
 // Run by .github/workflows/youtube-trending.yml.
 //   YOUTUBE_API_KEY=... node tools/build-youtube-trending.mjs
 
@@ -19,8 +19,8 @@ const pause = (ms) => new Promise((done) => setTimeout(done, ms));
 const SEARCH_QUERY = {
   all: 'trending',
   sports: 'sports highlights',
-  comedy: 'stand up comedy',
-  entertainment: 'entertainment news',
+  comedy: 'stand up comedy english',
+  entertainment: 'hollywood entertainment news',
   science: 'technology',
   movies: 'movie',
   shows: 'tv show',
@@ -63,13 +63,13 @@ async function videosByIds(ids) {
   url.searchParams.set('maxResults', '50');
   url.searchParams.set('key', KEY);
   const answer = await readJSON(url);
-  return categoryRows(answer.items?.length ? answer.items : []);
+  return categoryRows(answer.items?.length ? answer.items : [], 12, { englishOnly: true });
 }
 
 /**
  * The category chart is Shorts-heavy for Sports and Entertainment. Search inside the same
  * category for medium-length videos by view count. Search costs 100 quota units, so it only
- * runs when the chart cannot fill the tab.
+ * runs when the chart cannot fill the tab; results are filtered to English/Latin-script rows.
  */
 async function searchRows(category, duration = 'medium') {
   const url = new URL(SEARCH_ENDPOINT);

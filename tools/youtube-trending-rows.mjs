@@ -58,16 +58,22 @@ export function videoRow(item) {
     published: String(item?.snippet?.publishedAt || ''),
     thumbnail: thumb(item?.snippet),
     duration,
+    language: String(item?.snippet?.defaultAudioLanguage || item?.snippet?.defaultLanguage || '').toLowerCase(),
   };
 }
 
+/** English metadata or no language metadata, and no non-Latin script in the title/channel. */
+const NON_LATIN = /[^\p{Script=Latin}\p{Number}\p{Punctuation}\p{Symbol}\p{Separator}\p{Mark}]/u;
+const isEnglish = (row) => (!row.language || /^en(?:[-_]|$)/i.test(row.language))
+  && !NON_LATIN.test(row.title) && !NON_LATIN.test(row.channel);
+
 /** The best rows from one mostPopular answer, Shorts and live items removed. */
-export function categoryRows(items, limit = 12) {
+export function categoryRows(items, limit = 12, { englishOnly = false } = {}) {
   const seen = new Set();
   const rows = [];
   for (const item of Array.isArray(items) ? items : []) {
     const row = videoRow(item);
-    if (!row || seen.has(row.id)) continue;
+    if (!row || seen.has(row.id) || (englishOnly && !isEnglish(row))) continue;
     seen.add(row.id);
     rows.push(row);
     if (rows.length >= limit) break;
