@@ -59,3 +59,28 @@ export function parseEpisodeSongs(text) {
   }
   return songs;
 }
+
+/** A YouTube search, read through the same reader (YouTube's page can't be read by a browser directly). */
+export const youtubeSearchUrl = (song) => `${READER}https://www.youtube.com/results?search_query=${encodeURIComponent(`${song.title} ${song.artist}`)}`;
+
+const words = (text) => String(text || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').split(' ').filter((word) => word.length > 1);
+const NOT_THE_SONG = /\b(mix|live|cover|karaoke|instrumental|reaction|remix|sped up|slowed|8d|nightcore|tutorial|lesson|piano version|guitar)\b/i;
+
+/**
+ * The song's video from a YouTube search page: the first result whose title names the song and the
+ * artist and isn't a mix, live take, cover or reaction; an "Official" one wins. '' when none fits.
+ */
+export function pickSearchVideo(text, song) {
+  const want = words(song.title);
+  const by = words(String(song.artist || '').split(/,| & | feat\.? | ft\.? /i)[0]);
+  const seen = new Set();
+  const fits = [];
+  for (const match of String(text || '').matchAll(/\[([^\]]{3,160})\]\(https:\/\/www\.youtube\.com\/watch\?v=([A-Za-z0-9_-]{11})/g)) {
+    const [, label, id] = match;
+    const have = new Set(words(label));
+    if (seen.has(id) || NOT_THE_SONG.test(label) || !want.every((word) => have.has(word)) || !by.every((word) => have.has(word))) continue;
+    seen.add(id);
+    fits.push({ id, official: /official/i.test(label) });
+  }
+  return (fits.find((fit) => fit.official) || fits[0])?.id || '';
+}

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { episodeUrl, isMissing, parseEpisodeSongs, parseSeason, seasonUrl, showSlug } from '../src/episode-music.js';
+import { episodeUrl, isMissing, parseEpisodeSongs, parseSeason, pickSearchVideo, seasonUrl, showSlug, youtubeSearchUrl } from '../src/episode-music.js';
 
 // Tunefind pages as r.jina.ai returned them, Nov 28 (long tracking links shortened).
 const page = (name) => readFileSync(new URL(`./fixtures/tunefind-${name}.md`, import.meta.url), 'utf8');
@@ -40,4 +40,13 @@ test('an episode page: its own songs with the scene, not the page’s Popular So
   ]);
   assert.deepEqual(parseEpisodeSongs(page('missing')), []);
   assert.deepEqual(parseEpisodeSongs(''), []);
+});
+
+test('playing a song: the official video from a YouTube search, never a mix, live take or cover', () => {
+  const results = readFileSync(new URL('./fixtures/ytsearch-mud.md', import.meta.url), 'utf8');
+  assert.equal(pickSearchVideo(results, { title: 'Lonely This Christmas', artist: 'Mud' }), 'NJ6kJ7GWtv0');
+  assert.equal(pickSearchVideo(results, { title: 'Bang Bang', artist: 'Nancy Sinatra' }), '', 'nothing that names the song: no guess');
+  const fake = '[Mix - Song A - Artist](https://www.youtube.com/watch?v=AAAAAAAAAAA)\n[Artist - Song A (Live)](https://www.youtube.com/watch?v=BBBBBBBBBBB)\n[Artist - Song A (Official Video)](https://www.youtube.com/watch?v=AAAAAAAAAAA)';
+  assert.equal(pickSearchVideo(fake, { title: 'Song A', artist: 'Artist' }), 'AAAAAAAAAAA', 'a mix sharing the id does not hide the official video');
+  assert.equal(youtubeSearchUrl({ title: 'Bang Bang', artist: 'Nancy Sinatra' }), 'https://r.jina.ai/https://www.youtube.com/results?search_query=Bang%20Bang%20Nancy%20Sinatra');
 });

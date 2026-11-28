@@ -48,8 +48,8 @@ order, each with what's happening in the scene ("Sam arrives in London", "Ending
 
 ## Steps (tick + commit + push each)
 - [x] 1. src/episode-music.js: Tunefind addresses (via jina), parse episode list and songs. Tests.
-- [ ] 2. The section in series X-Ray (laptop + phone), cached per episode.
-- [ ] 3. Play: MusicBrainz link on tap, play like a trailer.
+- [x] 2. The section in series X-Ray (laptop + phone), cached per episode.
+- [x] 3. Play: MusicBrainz link on tap, play like a trailer.
 - [ ] 4. Check at 1280 + 390 locally, push, verify live, notes, plan DONE.
 
 ## Gotchas found while building
@@ -58,4 +58,11 @@ order, each with what's happening in the scene ("Sam arrives in London", "Ending
 - An episode page also carries "Popular Songs" (other episodes' songs) after "## Music Details": only the
   part between the episode title and "Music Details" is the episode's list.
 - A show Tunefind doesn't have comes back as its "# 404!" page (HTTP 200 from the reader).
+- **Changed from default 3 (tell the owner):** MusicBrainz had no YouTube link for Mud's "Lonely This
+  Christmas" in its top copies (compilations). Play now reads a YouTube search through r.jina.ai first and
+  takes the top result whose title names the song AND the artist, skipping mixes, live takes, covers,
+  remixes and reactions, preferring "Official"; MusicBrainz's official link is the fallback. No match →
+  "Not found to play" (no blind guess).
+- The section fills in after X-Ray draws (placeholder section, hidden until songs arrive), so X-Ray never waits.
+- The YouTube search read is slow on the cloud test machine (10+ s); the row says "Finding the song…" meanwhile.
 - Fixtures: Tunefind's long tracking links shortened to keep them small.

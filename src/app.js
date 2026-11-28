@@ -81,6 +81,7 @@ import { similarFor } from './similar.js';
 import { searchLiveSources } from './live-search.js';
 import { LRCLIB_HEADERS, bestMatch, cleanTitle, currentLine, getUrl, lyricsFor, retryDelay, searchUrl } from './lyrics.js';
 import { airText, episodeLink, episodesUrl, imdbByTmdbTvQuery, lookupImdbUrl, markOf, parseEpisodes, parseImdb, showByIdUrl } from './episode-list.js';
+import { episodeUrl as tunefindEpisodeUrl, isMissing as tunefindMissing, parseEpisodeSongs, parseSeason as parseTunefindSeason, pickSearchVideo, seasonUrl as tunefindSeasonUrl, showSlug, youtubeSearchUrl } from './episode-music.js';
 import { MB_GAP, albumYear, creditsOf, isAlbumSummary, linksUrl, mbPage, playableOf, rankRecordings, recordingUrl, sampledByOf, samplesOf, searchUrl as mbSearchUrl, workIdOf, workUrl } from './song-xray.js';
 import {
   channelFamily, channelKey, channelName, channelFromInput, gameForName, gameForTile, gameLink,
@@ -4082,6 +4083,8 @@ async function xrayShow(tile, name, source) {
   const seasons = episode && show && episodeLink(onNow || tile.input, 1, 1) ? parseEpisodes(await tvmaze(episodesUrl(show.id))) : [];
   if (seasons.length) {
     parts.push(episodesSection(tile, seasons, episode, onNow || tile.input));
+    // Music in this episode fills in on its own (two reads of Tunefind), so X-Ray never waits for it.
+    parts.push(episodeMusicSection(tile, show.name, episode));
   } else if (episode && show) {
     const [now, before] = await Promise.all([
       tvmaze(episodeUrl(show.id, episode.season, episode.episode)).then(parseEpisode),
@@ -4156,6 +4159,89 @@ function episodesSection(tile, seasons, current, address) {
     if (now) list.scrollTop = Math.max(0, now.parentElement.offsetTop - 8);
   });
   return xrSection('Episodes', tabs, list);
+}
+
+/* Music in this episode (hand-off notes: notes/plans/episode-music.md): the songs Tunefind lists for
+   the episode on screen, with their scene line and Play. Read through r.jina.ai: the season page
+   (episode list with song counts), then the episode page; kept for the visit. */
+const episodeSongs = new Map();
+function songsForEpisode(showName, season, number) {
+  const slug = showSlug(showName);
+  const key = `${slug}|${season}|${number}`;
+  if (!slug) return Promise.resolve([]);
+  if (!episodeSongs.has(key)) {
+    const read = (url) => fetch(url).then((answer) => (answer.ok ? answer.text() : '')).catch(() => '');
+    const job = (async () => {
+      const seasonPage = await read(tunefindSeasonUrl(slug, season));
+      if (!seasonPage || tunefindMissing(seasonPage)) return [];
+      const ep = parseTunefindSeason(seasonPage, slug, season).find((item) => item.number === number);
+      if (!ep || !ep.tracks) return [];
+      return parseEpisodeSongs(await read(tunefindEpisodeUrl(ep.page))).slice(0, 30);
+    })();
+    episodeSongs.set(key, job);
+    job.then((songs) => { if (!songs.length) setTimeout(() => episodeSongs.delete(key), 10 * 60 * 1000); });
+  }
+  return episodeSongs.get(key);
+}
+
+function episodeMusicSection(tile, showName, current) {
+  const list = el('ul', { class: 'xr-clips em-songs' });
+  const section = xrSection('Music in this episode', el('p', { class: 'xr-loading em-note', textContent: 'Finding the songs…' }), list);
+  section.hidden = true;
+  songsForEpisode(showName, current.season, current.episode).then((songs) => {
+    section.querySelector('.em-note')?.remove();
+    if (!songs.length) { section.remove(); return; }
+    list.replaceChildren(...songs.map((song) => episodeSongRow(song)));
+    section.append(el('p', { class: 'ly-credit', textContent: 'Songs from Tunefind' }));
+    section.hidden = false;
+  });
+  return section;
+}
+
+function episodeSongRow(song) {
+  const note = el('small', { textContent: [song.artist, song.scene].filter(Boolean).join(' · ') });
+  const art = el('span', { class: 'xr-clip-art em-art' }, el('span', { class: 'em-note-icon' }, icon('music', 18)), el('span', { class: 'xr-clip-play' }, icon('play', 14)));
+  const button = el('button', { type: 'button', class: 'xr-clip em-song', on: { click: () => playEpisodeSong(song, button, note) } },
+    art, el('span', { class: 'xr-clip-text' }, el('b', { textContent: song.title }), note));
+  return el('li', {}, button);
+}
+
+const songLinks = new Map();
+/** A song's YouTube video: a checked YouTube search first, then MusicBrainz's official links. */
+function songLink(song) {
+  const key = `${song.title}|${song.artist}`;
+  if (!songLinks.has(key)) {
+    songLinks.set(key, (async () => {
+      // A YouTube search (read through r.jina.ai) whose top fitting result names the song and artist.
+      const found = pickSearchVideo(await fetch(youtubeSearchUrl(song)).then((answer) => (answer.ok ? answer.text() : '')).catch(() => ''), song);
+      if (found) return found;
+      const artist = song.artist.split(/,| & | feat\.? | ft\.? /i)[0].trim();
+      for (const candidate of rankRecordings(await askMB(mbSearchUrl({ title: song.title, artist })), { title: song.title }).slice(0, 3)) {
+        const id = playableOf(await askMB(linksUrl(candidate.id)));
+        if (id) return id;
+      }
+      return '';
+    })().catch(() => ''));
+  }
+  return songLinks.get(key);
+}
+
+/** Plays a song from the episode like an X-Ray trailer (its own tile with the sound / the sheet). */
+async function playEpisodeSong(song, button, note) {
+  if (button.dataset.busy) return;
+  button.dataset.busy = '1';
+  const before = note.textContent;
+  note.textContent = 'Finding the song…';
+  const id = await songLink(song);
+  delete button.dataset.busy;
+  if (!id) { note.textContent = `${song.artist} · Not found to play`; button.disabled = true; return; }
+  note.textContent = before;
+  const art = button.querySelector('.em-art');
+  if (art && !art.querySelector('img')) { art.classList.add('has-picture'); art.querySelector('.em-note-icon')?.remove(); }
+  if (art && !art.querySelector('img')) art.prepend(el('img', { src: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, alt: '', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.remove(); } } }));
+  const clip = { id, title: `${song.title} · ${song.artist}` };
+  if (onPhoneScreen()) playExtraInSheet(clip);
+  else playExtra(clip);
 }
 
 function switchEpisode(tile, address, ep) {
