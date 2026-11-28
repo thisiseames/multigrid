@@ -66,11 +66,13 @@ the song there. Songs with only plain lyrics show the words without timing. Lapt
 ## Steps (tick + commit + push each)
 - [x] 1. src/lyrics.js: clean titles, parse LRC, current line for a time, length rule, LRCLIB
        request addresses + answer parsing (incl. 429/Retry-After). Tests with saved LRCLIB answers.
-- [ ] 2. Lyrics view: laptop right column + phone sheet; follows the player's position; tap to seek;
+- [x] 2. Lyrics view: laptop right column + phone sheet; follows the player's position; tap to seek;
        hand-scroll pause; credit line.
-- [ ] 3. Lyrics button in the music dock and the Music menu; hidden when no lyrics.
+- [x] 3. Lyrics button in the music dock and the Music menu; hidden when no lyrics.
 - [ ] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
 - lrclib.net allowed in the cloud test environment (Nov 28). LRCLIB's CORS allows the `Lrclib-Client` header (checked: access-control-allow-headers lists it).
+- The phone sheet covers the screen, so it carries the player's own controls (prev / play / next / volume) under its header.
+- Test stand-in: the YouTube API fake must honour playVideoAt / getPlaylistIndex, or the player jumps to track 1 (a skit) and the length rule correctly shows plain words.
 - LRCLIB records carry a big `lyricsfile` YAML field; test fixtures have it stripped to stay small.

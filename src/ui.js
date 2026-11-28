@@ -41,6 +41,7 @@ const ICON_PATHS = {
   ball: '<circle cx="8" cy="8" r="6.2"/><path d="m8 5.3 2.3 1.7-.9 2.7H6.6l-.9-2.7zM8 5.3V1.8M10.3 7l3.3-1.1M9.4 9.7l2 2.8M6.6 9.7l-2 2.8M5.7 7 2.4 5.9"/>',
   pitch: '<rect x="1.8" y="3" width="12.4" height="10" rx="1.2"/><path d="M8 3v10M1.8 6h2v4h-2M14.2 6h-2v4h2"/><circle cx="8" cy="8" r="1.4"/>',
   plane: '<path d="M2.2 8.2 13.6 2.3 9.5 14l-1.8-4.4-4.3-1.4z"/><path d="M7.7 9.6 11.7 3.4"/>',
+  lyrics: '<path d="M2 4h9M2 7.2h9M2 10.4h5.5"/><path d="M13.4 13.2V8.4l1.6-.5"/><circle cx="12.4" cy="13.2" r="1.1"/>',
   music: '<path d="M6 12V3.5l7-1.5v8.5"/><circle cx="4.3" cy="12" r="1.7"/><circle cx="11.3" cy="10.5" r="1.7"/>',
   headphones: '<path d="M3 9V7.2a5 5 0 0 1 10 0V9"/><rect x="1.5" y="8.5" width="3.4" height="5" rx="1.5"/><rect x="11.1" y="8.5" width="3.4" height="5" rx="1.5"/>',
   person: '<circle cx="8" cy="5.2" r="2.6"/><path d="M3.4 13.2a4.6 4.6 0 0 1 9.2 0"/>',

@@ -79,6 +79,7 @@ import {
 } from './live-room.js';
 import { similarFor } from './similar.js';
 import { searchLiveSources } from './live-search.js';
+import { LRCLIB_HEADERS, bestMatch, cleanTitle, currentLine, getUrl, lyricsFor, retryDelay, searchUrl } from './lyrics.js';
 import {
   channelFamily, channelKey, channelName, channelFromInput, gameForName, gameForTile, gameLink,
   gamesOnNow, mergeGames, resolveGameSources, sameGame, sourceIdentity, sourcesForChannel,
@@ -3510,6 +3511,7 @@ function openXRay(id) {
   const tile = tileById(id);
   if (!tile || !xrayAvailable(parseSource(tile.input))) return;
   if (deskOn) setDesk(false);
+  closeLyrics();
   xr.id = id;
   xr.people = [];
   clearInterval(xr.timer);
@@ -7400,6 +7402,7 @@ function seekMusic(value) {
 }
 
 function closeMusic() {
+  closeLyrics();
   clearInterval(musicTimer);
   musicTimer = null;
   musicPlayer?.destroy();
@@ -7581,7 +7584,188 @@ function musicControls({ compact = false } = {}) {
   open?.classList.add('music-now-open');
   const close = compact ? null : iconButton('close', 'Close music player', closeMusic);
   close?.classList.add('music-now-close');
-  return el('span', { class: 'music-now-controls' }, prev, play, next, volumeWrap, open, close);
+  // Lyrics: shown once LRCLIB has words for the song playing (lyricsButtonSync).
+  const lyrics = iconButton('lyrics', 'Lyrics', toggleLyrics);
+  lyrics.classList.add('music-now-lyrics');
+  lyrics.hidden = !lyr.data || lyr.data.kind === 'instrumental';
+  return el('span', { class: 'music-now-controls' }, prev, play, next, volumeWrap, lyrics, open, close);
+}
+
+/* Lyrics (hand-off notes: notes/plans/lyrics.md). The words for the song playing, from LRCLIB:
+   asked once per song as it starts (one request, a search only if that finds nothing), kept for
+   the visit. The Lyrics button shows once there are words. Laptop: the right-hand column (X-Ray's
+   slot, never over a stream); phone: a sheet. Timed lyrics follow the song (current line white),
+   a tap jumps there, scrolling by hand pauses following for 5 seconds. A video longer or shorter
+   than the song by over 3 s (intro, skit) gets the words without timing. */
+var lyr = { key: '', data: null, asking: '', open: false, at: -2, heldUntil: 0, timer: null, waitUntil: 0 }; // eslint-disable-line no-var
+const lyricsCache = new Map();
+
+function lyricsSong() {
+  const track = musicCurrentTrack();
+  if (!musicState) return null;
+  const artist = musicState.artist || '';
+  const title = cleanTitle(track?.title || musicState.trackTitle || '', artist);
+  if (!title || !artist) return null;
+  const length = Number(musicPlayer?.info?.()?.length) || 0;
+  return { title, artist, album: (musicState.albumName || '').replace(new RegExp(`^${artist.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*[·:-]\\s*`, 'i'), ''), length, key: `${artist}|${title}` };
+}
+
+async function askLrclib(url) {
+  if (Date.now() < lyr.waitUntil) await new Promise((done) => setTimeout(done, lyr.waitUntil - Date.now()));
+  const answer = await fetch(url, { headers: LRCLIB_HEADERS });
+  if (answer.status === 429 || answer.status === 503) {
+    // LRCLIB asks us to wait; say so and try once more after that.
+    lyr.waitUntil = Date.now() + retryDelay(answer.headers.get('Retry-After'));
+    paintLyricsNote('Lyrics in a moment…');
+    await new Promise((done) => setTimeout(done, lyr.waitUntil - Date.now()));
+    const again = await fetch(url, { headers: LRCLIB_HEADERS });
+    return again.ok ? again.json() : null;
+  }
+  return answer.ok ? answer.json() : null;
+}
+
+async function findLyrics(song) {
+  if (lyricsCache.has(song.key)) return lyricsCache.get(song.key);
+  let record = await askLrclib(getUrl(song)).catch(() => null);
+  if (!record || record.statusCode) record = bestMatch(await askLrclib(searchUrl(song)).catch(() => null), song);
+  lyricsCache.set(song.key, record || null);
+  return record || null;
+}
+
+/** Called whenever the player repaints: asks for a new song's words, and moves the view along. */
+function lyricsForSong() {
+  const song = lyricsSong();
+  if (!song) { if (lyr.key) { lyr.key = ''; lyr.data = null; lyricsButtonSync(); } return; }
+  if (song.key !== lyr.key) {
+    lyr.key = song.key;
+    lyr.data = null;
+    lyr.at = -2;
+    lyricsButtonSync();
+    if (lyr.open) drawLyrics();
+  }
+  // Wait for the player to know the song's length (an exact match needs it), at most a few seconds.
+  if (!lyr.data && lyr.asking !== song.key && (song.length || !lyr.lengthWait || Date.now() > lyr.lengthWait)) {
+    if (!song.length && !lyr.lengthWait) { lyr.lengthWait = Date.now() + 5000; return; }
+    lyr.lengthWait = 0;
+    lyr.asking = song.key;
+    findLyrics(song).then((record) => {
+      if (lyr.key !== song.key) return;
+      lyr.data = lyricsFor(record, { length: Number(musicPlayer?.info?.()?.length) || song.length });
+      lyr.record = record;
+      lyricsButtonSync();
+      if (lyr.open) drawLyrics();
+    });
+  }
+  if (lyr.open) followLyrics();
+}
+
+function lyricsButtonSync() {
+  const has = Boolean(lyr.data && lyr.data.kind !== 'instrumental');
+  for (const button of document.querySelectorAll('.music-now-lyrics')) {
+    button.hidden = !has;
+    button.classList.toggle('is-on', has && lyr.open);
+    button.setAttribute('aria-pressed', String(has && lyr.open));
+  }
+}
+
+function lyricsHolder() {
+  if (!onPhoneScreen()) return $('lyrics');
+  let box = document.getElementById('lyrics-box');
+  if (!box) {
+    box = el('dialog', { id: 'lyrics-box', class: 'dialog tidy-box xray-box lyrics-box', aria: { label: 'Lyrics' } });
+    box.addEventListener('click', (event) => { if (event.target === box) box.close(); });
+    box.addEventListener('close', () => closeLyrics());
+    document.body.append(box);
+  }
+  return box;
+}
+
+function toggleLyrics() {
+  if (lyr.open) { closeLyrics(); return; }
+  if (!lyr.data) return;
+  if (xr.id) closeXRay();
+  lyr.open = true;
+  const holder = lyricsHolder();
+  if (onPhoneScreen()) { if (!holder.open) openDialog(holder); } else {
+    holder.hidden = false;
+    $('gamebar').hidden = true;
+    $('roombar').hidden = true;
+  }
+  drawLyrics();
+  lyricsButtonSync();
+  // The words keep up with the song between the player's own repaints.
+  clearInterval(lyr.timer);
+  lyr.timer = setInterval(() => { if (lyr.open) followLyrics(); }, 250);
+}
+
+function closeLyrics() {
+  if (!lyr.open) return;
+  lyr.open = false;
+  clearInterval(lyr.timer);
+  const aside = $('lyrics');
+  if (aside) { aside.hidden = true; aside.replaceChildren(); }
+  const box = document.getElementById('lyrics-box');
+  if (box?.open) box.close();
+  $('gamebar').hidden = !(isGameOn() && !onPhoneScreen());
+  lyricsButtonSync();
+}
+
+function paintLyricsNote(text) {
+  const note = lyricsHolder()?.querySelector('.ly-note');
+  if (note) note.textContent = text;
+}
+
+function drawLyrics() {
+  const holder = lyricsHolder();
+  const song = lyricsSong();
+  const head = el('div', { class: 'xr-head' },
+    el('span', { class: 'xr-title', textContent: 'Lyrics' }),
+    iconButton('close', 'Close lyrics', closeLyrics));
+  const top = el('div', { class: 'ly-song' },
+    el('b', { textContent: song?.title || 'Music' }),
+    el('small', { textContent: song?.artist || '' }));
+  const data = lyr.data;
+  let words;
+  if (!data) words = el('p', { class: 'ly-note', textContent: 'Finding the lyrics…' });
+  else if (data.kind === 'instrumental') words = el('p', { class: 'ly-note', textContent: 'Instrumental' });
+  else if (data.kind === 'plain') words = el('div', { class: 'ly-plain' }, ...data.text.split(/\n{2,}/).map((verse) => el('p', { textContent: verse })));
+  else {
+    words = el('ol', { class: 'ly-lines' }, ...data.lines.map((line, index) => el('li', {},
+      el('button', { type: 'button', class: `ly-line${line.text ? '' : ' is-gap'}`, on: { click: () => { seekMusic(Math.max(0, line.at - 0.05)); lyr.heldUntil = 0; lyr.at = -2; followLyrics(); } } },
+        line.text || '♪'))));
+  }
+  const body = el('div', { class: 'xr-body ly-body' }, top, words, el('p', { class: 'ly-credit', textContent: data?.kind === 'plain' && lyr.record?.syncedLyrics ? 'Lyrics from LRCLIB · shown without timing: this video is longer or shorter than the song.' : 'Lyrics from LRCLIB' }));
+  // Scrolling by hand pauses following for 5 seconds.
+  body.addEventListener('wheel', () => { lyr.heldUntil = Date.now() + 5000; }, { passive: true });
+  body.addEventListener('touchmove', () => { lyr.heldUntil = Date.now() + 5000; }, { passive: true });
+  // The phone sheet covers the screen, so the player's controls come with it.
+  const controls = onPhoneScreen() ? el('div', { class: 'ly-controls' }, musicControls({ compact: true })) : null;
+  holder.replaceChildren(...[head, controls, body].filter(Boolean));
+  paintMusic();
+  lyr.at = -2;
+  followLyrics();
+}
+
+function followLyrics() {
+  if (lyr.data?.kind !== 'synced') return;
+  const holder = lyricsHolder();
+  const list = holder?.querySelector('.ly-lines');
+  if (!list) return;
+  const at = Number(musicPlayer?.info?.()?.at) || 0;
+  const index = currentLine(lyr.data.lines, at);
+  if (index === lyr.at) return;
+  lyr.at = index;
+  const items = list.children;
+  for (let i = 0; i < items.length; i += 1) {
+    const button = items[i].firstChild;
+    button.classList.toggle('is-now', i === index);
+    button.classList.toggle('is-past', i < index);
+  }
+  if (Date.now() < lyr.heldUntil || index < 0) return;
+  // Instant, no animation: the current line sits about a third of the way down.
+  const body = holder.querySelector('.ly-body');
+  const line = items[index];
+  if (body && line) body.scrollTop = Math.max(0, line.offsetTop - body.clientHeight / 3);
 }
 
 function musicNowBar() {
@@ -7683,6 +7867,7 @@ function paintMusic() {
   button?.classList.toggle('is-playing', playing);
   button?.classList.toggle('has-music', Boolean(state));
   $('music-dock')?.classList.toggle('has-video', Boolean(musicPlayer?.el));
+  lyricsForSong();
 }
 
 const musicTitleAsks = new Map();
