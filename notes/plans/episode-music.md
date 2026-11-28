@@ -1,4 +1,4 @@
-# Music in this episode (series X-Ray) — plan (owner said "go" Nov 28; building)
+# Music in this episode (series X-Ray) — plan — DONE, live Nov 28
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). 
@@ -50,7 +50,7 @@ order, each with what's happening in the scene ("Sam arrives in London", "Ending
 - [x] 1. src/episode-music.js: Tunefind addresses (via jina), parse episode list and songs. Tests.
 - [x] 2. The section in series X-Ray (laptop + phone), cached per episode.
 - [x] 3. Play: MusicBrainz link on tap, play like a trailer.
-- [ ] 4. Check at 1280 + 390 locally, push, verify live, notes, plan DONE.
+- [x] 4. Check at 1280 + 390 locally, push, verify live, notes, plan DONE.
 
 ## Gotchas found while building
 - The season page lists each episode's song count ("E3 | The Coming Night 0 Tracks"): episodes with 0
@@ -66,3 +66,10 @@ order, each with what's happening in the scene ("Sam arrives in London", "Ending
 - The section fills in after X-Ray draws (placeholder section, hidden until songs arrive), so X-Ray never waits.
 - The YouTube search read is slow on the cloud test machine (10+ s); the row says "Finding the song…" meanwhile.
 - Fixtures: Tunefind's long tracking links shortened to keep them small.
+
+## Verified live (multigrid.club, Nov 28, 1280 + 390)
+- Black Doves S1 E1 (atlantic.bz/watch/225385/1/1) → X-Ray: Music in this episode after Episodes with
+  "Lonely This Christmas · Mud · Sam arrives in London." and "Bang Bang · Nancy Sinatra · Ending scene";
+  Play → Mud's official video (NJ6kJ7GWtv0) in its own tile with the sound, Black Doves muted (laptop) /
+  in the sheet (phone). S1 E3 (0 songs on Tunefind): no section, one read only. No page errors.
+- Not seen here: real YouTube playback (won't play on the cloud test machine).
