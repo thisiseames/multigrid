@@ -4801,3 +4801,17 @@ body.is-phone .ly-line { font-size: 21px; }
 body.is-phone .ly-line.is-now { font-size: 24px; }
 .ly-controls { flex: none; display: flex; justify-content: center; padding: 6px 12px; border-bottom: 1px solid var(--border); }
 .ly-controls .music-now-lyrics { display: none; }
+
+/* Music X-Ray: Lyrics / About tabs in the lyrics column; credits as a two-column list. */
+.ly-head { padding-left: 12px; }
+.ly-tabs { display: flex; gap: 18px; padding: 0; border: 0; }
+.ab-body { gap: 20px; }
+.ab-credits { display: grid; grid-template-columns: 104px 1fr; gap: 8px 12px; margin: 0; }
+.ab-credits dt { font-size: 12px; font-weight: 600; color: var(--text-2); }
+.ab-credits dd { margin: 0; font-size: 13.5px; line-height: 1.4; color: #f5f5f7; }
+.ab-song[disabled] { cursor: default; }
+.ab-album { display: flex; gap: 12px; align-items: center; }
+.ab-album img { flex: none; width: 64px; height: 64px; border-radius: 8px; object-fit: cover; background: #1c1c1f; }
+.ab-album > div { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.ab-album b { font-size: 15px; font-weight: 700; color: #f5f5f7; }
+.ab-album small { font-size: 12.5px; color: var(--text-2); }

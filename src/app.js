@@ -80,6 +80,7 @@ import {
 import { similarFor } from './similar.js';
 import { searchLiveSources } from './live-search.js';
 import { LRCLIB_HEADERS, bestMatch, cleanTitle, currentLine, getUrl, lyricsFor, retryDelay, searchUrl } from './lyrics.js';
+import { MB_GAP, albumYear, creditsOf, isAlbumSummary, linksUrl, mbPage, playableOf, rankRecordings, recordingUrl, sampledByOf, samplesOf, searchUrl as mbSearchUrl, workIdOf, workUrl } from './song-xray.js';
 import {
   channelFamily, channelKey, channelName, channelFromInput, gameForName, gameForTile, gameLink,
   gamesOnNow, mergeGames, resolveGameSources, sameGame, sourceIdentity, sourcesForChannel,
@@ -4458,8 +4459,7 @@ function playExtra(clip) {
   hook();
 }
 
-function playExtraInSheet(clip) {
-  const holder = xrayHolder();
+function playExtraInSheet(clip, holder = xrayHolder()) {
   holder.querySelector('.xr-player')?.dispatchEvent(new Event('replay-done'));
   const mutes = Object.fromEntries(ws.tiles.filter(isStream).map((tile) => [tile.id, Boolean(tile.muted)]));
   for (const tile of muteableTiles()) if (!tile.muted) { tile.muted = true; grid.viewFor(tile.id)?.setMuted(true); }
@@ -7585,9 +7585,9 @@ function musicControls({ compact = false } = {}) {
   const close = compact ? null : iconButton('close', 'Close music player', closeMusic);
   close?.classList.add('music-now-close');
   // Lyrics: shown once LRCLIB has words for the song playing (lyricsButtonSync).
-  const lyrics = iconButton('lyrics', 'Lyrics', toggleLyrics);
+  const lyrics = iconButton('lyrics', 'Lyrics and credits', toggleLyrics);
   lyrics.classList.add('music-now-lyrics');
-  lyrics.hidden = !lyr.data || lyr.data.kind === 'instrumental';
+  lyrics.hidden = !lyr.key;
   return el('span', { class: 'music-now-controls' }, prev, play, next, volumeWrap, lyrics, open, close);
 }
 
@@ -7660,7 +7660,8 @@ function lyricsForSong() {
 }
 
 function lyricsButtonSync() {
-  const has = Boolean(lyr.data && lyr.data.kind !== 'instrumental');
+  // Lyrics when LRCLIB has words; About (credits, samples) can be asked for any song.
+  const has = Boolean(lyr.key);
   for (const button of document.querySelectorAll('.music-now-lyrics')) {
     button.hidden = !has;
     button.classList.toggle('is-on', has && lyr.open);
@@ -7682,9 +7683,11 @@ function lyricsHolder() {
 
 function toggleLyrics() {
   if (lyr.open) { closeLyrics(); return; }
-  if (!lyr.data) return;
+  if (!lyr.key) return;
   if (xr.id) closeXRay();
   lyr.open = true;
+  // Lyrics first when there are words; otherwise About (credits and samples).
+  lyr.tab = lyr.data && lyr.data.kind !== 'instrumental' ? 'lyrics' : lyr.data ? 'about' : 'lyrics';
   const holder = lyricsHolder();
   if (onPhoneScreen()) { if (!holder.open) openDialog(holder); } else {
     holder.hidden = false;
@@ -7718,9 +7721,11 @@ function paintLyricsNote(text) {
 function drawLyrics() {
   const holder = lyricsHolder();
   const song = lyricsSong();
-  const head = el('div', { class: 'xr-head' },
-    el('span', { class: 'xr-title', textContent: 'Lyrics' }),
+  const tab = (key, label) => el('button', { type: 'button', role: 'tab', class: `matches-tab${lyr.tab === key ? ' is-on' : ''}`, aria: { selected: String(lyr.tab === key) }, textContent: label, on: { click: () => { lyr.tab = key; drawLyrics(); } } });
+  const head = el('div', { class: 'xr-head ly-head' },
+    el('div', { class: 'addp-pills ly-tabs', role: 'tablist' }, tab('lyrics', 'Lyrics'), tab('about', 'About')),
     iconButton('close', 'Close lyrics', closeLyrics));
+  if (lyr.tab === 'about') { drawSongAbout(holder, head, song); return; }
   const top = el('div', { class: 'ly-song' },
     el('b', { textContent: song?.title || 'Music' }),
     el('small', { textContent: song?.artist || '' }));
@@ -7744,6 +7749,124 @@ function drawLyrics() {
   paintMusic();
   lyr.at = -2;
   followLyrics();
+}
+
+/* Music X-Ray: the About tab (hand-off notes: notes/plans/music-xray.md). Credits, writers, samples
+   and what sampled it from MusicBrainz, the album's story from Wikipedia. Asked only when About is
+   opened, one request at a time at least 1.1 s apart (MusicBrainz allows about one a second), kept
+   for the visit. */
+let mbLast = 0;
+async function askMB(url) {
+  for (let attempt = 0; attempt < 4; attempt += 1) {
+    const wait = mbLast + MB_GAP - Date.now();
+    if (wait > 0) await new Promise((done) => setTimeout(done, wait));
+    mbLast = Date.now();
+    const answer = await fetch(url).catch(() => null);
+    if (answer?.ok) return answer.json();
+    // 503 = over the rate: wait a little longer and try again.
+    if (answer && answer.status !== 503) return null;
+    paintAboutNote('More in a moment…');
+    await new Promise((done) => setTimeout(done, 2000 * (attempt + 1)));
+  }
+  return null;
+}
+function paintAboutNote(text) {
+  const note = lyricsHolder()?.querySelector('.ab-note');
+  if (note) note.textContent = text;
+}
+// Names in the MUSIC folder are in capitals ("KANYE WEST · GRADUATION"); Wikipedia's pages aren't.
+const capsToTitle = (text) => (text && text === text.toUpperCase() ? text.toLowerCase().replace(/(^|[\s(\-/"'])(\p{L})/gu, (all, gap, letter) => gap + letter.toUpperCase()) : text);
+const songAbouts = new Map();
+
+function songAbout(song) {
+  if (songAbouts.has(song.key)) return songAbouts.get(song.key);
+  const job = (async () => {
+    const ranked = rankRecordings(await askMB(mbSearchUrl(song)), { title: song.title, album: song.album, length: song.length });
+    let rec = null;
+    for (const candidate of ranked.slice(0, 2)) {
+      rec = await askMB(recordingUrl(candidate.id));
+      if (rec && creditsOf(rec).length) break;
+    }
+    if (!rec) return { found: false };
+    const workId = workIdOf(rec);
+    const work = workId ? await askMB(workUrl(workId)) : null;
+    const mine = musicLibrary().map((group) => group.channel?.name || '').filter(Boolean);
+    const samples = samplesOf(rec).slice(0, 4);
+    const sampledBy = sampledByOf(rec, mine);
+    // A playable link (and the year) for each sample, one lookup each.
+    for (const item of [...samples, ...sampledBy.mine]) {
+      const links = await askMB(linksUrl(item.id));
+      item.play = playableOf(links);
+      item.year = Number(String(links?.['first-release-date'] || '').slice(0, 4)) || item.year;
+    }
+    // The album's story, when Wikipedia's page really is the album.
+    let story = null;
+    const album = capsToTitle(song.album);
+    const artist = capsToTitle(song.artist);
+    for (const page of album ? [`${album} (${artist} album)`, `${album} (album)`, album] : []) {
+      const summary = await wikiJson(wikiSummaryUrl(page));
+      if (summary && isAlbumSummary(summary)) { story = summary; break; }
+    }
+    return { found: true, id: rec.id, credits: creditsOf(rec, work), samples, sampledBy, year: albumYear(rec, song.album), story };
+  })().catch(() => ({ found: false }));
+  songAbouts.set(song.key, job);
+  job.then((about) => { if (!about?.found) songAbouts.delete(song.key); });
+  return job;
+}
+
+/** A sample plays like an X-Ray trailer; the album pauses where it is. */
+function playSample(item) {
+  if (!item.play) return;
+  musicPause();
+  const clip = { id: item.play, title: `${item.title} · ${item.artist}` };
+  if (onPhoneScreen()) playExtraInSheet(clip, lyricsHolder());
+  else playExtra(clip);
+}
+
+function sampleRow(item) {
+  return el('li', {}, el('button', { type: 'button', class: 'xr-clip ab-song', disabled: !item.play, on: { click: () => playSample(item) } },
+    el('span', { class: 'xr-clip-art' }, item.play ? el('img', { src: `https://i.ytimg.com/vi/${item.play}/hqdefault.jpg`, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.remove(); } } }) : null, item.play ? el('span', { class: 'xr-clip-play' }, icon('play', 14)) : null),
+    el('span', { class: 'xr-clip-text' }, el('b', { textContent: item.title }), el('small', { textContent: [item.artist, item.year || ''].filter(Boolean).join(' · ') }))));
+}
+
+async function drawSongAbout(holder, head, song) {
+  const controls = onPhoneScreen() ? el('div', { class: 'ly-controls' }, musicControls({ compact: true })) : null;
+  const top = el('div', { class: 'ly-song' }, el('b', { textContent: song?.title || 'Music' }), el('small', { textContent: song?.artist || '' }));
+  const body = el('div', { class: 'xr-body ly-body ab-body' }, top, el('p', { class: 'ab-note ly-note', textContent: 'Finding the credits…' }));
+  holder.replaceChildren(...[head, controls, body].filter(Boolean));
+  paintMusic();
+  if (!song) return;
+  const about = await songAbout(song);
+  if (!lyr.open || lyr.tab !== 'about' || lyricsSong()?.key !== song.key) return;
+  const parts = [top];
+  if (!about.found) parts.push(el('p', { class: 'ly-note', textContent: 'Nothing is known about this song yet.' }));
+  else {
+    if (about.credits.length) {
+      parts.push(xrSection('Credits', el('dl', { class: 'ab-credits' }, ...about.credits.flatMap(({ role, names }) => [
+        el('dt', { textContent: role }),
+        el('dd', { textContent: names.slice(0, 8).join(', ') + (names.length > 8 ? `  + ${names.length - 8} more` : '') })]))));
+    }
+    if (about.samples.length) parts.push(xrSection('Samples', el('ul', { class: 'xr-clips' }, ...about.samples.map(sampleRow))));
+    if (about.sampledBy.mine.length || about.sampledBy.others) {
+      parts.push(xrSection('Sampled by',
+        about.sampledBy.mine.length ? el('ul', { class: 'xr-clips' }, ...about.sampledBy.mine.map(sampleRow)) : null,
+        about.sampledBy.others ? el('a', { class: 'xr-more', href: mbPage(about.id), target: '_blank', rel: 'noopener noreferrer', textContent: `+ ${about.sampledBy.others} more on MusicBrainz` }) : null));
+    }
+    if (about.story?.extract) {
+      const sentences = about.story.extract.match(/[^.!?]+[.!?]+(\s|$)/g) || [about.story.extract];
+      let text = '';
+      for (const sentence of sentences) { if (text && text.length + sentence.length > 420) break; text += sentence; }
+      const cover = musicCurrentTrack()?.cover || musicState?.cover || about.story.thumbnail?.source || '';
+      parts.push(xrSection('The album',
+        el('div', { class: 'ab-album' },
+          cover ? el('img', { src: cover, alt: '', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.remove(); } } }) : null,
+          el('div', {}, el('b', { textContent: about.story.title || capsToTitle(song.album) }), el('small', { textContent: [about.year || '', about.story.description || ''].filter(Boolean).join(' · ') }))),
+        el('p', { class: 'xr-text', textContent: text.trim() }),
+        about.story.content_urls?.desktop?.page ? el('a', { class: 'xr-more', href: about.story.content_urls.desktop.page, target: '_blank', rel: 'noopener noreferrer', textContent: 'More on Wikipedia' }) : null));
+    }
+    parts.push(el('p', { class: 'ly-credit', textContent: about.story ? 'Credits from MusicBrainz · album story from Wikipedia' : 'Credits from MusicBrainz' }));
+  }
+  body.replaceChildren(...parts);
 }
 
 function followLyrics() {

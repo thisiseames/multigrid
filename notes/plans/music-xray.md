@@ -67,9 +67,9 @@ For the song playing in the Music player, an **About** view beside Lyrics:
 ## Steps (tick + commit + push each)
 - [x] 1. src/song-xray.js: MusicBrainz search/lookup addresses, pick the recording, parse credits /
        writers / samples / sampled-by / playable links, one-at-a-time queue. Tests + fixtures.
-- [ ] 2. About tab in the Lyrics column (laptop + phone): credits, samples with Play, sampled by,
+- [x] 2. About tab in the Lyrics column (laptop + phone): credits, samples with Play, sampled by,
        album story; dock button shows when lyrics or About exist.
-- [ ] 3. Sample Play: pause the album, play like a trailer, album back after.
+- [x] 3. Sample Play: pause the album, play like a trailer, album back after.
 - [ ] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
@@ -79,5 +79,7 @@ For the song playing in the Music player, an **About** view beside Lyrics:
   first (up to 6) and the rest as "+ N more on MusicBrainz" (a link to the song's MusicBrainz page).
 - The cloud test machine shares its address, so MusicBrainz often answers 503 here; the app must wait
   and retry (owner's home address won't share the limit). Fixtures were fetched 3+ s apart with retries.
+- The dock button now shows for any playing song (About can always be asked); it opens on Lyrics when there are words.
+- Wikipedia answers 429 to this cloud test machine's shared address (as on Nov 23), so the album story couldn't be seen here; the request retries once (wikiJson). Owner check: The album section under Graduation/Late Registration.
 - Samples' year comes from the play-link lookup (relation recordings carry no release date).
 - Search fixture trimmed to the fields used; recording fixtures had release media/packaging dropped.
