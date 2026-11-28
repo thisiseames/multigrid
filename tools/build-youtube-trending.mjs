@@ -71,16 +71,17 @@ async function videosByIds(ids) {
  * category for medium-length videos by view count. Search costs 100 quota units, so it only
  * runs when the chart cannot fill the tab.
  */
-async function searchRows(category) {
+async function searchRows(category, duration = 'medium') {
   const url = new URL(SEARCH_ENDPOINT);
   url.searchParams.set('part', 'id');
   url.searchParams.set('type', 'video');
   url.searchParams.set('q', SEARCH_QUERY[category.id] || category.name);
   if (category.api) url.searchParams.set('videoCategoryId', category.api);
-  url.searchParams.set('videoDuration', 'medium');
+  url.searchParams.set('videoDuration', duration);
   url.searchParams.set('order', 'viewCount');
   url.searchParams.set('publishedAfter', new Date(now - 14 * 86400000).toISOString());
   url.searchParams.set('regionCode', 'US');
+  url.searchParams.set('relevanceLanguage', 'en');
   url.searchParams.set('maxResults', '25');
   url.searchParams.set('key', KEY);
   const answer = await readJSON(url);
@@ -101,6 +102,14 @@ for (const category of YOUTUBE_CATEGORIES) {
       entries = mergeRows(entries, await searchRows(category), 12);
     } catch (error) {
       console.warn(`${category.name} search: ${error.message}`);
+    }
+  }
+  // Movies and Shows are mostly full-length, so their medium search can be empty.
+  if (entries.length < 12) {
+    try {
+      entries = mergeRows(entries, await searchRows(category, 'long'), 12);
+    } catch (error) {
+      console.warn(`${category.name} long search: ${error.message}`);
     }
   }
   if (!entries.length) {
