@@ -6,8 +6,9 @@ only extra cost is the same data it was using in the tile. No polling is added. 
 no meter; only internet data.
 
 ## 2. My defaults
-1. **Listen (audio only)** lives in the tile's ••• menu, not in the already-crowded tile strip. It is
-   laptop/tablet only; the phone keeps its current players and Sound sheet.
+1. **Listen (audio only)** is a headphones button in the desktop tile strip, beside mute — not in
+   the desktop ••• menu (that menu stays phone-only). It is laptop/tablet only; the phone keeps
+   its current players and Sound sheet.
 2. It reuses the existing **music dock** bar and its existing 64 × 36 video window. No new bar, no
    extra height, no new section.
 3. The tile is removed from the wall, leaving its empty slot. The source stays in the dock across a
@@ -103,4 +104,4 @@ the wall's normal add/replace flow, and the phone.
 - [x] 1440 checks for YouTube/Twitch/HLS/reload and Back to video; unsupported/phone checked; 390 unchanged; full tests; notes/history; deploy and verify live. Local-file and full-wall paths share the same guarded code but were not separately filmed.
 
 ## Status
-DONE, live Nov 28, with Nov 28 follow-ups. Listen moves supported video tiles into the music-dock slot; the laptop stream menu is now a labelled 3-column grid with Listen second; The desktop tile strip had hidden the ••• button (`display:none`), so the menu was unreachable; it is now visible on hover. YouTube videos, Twitch, Kick, HLS, Series/website iframes, Back to video and reload were checked; YouTube channel rooms, PiP/room/phone remain excluded. 573 tests.
+DONE, live Nov 28, with Nov 28 follow-ups. Listen moves supported video tiles into the music-dock slot; the laptop stream menu is now a labelled 3-column grid with Listen second; The desktop ••• menu was the wrong control; it stays hidden on desktop, and Listen is now a headphones button in the tile strip beside mute. YouTube videos, Twitch, Kick, HLS, Series/website iframes, Back to video and reload were checked; YouTube channel rooms, PiP/room/phone remain excluded. 573 tests.

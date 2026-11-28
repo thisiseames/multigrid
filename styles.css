@@ -2543,7 +2543,7 @@ body.remote-open { overflow: hidden; }
 
 /* ---------- Phone: tab bar, top bar and sheets ---------- */
 .phone-only, .tabbar, .sheet-frame, .sheet-scrim, .phone-bar { display: none; }
-.strip-actions .strip-more { display: inline-flex; }
+.strip-actions .strip-more { display: none; }
 
 @media (max-width: 640px), (hover: none) and (max-height: 500px) {
   :root { --tabbar: 56px; --phonebar-h: 52px; --tabbar-safe: max(env(safe-area-inset-bottom) - 12px, 0px); }

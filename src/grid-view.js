@@ -477,6 +477,9 @@ class TileView {
     const isRoom = this.source.kind === 'youtubechannel';
     this.muteButton = iconButton('muted', 'Unmute', () => handlers.onToggleMute(this.id));
     this.muteButton.classList.add('strip-mute');
+    this.listenButton = handlers.onListen && handlers.canListen?.(this.id)
+      ? iconButton('headphones', 'Listen (audio only)', () => handlers.onListen(this.id)) : null;
+    this.listenButton?.classList.add('strip-listen');
     this.fullButton = iconButton('expand', 'Fullscreen', () => this.toggleFullscreen());
     this.fullButton.classList.add('strip-full');
     this.starButton = this.source.ok && !isNote ? iconButton('star', 'Add to favorites', () => handlers.onEditFavorite(this.id, this.starButton)) : null;
@@ -514,6 +517,7 @@ class TileView {
       this.cinemaButton,
       this.cropButton,
       this.muteButton,
+      this.listenButton,
       this.fullButton,
       iconButton('reload', 'Reload this stream', () => this.reload()),
       this.popButton,

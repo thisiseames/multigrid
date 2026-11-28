@@ -288,6 +288,8 @@ const grid = new GridView($('grid'), $('stage'), env, {
     addStream(input, { mode: 'replace', id }, favoriteName(input) || '');
   },
   onCast: (id) => castStream(id),
+  onListen: (id) => sendToAudioDock(id),
+  canListen: (id) => audioDockCan(id),
   // Picture in picture: the small screen becomes the big one.
   onStreamMenu: (id, anchor) => togglePopover(anchor, $('stream-menu'), () => buildStreamMenu(id)),
   onDock: (id) => {
@@ -511,7 +513,6 @@ function buildStreamMenu(id) {
   const feedLabels = view.player?.stripLabels || ['Previous video', 'Next video'];
   const actions = [
     bigButton('crown', tile.primary ? 'Primary' : 'Make primary', then(() => togglePrimary(id)), { on: Boolean(tile.primary) }),
-    audioDockAvailable(tile, view) ? bigButton('sound', 'Listen', then(() => sendToAudioDock(id))) : null,
     view.cinemaButton ? bigButton('film', 'Cinema', then(() => view.toggleCinema()), { on: Boolean(getCinema(tile.input)) }) : null,
     view.cropButton ? bigButton('crop', 'Crop', then(() => view.editCrop())) : null,
     view.starButton ? bigButton(favorite ? 'starFilled' : 'star', favorite ? 'Favorite' : 'Add to favorites', then(() => editFavorite(favoriteInputOf(tile), labelOf(tile), null)), { on: favorite }) : null,
@@ -8466,8 +8467,12 @@ const writeAudioDock = (value) => {
   } catch { /* not remembered */ }
 };
 
-function audioDockAvailable(tile, view = grid.viewFor(tile?.id)) {
-  return Boolean(tile?.input && view?.player?.el) && canListen(view.source, {
+function audioDockCan(id) {
+  const tile = tileById(id);
+  if (!tile?.input) return false;
+  const view = grid.viewFor(id);
+  const source = view?.source || parseSource(tile.input);
+  return canListen(source, {
     phone: onPhoneScreen(),
     room: Boolean(ws.room),
     pip: isPipPreset(ws.presetId),
@@ -8691,7 +8696,7 @@ function muteTilesForAudioDock() {
 function sendToAudioDock(id) {
   const tile = tileById(id);
   const view = grid.viewFor(id);
-  if (!audioDockAvailable(tile, view)) return false;
+  if (!audioDockCan(id)) return false;
   const info = view.player?.info?.() || {};
   const page = view.page || (tile.page?.for === tile.input ? tile.page.href : '');
   const input = page || tile.input;
