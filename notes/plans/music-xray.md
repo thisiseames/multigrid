@@ -1,4 +1,4 @@
-# Music X-Ray: credits, samples and the album — plan (owner said "go" Nov 28; building)
+# Music X-Ray: credits, samples and the album — plan — DONE, live Nov 28
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). 
@@ -70,7 +70,7 @@ For the song playing in the Music player, an **About** view beside Lyrics:
 - [x] 2. About tab in the Lyrics column (laptop + phone): credits, samples with Play, sampled by,
        album story; dock button shows when lyrics or About exist.
 - [x] 3. Sample Play: pause the album, play like a trailer, album back after.
-- [ ] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
+- [x] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
 - **Changed from default 5 (tell the owner):** MusicBrainz's "sampled by" lists are mostly bootlegs and
@@ -83,3 +83,11 @@ For the song playing in the Music player, an **About** view beside Lyrics:
 - Wikipedia answers 429 to this cloud test machine's shared address (as on Nov 23), so the album story couldn't be seen here; the request retries once (wikiJson). Owner check: The album section under Graduation/Late Registration.
 - Samples' year comes from the play-link lookup (relation recordings carry no release date).
 - Search fixture trimmed to the fields used; recording fixtures had release media/packaging dropped.
+
+## Verified live (multigrid.club, Nov 28, 1280 + 390)
+- Graduation → Stronger → Lyrics / About tabs; About: Producers Mike Dean, Ye; Writers incl. Daft Punk
+  and Edwin Birdsong; Mixing, Engineering, Recording, Programming (Timbaland), Arrangement,
+  Instruments; Samples: Harder, Better, Faster, Stronger · Daft Punk · 2001 with Play → album paused,
+  Daft Punk's official video in a tile (laptop) / in the sheet (phone). No page errors.
+- Not seen here: the album story (Wikipedia 429s this machine) and Sampled by on a song where one of
+  the owner's Music artists sampled it (logic + unit tests with Daft Punk's real answer).
