@@ -64,7 +64,7 @@ Film X-Ray gets what series X-Ray already has:
 
 ## Steps (tick + commit + push each)
 - [x] 1. Music in this film: Tunefind film pages (src/episode-music.js grows a film path) + section.
-- [ ] 2. Film extras: YouTube search via r.jina.ai with the rules above, merged with the trailer.
+- [x] 2. Film extras: YouTube search via r.jina.ai with the rules above, merged with the trailer.
 - [ ] 3. More like this for films: job (build-similar.mjs films section, guide.yml) + Wikidata
        director/actor rows; section in film X-Ray.
 - [ ] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
@@ -75,4 +75,5 @@ Film X-Ray gets what series X-Ray already has:
   en.wikipedia.org through Node (ctx.route + fetch with a User-Agent): scratchpad filmx.mjs pattern.
   Owner's own address is not rate-limited the same way. Not changed: film X-Ray still needs Wikidata.
 - Tunefind artist link texts can carry a trailing comma ("Judy Loman,"); stripped.
+- Film extras: a search page lists the same video under its chapter names too ("Abu Dhabi", "Intro"); a video counts if any of its labels names the film. Transcript snippets also appear as link text (long, lowercase start): skipped. A mix of 2 featurettes + 2 interviews. YouTube's results vary between reads (the Warner Bros featurettes were in one read and not the next).
 - Challengers: challengers-2024 is a 404, challengers-2023 has 37 songs (the year-before fallback works).

@@ -82,6 +82,7 @@ import { searchLiveSources } from './live-search.js';
 import { LRCLIB_HEADERS, bestMatch, cleanTitle, currentLine, getUrl, lyricsFor, retryDelay, searchUrl } from './lyrics.js';
 import { airText, episodeLink, episodesUrl, imdbByTmdbTvQuery, lookupImdbUrl, markOf, parseEpisodes, parseImdb, showByIdUrl } from './episode-list.js';
 import { episodeUrl as tunefindEpisodeUrl, filmSlugs, filmUrl as tunefindFilmUrl, isMissing as tunefindMissing, parseEpisodeSongs, parseSeason as parseTunefindSeason, pickSearchVideo, seasonUrl as tunefindSeasonUrl, showSlug, youtubeSearchUrl } from './episode-music.js';
+import { extrasSearchUrl, pickFilmExtras } from './film-extras.js';
 import { MB_GAP, albumYear, creditsOf, isAlbumSummary, linksUrl, mbPage, playableOf, rankRecordings, recordingUrl, sampledByOf, samplesOf, searchUrl as mbSearchUrl, workIdOf, workUrl } from './song-xray.js';
 import {
   channelFamily, channelKey, channelName, channelFromInput, gameForName, gameForTile, gameLink,
@@ -4481,8 +4482,8 @@ function extrasSection(tile, clips, trailer = null, { skipRecap = false } = {}) 
   }
   if (!list.length) return null;
   // Recap first, then the rest by kind. Headings make the list readable instead of one mixed strip.
-  const order = ['Recap', 'Trailer', 'Promo', 'Interview'];
-  const labels = { Recap: 'Season recap', Trailer: 'Trailers', Promo: 'Promos', Interview: 'Interviews', Other: 'More' };
+  const order = ['Recap', 'Trailer', 'Featurette', 'Promo', 'Interview'];
+  const labels = { Recap: 'Season recap', Trailer: 'Trailers', Featurette: 'Behind the scenes', Promo: 'Promos', Interview: 'Interviews', Other: 'More' };
   const groups = new Map();
   for (const clip of list) {
     const kind = order.includes(clip.kind) ? clip.kind : 'Other';
@@ -4496,6 +4497,16 @@ function extrasSection(tile, clips, trailer = null, { skipRecap = false } = {}) 
       note: clip.note || [clip.channel, clipLength(clip.seconds)].filter(Boolean).join(' · '),
     })))));
   return xrSection('Extras', ...sections);
+}
+
+const filmExtraLists = new Map();
+/** Behind the scenes and cast interviews for any film, from one YouTube search read via r.jina.ai. */
+function filmExtras(film) {
+  const key = `${film.name}|${film.year}`;
+  if (!filmExtraLists.has(key)) {
+    filmExtraLists.set(key, fetch(extrasSearchUrl(film)).then((answer) => (answer.ok ? answer.text() : '')).then((text) => pickFilmExtras(text, film)).catch(() => []));
+  }
+  return filmExtraLists.get(key);
 }
 
 /** A film: poster, year, runtime, director, the story, scores, the trailer and the cast. */
@@ -4525,8 +4536,18 @@ async function xrayFilm(tile, name, ref, listing) {
     parts.push(xrSection('The story', el('p', { class: 'xr-text', textContent: story.trim() }),
       film.wiki ? el('a', { class: 'xr-more', href: `https://en.wikipedia.org/wiki/${film.wiki}`, target: '_blank', rel: 'noopener noreferrer', textContent: 'More on Wikipedia' }) : null));
   }
-  const extras = extrasSection(tile, await extrasFor(film.name), film.trailer ? { id: film.trailer, title: `${film.name}: official trailer`, note: 'Trailer · YouTube' } : null);
-  if (extras) parts.push(extras);
+  // Extras: the trailer and the job's clips at once; behind the scenes and interviews for any film join
+  // when one YouTube search (via r.jina.ai) answers, so X-Ray never waits for it.
+  const trailer = film.trailer ? { id: film.trailer, title: `${film.name}: official trailer`, note: 'Trailer · YouTube' } : null;
+  const known = await extrasFor(film.name);
+  let extras = extrasSection(tile, known, trailer) || Object.assign(xrSection('Extras'), { hidden: true });
+  parts.push(extras);
+  filmExtras(film).then((more) => {
+    const fresh = more.filter((clip) => !known.some((have) => have.id === clip.id) && clip.id !== trailer?.id);
+    if (!fresh.length || !extras.isConnected) return;
+    const rebuilt = extrasSection(tile, [...known, ...fresh], trailer);
+    if (rebuilt) { extras.replaceWith(rebuilt); extras = rebuilt; }
+  });
   // Music in this film fills in on its own, like Music in this episode.
   parts.push(songsSection('Music in this film', songsForFilm(film.name, film.year)));
   if (cast?.length) parts.push(xrSection('Cast', castList(cast.slice(0, 12))));
