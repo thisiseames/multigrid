@@ -1,5 +1,5 @@
 {
- "updated": 1795891757842,
+ "updated": 1795893316871,
  "games": {
   "401873079": {
    "league": "NFL",
@@ -994,6 +994,12 @@
  "club": {
   "360": [
    {
+    "id": "pdZKSYI4V90",
+    "title": "Are Manchester United set for historic relegation?",
+    "published": 1795892679000,
+    "source": "Sky Sports News"
+   },
+   {
     "id": "x-pIvV2Pd0Q",
     "title": "Man United Is Actually Getting RELEGATED!",
     "published": 1795891770000,
@@ -1061,7 +1067,7 @@
    },
    {
     "id": "nliqiVNY3aQ",
-    "title": "Bees DEMOLISH Man Utd in Pochettino's home debut | Man Utd 0-4 Brentford | Premier League Highlights",
+    "title": "Bees demolish Man Utd in Pochettino's home debut | Man Utd 0-4 Brentford | Premier League Highlights",
     "published": 1795886517000,
     "source": "Sky Sports Premier League"
    },
@@ -1376,12 +1382,6 @@
     "title": "'WE NEED BETTER FROM GYOKERES!' Arsenal 1-1 BVB REACTION",
     "published": 1795562503000,
     "source": "DR Sports"
-   },
-   {
-    "id": "_-uluZO4WZ0",
-    "title": "The January Transfer Targets Tasked With Saving Man United's Season!",
-    "published": 1795546825000,
-    "source": "Stretford Paddock"
    }
   ]
  }
