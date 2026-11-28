@@ -1,4 +1,4 @@
-# Film X-Ray parity: music, extras, More like this — plan (owner said "go" Nov 28; building)
+# Film X-Ray parity: music, extras, More like this — plan — DONE, live Nov 28
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md "Same feature, every place it makes sense").
@@ -67,7 +67,7 @@ Film X-Ray gets what series X-Ray already has:
 - [x] 2. Film extras: YouTube search via r.jina.ai with the rules above, merged with the trailer.
 - [x] 3. More like this for films: job (build-similar.mjs films section, guide.yml) + Wikidata
        director/actor rows; section in film X-Ray.
-- [ ] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
+- [x] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
 - Wikimedia (Wikidata and Wikipedia) answers this cloud test machine's browser with 429, so film X-Ray
@@ -80,3 +80,12 @@ Film X-Ray gets what series X-Ray already has:
 - Fallback rows: "More from <director>" (directorWorksQuery: other films by the same Wikidata director with a TMDB number) and "More with <lead>". Wikidata has no billing order, so the lead is the first cast member named in the film's Wikipedia summary (Dune: Part Two → Timothée Chalamet, not the more famous Charlotte Rampling).
 - Wikimedia images (posters, cast photos) also 429 in this cloud browser, so screenshots here show blank posters; they load on the owner's devices.
 - Challengers: challengers-2024 is a 404, challengers-2023 has 37 songs (the year-before fallback works).
+
+## Verified live (multigrid.club, Nov 28, 1280 + 390)
+- Arrival (atlantic.bz/watch/329865): Extras (trailer + behind the scenes), Music in this film (Max Richter,
+  Jóhann Jóhannsson…), More like this from the job (Blade Runner 2049, Minority Report, Sicario, Dune…).
+- Dune: Part Two (693134): Extras (trailer + interviews), Music in this film (Hans Zimmer with scene lines),
+  More like this from the job (Dune, Sicario, Furiosa, Blade Runner 2049…). Before the job reached it, the
+  fallback showed "More from Denis Villeneuve" and "More with Timothée Chalamet" (checked locally).
+- First job run: 60 of 132 films, 56 with rows; the rest fill in over the next runs (60 a run).
+- Not seen here: posters/photos (Wikimedia images 429 in this browser), real YouTube/Atlantic playback.
