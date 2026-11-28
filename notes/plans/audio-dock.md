@@ -103,4 +103,4 @@ the wall's normal add/replace flow, and the phone.
 - [x] 1440 checks for YouTube/Twitch/HLS/reload and Back to video; unsupported/phone checked; 390 unchanged; full tests; notes/history; deploy and verify live. Local-file and full-wall paths share the same guarded code but were not separately filmed.
 
 ## Status
-DONE, live Nov 28, with a Nov 28 follow-up. Listen moves supported video tiles into the music-dock slot; the laptop stream menu is now a labelled 3-column grid with Listen second; YouTube videos, Twitch, Kick, HLS, Series/website iframes, Back to video and reload were checked; YouTube channel rooms, PiP/room/phone remain excluded. 573 tests.
+DONE, live Nov 28, with Nov 28 follow-ups. Listen moves supported video tiles into the music-dock slot; the laptop stream menu is now a labelled 3-column grid with Listen second; The desktop tile strip had hidden the ••• button (`display:none`), so the menu was unreachable; it is now visible on hover. YouTube videos, Twitch, Kick, HLS, Series/website iframes, Back to video and reload were checked; YouTube channel rooms, PiP/room/phone remain excluded. 573 tests.
