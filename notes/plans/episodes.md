@@ -1,4 +1,4 @@
-# Episodes in X-Ray — plan (owner said "go" Nov 28; building)
+# Episodes in X-Ray — plan — DONE, live Nov 28
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md).
@@ -59,7 +59,7 @@ the same favorite. Phone: the same list in the X-Ray sheet.
 - [x] 2. Show lookup: TMDB → Wikidata IMDb → TVmaze lookup, name search fallback (cached).
 - [x] 3. X-Ray Episodes section (laptop column + phone sheet), replacing This episode / Previously on.
 - [x] 4. Tap to switch (replace with page), phone sheet closes; styles (no periwinkle, outlined chips).
-- [ ] 5. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan marked DONE.
+- [x] 5. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan marked DONE.
 
 ## Gotchas found while building
 - Black Doves = Atlantic (TMDB) 225385, IMDb tt27995113, TVmaze 68407. Earlier test scripts used
@@ -68,3 +68,11 @@ the same favorite. Phone: the same list in the X-Ray sheet.
 - The current episode reads tile.page (kept current by the extension) before the saved place.
 - The list scrolls inside its own 440 px box, opened at the episode on screen, so Cast/Extras aren't pushed far down.
 - Shows Wikidata can't map (no TMDB→IMDb) fall back to X-Ray's name search, as before.
+
+## Verified live (multigrid.club, Nov 28, 1280 + 390)
+- Black Doves (atlantic.bz/watch/225385/1/3) → X-Ray: Episodes after Scores (This episode / Previously on
+  gone); Season 1 selected, E3 Watching, E1–E2 ticked, list opened at E3; Season 2 → E1 → the same tile
+  loads /watch/225385/2/1 (Sky News tile untouched), X-Ray then marks S2 E1 Watching; reload keeps S2 E1.
+  Phone: list in the sheet; tapping closes the sheet and switches the tile. No page errors.
+- Not seen here: Atlantic actually playing (its sources don't load on the cloud test machine) and the
+  "N min in" note (needs the extension's place tracking on the laptop).
