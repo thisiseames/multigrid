@@ -1,7 +1,7 @@
-# Music X-Ray: credits, samples and the album — plan (waiting for the owner's "go")
+# Music X-Ray: credits, samples and the album — plan (owner said "go" Nov 28; building)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
-(push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Nothing is built yet.
+(push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). 
 
 ## What it is
 For the song playing in the Music player, an **About** view beside Lyrics:
@@ -65,7 +65,7 @@ For the song playing in the Music player, an **About** view beside Lyrics:
 - Not testable here: real YouTube playback (stand-in player, as for Lyrics).
 
 ## Steps (tick + commit + push each)
-- [ ] 1. src/song-xray.js: MusicBrainz search/lookup addresses, pick the recording, parse credits /
+- [x] 1. src/song-xray.js: MusicBrainz search/lookup addresses, pick the recording, parse credits /
        writers / samples / sampled-by / playable links, one-at-a-time queue. Tests + fixtures.
 - [ ] 2. About tab in the Lyrics column (laptop + phone): credits, samples with Play, sampled by,
        album story; dock button shows when lyrics or About exist.
@@ -73,4 +73,11 @@ For the song playing in the Music player, an **About** view beside Lyrics:
 - [ ] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
-(add here as they come up)
+- **Changed from default 5 (tell the owner):** MusicBrainz's "sampled by" lists are mostly bootlegs and
+  mashups, alphabetically (Daft Punk's has 18: "Android Porn x T-1000", …, and Kanye's "Stronger").
+  "Newest first, up to 6" would show noise, so Sampled by shows songs by artists in your MUSIC folder
+  first (up to 6) and the rest as "+ N more on MusicBrainz" (a link to the song's MusicBrainz page).
+- The cloud test machine shares its address, so MusicBrainz often answers 503 here; the app must wait
+  and retry (owner's home address won't share the limit). Fixtures were fetched 3+ s apart with retries.
+- Samples' year comes from the play-link lookup (relation recordings carry no release date).
+- Search fixture trimmed to the fields used; recording fixtures had release media/packaging dropped.
