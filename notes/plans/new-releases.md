@@ -1,7 +1,7 @@
-# New from your artists (Music) — plan (waiting for the owner's "go")
+# New from your artists (Music) — plan (owner said "go" Nov 28; building)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
-(push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Nothing is built yet.
+(push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). 
 
 ## What it is
 New albums, EPs and singles from the artists in the MUSIC folder, newest first, each with cover, date,
@@ -57,11 +57,19 @@ three May 15, 2026 albums: ICEMAN, HABIBTI, MAID OF HONOUR; the card stops at $o
 - Not testable here: real YouTube playback.
 
 ## Steps (tick + commit + push each)
-- [ ] 1. src/new-releases.js: MusicBrainz addresses + release filtering + new/missing rules; album playlist
+- [x] 1. src/new-releases.js: MusicBrainz addresses + release filtering + new/missing rules; album playlist
        pick from a search page. Tests + fixtures.
 - [ ] 2. Background daily check (queue, cache) and the Music menu shelf (laptop + phone).
 - [ ] 3. Play and Add to Music; the Home row.
 - [ ] 4. Check at 1280 + 390 locally, push, verify live, notes, plan DONE.
 
 ## Gotchas found while building
-(add here as they come up)
+- **Added to default 2 (tell the owner):** soundtracks and film scores are left out too (The Weeknd's
+  "Hurry Up Tomorrow (Original Motion Picture Score)" and a Japanese-titled soundtrack showed as new).
+- MusicBrainz returns 100 releases a page in no date order (Drake has 259): read up to 3 pages per artist.
+- "Missing from the card" includes EPs (Drake: 100 GIGS, Scary Hours 2, So Far Gone), as default 1 says.
+- "$" is matched as "s" ("$ome $exy $ongs 4 U" vs MusicBrainz's spelling).
+- The YouTube search shows an album either as a card "ICEMAN · Album • Drake" or as a heading
+  "### [ICEMAN](…&list=OLAK…)" with the artist's channel link on the next line; both handled. Results vary
+  between reads (HABIBTI wasn't on the ICEMAN page): a release whose playlist isn't found says "Not found to
+  play".
