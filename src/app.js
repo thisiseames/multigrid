@@ -99,7 +99,7 @@ import {
   reorderPin as reorderDockPin, saveDock, unpin as dockUnpin,
 } from './dock.js';
 import { agoText, episodeUrl, parseEpisode, parseShow, previousNumber, replayClips, scoringPlays, showSearchUrl, winChance } from './xray.js';
-import { atlanticLink, atlanticTitle, castQuery, filmQuery, knownFor, parseCast, parseFilm, parseIntro, parsePerson, parsePersonId, parseSummary as parseWikiSummary, parseWikiImages, personByNameQuery, personInfoQuery, personWorksQuery, runtimeText, sparqlUrl, wikiImagesUrl, wikiIntroUrl, wikiSummaryUrl } from './films.js';
+import { atlanticLink, atlanticTitle, castQuery, directorWorksQuery, filmQuery, knownFor, parseCast, parseFilm, parseIntro, parsePerson, parseTitles, parsePersonId, parseSummary as parseWikiSummary, parseWikiImages, personByNameQuery, personInfoQuery, personWorksQuery, runtimeText, sparqlUrl, wikiImagesUrl, wikiIntroUrl, wikiSummaryUrl } from './films.js';
 import { PAIR_MINUTES, isSyncing, joinWithCode, lastSynced, offerCode, restartSync, setSyncsSocial, startSync, stopSync, syncsSocial } from './sync.js';
 import {
   closePopovers, coverage, el, fullscreen, hydrateIcons, icon, iconButton, layoutDiagram, openDialog, toast, togglePopover,
@@ -3983,11 +3983,11 @@ function similarRow(item) {
 /* More like this is job-built for the Series favourites, so it works without the extension and
    on the phone. The extension remains the fallback for any other show. */
 var similarJobLoad = null; // eslint-disable-line no-var
-function similarJobFor(title) {
+function similarJobFor(title, kind = 'show') {
   if (!similarJobLoad || Date.now() - similarJobLoad.at > 3600000) {
     similarJobLoad = { at: Date.now(), data: fetch('similar.json', { cache: 'no-cache' }).then((answer) => (answer.ok ? answer.json() : null)).catch(() => null) };
   }
-  return similarJobLoad.data.then((data) => data?.shows?.[titleKey(title)]?.items ?? null);
+  return similarJobLoad.data.then((data) => data?.[kind === 'film' ? 'films' : 'shows']?.[titleKey(title)]?.items ?? null);
 }
 
 /** Hidden until a real answer arrives, so a missing extension never leaves a gap. */
@@ -4509,6 +4509,45 @@ function filmExtras(film) {
   return filmExtraLists.get(key);
 }
 
+/**
+ * More like this for a film: JustWatch's similar films (the weekly job covers every film MULTIGRID shows),
+ * else "More from <director>" and "More with <lead actor>" from Wikidata, playable in Atlantic.
+ * Hidden until something arrives.
+ */
+function filmMoreSection(tile, film, lead) {
+  const section = el('section', { class: 'xr-section', style: 'display:none' }, el('h3', { class: 'xr-h', textContent: 'More like this' }));
+  const reveal = (...children) => {
+    if (!children.length || xr.id !== tile.id) return;
+    section.append(...children);
+    section.style.display = '';
+  };
+  (async () => {
+    const job = await similarJobFor(film.name, 'film');
+    if (job?.length) {
+      reveal(el('p', { class: 'xr-similar-reason', textContent: `Because you're watching ${film.name}` }), el('ul', { class: 'xr-similar-list' }, ...job.map(similarRow)));
+      return;
+    }
+    const shelves = [];
+    const shelf = async (heading, titles) => {
+      const list = titles.filter((title) => title.tmdb !== film.tmdb).slice(0, 6);
+      if (!list.length) return;
+      const pages = list.map((title) => title.wiki).filter(Boolean);
+      const posters = pages.length ? new Map(Object.entries(await filmsCached(`posters:${pages.join('|')}`, () => wikiJson(wikiImagesUrl(pages)).then((answer) => (answer ? Object.fromEntries(parseWikiImages(answer)) : null))) || {})) : new Map();
+      shelves.push(el('h4', { class: 'xr-subh', textContent: heading }), el('ul', { class: 'xr-titles' }, ...list.map((title) => titleCard(title, posters.get(title.wiki) || ''))));
+    };
+    if (film.directors[0]) {
+      const works = await filmsCached(`dirworks:${film.id}`, () => askWikidata(directorWorksQuery(film.id)).then((answer) => (answer ? parseTitles(answer) : null)));
+      if (works?.length) await shelf(`More from ${film.directors[0]}`, works.slice().sort((a, b) => b.year - a.year));
+    }
+    if (lead?.id) {
+      const person = await filmsCached(`person:${lead.id}`, () => Promise.all([askWikidata(personInfoQuery(lead.id)), askWikidata(personWorksQuery(lead.id))]).then(([info, works]) => (info && works ? parsePerson(info, works, lead.id) : null)));
+      if (person?.titles?.length) await shelf(`More with ${lead.name}`, person.titles);
+    }
+    reveal(...shelves);
+  })().catch(() => {});
+  return section;
+}
+
 /** A film: poster, year, runtime, director, the story, scores, the trailer and the cast. */
 async function xrayFilm(tile, name, ref, listing) {
   const film = await filmsCached(`film:${ref.tmdb || ref.imdb}`, () => askWikidata(filmQuery(ref)).then(parseFilm));
@@ -4551,6 +4590,11 @@ async function xrayFilm(tile, name, ref, listing) {
   // Music in this film fills in on its own, like Music in this episode.
   parts.push(songsSection('Music in this film', songsForFilm(film.name, film.year)));
   if (cast?.length) parts.push(xrSection('Cast', castList(cast.slice(0, 12))));
+  // More like this goes last, as for series.
+  // Wikidata doesn't keep billing order; the film's Wikipedia summary names its lead ("… leads an ensemble cast").
+  const story = summary?.text || '';
+  const lead = (cast ?? []).map((person) => ({ person, at: story.indexOf(person.name) })).filter((entry) => entry.at >= 0).sort((a, b) => a.at - b.at)[0]?.person || cast?.[0];
+  parts.push(filmMoreSection(tile, film, lead));
   return parts;
 }
 

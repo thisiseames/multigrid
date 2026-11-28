@@ -146,8 +146,23 @@ export function personWorksQuery(item, { search = false } = {}) {
 export function parsePerson(info, works, item = '') {
   const first = info?.results?.bindings?.[0];
   if (!first) return null;
+  const titles = parseTitles(works);
+  const art = value(first, 'art');
+  return {
+    id: item,
+    name: realName(value(first, 'pLabel')),
+    about: value(first, 'pDescription'),
+    photo: commonsThumb(value(first, 'img'), 320),
+    born: Number(value(first, 'born').slice(0, 4)) || 0,
+    wiki: art ? decodeURIComponent(art.split('/wiki/')[1] || '') : '',
+    titles,
+  };
+}
+
+/** Titles from a works answer (personWorksQuery or directorWorksQuery): best known first, one per TMDB title. */
+export function parseTitles(works) {
   const seen = new Set();
-  const titles = (works?.results?.bindings ?? []).map((row) => {
+  return (works?.results?.bindings ?? []).map((row) => {
     const tv = value(row, 'tmdbtv');
     const year = Number(value(row, 'date').slice(0, 4));
     return {
@@ -165,16 +180,21 @@ export function parsePerson(info, works, item = '') {
     .sort((a, b) => b.fame - a.fame)
     // One entry per TMDB title (Wikidata sometimes has a cut or a re-release as its own item).
     .filter((title) => { const key = `${title.kind}:${title.tmdb}`; if (seen.has(key)) return false; seen.add(key); return true; });
-  const art = value(first, 'art');
-  return {
-    id: item,
-    name: realName(value(first, 'pLabel')),
-    about: value(first, 'pDescription'),
-    photo: commonsThumb(value(first, 'img'), 320),
-    born: Number(value(first, 'born').slice(0, 4)) || 0,
-    wiki: art ? decodeURIComponent(art.split('/wiki/')[1] || '') : '',
-    titles,
-  };
+}
+
+/** The other films by this film's director(s), with what X-Ray needs to show and play them. */
+export function directorWorksQuery(filmItem) {
+  return `SELECT ?work (SAMPLE(?en) AS ?workLabel) (SAMPLE(?ml) AS ?mulLabel) (MIN(?d) AS ?date) (SAMPLE(?m) AS ?tmdbm) (SAMPLE(?i) AS ?imdb) (MAX(?n) AS ?links) (SAMPLE(?wart) AS ?article) WHERE {
+  wd:${filmItem} wdt:P57 ?dir.
+  ?work wdt:P57 ?dir; wdt:P4947 ?m.
+  FILTER(?work != wd:${filmItem})
+  OPTIONAL { ?work wdt:P577 ?d. }
+  OPTIONAL { ?work wdt:P345 ?i. }
+  OPTIONAL { ?work wikibase:sitelinks ?n. }
+  OPTIONAL { ?work rdfs:label ?en. FILTER(LANG(?en) = "en") }
+  OPTIONAL { ?work rdfs:label ?ml. FILTER(LANG(?ml) = "mul") }
+  OPTIONAL { ?wart schema:about ?work; schema:isPartOf <https://en.wikipedia.org/>. }
+} GROUP BY ?work LIMIT 60`;
 }
 
 /** The opening paragraphs of a Wikipedia page, as plain text: the address. */

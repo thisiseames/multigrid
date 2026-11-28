@@ -65,7 +65,7 @@ Film X-Ray gets what series X-Ray already has:
 ## Steps (tick + commit + push each)
 - [x] 1. Music in this film: Tunefind film pages (src/episode-music.js grows a film path) + section.
 - [x] 2. Film extras: YouTube search via r.jina.ai with the rules above, merged with the trailer.
-- [ ] 3. More like this for films: job (build-similar.mjs films section, guide.yml) + Wikidata
+- [x] 3. More like this for films: job (build-similar.mjs films section, guide.yml) + Wikidata
        director/actor rows; section in film X-Ray.
 - [ ] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
@@ -76,4 +76,7 @@ Film X-Ray gets what series X-Ray already has:
   Owner's own address is not rate-limited the same way. Not changed: film X-Ray still needs Wikidata.
 - Tunefind artist link texts can carry a trailing comma ("Judy Loman,"); stripped.
 - Film extras: a search page lists the same video under its chapter names too ("Abu Dhabi", "Intro"); a video counts if any of its labels names the film. Transcript snippets also appear as link text (long, lowercase start): skipped. A mix of 2 featurettes + 2 interviews. YouTube's results vary between reads (the Warner Bros featurettes were in one read and not the next).
+- More like this: the job (build-similar.mjs) now writes similar.json { shows, films }; films = catalog + Top 10s + lists + movies.json (132 on Nov 28), year-checked (±1) against JustWatch's match. A local 5-film run: Arrival → Blade Runner 2049, Minority Report, Sicario, Dune, The Martian.
+- Fallback rows: "More from <director>" (directorWorksQuery: other films by the same Wikidata director with a TMDB number) and "More with <lead>". Wikidata has no billing order, so the lead is the first cast member named in the film's Wikipedia summary (Dune: Part Two → Timothée Chalamet, not the more famous Charlotte Rampling).
+- Wikimedia images (posters, cast photos) also 429 in this cloud browser, so screenshots here show blank posters; they load on the owner's devices.
 - Challengers: challengers-2024 is a 404, challengers-2023 has 37 songs (the year-before fallback works).

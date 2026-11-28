@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   filmQuery, parseFilm, castQuery, parseCast, personByNameQuery, parsePersonId, personInfoQuery, personWorksQuery,
-  parsePerson, knownFor, parseIntro, wikiIntroUrl, atlanticLink, atlanticTitle, runtimeText, parseSummary, wikiSummaryUrl, sparqlUrl, showByTmdbQuery,
+  parsePerson, knownFor, parseIntro, wikiIntroUrl, directorWorksQuery, parseTitles, atlanticLink, atlanticTitle, runtimeText, parseSummary, wikiSummaryUrl, sparqlUrl, showByTmdbQuery,
 } from '../src/films.js';
 
 // Real Wikidata / Wikipedia answers saved Nov 23.
@@ -135,4 +135,14 @@ test('runtime, Wikipedia summary and addresses', () => {
   assert.equal(wikiSummaryUrl('Dune: Part Two'), 'https://en.wikipedia.org/api/rest_v1/page/summary/Dune%3A_Part_Two');
   assert.match(sparqlUrl('ASK {}'), /^https:\/\/query\.wikidata\.org\/sparql\?format=json&query=ASK%20%7B%7D$/);
   assert.match(showByTmdbQuery('95396'), /wdt:P4983 "95396"/);
+});
+
+test('more from this film’s director: the other films, playable', () => {
+  assert.match(directorWorksQuery('Q109228991'), /wd:Q109228991 wdt:P57 \?dir/);
+  assert.match(directorWorksQuery('Q109228991'), /FILTER\(\?work != wd:Q109228991\)/);
+  const titles = parseTitles(fixture('dune-director'));
+  const names = titles.map((title) => title.name);
+  for (const name of ['Arrival', 'Blade Runner 2049', 'Sicario', 'Dune']) assert.ok(names.includes(name), name);
+  assert.ok(!names.includes('Dune: Part Two'), 'not the film itself');
+  assert.ok(titles.every((title) => title.kind === 'film' && /^\d+$/.test(title.tmdb)));
 });
