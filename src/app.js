@@ -80,6 +80,7 @@ import {
 import { similarFor } from './similar.js';
 import { searchLiveSources } from './live-search.js';
 import { LRCLIB_HEADERS, bestMatch, cleanTitle, currentLine, getUrl, lyricsFor, retryDelay, searchUrl } from './lyrics.js';
+import { airText, episodeLink, episodesUrl, imdbByTmdbTvQuery, lookupImdbUrl, markOf, parseEpisodes, parseImdb, showByIdUrl } from './episode-list.js';
 import { MB_GAP, albumYear, creditsOf, isAlbumSummary, linksUrl, mbPage, playableOf, rankRecordings, recordingUrl, sampledByOf, samplesOf, searchUrl as mbSearchUrl, workIdOf, workUrl } from './song-xray.js';
 import {
   channelFamily, channelKey, channelName, channelFromInput, gameForName, gameForTile, gameLink,
@@ -3515,6 +3516,7 @@ function openXRay(id) {
   closeLyrics();
   xr.id = id;
   xr.people = [];
+  xr.epSeason = 0;
   clearInterval(xr.timer);
   const holder = xrayHolder();
   if (onPhoneScreen()) { if (!holder.open) openDialog(holder); } else {
@@ -4043,7 +4045,8 @@ async function xrayShow(tile, name, source) {
     const film = await xrayFilm(tile, name, { tmdb: atlantic.tmdb }, listing);
     if (film) return film;
   }
-  const show = parseShow(await tvmaze(showSearchUrl(lookup)));
+  // An Atlantic series is matched exactly (its TMDB number → Wikidata → IMDb → TVmaze), else by name.
+  const show = (atlantic?.kind === 'show' ? await exactShow(atlantic.tmdb) : null) || parseShow(await tvmaze(showSearchUrl(lookup)));
   if (!show || atlantic?.kind === 'film') {
     const known = await imdbScore(lookup).catch(() => null);
     if (known?.kind === 'film' && (!show || normTitle(show.name) !== normTitle(titleOf(lookup).title))) {
@@ -4051,7 +4054,9 @@ async function xrayShow(tile, name, source) {
       if (film) return film;
     }
   }
-  const episode = episodeOf(episodePage(tile.input, embedPlace(tile.input)?.page) || source.url || '');
+  // The episode on screen: the page the tile is on now (kept current by the extension), else its saved place.
+  const onNow = episodePage(tile.input, tile.page?.for === tile.input ? tile.page.href : '') || episodePage(tile.input, embedPlace(tile.input)?.page) || source.url || '';
+  const episode = episodeOf(onNow);
   // The hero: the show's picture, name and story (or the channel's current show from the listings).
   const title = show?.name || listing?.current?.title || name;
   parts.push(el('div', { class: 'xr-hero' },
@@ -4073,7 +4078,11 @@ async function xrayShow(tile, name, source) {
     similar = similarSection(tile, show.name);
   }
   const story = listing?.current?.about || show?.summary || '';
-  if (episode && show) {
+  // Episodes: every season and episode, tap to switch this tile (replaces This episode / Previously on).
+  const seasons = episode && show && episodeLink(onNow || tile.input, 1, 1) ? parseEpisodes(await tvmaze(episodesUrl(show.id))) : [];
+  if (seasons.length) {
+    parts.push(episodesSection(tile, seasons, episode, onNow || tile.input));
+  } else if (episode && show) {
     const [now, before] = await Promise.all([
       tvmaze(episodeUrl(show.id, episode.season, episode.episode)).then(parseEpisode),
       previousNumber(episode.season, episode.episode) ? tvmaze(episodeUrl(show.id, episode.season, episode.episode - 1)).then(parseEpisode) : null,
@@ -4103,6 +4112,61 @@ async function xrayShow(tile, name, source) {
     if (later.length) parts.push(xrSection(`Next on ${name}`, el('ul', { class: 'xr-list' }, ...later.map((item) => el('li', {}, el('b', { textContent: clock(item.start) }), el('span', { textContent: item.title }))))));
   }
   return parts;
+}
+
+/** An Atlantic series' TVmaze show, matched exactly: TMDB number → Wikidata → IMDb id → TVmaze. */
+async function exactShow(tmdb) {
+  const imdb = await filmsCached(`showimdb:${tmdb}`, () => askWikidata(imdbByTmdbTvQuery(tmdb)).then((answer) => (answer ? parseImdb(answer) || null : null)));
+  if (!imdb) return null;
+  const found = await tvmaze(lookupImdbUrl(imdb));
+  return found?.id ? parseShow(await tvmaze(showByIdUrl(found.id))) : null;
+}
+
+/* Episodes in X-Ray (hand-off notes: notes/plans/episodes.md): season tabs, every episode with its
+   picture, name, date and summary; the one on screen is marked Watching, earlier ones ticked; tap one
+   and this tile switches to it (same favorite, same place and sound). */
+function episodesSection(tile, seasons, current, address) {
+  const shown = xr.epSeason && seasons.some((s) => s.season === xr.epSeason) ? xr.epSeason : (seasons.find((s) => s.season === current.season)?.season ?? seasons[0].season);
+  const place = embedPlace(tile.input);
+  const minutesIn = place && place.at > 60 && episodeOf(place.page || '')?.season === current.season && episodeOf(place.page || '')?.episode === current.episode ? Math.round(place.at / 60) : 0;
+  const tabs = seasons.length > 1 ? el('div', { class: 'xr-seasons', role: 'tablist' }, ...seasons.map((s) => el('button', {
+    type: 'button', role: 'tab', class: `xr-season${s.season === shown ? ' is-on' : ''}`, aria: { selected: String(s.season === shown) },
+    textContent: `Season ${s.season}`,
+    on: { click: () => { xr.epSeason = s.season; drawXRay(); } },
+  }))) : null;
+  const list = el('ol', { class: 'xr-eps' }, ...(seasons.find((s) => s.season === shown)?.episodes ?? []).map((ep) => {
+    const mark = markOf(ep, current);
+    const note = [airText(ep.airdate), mark === 'watching' ? (minutesIn ? `Watching · ${minutesIn} min in` : 'Watching') : mark === 'upcoming' ? 'Coming' : ''].filter(Boolean).join(' · ');
+    return el('li', {}, el('button', {
+      type: 'button', class: `xr-ep-row is-${mark || 'plain'}`, disabled: mark === 'upcoming' || mark === 'watching',
+      aria: { label: `Season ${ep.season} episode ${ep.number}: ${ep.name}${mark === 'watching' ? ' (on screen)' : ''}` },
+      on: { click: () => switchEpisode(tile, address, ep) },
+    },
+    el('span', { class: 'xr-ep-art' },
+      ep.image ? el('img', { src: ep.image, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.remove(); } } }) : null,
+      mark === 'watched' ? el('span', { class: 'xr-ep-tick' }, icon('check', 12)) : null),
+    el('span', { class: 'xr-ep-text' },
+      el('b', { textContent: `E${ep.number} · ${ep.name}` }),
+      note ? el('small', { textContent: note }) : null,
+      ep.summary ? el('span', { class: `xr-ep-sum${mark === 'watching' ? ' is-full' : ''}`, textContent: ep.summary }) : null)));
+  }));
+  // Opens with the episode on screen in view (the list scrolls on its own; the rest of X-Ray stays put).
+  requestAnimationFrame(() => {
+    const now = list.querySelector('.is-watching');
+    if (now) list.scrollTop = Math.max(0, now.parentElement.offsetTop - 8);
+  });
+  return xrSection('Episodes', tabs, list);
+}
+
+function switchEpisode(tile, address, ep) {
+  const link = episodeLink(address, ep.season, ep.number);
+  if (!link || !tileById(tile.id)) return;
+  addStream(tile.input, { mode: 'replace', id: tile.id }, tile.title || '', link);
+  // Same favorite, new page: only this tile's player restarts (its place and sound stay).
+  grid.viewFor(tile.id)?.reload();
+  xr.epSeason = ep.season;
+  if (onPhoneScreen()) closeXRay();
+  else setTimeout(() => { if (xr.id === tile.id) drawXRay(); }, 150);
 }
 
 /** A game: score, win chance, scoring plays and Replays (ESPN's clips). */

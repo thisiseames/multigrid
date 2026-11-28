@@ -56,12 +56,15 @@ the same favorite. Phone: the same list in the X-Ray sheet.
 ## Steps (tick + commit + push each)
 - [x] 1. src/episodes.js (or a new src/episode-list.js): parse TVmaze episodes → seasons; marks; the
        episode link for a site from the current link (swap season/episode in Atlantic's path). Tests.
-- [ ] 2. Show lookup: TMDB → Wikidata IMDb → TVmaze lookup, name search fallback (cached).
-- [ ] 3. X-Ray Episodes section (laptop column + phone sheet), replacing This episode / Previously on.
-- [ ] 4. Tap to switch (replace with page), phone sheet closes; styles (no periwinkle, outlined chips).
+- [x] 2. Show lookup: TMDB → Wikidata IMDb → TVmaze lookup, name search fallback (cached).
+- [x] 3. X-Ray Episodes section (laptop column + phone sheet), replacing This episode / Previously on.
+- [x] 4. Tap to switch (replace with page), phone sheet closes; styles (no periwinkle, outlined chips).
 - [ ] 5. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan marked DONE.
 
 ## Gotchas found while building
 - Black Doves = Atlantic (TMDB) 225385, IMDb tt27995113, TVmaze 68407. Earlier test scripts used
   atlantic.bz/watch/68407/1/3 (TVmaze's number by mistake): use 225385 for real tests.
+- Switching = addStream(input, replace, title, newLink) **plus grid.viewFor(id).reload()**: the same favorite with a new page doesn't restart the player by itself (the page was saved but the picture stayed on the old episode until reloaded).
+- The current episode reads tile.page (kept current by the extension) before the saved place.
+- The list scrolls inside its own 440 px box, opened at the episode on screen, so Cast/Extras aren't pushed far down.
 - Shows Wikidata can't map (no TMDB→IMDb) fall back to X-Ray's name search, as before.
