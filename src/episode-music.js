@@ -12,6 +12,18 @@ export function showSlug(name) {
     .replace(/&/g, ' and ').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 }
 
+/**
+ * Tunefind's possible addresses for a film, in the order to try: name + year, the year before (it files
+ * some films under their premiere year: Challengers is challengers-2023), then name + year + "-us".
+ */
+export function filmSlugs(name, year) {
+  const slug = showSlug(name);
+  if (!slug) return [];
+  if (!year) return [slug];
+  return [...new Set([`${slug}-${year}`, `${slug}-${year - 1}`, `${slug}-${year}-us`])];
+}
+export const filmUrl = (slug) => `${READER}https://www.tunefind.com/movie/${slug}`;
+
 export const seasonUrl = (slug, season) => `${READER}${TUNEFIND}${slug}/season-${season}`;
 export const episodeUrl = (page) => `${READER}${page}`;
 
@@ -36,7 +48,8 @@ const SERVICES = /^(Bandcamp|Amazon Music|Apple Music|Spotify|YouTube|Deezer|Tid
  */
 export function parseEpisodeSongs(text) {
   const all = String(text || '');
-  const start = all.search(/^#\s*\[Season/m);
+  // An episode page starts at "# [Season 1] | E1 | …"; a film page at "# Dune: Part Two Soundtrack".
+  const start = all.search(/^#\s*(\[Season|.+Soundtrack\s*$)/m);
   if (start < 0) return [];
   const endAt = all.slice(start).search(/^##\s*Music Details/m);
   const body = endAt < 0 ? all.slice(start) : all.slice(start, start + endAt);
@@ -44,7 +57,7 @@ export function parseEpisodeSongs(text) {
   for (const block of body.split(/^Play Preview\s*$/m).slice(1)) {
     const title = block.match(/^\[([^\]]+)\]\(https:\/\/www\.tunefind\.com\/song\/[^)]+\)/m)?.[1];
     if (!title) continue;
-    const artists = [...block.matchAll(/^\[([^\]]+)\]\(https:\/\/www\.tunefind\.com\/artist\/[^)]+\)/gm)].map((match) => match[1]);
+    const artists = [...block.matchAll(/^\[([^\]]+)\]\(https:\/\/www\.tunefind\.com\/artist\/[^)]+\)/gm)].map((match) => match[1].replace(/[\s,]+$/, '').trim()).filter(Boolean);
     // The scene line is the first plain line after the song's "Change Order" link.
     let scene = '';
     const after = block.split(/\[Change Order\]\([^)]*\)/)[1] || '';

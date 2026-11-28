@@ -81,7 +81,7 @@ import { similarFor } from './similar.js';
 import { searchLiveSources } from './live-search.js';
 import { LRCLIB_HEADERS, bestMatch, cleanTitle, currentLine, getUrl, lyricsFor, retryDelay, searchUrl } from './lyrics.js';
 import { airText, episodeLink, episodesUrl, imdbByTmdbTvQuery, lookupImdbUrl, markOf, parseEpisodes, parseImdb, showByIdUrl } from './episode-list.js';
-import { episodeUrl as tunefindEpisodeUrl, isMissing as tunefindMissing, parseEpisodeSongs, parseSeason as parseTunefindSeason, pickSearchVideo, seasonUrl as tunefindSeasonUrl, showSlug, youtubeSearchUrl } from './episode-music.js';
+import { episodeUrl as tunefindEpisodeUrl, filmSlugs, filmUrl as tunefindFilmUrl, isMissing as tunefindMissing, parseEpisodeSongs, parseSeason as parseTunefindSeason, pickSearchVideo, seasonUrl as tunefindSeasonUrl, showSlug, youtubeSearchUrl } from './episode-music.js';
 import { MB_GAP, albumYear, creditsOf, isAlbumSummary, linksUrl, mbPage, playableOf, rankRecordings, recordingUrl, sampledByOf, samplesOf, searchUrl as mbSearchUrl, workIdOf, workUrl } from './song-xray.js';
 import {
   channelFamily, channelKey, channelName, channelFromInput, gameForName, gameForTile, gameLink,
@@ -4185,10 +4185,31 @@ function songsForEpisode(showName, season, number) {
 }
 
 function episodeMusicSection(tile, showName, current) {
+  return songsSection('Music in this episode', songsForEpisode(showName, current.season, current.episode));
+}
+
+/** Music in this film: the same section, from the film's Tunefind page. */
+const filmSongs = new Map();
+function songsForFilm(name, year) {
+  const key = `${name}|${year}`;
+  if (!filmSongs.has(key)) {
+    filmSongs.set(key, (async () => {
+      for (const slug of filmSlugs(name, year)) {
+        const page = await fetch(tunefindFilmUrl(slug)).then((answer) => (answer.ok ? answer.text() : '')).catch(() => '');
+        if (page && !tunefindMissing(page)) return parseEpisodeSongs(page).slice(0, 30);
+      }
+      return [];
+    })().catch(() => []));
+  }
+  return filmSongs.get(key);
+}
+
+/** A songs section that fills itself in when the songs arrive (hidden until then; gone if none). */
+function songsSection(heading, songsPromise) {
   const list = el('ul', { class: 'xr-clips em-songs' });
-  const section = xrSection('Music in this episode', el('p', { class: 'xr-loading em-note', textContent: 'Finding the songs…' }), list);
+  const section = xrSection(heading, el('p', { class: 'xr-loading em-note', textContent: 'Finding the songs…' }), list);
   section.hidden = true;
-  songsForEpisode(showName, current.season, current.episode).then((songs) => {
+  songsPromise.then((songs) => {
     section.querySelector('.em-note')?.remove();
     if (!songs.length) { section.remove(); return; }
     list.replaceChildren(...songs.map((song) => episodeSongRow(song)));
@@ -4506,6 +4527,8 @@ async function xrayFilm(tile, name, ref, listing) {
   }
   const extras = extrasSection(tile, await extrasFor(film.name), film.trailer ? { id: film.trailer, title: `${film.name}: official trailer`, note: 'Trailer · YouTube' } : null);
   if (extras) parts.push(extras);
+  // Music in this film fills in on its own, like Music in this episode.
+  parts.push(songsSection('Music in this film', songsForFilm(film.name, film.year)));
   if (cast?.length) parts.push(xrSection('Cast', castList(cast.slice(0, 12))));
   return parts;
 }

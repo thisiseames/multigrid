@@ -1,8 +1,8 @@
-# Film X-Ray parity: music, extras, More like this — plan (waiting for the owner's "go")
+# Film X-Ray parity: music, extras, More like this — plan (owner said "go" Nov 28; building)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md "Same feature, every place it makes sense").
-Nothing is built yet.
+
 
 ## What it is
 Film X-Ray gets what series X-Ray already has:
@@ -63,11 +63,16 @@ Film X-Ray gets what series X-Ray already has:
 - Not testable here: real YouTube / Atlantic playback.
 
 ## Steps (tick + commit + push each)
-- [ ] 1. Music in this film: Tunefind film pages (src/episode-music.js grows a film path) + section.
+- [x] 1. Music in this film: Tunefind film pages (src/episode-music.js grows a film path) + section.
 - [ ] 2. Film extras: YouTube search via r.jina.ai with the rules above, merged with the trailer.
 - [ ] 3. More like this for films: job (build-similar.mjs films section, guide.yml) + Wikidata
        director/actor rows; section in film X-Ray.
 - [ ] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
-(add here as they come up)
+- Wikimedia (Wikidata and Wikipedia) answers this cloud test machine's browser with 429, so film X-Ray
+  (which needs Wikidata) falls back to the bare site name here. Test scripts pass query.wikidata.org and
+  en.wikipedia.org through Node (ctx.route + fetch with a User-Agent): scratchpad filmx.mjs pattern.
+  Owner's own address is not rate-limited the same way. Not changed: film X-Ray still needs Wikidata.
+- Tunefind artist link texts can carry a trailing comma ("Judy Loman,"); stripped.
+- Challengers: challengers-2024 is a 404, challengers-2023 has 37 songs (the year-before fallback works).

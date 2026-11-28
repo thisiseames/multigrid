@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { episodeUrl, isMissing, parseEpisodeSongs, parseSeason, pickSearchVideo, seasonUrl, showSlug, youtubeSearchUrl } from '../src/episode-music.js';
+import { episodeUrl, filmSlugs, filmUrl, isMissing, parseEpisodeSongs, parseSeason, pickSearchVideo, seasonUrl, showSlug, youtubeSearchUrl } from '../src/episode-music.js';
 
 // Tunefind pages as r.jina.ai returned them, Nov 28 (long tracking links shortened).
 const page = (name) => readFileSync(new URL(`./fixtures/tunefind-${name}.md`, import.meta.url), 'utf8');
@@ -49,4 +49,21 @@ test('playing a song: the official video from a YouTube search, never a mix, liv
   const fake = '[Mix - Song A - Artist](https://www.youtube.com/watch?v=AAAAAAAAAAA)\n[Artist - Song A (Live)](https://www.youtube.com/watch?v=BBBBBBBBBBB)\n[Artist - Song A (Official Video)](https://www.youtube.com/watch?v=AAAAAAAAAAA)';
   assert.equal(pickSearchVideo(fake, { title: 'Song A', artist: 'Artist' }), 'AAAAAAAAAAA', 'a mix sharing the id does not hide the official video');
   assert.equal(youtubeSearchUrl({ title: 'Bang Bang', artist: 'Nancy Sinatra' }), 'https://r.jina.ai/https://www.youtube.com/results?search_query=Bang%20Bang%20Nancy%20Sinatra');
+});
+
+test('films: the addresses to try, and a film page’s songs', () => {
+  assert.deepEqual(filmSlugs('Dune: Part Two', 2024), ['dune-part-two-2024', 'dune-part-two-2023', 'dune-part-two-2024-us']);
+  assert.deepEqual(filmSlugs('Challengers', 2024)[1], 'challengers-2023', 'Tunefind files Challengers under 2023');
+  assert.deepEqual(filmSlugs('Heat', 0), ['heat']);
+  assert.deepEqual(filmSlugs('', 2024), []);
+  assert.equal(filmUrl('dune-part-two-2024'), 'https://r.jina.ai/https://www.tunefind.com/movie/dune-part-two-2024');
+  const songs = parseEpisodeSongs(page('film'));
+  assert.ok(songs.length >= 10, `found ${songs.length}`);
+  assert.ok(songs.every((song) => song.title && song.artist));
+  assert.ok(!songs.some((song) => song.title === 'I Only Have Eyes for You'), 'nothing from the page’s Popular Songs');
+});
+
+test('artist names lose stray commas from Tunefind’s links', () => {
+  const text = '# Film Soundtrack\nPlay Preview\n[Sound the Trumpet](https://www.tunefind.com/song/x/y)\n[Judy Loman,](https://www.tunefind.com/artist/a)\n[Simon Preston,](https://www.tunefind.com/artist/b)\n[Toronto Children\'s Chorus](https://www.tunefind.com/artist/c)\n## Music Details';
+  assert.equal(parseEpisodeSongs(text)[0].artist, "Judy Loman, Simon Preston, Toronto Children's Chorus");
 });
