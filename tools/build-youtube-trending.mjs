@@ -53,7 +53,8 @@ async function chart(category) {
   url.searchParams.set('key', KEY);
   if (category.api) url.searchParams.set('videoCategoryId', category.api);
   const answer = await readJSON(url);
-  return categoryRows(answer.items?.length ? answer.items : []);
+  // All and Music keep YouTube's global US chart; the other tabs stay English.
+  return categoryRows(answer.items?.length ? answer.items : [], 12, { englishOnly: category.id !== 'all' && category.id !== 'music' });
 }
 
 async function videosByIds(ids) {
