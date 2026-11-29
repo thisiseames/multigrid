@@ -98,4 +98,4 @@ performances.
    artists.
 
 ## 8. Status
-BUILT locally; 601 tests and 1440/390 checks pass. Deploy pending.
+DONE, live Nov 29. Bad Bunny shows On Screen (8) and On Stage (6); the first On Stage card is Tiny Desk and plays in a tile with the Music menu closed. 1440 and 390 checked live. 601 tests.
