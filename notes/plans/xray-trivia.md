@@ -1,0 +1,55 @@
+# Trivia in X-Ray (films and series) — plan (waiting for go)
+
+Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
+(push loop: notes/history.md; rules: notes/owner-rules.md "Same feature, every place it makes sense", AGENTS.md).
+
+## What it is
+A **Trivia** section in film and series X-Ray: 5–8 short behind-the-scenes facts, each tagged by where it comes
+from (Casting, Filming, Music, Effects, Writing, Development). E.g. Arrival: "The municipality of Saint-Fabien,
+Quebec, doubled for the state of Montana."; Black Doves: "Barton derived the series name from the Black Dove, his
+local pub in Brighton."
+
+## Running cost: $0 a month
+- Wikipedia (free, no key; X-Ray already uses it): one request for the page's section list and one for the
+  production sections' text, only when X-Ray opens, kept for the visit (and in the films cache for a day).
+- Series need their Wikipedia page: TVmaze (already used) gives the show's IMDb id; Wikidata (already used) maps
+  it to the English Wikipedia page. One extra Wikidata request per series, cached.
+
+## My defaults (each: change it?)
+1. **Where:** right after The story, in film X-Ray and series X-Ray (laptop column and phone sheet). Also for
+   trailers on YouTube tiles, since those open the same X-Ray.
+2. **Sections read:** Production and its parts: Development, Writing, Casting, Filming / Principal photography,
+   Design, Visual effects, Music, Post-production (not Plot, Release, Reception, Box office).
+3. **Which sentences:** ones that carry a fact (a place, a number or date, a named person or company, or phrases
+   like "doubled for", "named after", "derived", "originally", "improvised", "insisted", "replaced", "real",
+   "first time"); not sentences about announcements, schedules or "was cast as" lists. Up to 8, spread across
+   sections (at most 2 per section), in the page's order; each trimmed to one sentence, references removed.
+4. **Look:** a list of short facts with a small grey tag (FILMING, CASTING…), no expand/collapse; "From
+   Wikipedia" credit at the end, like the other sources.
+5. **No section** when the page has no production text or fewer than 2 facts pass.
+
+## Researched (Nov 29)
+- Wikipedia action=parse with prop=sections lists them (Dune: Part Two → Production, Development, Writing,
+  Casting, Filming, Visual effects, Music; Arrival → Development and pre-production, Filming, Visual effects,
+  Music and soundtrack; Black Doves → Production). prop=text&section=N gives the HTML: strip <style> and <sup>
+  reference marks first (Dune's Casting section starts with an image-layout stylesheet). CORS: origin=*.
+- Film X-Ray already has the page: film.wiki (from Wikidata) → filmSummary(film.wiki). Series X-Ray uses
+  TVmaze's summary and has no Wikipedia page yet.
+- Wikimedia answers this cloud test browser with 429: test scripts route en.wikipedia.org and query.wikidata.org
+  through Node (scratchpad fxshot.mjs/yx.mjs pattern).
+
+## How I'll verify
+- Unit tests with saved Wikipedia answers (Arrival, Black Doves, Dune: Part Two): section choice, sentence
+  picking (the Saint-Fabien and Black Dove pub facts in; reference marks, stylesheet text and cast-list
+  sentences out), at most 2 per section, at most 8.
+- Real Chrome at 1280 and 390, locally then on multigrid.club: Arrival (atlantic.bz/watch/329865) and Dune: Part
+  Two (693134) show Trivia after The story; a Black Doves tile (series) shows it; a YouTube trailer tile's X-Ray
+  shows it; a title without production text shows no section; no periwinkle.
+
+## Steps (tick + commit + push each)
+- [ ] 1. src/trivia.js: section list/text URLs, production-section pick, fact sentences; tests with saved pages.
+- [ ] 2. Film X-Ray: Trivia after The story (film.wiki).
+- [ ] 3. Series X-Ray: Wikipedia page via TVmaze IMDb id → Wikidata; Trivia after The story.
+- [ ] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
+
+## Gotchas found while building
