@@ -1,4 +1,4 @@
-# X-Ray for YouTube videos — plan (owner said go Nov 29; building)
+# X-Ray for YouTube videos — plan — DONE, live Nov 29
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md "Same feature, every place it makes sense", AGENTS.md).
@@ -62,7 +62,7 @@ X-Ray on a YouTube video tile shows what the video is about, using what MULTIGRI
 - [x] 2. X-Ray: YouTube tiles route through it (trailer → film/series X-Ray by name; game; Read the story);
        "From YouTube" section (channel + More from this channel, tap switches the tile).
 - [x] 3. Laptop X-Ray button on the YouTube tile strip; phone menu check.
-- [ ] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
+- [x] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
 - Channel: oEmbed (www.youtube.com/oembed, CORS-open for multigrid.club) gives author_name and author_url
@@ -79,3 +79,14 @@ X-Ray on a YouTube video tile shows what the video is about, using what MULTIGRI
 - This cloud test browser can't reach site.api.espn.com (curl can; CORS is open): test scripts route ESPN
   through Node (scratchpad yx.mjs). Highlights also show "Video unavailable in your country" here (US machine).
 - If ESPN doesn't answer for a highlights video, X-Ray falls back to its Reader story, labelled "Highlights · …".
+
+## Verified live (multigrid.club, Nov 29, 1280 + 390; stand-in YouTube player, ESPN/Wikimedia through Node)
+- Black Doves S2 trailer (MOU2thjq6Z0) → Black Doves X-Ray: Scores, The story, Extras, Cast, Next episode, More like
+  this, From YouTube (laptop and phone).
+- Fubo Canada Man Utd v Brentford highlights (4Xqrnxs17zY) → MAN 0 Final BRE 4, More highlights, Replays, Scoring,
+  From YouTube.
+- CNN "Student-led protests turn violent in Albania" (GvAFsS-2wlg) → Read the story (Al Jazeera's story), From
+  YouTube (CNN, 20.1M subscribers, newest uploads); tapping one switched the tile (laptop and phone).
+- The Weeknd's "Hurry Up Tomorrow" video → From YouTube only (music videos unchanged).
+- X-Ray button on the YouTube tile strip (laptop); ⋯ → X-Ray (phone).
+- Not seen here: real YouTube playback, channel pictures (blocked on the test machine).

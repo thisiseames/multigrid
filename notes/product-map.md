@@ -105,6 +105,8 @@ Live at https://thisiseames.github.io/multigrid. Plain ES modules, no build step
 
 - **Watch the story (Reader, Nov 29):** a story with a matching official video shows it in place of its picture: ▶ Play (plays in the story, with sound) and "Play in a tile"; cards get the ▶ Video mark. The Reader job (tools/build-reader.mjs) reads 13 official channels' YouTube feeds (src/story-video.js STORY_CHANNELS) and matches strictly (≤36 h, shared names, words rare that day; programmes/Shorts/live dropped); a match report about a finished game in your leagues takes that game's highlights from highlights.json (Canada-playable). Videos that refuse embedding (oEmbed) are left out; stories keep their video when the feed moves on. Plan notes/plans/watch-the-story.md.
 
+- **X-Ray for YouTube videos (Nov 29):** X-Ray on a YouTube video tile (laptop: the X-Ray button on the tile strip, since YouTube tiles have no hover card; phone: ⋯ → X-Ray) shows what the video is about: a game's highlights (its id in highlights.json) → that game (score, More highlights, Replays, Scoring, from ESPN's summary even for past games); a news report matched by Watch the story → Read the story (the Reader story, Also reported by); a trailer ("Official Trailer"/"Teaser" in the title) → the film's or show's X-Ray by the name before it; then From YouTube for every video (channel name, picture, subscribers via oEmbed's @handle and the channel page through r.jina.ai; More from this channel, tap switches the tile). Music videos and other videos get From YouTube only. Code: src/youtube-xray.js + app.js xrayYouTube; plan notes/plans/youtube-xray.md.
+
 ## Not built yet — do not describe as existing
 
 - Captions/CC button (TODO).
