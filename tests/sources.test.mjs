@@ -36,6 +36,12 @@ test('youtube: start time carries over', () => {
   assert.equal(embed('https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=45').url.searchParams.get('start'), '45');
 });
 
+test('youtube: the quiet player hides YouTube controls', () => {
+  const quiet = embed('https://www.youtube.com/shorts/dQw4w9WgXcQ', { muted: true, autoplay: true, controls: false }).url;
+  assert.equal(quiet.searchParams.get('controls'), '0');
+  assert.equal(embed('https://www.youtube.com/shorts/dQw4w9WgXcQ').url.searchParams.get('controls'), null);
+});
+
 test('youtube: live channel id and playlists', () => {
   const channel = embed('https://www.youtube.com/channel/UCabc123/live').url;
   assert.equal(channel.pathname, '/embed/live_stream');

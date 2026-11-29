@@ -22,8 +22,8 @@ $0/month. No new key, account, job or paid service.
 3. **What:** a vertical scroll/swipe feed of Shorts from every ticked channel, one Short per
    screen. New channels mix in behind the current card, roughly one per channel per round, so a
    channel's whole list never lands as a block. Each card shows the channel avatar, name, title
-   and views; Back/Next also moves and wraps; a finished Short advances. The tile keeps its place
-   on the wall.
+   and views; Back/Next also moves and wraps; a finished Short advances. The embed hides YouTube's own controls; tap the video or use the
+   strip/phone bar to pause. The tile keeps its place on the wall.
 4. **The first video is immediate.** The first ticked channel is read and its first Short starts;
    other channels load one at a time about four seconds apart and their Shorts join directly behind
    the Short being watched. The current card never jumps. If the user reaches the end before the
@@ -67,7 +67,8 @@ $0/month. No new key, account, job or paid service.
   ticked; its check button reopens the checklist.
 - The tall tile is a vertical scroll: one Short per screen, wheel on a laptop and swipe on a
   phone, with scroll snapping. The current card shows its cover until the video is ready.
-  The overlay shows the channel, title and views; Back/Next also moves and wraps.
+  The overlay shows the channel, title and views; Back/Next also moves and wraps. Tap the video
+  to pause or play; YouTube's own controls are hidden.
 - The first channel's first Short starts immediately. Other channels join directly behind the
   current card; the feed never blanks or jumps. The next open is instant from the ten-minute cache.
 - A finished Short moves to the next one. Reaching the end while channels load shows
@@ -113,5 +114,5 @@ $0/month. No new key, account, job or paid service.
 ## 8. Status
 BUILT Nov 29, 2026. `src/shorts.js`, the `shorts:feed` source, the scroll-snap Shorts player,
 the Reels row/checklist and the 10-minute channel cache are in the working tree. The row plays
-the remembered feed directly, with a check button for the checklist. 620 tests pass. Local
+the remembered feed directly, with a check button for the checklist. 626 tests pass. Local
 1440 and 390 checks passed; live check follows deploy.
