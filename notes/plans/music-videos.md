@@ -75,3 +75,10 @@ artists.
   multigrid.musicvideos.day) / newVideoCards (Home) / newVideosStrip (top of Music → New releases; the tab now
   shows when there are new videos too and counts them). Pictures: YouTube's plain mqdefault.jpg — the search page's
   thumbnails are signed links that can stop working (store key bumped to multigrid.musicvideos.v2). Test: mv2.mjs.
+- Follow-up (owner, Nov 29: "New music videos show in Edit Home, but not on the homepage"): (1) the row hid itself
+  when no artist posted an official video in 30 days; (2) checkNewVideos only redrew Home when homeOpen, but an empty
+  wall shows Home with homeOpen false; (3) channel reads that failed under load were cached a day, so this week's
+  uploads (The Weeknd's "Hong Kong") were missing. Now: the row is **Latest music videos** (newest 20 across your
+  artists; the last 30 days marked New), Music → New releases keeps only the last 30 days; redraw when
+  body.is-wall; a failed channel read is retried once and kept 1 hour (`partial`), the day check reruns while any
+  artist is uncached, at most every 10 minutes. Test: scratchpad nmv.mjs (all 14 Music-pack artists).

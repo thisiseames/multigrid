@@ -9396,7 +9396,9 @@ const mvStore = () => { try { return JSON.parse(localStorage.getItem(MV_KEY) || 
 const mvChannelId = (group) => String(group?.channel?.input || '').match(/\/channel\/(UC[\w-]{22})/)?.[1] || '';
 function mvCached(group) {
   const entry = mvStore()[onScreenKey(group.channel.name)];
-  return entry && Date.now() - entry.at < DAY ? entry.videos : null;
+  // A look-up whose channel read failed is kept an hour only, so the newest uploads are asked for again soon.
+  const keep = entry?.partial ? DAY / 24 : DAY;
+  return entry && Date.now() - entry.at < keep ? entry.videos : null;
 }
 function mvLoad(group) {
   const key = onScreenKey(group.channel.name);
@@ -9404,17 +9406,19 @@ function mvLoad(group) {
   const name = capsToTitle(group.channel.name);
   const channelId = mvChannelId(group);
   const ask = (async () => {
-    const [page, channel] = await Promise.all([
+    const [page, firstChannel] = await Promise.all([
       fetch(videoSearchUrl(name), { headers: { 'X-Return-Format': 'html', Accept: 'text/html' } }).then((answer) => (answer.ok ? answer.text() : '')).catch(() => ''),
       channelId ? loadYouTubeChannel(channelId, { tab: 'videos' }).catch(() => null) : null,
     ]);
+    // The channel's newest uploads are what catch a video posted this week: one more try if the reader failed.
+    const channel = firstChannel || (channelId ? await loadYouTubeChannel(channelId, { tab: 'videos', force: true }).catch(() => null) : null);
     const search = readYouTubeSearch(page);
     if (!search && !channel) return null; // nothing came back: ask again next time
     const videos = musicVideos({ uploads: channel?.videos ?? [], search: search ?? [] }, name, channelId)
       // YouTube's plain 16:9 picture: the search page's own links are signed and can stop working.
       .map(({ id, title, published }) => ({ id, title: videoSongTitle(title, name), cover: `https://i.ytimg.com/vi/${id}/mqdefault.jpg`, published }));
     const store = mvStore();
-    store[key] = { at: Date.now(), videos };
+    store[key] = { at: Date.now(), videos, ...(channelId && !channel?.videos?.length ? { partial: true } : {}) };
     try { localStorage.setItem(MV_KEY, JSON.stringify(store)); } catch { /* kept for this visit */ }
     return videos;
   })().finally(() => mvLoading.delete(key));
@@ -9478,18 +9482,23 @@ function mvPlay(group, videos, index) {
    (one artist at a time, in the background); the row and the Music tab use what's kept. */
 const MV_DAY_KEY = 'multigrid.musicvideos.day';
 let mvChecking = false;
-function newMusicVideos() {
+let mvLastRun = 0; // a failing artist is asked again at most every 10 minutes, not on every Home redraw
+/** Every artist's official videos, newest first across them all (`recent` = only the last 30 days). */
+function newMusicVideos({ recent = false, max = 20 } = {}) {
   const out = [];
   for (const group of musicLibrary()) {
-    const recent = recentVideos(mvCached(group) || mvStore()[onScreenKey(group.channel.name)]?.videos || []);
-    recent.forEach((video) => out.push({ video, group, list: recent }));
+    const all = mvCached(group) || mvStore()[onScreenKey(group.channel.name)]?.videos || [];
+    const list = recent ? recentVideos(all) : all;
+    list.forEach((video) => out.push({ video, group, list, isNew: videoAge(video.published) <= 30 }));
   }
-  return out.sort((a, b) => videoAge(a.video.published) - videoAge(b.video.published));
+  return out.sort((a, b) => videoAge(a.video.published) - videoAge(b.video.published)).slice(0, max);
 }
 async function checkNewVideos() {
   const today = nrToday();
   if (mvChecking) return;
-  try { if (localStorage.getItem(MV_DAY_KEY) === today) return; } catch { /* ask */ }
+  try { if (localStorage.getItem(MV_DAY_KEY) === today && musicLibrary().every((group) => mvCached(group))) return; } catch { /* ask */ }
+  if (Date.now() - mvLastRun < 10 * 60 * 1000) return;
+  mvLastRun = Date.now();
   mvChecking = true;
   try {
     for (const group of musicLibrary()) {
@@ -9497,23 +9506,24 @@ async function checkNewVideos() {
     }
     try { localStorage.setItem(MV_DAY_KEY, today); } catch { /* ask again */ }
   } finally { mvChecking = false; }
-  if (homeOpen) drawHome();
+  // Home shows on its own when the wall is empty (homeOpen is false then), so check what's on screen.
+  if (homeOpen || document.body.classList.contains('is-wall')) drawHome();
   if (!$('music-menu').hidden && musicMenuView.mode === 'root') buildMusicMenu();
 }
 function newVideoCards() {
   checkNewVideos();
-  return newMusicVideos().map(({ video, group, list }) => ({
-    key: `mv:${video.id}`, label: 'New music videos', title: video.title,
+  return newMusicVideos().map(({ video, group, list, isNew }) => ({
+    key: `mv:${video.id}`, label: 'Latest music videos', title: video.title,
     meta: `${capsToTitle(group.channel.name)} · ${video.published}`, cardMeta: `${capsToTitle(group.channel.name)} · ${video.published}`,
     backdrop: video.cover,
-    art: () => el('span', { class: 'title-card mv-home-card' }, el('img', { src: video.cover, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' }), el('span', { class: 'title-card-kind', textContent: 'Video' }), el('span', { class: 'title-card-name', textContent: video.title })),
+    art: () => el('span', { class: 'title-card mv-home-card' }, el('img', { src: video.cover, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' }), el('span', { class: 'title-card-kind', textContent: isNew ? 'New' : 'Video' }), el('span', { class: 'title-card-name', textContent: video.title })),
     playLabel: 'Play',
     play: () => mvPlay(group, list, list.indexOf(video)),
   }));
 }
 /** The Music → New releases tab's strip of them. */
 function newVideosStrip() {
-  const items = newMusicVideos();
+  const items = newMusicVideos({ recent: true });
   if (!items.length) return null;
   return el('section', { class: 'music-artist-section mv-section' },
     el('div', { class: 'mv-head' }, el('h3', { textContent: 'New music videos' })),
@@ -10346,11 +10356,11 @@ function buildMusicMenu() {
     // Two tabs (owner, Nov 29): the artists, and New from your artists, so the new list doesn't push the
     // artists down. The New tab shows only when there is something.
     checkNewVideos();
-    const hasNew = Boolean(nr.items?.length) || newMusicVideos().length > 0;
+    const hasNew = Boolean(nr.items?.length) || newMusicVideos({ recent: true }).length > 0;
     if (!hasNew && musicRootTab === 'new') musicRootTab = 'artists';
     checkForYou();
     const tab = (key, label) => el('button', { type: 'button', role: 'tab', class: `matches-tab${musicRootTab === key ? ' is-on' : ''}`, aria: { selected: String(musicRootTab === key) }, textContent: label, on: { click: () => { musicRootTab = key; buildMusicMenu(); } } });
-    const tabs = el('div', { class: 'addp-pills music-tabs', role: 'tablist' }, tab('artists', 'Artists'), hasNew ? tab('new', `New releases · ${(nr.items?.length || 0) + newMusicVideos().length}`) : null, tab('foryou', 'For you'));
+    const tabs = el('div', { class: 'addp-pills music-tabs', role: 'tablist' }, tab('artists', 'Artists'), hasNew ? tab('new', `New releases · ${(nr.items?.length || 0) + newMusicVideos({ recent: true }).length}`) : null, tab('foryou', 'For you'));
     body = !groups.length ? null
       : musicRootTab === 'new' ? el('div', {}, tabs, newVideosStrip(), newReleasesShelf())
       : musicRootTab === 'foryou' ? el('div', {}, tabs, forYouShelf())

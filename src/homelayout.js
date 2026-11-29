@@ -21,8 +21,8 @@ export const PICK_ROW_IDS = PICK_ROWS.map((row) => row.id);
 export const HOME_ROWS = [
   { id: 'continue', title: 'Continue watching' },
   { id: 'newmusic', title: 'New releases' },
-  // Official videos your artists posted in the last 30 days (notes/plans/music-videos.md).
-  { id: 'newvideos', title: 'New music videos' },
+  // Your artists' newest official videos, the last 30 days marked New (notes/plans/music-videos.md).
+  { id: 'newvideos', title: 'Latest music videos' },
   { id: 'recent', title: 'Recent grids' },
   { id: 'teams', title: 'Your teams' },
   { id: 'fresh', title: 'New today' },
@@ -114,7 +114,7 @@ export function homeLayout(saved) {
       else order.unshift(row.id);
       continue;
     }
-    // New music videos goes right under New releases.
+    // Latest music videos goes right under New releases.
     if (row.id === 'newvideos') {
       const after = order.indexOf('newmusic');
       if (after >= 0) order.splice(after + 1, 0, row.id);
