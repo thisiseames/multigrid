@@ -5282,3 +5282,6 @@ body.is-phone .mv-list > li { width: 150px; }
 .tiktok-feed-row { justify-content: flex-start; text-align: left; gap: 12px; }
 .tiktok-feed-row .reels-text { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
 .tiktok-feed-row .reels-text small { color: var(--text-2); font-weight: 500; }
+/* A line and a little room between Following and the favourites dock (owner, Nov 29). */
+.tiktok-feed-row { margin-bottom: 10px; }
+.tiktok-feed-row + .tiktok-dock { border-top: 1px solid var(--border); padding-top: 12px; }

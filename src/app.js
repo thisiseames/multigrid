@@ -18722,7 +18722,7 @@ function buildTikTokMenu() {
       on: { click() { closePopovers(); addStream(FOLLOWING_INPUT, { mode: 'add' }, 'TikTok · Following'); } },
     },
     icon('phone', 16),
-    el('span', { class: 'reels-text' }, el('b', { textContent: 'Following' }), el('small', { textContent: list.length ? `Newest from your ${list.length} accounts` : 'Newest from your accounts' }))),
+    el('span', { class: 'reels-text' }, el('b', { textContent: 'Following' }))),
     dockHolder,
     el('button', {
       type: 'button',
