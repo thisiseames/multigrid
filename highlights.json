@@ -1,5 +1,5 @@
 {
- "updated": 1795912172899,
+ "updated": 1795913744787,
  "games": {
   "401873079": {
    "league": "NFL",
@@ -767,7 +767,18 @@
    "title": "Wizards 91–116 Magic",
    "start": 1795903200000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "PllsWHqNKwU",
+     "title": "MAGIC at WIZARDS | FULL GAME HIGHLIGHTS | November 28, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "OvguGE-xVyc",
+     "title": "POSTGAME HIGHLIGHTS: ORLANDO MAGIC VS. WASHINGTON WIZARDS 11.28.26 PRESENTED BY PLANET FITNESS",
+     "rank": 2
+    }
+   ]
   },
   "401915291": {
    "league": "Champions League",
