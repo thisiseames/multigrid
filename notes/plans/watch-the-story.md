@@ -1,4 +1,4 @@
-# Watch the story (Reader) — plan (owner said go Nov 29; building)
+# Watch the story (Reader) — plan — DONE, live Nov 29
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md).
@@ -62,7 +62,7 @@ violent" → CNN's report.
 - [x] 2. Job: build-reader.mjs reads the channel feeds, checks oEmbed, adds `watch: { video, channel }` to
        matched stories (highlights.json first for game reports).
 - [x] 3. Page: ▶ on cards; Play in the story (tile, Desk, phone); "Play in a tile".
-- [ ] 4. Check at 1280 + 390 locally, push, verify live after a job run, notes (history, product-map), plan DONE.
+- [x] 4. Check at 1280 + 390 locally, push, verify live after a job run, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
 - CityNews Toronto left out: its channel id couldn't be found from here (@CityNews page hides it); Global
@@ -88,3 +88,14 @@ violent" → CNN's report.
   hiding "Play in a tile": overridden by `.tile-body iframe.reader-watch-frame`.
 - Test script: scratchpad wts.mjs (serves reader/index.json with today's matches added, since the repo's
   copy has none until the job runs on GitHub).
+- Weak match seen live: an NBA Cup "quarterfinal scenarios" piece naming the Heat and 76ers got the Heat–76ers
+  highlights (both clubs named, within 48 h). Acceptable; tighten matchGame (e.g. a score in the headline) if
+  the owner sees more like it.
+
+## Verified live (multigrid.club, Nov 29, 1280 + 390)
+- After the GitHub Reader run: 33 stories with a video (e.g. The Athletic "Man Utd 0 Brentford 4" → Fubo Canada
+  Premier League highlights; Forest 3 Chelsea 2 → its highlights; Albania protests → CNN; Falklands → Sky News;
+  Netanyahu unity government → Al Jazeera; Mamdani → NBC).
+- Reader list shows ▶ Video on 44 cards (24 YouTube items + matched stories in the loaded tab); the Man Utd story
+  → Play → embed 4Xqrnxs17zY with sound; Play in a tile → a YouTube tile. No errors.
+- Not seen here: real YouTube playback (blocked on the test machine).
