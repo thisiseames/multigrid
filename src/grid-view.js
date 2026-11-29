@@ -692,6 +692,13 @@ class TileView {
     }
   }
 
+  /** Refreshes the open source panel when a slow section (a franchise group) arrives. */
+  updateChannelData(data) {
+    if (!data) return;
+    this.channelData = data;
+    if (this.channelOpen) this.renderChannelPanel(data);
+  }
+
   buildChannelOverlay() {
     if (this.channel) return;
     this.channelTabLive = el('span', { class: 'channel-tab-live' },
@@ -821,12 +828,18 @@ class TileView {
         tv && data.current && data.next
           ? el('small', { class: 'channel-card-next' }, el('b', { textContent: data.next.at }), data.next.title)
           : null));
-    const others = el('section', { class: 'channel-others' },
+    const otherGroup = (heading, items, empty, note = '', actions = null) => el('section', { class: 'channel-others' },
       el('div', { class: 'channel-head channel-others-head' },
-        el('span', { class: 'channel-kicker', textContent: data.othersHeading || 'More live channels' }),
-        el('small', { textContent: data.others.length ? String(data.others.length) : '' })),
-      data.others.length
-        ? el('ul', { class: 'channel-list' }, ...data.others.map((item) => el('li', {},
+        el('span', { class: 'channel-kicker', textContent: heading }),
+        actions?.length ? el('span', { class: 'channel-group-actions' }, ...actions.map((action) => el('button', {
+          type: 'button', class: `channel-group-action${action.on ? ' is-on' : ''}`,
+          textContent: action.label,
+          on: { click: () => action.run?.() },
+        }))) : null,
+        note ? el('small', { class: 'channel-group-note', textContent: note }) : null,
+        el('small', { textContent: items.length ? String(items.length) : '' })),
+      items.length
+        ? el('ul', { class: 'channel-list' }, ...items.map((item) => el('li', {},
           el('button', {
             type: 'button', class: 'channel-row', title: `Switch to ${item.name}`,
             on: { click: () => this.grid.handlers.onChannelSwitch?.(this.id, item.input, item.name) },
@@ -836,8 +849,12 @@ class TileView {
             el('b', { textContent: item.name }),
             el('small', { textContent: item.meta || item.title || '' })),
           icon('next', 14)))))
-        : el('p', { class: 'channel-empty', textContent: data.empty || 'No other channels right now.' }));
-    this.channelBody.replaceChildren(card, others);
+        : el('p', { class: 'channel-empty', textContent: empty || 'No other channels right now.' }));
+    const groups = (data.groups || [])
+      .filter((group) => group && group.items?.length)
+      .map((group) => otherGroup(group.heading, group.items, group.empty, group.note, group.actions));
+    const others = otherGroup(data.othersHeading || 'More live channels', data.others || [], data.empty);
+    this.channelBody.replaceChildren(card, ...groups, others);
     this.channelBody.scrollTop = 0;
     this.observePosters();
   }

@@ -69,6 +69,7 @@ import {
 import { onStageSearchUrl, pickLivePerformances } from './on-stage.js';
 import { readShortsSettings, selectedShortsChannels, uniqueYouTubeChannels, writeShortsSettings } from './shorts.js';
 import { bestTmdbMatch, favoriteTitle, searchTmdbTitles, tmdbPosterUrl } from './series-search.js';
+import { collectionIdFromMovieHtml, franchiseCandidatesQuery, franchiseKey, franchisePartsQuery, franchiseState, hasStoryOrder, isFuture, nextEntry, orderFranchise, parseFranchiseCandidates, parseFranchiseParts, parseMoviePoster, parseTmdbCollection, shortDate } from './franchise.js';
 import {
   TRANSFER_PREFIX, deleteSaved, favoriteName, findSaved, folderForCategory, importFavorites, isFolderClosed, isMixerOpen, isOneSound, setOneSound, listFavorites, listFolders, listSaved,
   deleteFolder, loadCurrent, moveFavorite, newFavorites, openSaved, promoteFavoriteSource, removeFavorite, removeFavoriteSource, renameFolder, renameSaved, restoreSavedItem,
@@ -4161,6 +4162,13 @@ async function xrayShow(tile, name, source) {
   if (show && !listing) {
     parts.push(xrSection('Next episode', el('p', { class: 'xr-text', textContent: show.next ? `S${show.next.season} E${show.next.number} · ${show.next.name}${show.next.airdate ? ` · ${new Date(`${show.next.airdate}T12:00`).toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' })}` : ''}` : 'No next episode announced.' })));
   }
+  // A series franchise fills in on its own, after this show's next episode and before recommendations.
+  if ((show?.imdb || atlantic?.tmdb) && !listing) {
+    const key = `franchise:show:${show?.imdb || atlantic?.tmdb}`;
+    const known = franchiseMemo(key);
+    const section = known ? franchiseSection(known) : null;
+    parts.push(section || franchisePlaceholder(() => franchiseForShow(show, atlantic)));
+  }
   // Recommendations go last: the show's own recap, episode, extras, cast and next episode come first.
   if (similar) parts.push(similar);
   if (listing) {
@@ -5066,6 +5074,291 @@ function filmMoreSection(tile, film, lead) {
   return section;
 }
 
+/* ---------- Franchises in X-Ray ---------- */
+
+const FRANCHISE_READER = 'https://r.jina.ai/';
+const franchiseMemory = new Map();
+const franchiseOrders = new Map();
+const franchiseMemo = (key) => franchiseMemory.get(key) || null;
+
+function franchiseReader(url, html = false) {
+  return fetch(`${FRANCHISE_READER}${url}`, {
+    headers: html ? { 'X-Return-Format': 'html', Accept: 'text/html' } : {},
+    cache: 'no-cache',
+    signal: AbortSignal.timeout?.(30000),
+  }).then((answer) => (answer.ok ? answer.text() : '')).catch(() => '');
+}
+
+async function franchiseForFilm(film) {
+  const tmdb = String(film?.tmdb || '');
+  if (!tmdb) return null;
+  const key = `franchise:film:${tmdb}`;
+  if (franchiseMemory.has(key)) return franchiseMemory.get(key);
+  const found = await filmsCached(key, async () => {
+    const answer = await askWikidata(franchiseCandidatesQuery({
+      q: film.id, imdb: film.imdb, tmdb, kind: 'film',
+    }));
+    const candidates = parseFranchiseCandidates(answer);
+    let best = null;
+    for (const candidate of candidates) {
+      const parts = parseFranchiseParts(await askWikidata(franchisePartsQuery(candidate.id)))
+        .filter((entry) => entry.kind === 'film' && entry.tmdb);
+      if (parts.length >= 2 && parts.some((entry) => entry.tmdb === tmdb)
+        && parts.length > (best?.entries.length || 0)) {
+        best = { source: 'wikidata', id: candidate.id, name: candidate.name, entries: parts };
+      }
+    }
+    if (best) return { ...best, currentKey: franchiseKey('film', tmdb) };
+
+    const html = await franchiseReader(`https://www.themoviedb.org/movie/${tmdb}`, true);
+    const collectionId = collectionIdFromMovieHtml(html);
+    if (!collectionId) return null;
+    const collection = parseTmdbCollection(await franchiseReader(`https://www.themoviedb.org/collection/${collectionId}`));
+    if (!collection || !collection.entries.some((entry) => entry.tmdb === tmdb)) return null;
+    collection.id = collectionId;
+    return { ...collection, currentKey: franchiseKey('film', tmdb) };
+  });
+  franchiseMemory.set(key, found || null);
+  return found;
+}
+
+async function franchiseForShow(show, atlantic) {
+  const imdb = String(show?.imdb || '');
+  const tmdb = String(atlantic?.tmdb || '');
+  if (!imdb && !tmdb) return null;
+  const key = `franchise:show:${imdb || tmdb}`;
+  if (franchiseMemory.has(key)) return franchiseMemory.get(key);
+  const found = await filmsCached(key, async () => {
+    const answer = await askWikidata(franchiseCandidatesQuery({ imdb, tmdb, kind: 'show' }));
+    const candidates = parseFranchiseCandidates(answer);
+    let best = null;
+    for (const candidate of candidates) {
+      const parts = parseFranchiseParts(await askWikidata(franchisePartsQuery(candidate.id)))
+        .filter((entry) => entry.tmdb);
+      const current = parts.find((entry) => (imdb && entry.imdb === imdb) || (tmdb && entry.tmdb === tmdb));
+      if (current && parts.length >= 2 && parts.length > (best?.entries.length || 0)) {
+        best = {
+          source: 'wikidata', id: candidate.id, name: candidate.name,
+          entries: parts, currentKey: current.key,
+        };
+      }
+    }
+    return best;
+  });
+  franchiseMemory.set(key, found || null);
+  return found;
+}
+
+function franchiseSaved(entry) {
+  return listFavorites().find((item) => {
+    const info = titleFavoriteInfo(item.input);
+    return info && info.kind === entry.kind && Number(info.tmdb) === Number(entry.tmdb);
+  }) || null;
+}
+
+function franchiseSavedInput(entry) {
+  const favorite = franchiseSaved(entry);
+  if (favorite) return favorite.input;
+  return listPlaces(60).find((place) => {
+    const info = titleFavoriteInfo(place.input);
+    return info && info.kind === entry.kind && Number(info.tmdb) === Number(entry.tmdb);
+  })?.input || '';
+}
+
+function franchiseProgress(entry) {
+  const saved = franchiseSavedInput(entry);
+  if (entry.kind === 'film') return filmProgress(saved || atlanticMovieUrl(entry.tmdb));
+  return seriesProgress(saved || atlanticUrl(entry.tmdb, 1, 1)) || '';
+}
+
+function franchiseWatched(entry) {
+  const key = titleKey(entry.title);
+  return watchedTitles().some((name) => titleKey(name) === key);
+}
+
+function franchisePoster(entry) {
+  if (entry.poster) return Promise.resolve(entry.poster);
+  const key = `franchiseposter:${entry.kind}:${entry.kind === 'film' ? entry.tmdb : entry.imdb || entry.tmdb}`;
+  return filmsCached(key, async () => {
+    if (entry.kind === 'film') {
+      return parseMoviePoster(await franchiseReader(`https://www.themoviedb.org/movie/${entry.tmdb}`));
+    }
+    if (!entry.imdb) return '';
+    const show = await tvmaze(lookupImdbUrl(entry.imdb));
+    return show?.image?.original || show?.image?.medium || '';
+  }).then((url) => {
+    if (url) entry.poster = url;
+    return url;
+  });
+}
+
+function franchiseAction(entry, refresh = null) {
+  if (isFuture(entry)) return { label: `Coming ${shortDate(entry.release)}`, disabled: true, run: null };
+  const saved = franchiseSavedInput(entry);
+  if (saved) return {
+    label: 'Play here',
+    disabled: false,
+    run: () => {
+      const tile = tileById(xr.id);
+      if (!tile) return;
+      const favorite = franchiseSaved(entry)?.input || undefined;
+      closeXRay();
+      addStream(saved, { mode: 'replace', id: tile.id }, entry.title, saved, null, { favorite });
+    },
+  };
+  return {
+    label: entry.kind === 'film' ? 'Add to Movies' : 'Add to Series',
+    disabled: false,
+    run: () => {
+      const added = addTitleFavorite({
+        id: entry.tmdb, kind: entry.kind, title: entry.title, poster: entry.poster || '',
+      }, { source: 'atlantic' });
+      if (added) refresh?.();
+    },
+  };
+}
+
+function franchiseCard(entry, currentKey, observer, refresh = null) {
+  const saved = Boolean(franchiseSavedInput(entry));
+  const future = isFuture(entry);
+  const current = entry.key === currentKey;
+  const art = el('span', { class: 'xr-franchise-art' });
+  if (entry.poster) {
+    const image = el('img', { src: entry.poster, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' });
+    image.addEventListener('error', () => image.remove(), { once: true });
+    art.append(image);
+  } else {
+    art.append(icon(entry.kind === 'film' ? 'film' : 'play', 18));
+    observer?.observe(art, entry);
+  }
+  const score = el('span', { class: 'xr-franchise-score' });
+  imdbScore(entry.title, { year: entry.year, kind: entry.kind }).then((found) => {
+    if (found?.rating && score.isConnected) score.replaceChildren(scoreChip({ imdb: found.rating }));
+  }).catch(() => {});
+  const state = franchiseState(entry, {
+    currentKey,
+    progress: franchiseProgress(entry),
+    watched: franchiseWatched(entry),
+  });
+  const button = el('button', {
+    type: 'button',
+    disabled: current || future,
+    class: `xr-franchise-card${current ? ' is-current' : ''}${future ? ' is-future' : ''}${saved ? ' is-saved' : ''}`,
+    title: current ? `${entry.title} · playing` : future ? `${entry.title} · coming ${shortDate(entry.release)}` : `${entry.title} · ${saved ? 'play here' : 'add to your library'}`,
+    aria: { label: `${entry.title}${current ? ' · this one' : future ? ' · coming soon' : ''}` },
+    on: {
+      click: () => {
+        if (!current && !future) franchiseAction(entry, refresh).run?.();
+      },
+    },
+  }, art,
+  el('b', { textContent: entry.title }),
+  el('small', { textContent: [entry.year || '', entry.kind === 'film' ? 'Film' : 'Series'].filter(Boolean).join(' · ') }),
+  el('small', { class: 'xr-franchise-state', textContent: state }),
+  score);
+  return button;
+}
+
+function franchiseSection(franchise) {
+  if (!franchise?.entries?.length || !franchise.currentKey) return null;
+  if (!franchise.entries.some((entry) => entry.key === franchise.currentKey)) return null;
+  let order = franchiseOrders.get(franchise.id) || 'release';
+  const section = el('section', { class: 'xr-section xr-franchise' });
+  let posterObserver = null;
+  const refresh = () => draw();
+
+  const draw = () => {
+    posterObserver?.disconnect();
+    posterObserver = null;
+    const ordered = orderFranchise(franchise.entries, franchise.id, order)
+      || orderFranchise(franchise.entries, franchise.id, 'release');
+    if (!ordered?.length) return;
+    const at = ordered.findIndex((entry) => entry.key === franchise.currentKey);
+    const next = at >= 0 ? nextEntry(ordered, franchise.currentKey) : null;
+    const story = hasStoryOrder(franchise.id, franchise.entries);
+    const head = el('div', { class: 'xr-franchise-head' },
+      el('h3', { class: 'xr-h', textContent: franchise.name || 'Franchise' }),
+      el('small', { class: 'xr-franchise-count', textContent: `${ordered.length} ${ordered.length === 1 ? 'entry' : 'entries'}` }));
+    const choices = story ? el('div', { class: 'xr-franchise-order' },
+      el('button', {
+        type: 'button', class: `xr-franchise-order-btn${order === 'release' ? ' is-on' : ''}`,
+        textContent: 'Release order',
+        on: { click: () => { if (order === 'release') return; order = 'release'; franchiseOrders.set(franchise.id, order); draw(); } },
+      }),
+      el('button', {
+        type: 'button', class: `xr-franchise-order-btn${order === 'story' ? ' is-on' : ''}`,
+        textContent: 'Story order',
+        on: { click: () => { if (order === 'story') return; order = 'story'; franchiseOrders.set(franchise.id, order); draw(); } },
+      })) : el('small', { class: 'xr-franchise-order-note', textContent: 'Release order' });
+    const nextAction = next ? franchiseAction(next, refresh) : null;
+    const nextLine = next
+      ? el('div', { class: 'xr-franchise-next' },
+        el('span', { class: 'xr-franchise-next-text' },
+          el('small', { textContent: 'Next' }),
+          el('b', { textContent: next.title })),
+        nextAction.disabled
+          ? el('span', { class: 'xr-franchise-coming', textContent: nextAction.label })
+          : el('button', {
+            type: 'button', class: 'xr-franchise-play',
+            on: { click: nextAction.run },
+          }, nextAction.label))
+      : el('p', { class: 'xr-franchise-end', textContent: 'You are at the end of this franchise.' });
+    const list = el('ul', { class: 'xr-franchise-list' });
+    const observer = new IntersectionObserver((items) => {
+      for (const item of items) {
+        if (!item.isIntersecting) continue;
+        const art = item.target;
+        const entry = art._franchiseEntry;
+        if (!entry || art.dataset.posterAsked) continue;
+        art.dataset.posterAsked = '1';
+        franchisePoster(entry).then((url) => {
+          if (!url || !art.isConnected) return;
+          const image = el('img', { src: url, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' });
+          image.addEventListener('error', () => image.remove(), { once: true });
+          art.replaceChildren(image);
+        }).catch(() => {});
+        observer.unobserve(art);
+      }
+    }, { root: section.closest('.xr-body') || null, rootMargin: '160px' });
+    posterObserver = observer;
+    for (const entry of ordered) {
+      const card = franchiseCard(entry, franchise.currentKey, {
+        observe(node) {
+          node._franchiseEntry = entry;
+          observer.observe(node);
+        },
+      }, refresh);
+      list.append(el('li', {}, card));
+    }
+    section.replaceChildren(head, choices, nextLine, list);
+    requestAnimationFrame(() => {
+      const active = list.querySelector('.is-current');
+      if (!active) return;
+      const listBox = list.getBoundingClientRect();
+      const cardBox = active.getBoundingClientRect();
+      list.scrollLeft += cardBox.left - listBox.left - (list.clientWidth - cardBox.width) / 2;
+    });
+  };
+  draw();
+  return section;
+}
+
+function franchisePlaceholder(load) {
+  const tileId = xr.id;
+  const section = el('section', { class: 'xr-section' },
+    el('p', { class: 'xr-loading', textContent: 'Finding the franchise…' }));
+  load().then((franchise) => {
+    const built = franchise ? franchiseSection(franchise) : null;
+    if (built && section.isConnected) {
+      section.replaceWith(built);
+      return;
+    }
+    if (franchise && !section.isConnected && xr.id === tileId) drawXRay();
+    else section.remove();
+  }).catch(() => section.remove());
+  return section;
+}
+
 /** A film: poster, year, runtime, director, the story, scores, the trailer and the cast. */
 async function xrayFilm(tile, name, ref, listing) {
   const film = await filmsCached(`film:${ref.tmdb || ref.imdb}`, () => askWikidata(filmQuery(ref)).then(parseFilm));
@@ -5110,6 +5403,12 @@ async function xrayFilm(tile, name, ref, listing) {
   if (cast?.length) parts.push(xrSection('Cast', castList(cast.slice(0, 12))));
   // Trivia goes after Cast (owner, Nov 29).
   if (film.wiki) parts.push(triviaSection(film.wiki));
+  // The franchise row fills in on its own; it never holds up the film's own details.
+  if (film.tmdb) {
+    const known = franchiseMemo(`franchise:film:${film.tmdb}`);
+    const section = known ? franchiseSection(known) : null;
+    parts.push(section || franchisePlaceholder(() => franchiseForFilm(film)));
+  }
   // More like this goes last, as for series.
   // Wikidata doesn't keep billing order; the film's Wikipedia summary names its lead ("… leads an ensemble cast").
   const story = summary?.text || '';
@@ -11459,7 +11758,9 @@ function filmProgress(input) {
 function moviesChannelOverlay(tile, source, name) {
   const input = favoriteInputOf(tile);
   const favorite = listFavorites().find((item) => item.input === input);
-  const film = atlanticTitle(tile.input)?.kind === 'film' || atlanticTitle(input)?.kind === 'film';
+  const filmTitle = atlanticTitle(tile.input)?.kind === 'film'
+    ? atlanticTitle(tile.input) : atlanticTitle(input)?.kind === 'film' ? atlanticTitle(input) : null;
+  const film = Boolean(filmTitle);
   if (!film && !isMoviesFolder(favorite?.group || '')) return null;
   if (episodeOf(source.url || '')) return null;
   const seen = new Set();
@@ -11477,7 +11778,7 @@ function moviesChannelOverlay(tile, source, name) {
     }))
     // Alphabetical, like More series ("The …" stays under T).
     .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base', numeric: true }));
-  return {
+  const data = {
     kind: 'movies',
     tab: 'MOVIES',
     kicker: 'Now playing',
@@ -11490,8 +11791,75 @@ function moviesChannelOverlay(tile, source, name) {
     type: 'FILM',
     live: false,
     meta: filmProgress(input),
+    groups: [],
     others,
   };
+  // This saga is only the current film's franchise. The rest of the folder stays A–Z.
+  if (filmTitle?.tmdb) {
+    franchiseForFilm({ tmdb: filmTitle.tmdb }).then((franchise) => {
+      if (!franchise?.entries?.length) return;
+      const view = grid.viewFor(tile.id);
+      if (!view || view.tile?.input !== tile.input) return;
+      const saved = listFavorites().filter((item) => isMoviesFolder(item.group));
+      const byTmdb = new Map();
+      for (const item of saved) {
+        const info = titleFavoriteInfo(item.input);
+        if (info?.kind === 'film' && info.tmdb) byTmdb.set(String(info.tmdb), item);
+      }
+      const story = hasStoryOrder(franchise.id, franchise.entries);
+      const sagaInputs = new Set();
+      for (const entry of franchise.entries) {
+        const item = byTmdb.get(String(entry.tmdb));
+        if (item && item.input !== tile.input) sagaInputs.add(item.input);
+      }
+      const remaining = data.others.filter((item) => !sagaInputs.has(item.input));
+      const groupFor = (mode) => {
+        const ordered = orderFranchise(franchise.entries, franchise.id, mode)
+          || orderFranchise(franchise.entries, franchise.id, 'release') || [];
+        return {
+          heading: `This saga · ${franchise.name}`,
+          note: story ? '' : 'Release order',
+          actions: story ? [
+            { label: 'Release', on: mode === 'release', run: () => showOrder('release') },
+            { label: 'Story', on: mode === 'story', run: () => showOrder('story') },
+          ] : null,
+          items: ordered.map((entry) => {
+            const item = byTmdb.get(String(entry.tmdb));
+            if (!item || item.input === tile.input) return null;
+            return {
+              name: item.name,
+              input: item.input,
+              poster: item.poster ? tmdbPosterUrl(item.poster) : entry.poster || '',
+              posterLookup: '',
+              meta: isFuture(entry) ? `Coming ${shortDate(entry.release)}` : filmProgress(item.input),
+              mark: 'film',
+            };
+          }).filter(Boolean),
+        };
+      };
+      const showOrder = (mode) => {
+        const live = grid.viewFor(tile.id);
+        if (!live || live.tile?.input !== tile.input) return;
+        franchiseOrders.set(franchise.id, mode);
+        const group = groupFor(mode);
+        live.updateChannelData({
+          ...data,
+          groups: group.items.length ? [group] : [],
+          others: remaining,
+          empty: remaining.length ? data.empty : 'No other movies outside this saga.',
+        });
+      };
+      const group = groupFor(franchiseOrders.get(franchise.id) || 'release');
+      if (!group.items.length) return;
+      view.updateChannelData({
+        ...data,
+        groups: [group],
+        others: remaining,
+        empty: remaining.length ? data.empty : 'No other movies outside this saga.',
+      });
+    }).catch(() => {});
+  }
+  return data;
 }
 
 /** A YouTube channel is an uploads feed, a bare UC… id, a channel page, or the native room. */
