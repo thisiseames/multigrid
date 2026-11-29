@@ -1,5 +1,5 @@
 {
- "updated": 1795981123850,
+ "updated": 1795982702762,
  "games": {
   "401873079": {
    "league": "NFL",
@@ -978,78 +978,6 @@
      "id": "PvV4g75Z94g",
      "title": "Amen Thompson (20 points) Highlights vs. Philadelphia 76ers",
      "rank": 1
-    }
-   ]
-  },
-  "401915291": {
-   "league": "Champions League",
-   "title": "Atlético 2–0 Viking FK",
-   "start": 1795636800000,
-   "sources": "feeds",
-   "videos": []
-  },
-  "401915292": {
-   "league": "Champions League",
-   "title": "Club Brugge 0–3 Liverpool",
-   "start": 1795636800000,
-   "sources": "feeds",
-   "videos": []
-  },
-  "401915373": {
-   "league": "Champions League",
-   "title": "Sporting 2–2 Man Utd",
-   "start": 1795636800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "cICYhxnmWHA",
-     "title": "Sporting U19s 2-2 Man Utd U19s | Highlights | UEFA Youth League",
-     "rank": 2
-    },
-    {
-     "id": "C02Vp7ZJb4w",
-     "title": "Sporting 2-2 Man Utd | Highlights | UEFA Champions League",
-     "rank": 2
-    }
-   ]
-  },
-  "401915374": {
-   "league": "Champions League",
-   "title": "PSG 2–2 AS Roma",
-   "start": 1795636800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "wVxDDEYlgbY",
-     "title": "PSG 2-2 ROMA | UCL HIGHLIGHTS 2026-27",
-     "rank": 2
-    }
-   ]
-  },
-  "401915375": {
-   "league": "Champions League",
-   "title": "Shakhtar 0–1 Fenerbahce",
-   "start": 1795636800000,
-   "sources": "feeds",
-   "videos": []
-  },
-  "401915376": {
-   "league": "Champions League",
-   "title": "Inter Milan 2–0 Stuttgart",
-   "start": 1795636800000,
-   "sources": "feeds",
-   "videos": []
-  },
-  "401915377": {
-   "league": "Champions League",
-   "title": "Lille 2–1 Bayern",
-   "start": 1795636800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "C6FnS8TeaTg",
-     "title": "Tough night in Lille | OSC Lille vs. FC Bayern 2-1 | Champions League Highlights",
-     "rank": 2
     }
    ]
   }
