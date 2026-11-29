@@ -93,7 +93,7 @@ import { leftText, tileCard, xrayAvailable } from './tileinfo.js';
 import { PAUSE_MS, liveGame, momentOf, noteChance, pickBig } from './redzone.js';
 import { findScore, normTitle, scoreLine, shardKey, votesText } from './scores.js';
 import { musicAlbumTitle, musicArtistGroups } from './music.js';
-import { DAY, artistSearchUrl, coverUrl, mergeNew, newFor, nextOffset, pickArtist, pickRelease, albumSearchUrl, releaseLine, releasesOf, releasesUrl, sameTitle } from './new-releases.js';
+import { DAY, artistSearchUrl, coverUrl, mergeNew, newFor, nextOffset, pickArtist, pickRelease, albumSearchUrl, singleSearchUrl, releaseLine, releasesOf, releasesUrl, sameTitle } from './new-releases.js';
 import { loadYouTubePlaylist } from './youtube-channel.js';
 import {
   addToDock, canPinToDock, dockItems, freeDockSlots, isAdded as isDockAdded, isPinned as isDockPinned,
@@ -8089,7 +8089,8 @@ async function checkNewReleases() {
     for (const group of groups) {
       const name = group.channel.name;
       let found = cache.ids[name.toLowerCase()];
-      if (!found || Date.now() - found.at > 30 * DAY) {
+      // An artist kept a month; one not found is asked again the next day (the search improved Nov 29).
+      if (!found || Date.now() - found.at > (found.id ? 30 : 1) * DAY || (!found.id && found.at < Date.parse('2026-11-30'))) {
         const answer = await askMB(artistSearchUrl(name), { quiet: true });
         if (!answer) { missed = true; continue; }
         found = cache.ids[name.toLowerCase()] = { id: pickArtist(answer, name), at: Date.now() };
@@ -8127,8 +8128,10 @@ const nrAdded = (item) => musicLibrary().some((group) => group.channel.name === 
   && group.albums.some((album) => sameTitle(musicAlbumTitle(group.channel.name, album.name), item.title)));
 async function nrFind(item) {
   if (!nrFound.has(item.id)) {
-    nrFound.set(item.id, fetch(albumSearchUrl(item)).then((answer) => (answer.ok ? answer.text() : '')).catch(() => '')
-      .then((page) => pickRelease(page, item)));
+    const read = (url) => fetch(url).then((answer) => (answer.ok ? answer.text() : '')).catch(() => '');
+    // A single: its official video, else (a second search) its official YouTube Music single playlist.
+    nrFound.set(item.id, read(albumSearchUrl(item)).then((page) => pickRelease(page, item)
+      || (item.kind === 'Single' ? read(singleSearchUrl(item)).then((next) => pickRelease(next, item)) : null)));
   }
   const pick = await nrFound.get(item.id);
   if (!pick) nrFound.delete(item.id); // ask again next time: YouTube's results vary between reads

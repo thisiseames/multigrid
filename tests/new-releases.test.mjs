@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { sameTitle, albumSearchUrl, artistSearchUrl, coverUrl, mergeNew, newFor, nextOffset, pickArtist, pickRelease, releaseLine, releasesOf, releasesUrl } from '../src/new-releases.js';
+import { sameTitle, singleSearchUrl, albumSearchUrl, artistSearchUrl, coverUrl, mergeNew, newFor, nextOffset, pickArtist, pickRelease, releaseLine, releasesOf, releasesUrl } from '../src/new-releases.js';
 
 // Real MusicBrainz answers and a YouTube search (via r.jina.ai), saved Nov 28.
 const fixture = (name) => JSON.parse(readFileSync(new URL(`./fixtures/nr-${name}.json`, import.meta.url)));
@@ -9,7 +9,7 @@ const now = Date.parse('2026-11-28T12:00:00Z');
 const DRAKE_CARD = ['Thank Me Later', 'Take Care', 'Nothing Was the Same', "If You're Reading This It's Too Late", 'Views', 'Scorpion', 'Certified Lover Boy', 'Honestly, Nevermind', 'Her Loss', 'For All the Dogs', '$ome $exy $ongs 4 U'];
 
 test('addresses', () => {
-  assert.equal(artistSearchUrl('DRAKE'), 'https://musicbrainz.org/ws/2/artist?query=artist%3A%22DRAKE%22&fmt=json&limit=5');
+  assert.equal(artistSearchUrl('DRAKE'), 'https://musicbrainz.org/ws/2/artist?query=%22DRAKE%22&fmt=json&limit=5');
   assert.match(releasesUrl('abc', 100), /release-group\?artist=abc&type=album\|single\|ep&fmt=json&limit=100&offset=100$/);
   assert.equal(coverUrl('rg1'), 'https://coverartarchive.org/release-group/rg1/front-250');
   assert.match(albumSearchUrl({ artist: 'Drake', title: 'ICEMAN', kind: 'Album' }), /search_query=Drake%20ICEMAN%20album$/);
@@ -37,6 +37,7 @@ test('new releases and albums missing from the card', () => {
   assert.ok(!titles.includes('Take Care'), 'already in the card');
   assert.ok(!titles.includes('$ome $exy $ongs 4 U'), '$ spelled S still matches the card');
   assert.ok(drake.every((item) => item.artist === 'Drake' && !item.inCard));
+  assert.ok(!titles.includes('So Far Gone'), 'at most 3 older missing albums per artist (the newest)');
   const weeknd = newFor('The Weeknd', releasesOf([fixture('rg-weeknd')]), ['Hurry Up Tomorrow', 'Dawn FM', 'After Hours', 'Starboy', 'Beauty Behind the Madness', 'Kiss Land', 'House of Balloons', 'Thursday', 'Echoes of Silence', 'Trilogy', 'My Dear Melancholy,'], now);
   assert.equal(weeknd[0].title, 'Hong Kong');
   assert.equal(weeknd[0].kind, 'Single');
@@ -72,4 +73,24 @@ test('nothing not out yet; title matching', () => {
   assert.deepEqual(newFor('X', [{ id: 'f', title: 'Later', kind: 'Album', date: '2027-02-01' }], [], now), []);
   assert.ok(sameTitle('$ome $exy $ongs 4 U', 'Some Sexy Songs 4 U'));
   assert.ok(!sameTitle('Views', 'Scorpion'));
+});
+
+// Owner, Nov 29: only Hong Kong played; other singles said "Not found to play". Real search pages saved Nov 29.
+const page = (name) => readFileSync(new URL(`./fixtures/nr-ytsearch-${name}.md`, import.meta.url), 'utf8');
+test('singles: French "Clip officiel", "123" = "1 2 3", and the official single playlist when there is no video', () => {
+  assert.deepEqual(pickRelease(page('vegedream'), { title: 'Longue vie à nous', artist: 'Vegedream', kind: 'Single' }), { video: 'dTAvRT_4eQk' });
+  assert.deepEqual(pickRelease(page('akon'), { title: '123 Back It Up', artist: 'Akon', kind: 'Single' }), { video: 'AAAFmen7T2U' });
+  const doomsday = { title: 'Doomsday Generation (Slacker for the Ages)', artist: 'Fall Out Boy', kind: 'Single' };
+  assert.equal(pickRelease(page('doomsday'), doomsday), null, 'only leaks, lyrics and covers: no guess');
+  assert.deepEqual(pickRelease(page('doomsday-single'), doomsday), { list: 'OLAK5uy_n8i8Hqj5XAo7GVCT0mwowWQHN3C5HYNBg' });
+  assert.equal(pickRelease(page('doomsday-single'), { title: 'DOOMSDAY', artist: 'Fall Out Boy', kind: 'Single' }), null, 'DOOMSDAY is not Doomsday Generation');
+  assert.equal(pickRelease('[Fall Out Boy - DOOMSDAY GENERATION (Official Video)](https://www.youtube.com/watch?v=CCCCCCCCCCC)', { title: 'DOOMSDAY', artist: 'Fall Out Boy', kind: 'Single' }), null);
+  assert.match(singleSearchUrl(doomsday), /search_query=Fall%20Out%20Boy%20Doomsday%20Generation%20\(Slacker%20for%20the%20Ages\)%20single$/);
+});
+
+test('artists filed under another name: Kanye West is "Ye", Yung Bleu is "BLEU"', () => {
+  const ye = { artists: [{ id: 'ye', name: 'Ye', score: 100, aliases: [{ name: 'Kanye West' }, { name: 'Ye' }] }, { id: 'tribute', name: 'Kanye West Tribute Band', score: 80 }] };
+  assert.equal(pickArtist(ye, 'KANYE WEST'), 'ye');
+  const bleu = { artists: [{ id: 'bleu', name: 'BLEU', score: 100, aliases: [{ name: 'Yung Bleu' }] }] };
+  assert.equal(pickArtist(bleu, 'YUNG BLEU'), 'bleu');
 });

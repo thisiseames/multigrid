@@ -94,3 +94,15 @@ three May 15, 2026 albums: ICEMAN, HABIBTI, MAID OF HONOUR; the card stops at $o
 - Play ICEMAN → Music player on list OLAK5uy_kqSi8_5xftV9vMPCPCGn5WyKaoBKn8YEo (stand-in YouTube); Play Hong Kong →
   its official video hX9S94XsySk. Add to Music → "DRAKE · ICEMAN" in MUSIC, item shows Added. Home row shows.
 - Not seen here: real YouTube playback; real covers (coverartarchive.org blocked on this test machine).
+
+## Fix, Nov 29 (owner: "playing the singles doesn't work", only Hong Kong played; said go)
+- Singles: "official" also as "officiel"/"oficial" (Vegedream "Clip officiel"); digits squashed ("123" = "1 2 3",
+  Akon); the whole title must match, not the start of a longer one (DOOMSDAY ≠ DOOMSDAY GENERATION); no official
+  video → a second search "<artist> <title> single" for its official YouTube Music single playlist (Fall Out Boy
+  "Doomsday Generation"). Still "not found" when YouTube has neither (DOOMSDAY on Nov 29).
+- Artists filed under another name: the MusicBrainz search is a plain phrase (aliases count): Kanye West = "Ye",
+  Yung Bleu = "BLEU". An artist not found is asked again after a day (older empty answers re-asked once).
+- Change from default 1 (tell the owner): older albums missing from a card are capped at the newest 3 per
+  artist (Kanye otherwise filled half the list with YE LIVE IN MEXICO, WAR, YE-VANGELION, Donda 2…).
+- Test script: scratchpad nr2.mjs (Music pack entries for Kanye, Fall Out Boy, Akon, Vegedream, Yung Bleu; plays
+  each single). Watch out: a playing song keeps re-saving multigrid.music.v1, so check the album name exactly.
