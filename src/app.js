@@ -11804,6 +11804,9 @@ $('team-button').addEventListener('click', () => {
 
 /* ---------- Reader ---------- */
 
+// A story's "Play in a tile" (Watch the story, in src/players.js) puts its video on the wall.
+document.addEventListener('multigrid:addstream', (event) => { if (event.detail?.input) { closePopovers(); addStream(event.detail.input); } });
+
 const READER_TAB_KEY = 'multigrid.readertab.v1';
 const READER_GROUPS = ['All', 'News', 'Sport', 'Man United', 'Entertainment', 'Tech', 'Travel', 'Podcasts & Video'];
 let readerTab = (() => { try { return localStorage.getItem(READER_TAB_KEY) || 'All'; } catch { return 'All'; } })();
@@ -11875,7 +11878,8 @@ function readerPicture(item, cls) {
 }
 
 function kindBadge(item) {
-  if (item.kind === 'youtube') return el('span', { class: 'rkind is-video' }, icon('play'), 'Video');
+  // Watch the story: an article with its official video gets the same ▶ Video mark.
+  if (item.kind === 'youtube' || item.watch?.video) return el('span', { class: 'rkind is-video' }, icon('play'), 'Video');
   if (item.kind === 'podcast') return el('span', { class: 'rkind is-podcast' }, icon('sound'), 'Listen');
   return null;
 }

@@ -2201,6 +2201,31 @@ function audioPlayer(source, options) {
   };
 }
 
+/**
+ * A story's video: its picture with Play and "Video · CNN"; Play starts it in place (with sound: you
+ * tapped it); "Play in a tile" puts it on the wall instead (app.js listens for multigrid:addstream).
+ */
+function storyVideo(watch, picture) {
+  const input = `https://www.youtube.com/watch?v=${watch.video}`;
+  const box = el('div', { class: 'reader-watch' });
+  const still = el('img', { src: picture || `https://i.ytimg.com/vi/${watch.video}/hqdefault.jpg`, alt: '', referrerPolicy: 'no-referrer' });
+  const play = el('button', {
+    type: 'button', class: 'reader-watch-play', title: `Play: ${watch.title || 'video'}`,
+    on: {
+      click() {
+        const frame = makeFrame(buildEmbedUrl(parseSource(input), { muted: false, autoplay: true }, { origin: location.origin }));
+        frame.className = 'reader-watch-frame';
+        frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        play.replaceWith(frame);
+      },
+    },
+  }, still, el('span', { class: 'reader-watch-mark' }, icon('play', 22)), el('span', { class: 'reader-watch-badge' }, icon('play'), `Video · ${watch.channel}`));
+  box.append(play, el('p', { class: 'reader-watch-line' },
+    el('span', { textContent: watch.title || '' }),
+    el('button', { type: 'button', class: 'reader-watch-tile', textContent: 'Play in a tile', on: { click: () => document.dispatchEvent(new CustomEvent('multigrid:addstream', { detail: { input } })) } })));
+  return box;
+}
+
 /** A Reader story's text, picture and page link, ready for a tile or the Desk. */
 export async function readerStoryPage(readerId, fallbackTitle = 'Story') {
   await loadIndex();
@@ -2220,11 +2245,14 @@ export async function readerStoryPage(readerId, fallbackTitle = 'Story') {
     el('h1', { textContent: title }),
   ];
   const picture = item?.image || story?.image;
+  // Watch the story: the story's official video (notes/plans/watch-the-story.md) takes the picture's place.
+  const watch = item?.watch?.video ? storyVideo(item.watch, picture) : null;
+  if (watch) parts.push(watch);
   if (story?.html) {
-    if (picture && !story.html.includes(picture)) parts.push(el('img', { class: 'reader-hero', src: picture, alt: '', referrerPolicy: 'no-referrer' }));
+    if (!watch && picture && !story.html.includes(picture)) parts.push(el('img', { class: 'reader-hero', src: picture, alt: '', referrerPolicy: 'no-referrer' }));
     parts.push(el('div', { class: 'reader-body' }, safeFragment(story.html)));
   } else {
-    if (picture) parts.push(el('img', { class: 'reader-hero', src: picture, alt: '', referrerPolicy: 'no-referrer' }));
+    if (!watch && picture) parts.push(el('img', { class: 'reader-hero', src: picture, alt: '', referrerPolicy: 'no-referrer' }));
     if (item?.summary) parts.push(el('p', { class: 'reader-summary', textContent: item.summary }));
     parts.push(el('p', { class: 'reader-note', textContent: !hasKey()
       ? "This device isn't unlocked yet. Open your Reader unlock link on it once to read whole stories here."

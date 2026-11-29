@@ -61,7 +61,7 @@ violent" → CNN's report.
 - [x] 1. src/story-video.js: matcher (+ tests with saved feeds and Reader titles).
 - [x] 2. Job: build-reader.mjs reads the channel feeds, checks oEmbed, adds `watch: { video, channel }` to
        matched stories (highlights.json first for game reports).
-- [ ] 3. Page: ▶ on cards; Play in the story (tile, Desk, phone); "Play in a tile".
+- [x] 3. Page: ▶ on cards; Play in the story (tile, Desk, phone); "Play in a tile".
 - [ ] 4. Check at 1280 + 390 locally, push, verify live after a job run, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
@@ -81,3 +81,10 @@ violent" → CNN's report.
 - A local run (Nov 29): 172 videos, 31 stories with a video. Don't commit reader/ after a local run
   (job-owned): `git checkout -- reader/ && git clean -fdq reader/`.
 - "Sporting" was a filler word in club names → a club whose words are all fillers keeps them.
+- Page (step 3): storyVideo in src/players.js (readerStoryPage: tile, Desk, phone tile); "Play in a tile"
+  dispatches `multigrid:addstream` (app.js listens → addStream). List mark: kindBadge shows ▶ Video for
+  items with `watch`.
+- The general `.tile-body iframe` rule (absolute, full size) stretched the in-story video over everything,
+  hiding "Play in a tile": overridden by `.tile-body iframe.reader-watch-frame`.
+- Test script: scratchpad wts.mjs (serves reader/index.json with today's matches added, since the repo's
+  copy has none until the job runs on GitHub).
