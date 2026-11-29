@@ -448,6 +448,25 @@ export function readYouTubeSearch(html) {
   return out;
 }
 
+/** The Shorts on a YouTube search page → [{ id, title, views (text like "12K views"), when ("1d ago" or '') }]. */
+export function readYouTubeSearchShorts(html) {
+  const data = initialData(html);
+  if (!data) return null;
+  const out = [];
+  const seen = new Set();
+  walk(data, (node) => {
+    const short = node?.shortsLockupViewModel;
+    if (!short) return;
+    const id = clean(short.onTap?.innertubeCommand?.reelWatchEndpoint?.videoId)
+      || clean(String(short.entityId || '').replace(/^shorts-shelf-item-/, ''));
+    if (!/^[\w-]{11}$/.test(id) || seen.has(id)) return;
+    seen.add(id);
+    const [views = '', when = ''] = clean(short.overlayMetadata?.secondaryText?.content).split(/\s*·\s*/);
+    out.push({ id, title: clean(short.overlayMetadata?.primaryText?.content), views, when });
+  });
+  return out;
+}
+
 export function readYouTubeChannel(html, tab = 'videos') {
   const data = initialData(html);
   if (!data) return null;

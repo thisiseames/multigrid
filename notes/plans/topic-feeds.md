@@ -1,4 +1,4 @@
-# Topic feeds in Reels — plan (waiting for the owner's go)
+# Topic feeds in Reels — plan (owner said go Nov 29; building)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Owner's devices: MacBook (Chrome) + iPhone (Chrome).
@@ -38,9 +38,14 @@ a vertical feed of YouTube Shorts about it, searched live each time it opens. Sa
   machine (stand-in), so checked by the Short ids handed to the player.
 
 ## Steps (tick + commit + push each)
-- [ ] 1. Read Shorts from the search page + the topic feed's list (filter, this-week fallback) + tests.
+- [x] 1. Read Shorts from the search page + the topic feed's list (filter, this-week fallback) + tests.
 - [ ] 2. `shortsearch:<topic>` source → the existing Shorts scroller; search box in the Reels menu.
 - [ ] 3. Save as a Reels row (☆), rows up/down/remove/+, sync.
 - [ ] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
+- Step 1: youtube-channel.js readYouTubeSearchShorts (shortsLockupViewModel → id, title, "12K views", "1d ago");
+  src/topic-feeds.js topicSearchUrl (sp=EgIIAw%253D%253D — double-encoded through the reader; passed that way the
+  Shorts also carry their age, single-encoded they don't), viewCount, topicShorts (≥1,000 views; newest first and
+  ≤30 days when ages are known, unless fewer than 10 remain), saved topics (multigrid.topics.v1). The "this week"
+  filter doesn't actually limit Shorts (a 6-month-old one still comes) — the 30-day cut does.
