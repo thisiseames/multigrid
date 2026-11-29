@@ -386,6 +386,23 @@ function youtubePlayer(source, options) {
       level = next;
       api?.setVolume(next);
     },
+    // Whether YouTube's player is ready to take loadNow.
+    ready: () => Boolean(api?.loadPlaylist),
+    /** Play another video or playlist position in this same player, right now. The iPhone only lets a
+     * video start with sound inside a tap, so the Music player calls this from the tap itself instead of
+     * making a new player that would start a second later (notes/plans/phone-music.md). */
+    loadNow({ id = '', list = '', index = 0 } = {}, { muted: quiet = wanted, volume: loud = level } = {}) {
+      if (!api?.loadPlaylist) return false;
+      wanted = quiet;
+      level = loud;
+      if (!list && !id) return false;
+      api.setVolume(loud);
+      if (quiet) api.mute(); else api.unMute();
+      if (list) api.loadPlaylist({ list, listType: 'playlist', index: Math.max(0, index) });
+      else api.loadVideoById(id);
+      api.playVideo();
+      return true;
+    },
     destroy() {
       destroyed = true;
       clearInterval(keeper);

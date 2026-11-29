@@ -8287,7 +8287,7 @@ function openPodcast(input, extra = {}) {
   if (!source.ok || source.kind !== 'audio') return;
   if (audioDock) closeAudioDock({ restoreDocks: false });
   const restore = Boolean(extra.restore);
-  if (musicState && !musicPaused) musicPause();
+  if (musicState) musicPause();
   if (podcastState && podcastAudio && podcastState.url === source.url) {
     drawPodcastDock();
     if (!restore) {
@@ -8437,12 +8437,12 @@ function syncMusicButton() {
 }
 
 function musicPause() {
-  if (!musicPaused) {
-    musicPaused = true;
-    musicPlayer?.setPaused(true);
-    saveMusic();
-    paintMusic();
-  }
+  // A song still starting counts as paused in the dock, but the player is told to stop all the same.
+  if (!musicPlayer && musicPaused) return;
+  musicPaused = true;
+  musicPlayer?.setPaused(true);
+  saveMusic();
+  paintMusic();
 }
 
 function musicToggle() {
@@ -8453,6 +8453,8 @@ function musicToggle() {
   }
   const next = musicPaused;
   musicPaused = !next;
+  // The phone's ready-made player waits muted; it gets its sound in this same tap.
+  if (next) { musicPlayer.setVolume(Number(musicState.volume) || 100); musicPlayer.setMuted(Boolean(musicState.muted)); }
   musicPlayer.setPaused(!next);
   paintMusic();
   saveMusic();
@@ -8559,6 +8561,57 @@ function startMusicTimer() {
   }, 1000);
 }
 
+const isPhoneScreen = () => document.body.classList.contains('is-phone');
+
+/** The Music player's YouTube player. What it describes comes from musicState, so the phone's ready-made
+ * player stays right when it is handed a new song. */
+function makeMusicPlayer(source, { muted, volume, autoplay }) {
+  return createPlayer(source, {
+    muted,
+    volume,
+    autoplay,
+    env,
+    describe: () => {
+      const track = musicCurrentTrack();
+      return { input: track?.url || `https://www.youtube.com/playlist?list=${musicState?.list || ''}`, name: track?.title || musicState?.albumName || 'Music' };
+    },
+    onError(message) { if (musicState) toast(message); },
+    onCapability() { paintMusic(); syncMusicButton(); },
+    onPlayState(paused) {
+      if (!musicState) return;
+      musicPaused = paused;
+      paintMusic(); saveMusic(); renderSound(); syncMusicButton();
+    },
+  });
+}
+
+/** Phone: make the Music player's YouTube player ahead of time, silent and not playing, in the dock's video
+ * slot (moving an iframe reloads it, so it is made where it will play). A song tap then starts it inside
+ * the tap, which the iPhone allows (plan notes/plans/phone-music.md). */
+function warmMusicPlayer() {
+  if (!isPhoneScreen() || musicPlayer || audioDock) return;
+  let url = '';
+  if (musicState?.list) {
+    const track = musicCurrentTrack();
+    url = track?.id
+      ? `https://www.youtube.com/watch?v=${track.id}&list=${musicState.list}&index=${musicState.index + 1}`
+      : `https://www.youtube.com/playlist?list=${musicState.list}`;
+  } else {
+    const album = musicLibrary().flatMap((group) => group.albums).find((item) => musicListOf(item));
+    if (album) url = `https://www.youtube.com/playlist?list=${musicListOf(album)}`;
+  }
+  const source = url ? parseSource(url) : null;
+  if (!source?.ok) return;
+  musicPlayer = makeMusicPlayer(source, { muted: true, volume: Number(musicState?.volume) || 100, autoplay: false });
+  if (!musicPlayer) return;
+  drawMusicDock();
+  musicPlayer.start();
+  if (musicState) {
+    musicPendingSeek = Number(musicState.at) || 0;
+    startMusicTimer();
+  }
+}
+
 function beginMusic(group, album, tracks, index, at = 0) {
   if (audioDock) closeAudioDock({ restoreDocks: false });
   const list = musicListOf(album);
@@ -8574,8 +8627,13 @@ function beginMusic(group, album, tracks, index, at = 0) {
   if (!source.ok) { toast(source.error || "That music link can't play here."); return; }
   const volume = Number(musicState?.volume) || 100;
   const muted = Boolean(musicState?.muted);
-  musicPlayer?.destroy();
-  musicPlayer = null;
+  // Phone: the ready-made player takes the song inside this tap, which is the only way the iPhone lets it
+  // start with sound. Anywhere else (or if it isn't ready yet) a new player starts as before.
+  const reuse = isPhoneScreen() && Boolean(musicPlayer?.ready?.());
+  if (!reuse) {
+    musicPlayer?.destroy();
+    musicPlayer = null;
+  }
   musicState = {
     albumInput: album.input,
     albumName: album.name || musicState?.albumName || 'Music',
@@ -8589,31 +8647,30 @@ function beginMusic(group, album, tracks, index, at = 0) {
     trackTitle: track?.title || album.name || 'Music',
     cover: track?.cover || album.poster || '',
   };
-  musicPaused = false;
+  // The dock shows Play until YouTube says the song is playing: the iPhone can refuse to start it,
+  // and a Pause button over a silent player made the first tap do nothing (plan notes/plans/phone-music.md).
+  musicPaused = true;
   musicPendingSeek = Number(at) || 0;
-  musicPlayer = createPlayer(source, {
-    muted,
-    volume,
-    autoplay: true,
-    env,
-    describe: () => ({ input: track?.url || `https://www.youtube.com/playlist?list=${list}`, name: track?.title || album.name || 'Music' }),
-    onError(message) { toast(message); },
-    onCapability() { paintMusic(); syncMusicButton(); },
-    onPlayState(paused) { musicPaused = paused; paintMusic(); saveMusic(); renderSound(); },
-  });
-  if (!musicPlayer) {
-    musicState = null;
-    toast("That song couldn't start.");
-    syncMusicButton();
-    return;
+  if (reuse) {
+    musicPlayer.loadNow({ id: track?.id || '', list, index: track && list ? chosen : 0 }, { muted, volume });
+    if (podcastAudio && !podcastAudio.paused) podcastAudio.pause();
+    drawMusicDock();
+  } else {
+    musicPlayer = makeMusicPlayer(source, { muted, volume, autoplay: true });
+    if (!musicPlayer) {
+      musicState = null;
+      toast("That song couldn't start.");
+      syncMusicButton();
+      return;
+    }
+    if (podcastAudio && !podcastAudio.paused) podcastAudio.pause();
+    drawMusicDock();
+    const holder = $('music-dock')?.querySelector('.music-video');
+    if (holder) holder.replaceChildren(musicPlayer.el);
+    musicPlayer.start();
+    musicPlayer.setVolume(volume);
+    musicPlayer.setMuted(muted);
   }
-  if (podcastAudio && !podcastAudio.paused) podcastAudio.pause();
-  drawMusicDock();
-  const holder = $('music-dock')?.querySelector('.music-video');
-  if (holder) holder.replaceChildren(musicPlayer.el);
-  musicPlayer.start();
-  musicPlayer.setVolume(volume);
-  musicPlayer.setMuted(muted);
   if (!queue.length) {
     musicTracks.set(list, { loading: true });
     hydrateMusicTracks(list, musicPlayer);
@@ -9452,7 +9509,7 @@ function musicNowBar() {
 function drawMusicDock() {
   const dock = $('music-dock');
   if (!dock) return;
-  if (!musicState) { dock.hidden = true; return; }
+  if (!musicState && !musicPlayer) { dock.hidden = true; return; }
   if (!dock.dataset.ready) {
     const holder = el('span', { class: 'music-video' });
     const title = el('b', { class: 'music-now-title' });
@@ -9473,10 +9530,11 @@ function drawMusicDock() {
       el('span', { class: 'music-now-line' }, seek, time));
     dock.dataset.ready = '1';
   }
-  dock.hidden = false;
   const holder = dock.querySelector('.music-video');
   if (holder && musicPlayer?.el && holder.firstChild !== musicPlayer.el) holder.replaceChildren(musicPlayer.el);
   dock.classList.toggle('has-video', Boolean(musicPlayer?.el));
+  // The phone's ready-made player waits in a hidden dock until a song is chosen.
+  dock.hidden = !musicState;
   paintMusic();
 }
 
@@ -9721,6 +9779,7 @@ function buildMusicMenu() {
 function openMusicMenu() {
   if (!$('music-menu').hidden) { closePopovers(); return; }
   togglePopover($('music-button'), $('music-menu'), buildMusicMenu);
+  warmMusicPlayer();
 }
 
 function restoreMusic() {
@@ -9745,6 +9804,7 @@ function restoreMusic() {
   drawMusicDock();
   syncMusicButton();
   paintMusic();
+  warmMusicPlayer();
 }
 
 /* ---------- Audio Dock: a video player in the music dock slot ---------- */
@@ -18029,7 +18089,7 @@ $('live-button').addEventListener('click', () => {
 new ResizeObserver(() => { if (liveWs) sizeLivePanel(); }).observe($('live-room-stage'));
 window.addEventListener('resize', () => { if (liveWs) sizeLivePanel(); });
 $('tiktok-button').addEventListener('click', () => togglePopover($('tiktok-button'), $('tiktok-menu'), buildTikTokMenu));
-$('music-button').addEventListener('click', () => togglePopover($('music-button'), $('music-menu'), buildMusicMenu));
+$('music-button').addEventListener('click', () => { togglePopover($('music-button'), $('music-menu'), buildMusicMenu); warmMusicPlayer(); });
 setTimeout(() => refreshLiveStatuses(), 2000);
 setInterval(() => { if (!document.hidden) refreshLiveStatuses(); }, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshLiveStatuses(); });

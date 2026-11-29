@@ -1,4 +1,4 @@
-# Music plays on the iPhone — plan (waiting for the owner's go)
+# Music plays on the iPhone — plan (owner said go Nov 29; building)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Owner's devices: MacBook (Chrome) + iPhone (Chrome).
@@ -36,8 +36,19 @@ Any agent can pick this up: do the steps in order, tick each box, commit + push 
 - Not possible here: a real iPhone. The owner checks on his iPhone after it's live.
 
 ## Steps (tick + commit + push each)
-- [ ] 1. Dock state: Play until YouTube reports playing (`musicPaused` true on start; onPlayState sets it).
-- [ ] 2. Phone: ready-made music player when the Music sheet opens; song taps load + unmute + play inside the tap.
+- [x] 1. Dock state: Play until YouTube reports playing (`musicPaused` true on start; onPlayState sets it).
+- [x] 2. Phone: ready-made music player when the Music sheet opens; song taps load + unmute + play inside the tap.
 - [ ] 3. Check with the user-gesture autoplay rule at 390 and 1280, push, verify live, notes, plan DONE.
 
 ## Gotchas found while building
+- Built (steps 1–2): app.js `beginMusic` starts with `musicPaused = true` (onPlayState flips it); `musicPause` always
+  tells the player (a song still starting counts as paused); podcast start pauses music whenever musicState exists.
+  players.js youtubePlayer `ready()` + `loadNow({id,list,index},{muted,volume})` (sound set first, then
+  loadPlaylist/loadVideoById, then playVideo). app.js `makeMusicPlayer` (describe reads musicState), `warmMusicPlayer`
+  (phone only: silent, no autoplay, made inside the dock's .music-video slot while the dock stays hidden — moving an
+  iframe reloads it), called when the Music sheet opens (both openMusicMenu and the #music-button click handler) and
+  after restoreMusic. On the phone `beginMusic` reuses it when ready; `musicToggle` sets volume/mute before play.
+- Unit tests: none added — the dock state lives in app.js; covered by the browser test instead.
+- Test: scratchpad phmusic.mjs, a stand-in YouTube API with the iPhone rule (sound only inside a tap; unmuting
+  outside a tap pauses). On the old live site it reproduced the bug exactly ("REFUSED autoplay", dock showed Pause,
+  first tap paused). Chrome's `--autoplay-policy` flag wasn't usable: the real YouTube can't load here.
