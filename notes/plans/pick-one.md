@@ -13,7 +13,8 @@ pairwise choices take less effort and are more reliable than star ratings for a 
 ## Running cost: $0 a month
 - Titles: what MULTIGRID already has (catalog.json, lists.json, similar.json: 418 titles with pictures, genres and
   scores) **plus classics**: the weekly catalog job (GitHub Actions, free on a public repo) also asks JustWatch's
-  free popularTitles for all-time popular films and series by decade (1970s–2010s), ~500–800 more titles.
+  free popularTitles for all-time popular films and series by decade, 1990s–2010s only (owner, Nov 29: "Cap it
+  at 1990": nothing released before 1990), ~400–600 more titles.
 - Play/Add: Atlantic, as The Multigrid Ten does. No new service, no key, no account.
 
 ## My defaults (each: change it?)
@@ -44,7 +45,7 @@ pairwise choices take less effort and are more reliable than star ratings for a 
   lists.json 9 lists / 180 entries, similar.json 60 films + 48 series with neighbours → 418 unique titles with
   pictures; 263 from 2020+, 82 before 2010, 26 before 2000.
 - tools/build-catalog.mjs asks JustWatch popularTitles (CA, first 100, a genre filter); a release-year filter per
-  decade gives the classics. catalog.yml runs it daily.
+  decade gives the classics (1990–2019; nothing before 1990). catalog.yml runs it daily.
 - src/for-you.js tasteOf counts a favourite only if its title is in catalog.json (so most Atlantic series favourites
   don't shape the Ten); "the taste never leaves the browser" today.
 - Sync (src/sync.js) carries favorites, layouts and Continue watching places as keyed items; Pick One adds keyed
@@ -59,7 +60,7 @@ pairwise choices take less effort and are more reliable than star ratings for a 
   shows; no periwinkle.
 
 ## Steps (tick + commit + push each)
-- [ ] 1. Classics in the catalog job (decades, films and series) + tests; run it.
+- [ ] 1. Classics in the catalog job (1990s, 2000s, 2010s; films and series; nothing before 1990) + tests; run it.
 - [ ] 2. src/pick-one.js: pool, pairs, Elo, picks, taste (with all favourites) + tests.
 - [ ] 3. The Pick One sheet (laptop + phone), Home card and the Ten's button; Play/Add.
 - [ ] 4. Sync the taste (Pick One choices, Seen it); the Ten uses the fuller, synced taste.
