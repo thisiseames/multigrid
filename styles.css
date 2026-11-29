@@ -1055,6 +1055,8 @@ body.is-phone .following-box { width: calc(100vw - 24px); }
 .music-artist-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 .music-artist-art.is-face { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; }
 .music-artist-art.is-face img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.music-artist-art.is-video { overflow: hidden; }
+.music-artist-art.is-video img { width: 100%; height: 100%; display: block; object-fit: cover; }
 .on-screen-grid,
 .music-menu .music-artist-section ul.on-screen-grid,
 .music-artist-box .music-artist-section ul.on-screen-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); flex-direction: initial; gap: 12px 10px; list-style: none; margin: 0; padding: 0; }

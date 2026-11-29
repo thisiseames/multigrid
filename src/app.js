@@ -66,6 +66,7 @@ import {
   CREDITS_TTL, ON_SCREEN_BANDS, ON_SCREEN_IDS, onScreenCredits, onScreenKey, personPageUrl,
   pickArtistPerson, pickTrailer, trailerSearchUrl,
 } from './on-screen.js';
+import { onStageSearchUrl, pickLivePerformances } from './on-stage.js';
 import { bestTmdbMatch, favoriteTitle, searchTmdbTitles, tmdbPosterUrl } from './series-search.js';
 import {
   TRANSFER_PREFIX, deleteSaved, favoriteName, findSaved, folderForCategory, importFavorites, isFolderClosed, isMixerOpen, isOneSound, setOneSound, listFavorites, listFolders, listSaved,
@@ -7703,9 +7704,12 @@ var audioDockUI = null; // eslint-disable-line no-var
 var audioDockTimer = null; // eslint-disable-line no-var
 
 const ON_SCREEN_KEY = 'multigrid.onscreen.v1';
+const ON_STAGE_KEY = 'multigrid.onstage.v1';
+const ON_STAGE_TTL = 7 * 24 * 60 * 60 * 1000;
 const onScreenLoading = new Set();
 const onScreenPending = new Map();
 const onScreenTrailers = new Map();
+const onStageLoading = new Set();
 
 const readOnScreen = () => {
   try { return JSON.parse(localStorage.getItem(ON_SCREEN_KEY) || '{}') || {}; } catch { return {}; }
@@ -7719,6 +7723,20 @@ const storeOnScreen = (key, patch) => {
   const artists = store.artists && typeof store.artists === 'object' ? store.artists : {};
   artists[key] = { ...(artists[key] || {}), ...patch };
   writeOnScreen({ v: 1, artists });
+};
+
+const readOnStage = () => {
+  try { return JSON.parse(localStorage.getItem(ON_STAGE_KEY) || '{}') || {}; } catch { return {}; }
+};
+const writeOnStage = (value) => {
+  try { localStorage.setItem(ON_STAGE_KEY, JSON.stringify(value)); } catch { /* not remembered */ }
+};
+const onStageEntry = (key) => readOnStage().artists?.[key] || {};
+const storeOnStage = (key, patch) => {
+  const store = readOnStage();
+  const artists = store.artists && typeof store.artists === 'object' ? store.artists : {};
+  artists[key] = { ...(artists[key] || {}), ...patch };
+  writeOnStage({ v: 1, artists });
 };
 
 const musicLibrary = () => musicArtistGroups(listFavorites().filter((item) => item.group.toLocaleLowerCase() === 'music'));
@@ -8130,6 +8148,67 @@ function onScreenSection(group) {
     }
     section.hidden = true;
     loadOnScreen(group).then(draw).catch(() => {});
+  };
+  draw();
+  return section;
+}
+
+/* On Stage: live performances/concerts/sessions from one YouTube search, kept seven days. */
+async function loadOnStage(group) {
+  const key = onScreenKey(group.channel.name);
+  if (!key || onStageLoading.has(key)) return;
+  const entry = onStageEntry(key);
+  if (entry.at && Date.now() - entry.at < ON_STAGE_TTL) return;
+  onStageLoading.add(key);
+  try {
+    const response = await fetch(onStageSearchUrl(group.channel.name), {
+      cache: 'no-store',
+      signal: AbortSignal.timeout?.(20000),
+    });
+    if (!response.ok) return;
+    const items = pickLivePerformances(await response.text(), group.channel.name);
+    storeOnStage(key, { at: Date.now(), items });
+  } catch {
+    // Hide; the next artist-page open tries again. No error banner.
+  } finally {
+    onStageLoading.delete(key);
+  }
+}
+
+function onStageRow(item) {
+  const art = el('span', { class: 'music-artist-art is-video' }, icon('play', 18));
+  const image = el('img', {
+    src: `https://i.ytimg.com/vi/${encodeURIComponent(item.id)}/hqdefault.jpg`,
+    alt: '', loading: 'lazy', referrerPolicy: 'no-referrer',
+    on: { error(event) { event.currentTarget.remove(); } },
+  });
+  art.append(image);
+  return el('li', {}, el('button', {
+    type: 'button', class: 'music-artist-pick on-stage-row', title: `Play ${item.title}`,
+    on: { click: () => { closePopovers(); playExtra({ id: item.id, title: item.title, note: 'Live · YouTube' }); } },
+  },
+  art,
+  el('span', { class: 'music-artist-text' }, el('b', { textContent: item.title }), el('small', { textContent: 'Live · YouTube' })),
+  icon('play', 14)));
+}
+
+function onStageSection(group) {
+  const section = el('section', { class: 'music-artist-section on-stage', aria: { label: 'On Stage' } });
+  const key = onScreenKey(group.channel.name);
+  const draw = () => {
+    const entry = onStageEntry(key);
+    if (entry.items?.length) {
+      section.hidden = false;
+      section.replaceChildren(
+        el('h3', { textContent: 'On Stage' }),
+        el('ul', {}, ...entry.items.map(onStageRow)));
+      if (Date.now() - entry.at > ON_STAGE_TTL && !onStageLoading.has(key)) loadOnStage(group).then(draw).catch(() => {});
+      return;
+    }
+    if (entry.at && Date.now() - entry.at < ON_STAGE_TTL) { section.hidden = true; return; }
+    if (onStageLoading.has(key)) { section.hidden = true; return; }
+    section.hidden = true;
+    loadOnStage(group).then(draw).catch(() => {});
   };
   draw();
   return section;
@@ -8904,7 +8983,8 @@ function buildMusicMenu() {
           el('span', { class: 'music-artist-text' }, el('b', { textContent: musicAlbumTitle(group.channel.name, item.name) }), el('small', { textContent: 'Album playlist' })),
           icon('next', 14)))))),
       musicSinglesSection(group),
-      onScreenSection(group));
+      onScreenSection(group),
+      onStageSection(group));
   } else {
     const list = musicListOf(album);
     const cached = musicTracks.get(list)
@@ -10494,6 +10574,7 @@ function openMusicArtist(group, holder) {
       el('h3', { textContent: 'Singles' }),
       el('ul', {}, ...group.singles.map((single) => row({ ...single, name: musicAlbumTitle(channel.name, single.name) }, 'Single', true)))) : null,
     onScreenSection(group),
+    onStageSection(group),
   ].filter(Boolean));
   box.addEventListener('close', () => box.remove());
   document.body.append(box);
