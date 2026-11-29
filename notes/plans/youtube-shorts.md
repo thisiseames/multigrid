@@ -112,7 +112,7 @@ $0/month. No new key, account, job or paid service.
    folder.
 
 ## 8. Status
-BUILT Nov 29, 2026. `src/shorts.js`, the `shorts:feed` source, the scroll-snap Shorts player,
-the Reels row/checklist and the 10-minute channel cache are in the working tree. The row plays
-the remembered feed directly, with a check button for the checklist. 626 tests pass. Local
-1440 and 390 checks passed; live check follows deploy.
+LIVE Nov 29, 2026. `src/shorts.js`, the `shorts:feed` source, the scroll-snap Shorts player,
+the Reels row/checklist and the 10-minute channel cache are live. The row plays the remembered
+feed directly, with a check button for the checklist. 626 tests pass; 1440 and 390 checked live.
+Live at 34e7e4a.
