@@ -430,6 +430,24 @@ export function loadYouTubePlaylist(raw, { force = false, signal } = {}) {
 }
 
 /** One channel page: header, its tabs, and the requested tab's items. */
+/** A YouTube search results page → [{ id, title, cover, published, channel, channelId }] (Music videos uses it). */
+export function readYouTubeSearch(html) {
+  const data = initialData(html);
+  if (!data) return null;
+  const out = [];
+  const seen = new Set();
+  walk(data, (node) => {
+    const video = node?.videoRenderer;
+    if (!video) return;
+    const base = legacyVideo(video);
+    if (!base || seen.has(base.id)) return;
+    seen.add(base.id);
+    const owner = video.ownerText?.runs?.[0];
+    out.push({ ...base, channel: clean(owner?.text), channelId: clean(owner?.navigationEndpoint?.browseEndpoint?.browseId) });
+  });
+  return out;
+}
+
 export function readYouTubeChannel(html, tab = 'videos') {
   const data = initialData(html);
   if (!data) return null;

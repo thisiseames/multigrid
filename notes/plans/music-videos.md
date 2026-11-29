@@ -1,4 +1,4 @@
-# Music videos — plan (waiting for the owner's go)
+# Music videos — plan (owner said go Nov 29; building)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Owner's devices: MacBook (Chrome) + iPhone (Chrome).
@@ -14,7 +14,7 @@ artists.
   search does). No key, no account.
 
 ## My defaults (each: change it?)
-1. **Shelf:** on the artist page after Albums and Singles: thumbnail, title, "3 years ago". Up to 12, newest first.
+1. **Shelf:** on the artist page after Albums and Singles: thumbnail, title, "3 years ago". Up to 20, newest first.
    Only official videos: title has "Official Video", "Official Music Video" or "(Video)", or the upload is from the
    artist's VEVO channel. No Shorts, lyric videos, visualisers, interviews, live streams, trailers.
 2. **Where the videos come from:** the newest uploads on the artist's own channel (Videos tab) **plus** one YouTube
@@ -45,10 +45,15 @@ artists.
   handed to the player.
 
 ## Steps (tick + commit + push each)
-- [ ] 1. src/music-videos.js: official filter, merge, recent + tests.
+- [x] 1. src/music-videos.js: official filter, merge, recent + tests.
 - [ ] 2. Artist page shelf + Play all + tap plays in the dock (laptop + phone).
 - [ ] 3. Watch big (tile / full screen) and Back.
 - [ ] 4. New music videos row (Home + Music → New releases).
 - [ ] 5. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
+- Step 1: src/music-videos.js (isOfficialVideo, isTheirs, ageDays, musicVideos, recentVideos, videoSongTitle,
+  videoSearchUrl) + youtube-channel.js readYouTubeSearch (search page HTML → videos with channel + channelId).
+  One search "ARTIST official music video" already returns ~12–20 real official videos with channel ids and "2w
+  ago" dates (checked on The Weeknd), so the shelf limit is 20 (12 cut "Blinding Lights"). ageDays: match the long
+  unit words first ("1 month" read as minutes before).
