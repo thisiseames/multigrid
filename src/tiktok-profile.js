@@ -8,6 +8,8 @@ const PROFILE_TTL = 10 * 60 * 1000;
 const VIDEO_LIMIT = 10;
 const profileCache = new Map();
 const profileInflight = new Map();
+const accountCache = new Map();
+const accountInflight = new Map();
 
 const decode = (value) => String(value || '').replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos);/gi, (match, code) => {
   const key = String(code).toLowerCase();
@@ -253,6 +255,27 @@ async function fetchProfile(name, signal) {
       } : video;
     }),
   };
+}
+
+/** One account's public embed: header + up to ten recent videos with covers. Cached ten minutes. */
+export async function loadTikTokAccount(raw, { force = false, signal } = {}) {
+  const name = normalName(raw);
+  if (!nameOk(name)) return Promise.reject(new Error("That isn't a TikTok username."));
+  const key = name.toLocaleLowerCase();
+  const known = accountCache.get(key);
+  if (!force && known && Date.now() - known.at < PROFILE_TTL) return Promise.resolve(known.data);
+  if (accountInflight.has(key)) return accountInflight.get(key);
+  const ask = readerHtml(`https://www.tiktok.com/embed/@${encodeURIComponent(name)}?lang=en-US`, signal)
+    .then((html) => {
+      const data = readTikTokEmbed(html);
+      if (!data?.user?.handle) throw new Error("TikTok didn't return that account.");
+      if (data.user.handle.toLocaleLowerCase() !== key) throw new Error("TikTok returned another account.");
+      accountCache.set(key, { at: Date.now(), data });
+      return data;
+    })
+    .finally(() => accountInflight.delete(key));
+  accountInflight.set(key, ask);
+  return ask;
 }
 
 /** A profile with up to ten enriched videos. Cached ten minutes; ten video pages per refresh. */

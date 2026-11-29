@@ -531,7 +531,7 @@ export function isBlockedMixedContent(source, env) {
 }
 
 /** The address of the player for a source. Muted and autoplay are decided per tile. */
-export function buildEmbedUrl(source, { muted, autoplay, controls = true }, env) {
+export function buildEmbedUrl(source, { muted, autoplay, controls = true, loop = true }, env) {
   if (source.kind === 'youtube') {
     const { id, list, channel, start, index, nocookie } = source.youtube;
     const base = `https://www.${nocookie ? 'youtube-nocookie' : 'youtube'}.com/embed/`;
@@ -586,7 +586,7 @@ export function buildEmbedUrl(source, { muted, autoplay, controls = true }, env)
   }
   if (source.kind === 'tiktok') {
     // TikTok has no "start muted" setting that can be undone, so sound is set by message.
-    return `https://www.tiktok.com/player/v1/${source.tiktok.id}?autoplay=${autoplay ? 1 : 0}&rel=0`;
+    return `https://www.tiktok.com/player/v1/${source.tiktok.id}?autoplay=${autoplay ? 1 : 0}&muted=${muted ? 1 : 0}&rel=0${loop ? '' : '&loop=0'}`;
   }
   if (source.kind === 'x') {
     return `https://platform.twitter.com/embed/Tweet.html?id=${source.x.id}&theme=dark&dnt=true&hideThread=true`;
