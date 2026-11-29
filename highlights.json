@@ -1,5 +1,5 @@
 {
- "updated": 1795977987663,
+ "updated": 1795979560057,
  "games": {
   "401873079": {
    "league": "NFL",
@@ -472,7 +472,13 @@
    "title": "Hoffenheim 0–4 Augsburg",
    "start": 1795969800000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "DX4tBHeCMFM",
+     "title": "The Augsburg Express Is Unstoppable! | HOFFENHEIM - FC AUGSBURG | Highlights | MD 11 – Bundesliga",
+     "rank": 3
+    }
+   ]
   },
   "401884726": {
    "league": "Bundesliga",
@@ -1206,6 +1212,12 @@
  },
  "club": {
   "360": [
+   {
+    "id": "c7G0ujgkfjg",
+    "title": "I've Never Felt Like This Before About Manchester United",
+    "published": 1795978049000,
+    "source": "MinaFootball"
+   },
    {
     "id": "VcfYStnLRZ8",
     "title": "Frimpong Sabotages Liverpool Yet Again. SELL HIM NOW!!!",
