@@ -1,5 +1,5 @@
 {
- "updated": 1795971694093,
+ "updated": 1795973267127,
  "games": {
   "401873079": {
    "league": "NFL",
@@ -348,6 +348,19 @@
      "id": "GUdidQCDq1A",
      "title": "Elche 2-3 Atlético de Madrid | ⚽ Grimaldo, Kang In & Julián Alvarez | HIGHLIGHTS, 26/27 LaLiga-MD14",
      "rank": 2
+    }
+   ]
+  },
+  "401882794": {
+   "league": "LaLiga",
+   "title": "Deportivo 1–5 Barcelona",
+   "start": 1795965300000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "vs2MdiqjJkM",
+     "title": "RC DEPORTIVO 1 - 5 FC BARCELONA | RESUMEN LALIGA EA SPORTS",
+     "rank": 3.5
     }
    ]
   },
