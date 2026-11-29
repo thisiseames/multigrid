@@ -1,4 +1,4 @@
-# Vertical Room: TikTok and Reels open beside the wall, like TikTok lives — plan (owner said go for the laptop Nov 29; building)
+# Vertical Room: TikTok and Reels open beside the wall, like TikTok lives — DONE (Nov 29; live, laptop)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Owner's devices: MacBook (Chrome) + iPhone (Chrome).
@@ -53,7 +53,7 @@ picture-in-picture, etc. never touches the vertical rail, and both can run at on
 - [x] 2. Laptop: every way of opening TikTok/Reels goes to the rail; formats + × in the TikTok and Reels menus;
        saved layouts' TikTok/Reels tiles move to the rail; restore after reload.
 - [~] 3. Phone: NOT doing — owner: "Go for laptop"; the phone stays as it is today.
-- [ ] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
+- [x] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
 - Step 1: live-room.js isVerticalRoomSource(source, { reels }) (tiktok of any shape, tiktoklive, tiktokprofile,
