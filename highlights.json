@@ -1,5 +1,5 @@
 {
- "updated": 1795924768288,
+ "updated": 1795926357907,
  "games": {
   "401873079": {
    "league": "NFL",
@@ -777,6 +777,11 @@
      "id": "eURJSBqBp-0",
      "title": "PACERS at BULLS | FULL GAME HIGHLIGHTS | November 28, 2026",
      "rank": 3.5
+    },
+    {
+     "id": "ll5mC1iO7O8",
+     "title": "Indiana Pacers at Chicago Bulls (November 28, 2026) | FULL GAME HIGHLIGHTS",
+     "rank": 2
     }
    ]
   },
@@ -798,7 +803,13 @@
    "title": "Rockets 131–93 76ers",
    "start": 1795915800000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "vNVDzx2JXSA",
+     "title": "76ERS at ROCKETS | FULL GAME HIGHLIGHTS | November 28, 2026",
+     "rank": 3.5
+    }
+   ]
   },
   "401915291": {
    "league": "Champions League",
