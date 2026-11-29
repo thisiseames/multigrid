@@ -1,5 +1,5 @@
 {
- "updated": 1795970130798,
+ "updated": 1795971694093,
  "games": {
   "401873079": {
    "league": "NFL",
@@ -158,7 +158,13 @@
    "title": "Sunderland 0–2 Spurs",
    "start": 1795961100000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "WU1dOaqfaaQ",
+     "title": "Sunderland AFC vs. Tottenham Hotspur | PREMIER LEAGUE HIGHLIGHTS | Week 12 | Fubo Canada",
+     "rank": 3.5
+    }
+   ]
   },
   "401879225": {
    "league": "Premier League",
@@ -224,7 +230,13 @@
    "title": "Fulham 1–2 Bournemouth",
    "start": 1795961100000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "7g9f-sEsYxE",
+     "title": "Fulham FC vs. AFC Bournemouth | PREMIER LEAGUE HIGHLIGHTS | Week 12 | Fubo Canada",
+     "rank": 3.5
+    }
+   ]
   },
   "401879229": {
    "league": "Premier League",
@@ -244,7 +256,13 @@
    "title": "C Palace 2–3 Hull",
    "start": 1795961100000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "CLw5R_qMuSk",
+     "title": "Crystal Palace vs. Hull City | PREMIER LEAGUE HIGHLIGHTS | Week 12 | Fubo Canada",
+     "rank": 3.5
+    }
+   ]
   },
   "401879231": {
    "league": "Premier League",
@@ -409,7 +427,13 @@
    "title": "Freiburg 2–2 RB Leipzig",
    "start": 1795962600000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "8nyJeEVu42g",
+     "title": "LAST-MINUTE EQUALIZER! | SC FREIBURG - RB LEIPZIG | Highlights | Matchday 11 – Bundesliga 2026/27",
+     "rank": 3
+    }
+   ]
   },
   "401884726": {
    "league": "Bundesliga",
