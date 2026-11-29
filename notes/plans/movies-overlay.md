@@ -1,4 +1,4 @@
-# MOVIES tab in full screen — plan (owner said go Nov 29; building)
+# MOVIES tab in full screen — plan — DONE, live Nov 29
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md "Same feature, every place it makes sense", AGENTS.md).
@@ -42,7 +42,7 @@ to that film in place, where you left it; the panel stays open.
 
 ## Steps (tick + commit + push each)
 - [x] 1. moviesChannelOverlay (+ film detection, progress line) wired into channelOverlayFor; switching in place.
-- [ ] 2. Check at 1280 locally, push, verify live, notes (history, product-map), plan DONE.
+- [x] 2. Check at 1280 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
 - Code: app.js isMoviesFolder, filmProgress (embedPlace: "Not started" / "N min in" / "Watched" ≥ 90%),
@@ -51,3 +51,10 @@ to that film in place, where you left it; the panel stays open.
   Switching uses the existing onChannelSwitch (addStream replace).
 - Year isn't shown: Movies favourites keep only the title (no year field); progress only.
 - Test script: scratchpad movl.mjs.
+
+## Verified live (multigrid.club, Nov 29, 1280)
+- Dune: Part Two full screen → MOVIES tab → Now playing (FILM, Not started) + More movies: Arrival, Inception, The Dark
+  Knight, The Matrix (A–Z); tapping Arrival switched the tile in place (atlantic.bz/watch/329865), panel stayed open.
+- A Severance tile still shows its SERIES tab and panel.
+- Not checked in the browser: a real "N min in" line (needs a saved Atlantic place); posters (the test favourites had
+  none stored). Not seen: Atlantic playback.
