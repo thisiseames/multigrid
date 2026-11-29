@@ -96,3 +96,28 @@ test('live room: the main click switches the main live, keeps priority and sound
 test('live room: the four formats are the only ones offered', () => {
   assert.deepEqual(LIVE_ROOM_LAYOUTS.map((layout) => layout.label), ['1', '1 beside 1', '1 over 1', '2 × 2']);
 });
+
+test('Vertical Room: TikTok, Shorts, Bluesky and Reels go to the room; snapshots bring it back', async () => {
+  const { isVerticalRoomSource, roomSnapshot, roomFromSnapshot, workspaceForLiveRoom, replaceLiveRoomMain } = await import('../src/live-room.js');
+  const { parseSource } = await import('../src/sources.js');
+  const vertical = (input, opts) => isVerticalRoomSource(parseSource(input), opts);
+  assert.equal(vertical('https://www.tiktok.com/@nba'), true);
+  assert.equal(vertical('tiktokfeed:following'), true);
+  assert.equal(vertical('https://www.tiktok.com/@nba/video/7713309067787242774'), true);
+  assert.equal(vertical('tiktoklive:@nba'), true);
+  assert.equal(vertical('tiktokprofile:nba'), true);
+  assert.equal(vertical('https://www.youtube.com/watch?v=dQw4w9WgXcQ'), false);
+  assert.equal(vertical('https://www.twitch.tv/kaicenat'), false);
+  assert.equal(vertical('https://example.com/reel', { reels: true }), true);
+  assert.equal(vertical('https://example.com/page'), false);
+  const room = workspaceForLiveRoom([{ input: 'tiktoklive:@a' }, { input: 'https://example.com/reel', reels: true, name: 'Reel' }], 'liveRow');
+  replaceLiveRoomMain(room, { input: 'https://www.tiktok.com/@nba', name: 'NBA' });
+  const saved = roomSnapshot(room);
+  assert.equal(saved.presetId, 'liveRow');
+  assert.deepEqual(saved.tiles.map((tile) => tile.input), ['https://www.tiktok.com/@nba', 'https://example.com/reel']);
+  assert.equal(saved.tiles[1].reels, true);
+  const back = roomFromSnapshot(JSON.parse(JSON.stringify(saved)));
+  assert.deepEqual(back.tiles.filter((tile) => tile.input).map((tile) => tile.input), ['https://www.tiktok.com/@nba', 'https://example.com/reel']);
+  assert.equal(back.tiles.find((tile) => tile.input === 'https://example.com/reel').reels, true);
+  assert.equal(roomFromSnapshot(null), null);
+});

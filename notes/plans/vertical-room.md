@@ -1,4 +1,4 @@
-# Vertical Room: TikTok and Reels open beside the wall, like TikTok lives — plan (waiting for the owner's go)
+# Vertical Room: TikTok and Reels open beside the wall, like TikTok lives — plan (owner said go for the laptop Nov 29; building)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Owner's devices: MacBook (Chrome) + iPhone (Chrome).
@@ -49,10 +49,13 @@ picture-in-picture, etc. never touches the vertical rail, and both can run at on
   close; reload restores; Add stream with a TikTok link → rail; phone layer opens/closes over the wall.
 
 ## Steps (tick + commit + push each)
-- [ ] 1. Rail rules: which inputs are "vertical" + room add/switch/restore + tests (live-room.js).
+- [x] 1. Rail rules: which inputs are "vertical" + room add/switch/restore + tests (live-room.js).
 - [ ] 2. Laptop: every way of opening TikTok/Reels goes to the rail; formats + × in the TikTok and Reels menus;
        saved layouts' TikTok/Reels tiles move to the rail; restore after reload.
-- [ ] 3. Phone: the full-screen vertical layer.
+- [~] 3. Phone: NOT doing — owner: "Go for laptop"; the phone stays as it is today.
 - [ ] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
+- Step 1: live-room.js isVerticalRoomSource(source, { reels }) (tiktok of any shape, tiktoklive, tiktokprofile,
+  youtubeshorts, blueskyvideos, or a Reel), the `reels` flag carried by workspaceForLiveRoom / addLiveRoomFeed /
+  replaceLiveRoomMain, roomSnapshot / roomFromSnapshot for the reload. Tests in live-room.test.mjs.

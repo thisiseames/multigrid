@@ -6,6 +6,16 @@ import { applyPreset, emptyWorkspace, uid } from './layout.js';
 
 export const LIVE_ROOM_MAX = 4;
 
+/**
+ * Whether a source belongs in the Vertical Room (notes/plans/vertical-room.md) rather than a wall tile: TikTok (lives,
+ * feeds, Following, profiles, single videos), YouTube Shorts, Bluesky videos, and any site saved as a Reel.
+ */
+export function isVerticalRoomSource(source, { reels = false } = {}) {
+  if (!source?.ok) return false;
+  if (reels) return true;
+  return ['tiktok', 'tiktoklive', 'tiktokprofile', 'youtubeshorts', 'blueskyvideos'].includes(source.kind);
+}
+
 /** The four formats the room offers, in the owner's words. */
 export const LIVE_ROOM_LAYOUTS = [
   { id: 'single', label: '1', capacity: 1 },
@@ -41,6 +51,7 @@ export function workspaceForLiveRoom(feeds = [], presetId = '') {
     volume: 100,
     place: null,
     ...(index === 0 ? { primary: true } : {}),
+    ...(feed.reels ? { reels: true } : {}),
     ...(feed.favorite && feed.favorite !== feed.input ? { favorite: feed.favorite } : {}),
   }));
   applyLiveRoomLayout(next, liveRoomLayout(presetId).id);
@@ -57,6 +68,7 @@ export function addLiveRoomFeed(ws, feed) {
     id: uid(),
     input: feed.input,
     ...(feed.name ? { title: feed.name } : {}),
+    ...(feed.reels ? { reels: true } : {}),
     muted: true,
     volume: 100,
     place: null,
@@ -102,6 +114,29 @@ export function replaceLiveRoomMain(ws, feed) {
   main.input = feed.input;
   if (feed.name) main.title = feed.name;
   else delete main.title;
+  if (feed.reels) main.reels = true;
+  else delete main.reels;
   delete main.favorite;
   return setMain(ws, main);
+}
+
+/** What a reload needs to bring the room back: its format and each picture's address, name, Reel flag and sound. */
+export function roomSnapshot(ws) {
+  if (!ws?.liveRoom) return null;
+  const tiles = liveTiles(ws).map((tile) => ({
+    input: tile.input,
+    ...(tile.title ? { name: tile.title } : {}),
+    ...(tile.reels ? { reels: true } : {}),
+    ...(tile.primary ? { primary: true } : {}),
+  }));
+  return tiles.length ? { presetId: liveRoomLayout(ws.liveRoom.presetId).id, tiles } : null;
+}
+
+/** The room back from a snapshot (null when there's nothing to bring back). */
+export function roomFromSnapshot(saved) {
+  const tiles = (Array.isArray(saved?.tiles) ? saved.tiles : []).filter((tile) => typeof tile?.input === 'string' && tile.input).slice(0, LIVE_ROOM_MAX);
+  if (!tiles.length) return null;
+  const main = Math.max(0, tiles.findIndex((tile) => tile.primary));
+  const ordered = [tiles[main], ...tiles.filter((_, index) => index !== main)];
+  return workspaceForLiveRoom(ordered.map((tile) => ({ input: tile.input, name: tile.name, reels: tile.reels })), saved.presetId || defaultLiveRoomLayout(ordered.length));
 }
