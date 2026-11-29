@@ -395,6 +395,14 @@ export function parseSource(raw) {
       bluesky: { trending: true },
     };
   }
+  if (/^(?:shorts|youtubeshorts):(?:feed)?$/i.test(input)) {
+    return {
+      ok: true, input, kind: 'youtubeshorts',
+      label: 'YouTube Shorts',
+      openUrl: 'https://www.youtube.com/shorts/',
+      shorts: { feed: true },
+    };
+  }
   if (input.startsWith('playlist:')) return parsePlaylist(input);
   if (/^tiktoklive:/i.test(input)) {
     const name = input.slice('tiktoklive:'.length).trim().replace(/^@/, '');

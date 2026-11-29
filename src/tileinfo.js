@@ -6,9 +6,9 @@ const clockOf = (time) => new Date(time).toLocaleTimeString([], { hour: 'numeric
 
 // X-Ray has no TikTok data, and its hover card would sit over the profile's Back button.
 // Bluesky videos use the whole tile for their own controls and hide menu, so the card covers them.
-const NO_XRAY_KINDS = new Set(['tiktok', 'tiktokprofile', 'tiktoklive', 'blueskyvideos', 'youtubechannel']);
+const NO_XRAY_KINDS = new Set(['tiktok', 'tiktokprofile', 'tiktoklive', 'blueskyvideos', 'youtubechannel', 'youtubeshorts']);
 
-/** Whether a tile can open X-Ray at all. TikTok, Bluesky videos and channel pages cannot. */
+/** Whether a tile can open X-Ray at all. TikTok, Bluesky videos, Shorts feeds and channel pages cannot. */
 export function xrayAvailable(source) {
   return Boolean(source?.ok) && !NO_XRAY_KINDS.has(source.kind);
 }
@@ -35,7 +35,7 @@ const sideName = (side) => side?.abbr || side?.name || '';
 export function tileCard(about = {}, now = Date.now()) {
   const { kind = '', name = '', match = null, guide = null, series = '', film = '', player = null } = about;
   // Twitch stops if anything covers it; YouTube shows its own title and time on hover.
-  if (kind === 'twitch' || kind === 'youtube') return null;
+  if (kind === 'twitch' || kind === 'youtube' || kind === 'youtubeshorts') return null;
 
   if (match?.home && match?.away) {
     const state = match.state || 'pre';

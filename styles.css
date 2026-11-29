@@ -1483,6 +1483,29 @@ body.is-phone .bsky-hide-menu button { min-height: 44px; font-size: 13.5px; }
 .bsky-stat { display: inline-flex; align-items: center; gap: 4px; }
 .bsky-status .live-status-kicker { color: #1185fe; }
 .grid.stacked .tile-body:has(.bsky-feed) { aspect-ratio: 9 / 16; max-height: 78vh; }
+.shorts-feed { position: relative; width: 100%; height: 100%; min-height: 0; overflow: hidden; background: #000; }
+.shorts-stage { position: absolute; top: 50%; left: 50%; height: 100%; aspect-ratio: 9 / 16; max-width: 100%; transform: translate(-50%, -50%); overflow: hidden; background: #000; }
+@media (max-width: 700px) {
+  .shorts-stage { width: 100%; height: auto; max-height: 100%; }
+}
+.shorts-frame { position: absolute; inset: 0; background: #000; }
+.shorts-frame iframe { width: 100%; height: 100%; display: block; border: 0; }
+.shorts-overlay {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 11px 12px 12px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .62), rgba(0, 0, 0, 0) 24%, rgba(0, 0, 0, 0) 62%, rgba(0, 0, 0, .78));
+}
+.shorts-overlay[hidden] { display: none; }
+.shorts-who { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.shorts-avatar { flex: none; width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 50%; background: #1c1c1f; color: #fff; object-fit: cover; }
+.shorts-avatar img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.shorts-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #fff; font-size: 12px; font-weight: 650; text-shadow: 0 1px 4px rgba(0, 0, 0, .8); }
+.shorts-caption { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.shorts-title { margin: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: rgba(255, 255, 255, .95); font-size: 12px; line-height: 1.35; text-shadow: 0 1px 4px rgba(0, 0, 0, .85); }
+.shorts-views { color: rgba(255, 255, 255, .7); font-size: 10.5px; text-shadow: 0 1px 4px rgba(0, 0, 0, .8); }
+.shorts-status { position: absolute; inset: 0; z-index: 2; }
+.grid.stacked .tile-body:has(.shorts-feed) { aspect-ratio: 9 / 16; max-height: 78vh; }
 
 /* ---------- Native TikTok profile ---------- */
 .tik-profile { position: absolute; inset: 0; display: flex; flex-direction: column; background: #101014; color: var(--text); }
@@ -2032,6 +2055,24 @@ body.is-phone #add-button.add-button { border-color: transparent; }
 @media (hover: none) and (max-height: 500px) { .addp-top, .addp-actions { grid-template-columns: 1fr; } }
 /* Channel Finder */
 .channel-box { width: min(640px, calc(100vw - 16px)); }
+.shorts-box { width: min(520px, calc(100vw - 16px)); max-height: min(84vh, 760px); overflow: hidden; }
+.shorts-note { margin: 10px 0 0; color: var(--text-2); font-size: 12px; line-height: 1.45; }
+.shorts-tools { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.shorts-count { flex: 1; min-width: 0; color: var(--text-2); font-size: 12px; }
+.shorts-all { padding: 5px 9px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--raised); color: var(--text); font-size: 11.5px; }
+.shorts-all:hover { background: var(--hover); }
+.shorts-list { display: flex; flex-direction: column; gap: 2px; max-height: min(54vh, 430px); margin-top: 8px; overflow-y: auto; }
+.shorts-pick { display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 5px 7px; border-radius: 9px; color: var(--text); cursor: pointer; }
+.shorts-pick:hover { background: var(--hover); }
+.shorts-pick input { flex: none; width: 16px; height: 16px; accent-color: #f5f5f7; }
+.shorts-pick .shorts-avatar { width: 32px; height: 32px; }
+.shorts-pick-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+.shorts-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+.shorts-cancel, .shorts-play { min-height: 34px; padding: 0 16px; border-radius: 9px; font-size: 12.5px; font-weight: 650; }
+.shorts-cancel { border: 1px solid var(--border-strong); background: var(--raised); color: var(--text); }
+.shorts-cancel:hover { background: var(--hover); }
+.shorts-play { border: 1px solid #f5f5f7; background: #f5f5f7; color: #0b0b0d; }
+.shorts-play:disabled { opacity: .4; cursor: default; }
 .ch-sources { width: fit-content; margin-top: 10px; }
 .ch-flag { font-size: 18px; line-height: 1; }
 .ch-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
