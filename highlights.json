@@ -1,5 +1,5 @@
 {
- "updated": 1795909018898,
+ "updated": 1795910585999,
  "games": {
   "401873079": {
    "league": "NFL",
@@ -163,9 +163,9 @@
      "rank": 2.5
     },
     {
-     "id": "7apAiRSv8bw",
-     "title": "Nottingham Forest 3-2 Chelsea | HIGHLIGHTS | Premier League 2026/27",
-     "rank": 2
+     "id": "cPUBveTIYZI",
+     "title": "Nottingham Forest 3-2 Chelsea | Premier League | Extended Highlights 📺",
+     "rank": 2.5
     }
    ]
   },
@@ -353,29 +353,6 @@
      "id": "QOGRLUDveF4",
      "title": "Two Quick Responses! | VFB STUTTGART - EINTRACHT FRANKFURT | Highlights | Matchday 11 – Bundesliga",
      "rank": 3
-    }
-   ]
-  },
-  "401909314": {
-   "league": "NBA",
-   "title": "Magic 86–104 Pistons",
-   "start": 1795564800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "K4gN0RJ1Ghs",
-     "title": "PISTONS at MAGIC | EMIRATES NBA CUP 🏆 | FULL GAME HIGHLIGHTS | November 24, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "gexTFF5Em9k",
-     "title": "POSTGAME HIGHLIGHTS: DETROIT PISTONS VS. ORLANDO MAGIC 11.24.26 PRESENTED BY PLANET FITNESS",
-     "rank": 2.5
-    },
-    {
-     "id": "0mqQGKwkqxg",
-     "title": "FULL GAME HIGHLIGHTS: DETROIT PISTONS VS. ORLANDO MAGIC 11.24.26",
-     "rank": 2.5
     }
    ]
   },
@@ -1456,12 +1433,6 @@
     "title": "How bad it’s got… 😑",
     "published": 1795598754000,
     "source": "Stephen Howson"
-   },
-   {
-    "id": "TILvfkk3dD0",
-    "title": "Real Madrid Can Stop PSG From Winning The UCL. They Look Scary!",
-    "published": 1795564782000,
-    "source": "Adikastakes"
    }
   ]
  }
