@@ -1,4 +1,4 @@
-# TikTok Following feed — plan (waiting for the owner's go)
+# TikTok Following feed — plan (owner said go Nov 29; building)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Owner's devices: MacBook (Chrome) + iPhone (Chrome).
@@ -20,7 +20,7 @@ same vertical scroller the account feeds already use.
 2. **Order:** round 1 = every account's newest video, sorted by when it was posted (newest first); round 2 = every
    account's second-newest, same way; and so on. No account shows twice in a row.
 3. **Which accounts:** everyone in your TikTok menu (your TikTok folder / imported following + the built-in ones),
-   starred (dock) accounts first in each round when two were posted the same day.
+   starred (dock) accounts count as a day newer, so they lead among videos from about the same time.
 4. **Old videos:** only videos from the last **14 days** go in round 1; an account with nothing newer is left for
    the later rounds, so a quiet account doesn't sit at the top with a month-old clip.
 5. **Loading:** the feed starts as soon as the first accounts answer (starred ones first, then the rest, a few at
@@ -46,9 +46,12 @@ same vertical scroller the account feeds already use.
   video ids handed to the player; the owner checks playback.
 
 ## Steps (tick + commit + push each)
-- [ ] 1. src/tiktok-following.js: order (rounds, 14-day rule, no repeats), append-only growth + tests.
+- [x] 1. src/tiktok-following.js: order (rounds, 14-day rule, no repeats), append-only growth + tests.
 - [ ] 2. `tiktokfeed:following` source + player (scroller fed as accounts arrive).
 - [ ] 3. Following row at the top of the TikTok menu (laptop + phone).
 - [ ] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map, owner-rules: the lifted no), DONE.
 
 ## Gotchas found while building
+- Step 1: src/tiktok-following.js followingOrder (rounds; 14-day rule via an offset of 1; starred = +1 day; swap at
+  round seams so no account plays twice in a row), growFollowing (append-only), postedAt(id), FOLLOWING_INPUT.
+  "Same day" by calendar day depended on the epoch boundary → starred is a +24 h boost instead (transitive sort).
