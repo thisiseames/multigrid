@@ -11393,7 +11393,9 @@ function seriesChannelOverlay(tile, source, name) {
       posterLookup: item.poster ? '' : (showPictureFor(item.name) || item.name),
       meta: seriesProgress(item.input) || 'Series',
       mark: 'film',
-    }));
+    }))
+    // Alphabetical (owner, Nov 29), not the order they were added.
+    .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base', numeric: true }));
   return {
     kind: 'series',
     tab: 'SERIES',
