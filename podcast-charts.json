@@ -1,5 +1,5 @@
 {
-  "updated": 1795896103000,
+  "updated": 1795914913000,
   "country": "ca",
   "shows": [
     {
@@ -31,15 +31,6 @@
     },
     {
       "rank": 4,
-      "id": "965818306",
-      "name": "48 Hours",
-      "author": "48 Hours",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c8/4f/8f/c84f8fa2-074d-6023-7f31-9c781b80dedc/mza_7616553513239265555.jpeg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/48-hours/id965818306",
-      "genre": "True Crime"
-    },
-    {
-      "rank": 5,
       "id": "679367618",
       "name": "OverDrive",
       "author": "TSN 1050 Radio",
@@ -48,22 +39,31 @@
       "genre": "Sports"
     },
     {
-      "rank": 6,
-      "id": "1345682353",
-      "name": "Armchair Expert with Dax Shepard",
-      "author": "Armchair Umbrella",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/f0/13/8f/f0138f4b-8bc3-0a64-2c11-ef566840f60f/mza_3062409012210474882.jpeg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/armchair-expert-with-dax-shepard/id1345682353",
-      "genre": "Comedy"
+      "rank": 5,
+      "id": "965818306",
+      "name": "48 Hours",
+      "author": "48 Hours",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c8/4f/8f/c84f8fa2-074d-6023-7f31-9c781b80dedc/mza_7616553513239265555.jpeg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/48-hours/id965818306",
+      "genre": "True Crime"
     },
     {
-      "rank": 7,
+      "rank": 6,
       "id": "987967575",
       "name": "20/20",
       "author": "ABC News",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/81/6c/5d/816c5d57-7c3f-3df9-1557-08e17469dfe4/mza_1433648970787567135.jpg/600x600bb.jpg",
       "appleUrl": "https://podcasts.apple.com/ca/podcast/20-20/id987967575",
       "genre": "True Crime"
+    },
+    {
+      "rank": 7,
+      "id": "1345682353",
+      "name": "Armchair Expert with Dax Shepard",
+      "author": "Armchair Umbrella",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/f0/13/8f/f0138f4b-8bc3-0a64-2c11-ef566840f60f/mza_3062409012210474882.jpeg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/armchair-expert-with-dax-shepard/id1345682353",
+      "genre": "Comedy"
     },
     {
       "rank": 8,
@@ -76,12 +76,12 @@
     },
     {
       "rank": 9,
-      "id": "1439621628",
-      "name": "Front Burner",
-      "author": "CBC",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b5/46/ed/b546edf2-9cd4-8464-850d-92af5b75e371/mza_1251446280715167527.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/front-burner/id1439621628",
-      "genre": "News"
+      "id": "1536352412",
+      "name": "Giggly Squad",
+      "author": "Hannah Berner & Paige DeSorbo",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/e8/09/a6/e809a65d-03c3-82ce-383b-5586f49acc5b/mza_10887220202918113929.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/giggly-squad/id1536352412",
+      "genre": "Comedy"
     },
     {
       "rank": 10,
@@ -94,12 +94,12 @@
     },
     {
       "rank": 11,
-      "id": "1536352412",
-      "name": "Giggly Squad",
-      "author": "Hannah Berner & Paige DeSorbo",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/e8/09/a6/e809a65d-03c3-82ce-383b-5586f49acc5b/mza_10887220202918113929.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/giggly-squad/id1536352412",
-      "genre": "Comedy"
+      "id": "1439621628",
+      "name": "Front Burner",
+      "author": "CBC",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b5/46/ed/b546edf2-9cd4-8464-850d-92af5b75e371/mza_1251446280715167527.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/front-burner/id1439621628",
+      "genre": "News"
     },
     {
       "rank": 12,
@@ -112,12 +112,12 @@
     },
     {
       "rank": 13,
-      "id": "1478036186",
-      "name": "The Bridge with Peter Mansbridge",
-      "author": "Manscorp Media Services",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/54/3b/35/543b3570-4e5e-4faa-d860-cb5ee3ed05d0/mza_15972333512142077354.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-bridge-with-peter-mansbridge/id1478036186",
-      "genre": "News"
+      "id": "1521578868",
+      "name": "SmartLess",
+      "author": "Jason Bateman, Sean Hayes, Will Arnett",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b1/93/5f/b1935f9f-35be-9144-e813-626bd8dabfb4/mza_4132654708551836825.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/smartless/id1521578868",
+      "genre": "Comedy"
     },
     {
       "rank": 14,
@@ -130,30 +130,30 @@
     },
     {
       "rank": 15,
-      "id": "1521578868",
-      "name": "SmartLess",
-      "author": "Jason Bateman, Sean Hayes, Will Arnett",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b1/93/5f/b1935f9f-35be-9144-e813-626bd8dabfb4/mza_4132654708551836825.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/smartless/id1521578868",
-      "genre": "Comedy"
-    },
-    {
-      "rank": 16,
-      "id": "278657031",
-      "name": "World Report",
-      "author": "CBC",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/82/1b/b4/821bb4d2-2ec3-e731-9ab0-40a79f69dc43/mza_5470566313026055939.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/world-report/id278657031",
-      "genre": "News"
-    },
-    {
-      "rank": 17,
       "id": "1112425552",
       "name": "Spittin Chiclets",
       "author": "Barstool Sports",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/bf/ee/de/bfeedeee-11a2-6eda-c42b-e2d2abf631fd/mza_18403270500742374126.jpg/600x600bb.jpg",
       "appleUrl": "https://podcasts.apple.com/ca/podcast/spittin-chiclets/id1112425552",
       "genre": "Sports"
+    },
+    {
+      "rank": 16,
+      "id": "1478036186",
+      "name": "The Bridge with Peter Mansbridge",
+      "author": "Manscorp Media Services",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/54/3b/35/543b3570-4e5e-4faa-d860-cb5ee3ed05d0/mza_15972333512142077354.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-bridge-with-peter-mansbridge/id1478036186",
+      "genre": "News"
+    },
+    {
+      "rank": 17,
+      "id": "278657031",
+      "name": "World Report",
+      "author": "CBC",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/82/1b/b4/821bb4d2-2ec3-e731-9ab0-40a79f69dc43/mza_5470566313026055939.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/world-report/id278657031",
+      "genre": "News"
     },
     {
       "rank": 18,
@@ -175,12 +175,12 @@
     },
     {
       "rank": 20,
-      "id": "1588452517",
-      "name": "Real Kyper & Bourne",
-      "author": "Sportsnet",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/e1/05/25/e10525d7-b3c2-f693-62be-906cd2ce738a/mza_8525585301678298539.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/real-kyper-bourne/id1588452517",
-      "genre": "Sports"
+      "id": "1646101002",
+      "name": "The Mel Robbins Podcast",
+      "author": "Mel Robbins",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ab/66/a5/ab66a5f5-b52b-c70a-227b-0721bd9dc660/mza_13546984924981879479.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-mel-robbins-podcast/id1646101002",
+      "genre": "Education"
     },
     {
       "rank": 21,
@@ -193,12 +193,12 @@
     },
     {
       "rank": 22,
-      "id": "1646101002",
-      "name": "The Mel Robbins Podcast",
-      "author": "Mel Robbins",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ab/66/a5/ab66a5f5-b52b-c70a-227b-0721bd9dc660/mza_13546984924981879479.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-mel-robbins-podcast/id1646101002",
-      "genre": "Education"
+      "id": "1588452517",
+      "name": "Real Kyper & Bourne",
+      "author": "Sportsnet",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/e1/05/25/e10525d7-b3c2-f693-62be-906cd2ce738a/mza_8525585301678298539.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/real-kyper-bourne/id1588452517",
+      "genre": "Sports"
     },
     {
       "rank": 23,
@@ -230,18 +230,29 @@
   ],
   "episodes": [
     {
-      "rank": 2,
-      "id": "1000804419792",
-      "title": "Good Talk -- The Notwithstanding Dilemma, What Happens Now?",
-      "source": "The Bridge with Peter Mansbridge",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/54/3b/35/543b3570-4e5e-4faa-d860-cb5ee3ed05d0/mza_15972333512142077354.jpg/600x600bb.jpg",
-      "audio": "https://dts.podtrac.com/redirect.mp3/sxm.simplecastaudio.com/8320b314-54be-4799-89db-a305caaaff89/episodes/33303c3d-e899-475e-ab75-62cc3bee5e13/audio/128/default.mp3?aid=rss_feed&awCollectionId=8320b314-54be-4799-89db-a305caaaff89&awEpisodeId=33303c3d-e899-475e-ab75-62cc3bee5e13&feed=imTmqqal",
-      "length": 3149,
-      "time": 1795798800000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/good-talk-the-notwithstanding-dilemma-what-happens-now/id1478036186?i=1000804419792&uo=4"
+      "rank": 1,
+      "id": "1000804543514",
+      "title": "Saturday's top stories in 10 minutes",
+      "source": "World Report",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/82/1b/b4/821bb4d2-2ec3-e731-9ab0-40a79f69dc43/mza_5470566313026055939.jpg/600x600bb.jpg",
+      "audio": "https://mgln.ai/e/12/cbc.mc.tritondigital.com/CBC_WR_P/media/wr/wr-JOcujAjk-20261128.mp3",
+      "length": 608,
+      "time": 1795885800000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/saturdays-top-stories-in-10-minutes/id278657031?i=1000804543514&uo=4"
     },
     {
-      "rank": 4,
+      "rank": 2,
+      "id": "1000804524267",
+      "title": "Pedro Pascal’s Life Began With a Rupture. He’s Still Coming to Terms With It.",
+      "source": "The Daily",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/94/b3/e8/94b3e8df-169a-52d2-a351-f41e4477a9c2/mza_10400999488881310273.jpg/600x600bb.jpg",
+      "audio": "https://dts.podtrac.com/redirect.mp3/pdst.fm/e/pfx.vpixl.com/6qj4J/pscrb.fm/rss/p/tracking.swap.fm/track/4jdbJYYRKqK96EGqOzQb/nyt.simplecastaudio.com/03d8b493-87fc-4bd1-931f-8a8e9b945d8a/episodes/9d97bb88-b972-4928-9d52-b0f042958a59/audio/128/default.mp3?aid=rss_feed&awCollectionId=03d8b493-87fc-4bd1-931f-8a8e9b945d8a&awEpisodeId=9d97bb88-b972-4928-9d52-b0f042958a59&feed=Sl5CSM3S",
+      "length": 3732,
+      "time": 1795860000000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/pedro-pascals-life-began-with-a-rupture-hes-still/id1200361736?i=1000804524267&uo=4"
+    },
+    {
+      "rank": 3,
       "id": "1000803812858",
       "title": "Truth and Lies: The Accused",
       "source": "20/20",
@@ -250,6 +261,17 @@
       "length": 5431,
       "time": 1795852800000,
       "appleUrl": "https://podcasts.apple.com/ca/podcast/truth-and-lies-the-accused/id987967575?i=1000803812858&uo=4"
+    },
+    {
+      "rank": 4,
+      "id": "1000804542026",
+      "title": "What the Supreme Court ruling means for your rights",
+      "source": "The House",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/a9/55/cc/a955cc05-9744-b303-bd65-be7175094441/mza_7365173714385415477.jpg/600x600bb.jpg",
+      "audio": "https://mgln.ai/e/12/cbc.mc.tritondigital.com/CBC_THEHOUSE_P/media/thehouse/thehouse-JFmrEFOD-20261128.mp3",
+      "length": 3027,
+      "time": 1795864200000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/what-the-supreme-court-ruling-means-for-your-rights/id250083234?i=1000804542026&uo=4"
     },
     {
       "rank": 5,
@@ -264,17 +286,28 @@
     },
     {
       "rank": 6,
-      "id": "1000804542026",
-      "title": "What the Supreme Court ruling means for your rights",
-      "source": "The House",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/a9/55/cc/a955cc05-9744-b303-bd65-be7175094441/mza_7365173714385415477.jpg/600x600bb.jpg",
-      "audio": "https://mgln.ai/e/12/cbc.mc.tritondigital.com/CBC_THEHOUSE_P/media/thehouse/thehouse-JFmrEFOD-20261128.mp3",
-      "length": 3027,
-      "time": 1795864200000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/what-the-supreme-court-ruling-means-for-your-rights/id250083234?i=1000804542026&uo=4"
+      "id": "1000804419792",
+      "title": "Good Talk -- The Notwithstanding Dilemma, What Happens Now?",
+      "source": "The Bridge with Peter Mansbridge",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/54/3b/35/543b3570-4e5e-4faa-d860-cb5ee3ed05d0/mza_15972333512142077354.jpg/600x600bb.jpg",
+      "audio": "https://dts.podtrac.com/redirect.mp3/sxm.simplecastaudio.com/8320b314-54be-4799-89db-a305caaaff89/episodes/33303c3d-e899-475e-ab75-62cc3bee5e13/audio/128/default.mp3?aid=rss_feed&awCollectionId=8320b314-54be-4799-89db-a305caaaff89&awEpisodeId=33303c3d-e899-475e-ab75-62cc3bee5e13&feed=imTmqqal",
+      "length": 3149,
+      "time": 1795798800000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/good-talk-the-notwithstanding-dilemma-what-happens-now/id1478036186?i=1000804419792&uo=4"
     },
     {
       "rank": 7,
+      "id": "1000803899893",
+      "title": "How Democracy Can Save Itself from Runaway AI",
+      "source": "Pod Save America",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/8a/80/75/8a807554-27c4-9eb6-0f7f-1cf2ba4631ed/mza_11204320173194818301.jpg/600x600bb.jpg",
+      "audio": "https://clrtpod.com/m/pscrb.fm/rss/p/mgln.ai/e/284/arttrk.com/p/CRMDA/dts.podtrac.com/redirect.mp3/audioboom.com/posts/8981395.mp3?modified=1795576703&sid=5166624&source=rss",
+      "length": 5450,
+      "time": 1795859700000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/how-democracy-can-save-itself-from-runaway-ai/id1192761536?i=1000803899893&uo=4"
+    },
+    {
+      "rank": 8,
       "id": "1000804459852",
       "title": "Maple Leafs knock off the Bruins... | OverDrive: Nov. 27, 2026 - Hour 1",
       "source": "OverDrive",
@@ -285,26 +318,15 @@
       "appleUrl": "https://podcasts.apple.com/ca/podcast/maple-leafs-knock-off-the-bruins-overdrive-nov-27-2026-hour-1/id679367618?i=1000804459852&uo=4"
     },
     {
-      "rank": 8,
-      "id": "1000804476643",
-      "title": "Jays Sign Jazz Chisholm Jr. to Short-Term Deal",
-      "source": "Blair & Barker",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/4b/0d/1b/4b0d1b1c-dacb-da29-7906-43129282db9b/mza_9064070151310053752.jpg/600x600bb.jpg",
-      "audio": "https://rogers.simplecastaudio.com/7206b10b-8140-46fd-af9f-b99ab43d03b8/episodes/46c395db-dbb8-49f5-9509-de55f0688a94/audio/128/default.mp3?aid=rss_feed&awCollectionId=7206b10b-8140-46fd-af9f-b99ab43d03b8&awEpisodeId=46c395db-dbb8-49f5-9509-de55f0688a94&feed=3UhSEnAe",
-      "length": 1503,
-      "time": 1795827257000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/jays-sign-jazz-chisholm-jr-to-short-term-deal/id541972447?i=1000804476643&uo=4"
-    },
-    {
       "rank": 9,
-      "id": "1000804431265",
-      "title": "#2588 - Deric Poston & Ehsan Ahmad",
-      "source": "The Joe Rogan Experience",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/55/96/c0/5596c04f-0616-e5b8-5a60-b8fc1dbfd7d9/mza_14392182842336854124.jpg/600x600bb.jpg",
-      "audio": "https://traffic.megaphone.fm/GLT5769762647.mp3",
-      "length": 10499,
-      "time": 1795802400000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/2588-deric-poston-ehsan-ahmad/id360084272?i=1000804431265&uo=4"
+      "id": "1000803185922",
+      "title": "Case 358: The Beltway Snipers (Part 2/2)",
+      "source": "Casefile True Crime",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/18/8d/75/188d75be-5986-b2c4-54f9-a4beeb7fcd4a/mza_846344448013564775.jpeg/600x600bb.jpg",
+      "audio": "https://sphinx.acast.com/p/open/s/679acff465f74095106abfaa/e/6b0a9221f13b0d38630874f9/media.mp3",
+      "length": 4882,
+      "time": 1795855543000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/case-358-the-beltway-snipers-part-2-2/id998568017?i=1000803185922&uo=4"
     },
     {
       "rank": 10,
