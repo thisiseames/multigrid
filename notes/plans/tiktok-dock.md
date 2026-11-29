@@ -1,4 +1,4 @@
-# TikTok favourites dock — plan (owner said go Nov 29; building)
+# TikTok favourites dock — plan DONE (Nov 29; live)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Owner's devices: MacBook (Chrome) + iPhone.
@@ -41,7 +41,7 @@ tile. A ☆ on every account row adds it (★ takes it off). As many as you star
 ## Steps (tick + commit + push each)
 - [x] 1. src/tiktok-dock.js: the list (add, remove, move, merge) + tests; sync items behind the social setting.
 - [x] 2. The dock row and ☆/★ in the TikTok menu (laptop + phone sheet), tap = feed, LIVE mark, drag to reorder.
-- [ ] 3. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
+- [x] 3. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
 - src/tiktok-dock.js (step 1): readDock / writeDock (multigrid.tiktokdock.v1, usernames without "@", once each),
