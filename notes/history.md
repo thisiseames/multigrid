@@ -603,3 +603,5 @@ Outside dependencies that can break without notice: r.jina.ai (free, unkeyed ~20
 - Nov 29: The Dock forces the Shorts feed’s label to **SHORTS** even when an older saved dock entry or favourite still says “YouTube Shorts”; the tile label follows the same rule. 666 tests; checked at 1440 and 390.
 
 - Nov 29: Reels menu: **TikTok Following** is the first row, above YouTube Shorts (owner); opens the same feed as the TikTok menu (Vertical Room on the laptop), + beside while the room is open; TikTok note logo cropped to fill its square.
+
+- Nov 29: Reels menu: SHORTS and Bluesky get the + (add beside) while the Vertical Room is open; "Trending on Bluesky" is now just **Bluesky** (owner).

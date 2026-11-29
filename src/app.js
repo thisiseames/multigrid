@@ -18445,6 +18445,8 @@ function buildReelsMenu(focusInput = null) {
   el('span', { class: 'reels-icon reels-youtube' }, el('img', { src: 'assets/youtube-shorts-logo.svg', alt: '' })),
   el('span', { class: 'reels-text' }, el('b', { textContent: 'SHORTS' }), el('small', { textContent: shortsNote }))),
   el('span', { class: 'row-actions reels-actions' },
+    // + puts Shorts beside what the Vertical Room is playing (as on the other rows).
+    liveWs && shortsReady ? action('plus', 'Add SHORTS beside', false, () => { closePopovers(); addStream('shorts:feed', { mode: 'add', newTile: true }); }) : null,
     action('check', 'Choose SHORTS channels', false, () => {
       closePopovers();
       openShortsPicker();
@@ -18459,8 +18461,8 @@ function buildReelsMenu(focusInput = null) {
   el('span', { class: 'reels-text' }, el('b', { textContent: 'TikTok Following' }), el('small', { textContent: 'Newest from your accounts' }))),
   liveWs ? el('span', { class: 'row-actions reels-actions' },
     action('plus', 'Add TikTok Following beside', false, () => { closePopovers(); addStream(FOLLOWING_INPUT, { mode: 'add', newTile: true }, 'TikTok · Following'); })) : null);
-  const blueskyRow = el('li', { class: 'reels-item reels-pick' }, el('button', {
-    type: 'button', class: 'reels-row', title: 'Open Trending on Bluesky',
+  const blueskyRow = el('li', { class: `${liveWs ? 'saved-row ' : ''}reels-item${liveWs ? '' : ' reels-pick'}` }, el('button', {
+    type: 'button', class: 'reels-row', title: 'Open Bluesky',
     on: {
       click() {
         closePopovers();
@@ -18469,8 +18471,10 @@ function buildReelsMenu(focusInput = null) {
     },
   },
   el('span', { class: 'reels-icon reels-bluesky' }, el('img', { src: 'assets/bluesky-logo.svg', alt: '' })),
-  el('span', { class: 'reels-text' }, el('b', { textContent: 'Trending on Bluesky' }), el('small', { textContent: 'Native video feed · English' })),
-  el('span', { class: 'reels-mark' }, icon('next', 14))));
+  el('span', { class: 'reels-text' }, el('b', { textContent: 'Bluesky' }), el('small', { textContent: 'Trending videos · English' })),
+  liveWs ? null : el('span', { class: 'reels-mark' }, icon('next', 14))),
+  liveWs ? el('span', { class: 'row-actions reels-actions' },
+    action('plus', 'Add Bluesky beside', false, () => { closePopovers(); addStream('bluesky:trending', { mode: 'add', newTile: true }); })) : null);
   menu.replaceChildren(...[
     el('div', { class: 'reels-head' },
       el('span', { textContent: 'Reels' }),
