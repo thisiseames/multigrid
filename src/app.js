@@ -18195,7 +18195,7 @@ function buildReelsMenu(focusInput = null) {
       },
     },
   },
-  el('span', { class: 'reels-icon' }, icon('play', 18)),
+  el('span', { class: 'reels-icon reels-youtube' }, el('img', { src: 'assets/youtube-shorts-logo.svg', alt: '' })),
   el('span', { class: 'reels-text' }, el('b', { textContent: 'YouTube Shorts' }), el('small', { textContent: shortsNote }))),
   el('span', { class: 'row-actions reels-actions' },
     action('check', 'Choose YouTube Shorts channels', false, () => {
