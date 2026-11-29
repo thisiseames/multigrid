@@ -188,7 +188,9 @@ body.is-phone .sports-switch { display: none; }
 .reels-add { width: 100%; display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 10px; border-radius: 8px; color: var(--text); font-size: 13px; font-weight: 600; }
 .reels-add:hover { background: var(--hover); }
 .reels-add.tiktok-following { min-height: 48px; }
-.live-menu, .tiktok-menu { width: 306px; }
+.live-menu { width: 306px; }
+/* Wider for the names, the Profile/☆ buttons and the dock (owner, Nov 29). */
+.tiktok-menu { width: 380px; }
 /* Desktop TikTok: fill from the top bar to the bottom of the window. The list scrolls;
    the header and the search/add bar stay visible. */
 @media (min-width: 641px) and (hover: hover) {
