@@ -53,8 +53,8 @@ Music's own "More like this": artists similar to yours that you don't have yet.
 
 ## Steps (tick + commit + push each)
 - [x] 1. src/fans-also-like.js: addresses, parses (ListenBrainz, Deezer), skip yours, For you ranking + tests.
-- [ ] 2. Fans also like row + the new artist's page (top songs, albums, Play).
-- [ ] 3. Add to Music (album + channel → artist card); For you tab.
+- [x] 2. Fans also like row + the new artist's page (top songs, albums, Play).
+- [x] 3. Add to Music (album + channel → artist card); For you tab.
 - [ ] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
@@ -63,3 +63,14 @@ Music's own "More like this": artists similar to yours that you don't have yet.
   "formerly X" naming yours: Ye = Kanye West), fansAlsoLike (6), forYou (count of yours pointing, then closeness),
   pickDeezer (exact name, most fans), parseTop, fansText. Drake with Ye/The Weeknd/Lil Wayne in the folder →
   Kendrick Lamar, Rihanna, Travis Scott, Nicki Minaj, Future, JAŸ-Z. Fixtures tests/fixtures/fal-*.json.
+- Page (steps 2–3): app.js fansSection (artist view, after On screen/On stage), discoverBody (musicMenuView mode
+  'discover' with `from` for Back), falPlaySong (songLink → beginMusic single), falAddAlbum, checkForYou /
+  forYouShelf (Music tabs: Artists | New releases (when any) | For you). Cache multigrid.fans.v1 (a week): sim:<mbid>,
+  dz:<name>, top:<deezer id>. MusicBrainz ids from New releases' cache, else askMB.
+- Change from default 3: a top song plays on its own (no Up next of the other top songs: each needs its own search).
+- Add to Music: the album's first song's oEmbed author_url is /channel/UC… for a "Topic" channel (Kendrick Lamar -
+  Topic) and /@handle for an official one; both handled (the first try only read @handles and failed).
+- The first Play can be slow while For you is reading in the background (one reader at a time is not enforced;
+  the reader answered 27–31 reads with 200 in a run).
+- Deezer pictures (cdn-images.dzcdn.net) are blocked on the test machine: blank circles there.
+- Test script: scratchpad fal.mjs / fal2.mjs (Music pack + Drake; MusicBrainz through Node; stand-in YouTube).

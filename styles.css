@@ -5065,3 +5065,8 @@ body.is-phone .ly-line.is-now { font-size: 24px; }
 body.is-phone .pick-promo { padding: 0 16px; }
 body.is-phone .pick-row-button { margin-left: 16px; }
 body.is-phone .pick-promo-text small { display: none; }
+
+/* Fans also like: round artist pictures. */
+.music-menu .fal-art, .fal-art { position: relative; border-radius: 50%; overflow: hidden; }
+.fal-art img, .fal-hero-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.music-menu .music-artist-hero .fal-hero-art, .fal-hero-art { position: relative; border-radius: 50%; overflow: hidden; }
