@@ -82,3 +82,25 @@ export function matchStory(story, videos, counts = new Map()) {
   }
   return best ? { video: best.video.video, channel: best.video.channel, title: best.video.title } : null;
 }
+
+// Words too common in club names to tell two clubs apart.
+const CLUB_FILLER = new Set(['fc', 'cf', 'afc', 'city', 'united', 'town', 'real', 'athletic', 'club', 'sporting', 'the']);
+const clubWords = (name) => { const all = [...storyWords(name)]; const named = all.filter((word) => !CLUB_FILLER.has(word)); return named.length ? named : all; };
+
+/**
+ * A match report's video from highlights.json (official, Canada-playable): the story went up within 48 hours
+ * after kick-off and its headline names both clubs ("Man Utd 0 Brentford 4", "Nottingham Forest 3 Chelsea 2").
+ * Youth/women's videos the feed also matched are skipped.
+ */
+export function matchGame(story, games) {
+  const headline = storyWords(story.title);
+  for (const game of Object.values(games || {})) {
+    const sides = String(game.title || '').split(/\s+\d+\s*[–-]\s*\d+\s+/);
+    if (sides.length !== 2 || !Number.isFinite(game.start)) continue;
+    if (story.time < game.start || story.time > game.start + 48 * 3600000) continue;
+    if (!sides.every((side) => { const words = clubWords(side); return words.length && words.some((word) => headline.has(word)); })) continue;
+    const video = (game.videos || []).find((item) => /^[\w-]{11}$/.test(item.id || '') && !/\bu-?(17|18|19|21|23)s?\b|women|wsl|youth/i.test(item.title || ''));
+    if (video) return { video: video.id, channel: game.league ? `${game.league} highlights` : 'Highlights', title: video.title };
+  }
+  return null;
+}

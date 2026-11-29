@@ -39,3 +39,18 @@ test('words', () => {
   assert.deepEqual([...storyWords("Man Utd 0-4 Brentford: Pochettino's verdict")], ['man', 'utd', 'brentford', 'pochettino', 'verdict']);
   assert.deepEqual([...nameWords('Explosion at a school in eastern Afghanistan kills 10')], ['afghanistan', '10']);
 });
+
+test('match reports take the game’s official highlights (highlights.json), skipping youth videos', async () => {
+  const { matchGame } = await import('../src/story-video.js');
+  const games = {
+    a: { league: 'Premier League', title: 'Man Utd 0–4 Brentford', start: Date.parse('2026-11-28T15:00:00Z'), videos: [{ id: '4Xqrnxs17zY', title: 'Manchester United vs. Brentford FC | PREMIER LEAGUE HIGHLIGHTS | Week 12 | Fubo Canada' }] },
+    b: { league: 'Premier League', title: 'Nottm Forest 3–2 Chelsea', start: Date.parse('2026-11-27T20:00:00Z'), videos: [{ id: 'Pd07_PcdukQ', title: 'Nottingham Forest vs. Chelsea FC | PREMIER LEAGUE HIGHLIGHTS' }] },
+    c: { league: 'Champions League', title: 'Sporting 2–2 Man Utd', start: Date.parse('2026-11-25T20:00:00Z'), videos: [{ id: 'cICYhxnmWHA', title: 'Sporting U19s 2-2 Man Utd U19s | Highlights | UEFA Youth League' }, { id: 'C02Vp7ZJb4w', title: 'Sporting 2-2 Man Utd | Highlights | UEFA Champions League' }] },
+  };
+  const at = (iso) => Date.parse(iso);
+  assert.deepEqual(matchGame({ title: "Man Utd 0 Brentford 4: Relegation concerns grow as Pochettino's first game at Old Trafford ends in humiliation", time: at('2026-11-28T18:00:00Z') }, games), { video: '4Xqrnxs17zY', channel: 'Premier League highlights', title: games.a.videos[0].title });
+  assert.equal(matchGame({ title: 'Nottingham Forest 3 Chelsea 2: Where does this desperate defeat leave Xabi Alonso?', time: at('2026-11-28T09:00:00Z') }, games).video, 'Pd07_PcdukQ');
+  assert.equal(matchGame({ title: 'Sporting 2-2 Man Utd: talking points', time: at('2026-11-26T09:00:00Z') }, games).video, 'C02Vp7ZJb4w', 'not the U19s');
+  assert.equal(matchGame({ title: 'Pochettino admits Man Utd job is tougher than he expected', time: at('2026-11-28T20:00:00Z') }, games), null, 'one club only: not a match report');
+  assert.equal(matchGame({ title: 'Man Utd v Brentford preview', time: at('2026-11-27T09:00:00Z') }, games), null, 'before kick-off');
+});

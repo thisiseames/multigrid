@@ -8,6 +8,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFile
 import { deflateRawSync } from 'node:zlib';
 import { DOMParser, parseHTML } from 'linkedom';
 import { Readability } from '@mozilla/readability';
+import { STORY_CHANNELS, feedUrl, matchGame, matchStory, parseFeed, wordCounts } from '../src/story-video.js';
 
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36';
 const ROOT = new URL('../reader/', import.meta.url);
@@ -190,6 +191,39 @@ for (let i = 0; i < queue.length && fetched < NEW_TEXTS_PER_RUN; i += 4) {
 for (const item of unique) {
   const before = known.get(item.id);
   if (before?.textTried) { item.textTried = true; item.hasText = before.hasText; item.page = before.page; if (!item.image) item.image = before.image; }
+}
+
+// Watch the story (notes/plans/watch-the-story.md): each story's matching video from an official news or
+// sports channel's feed, or for a match report the game's official highlights (highlights.json, which this
+// job also builds). A video that refuses to play on other sites (oEmbed 401/403/404) is left out. A story
+// keeps the video it had when its feed has moved on. Never fails the run.
+try {
+  const videos = [];
+  for (const [id, name] of Object.entries(STORY_CHANNELS)) {
+    try { videos.push(...parseFeed(await get(feedUrl(id), 15000), name)); } catch (error) { console.warn(`video feed failed: ${name} (${error.message})`); }
+  }
+  const games = existsSync(new URL('../highlights.json', import.meta.url)) ? JSON.parse(readFileSync(new URL('../highlights.json', import.meta.url))).games : {};
+  const counts = wordCounts([...unique.map((item) => item.title), ...videos.map((video) => video.title)]);
+  const playable = new Map();
+  const plays = async (video) => {
+    if (!playable.has(video)) {
+      const answer = await fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${video}`)}&format=json`, { signal: AbortSignal.timeout(10000) }).catch(() => null);
+      playable.set(video, Boolean(answer?.ok));
+    }
+    return playable.get(video);
+  };
+  let matched = 0;
+  for (const item of unique) {
+    if (item.kind !== 'article') continue;
+    const before = known.get(item.id)?.watch;
+    const found = matchGame(item, games) || matchStory(item, videos, counts);
+    if (found && (found.video === before?.video || await plays(found.video))) item.watch = found;
+    else if (before) item.watch = before;
+    if (item.watch) matched++;
+  }
+  console.log(`watch the story: ${videos.length} videos, ${matched} stories with a video.`);
+} catch (error) {
+  console.warn(`watch the story failed: ${error.message}`);
 }
 
 // Story text for headlines that have dropped off the list is deleted.

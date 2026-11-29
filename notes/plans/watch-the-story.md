@@ -59,7 +59,7 @@ violent" → CNN's report.
 
 ## Steps (tick + commit + push each)
 - [x] 1. src/story-video.js: matcher (+ tests with saved feeds and Reader titles).
-- [ ] 2. Job: build-reader.mjs reads the channel feeds, checks oEmbed, adds `watch: { video, channel }` to
+- [x] 2. Job: build-reader.mjs reads the channel feeds, checks oEmbed, adds `watch: { video, channel }` to
        matched stories (highlights.json first for game reports).
 - [ ] 3. Page: ▶ on cards; Play in the story (tile, Desk, phone); "Play in a tile".
 - [ ] 4. Check at 1280 + 390 locally, push, verify live after a job run, notes (history, product-map), plan DONE.
@@ -74,3 +74,10 @@ violent" → CNN's report.
   (one topical: a Bill 21 story → another Bill 21 report). Lost: the LAX pilot story (no shared name).
 - Fixtures: tests/fixtures/sv-feeds.json (13 feeds, slimmed), sv-stories.json (Reader titles).
   src/story-video.js is listed in index.html's file list (a test requires every src file there).
+- Job (step 2): build-reader.mjs, after the story texts: reads STORY_CHANNELS' feeds, highlights.json games
+  (matchGame: both clubs in the headline, within 48 h after kick-off, youth/women videos skipped), then
+  matchStory; new videos checked with oEmbed; a story keeps its previous `watch` when the feed moved on.
+  Item field: `watch: { video, channel, title }`. Wrapped in try/catch: never fails the Reader.
+- A local run (Nov 29): 172 videos, 31 stories with a video. Don't commit reader/ after a local run
+  (job-owned): `git checkout -- reader/ && git clean -fdq reader/`.
+- "Sporting" was a filler word in club names → a club whose words are all fillers keeps them.
