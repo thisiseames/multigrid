@@ -531,7 +531,7 @@ export function isBlockedMixedContent(source, env) {
 }
 
 /** The address of the player for a source. Muted and autoplay are decided per tile. */
-export function buildEmbedUrl(source, { muted, autoplay }, env) {
+export function buildEmbedUrl(source, { muted, autoplay, controls = true }, env) {
   if (source.kind === 'youtube') {
     const { id, list, channel, start, index, nocookie } = source.youtube;
     const base = `https://www.${nocookie ? 'youtube-nocookie' : 'youtube'}.com/embed/`;
@@ -543,6 +543,7 @@ export function buildEmbedUrl(source, { muted, autoplay }, env) {
       autoplay: autoplay ? '1' : '0',
       mute: muted ? '1' : '0',
     });
+    if (controls === false) params.set('controls', '0');
     if (start) params.set('start', String(start));
     if (channel) {
       params.set('channel', channel);

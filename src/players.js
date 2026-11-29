@@ -178,7 +178,7 @@ function addressMutedPlayer(source, options) {
     },
     setMuted(next) {
       if (extension) extension.setMuted(next);
-      else frame.src = buildEmbedUrl(source, { muted: next, autoplay: true }, env);
+      else frame.src = buildEmbedUrl(source, { muted: next, autoplay: true, controls }, env);
     },
     setVolume(next) {
       extension?.setVolume(next);
@@ -223,10 +223,10 @@ export function newestUpload(list) {
 }
 
 function youtubePlayer(source, options) {
-  const { muted, volume, autoplay, env, onError, onCapability, onPlayState } = options;
+  const { muted, volume, autoplay, controls = true, env, onError, onCapability, onPlayState } = options;
   const { id, list, channel } = source.youtube;
   const isUploads = Boolean(list?.startsWith('UU') && !id && !channel);
-  const frame = makeFrame(isUploads ? 'about:blank' : buildEmbedUrl(source, { muted, autoplay }, env));
+  const frame = makeFrame(isUploads ? 'about:blank' : buildEmbedUrl(source, { muted, autoplay, controls }, env));
   let api = null;
   let wanted = muted;
   let level = volume;
@@ -1612,6 +1612,7 @@ function shortsFeedPlayer(source, options) {
       muted: wantedMuted,
       volume: level,
       autoplay: true,
+      controls: false,
       env,
       onError: (message) => toast(message || 'That Short did not play. Scroll for the next.'),
       onCapability: () => onCapability?.(),
