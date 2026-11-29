@@ -215,3 +215,6 @@ New is not the same as most important. Never park a new feature at the top of a 
 ## Same feature, every place it makes sense (Nov 28)
 Owner: "It's like building two bathrooms, and one bathroom has a nice sink, and the other bathroom doesn't. You renovated series, and then didn't think that renovating movies makes sense too."
 **How to apply:** when a feature is built for one kind of content (series, films, games, music, the laptop, the phone), check which other kinds it makes sense for and include them in the same plan, as defaults ("I decided films get it too, change it?"). Never treat the matching piece for the other kind as a "small extension" that isn't worth pitching. The "no small tweaks to whatever was built last" rule is about not pitching trivia; it never means leaving one place without what the other has. Known gap from this: Music in this film (film X-Ray) to match Music in this episode.
+
+## The owner's devices
+Nov 29, owner: "I don't have an iPad." His devices are an Intel MacBook (Chrome) and an iPhone. The iPad in history.md is Paige's (her own sync code). Never list an iPad as his device.
