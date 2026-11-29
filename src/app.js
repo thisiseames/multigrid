@@ -62,6 +62,10 @@ import { followedShowInput, isPodcastShowInput, loadPodcastCharts, lookupShowEpi
 import { audioInput, channelFavoriteInput, episodeOf, episodePage, isBlockedMixedContent, isYouTubeChannelPage, orderPlaylist, parseSource, playlistInput, PLAYLIST_LIMIT, readerInput } from './sources.js';
 import { atlanticMovieUrl, atlanticUrl, cinejoyUrl, flexUrl, SERIES_SOURCE_LABELS, seriesLink, seriesSearchUrl } from './series-sources.js';
 import { searchTmdbPeople } from './people-search.js';
+import {
+  CREDITS_TTL, ON_SCREEN_BANDS, ON_SCREEN_IDS, onScreenCredits, onScreenKey, personPageUrl,
+  pickArtistPerson, pickTrailer, trailerSearchUrl,
+} from './on-screen.js';
 import { bestTmdbMatch, favoriteTitle, searchTmdbTitles, tmdbPosterUrl } from './series-search.js';
 import {
   TRANSFER_PREFIX, deleteSaved, favoriteName, findSaved, folderForCategory, importFavorites, isFolderClosed, isMixerOpen, isOneSound, setOneSound, listFavorites, listFolders, listSaved,
@@ -7571,6 +7575,25 @@ var audioDock = null; // eslint-disable-line no-var
 var audioDockUI = null; // eslint-disable-line no-var
 var audioDockTimer = null; // eslint-disable-line no-var
 
+const ON_SCREEN_KEY = 'multigrid.onscreen.v1';
+const onScreenLoading = new Set();
+const onScreenPending = new Map();
+const onScreenTrailers = new Map();
+
+const readOnScreen = () => {
+  try { return JSON.parse(localStorage.getItem(ON_SCREEN_KEY) || '{}') || {}; } catch { return {}; }
+};
+const writeOnScreen = (value) => {
+  try { localStorage.setItem(ON_SCREEN_KEY, JSON.stringify(value)); } catch { /* not remembered */ }
+};
+const onScreenEntry = (key) => readOnScreen().artists?.[key] || {};
+const storeOnScreen = (key, patch) => {
+  const store = readOnScreen();
+  const artists = store.artists && typeof store.artists === 'object' ? store.artists : {};
+  artists[key] = { ...(artists[key] || {}), ...patch };
+  writeOnScreen({ v: 1, artists });
+};
+
 const musicLibrary = () => musicArtistGroups(listFavorites().filter((item) => item.group.toLocaleLowerCase() === 'music'));
 const musicListOf = (album) => parseSource(album?.input || '').youtube?.list || '';
 const musicCurrentTrack = () => musicState?.tracks?.[musicState.index] || null;
@@ -7821,6 +7844,168 @@ function musicSinglesSection(group) {
       el('span', { class: 'music-artist-text' }, el('b', { textContent: title }), el('small', { textContent: 'Single' })),
       icon('play', 14)));
     })));
+}
+
+/* On Screen: the films and series a MUSIC artist appears in, from TMDB's curated Known For shelf.
+   One search + one person page per artist, kept seven days. A trailer is looked up only when its
+   card is clicked; no trailer opens the existing Find a title search instead of a dead end. */
+async function loadOnScreen(group, forcedId = 0) {
+  const key = onScreenKey(group.channel.name);
+  if (!key || ON_SCREEN_BANDS.has(key) || onScreenLoading.has(key)) return;
+  const entry = onScreenEntry(key);
+  if (!forcedId && entry.at && Date.now() - entry.at < CREDITS_TTL) return;
+  onScreenLoading.add(key);
+  try {
+    let id = Number(forcedId) || Number(entry.tmdbId) || ON_SCREEN_IDS[key] || 0;
+    if (!id) {
+      const answer = await searchTmdbPeople(group.channel.name);
+      if (answer.failed) return;
+      const picked = pickArtistPerson(answer.items, group.channel.name);
+      if (picked?.person) {
+        id = picked.person.id;
+      } else if (picked?.candidates?.length) {
+        onScreenPending.set(key, picked.candidates);
+        return;
+      } else {
+        storeOnScreen(key, { at: Date.now(), credits: [] });
+        return;
+      }
+      storeOnScreen(key, { tmdbId: id, idAt: Date.now() });
+    }
+    const response = await fetch(personPageUrl(id), {
+      cache: 'no-store',
+      headers: { 'x-respond-with': 'html' },
+      signal: AbortSignal.timeout?.(25000),
+    });
+    if (!response.ok) return;
+    const credits = onScreenCredits(await response.text());
+    storeOnScreen(key, { tmdbId: id, at: Date.now(), credits });
+  } catch {
+    // Keep any older credits; the next artist-page open tries again. No error banner.
+  } finally {
+    onScreenLoading.delete(key);
+  }
+}
+
+function onScreenPersonRow(person, onPick) {
+  const art = el('span', { class: 'music-artist-art is-face' }, icon('person', 20));
+  if (person.photo) {
+    const image = el('img', { src: person.photo, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' });
+    image.addEventListener('error', () => image.remove(), { once: true });
+    art.append(image);
+  }
+  return el('li', {}, el('button', {
+    type: 'button', class: 'music-artist-pick', title: `This is ${person.name}`,
+    on: { click: onPick },
+  },
+  art,
+  el('span', { class: 'music-artist-text' },
+    el('b', { textContent: person.name }),
+    el('small', { textContent: [person.department, person.knownFor].filter(Boolean).join(' · ') })),
+  icon('next', 14)));
+}
+
+function onScreenCard(credit) {
+  const kind = credit.type === 'show' ? 'show' : 'film';
+  const favorite = savedTitleFavorite(credit.title, kind);
+  const place = listPlaces(50).find((item) => titleKey(item.name) === titleKey(credit.title));
+  const saved = favorite || place;
+  const action = saved ? 'Play' : 'Trailer';
+  const note = [credit.year || '', kind === 'show' ? 'Series' : 'Film', action].filter(Boolean).join(' · ');
+  const art = el('span', { class: 'xr-titlecard-art' },
+    el('span', { class: 'xr-titlecard-name', textContent: credit.title }),
+    credit.poster ? el('img', { src: credit.poster, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.remove(); } } }) : null,
+    el('span', { class: 'xr-clip-play' }, icon(saved ? 'play' : 'film', 14)));
+  return el('li', {}, el('button', {
+    type: 'button', class: 'xr-titlecard on-screen-card',
+    title: `${action} ${credit.title}${credit.role && credit.role.toLocaleLowerCase() !== 'self' ? ` as ${credit.role}` : ''}`,
+    on: { click: () => openOnScreenCredit(credit, kind, saved) },
+  },
+  art,
+  el('b', { textContent: credit.title }),
+  el('small', { textContent: note })));
+}
+
+async function onScreenTrailer(credit) {
+  const key = `${credit.type}:${credit.id}`;
+  if (onScreenTrailers.has(key)) return onScreenTrailers.get(key);
+  let clip = null;
+  const known = await extrasFor(credit.title).catch(() => []);
+  const trailer = known.find((item) => item.kind === 'Trailer') || known.find((item) => /trailer/i.test(item.title || ''));
+  if (trailer) {
+    clip = { id: trailer.id, title: trailer.title, note: trailer.note || 'Trailer · YouTube' };
+  } else {
+    try {
+      const response = await fetch(trailerSearchUrl(credit), { cache: 'no-store', signal: AbortSignal.timeout?.(20000) });
+      if (response.ok) {
+        const id = pickTrailer(await response.text(), credit);
+        if (id) clip = { id, title: `${credit.title}: trailer`, note: 'Trailer · YouTube' };
+      }
+    } catch {
+      // The Find a title fallback below is still useful.
+    }
+  }
+  onScreenTrailers.set(key, clip);
+  return clip;
+}
+
+async function openOnScreenCredit(credit, kind, saved) {
+  const input = saved?.input || savedTitleFavorite(credit.title, kind)?.input
+    || listPlaces(50).find((item) => titleKey(item.name) === titleKey(credit.title))?.input;
+  if (input) {
+    closePopovers();
+    addStream(input, { mode: 'add' }, credit.title);
+    return;
+  }
+  const clip = await onScreenTrailer(credit);
+  if (clip) { closePopovers(); playExtra(clip); return; }
+  closePopovers();
+  openSeriesSearch({ query: credit.title, kind: 'any' });
+}
+
+function onScreenSection(group) {
+  const section = el('section', { class: 'music-artist-section on-screen', aria: { label: 'On Screen' } });
+  const key = onScreenKey(group.channel.name);
+  const draw = () => {
+    if (ON_SCREEN_BANDS.has(key)) { section.hidden = true; return; }
+    const entry = onScreenEntry(key);
+    const pending = onScreenPending.get(key);
+    const head = el('h3', { textContent: 'On Screen' });
+    if (pending?.length) {
+      const skip = el('button', {
+        type: 'button', class: 'on-screen-skip', textContent: 'Not this person',
+        on: { click() { onScreenPending.delete(key); storeOnScreen(key, { at: Date.now(), credits: [] }); draw(); } },
+      });
+      section.hidden = false;
+      section.replaceChildren(
+        head,
+        el('p', { class: 'on-screen-note', textContent: `Which ${group.channel.name}?` }),
+        el('ul', {}, ...pending.map((person) => onScreenPersonRow(person, () => {
+          onScreenPending.delete(key);
+          storeOnScreen(key, { tmdbId: person.id, idAt: Date.now() });
+          draw();
+          loadOnScreen(group, person.id).then(draw).catch(() => {});
+        }))),
+        skip);
+      return;
+    }
+    if (entry.credits?.length) {
+      section.hidden = false;
+      section.replaceChildren(head, el('ul', { class: 'on-screen-grid' }, ...entry.credits.map(onScreenCard)));
+      if (Date.now() - entry.at > CREDITS_TTL && !onScreenLoading.has(key)) loadOnScreen(group).then(draw).catch(() => {});
+      return;
+    }
+    if (entry.at && Date.now() - entry.at < CREDITS_TTL) { section.hidden = true; return; }
+    if (onScreenLoading.has(key)) {
+      section.hidden = false;
+      section.replaceChildren(head, el('p', { class: 'on-screen-note', textContent: 'Checking screen credits…' }));
+      return;
+    }
+    section.hidden = true;
+    loadOnScreen(group).then(draw).catch(() => {});
+  };
+  draw();
+  return section;
 }
 
 function musicArtistArt(group) {
@@ -8591,7 +8776,8 @@ function buildMusicMenu() {
           musicAlbumArt(item),
           el('span', { class: 'music-artist-text' }, el('b', { textContent: musicAlbumTitle(group.channel.name, item.name) }), el('small', { textContent: 'Album playlist' })),
           icon('next', 14)))))),
-      musicSinglesSection(group));
+      musicSinglesSection(group),
+      onScreenSection(group));
   } else {
     const list = musicListOf(album);
     const cached = musicTracks.get(list)
@@ -10162,7 +10348,7 @@ function openMusicArtist(group, holder) {
         el('small', { textContent: note })),
       icon('play', 16)));
   };
-  box.append(
+  box.append(...[
     el('div', { class: 'music-artist-head' },
       el('h2', { textContent: channel.name }),
       iconButton('close', 'Close', close)),
@@ -10179,7 +10365,9 @@ function openMusicArtist(group, holder) {
       el('ul', {}, ...albums.map((album) => row(album, 'Album playlist', true)))) : null,
     group.singles?.length ? el('section', { class: 'music-artist-section' },
       el('h3', { textContent: 'Singles' }),
-      el('ul', {}, ...group.singles.map((single) => row({ ...single, name: musicAlbumTitle(channel.name, single.name) }, 'Single', true)))) : null);
+      el('ul', {}, ...group.singles.map((single) => row({ ...single, name: musicAlbumTitle(channel.name, single.name) }, 'Single', true)))) : null,
+    onScreenSection(group),
+  ].filter(Boolean));
   box.addEventListener('close', () => box.remove());
   document.body.append(box);
   openDialog(box);
