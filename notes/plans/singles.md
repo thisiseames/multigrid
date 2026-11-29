@@ -1,4 +1,4 @@
-# Singles in your artists + "New releases" name — plan (waiting for go)
+# Singles in your artists + "New releases" name — plan (owner said go Nov 29; building)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Builds on notes/plans/new-releases.md.
@@ -10,6 +10,8 @@ single in New from your artists has Play only and drops off after 120 days.
 2. **Singles in the artist sheet:** opening an artist shows **Albums** and **Singles**; a single plays in the
    Music player (Lyrics and About work as for any song).
 3. **Rename** "New from your artists" → **New releases** (Music tab and Home row).
+4. **Charts as a Home row like the others** (owner, Nov 29): Edit home can move it up/down or hide it; today
+   it is stuck at the bottom.
 
 ## Running cost: $0 a month
 - Add uses the same single YouTube search (via r.jina.ai, free) that Play already does, only when tapped.
@@ -28,6 +30,9 @@ single in New from your artists has Play only and drops off after 120 days.
 5. **An artist needs at least one album** to have a card today; a channel with only singles will also get a
    card once it has one single.
 6. **Rename:** Music tab "Artists | New releases · N"; Home row "New releases" (Edit home shows the new name).
+7. **Charts:** a normal row in Edit home ("Charts"), staying last by default (after Trending on YouTube); a
+   saved layout keeps it last until moved. Hidden = gone from Home. Daypart home keeps leaving it out, as now.
+   It is not a banner option (it has no billboard picture).
 
 ## Researched (Nov 29)
 - MUSIC cards come from musicArtistGroups (src/music.js): the channel favourite + favourites named
@@ -36,6 +41,7 @@ single in New from your artists has Play only and drops off after 120 days.
 - The single's YouTube search result for a playlist-only single carries its first song's video:
   "[Doomsday Generation (Slacker For The Ages)](…watch?v=Cj6fYm8obic&list=OLAK5uy_n8i8…)".
 - beginMusic already plays a single video with no playlist (built for New releases Play).
+- Charts is drawn after the rows in drawHome (chartsSection), outside HOME_ROWS, so Edit home can't see it.
 - The folder artist dialog is openMusicArtist (app.js); the Music menu artist view is buildMusicMenu.
 
 ## How I'll verify
@@ -48,11 +54,12 @@ single in New from your artists has Play only and drops off after 120 days.
 - Not testable here: real YouTube playback.
 
 ## Steps (tick + commit + push each)
-- [ ] 1. musicArtistGroups learns singles (src/music.js) + tests; pickRelease returns the song video for a
+- [x] 1. musicArtistGroups learns singles (src/music.js) + tests; pickRelease returns the song video for a
        playlist-only single.
 - [ ] 2. Add to Music for singles (New releases); Singles in the Music menu artist view and the folder
        artist dialog; play a saved single.
 - [ ] 3. Rename to "New releases" (tab, Home row, Edit home).
-- [ ] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
+- [ ] 4. Charts as a movable/hideable Home row (src/homelayout.js + drawHome) + tests.
+- [ ] 5. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building

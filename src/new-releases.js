@@ -103,16 +103,22 @@ export function pickRelease(text, release) {
       if (titled(label) && label.includes(by) && /officiel|official|oficial/.test(label) && !/\b(lyrics?|paroles|letra|live|remix|cover|reaction|mix|instrumental|leak)\b/.test(label)) return { video: match[2] };
     }
   }
+  // A playlist found: with its first song's video when the page links one ("watch?v=…&list=<it>"), so a
+  // playlist-only single can be saved as that song.
+  const withSong = (list) => {
+    const song = page.match(new RegExp(`watch\\?v=([A-Za-z0-9_-]{11})&list=${list}`));
+    return song ? { list, video: song[1] } : { list };
+  };
   // An album, EP or single as a YouTube Music playlist: a card labelled "ICEMAN · Album • Drake" …
   for (const match of page.matchAll(/\[([^\]]{3,200})\]\(https:\/\/www\.youtube\.com\/playlist\?list=(OLAK5uy_[A-Za-z0-9_-]+)/g)) {
     const label = squash(match[1]);
     // "ICEMAN · Album • Drake" or "ICEMAN ICEMAN Album • Drake": the part before the kind is the title.
     const parts = label.match(/^(.*?) (?:album|ep|single) (.*)$/);
-    if (parts && (parts[1] === want || parts[1] === `${want} ${want}`) && parts[2].includes(by)) return { list: match[2] };
+    if (parts && (parts[1] === want || parts[1] === `${want} ${want}`) && parts[2].includes(by)) return withSong(match[2]);
   }
   // … or a heading "### [ICEMAN](…&list=OLAK…)" with the artist's link on the next line.
   for (const match of page.matchAll(/^###\s*\[([^\]]{1,200})\]\([^)]*[?&]list=(OLAK5uy_[A-Za-z0-9_-]+)[^)]*\)\s*\n+\s*\[([^\]]{1,120})\]\(https:\/\/www\.youtube\.com\/(?:channel|@)/gm)) {
-    if (squash(match[1]) === want && squash(match[3]).includes(by)) return { list: match[2] };
+    if (squash(match[1]) === want && squash(match[3]).includes(by)) return withSong(match[2]);
   }
   return null;
 }

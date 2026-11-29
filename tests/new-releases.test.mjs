@@ -55,7 +55,7 @@ test('a single sharing a new album’s name shows once, as the album', () => {
 
 test('playing it: the official album playlist from a search page, no guess', () => {
   const page = readFileSync(new URL('./fixtures/nr-ytsearch-iceman.md', import.meta.url), 'utf8');
-  assert.deepEqual(pickRelease(page, { title: 'ICEMAN', artist: 'Drake', kind: 'Album' }), { list: 'OLAK5uy_kqSi8_5xftV9vMPCPCGn5WyKaoBKn8YEo' });
+  assert.equal(pickRelease(page, { title: 'ICEMAN', artist: 'Drake', kind: 'Album' }).list, 'OLAK5uy_kqSi8_5xftV9vMPCPCGn5WyKaoBKn8YEo');
   assert.equal(pickRelease(page, { title: 'HABIBTI', artist: 'Drake', kind: 'Album' }), null);
   assert.equal(pickRelease(page, { title: 'ICEMAN', artist: 'Somebody', kind: 'Album' }), null);
   const card = '[ICEMAN ICEMAN Album • Drake](https://www.youtube.com/playlist?list=OLAK5uy_abc)';
@@ -82,7 +82,7 @@ test('singles: French "Clip officiel", "123" = "1 2 3", and the official single 
   assert.deepEqual(pickRelease(page('akon'), { title: '123 Back It Up', artist: 'Akon', kind: 'Single' }), { video: 'AAAFmen7T2U' });
   const doomsday = { title: 'Doomsday Generation (Slacker for the Ages)', artist: 'Fall Out Boy', kind: 'Single' };
   assert.equal(pickRelease(page('doomsday'), doomsday), null, 'only leaks, lyrics and covers: no guess');
-  assert.deepEqual(pickRelease(page('doomsday-single'), doomsday), { list: 'OLAK5uy_n8i8Hqj5XAo7GVCT0mwowWQHN3C5HYNBg' });
+  assert.deepEqual(pickRelease(page('doomsday-single'), doomsday), { list: 'OLAK5uy_n8i8Hqj5XAo7GVCT0mwowWQHN3C5HYNBg', video: 'Cj6fYm8obic' }, 'the playlist and its song, so it can be saved as a single');
   assert.equal(pickRelease(page('doomsday-single'), { title: 'DOOMSDAY', artist: 'Fall Out Boy', kind: 'Single' }), null, 'DOOMSDAY is not Doomsday Generation');
   assert.equal(pickRelease('[Fall Out Boy - DOOMSDAY GENERATION (Official Video)](https://www.youtube.com/watch?v=CCCCCCCCCCC)', { title: 'DOOMSDAY', artist: 'Fall Out Boy', kind: 'Single' }), null);
   assert.match(singleSearchUrl(doomsday), /search_query=Fall%20Out%20Boy%20Doomsday%20Generation%20\(Slacker%20for%20the%20Ages\)%20single$/);
