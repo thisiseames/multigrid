@@ -1,4 +1,4 @@
-# Music videos — plan (owner said go Nov 29; building)
+# Music videos — DONE (Nov 29; live)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Owner's devices: MacBook (Chrome) + iPhone (Chrome).
@@ -49,7 +49,7 @@ artists.
 - [x] 2. Artist page shelf + Play all + tap plays in the dock (laptop + phone).
 - [x] 3. Watch big (tile / full screen) and Back.
 - [x] 4. New music videos row (Home + Music → New releases).
-- [ ] 5. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
+- [x] 5. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
 - Step 1: src/music-videos.js (isOfficialVideo, isTheirs, ageDays, musicVideos, recentVideos, videoSongTitle,
