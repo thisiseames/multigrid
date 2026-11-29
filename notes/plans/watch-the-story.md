@@ -1,4 +1,4 @@
-# Watch the story (Reader) — plan (waiting for go)
+# Watch the story (Reader) — plan (owner said go Nov 29; building)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md).
@@ -18,7 +18,7 @@ violent" → CNN's report.
   (the highlights job already does this).
 
 ## My defaults (each: change it?)
-1. **Channels:** News: CNN, CBC News, Global News, CityNews Toronto, Sky News, BBC News, Al Jazeera English,
+1. **Channels:** News: CNN, CBC News, Global News, Sky News, BBC News, Al Jazeera English,
    NBC News, ABC News, Guardian News. Sport: TSN, Sportsnet, Sky Sports News, ESPN. Official channels only.
 2. **Match reports use the game's highlights first:** a story about a finished game in your leagues
    (Man Utd 0 Brentford 4) takes that game's video from highlights.json, which the Reader job already
@@ -58,10 +58,19 @@ violent" → CNN's report.
 - Not testable here: real YouTube playback.
 
 ## Steps (tick + commit + push each)
-- [ ] 1. src/story-video.js: matcher (+ tests with saved feeds and Reader titles).
+- [x] 1. src/story-video.js: matcher (+ tests with saved feeds and Reader titles).
 - [ ] 2. Job: build-reader.mjs reads the channel feeds, checks oEmbed, adds `watch: { video, channel }` to
        matched stories (highlights.json first for game reports).
 - [ ] 3. Page: ▶ on cards; Play in the story (tile, Desk, phone); "Play in a tile".
 - [ ] 4. Check at 1280 + 390 locally, push, verify live after a job run, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
+- CityNews Toronto left out: its channel id couldn't be found from here (@CityNews page hides it); Global
+  News and CBC News cover Canada. Add it to STORY_CHANNELS in src/story-video.js if the id turns up.
+- Matching rules as built (stricter than default 3, to get zero wrong on Nov 29's data): ≤36 h apart; ≥3
+  shared words, ≥2 in the headline, ≥1 a name (capitalised after the first word, or a number), ≥2 rare that
+  day (in ≤6 of the day's headlines: so "Man Utd", "Black Friday", "Premier League" don't identify).
+  Programmes/live/Shorts and "| … Live" shows are dropped. Nov 29: 26 of 303 stories matched, none wrong
+  (one topical: a Bill 21 story → another Bill 21 report). Lost: the LAX pilot story (no shared name).
+- Fixtures: tests/fixtures/sv-feeds.json (13 feeds, slimmed), sv-stories.json (Reader titles).
+  src/story-video.js is listed in index.html's file list (a test requires every src file there).
