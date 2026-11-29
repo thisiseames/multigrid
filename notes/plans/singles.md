@@ -56,10 +56,19 @@ single in New from your artists has Play only and drops off after 120 days.
 ## Steps (tick + commit + push each)
 - [x] 1. musicArtistGroups learns singles (src/music.js) + tests; pickRelease returns the song video for a
        playlist-only single.
-- [ ] 2. Add to Music for singles (New releases); Singles in the Music menu artist view and the folder
+- [x] 2. Add to Music for singles (New releases); Singles in the Music menu artist view and the folder
        artist dialog; play a saved single.
-- [ ] 3. Rename to "New releases" (tab, Home row, Edit home).
-- [ ] 4. Charts as a movable/hideable Home row (src/homelayout.js + drawHome) + tests.
+- [x] 3. Rename to "New releases" (tab, Home row, Edit home).
+- [x] 4. Charts as a movable/hideable Home row (src/homelayout.js + drawHome) + tests.
 - [ ] 5. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
+- Code: src/music.js (musicArtistGroups → { channel, albums, singles }, musicCountText); app.js
+  musicSinglesSection (Music menu artist view, under Albums), openMusicArtist (folder dialog: Singles section,
+  plays in a tile like its albums), addNewRelease (singles saved as watch?v= video), nrAdded checks singles;
+  folder lists hide saved singles from the loose rows (grouped sets include singles).
+- pickRelease returns { list, video } when the page links the playlist's first song, so a playlist-only single
+  saves by its song. Results vary: on one read Doomsday Generation matched an official video (j1NrsnWxE8E) first.
+- Charts: HOME_ROWS 'charts' last; drawHome renders it via rowElements (null in Daypart preview).
+- Test script: scratchpad sg4.mjs (Fall Out Boy from the Music pack; Add ACES + Doomsday; artist view; play;
+  Edit home → Charts up). In Edit home, '.eh-row b' also matches the Banner list: scope to the Rows section.

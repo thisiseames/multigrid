@@ -92,7 +92,7 @@ import {
 import { leftText, tileCard, xrayAvailable } from './tileinfo.js';
 import { PAUSE_MS, liveGame, momentOf, noteChance, pickBig } from './redzone.js';
 import { findScore, normTitle, scoreLine, shardKey, votesText } from './scores.js';
-import { musicAlbumTitle, musicArtistGroups } from './music.js';
+import { musicAlbumTitle, musicArtistGroups, musicCountText } from './music.js';
 import { DAY, artistSearchUrl, coverUrl, mergeNew, newFor, nextOffset, pickArtist, pickRelease, albumSearchUrl, singleSearchUrl, releaseLine, releasesOf, releasesUrl, sameTitle } from './new-releases.js';
 import { loadYouTubePlaylist } from './youtube-channel.js';
 import {
@@ -5968,7 +5968,7 @@ function folderDeleteParts(folder, count, onCancel, closeDialog = false) {
 /** One folder: its name opens and closes it, and the edit buttons rename or delete it in place. */
 function folderSection(folder, items, getTarget, searching = false) {
   const groups = !searching && folder.toLocaleLowerCase() === 'music' ? musicArtistGroups(items) : [];
-  const grouped = new Set(groups.flatMap((group) => [group.channel.input, ...group.albums.map((album) => album.input)]));
+  const grouped = new Set(groups.flatMap((group) => [group.channel.input, ...group.albums.map((album) => album.input), ...group.singles.map((single) => single.input)]));
   const list = el('ul', { class: 'saved-list favorites-list' },
     ...groups.map((group) => musicArtistRow(group, getTarget)),
     ...items.filter((item) => !grouped.has(item.input)).map((item) => favoriteRow(item, getTarget)));
@@ -7790,6 +7790,24 @@ function beginMusic(group, album, tracks, index, at = 0) {
   if (musicMenuView.mode === 'album' && musicMenuView.album?.input === album.input) buildMusicMenu();
 }
 
+/** The artist's saved singles in the Music menu: tap one and the Music player plays that song. */
+function musicSinglesSection(group) {
+  if (!group.singles?.length) return null;
+  return el('section', { class: 'music-artist-section' },
+    el('h3', { textContent: 'Singles' }),
+    el('ul', {}, ...group.singles.map((single) => {
+      const id = parseSource(single.input).youtube?.id;
+      const title = musicAlbumTitle(group.channel.name, single.name);
+      return el('li', {}, el('button', {
+        type: 'button', class: 'music-artist-pick', title: `Play ${title}`,
+        on: { click() { beginMusic(group, { input: single.input, name: title, poster: single.poster }, [{ id, title, cover: single.poster || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, url: single.input }], 0, 0); } },
+      },
+      musicAlbumArt(single),
+      el('span', { class: 'music-artist-text' }, el('b', { textContent: title }), el('small', { textContent: 'Single' })),
+      icon('play', 14)));
+    })));
+}
+
 function musicArtistArt(group) {
   const holder = el('span', { class: 'music-artist-art' });
   holder.append(favoriteArt(group.channel, parseSource(group.channel.input), true));
@@ -8126,7 +8144,7 @@ function nrRepaint() {
 }
 /** Already in that artist's card. */
 const nrAdded = (item) => musicLibrary().some((group) => group.channel.name === item.folder
-  && group.albums.some((album) => sameTitle(musicAlbumTitle(group.channel.name, album.name), item.title)));
+  && (item.kind === 'Single' ? group.singles : group.albums).some((saved) => sameTitle(musicAlbumTitle(group.channel.name, saved.name), item.title)));
 async function nrFind(item) {
   if (!nrFound.has(item.id)) {
     const read = (url) => fetch(url).then((answer) => (answer.ok ? answer.text() : '')).catch(() => '');
@@ -8158,10 +8176,16 @@ async function addNewRelease(item, button) {
   const pick = await nrFind(item);
   button.disabled = false;
   button.textContent = 'Add to Music';
-  if (!pick?.list) { toast(`${item.title}: not found on YouTube Music.`); return; }
   const folder = musicLibrary().find((entry) => entry.channel.name === item.folder)?.channel.group || 'MUSIC';
-  const album = nrAlbum(item, pick.list);
-  saveFavorite(album.input, album.name, folder, undefined, album.poster);
+  if (item.kind === 'Single') {
+    // A single is saved as its song's video ("ARTIST · TITLE"), so the card files it under Singles.
+    if (!pick?.video) { toast(`${item.title}: not found on YouTube.`); return; }
+    saveFavorite(`https://www.youtube.com/watch?v=${pick.video}`, `${item.folder} · ${item.title.toUpperCase()}`, folder, undefined, coverUrl(item.id));
+  } else {
+    if (!pick?.list) { toast(`${item.title}: not found on YouTube Music.`); return; }
+    const album = nrAlbum(item, pick.list);
+    saveFavorite(album.input, album.name, folder, undefined, album.poster);
+  }
   refreshFavorites();
   toast(`Added ${item.title} to ${nrArtist(item.folder)}.`);
   nrRepaint();
@@ -8177,7 +8201,7 @@ function newReleasesShelf() {
   if (!nr.items?.length) return null;
   return el('section', { class: 'music-artist-section nr-shelf' },
     el('ul', {}, ...nr.items.map((item) => {
-      const added = item.kind !== 'Single' && nrAdded(item);
+      const added = nrAdded(item);
       return el('li', { class: 'nr-item' },
         nrCover(item),
         el('span', { class: 'music-artist-text' },
@@ -8185,8 +8209,7 @@ function newReleasesShelf() {
           el('small', { textContent: `${item.artist} · ${releaseLine(item)}` })),
         el('span', { class: 'nr-actions' },
           el('button', { type: 'button', class: 'nr-btn', textContent: 'Play', on: { click(event) { playNewRelease(item, event.currentTarget); } } }),
-          item.kind === 'Single' ? null
-            : added ? el('span', { class: 'nr-added', textContent: 'Added' })
+          added ? el('span', { class: 'nr-added', textContent: 'Added' })
               : el('button', { type: 'button', class: 'nr-btn', textContent: 'Add to Music', on: { click(event) { addNewRelease(item, event.currentTarget); } } })));
     })));
 }
@@ -8194,7 +8217,7 @@ function newReleasesShelf() {
 function newReleaseCards() {
   checkNewReleases();
   return (nr.items ?? []).map((item) => ({
-    key: `nr:${item.id}`, label: 'New from your artists', title: item.title,
+    key: `nr:${item.id}`, label: 'New releases', title: item.title,
     meta: `${item.artist} · ${releaseLine(item)}`, cardMeta: `${item.artist} · ${releaseLine(item)}`,
     backdrop: coverUrl(item.id),
     art: () => el('span', { class: 'title-card nr-card' }, nrCover(item, 'nr-card-art'), el('span', { class: 'title-card-kind', textContent: item.isNew ? 'New' : item.kind }), el('span', { class: 'title-card-name', textContent: item.title })),
@@ -8524,7 +8547,7 @@ function buildMusicMenu() {
     const hasNew = Boolean(nr.items?.length);
     if (!hasNew) musicRootTab = 'artists';
     const tab = (key, label) => el('button', { type: 'button', role: 'tab', class: `matches-tab${musicRootTab === key ? ' is-on' : ''}`, aria: { selected: String(musicRootTab === key) }, textContent: label, on: { click: () => { musicRootTab = key; buildMusicMenu(); } } });
-    const tabs = hasNew ? el('div', { class: 'addp-pills music-tabs', role: 'tablist' }, tab('artists', 'Artists'), tab('new', `New from your artists · ${nr.items.length}`)) : null;
+    const tabs = hasNew ? el('div', { class: 'addp-pills music-tabs', role: 'tablist' }, tab('artists', 'Artists'), tab('new', `New releases · ${nr.items.length}`)) : null;
     body = !groups.length ? null
       : musicRootTab === 'new' ? el('div', {}, tabs, newReleasesShelf())
       : el('div', {}, tabs, el('section', { class: 'music-artist-section' },
@@ -8535,15 +8558,15 @@ function buildMusicMenu() {
             on: { click() { musicMenuView = { mode: 'artist', group: entry }; buildMusicMenu(); } },
           },
           musicArtistArt(entry),
-          el('span', { class: 'music-artist-text' }, el('b', { textContent: entry.channel.name }), el('small', { textContent: `${entry.albums.length} album${entry.albums.length === 1 ? '' : 's'}` })),
+          el('span', { class: 'music-artist-text' }, el('b', { textContent: entry.channel.name }), el('small', { textContent: musicCountText(entry) })),
           icon('next', 14)))))));
     body ||= el('p', { class: 'music-empty', textContent: 'No music yet. Add an artist channel and its albums to the MUSIC folder.' });
   } else if (musicMenuView.mode === 'artist') {
     body = el('div', {},
       el('div', { class: 'music-artist-hero' },
         favoriteArt(group.channel, parseSource(group.channel.input), true),
-        el('div', {}, el('span', { textContent: 'Artist' }), el('b', { textContent: group.channel.name }), el('small', { textContent: `${group.albums.length} album${group.albums.length === 1 ? '' : 's'}` }))),
-      el('section', { class: 'music-artist-section' },
+        el('div', {}, el('span', { textContent: 'Artist' }), el('b', { textContent: group.channel.name }), el('small', { textContent: musicCountText(group) }))),
+      !group.albums.length ? null : el('section', { class: 'music-artist-section' },
         el('h3', { textContent: 'Albums' }),
         el('ul', {}, ...group.albums.map((item) => el('li', {},
           el('button', {
@@ -8552,7 +8575,8 @@ function buildMusicMenu() {
           },
           musicAlbumArt(item),
           el('span', { class: 'music-artist-text' }, el('b', { textContent: musicAlbumTitle(group.channel.name, item.name) }), el('small', { textContent: 'Album playlist' })),
-          icon('next', 14)))))));
+          icon('next', 14)))))),
+      musicSinglesSection(group));
   } else {
     const list = musicListOf(album);
     const cached = musicTracks.get(list)
@@ -9824,7 +9848,9 @@ async function drawHome() {
     row.id,
     row.id === 'ten' ? homeRow(row.title, tenTop, tenNote)
       : row.id === 'youtube' ? youtubeSection
-        : homeRow(row.title, rowItems[row.id] ?? []),
+        // Daypart home leaves Charts out, as before it was a row.
+        : row.id === 'charts' ? (preview ? null : chartsSection)
+          : homeRow(row.title, rowItems[row.id] ?? []),
   ]));
   // Only rows with something to show count for the Matchday drop position. An empty/hidden
   // Trending row must not leave the Reaction row above the real bottom rows.
@@ -9834,7 +9860,7 @@ async function drawHome() {
     phase: matchday.phase,
     hold: matchday.hold,
   }).map((id) => (id === 'matchday' ? matchdayRow : rowElements.get(id))).filter(Boolean);
-  paint([phoneEdition, matchday.strip, ...finalRows, preview ? null : chartsSection, preview ? null : editHomeButton()], { quiet: !firstLoad });
+  paint([phoneEdition, matchday.strip, ...finalRows, preview ? null : editHomeButton()], { quiet: !firstLoad });
   // The billboard cycles through what matters most right now. On match day the game leads it, and
   // from the build-up until full time it holds it. The preview uses the edition's order even when
   // the owner has that part switched off, so the time-aware shape can be judged.
@@ -10075,7 +10101,7 @@ function musicArtistRow(group, getTarget) {
       on: { click: () => openMusicArtist(group, { getTarget }) },
     },
     el('b', { textContent: channel.name }),
-    el('small', { textContent: `Artist · Channel + ${albums.length} album${albums.length === 1 ? '' : 's'}` })));
+    el('small', { textContent: `Artist · Channel + ${musicCountText(group)}` })));
 }
 
 function musicArtistCard(group, holder) {
@@ -10090,7 +10116,7 @@ function musicArtistCard(group, holder) {
       el('b', { textContent: channel.name, title: channel.name }),
       el('small', {},
         el('span', { class: 'fcard-kind', textContent: 'Artist' }),
-        el('span', { class: 'fcard-now', textContent: `Channel + ${albums.length} album${albums.length === 1 ? '' : 's'}` })))));
+        el('span', { class: 'fcard-now', textContent: `Channel + ${musicCountText(group)}` })))));
 }
 
 /** The artist page inside Add stream: the channel and its album playlists. */
@@ -10129,13 +10155,16 @@ function openMusicArtist(group, holder) {
       favoriteArt(channel, parseSource(channel.input), true),
       el('div', {},
         el('span', { textContent: 'Artist' }),
-        el('small', { textContent: `${albums.length} album${albums.length === 1 ? '' : 's'}` }))),
+        el('small', { textContent: musicCountText(group) }))),
     el('section', { class: 'music-artist-section' },
       el('h3', { textContent: 'Channel' }),
       el('ul', {}, row(channel, 'Channel · newest uploads'))),
-    el('section', { class: 'music-artist-section' },
+    albums.length ? el('section', { class: 'music-artist-section' },
       el('h3', { textContent: 'Albums' }),
-      el('ul', {}, ...albums.map((album) => row(album, 'Album playlist', true)))));
+      el('ul', {}, ...albums.map((album) => row(album, 'Album playlist', true)))) : null,
+    group.singles?.length ? el('section', { class: 'music-artist-section' },
+      el('h3', { textContent: 'Singles' }),
+      el('ul', {}, ...group.singles.map((single) => row({ ...single, name: musicAlbumTitle(channel.name, single.name) }, 'Single', true)))) : null);
   box.addEventListener('close', () => box.remove());
   document.body.append(box);
   openDialog(box);
@@ -10385,7 +10414,7 @@ function fillAddFavorites(holder) {
   // A search also finds podcast shows by name, but not while the library tab is open.
   const shows = query && !libraryOpen ? podShows().filter(matches) : [];
   const artistGroups = !query && String(addFolder).toLocaleLowerCase() === 'music' ? musicArtistGroups(shown) : [];
-  const groupedArtists = new Set(artistGroups.flatMap((group) => [group.channel.input, ...group.albums.map((album) => album.input)]));
+  const groupedArtists = new Set(artistGroups.flatMap((group) => [group.channel.input, ...group.albums.map((album) => album.input), ...group.singles.map((single) => single.input)]));
   const musicCards = shown.filter((item) => !groupedArtists.has(item.input));
   const old = holder.querySelector('.addp-grid-wrap');
   const scroll = old?.scrollTop ?? 0;

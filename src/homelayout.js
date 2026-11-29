@@ -20,7 +20,7 @@ export const PICK_ROW_IDS = PICK_ROWS.map((row) => row.id);
 /** Every row the owner can move or hide, in the standard order. */
 export const HOME_ROWS = [
   { id: 'continue', title: 'Continue watching' },
-  { id: 'newmusic', title: 'New from your artists' },
+  { id: 'newmusic', title: 'New releases' },
   { id: 'recent', title: 'Recent grids' },
   { id: 'teams', title: 'Your teams' },
   { id: 'fresh', title: 'New today' },
@@ -31,6 +31,8 @@ export const HOME_ROWS = [
   ...PICK_ROWS,
   { id: 'trailers', title: 'Trending trailers' },
   { id: 'youtube', title: 'Trending on YouTube' },
+  // Charts (Billboard): last by default; movable and hideable like any row (owner, Nov 29).
+  { id: 'charts', title: 'Charts' },
 ];
 
 /** The four home editions. Times are local; late wraps past midnight. */
