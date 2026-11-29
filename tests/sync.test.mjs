@@ -207,3 +207,15 @@ test('the YouTube and TikTok choice is on by default and is remembered', () => {
   setSyncsSocial(true);
   assert.equal(syncsSocial(), true);
 });
+
+test('Pick One taste travels: choices and Seen it marks round-trip through the doc (notes/plans/pick-one.md)', async () => {
+  const { itemsOf, listsOf, stamp, merge } = await import('../src/sync.js');
+  const taste = { picks: [{ w: 'heat', l: 'friends', at: 1 }, { w: 'se7en', l: 'magnolia', at: 2 }], seen: ['gladiator'] };
+  const items = itemsOf({ favorites: [], layouts: [], places: {}, taste });
+  assert.deepEqual(Object.keys(items).sort(), ['tp:heat|friends|1', 'tp:se7en|magnolia|2', 'ts:gladiator']);
+  const doc = merge({}, stamp(items, {}, 1000));
+  const lists = listsOf(doc, { favorites: [], layouts: [] });
+  assert.deepEqual(lists.taste, taste);
+  const many = itemsOf({ favorites: [], layouts: [], taste: { picks: Array.from({ length: 300 }, (_, i) => ({ w: `a${i}`, l: `b${i}`, at: i })), seen: [] } });
+  assert.equal(Object.keys(many).length, 200, 'the newest 200 choices');
+});

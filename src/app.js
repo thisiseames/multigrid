@@ -4510,9 +4510,14 @@ const PICK_KEY = 'multigrid.pickone.v1';
 function pickTaste() {
   try { const taste = JSON.parse(localStorage.getItem(PICK_KEY) || 'null'); return taste && Array.isArray(taste.picks) ? { picks: taste.picks, seen: Array.isArray(taste.seen) ? taste.seen : [] } : emptyTaste(); } catch { return emptyTaste(); }
 }
+window.addEventListener('multigrid:pickone', () => { if (homeOpen && !document.getElementById('pick-box')?.open) drawHome(); });
 function savePickTaste(taste) {
   try { localStorage.setItem(PICK_KEY, JSON.stringify(mergeTaste(taste, emptyTaste()))); } catch { /* full: kept for this visit */ }
   window.dispatchEvent(new CustomEvent('multigrid:pickone'));
+}
+/** The taste as the synced doc has it (another device's choices included); no sync event, no loop. */
+function replacePickTaste(taste) {
+  try { localStorage.setItem(PICK_KEY, JSON.stringify({ picks: taste.picks || [], seen: taste.seen || [] })); } catch { /* kept for this visit */ }
 }
 let pickSession = null;
 
@@ -4532,7 +4537,7 @@ async function openPickOne(kind) {
   let box = document.getElementById('pick-box');
   if (!box) {
     box = el('dialog', { id: 'pick-box', class: 'dialog pick-box', aria: { label: 'Pick One' } });
-    box.addEventListener('close', () => { pickSession = null; });
+    box.addEventListener('close', () => { pickSession = null; if (homeOpen) drawHome(); });
     document.body.append(box);
   }
   const catalog = await loadJob('catalog.json');
@@ -10322,9 +10327,16 @@ async function drawHome() {
 
   // The Multigrid Ten: local taste, the public catalogue, and Atlantic as the way in.
   const catalogTitles = Array.isArray(catalog?.titles) ? catalog.titles : [];
-  const tenTaste = catalogFresh(catalog?.updated)
-    ? tasteOf({ favorites, places: allPlaces(), watched: watchedTitles(), catalog: catalogTitles })
-    : null;
+  // The Ten's taste: favourites, part-watched and finished titles matched against the whole pool (classics
+  // included, so more favourites count), plus Pick One's choices and Seen it marks (they sync).
+  const tenTaste = catalogFresh(catalog?.updated) ? (() => {
+    const base = tasteOf({ favorites, places: allPlaces(), watched: watchedTitles(), catalog: [...catalogTitles, ...(catalog?.classics ?? [])] });
+    const picked = pickTaste();
+    if (!picked.picks.length && !picked.seen.length) return base;
+    const weights = genreWeights(picked, poolOf(catalog), base.weights);
+    const basis = Object.entries(weights).filter(([, value]) => value > 0).sort((a, b) => b[1] - a[1]).map(([genre]) => genre);
+    return { ...base, weights, basis, hasTaste: basis.length > 0, seen: new Set([...base.seen, ...picked.seen]) };
+  })() : null;
   const tenEntries = tenTaste ? rankForYou({ catalog: catalogTitles, taste: tenTaste, limit: 10, now }) : [];
   const trailerByTitle = new Map(charts.flatMap((chart) => chart.entries)
     .filter((entry) => entry.trailer)
@@ -15358,10 +15370,12 @@ $('today-button').addEventListener('click', () => {
 
 // Paired devices keep favorites and saved layouts the same. See sync.js.
 const syncStore = {
-  read: () => ({ ...syncedLists(), places: allPlaces() }),
-  write: (lists) => { replaceSynced(lists); replacePlaces(lists.places); },
+  read: () => ({ ...syncedLists(), places: allPlaces(), taste: pickTaste() }),
+  write: (lists) => { replaceSynced(lists); replacePlaces(lists.places); if (lists.taste) replacePickTaste(lists.taste); },
   onChange: (watch) => {
     onSyncedChange(() => watch('list'));
+    // Pick One's choices and Seen it marks travel too.
+    window.addEventListener('multigrid:pickone', () => watch('list'));
     onPlacesChange((now) => watch(now ? 'pause' : 'place'));
   },
 };

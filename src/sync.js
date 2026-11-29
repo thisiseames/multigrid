@@ -19,6 +19,8 @@ const FORGET_DELETED = 90 * 24 * 3600 * 1000;
 
 // Continue watching: the newest places sync, and files on a device stay on it.
 const MAX_PLACES = 100;
+const MAX_PICKS = 200;
+const MAX_SEEN = 300;
 const PLACE_FIELDS = ['at', 'length', 'input', 'name', 'from', 'page'];
 
 // The X folder always belongs to one device. YouTube subscriptions and TikTok follows can either
@@ -43,7 +45,7 @@ export function setSyncsSocial(on) {
 }
 
 /** Every favorite, saved layout and Continue watching place as keyed items. Local items stay here. */
-export function itemsOf({ favorites, layouts, places = {} }, { social = true } = {}) {
+export function itemsOf({ favorites, layouts, places = {}, taste = null }, { social = true } = {}) {
   const items = {};
   for (const { input, name, group, logo, poster, sources } of favorites) {
     if (isLocalFavorite({ input, group }, social)) continue;
@@ -60,6 +62,10 @@ export function itemsOf({ favorites, layouts, places = {} }, { social = true } =
   for (const [key, point] of newest) {
     items[`p:${key}`] = Object.fromEntries(PLACE_FIELDS.filter((field) => point[field] !== undefined && point[field] !== '').map((field) => [field, point[field]]));
   }
+  // Pick One's taste (notes/plans/pick-one.md): the newest choices and Seen it marks, so The Multigrid Ten agrees
+  // on every synced device.
+  for (const pick of (taste?.picks ?? []).slice(-MAX_PICKS)) if (pick?.w && pick?.l) items[`tp:${pick.w}|${pick.l}|${pick.at || 0}`] = { w: pick.w, l: pick.l, at: pick.at || 0 };
+  for (const key of (taste?.seen ?? []).slice(-MAX_SEEN)) if (key) items[`ts:${key}`] = 1;
   return items;
 }
 
@@ -107,7 +113,11 @@ export function listsOf(doc, { favorites, layouts }, { social = true } = {}) {
     .sort((x, y) => (y.savedAt || 0) - (x.savedAt || 0));
   // Places carry the time they last changed as "saved", so Continue watching keeps its order.
   const places = Object.fromEntries(live('p:').map(([key, entry]) => [key.slice(2), { ...entry.v, saved: entry.t }]));
-  return { favorites: [...added, ...kept], layouts: lays, places };
+  const taste = {
+    picks: live('tp:').map(([, entry]) => entry.v).filter((pick) => pick?.w && pick?.l).sort((x, y) => (x.at || 0) - (y.at || 0)),
+    seen: live('ts:').map(([key]) => key.slice(3)),
+  };
+  return { favorites: [...added, ...kept], layouts: lays, places, taste };
 }
 
 /** A fresh pairing code like "K7Q2-M9XD". */

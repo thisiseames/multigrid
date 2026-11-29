@@ -63,7 +63,7 @@ pairwise choices take less effort and are more reliable than star ratings for a 
 - [x] 1. Classics in the catalog job (1990s, 2000s, 2010s; films and series; nothing before 1990) + tests; run it.
 - [x] 2. src/pick-one.js: pool, pairs, Elo, picks, taste (with all favourites) + tests.
 - [x] 3. The Pick One sheet (laptop + phone), Home card and the Ten's button; Play/Add.
-- [ ] 4. Sync the taste (Pick One choices, Seen it); the Ten uses the fuller, synced taste.
+- [x] 4. Sync the taste (Pick One choices, Seen it); the Ten uses the fuller, synced taste.
 - [ ] 5. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
@@ -90,3 +90,9 @@ pairwise choices take less effort and are more reliable than star ratings for a 
   extra Pick One button in the Ten's heading sat right under it, a duplicate, so it was dropped.
 - Test script: scratchpad pk.mjs (Neither, Seen it, 10 rounds, picks, Play → atlantic.bz/watch/<tmdb>/1/1 tile).
   images.justwatch.com is blocked on the test machine (blank card pictures there).
+- Sync (step 4): src/sync.js itemsOf carries `tp:<w>|<l>|<at>` (newest 200 choices) and `ts:<key>` (newest 300
+  Seen it) items; listsOf returns `taste`; app syncStore reads pickTaste() and writes replacePickTaste (no event,
+  no loop); the 'multigrid:pickone' event makes sync push. Two-browser test (scratchpad pksync.mjs): laptop →
+  phone in 2 s, phone → laptop in 2 s.
+- The Multigrid Ten's taste now = tasteOf over titles + classics (more favourites count) + Pick One's genreWeights
+  + Seen it in `seen`; Home redraws when the Pick One sheet closes.
