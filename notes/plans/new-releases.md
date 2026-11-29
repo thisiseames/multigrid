@@ -1,4 +1,4 @@
-# New from your artists (Music) — plan (owner said "go" Nov 28; building)
+# New from your artists (Music) — plan — DONE, live Nov 29
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). 
@@ -61,7 +61,7 @@ three May 15, 2026 albums: ICEMAN, HABIBTI, MAID OF HONOUR; the card stops at $o
        pick from a search page. Tests + fixtures.
 - [x] 2. Background daily check (queue, cache) and the Music menu shelf (laptop + phone).
 - [x] 3. Play and Add to Music; the Home row.
-- [ ] 4. Check at 1280 + 390 locally, push, verify live, notes, plan DONE.
+- [x] 4. Check at 1280 + 390 locally, push, verify live, notes, plan DONE.
 
 ## Gotchas found while building
 - **Added to default 2 (tell the owner):** soundtracks and film scores are left out too (The Weeknd's
@@ -86,3 +86,11 @@ three May 15, 2026 albums: ICEMAN, HABIBTI, MAID OF HONOUR; the card stops at $o
   The site's CSP allows it (img-src https:).
 - Test script: scratchpad nr.mjs pattern (MUSIC folder of Drake + The Weeknd with /channel/UC… inputs —
   @handles don't count as artist channels; MusicBrainz through Node with retries; stand-in YT API).
+- A single playing in the dock isn't brought back after a reload (restoreMusic needs an album playlist); albums are.
+
+## Verified live (multigrid.club, Nov 29, 1280 + 390)
+- Throwaway MUSIC folder of Drake (albums to $ome $exy $ongs 4 U) + The Weeknd: shelf = Ya Hit (single, Nov 6),
+  Hong Kong, HABIBTI (FOMO) (EP), ICEMAN, HABIBTI, MAID OF HONOUR, 100 GIGS, Scary Hours 3/2, So Far Gone.
+- Play ICEMAN → Music player on list OLAK5uy_kqSi8_5xftV9vMPCPCGn5WyKaoBKn8YEo (stand-in YouTube); Play Hong Kong →
+  its official video hX9S94XsySk. Add to Music → "DRAKE · ICEMAN" in MUSIC, item shows Added. Home row shows.
+- Not seen here: real YouTube playback; real covers (coverartarchive.org blocked on this test machine).
