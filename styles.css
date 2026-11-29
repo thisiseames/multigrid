@@ -5289,3 +5289,12 @@ body.is-phone .mv-list > li { width: 150px; }
 .tiktok-feed-row + .tiktok-dock { border-top: 1px solid var(--border); padding-top: 12px; }
 /* Home covers the wall; the Vertical Room steps aside with it (its players keep going, like the wall's). */
 #live-room.is-under-home { display: none !important; }
+
+/* Topic feeds: "Search Shorts…" at the top of Reels (notes/plans/topic-feeds.md). */
+.reels-search { display: flex; align-items: center; gap: 8px; margin: 2px 0 8px; padding: 0 6px 0 10px; height: 36px; border: 1px solid var(--border); border-radius: 9px; background: #111114; color: var(--text-2); }
+.reels-search:focus-within { border-color: #f5f5f7; }
+.reels-search-input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; color: #f5f5f7; font: 500 13px/1 var(--font); }
+.reels-search-input::-webkit-search-cancel-button { display: none; }
+.reels-search-save { flex: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 7px; background: none; color: var(--text-2); cursor: pointer; }
+.reels-search-save:hover { background: var(--hover); color: #f5f5f7; }
+body.is-phone .reels-search-input { font-size: 16px; }

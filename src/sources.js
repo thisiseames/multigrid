@@ -395,6 +395,17 @@ export function parseSource(raw) {
       bluesky: { trending: true },
     };
   }
+  // Topic feeds (notes/plans/topic-feeds.md): a live YouTube Shorts search for a topic.
+  if (/^shortsearch:/i.test(input)) {
+    const topic = input.slice('shortsearch:'.length).replace(/\s+/g, ' ').trim();
+    if (!topic) return fail(input, 'Type a topic to search Shorts for.');
+    return {
+      ok: true, input, kind: 'youtubeshorts',
+      label: `SHORTS · ${topic}`,
+      openUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent(`${topic} #shorts`)}`,
+      shorts: { topic },
+    };
+  }
   if (/^(?:shorts|youtubeshorts):(?:feed)?$/i.test(input)) {
     return {
       ok: true, input, kind: 'youtubeshorts',

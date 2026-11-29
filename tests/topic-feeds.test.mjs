@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { hasTopic, readTopics, topicInput, topicOf, topicSearchUrl, topicShorts, viewCount, writeTopics } from '../src/topic-feeds.js';
+import { topicInput, topicOf, topicSearchUrl, topicShorts, viewCount } from '../src/topic-feeds.js';
 import { readYouTubeSearchShorts } from '../src/youtube-channel.js';
 
 const lockup = (id, title, secondary) => ({ shortsLockupViewModel: { entityId: `shorts-shelf-item-${id}`, onTap: { innertubeCommand: { reelWatchEndpoint: { videoId: id } } }, overlayMetadata: { primaryText: { content: title }, secondaryText: { content: secondary } } } });
@@ -34,13 +34,8 @@ test('views, filter and order', () => {
   assert.deepEqual(topicShorts([{ id: 'ccccccccc01', views: '5K' }, { id: 'ccccccccc02', views: '9K' }]).map((item) => item.id), ['ccccccccc01', 'ccccccccc02']);
 });
 
-test('topic inputs and saved topics', () => {
+test('topic inputs', () => {
   assert.equal(topicInput('  Raptors   highlights '), 'shortsearch:Raptors highlights');
   assert.equal(topicOf('shortsearch:Drake'), 'Drake');
   assert.ok(topicSearchUrl('Man Utd goals').includes('Man%20Utd%20goals%20%23shorts'));
-  const store = new Map();
-  const storage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) };
-  writeTopics(['Drake', 'drake', ' Raptors highlights '], storage);
-  assert.deepEqual(readTopics(storage), ['Drake', 'Raptors highlights']);
-  assert.equal(hasTopic(readTopics(storage), 'DRAKE'), true);
 });

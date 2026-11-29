@@ -39,8 +39,8 @@ a vertical feed of YouTube Shorts about it, searched live each time it opens. Sa
 
 ## Steps (tick + commit + push each)
 - [x] 1. Read Shorts from the search page + the topic feed's list (filter, this-week fallback) + tests.
-- [ ] 2. `shortsearch:<topic>` source → the existing Shorts scroller; search box in the Reels menu.
-- [ ] 3. Save as a Reels row (☆), rows up/down/remove/+, sync.
+- [x] 2. `shortsearch:<topic>` source → the existing Shorts scroller; search box in the Reels menu.
+- [x] 3. Save as a Reels row (☆), rows up/down/remove/+, sync.
 - [ ] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
@@ -49,3 +49,9 @@ a vertical feed of YouTube Shorts about it, searched live each time it opens. Sa
   Shorts also carry their age, single-encoded they don't), viewCount, topicShorts (≥1,000 views; newest first and
   ≤30 days when ages are known, unless fewer than 10 remain), saved topics (multigrid.topics.v1). The "this week"
   filter doesn't actually limit Shorts (a 6-month-old one still comes) — the 30-day cut does.
+- Steps 2–3: sources.js `shortsearch:<topic>` → kind youtubeshorts, shorts: { topic } (so it goes to the Vertical Room
+  on the laptop and the vertical column on the phone like SHORTS). players.js searchTopicShorts (one search, kept 10
+  min) fills shortsFeedPlayer's single "topic" channel; watched Shorts still go to the back. Reels menu: reelsSearchBox
+  (Enter opens; ☆ saves). Change from the plan: a saved topic is a favourite in REELS (input shortsearch:<topic>), not
+  a separate list — so it syncs, moves, removes and gets the + like any Reel, and the separate topics store was
+  dropped. reelFavorites includes topic favourites; the row says "Shorts search · live". Test: scratchpad topic.mjs.

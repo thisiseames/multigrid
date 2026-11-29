@@ -1,5 +1,5 @@
 // Topic feeds in Reels: a live YouTube Shorts search for a topic, played in the vertical scroller; saved topics are
-// Reels rows (synced). Here without the page so it can be tested. Plan: notes/plans/topic-feeds.md.
+// Reels rows: favourites in REELS whose input is shortsearch:<topic> (so they sync, move and remove like any Reel). Here without the page so it can be tested. Plan: notes/plans/topic-feeds.md.
 
 import { ageDays } from './music-videos.js';
 
@@ -7,7 +7,6 @@ export const READER = 'https://r.jina.ai/';
 export const TOPIC_PREFIX = 'shortsearch:';
 export const MIN_VIEWS = 1000;
 export const FRESH_DAYS = 30;
-export const TOPICS_KEY = 'multigrid.topics.v1';
 
 const clean = (text) => String(text || '').replace(/\s+/g, ' ').trim();
 export const topicInput = (topic) => `${TOPIC_PREFIX}${clean(topic)}`;
@@ -36,19 +35,3 @@ export function topicShorts(shorts, { minViews = MIN_VIEWS, freshDays = FRESH_DA
   const fresh = sorted.filter((item) => ageDays(item.when) <= freshDays);
   return fresh.length >= 10 ? fresh : sorted;
 }
-
-/** Saved topics, in the order you keep them. */
-export function readTopics(storage = globalThis.localStorage) {
-  try {
-    const list = JSON.parse(storage?.getItem(TOPICS_KEY) || '[]');
-    return Array.isArray(list) ? list.map(clean).filter(Boolean) : [];
-  } catch { return []; }
-}
-export function writeTopics(list, storage = globalThis.localStorage) {
-  const out = [];
-  for (const topic of (list || []).map(clean).filter(Boolean)) if (!out.some((other) => other.toLowerCase() === topic.toLowerCase())) out.push(topic);
-  try { storage?.setItem(TOPICS_KEY, JSON.stringify(out)); } catch { /* full */ }
-  globalThis.dispatchEvent?.(new CustomEvent('multigrid:topics'));
-  return out;
-}
-export const hasTopic = (list, topic) => (list || []).some((other) => other.toLowerCase() === clean(topic).toLowerCase());

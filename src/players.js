@@ -16,9 +16,10 @@ import { mergeShortsAfter, readShortsSettings, roundRobinShorts, selectedShortsC
 import { chooseAgain, findFile, reopen } from './local-files.js';
 import { buildEmbedUrl, isBlockedMixedContent, parseSource } from './sources.js';
 import { tiktokFeedCards } from './tiktok-feed.js';
+import { topicSearchUrl, topicShorts } from './topic-feeds.js';
 import { followingAccounts, followingOrder, growFollowing, markSeen, readSeen } from './tiktok-following.js';
 import { loadTikTokAccount, loadTikTokProfile, loadTikTokVideoCaption, shortTikTokCount } from './tiktok-profile.js';
-import { loadYouTubeChannel } from './youtube-channel.js';
+import { loadYouTubeChannel, readYouTubeSearchShorts } from './youtube-channel.js';
 import { zliveEmbed } from './zlive.js';
 import { listFavorites } from './storage.js';
 import { parseXProfile, parseXProfileHtml, parseXVideoPage, xPostedAt } from './x-feed.js';
@@ -1921,10 +1922,27 @@ function blueskyVideoPlayer(source, options) {
 /* One vertical Shorts feed from every ticked YouTube channel. The first channel starts
    immediately; other channels join behind the Short being watched. Scroll or swipe to move,
    or use Back/Next. */
+/** A topic's Shorts from one live YouTube search (Topic feeds), kept ten minutes. */
+const topicSearches = new Map();
+function searchTopicShorts(topic) {
+  const key = topic.toLowerCase();
+  const known = topicSearches.get(key);
+  if (known && Date.now() - known.at < 10 * 60 * 1000) return known.ask;
+  const ask = fetch(topicSearchUrl(topic), { headers: { 'X-Return-Format': 'html', Accept: 'text/html' } })
+    .then((answer) => (answer.ok ? answer.text() : ''))
+    .then((html) => topicShorts(readYouTubeSearchShorts(html) || []).map((item) => ({ id: item.id, title: item.title, url: `https://www.youtube.com/shorts/${item.id}` })))
+    .catch(() => null);
+  topicSearches.set(key, { at: Date.now(), ask });
+  ask.then((list) => { if (!list) topicSearches.delete(key); });
+  return ask;
+}
+
 function shortsFeedPlayer(source, options) {
   const { muted, volume, env, onCapability, onPlayState } = options;
   const settings = readShortsSettings();
-  const channels = selectedShortsChannels(settings, uniqueYouTubeChannels(listFavorites()))
+  const topic = source.shorts?.topic || '';
+  // A topic feed has no channels to read: its search fills one "channel" with the Shorts found.
+  const channels = topic ? [] : selectedShortsChannels(settings, uniqueYouTubeChannels(listFavorites()))
     .map((channel) => ({ ...channel, shorts: [] }));
   let flat = [];
   // Watched Shorts go after the ones you haven't seen (as of opening; nothing reshuffles while you watch).
@@ -2212,6 +2230,17 @@ function shortsFeedPlayer(source, options) {
 
   const begin = async () => {
     if (stopped) return;
+    if (topic) {
+      setStatus('SHORTS', `Searching Shorts for “${topic}”…`);
+      const found = await searchTopicShorts(topic);
+      if (stopped) return;
+      loading = false;
+      more.hidden = true;
+      if (!found?.length) { setStatus('SHORTS', found ? `No recent Shorts for “${topic}”.` : "YouTube didn't answer. Try again in a minute."); return; }
+      channels.push({ id: 'topic', name: topic, shorts: found });
+      rebuild();
+      return;
+    }
     if (!channels.length) {
       loading = false;
       setStatus('SHORTS', 'No YouTube channels are ticked. Open the Reels menu and choose some.');

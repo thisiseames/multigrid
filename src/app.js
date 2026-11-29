@@ -104,6 +104,7 @@ import { DAY, artistSearchUrl, coverUrl, mergeNew, newFor, nextOffset, pickArtis
 import { loadYouTubeChannel, loadYouTubePlaylist, readYouTubeSearch } from './youtube-channel.js';
 import { channelHandle, highlightGame, oembedUrl, storiesFor, trailerName } from './youtube-xray.js';
 import { articleOf, articleQuery, extractOf, triviaFacts, wikiTextUrl } from './trivia.js';
+import { topicInput, topicOf } from './topic-feeds.js';
 import { FOLLOWING_INPUT, mergeSeen as mergeTikTokSeen, seenMap as tiktokSeenMap, setFollowingAccounts, writeSeen as writeTikTokSeen } from './tiktok-following.js';
 import { dockForSync as tiktokDockForSync, isDocked as isTikTokDocked, moveDock as moveTikTokDock, readDock as readTikTokDock, toggleDock as toggleTikTokDock, writeDock as writeTikTokDock } from './tiktok-dock.js';
 import { ageDays as videoAge, musicVideos, recentVideos, videoSearchUrl, videoSongTitle } from './music-videos.js';
@@ -6958,8 +6959,9 @@ const REELS_FOLDER = 'REELS';
 const isReelsFolder = (folder) => String(folder || '').trim().toLocaleLowerCase() === 'reels';
 const isWebsite = (input) => parseSource(input).kind === 'iframe';
 /** REELS favorites in the order they were arranged, not alphabetical. */
+// Reels rows: websites saved in REELS, and saved Shorts topics (Topic feeds: `shortsearch:<topic>` favourites in REELS).
 const reelFavorites = () => listFavorites()
-  .filter((item) => isReelsFolder(item.group) && isWebsite(item.input));
+  .filter((item) => isReelsFolder(item.group) && (isWebsite(item.input) || Boolean(topicOf(item.input))));
 
 /* ---------- Saved live channels ---------- */
 
@@ -18429,6 +18431,34 @@ function openShortsPicker() {
   openDialog(box);
 }
 
+/* Topic feeds (notes/plans/topic-feeds.md): "Search Shorts…" at the top of Reels — Enter opens a live Shorts search;
+   ☆ saves the topic as a Reels row (a favourite in REELS, so it syncs, moves and removes like the others). */
+function reelsSearchBox() {
+  const input = el('input', { type: 'search', class: 'reels-search-input', placeholder: 'Search Shorts…', autocomplete: 'off', enterkeyhint: 'search', aria: { label: 'Search Shorts for a topic' } });
+  const topic = () => input.value.replace(/\s+/g, ' ').trim();
+  const open = () => {
+    const q = topic();
+    if (!q) { input.focus(); return; }
+    closePopovers();
+    addStream(topicInput(q), { mode: 'add', reels: true }, `SHORTS · ${q}`);
+  };
+  const save = el('button', {
+    type: 'button', class: 'reels-search-save', title: 'Save this topic as a Reels row', aria: { label: 'Save this topic as a Reels row' },
+    on: {
+      click() {
+        const q = topic();
+        if (!q) { input.focus(); return; }
+        if (!saveFavorite(topicInput(q), q, listFolders().find(isReelsFolder) || REELS_FOLDER)) { toast(STORAGE_FULL); return; }
+        refreshFavorites();
+        toast(`“${q}” is a Reels row now.`);
+        open();
+      },
+    },
+  }, icon('star', 15));
+  return el('form', { class: 'reels-search', on: { submit(event) { event.preventDefault(); open(); } } },
+    icon('search', 15), input, save);
+}
+
 function buildReelsMenu(focusInput = null) {
   const menu = $('reels-menu');
   const opened = !menu.hidden;
@@ -18439,6 +18469,7 @@ function buildReelsMenu(focusInput = null) {
   const shortsSelected = selectedShortsChannels(shortsSettings, shortChannels);
   const shortsReady = shortsSettings.channels.length > 0 && shortsSelected.length > 0;
   const host = (input) => {
+    if (topicOf(input)) return 'Shorts search · live';
     try { return new URL(input).hostname.replace(/^www\./i, ''); } catch { return 'Website'; }
   };
   const action = (name, label, disabled, onClick, danger = false) => {
@@ -18552,6 +18583,7 @@ function buildReelsMenu(focusInput = null) {
       el('small', { textContent: reels.length ? `${reels.length} ${reels.length === 1 ? 'feed' : 'feeds'}` : 'Vertical feeds' })),
     // The Vertical Room's formats and × while it's open (notes/plans/vertical-room.md).
     liveWs ? liveRoomLayoutRow() : null,
+    reelsSearchBox(),
     el('ul', { class: 'reels-list' }, tiktokFollowingRow, shortsRow, blueskyRow, ...reels.map(row)),
     reels.length ? null : el('p', { class: 'reels-empty', textContent: 'Save a website in a folder called REELS to add another reel.' }),
     el('div', { class: 'reels-foot' },
