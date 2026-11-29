@@ -4949,3 +4949,10 @@ body.is-phone .ly-line.is-now { font-size: 24px; }
 .reader-desk-story .reader-watch-play, .reader-desk-story .reader-watch-frame { max-height: 230px; border-radius: 10px; }
 /* Inside a Reader tile, the general tile-frame rule (absolute, full size) must not stretch the story's video. */
 .tile-body iframe.reader-watch-frame { position: static; inset: auto; width: 100%; height: auto; aspect-ratio: 16 / 9; max-height: 420px; }
+
+/* X-Ray for YouTube videos: the video's picture, the story text, and the channel row. */
+.xr-poster.is-wide { width: 160px; aspect-ratio: 16 / 9; }
+.xr-story { margin: 10px 2px 0; color: var(--text-2); font-size: 13px; line-height: 1.5; }
+.xr-yt-channel { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; }
+.xr-yt-avatar { flex: none; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: #1f1f23; display: flex; align-items: center; justify-content: center; color: var(--text-2); }
+.xr-yt-more { margin: 2px 2px 4px; color: var(--text-2); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }

@@ -59,9 +59,9 @@ X-Ray on a YouTube video tile shows what the video is about, using what MULTIGRI
 
 ## Steps (tick + commit + push each)
 - [x] 1. src/youtube-xray.js: classify (highlights id, Reader story, trailer title) + channel feed parse; tests.
-- [ ] 2. X-Ray: YouTube tiles route through it (trailer → film/series X-Ray by name; game; Read the story);
+- [x] 2. X-Ray: YouTube tiles route through it (trailer → film/series X-Ray by name; game; Read the story);
        "From YouTube" section (channel + More from this channel, tap switches the tile).
-- [ ] 3. Laptop X-Ray button on the YouTube tile strip; phone menu check.
+- [x] 3. Laptop X-Ray button on the YouTube tile strip; phone menu check.
 - [ ] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
@@ -71,3 +71,11 @@ X-Ray on a YouTube video tile shows what the video is about, using what MULTIGRI
   newest videos (title, cover, published).
 - trailerName: the name is the text before the trailer word / "Season N"; streaming-service names at the end
   are dropped (not a bare "Max": Mad Max). Checked on extras.json's 124 trailer titles.
+- Code (app.js, next to playReplay): xrayYouTube (routing from drawXRay for youtube tiles with a video id or a
+  non-UU list), xrayPastGame (highlights.json game → ESPN summary via MY_LEAGUES path; reuses gameParts, split
+  out of xrayGame), readStoryParts, youtubeChannelSection (loadYouTubeChannel('@handle')), switchYouTube (tile
+  replace). Trailers reuse xrayShow(tile, trailerName, parseSource('')). players.js YouTube info() now has `id`.
+  grid-view.js: `.strip-xray` button on YouTube video tiles. Lists use `xr-similar-list` (not `xr-similar`).
+- This cloud test browser can't reach site.api.espn.com (curl can; CORS is open): test scripts route ESPN
+  through Node (scratchpad yx.mjs). Highlights also show "Video unavailable in your country" here (US machine).
+- If ESPN doesn't answer for a highlights video, X-Ray falls back to its Reader story, labelled "Highlights · …".

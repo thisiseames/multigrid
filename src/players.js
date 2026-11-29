@@ -294,7 +294,7 @@ function youtubePlayer(source, options) {
     info() {
       const data = api?.getVideoData?.();
       if (!data) return null;
-      return { title: data.title || '', author: data.author || '', live: Boolean(data.isLive), at: api.getCurrentTime?.() || 0, length: api.getDuration?.() || 0 };
+      return { id: data.video_id || '', title: data.title || '', author: data.author || '', live: Boolean(data.isLive), at: api.getCurrentTime?.() || 0, length: api.getDuration?.() || 0 };
     },
     canPause: true,
     setPaused(next) {

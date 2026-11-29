@@ -98,7 +98,8 @@ import { PAUSE_MS, liveGame, momentOf, noteChance, pickBig } from './redzone.js'
 import { findScore, normTitle, scoreLine, shardKey, votesText } from './scores.js';
 import { musicAlbumTitle, musicArtistGroups, musicCountText } from './music.js';
 import { DAY, artistSearchUrl, coverUrl, mergeNew, newFor, nextOffset, pickArtist, pickRelease, albumSearchUrl, singleSearchUrl, releaseLine, releasesOf, releasesUrl, sameTitle } from './new-releases.js';
-import { loadYouTubePlaylist } from './youtube-channel.js';
+import { loadYouTubeChannel, loadYouTubePlaylist } from './youtube-channel.js';
+import { channelHandle, highlightGame, oembedUrl, storiesFor, trailerName } from './youtube-xray.js';
 import {
   addToDock, canPinToDock, dockItems, freeDockSlots, isAdded as isDockAdded, isPinned as isDockPinned,
   loadDock, movePin as moveDockPin, noteOpen as noteDockOpen, pin as dockPin, removeFromDock,
@@ -4068,7 +4069,8 @@ async function drawXRay() {
     iconButton('close', 'Close X-Ray', closeXRay));
   const body = el('div', { class: 'xr-body' }, el('p', { class: 'xr-loading', textContent: 'Loading…' }));
   if (!holder.querySelector('.xr-body')) holder.replaceChildren(head, body);
-  const parts = await (person ? xrayPerson(tile, person) : tile.event ? xrayGame(tile, name) : xrayShow(tile, name, source)).catch(() => []);
+  const parts = await (person ? xrayPerson(tile, person) : tile.event ? xrayGame(tile, name)
+    : source.kind === 'youtube' && (source.youtube?.id || source.youtube?.list) ? xrayYouTube(tile, name, source) : xrayShow(tile, name, source)).catch(() => []);
   if (xr.id !== id || (xr.people.at(-1) || null) !== person) return;
   const scroll = holder.querySelector('.xr-body')?.scrollTop ?? 0;
   const fresh = el('div', { class: 'xr-body' }, ...(parts.length ? parts : [el('p', { class: 'xr-loading', textContent: `Nothing more is known about ${name} yet.` })]));
@@ -4329,6 +4331,11 @@ async function xrayGame(tile, name) {
   const game = espnMatchFor(tile.event);
   if (!game) return xrayShow(tile, name, parseSource(tile.input));
   const summary = await fetch(`${ESPN_SITE}/${game.sport}/summary?event=${game.id}`, { cache: 'no-store' }).then((answer) => (answer.ok ? answer.json() : null)).catch(() => null);
+  return gameParts(tile, game, summary);
+}
+
+/** The game parts of X-Ray (score, win chance, Replays, scoring) for a game and its ESPN summary. */
+function gameParts(tile, game, summary) {
   const order = game.sport !== 'soccer/all' ? [game.away, game.home] : [game.home, game.away];
   const sideOf = (side) => el('div', { class: 'xr-side' }, crestOf(side, 40), el('b', { textContent: side.abbr || side.name }), el('span', { class: 'xr-goals', textContent: game.state === 'pre' ? '' : String(side.score ?? '') }));
   const parts = [el('div', { class: 'xr-score' },
@@ -4352,6 +4359,126 @@ async function xrayGame(tile, name) {
   const plays = scoringPlays(summary, game.sport);
   if (plays.length) parts.push(xrSection('Scoring', el('ul', { class: 'xr-list' }, ...plays.map((play) => el('li', {}, el('b', { textContent: [play.clock, play.team].filter(Boolean).join(' · ') }), el('span', { textContent: play.text }))))));
   return parts;
+}
+
+/* X-Ray for YouTube videos (hand-off notes: notes/plans/youtube-xray.md): what the video is about — a game's
+   highlights (highlights.json) → that game; a news report (Watch the story's matches) → Read the story; a
+   trailer → the film's or show's X-Ray — then the channel and More from this channel. */
+const ytOembeds = new Map();
+function ytOembed(id) {
+  if (!ytOembeds.has(id)) ytOembeds.set(id, fetch(oembedUrl(id)).then((answer) => (answer.ok ? answer.json() : null)).catch(() => null));
+  return ytOembeds.get(id);
+}
+async function xrayYouTube(tile, name, source) {
+  const info = grid.viewFor(tile.id)?.player?.info?.() || {};
+  const id = info.id || source.youtube?.id || '';
+  const about = id ? await ytOembed(id) : null;
+  const title = info.title || about?.title || name;
+  const handle = channelHandle(about);
+  const parts = [];
+  // A game's highlights: that game (finished games in your leagues).
+  const found = id ? highlightGame(id, (await loadHighlights().catch(() => null))?.games) : null;
+  const game = found ? await xrayPastGame(tile, found.key, found.game, id).catch(() => null) : null;
+  if (game?.length) parts.push(...game);
+  // A news report: the Reader story it was matched to, and the other outlets'.
+  if (!parts.length && id) {
+    const stories = storiesFor(id, (await loadIndex().catch(() => null))?.items);
+    if (stories.length) parts.push(...readStoryParts(stories, title, about?.author_name || info.author, found ? 'Highlights' : 'News'));
+  }
+  // A trailer: the film's or show's X-Ray, found by the name before "Official Trailer".
+  const trailer = parts.length ? null : trailerName(title);
+  if (trailer) {
+    const show = await xrayShow(tile, trailer.name, parseSource('')).catch(() => []);
+    if (show.length) parts.push(...show);
+  }
+  if (!parts.length) {
+    parts.push(el('div', { class: 'xr-hero' },
+      id ? el('img', { class: 'xr-poster is-wide', src: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, alt: '', referrerPolicy: 'no-referrer' }) : null,
+      el('div', { class: 'xr-hero-text' },
+        el('span', { class: 'xr-kicker', textContent: about?.author_name || info.author || 'YouTube' }),
+        el('b', { class: 'xr-name', textContent: title }))));
+  }
+  const channel = handle ? youtubeChannelSection(tile, handle, id) : null;
+  if (channel) parts.push(channel);
+  return parts;
+}
+
+/** A finished game from highlights.json: its score and plays from ESPN's summary, and its other highlights. */
+async function xrayPastGame(tile, key, game, playing) {
+  const league = MY_LEAGUES.find((item) => item.name === game.league);
+  if (!league) return null;
+  const summary = await fetch(`${ESPN_SITE}/${league.path}/summary?event=${key}`).then((answer) => (answer.ok ? answer.json() : null)).catch(() => null);
+  const comp = summary?.header?.competitions?.[0];
+  if (!comp) return null;
+  const side = (who) => {
+    const team = comp.competitors?.find((item) => item.homeAway === who)?.team || {};
+    const entry = comp.competitors?.find((item) => item.homeAway === who) || {};
+    return { abbr: team.abbreviation || '', name: team.shortDisplayName || team.displayName || '', full: team.displayName || '', logo: team.logos?.[0]?.href || team.logo || '', score: entry.score ?? '' };
+  };
+  const parts = gameParts(tile, {
+    id: key, sport: league.path.startsWith('soccer/') ? 'soccer/all' : league.path, home: side('home'), away: side('away'),
+    state: comp.status?.type?.state || 'post', detail: comp.status?.type?.shortDetail || 'Final', start: Date.parse(comp.date || '') || game.start,
+  }, summary);
+  const others = (game.videos || []).filter((video) => video.id !== playing && /^[\w-]{11}$/.test(video.id));
+  if (others.length) {
+    parts.splice(1, 0, xrSection('More highlights', el('ul', { class: 'xr-similar-list' }, ...others.map((video) => el('li', {}, el('button', {
+      type: 'button', class: 'xr-similar-row', title: `Play ${video.title}`,
+      on: { click: () => switchYouTube(tile, video.id, video.title) },
+    }, el('img', { class: 'xr-similar-art', src: `https://i.ytimg.com/vi/${video.id}/mqdefault.jpg`, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' }),
+    el('span', { class: 'xr-similar-text' }, el('b', { textContent: video.title }), el('small', { textContent: game.title }))))))));
+  }
+  return parts;
+}
+
+/** Read the story: the news report's Reader story, then the other outlets that reported it. */
+function readStoryParts(stories, title, channel, kind = 'News') {
+  const [lead, ...rest] = stories;
+  const row = (item) => el('li', {}, el('button', {
+    type: 'button', class: 'xr-similar-row', title: `Read: ${item.title}`,
+    on: { click: () => { closeXRay(); openItem(item); } },
+  },
+  item.image ? el('img', { class: 'xr-similar-art', src: item.image, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.replaceWith(el('span', { class: 'xr-similar-art is-empty' }, icon('reader', 16))); } } })
+    : el('span', { class: 'xr-similar-art is-empty' }, icon('reader', 16)),
+  el('span', { class: 'xr-similar-text' }, el('b', { textContent: item.title }), el('small', { textContent: [item.source, ago(item.time)].filter(Boolean).join(' · ') }))));
+  return [
+    el('div', { class: 'xr-hero' }, el('div', { class: 'xr-hero-text' },
+      el('span', { class: 'xr-kicker', textContent: channel ? `${kind} · ${channel}` : kind }),
+      el('b', { class: 'xr-name', textContent: title }))),
+    xrSection('Read the story', el('ul', { class: 'xr-similar-list' }, row(lead)), lead.summary ? el('p', { class: 'xr-story', textContent: lead.summary }) : null),
+    rest.length ? xrSection('Also reported by', el('ul', { class: 'xr-similar-list' }, ...rest.slice(0, 6).map(row))) : null,
+  ].filter(Boolean);
+}
+
+/** From YouTube: the channel (picture, name, subscribers) and its newest uploads; tap one to play it in this tile. */
+function youtubeChannelSection(tile, handle, playing) {
+  const list = el('ul', { class: 'xr-similar-list' });
+  const head = el('div', { class: 'xr-yt-channel' });
+  const section = xrSection('From YouTube', head, list);
+  section.style.display = 'none';
+  loadYouTubeChannel(handle).then((data) => {
+    const videos = (data?.videos || []).filter((video) => video.id !== playing).slice(0, 8);
+    if (!data?.header?.name) return;
+    head.replaceChildren(
+      data.header.avatar ? el('img', { class: 'xr-yt-avatar', src: data.header.avatar, alt: '', referrerPolicy: 'no-referrer' }) : el('span', { class: 'xr-yt-avatar' }, icon('play', 14)),
+      el('span', { class: 'xr-similar-text' }, el('b', { textContent: data.header.name }), el('small', { textContent: [`@${data.header.handle || handle.replace(/^@/, '')}`, data.header.subscribers].filter(Boolean).join(' · ') })));
+    if (videos.length) {
+      list.replaceChildren(el('li', { class: 'xr-yt-more', textContent: 'More from this channel' }), ...videos.map((video) => el('li', {}, el('button', {
+        type: 'button', class: 'xr-similar-row', title: `Play ${video.title}`,
+        on: { click: () => switchYouTube(tile, video.id, video.title) },
+      }, el('img', { class: 'xr-similar-art', src: video.cover || `https://i.ytimg.com/vi/${video.id}/mqdefault.jpg`, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' }),
+      el('span', { class: 'xr-similar-text' }, el('b', { textContent: video.title }), el('small', { textContent: video.published || '' }))))));
+    }
+    section.style.display = '';
+  }).catch(() => {});
+  return section;
+}
+
+/** Plays another YouTube video in this tile (its place and sound stay); X-Ray follows it. */
+function switchYouTube(tile, videoId, title = '') {
+  if (!tileById(tile.id)) return;
+  addStream(`https://www.youtube.com/watch?v=${videoId}`, { mode: 'replace', id: tile.id }, title);
+  if (onPhoneScreen()) closeXRay();
+  else setTimeout(() => { if (xr.id === tile.id) drawXRay(); }, 1500);
 }
 
 /** A replay plays in a tile of its own beside the game, with the sound; it closes itself at the end. */
