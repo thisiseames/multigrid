@@ -48,8 +48,8 @@ import { allPlaces, embedPlace, forgetPlace, placeOf as savedPlace, replacePlace
 import { bringBack as bringBackPopOut, canPopOutGrid, isGridPoppedOut, isPoppedOut, popOutGrid } from './popout.js';
 import { pickPredictions } from './predictions.js';
 import { TREND_REGIONS, categoryOf, categoryTrends, isVague, parseTrends, trendKey, trendLeaders } from './trends.js';
-import { twitchStatus, viewerCount } from './twitch.js';
-import { kickStatus } from './kick.js';
+import { twitchProfile, twitchStatus, viewerCount } from './twitch.js';
+import { kickClips, kickStatus } from './kick.js';
 import { liveAccountOf as liveAccountFor, parseLiveInput } from './live-accounts.js';
 import { resolveYouTubeChannel, youtubeLiveStatus } from './youtube-live.js';
 import { daysBetween, hourText, loadWeather, weatherIcon, weatherWords } from './weather.js';
@@ -546,6 +546,7 @@ function buildStreamMenu(id) {
   const feed = view.player?.stripButtons;
   const feedLabels = view.player?.stripLabels || ['Previous video', 'Next video'];
   const actions = [
+    xr.channelBack?.id === id ? bigButton('back', 'Back to live', then(backToChannel)) : null,
     bigButton('crown', tile.primary ? 'Primary' : 'Make primary', then(() => togglePrimary(id)), { on: Boolean(tile.primary) }),
     view.cinemaButton ? bigButton('film', 'Cinema', then(() => view.toggleCinema()), { on: Boolean(getCinema(tile.input)) }) : null,
     view.cropButton ? bigButton('crop', 'Crop', then(() => view.editCrop())) : null,
@@ -3619,7 +3620,7 @@ function popOutWholeGrid() {
    shows from TVmaze (cast, this episode, previously on, next); TV channels add the listings;
    games get the score, win chance, scoring plays and ESPN's official clips (Replays), which play
    in a tile of their own that closes itself when the clip ends. */
-var xr = { id: null, timer: null, replay: null, people: [] }; // eslint-disable-line no-var
+var xr = { id: null, timer: null, replay: null, people: [], channelBack: null }; // eslint-disable-line no-var
 const tvmazeCache = new Map(); // address → { at, value }
 
 function tvmaze(url) {
@@ -3650,6 +3651,7 @@ function openXRay(id) {
   closeLyrics();
   xr.id = id;
   xr.people = [];
+  if (xr.channelBack?.id !== id) xr.channelBack = null;
   xr.epSeason = 0;
   clearInterval(xr.timer);
   const holder = xrayHolder();
@@ -4205,17 +4207,115 @@ async function drawXRay() {
   const head = el('div', { class: 'xr-head' },
     person ? iconButton('back', `Back to ${xr.people.at(-2)?.name || name}`, closePerson) : null,
     el('span', { class: 'xr-title', textContent: person ? person.name : 'X-Ray' }),
+    xr.channelBack?.id === id ? iconButton('back', 'Back to live', backToChannel) : null,
     iconButton('close', 'Close X-Ray', closeXRay));
   const body = el('div', { class: 'xr-body' }, el('p', { class: 'xr-loading', textContent: 'Loading…' }));
   if (!holder.querySelector('.xr-body')) holder.replaceChildren(head, body);
+  const streamer = (source.kind === 'twitch' && source.twitch?.type === 'channel') || source.kind === 'kick';
+  const channelSource = xr.channelBack?.id === id ? xr.channelBack.source : streamer ? source : null;
   const parts = await (person ? xrayPerson(tile, person) : tile.event ? xrayGame(tile, name)
-    : source.kind === 'youtube' && (source.youtube?.id || source.youtube?.list) ? xrayYouTube(tile, name, source) : xrayShow(tile, name, source)).catch(() => []);
+    : channelSource ? xrayChannel(tile, channelSource)
+      : source.kind === 'youtube' && (source.youtube?.id || source.youtube?.list) ? xrayYouTube(tile, name, source) : xrayShow(tile, name, source)).catch(() => []);
   if (xr.id !== id || (xr.people.at(-1) || null) !== person) return;
   const scroll = holder.querySelector('.xr-body')?.scrollTop ?? 0;
   const fresh = el('div', { class: 'xr-body' }, ...(parts.length ? parts : [el('p', { class: 'xr-loading', textContent: `Nothing more is known about ${name} yet.` })]));
   // A replay playing in the sheet (phone) stays put while the rest refreshes.
   holder.replaceChildren(...[head, holder.querySelector('.xr-player'), fresh].filter(Boolean));
   fresh.scrollTop = scroll;
+}
+
+/** A Twitch or Kick channel: identity, live status, last stream and recent clips. */
+async function xrayChannel(tile, source) {
+  const twitch = source.kind === 'twitch';
+  const channel = twitch ? String(source.twitch?.id || '') : String(source.kick?.path || '').split('/')[0];
+  if (!channel) return [];
+  const [status, profile, clips] = await Promise.all([
+    twitch ? twitchStatus(channel) : kickStatus(channel),
+    twitch ? twitchProfile(channel) : Promise.resolve(null),
+    twitch ? Promise.resolve([]) : kickClips(channel),
+  ]);
+  const allClips = twitch ? (profile?.clips || []) : clips;
+  const platform = twitch ? 'Twitch' : 'Kick';
+  const displayName = profile?.name || status?.name || channel;
+  const avatar = profile?.avatar || status?.logo || status?.avatar || '';
+  const banner = profile?.banner || status?.banner || '';
+  const bio = profile?.bio || status?.bio || '';
+  const followers = profile?.followers || status?.followers || 0;
+  const createdAt = profile?.createdAt || status?.createdAt || 0;
+  const partner = Boolean(status?.partner || status?.verified);
+  const live = Boolean(status?.live);
+  const dateText = (at) => (at ? new Date(at).toLocaleDateString([], { month: 'short', day: 'numeric' }) : '');
+  const meta = [
+    followers ? `${viewerCount(followers)} followers` : '',
+    createdAt ? `On ${platform} since ${new Date(createdAt).getFullYear()}` : '',
+  ].filter(Boolean);
+  const verifiedLabel = twitch ? 'Twitch Partner' : 'Verified';
+  const parts = [el('div', { class: 'xr-channel-card' },
+    banner ? el('img', { class: 'xr-channel-banner', src: banner, alt: '', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.remove(); } } }) : null,
+    el('div', { class: 'xr-hero-text' },
+      el('span', { class: 'xr-kicker', textContent: `${platform}${live ? ' · Live' : ' · Channel'}` }),
+      el('div', { class: 'xr-yt-channel' },
+        avatar ? el('img', { class: 'xr-yt-avatar', src: avatar, alt: '', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.remove(); } } }) : null,
+        el('span', { class: 'xr-similar-text' },
+          el('span', { class: 'xr-channel-name' },
+            el('b', { class: 'xr-name', textContent: displayName }),
+            partner ? el('span', { class: 'xr-channel-verified', title: verifiedLabel, aria: { label: verifiedLabel } }, icon('check', 11)) : null),
+          el('small', { textContent: `@${channel}` }))),
+      meta.length ? el('small', { textContent: meta.join(' · ') }) : null,
+      bio ? el('p', { class: 'xr-text', textContent: bio }) : null))];
+  if (status) {
+    parts.push(xrSection(live ? 'Live now' : 'Channel', live
+      ? el('p', { class: 'xr-text', textContent: [status.title, status.game, status.viewers ? `${viewerCount(status.viewers)} watching` : '', status.startedAt ? `Started ${clock(status.startedAt)}` : ''].filter(Boolean).join(' · ') || 'Live' })
+      : el('p', { class: 'xr-text', textContent: 'Offline right now.' })));
+    if (!live && status.lastStream?.title) {
+      parts.push(xrSection('Last stream', el('p', { class: 'xr-text', textContent: [status.lastStream.title, dateText(status.lastStream.startedAt)].filter(Boolean).join(' · ') })));
+    }
+  }
+  if (allClips.length) {
+    parts.push(xrSection('Recent clips', el('ul', { class: 'xr-clips' }, ...allClips.map((clip) => el('li', {},
+      el('button', { type: 'button', class: 'xr-clip', title: `Play ${clip.title || 'clip'}`, on: { click: () => playChannelClip(tile, clip, source) } },
+        el('span', { class: 'xr-clip-art' }, clip.thumb ? el('img', { src: clip.thumb, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.remove(); } } }) : null, el('span', { class: 'xr-clip-play' }, icon('play', 14))),
+        el('span', { class: 'xr-clip-text' }, el('b', { textContent: clip.title || 'Clip' }), el('small', { textContent: [clip.seconds ? `${clip.seconds}s` : '', dateText(clip.createdAt)].filter(Boolean).join(' · ') }))))))));
+  }
+  return parts;
+}
+
+function showBackToLive() {
+  const head = xrayHolder().querySelector('.xr-head');
+  if (!head || head.querySelector('[aria-label="Back to live"]')) return;
+  head.insertBefore(iconButton('back', 'Back to live', backToChannel), head.lastElementChild);
+}
+
+/** A clip replaces the channel in the same tile; X-Ray keeps a way back to the live stream. */
+function playChannelClip(tile, clip, source) {
+  if (!tile || !clip?.url || !tileById(tile.id)) return;
+  const back = xr.channelBack?.id === tile.id ? xr.channelBack : { id: tile.id, input: tile.input, title: tile.title, favorite: tile.favorite, source };
+  const id = addStream(clip.url, { mode: 'replace', id: tile.id }, clip.title || 'Clip', clip.url, null, { favorite: tile.favorite });
+  if (!id) return;
+  xr.channelBack = back;
+  // The phone sheet covers the tile. Close it so the clip is visible; the toast keeps the way back.
+  if (onPhoneScreen()) {
+    closeXRay();
+    toast(`Playing ${clip.title || 'clip'}.`, { label: 'Back to live', run: () => restoreChannel(back) });
+    return;
+  }
+  showBackToLive();
+  toast(`Playing ${clip.title || 'clip'}.`, { label: 'Back to live', run: backToChannel });
+}
+
+function restoreChannel(back) {
+  if (!back) return;
+  if (xr.channelBack?.id === back.id) xr.channelBack = null;
+  if (!tileById(back.id)) return;
+  addStream(back.input, { mode: 'replace', id: back.id }, back.title, back.input, null, { favorite: back.favorite });
+}
+
+function backToChannel() {
+  const back = xr.channelBack;
+  if (!back) return;
+  xr.channelBack = null;
+  xrayHolder().querySelector('.xr-head [aria-label="Back to live"]')?.remove();
+  restoreChannel(back);
 }
 
 /** A show: its picture and story, this episode, previously on, cast, next episode; TV listings too. */
@@ -6662,6 +6762,7 @@ function addStream(input, target = { mode: 'add' }, title = '', page = '', event
     ? options.favorite.trim()
     : '';
   const source = parseSource(input);
+  if (target.mode === 'replace' && xr?.channelBack?.id === target.id && xr.channelBack.input !== input) xr.channelBack = null;
   const savedFavorite = listFavorites().find((item) => item.input === input);
   const reels = Boolean(target.reels) || (isWebsite(input) && isReelsFolder(savedFavorite?.group));
   // The Vertical Room (laptop; notes/plans/vertical-room.md): TikTok, Shorts, Bluesky and Reels open beside the wall,

@@ -517,7 +517,10 @@ class TileView {
     // YouTube videos have no hover card (YouTube shows its own title), so X-Ray gets a strip button
     // (notes/plans/youtube-xray.md). Channel-upload feeds (UU…) keep no X-Ray.
     const ytVideo = this.source.kind === 'youtube' && (this.source.youtube?.id || (this.source.youtube?.list && !/^UU/.test(this.source.youtube.list)));
-    this.xrayButton = ytVideo && handlers.onXRay ? iconButton('help', 'X-Ray: what this video is about', () => handlers.onXRay(this.id)) : null;
+    const streamer = (this.source.kind === 'twitch' && this.source.twitch?.type === 'channel') || this.source.kind === 'kick';
+    this.xrayButton = (ytVideo || streamer) && handlers.onXRay
+      ? iconButton('help', ytVideo ? 'X-Ray: what this video is about' : 'X-Ray: channel details', () => handlers.onXRay(this.id))
+      : null;
     this.xrayButton?.classList.add('strip-xray');
     const actions = el('div', { class: 'strip-actions' },
       this.xrayButton,

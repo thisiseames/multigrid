@@ -5130,6 +5130,11 @@ body.is-phone .ly-line.is-now { font-size: 24px; }
 
 /* X-Ray for YouTube videos: the video's picture, the story text, and the channel row. */
 .xr-poster.is-wide { width: 160px; aspect-ratio: 16 / 9; }
+.xr-channel-card { display: flex; flex-direction: column; gap: 12px; }
+.xr-channel-banner { width: 100%; aspect-ratio: 16 / 5; object-fit: cover; border-radius: 10px; background: #1c1c1f; }
+.xr-channel-name { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.xr-channel-name .xr-name { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.xr-channel-verified { flex: none; width: 16px; height: 16px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(255, 255, 255, .2); color: #fff; }
 .xr-story { margin: 10px 2px 0; color: var(--text-2); font-size: 13px; line-height: 1.5; }
 .xr-yt-channel { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; }
 .xr-yt-avatar { flex: none; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: #1f1f23; display: flex; align-items: center; justify-content: center; color: var(--text-2); }
