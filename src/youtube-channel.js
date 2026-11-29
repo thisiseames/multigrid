@@ -450,9 +450,11 @@ const idOk = (id) => /^UC[\w-]{22}$/.test(id);
 
 async function fetchChannel(id, tab, signal) {
   const path = tab === 'shorts' ? 'shorts' : tab === 'playlists' ? 'playlists' : 'videos';
+  // An "@handle" (X-Ray for YouTube videos gets one from oEmbed) reads the same page by handle.
+  const where = idOk(id) ? `channel/${id}` : `@${id}`;
   const timeout = AbortSignal.timeout?.(45000);
   const both = signal && timeout && AbortSignal.any ? AbortSignal.any([signal, timeout]) : signal || timeout;
-  const response = await fetch(`${READER}https://www.youtube.com/channel/${id}/${path}`, {
+  const response = await fetch(`${READER}https://www.youtube.com/${where}/${path}`, {
     headers: { 'X-Return-Format': 'html', Accept: 'text/html' },
     signal: both,
     cache: 'no-cache',
@@ -466,7 +468,7 @@ async function fetchChannel(id, tab, signal) {
 /** A channel tab, cached ten minutes. `tab` is 'videos', 'shorts' or 'playlists'. */
 export function loadYouTubeChannel(raw, { tab = 'videos', force = false, signal } = {}) {
   const id = normalId(raw);
-  if (!idOk(id)) return Promise.reject(new Error("That isn't a YouTube channel ID."));
+  if (!idOk(id) && !/^@[\w.-]{2,}$/.test(String(raw || '').trim())) return Promise.reject(new Error("That isn't a YouTube channel ID."));
   const key = `${id}:${tab}`;
   const known = cache.get(key);
   if (!force && known && Date.now() - known.at < TTL) return Promise.resolve(known.data);

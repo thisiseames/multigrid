@@ -1,4 +1,4 @@
-# X-Ray for YouTube videos — plan (waiting for go)
+# X-Ray for YouTube videos — plan (owner said go Nov 29; building)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md "Same feature, every place it makes sense", AGENTS.md).
@@ -58,10 +58,16 @@ X-Ray on a YouTube video tile shows what the video is about, using what MULTIGRI
 - Not testable here: real YouTube playback.
 
 ## Steps (tick + commit + push each)
-- [ ] 1. src/youtube-xray.js: classify (highlights id, Reader story, trailer title) + channel feed parse; tests.
+- [x] 1. src/youtube-xray.js: classify (highlights id, Reader story, trailer title) + channel feed parse; tests.
 - [ ] 2. X-Ray: YouTube tiles route through it (trailer → film/series X-Ray by name; game; Read the story);
        "From YouTube" section (channel + More from this channel, tap switches the tile).
 - [ ] 3. Laptop X-Ray button on the YouTube tile strip; phone menu check.
 - [ ] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
+- Channel: oEmbed (www.youtube.com/oembed, CORS-open for multigrid.club) gives author_name and author_url
+  "@handle"; loadYouTubeChannel (src/youtube-channel.js) now also takes "@handle" and reads
+  youtube.com/@handle/videos through r.jina.ai (X-Return-Format: html): header (name, avatar, subscribers) +
+  newest videos (title, cover, published).
+- trailerName: the name is the text before the trailer word / "Season N"; streaming-service names at the end
+  are dropped (not a bare "Max": Mad Max). Checked on extras.json's 124 trailer titles.
