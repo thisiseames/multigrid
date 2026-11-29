@@ -61,7 +61,7 @@ pairwise choices take less effort and are more reliable than star ratings for a 
 
 ## Steps (tick + commit + push each)
 - [x] 1. Classics in the catalog job (1990s, 2000s, 2010s; films and series; nothing before 1990) + tests; run it.
-- [ ] 2. src/pick-one.js: pool, pairs, Elo, picks, taste (with all favourites) + tests.
+- [x] 2. src/pick-one.js: pool, pairs, Elo, picks, taste (with all favourites) + tests.
 - [ ] 3. The Pick One sheet (laptop + phone), Home card and the Ten's button; Play/Add.
 - [ ] 4. Sync the taste (Pick One choices, Seen it); the Ten uses the fuller, synced taste.
 - [ ] 5. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
@@ -75,3 +75,10 @@ pairwise choices take less effort and are more reliable than star ratings for a 
 - "Cap it at 1990" applies to the whole Pick One pool: list/similar titles before 1990 are left out too (owner said
   go without answering; this follows his cap).
 - catalog.json is job-owned: after a local run, `git checkout -- catalog.json`.
+- src/pick-one.js (step 2): poolOf (catalog titles + classics, ≥1990, with picture and genres; lists/similar
+  titles have no genres so they aren't in the pool; similar.json boosts picks next to your winners), genreWeights
+  (winner +1, loser −0.5, on top of a base), eloOf, nextPair (4 spread rounds of well-known titles with no
+  common genre and different decades, then narrowing to your lean with a decade/score contrast), picksFor (fit
+  0.55, rating 0.3, More-like-this 0.25, fame 0.05; different lead genres), mergeTaste (sync).
+  A simulated crime/thriller chooser: Forrest Gump vs Cabin in the Woods … The Departed vs Michael Clayton →
+  Shutter Island, Memento, Fight Club. Fixture: tests/fixtures/pick-catalog.json (catalog with classics).
