@@ -1,4 +1,4 @@
-# Singles in your artists + "New releases" name — plan (owner said go Nov 29; building)
+# Singles in your artists + "New releases" name — plan — DONE, live Nov 29
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Builds on notes/plans/new-releases.md.
@@ -60,7 +60,7 @@ single in New from your artists has Play only and drops off after 120 days.
        artist dialog; play a saved single.
 - [x] 3. Rename to "New releases" (tab, Home row, Edit home).
 - [x] 4. Charts as a movable/hideable Home row (src/homelayout.js + drawHome) + tests.
-- [ ] 5. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
+- [x] 5. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
 - Code: src/music.js (musicArtistGroups → { channel, albums, singles }, musicCountText); app.js
@@ -72,3 +72,10 @@ single in New from your artists has Play only and drops off after 120 days.
 - Charts: HOME_ROWS 'charts' last; drawHome renders it via rowElements (null in Daypart preview).
 - Test script: scratchpad sg4.mjs (Fall Out Boy from the Music pack; Add ACES + Doomsday; artist view; play;
   Edit home → Charts up). In Edit home, '.eh-row b' also matches the Banner list: scope to the Rows section.
+
+## Verified live (multigrid.club, Nov 29, 1280 + 390)
+- Fall Out Boy from the Music pack: tab "Artists | New releases · 6"; Add to Music on ACES and Doomsday Generation →
+  Added, saved as "FALL OUT BOY · ACES" (watch?v=YNtgQdfvhag) etc.; card "8 albums · 2 singles"; artist view Albums
+  then Singles; tap ACES → Music player plays it (stand-in YouTube); folder dialog: Channel, Albums, Singles.
+- Edit home: Charts is a row; moving it up put it above Trending on YouTube on Home.
+- Not seen here: real YouTube playback, real covers.
