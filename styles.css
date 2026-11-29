@@ -5285,3 +5285,5 @@ body.is-phone .mv-list > li { width: 150px; }
 /* A line and a little room between Following and the favourites dock (owner, Nov 29). */
 .tiktok-feed-row { margin-bottom: 10px; }
 .tiktok-feed-row + .tiktok-dock { border-top: 1px solid var(--border); padding-top: 12px; }
+/* Home covers the wall; the Vertical Room steps aside with it (its players keep going, like the wall's). */
+#live-room.is-under-home { display: none !important; }

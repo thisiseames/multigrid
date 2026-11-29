@@ -3137,7 +3137,8 @@ function render() {
   $('welcome').hidden = !showWelcome;
   $('grid').hidden = showWelcome;
   const emptyWall = !showWelcome && streamCount(ws) === 0;
-  const showHome = !showWelcome && (homeOpen || (emptyWall && !onPhoneScreen()));
+  // An empty wall shows Home by itself, unless the Vertical Room is playing beside it.
+  const showHome = !showWelcome && (homeOpen || (emptyWall && !liveWs && !onPhoneScreen()));
   // The laptop's empty screen plays MULTIGRID's opening sound as the wordmark draws together.
   if (emptyWall && !$('stage').classList.contains('is-empty-wall') && !onPhoneScreen()) playSting();
   $('stage').classList.toggle('is-empty-wall', emptyWall);
@@ -3827,7 +3828,7 @@ function paintLivePanel() {
     return;
   }
   panel.hidden = false;
-  document.body.classList.add('has-live-room');
+  document.body.classList.toggle('has-live-room', !panel.classList.contains('is-under-home'));
 }
 
 /** The rail is only as wide as the lives need at the full stage height; no chrome reserves space. */
@@ -3860,7 +3861,7 @@ function renderLivePanel() {
     return;
   }
   panel.hidden = false;
-  document.body.classList.add('has-live-room');
+  document.body.classList.toggle('has-live-room', !panel.classList.contains('is-under-home'));
   liveGrid.render(liveWs);
   saveVerticalRoom();
   syncDockButtons();
@@ -3930,6 +3931,8 @@ function closeLivePanel() {
   liveWs = null;
   liveRoomAddMode = false;
   $('live-room').hidden = true;
+  // With the wall empty too, Home comes back.
+  requestAnimationFrame(() => render());
   $('live-room').style.width = '';
   document.body.classList.remove('has-live-room');
   liveGrid.clear();
@@ -6595,6 +6598,8 @@ function addStream(input, target = { mode: 'add' }, title = '', page = '', event
   if (!onPhoneScreen() && isVerticalRoomSource(source, { reels })) {
     const name = title || favoriteName(input) || '';
     const id = target.newLive === true || target.newTile === true ? addLiveToRoom(input, name, reels) : replaceLiveInRoom(input, name, reels);
+    // Opened from Home: leave Home so it shows.
+    render();
     return id || null;
   }
   // A podcast is audio, so it plays in the dock instead of taking a tile.
@@ -11840,6 +11845,14 @@ function drawEditHome() {
 function syncHome(show) {
   const home = $('home');
   clearTimeout(homeTimer);
+  // The Vertical Room steps aside with the wall while Home shows, and comes back as it was (notes/plans/vertical-room.md).
+  const room = $('live-room');
+  if (room) {
+    const was = room.classList.contains('is-under-home');
+    room.classList.toggle('is-under-home', Boolean(show));
+    document.body.classList.toggle('has-live-room', Boolean(liveWs) && !show);
+    if (was && !show && liveWs) requestAnimationFrame(() => { sizeLivePanel(); liveGrid.fit(); grid.fit(); });
+  }
   if (!show) {
     home.hidden = true;
     $('stage').classList.remove('has-home');

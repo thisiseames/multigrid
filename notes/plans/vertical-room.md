@@ -73,3 +73,8 @@ picture-in-picture, etc. never touches the vertical rail, and both can run at on
   row (mixer) lists room videos too (viewAnywhere, changeRoomVolume, room-aware mute/close/pause); renderLivePanel
   re-renders it. TikTok's volume slider still depends on the player's canVolume (MULTIGRID Sound extension), as on
   the wall. Test: scratchpad vroom2.mjs.
+- Follow-up (owner, Nov 29: Home hid the wall but the vertical rail stayed on top): syncHome toggles
+  #live-room.is-under-home (display none; its players keep going, like the wall's under Home) and has-live-room;
+  Streams re-sizes it. An empty wall no longer opens Home by itself while the room is playing; opening TikTok/Reels
+  from Home calls render() so Home closes; closing the room re-renders so an empty wall gets Home back. Test:
+  scratchpad vhome.mjs.
