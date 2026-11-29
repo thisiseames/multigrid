@@ -1,4 +1,4 @@
-# Topic feeds in Reels — plan (owner said go Nov 29; building)
+# Topic feeds in Reels — DONE (Nov 29; live)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Owner's devices: MacBook (Chrome) + iPhone (Chrome).
@@ -41,7 +41,7 @@ a vertical feed of YouTube Shorts about it, searched live each time it opens. Sa
 - [x] 1. Read Shorts from the search page + the topic feed's list (filter, this-week fallback) + tests.
 - [x] 2. `shortsearch:<topic>` source → the existing Shorts scroller; search box in the Reels menu.
 - [x] 3. Save as a Reels row (☆), rows up/down/remove/+, sync.
-- [ ] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
+- [x] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
 - Step 1: youtube-channel.js readYouTubeSearchShorts (shortsLockupViewModel → id, title, "12K views", "1d ago");
