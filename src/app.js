@@ -1824,7 +1824,17 @@ async function openPersonProfile(person) {
   const head = el('div', { class: 'xr-head' },
     el('span', { class: 'xr-title', textContent: 'Person' }),
     iconButton('close', 'Close', () => box.close()));
-  const body = el('div', { class: 'xr-body' }, el('p', { class: 'xr-loading', textContent: 'Loading…' }));
+  const body = el('div', { class: 'xr-body' });
+  // The search result already knows the face, name and a few titles. Show them at once;
+  // Wikidata then fills in the full profile instead of leaving a blank "Loading…".
+  body.append(
+    el('div', { class: 'xr-hero xr-who' },
+      person.photo ? el('img', { class: 'xr-portrait', src: person.photo, alt: '', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.remove(); } } }) : null,
+      el('div', { class: 'xr-hero-text' },
+        el('span', { class: 'xr-kicker', textContent: person.department || 'Person' }),
+        el('b', { class: 'xr-name', textContent: person.name }),
+        person.knownFor ? el('small', { textContent: `Known for ${person.knownFor}` }) : null)),
+    el('p', { class: 'xr-loading', textContent: 'Loading more…' }));
   box.replaceChildren(head, body);
   openDialog(box);
   // Playing a Known for title adds the tile; the person sheet has done its job.
