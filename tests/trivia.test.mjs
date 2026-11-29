@@ -34,3 +34,7 @@ test('a series with one Production section: more from it, no cast lists or renew
   assert.ok(facts.includes('Filming began in London in October 2023.'));
   assert.ok(!facts.some((text) => /added to the cast|renewed|was announced/.test(text)));
 });
+
+test('no production section → no facts (no Trivia section)', () => {
+  assert.deepEqual(triviaFacts('== Plot ==\nA man walks into a bar in Toronto in 1999 and orders 12 drinks.\n== Reception ==\nCritics praised it.'), []);
+});

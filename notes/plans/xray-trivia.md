@@ -1,4 +1,4 @@
-# Trivia in X-Ray (films and series) — plan (owner said go Nov 29; building)
+# Trivia in X-Ray (films and series) — plan — DONE, live Nov 29
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md "Same feature, every place it makes sense", AGENTS.md).
@@ -50,7 +50,7 @@ local pub in Brighton."
 - [x] 1. src/trivia.js: section list/text URLs, production-section pick, fact sentences; tests with saved pages.
 - [x] 2. Film X-Ray: Trivia after The story (film.wiki).
 - [x] 3. Series X-Ray: Wikipedia page via TVmaze IMDb id → Wikidata; Trivia after The story.
-- [ ] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
+- [x] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
 - Source changed from the plan's two parse requests to ONE plain-text extract (prop=extracts&explaintext=1&
@@ -68,3 +68,11 @@ local pub in Brighton."
 - Test script: scratchpad trx.mjs (films via Atlantic links; Wikimedia through Node with 429 retries) + yx.mjs
   trailer case for a series. "Failed to fetch" page errors there come from hosts blocked on the test machine
   (Matchora, Atlantic's player), not Trivia.
+
+## Verified live (multigrid.club, Nov 29, 1280 + 390)
+- Arrival (atlantic.bz/watch/329865): Scores, The story, Trivia (novella, spec script, 56-day shoot, the real house used
+  as Banks's home, the alien script, Jóhannsson's score…), Extras, Music in this film, Cast, More like this; phone too.
+- Dune: Part Two (693134): Trivia after The story (Budapest start, Hungexpo sets, 22 months of effects, UAE, costumes).
+- Black Doves (series, via its trailer on a YouTube tile): Trivia (the Black Dove pub, filming in London) — laptop and
+  phone.
+- No-production pages: unit test (no section). Wikimedia goes through Node in these checks (429 on the test browser).
