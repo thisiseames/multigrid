@@ -12,17 +12,19 @@ polling beyond the Guide's existing minute refresh.
    top-level tab. The last Guide view is remembered. Laptop only, because Event Room is laptop only.
    On a phone the Guide keeps Now and Timeline.
 2. Only events with at least two actual feeds appear. Single-channel shows stay in Now/Timeline.
-   Live events come first, then starting soon; within live, more feeds come first.
+   Live events come first, then by start time.
 3. Sports use the existing game graph, so channels with different listing titles for the same game
-   still group. TV shows use exact title plus overlapping time. If game matching fails, exact-title
-   grouping is the fallback; a card only appears if it still has two feeds.
-4. A card has one main action, **Open room**. It opens the existing Event Room; I am not adding a
+   still group. TV shows use exact title plus overlapping time, but only one-off/special titles;
+   recurring news, league round-ups and repeated films stay in Now/Timeline. If game matching fails,
+   exact-title grouping is the fallback; a card only appears if it still has two feeds.
+4. Coverage looks at live shows and the next three hours, not the Guide's full 30-hour window.
+5. A card has one main action, **Open room**. It opens the existing Event Room; I am not adding a
    second room screen or a second room player.
-5. Folder pills and the Guide search keep working. Coverage is hidden while search results are
+6. Folder pills and the Guide search keep working. Coverage is hidden while search results are
    showing. The Hasan-only Twitch strip stays above the Guide body.
-6. A room holds at most four feeds. The card shows the real number found; the room opens its first
+7. A room holds at most four feeds. The card shows the real number found; the room opens its first
    four with the first feed main. More than four is shown as “4 of N”, not silently hidden.
-7. No new assets. Use the existing channel logos, crests, Guide icons and card styles.
+8. No new assets. Use the existing channel logos, crests, Guide icons and card styles.
 
 ## 3. Researched
 - `src/rooms.js` already has `roomForGame`, `roomForShow`, `roomForTile` and `workspaceForRoom`.
@@ -101,4 +103,4 @@ overlay, Event Room's player/controls, Saved layouts, and every other screen.
 - [x] 1440 and 390 checks; full tests; notes/history; deploy and verify live. Folder filtering and the empty state use the existing Guide rows; the grouping tests cover game/title matching and the four-feed cap.
 
 ## Status
-DONE, live Nov 28. Coverage is the third Guide view; only events with 2+ feeds appear and open the existing Event Room. 573 tests; 1440 and 390 checked live.
+DONE, live Nov 28, with a performance fix the same day. Coverage is the third Guide view; only live/next-three-hour events with 2+ feeds appear and open the existing Event Room. The first version scanned the whole Guide for every show and froze for 11.6 seconds on a 70-channel wall; grouping is now one pass with each channel resolved once, and cards appear immediately while game data loads. 576 tests; 1440 and 390 checked locally.

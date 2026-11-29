@@ -9,7 +9,7 @@ import { zliveEmbed } from './zlive.js';
 
 const clean = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
 /** A show title for matching: no punctuation or leading article, but years stay in. */
-const showKey = (value) => clean(value)
+export const showKey = (value) => clean(value)
   .toLocaleLowerCase()
   .normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
   .replace(/&/g, ' and ')

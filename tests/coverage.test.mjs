@@ -4,13 +4,14 @@ import { coverageGroups } from '../src/coverage.js';
 
 const now = Date.parse('2026-11-28T18:00:00Z');
 const favorite = (name) => ({ name, input: `https://example.com/${name.toLowerCase().replace(/\s+/g, '-')}` });
-const show = (channel, title, start = now - 60000, end = now + 3600000) => ({
+const show = (channel, title, start = now - 60000, end = now + 3600000, extra = {}) => ({
   channel,
   name: channel,
   input: favorite(channel).input,
   title,
   start,
   end,
+  ...extra,
 });
 const data = (games = []) => ({ games, guide: [], catalog: [], zlive: [] });
 
@@ -58,9 +59,50 @@ test('Coverage prefers the game graph over listing titles', () => {
 test('Coverage keeps the total but the room holds four feeds', () => {
   const names = ['ONE', 'TWO', 'THREE', 'FOUR', 'FIVE'];
   const favorites = names.map(favorite);
-  const shows = names.map((name) => show(name, 'The Same Show'));
+  const shows = names.map((name) => show(name, 'The Same Show', now - 60000, now + 3600000, { special: true }));
   const groups = coverageGroups({ shows, data: data(), favorites, now });
   assert.equal(groups.length, 1);
   assert.equal(groups[0].total, 5);
   assert.equal(groups[0].room.feeds.length, 4);
+});
+
+test('Coverage drops recurring news, league round-ups and repeated films', () => {
+  const favorites = ['BBC ONE', 'BBC NEWS', 'ESPN', 'NBC', 'MTV', 'SHOWTIME'].map(favorite);
+  const shows = [
+    show('BBC ONE', 'BBC News'),
+    show('BBC NEWS', 'BBC News'),
+    show('ESPN', 'College Football'),
+    show('NBC', 'College Football'),
+    show('MTV', 'Rush Hour'),
+    show('SHOWTIME', 'Rush Hour'),
+  ];
+  const groups = coverageGroups({ shows, data: data(), favorites, now });
+  assert.equal(groups.length, 0);
+});
+
+test('Coverage only looks three hours ahead', () => {
+  const favorites = ['ONE', 'TWO'].map(favorite);
+  const shows = [
+    show('ONE', 'Election Night', now + 4 * 3600000, now + 5 * 3600000),
+    show('TWO', 'Election Night', now + 4 * 3600000, now + 5 * 3600000),
+  ];
+  const groups = coverageGroups({ shows, data: data(), favorites, now });
+  assert.equal(groups.length, 0);
+});
+
+test('Coverage handles a full three hours without scanning for every show', () => {
+  const names = Array.from({ length: 60 }, (_, index) => `CHANNEL ${index}`);
+  const favorites = names.map(favorite);
+  const shows = [];
+  for (const [channel, name] of names.entries()) {
+    for (let slot = 0; slot < 30; slot++) {
+      const start = now + slot * 6 * 60000;
+      shows.push(show(name, `Programme ${channel}-${slot}`, start, start + 6 * 60000));
+    }
+  }
+  const started = Date.now();
+  const groups = coverageGroups({ shows, data: data(), favorites, now });
+  const took = Date.now() - started;
+  assert.equal(groups.length, 0);
+  assert.ok(took < 1000, `Coverage took ${took}ms for ${shows.length} shows`);
 });

@@ -11,7 +11,7 @@ import { GridView } from './grid-view.js';
 import { clock, folderAfter, guideKey, guideUpdated, loadGuide, logoFor, nowAndNext, showsBetween } from './guide.js';
 import { addTikTokAccounts, createPlayer, loadTikTokFeeds, lookupTikTokLive, newestUpload, readerStoryPage, removeTikTokAccounts, saveTikTokFollowing, tiktokAccounts, tiktokFollowing } from './players.js';
 import { channelTitle, eventLabelFor, extraFeedFor } from './channels.js';
-import { coverageGroups } from './coverage.js';
+import { COVERAGE_WINDOW, coverageGroups } from './coverage.js';
 import { otherLiveChannels, readChannelOverlay, writeChannelOverlay } from './channel-overlay.js';
 import { plays } from './backups.js';
 import { parseFollowingList } from './tiktok-list.js';
@@ -10941,7 +10941,7 @@ function coverageShows(rows, manUtd, manUtdList) {
       ...show, channel: item.name, name: item.name, input: item.input,
     }));
   }
-  return rows.flatMap(({ item }) => showsBetween(item.name, parseSource(item.input), now, now + 30 * 3600000)
+  return rows.flatMap(({ item }) => showsBetween(item.name, parseSource(item.input), now, now + COVERAGE_WINDOW)
     .map((show) => ({ ...show, channel: item.name, name: item.name, input: item.input })));
 }
 
@@ -10980,29 +10980,22 @@ function coverageBody(rows, manUtd, manUtdList) {
     body.append(coverageEmpty('No events with more than one feed right now. Single-channel shows are in Now and Timeline.'));
     return body;
   }
-  if (!coverageData) {
-    body.append(el('p', { class: 'gcover-loading', textContent: 'Checking coverage…' }));
-    if (!coverageLoading) {
-      coverageLoading = true;
-      loadGameData().then((data) => {
-        coverageData = data;
-        coverageLoading = false;
-        if (guideView === 'coverage' && $('guide-dialog').open) {
-          $('guide-dialog').querySelector('.gbody')?.remove();
-          renderGuide();
-        }
-      }).catch(() => {
-        coverageData = { games: [], guide: [], catalog: [], zlive: [] };
-        coverageLoading = false;
-        if (guideView === 'coverage' && $('guide-dialog').open) {
-          $('guide-dialog').querySelector('.gbody')?.remove();
-          renderGuide();
-        }
-      });
-    }
-    return body;
+  // Show what the Guide already knows at once. The game graph and provider feeds arrive in the
+  // background and refresh the same cards; Coverage never sits on "Checking…" for seconds.
+  if (!coverageData && !coverageLoading) {
+    coverageLoading = true;
+    loadGameData().then((data) => {
+      coverageData = data;
+      coverageLoading = false;
+      if (guideView === 'coverage' && $('guide-dialog').open) {
+        $('guide-dialog').querySelector('.gbody')?.remove();
+        renderGuide();
+      }
+    }).catch(() => {
+      coverageLoading = false;
+    });
   }
-  const groups = coverageGroups({ shows, data: coverageData, favorites: listFavorites(), tiles: ws.tiles, now: Date.now() });
+  const groups = coverageGroups({ shows, data: coverageData ?? { games: [], guide: [], catalog: [], zlive: [] }, favorites: listFavorites(), tiles: ws.tiles, now: Date.now() });
   if (!groups.length) {
     body.append(coverageEmpty('No events with more than one feed right now. Single-channel shows are in Now and Timeline.'));
     return body;
