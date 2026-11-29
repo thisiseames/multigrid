@@ -40,7 +40,7 @@ tile. A ☆ on every account row adds it (★ takes it off). As many as you star
 
 ## Steps (tick + commit + push each)
 - [x] 1. src/tiktok-dock.js: the list (add, remove, move, merge) + tests; sync items behind the social setting.
-- [ ] 2. The dock row and ☆/★ in the TikTok menu (laptop + phone sheet), tap = feed, LIVE mark, drag to reorder.
+- [x] 2. The dock row and ☆/★ in the TikTok menu (laptop + phone sheet), tap = feed, LIVE mark, drag to reorder.
 - [ ] 3. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
@@ -48,3 +48,12 @@ tile. A ☆ on every account row adds it (★ takes it off). As many as you star
   isDocked, toggleDock (new → end), moveDock. Sync: one `tkdock` item { list } (newest wins) in src/sync.js
   itemsOf/listsOf, only with the social setting on; with it off, incoming `tkdock` is local (isLocalEntry) and this
   device's absence of it isn't a removal (kept in `keep`).
+- Page (step 2): app.js buildTikTokMenu: dockHolder under the search box (drawDock), ☆/★ (starButton) on each row,
+  tap = feed (or tiktoklive:<name> when liveStatus says live), press-and-hold-then-drag reorder (dockDrag:
+  pointer events, plus touchmove preventDefault/touchend for phones; a touch pointercancel doesn't end the drag);
+  sync store reads/writes tiktokDock; 'multigrid:tiktokdock' event pushes.
+- Gotchas: the phone sheet (flex column) squashed the row to 18px → `.tiktok-dock { flex: none; min-height: 84px }`;
+  pictures added after the menu opened never loaded → each dock avatar asks avatarFor itself; with pictures in
+  place the laptop drag broke (native image drag) → img draggable=false, pointer-events none.
+- Tests: scratchpad tkd.mjs (laptop + phone: star 3, drag with mouse / CDP touch, unstar, tap) and tkdsync.mjs
+  (paired laptop ↔ phone: 1–2 s each way).

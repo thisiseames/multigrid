@@ -5082,3 +5082,18 @@ body.is-phone .pick-promo-text small { display: none; }
 .music-menu .fal-art, .fal-art { position: relative; border-radius: 50%; overflow: hidden; }
 .fal-art img, .fal-hero-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .music-menu .music-artist-hero .fal-hero-art, .fal-hero-art { position: relative; border-radius: 50%; overflow: hidden; }
+
+/* TikTok favourites dock: starred accounts as round avatars under the search box; sideways scroll. */
+.tiktok-dock { flex: none; min-height: 84px; display: flex; gap: 12px; overflow-x: auto; padding: 4px 12px 10px; scrollbar-width: none; }
+.tiktok-dock::-webkit-scrollbar { display: none; }
+.tiktok-dock-item { position: relative; flex: none; width: 64px; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 0; border: 0; background: transparent; color: var(--text); cursor: pointer; touch-action: pan-x; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.tiktok-dock-art { width: 52px; height: 52px; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #1f1f23; color: var(--text-2); border: 2px solid transparent; }
+.tiktok-dock-art img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; -webkit-user-drag: none; user-select: none; }
+.tiktok-dock-item.is-live .tiktok-dock-art { border-color: #ff3b5c; }
+.tiktok-dock-live { position: absolute; top: 40px; left: 50%; transform: translateX(-50%); padding: 0 5px; border-radius: 4px; background: #ff3b5c; color: #fff; font-size: 9px; font-weight: 800; letter-spacing: .06em; }
+.tiktok-dock-name { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; text-align: center; color: var(--text-2); }
+.tiktok-dock-item:hover .tiktok-dock-name { color: var(--text); }
+.tiktok-dock-item.is-dragging { opacity: .6; }
+.tiktok-star { flex: none; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--border-strong); border-radius: 8px; background: transparent; color: var(--text-2); font-size: 15px; line-height: 1; }
+.tiktok-star:hover { background: var(--hover); color: var(--text); }
+.tiktok-star.is-on { color: #f5f5f7; }

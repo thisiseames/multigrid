@@ -104,6 +104,7 @@ import { DAY, artistSearchUrl, coverUrl, mergeNew, newFor, nextOffset, pickArtis
 import { loadYouTubeChannel, loadYouTubePlaylist } from './youtube-channel.js';
 import { channelHandle, highlightGame, oembedUrl, storiesFor, trailerName } from './youtube-xray.js';
 import { articleOf, articleQuery, extractOf, triviaFacts, wikiTextUrl } from './trivia.js';
+import { isDocked as isTikTokDocked, moveDock as moveTikTokDock, readDock as readTikTokDock, toggleDock as toggleTikTokDock, writeDock as writeTikTokDock } from './tiktok-dock.js';
 import { READER_HEADERS as FAL_HEADERS, deezerSearchUrl, deezerTopUrl, fansAlsoLike, fansText, forYou, parseSimilar, parseTop, pickDeezer, readJson as falJson, similarUrl } from './fans-also-like.js';
 import {
   addToDock, canPinToDock, dockItems, freeDockSlots, isAdded as isDockAdded, isPinned as isDockPinned,
@@ -15643,12 +15644,17 @@ $('today-button').addEventListener('click', () => {
 
 // Paired devices keep favorites and saved layouts the same. See sync.js.
 const syncStore = {
-  read: () => ({ ...syncedLists(), places: allPlaces(), taste: pickTaste() }),
-  write: (lists) => { replaceSynced(lists); replacePlaces(lists.places); if (lists.taste) replacePickTaste(lists.taste); },
+  read: () => ({ ...syncedLists(), places: allPlaces(), taste: pickTaste(), tiktokDock: readTikTokDock() }),
+  write: (lists) => {
+    replaceSynced(lists); replacePlaces(lists.places);
+    if (lists.taste) replacePickTaste(lists.taste);
+    if (Array.isArray(lists.tiktokDock)) writeTikTokDock(lists.tiktokDock);
+  },
   onChange: (watch) => {
     onSyncedChange(() => watch('list'));
     // Pick One's choices and Seen it marks travel too.
     window.addEventListener('multigrid:pickone', () => watch('list'));
+    window.addEventListener('multigrid:tiktokdock', () => watch('list'));
     onPlacesChange((now) => watch(now ? 'pause' : 'place'));
   },
 };
@@ -17151,6 +17157,89 @@ function buildTikTokMenu() {
   const list = [...accounts.values()].sort((a, b) => a.label.localeCompare(b.label, undefined, { sensitivity: 'base' }));
   const following = tiktokFollowing();
   const artJobs = new Map();
+  // The favourites dock (notes/plans/tiktok-dock.md): starred accounts as avatars under the search box.
+  const labelOf = (username) => accounts.get(String(username).toLocaleLowerCase())?.label || `@${username}`;
+  const dockHolder = el('div', { class: 'tiktok-dock' });
+  const starButtons = new Map();
+  const saveDock = (list) => {
+    writeTikTokDock(list);
+    window.dispatchEvent(new CustomEvent('multigrid:tiktokdock'));
+    drawDock();
+    for (const [name, button] of starButtons) paintStar(button, name);
+  };
+  function paintStar(button, username) {
+    const on = isTikTokDocked(readTikTokDock(), username);
+    button.classList.toggle('is-on', on);
+    button.textContent = on ? '★' : '☆';
+    button.title = on ? 'Remove from the dock' : 'Add to the dock';
+    button.setAttribute('aria-pressed', String(on));
+  }
+  function starButton(username, label) {
+    const button = el('button', {
+      type: 'button', class: 'tiktok-star', aria: { label: `Dock ${label}` },
+      on: { click(event) { event.stopPropagation(); saveDock(toggleTikTokDock(readTikTokDock(), username)); } },
+    });
+    starButtons.set(username, button);
+    paintStar(button, username);
+    return button;
+  }
+  function drawDock() {
+    const dock = readTikTokDock();
+    dockHolder.hidden = !dock.length;
+    dockHolder.replaceChildren(...dock.map((username, index) => {
+      const status = liveStatus.get(`tiktok:${username.toLocaleLowerCase()}`);
+      const art = el('span', { class: 'tiktok-dock-art' }, icon('music', 18));
+      // Its picture now (the same cached avatar as its row), also for accounts starred after the menu opened.
+      avatarFor('tiktok', username).then((url) => {
+        if (!url || !art.isConnected) return;
+        const img = el('img', { src: url, alt: '', decoding: 'async', draggable: 'false', referrerPolicy: 'no-referrer' });
+        img.addEventListener('load', () => { if (art.isConnected) art.replaceChildren(img); }, { once: true });
+      }).catch(() => {});
+      const item = el('button', {
+        type: 'button', class: `tiktok-dock-item${status?.live ? ' is-live' : ''}`, title: `Open ${labelOf(username)}${status?.live ? ' (live)' : ''}`,
+        on: {
+          click() {
+            if (item.dataset.dragged) { delete item.dataset.dragged; return; }
+            closePopovers();
+            addStream(status?.live ? `tiktoklive:${username}` : `https://www.tiktok.com/@${username}`, { mode: 'add' });
+          },
+        },
+      }, art, status?.live ? el('span', { class: 'tiktok-dock-live', textContent: 'LIVE' }) : null, el('span', { class: 'tiktok-dock-name', textContent: labelOf(username) }));
+      item.dataset.index = String(index);
+      dockDrag(item, index);
+      return item;
+    }));
+  }
+  // Press and hold, then drag sideways to reorder (mouse and touch alike).
+  function dockDrag(item, from) {
+    let timer = 0;
+    let dragging = false;
+    item.addEventListener('pointerdown', (event) => {
+      timer = setTimeout(() => { dragging = true; item.classList.add('is-dragging'); try { item.setPointerCapture(event.pointerId); } catch { /* fine */ } }, 350);
+    });
+    const stop = (event) => {
+      clearTimeout(timer);
+      if (!dragging) return;
+      dragging = false;
+      item.classList.remove('is-dragging');
+      item.dataset.dragged = '1';
+      const target = document.elementFromPoint(event.clientX, event.clientY)?.closest?.('.tiktok-dock-item');
+      const to = target ? Number(target.dataset.index) : from;
+      if (to !== from) saveDock(moveTikTokDock(readTikTokDock(), from, to));
+    };
+    item.addEventListener('pointerup', stop);
+    // A touch drag gets a pointercancel when the browser thinks it's a scroll; the drag then ends on touchend.
+    item.addEventListener('pointercancel', () => { clearTimeout(timer); if (!dragging) item.classList.remove('is-dragging'); });
+    item.addEventListener('contextmenu', (event) => event.preventDefault());
+    // On a phone, once the hold has started a drag, the finger moves the account instead of scrolling the row.
+    item.addEventListener('touchmove', (event) => { if (dragging) event.preventDefault(); }, { passive: false });
+    item.addEventListener('touchend', (event) => {
+      if (!dragging) return;
+      const touch = event.changedTouches[0];
+      if (touch) stop({ clientX: touch.clientX, clientY: touch.clientY });
+    });
+  }
+  drawDock();
   // The following export has handles only. Do not print the same @handle twice.
   const handle = (value) => String(value || '').trim().replace(/^@/, '').toLocaleLowerCase();
   const row = (account) => {
@@ -17181,7 +17270,8 @@ function buildTikTokMenu() {
             openTikTokProfile(account.username);
           },
         },
-      }, icon('person', 14), el('span', { textContent: 'Profile' })));
+      }, icon('person', 14), el('span', { textContent: 'Profile' })),
+      starButton(account.username, account.label));
     item.dataset.search = `${account.username} ${account.label} ${account.sub}`.toLocaleLowerCase();
     return item;
   };
@@ -17257,6 +17347,7 @@ function buildTikTokMenu() {
       el('span', { textContent: 'TikTok' }),
       count),
     el('div', { class: 'tiktok-search' }, form, error),
+    dockHolder,
     el('button', {
       type: 'button',
       class: 'reels-add tiktok-following',
@@ -17273,7 +17364,7 @@ function buildTikTokMenu() {
   tiktokAvatarObserver?.disconnect();
   tiktokAvatarObserver = null;
   const shownList = menu.querySelector('.reels-list');
-  if (shownList && artJobs.size) {
+  if (artJobs.size) {
     const loadAvatar = (art, username) => {
       avatarFor('tiktok', username).then((url) => {
         if (!url || !art.isConnected) return;
@@ -17282,7 +17373,7 @@ function buildTikTokMenu() {
         img.addEventListener('error', () => forgetAvatar('tiktok', username), { once: true });
       }).catch(() => {});
     };
-    if ('IntersectionObserver' in window) {
+    if (shownList && 'IntersectionObserver' in window) {
       const observer = new IntersectionObserver((entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
