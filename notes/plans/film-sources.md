@@ -27,11 +27,11 @@ adds their film links for the same TMDB number.
 - A source that does not answer is not offered as a dead button.
 
 ## Checklist
-- [ ] `src/series-sources.js`: `movieLink`, `movieUrl`, `flexMovieUrl`, `cinejoyMovieUrl`; tests.
-- [ ] `src/app.js`: recognise film links in `titleFavoriteInfo`, film X-Ray, MOVIES overlay,
+- [x] `src/series-sources.js`: `movieLink`, `movieUrl`, `flexMovieUrl`, `cinejoyMovieUrl`; tests.
+- [x] `src/app.js`: recognise film links in `titleFavoriteInfo`, film X-Ray, MOVIES overlay,
   `streamCard`, `playTitle`.
-- [ ] Find a movie: source chips and add from the chosen source.
-- [ ] Fix stream: This movie row for films, in place and keeping the star.
+- [x] Find a movie: source chips and add from the chosen source.
+- [x] Fix stream: This movie row for films, in place and keeping the star.
 - [ ] Notes/product map/history. Full tests and 1440/390 checks; push, live check.
 
 ## Gotchas

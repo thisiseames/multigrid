@@ -60,7 +60,7 @@ import { loadMatchora } from './matchora.js';
 import { ZLIVE_CATEGORIES, loadZlive as loadZliveManifest, zliveEmbed } from './zlive.js';
 import { followedShowInput, isPodcastShowInput, loadPodcastCharts, lookupShowEpisodes, sameShowName, searchEpisodes, searchShows, showIdFromInput } from './podcasts.js';
 import { audioInput, channelFavoriteInput, episodeOf, episodePage, isBlockedMixedContent, isYouTubeChannelPage, orderPlaylist, parseSource, playlistInput, PLAYLIST_LIMIT, readerInput } from './sources.js';
-import { atlanticMovieUrl, atlanticUrl, cinejoyUrl, flexUrl, SERIES_SOURCE_LABELS, seriesLink, seriesSearchUrl } from './series-sources.js';
+import { atlanticMovieUrl, atlanticUrl, cinejoyUrl, flexUrl, movieLink, movieUrl, SERIES_SOURCE_LABELS, seriesLink, seriesSearchUrl } from './series-sources.js';
 import { searchTmdbPeople } from './people-search.js';
 import {
   CREDITS_TTL, ON_SCREEN_BANDS, ON_SCREEN_IDS, onScreenCredits, onScreenKey, personPageUrl,
@@ -1755,14 +1755,30 @@ function seriesForTile(tile) {
   return { ...link, favorite, name: favorite?.name || tile.title || labelOf(tile) };
 }
 
+/** The film a tile is showing, from any of the three film sources. */
+function filmForTile(tile) {
+  if (!tile) return null;
+  const link = movieLink(tile.page?.href || '') || movieLink(tile.input || '');
+  if (!link) return null;
+  const favorite = listFavorites().find((item) => item.input === favoriteInputOf(tile)) || null;
+  return { ...link, favorite, name: favorite?.name || tile.title || labelOf(tile) };
+}
+
 /** The TMDB number and kind in a saved title, whichever source it came from. */
 function titleFavoriteInfo(input) {
   const series = seriesLink(input);
   if (series) return { kind: 'show', tmdb: series.tmdb, source: series.source };
+  const movie = movieLink(input);
+  if (movie) return { kind: 'film', tmdb: movie.tmdb, source: movie.source };
   const atlantic = atlanticTitle(input);
   if (atlantic) return { kind: atlantic.kind === 'film' ? 'film' : 'show', tmdb: Number(atlantic.tmdb), source: 'atlantic' };
   return null;
 }
+
+const filmForInput = (input) => {
+  const info = titleFavoriteInfo(input);
+  return info?.kind === 'film' ? info : null;
+};
 
 /** A saved title with this name, optionally only a film or only a show. */
 function savedTitleFavorite(title, kind = '', favorites = listFavorites()) {
@@ -1805,7 +1821,7 @@ function addTitleFavorite(item, { source = 'atlantic', favorites = listFavorites
     if (added) toast(`Added ${existing.name}.`);
     return added;
   }
-  const url = kind === 'film' ? atlanticMovieUrl(id) : source === 'flex' ? flexUrl(id, 1, 1) : atlanticUrl(id, 1, 1);
+  const url = kind === 'film' ? movieUrl(source, id) : source === 'flex' ? flexUrl(id, 1, 1) : atlanticUrl(id, 1, 1);
   if (!url) return null;
   const folder = kind === 'film' ? 'MOVIES' : 'SERIES';
   if (!saveFavorite(url, name, folder, undefined, item.poster || undefined)) { toast(STORAGE_FULL); return null; }
@@ -1976,7 +1992,10 @@ function openSeriesSearch({ query = '', kind = 'show', year = 0, selectQuery = f
   const personMode = kind === 'person';
   const media = personMode ? 'person' : kind === 'film' ? 'film' : kind === 'any' ? 'any' : 'show';
   const heading = personMode ? 'Find a person' : media === 'film' ? 'Find a movie' : media === 'any' ? 'Find a title' : 'Find a show';
-  const sourceOptions = personMode ? [] : media === 'show' ? ['atlantic', 'flex'] : ['atlantic'];
+  const canCinejoy = !document.body.classList.contains('is-phone')
+    && /Chrome\//.test(navigator.userAgent)
+    && document.documentElement.dataset.multigridSound === '1';
+  const sourceOptions = personMode ? [] : media === 'show' ? ['atlantic', 'flex'] : media === 'film' ? ['atlantic', 'flex', ...(canCinejoy ? ['cinejoy'] : [])] : ['atlantic', 'flex'];
   let source = sourceOptions[0] || 'atlantic';
   let box = document.getElementById('series-box');
   if (!box) {
@@ -2000,9 +2019,9 @@ function openSeriesSearch({ query = '', kind = 'show', year = 0, selectQuery = f
     textContent: personMode
       ? 'Results from TMDB. Open a person to see what they are known for and play their titles.'
       : media === 'film'
-        ? 'Results from TMDB. Add to Movies on Atlantic.'
+        ? `Results from TMDB. Add to Movies on ${sourceOptions.map((value) => SERIES_SOURCE_LABELS[value]).join(', ')}.`
         : media === 'any'
-          ? 'Results from TMDB. Add to Series or Movies on Atlantic.'
+          ? 'Results from TMDB. Add to Series or Movies on Atlantic or 1Flex.'
           : 'Results from TMDB. Add to Series on Atlantic or 1Flex; Cinejoy is the laptop Fix stream fallback.',
   });
   const label = () => SERIES_SOURCE_LABELS[source];
@@ -2026,11 +2045,9 @@ function openSeriesSearch({ query = '', kind = 'show', year = 0, selectQuery = f
     }
   };
   const add = (item) => {
-    const itemKind = item.kind === 'film' ? 'film' : 'show';
-    const chosen = itemKind === 'show' ? source : 'atlantic';
     box.close();
     if ($('source-dialog').open) $('source-dialog').close();
-    addTitleFavorite(item, { source: chosen });
+    addTitleFavorite(item, { source });
   };
   const row = (item) => {
     if (personMode) {
@@ -2057,7 +2074,11 @@ function openSeriesSearch({ query = '', kind = 'show', year = 0, selectQuery = f
       image.addEventListener('error', () => image.remove(), { once: true });
       art.append(image);
     }
-    const addLabel = media === 'show' ? `Add on ${label()}` : `Add ${itemKind === 'film' ? 'movie' : 'show'}`;
+    const addLabel = media === 'show'
+      ? `Add on ${label()}`
+      : itemKind === 'film' && sourceOptions.length > 1
+        ? `Add movie on ${label()}`
+        : `Add ${itemKind === 'film' ? 'movie' : 'show'}`;
     return el('button', {
       type: 'button', class: 'ch-row show-row', title: `${addLabel} · ${item.title}`,
       on: { click: () => add(item) },
@@ -2157,6 +2178,7 @@ function openPalette(options = {}) {
   if (repair && !repairTile) { toast('That tile is gone.'); return; }
   const target = repair ? { mode: 'replace', id: repair.id } : ($('source-dialog').open ? sourceTarget : { mode: 'add' });
   const label = repairTile ? labelOf(repairTile) : '';
+  const movieRepair = repair ? filmForTile(repairTile) : null;
   const series = repair ? seriesForTile(repairTile) : null;
   let repairEvent = repairTile?.event || null;
   let ppv = [];
@@ -2409,7 +2431,51 @@ function openPalette(options = {}) {
     if (repair) {
       const tile = tileById(repair.id);
       if (!tile) { box.close(); return; }
-      if (series) {
+      if (movieRepair) {
+        const favoriteInput = movieRepair.favorite?.input || '';
+        const switchTo = (url, label) => closeAnd(() => {
+          if (!url || !tileById(repair.id)) return;
+          const id = addStream(url, target, movieRepair.name, url, null, { favorite: favoriteInput });
+          if (id) toast(`${movieRepair.name} on ${label}.`);
+        });
+        if (movieRepair.tmdb) {
+          if (movieRepair.source !== 'flex') {
+            repairItems.push({
+              group: 'This movie',
+              label: '1Flex',
+              sub: `Watch ${movieRepair.name} on 1Flex`,
+              icon: 'play',
+              run: () => switchTo(movieUrl('flex', movieRepair.tmdb), '1Flex'),
+            });
+          }
+          if (canCinejoy && movieRepair.source !== 'cinejoy') {
+            repairItems.push({
+              group: 'This movie',
+              label: 'Cinejoy',
+              sub: `Watch ${movieRepair.name} · Laptop Chrome`,
+              icon: 'play',
+              run: () => switchTo(movieUrl('cinejoy', movieRepair.tmdb), 'Cinejoy'),
+            });
+          }
+          if (movieRepair.source !== 'atlantic') {
+            repairItems.push({
+              group: 'This movie',
+              label: 'Atlantic',
+              sub: `Watch ${movieRepair.name} on Atlantic`,
+              icon: 'live',
+              run: () => switchTo(movieUrl('atlantic', movieRepair.tmdb), 'Atlantic'),
+            });
+          }
+        } else {
+          repairItems.push({
+            group: 'This movie',
+            label: 'Find this movie',
+            sub: 'Search for another source',
+            icon: 'search',
+            run: () => closeAnd(() => openSeriesSearch({ query: movieRepair.name, kind: 'film' })),
+          });
+        }
+      } else if (series) {
         const episode = `S${series.season} E${series.episode}`;
         const favoriteInput = series.favorite?.input || '';
         const backAtlantic = seriesLink(favoriteInput)?.source === 'atlantic';
@@ -4156,16 +4222,17 @@ async function xrayShow(tile, name, source) {
   const parts = [];
   const listing = nowAndNext(name, source);
   const lookup = listing?.current?.title || name;
-  // A film: an Atlantic movie link says so; otherwise TVmaze (shows only) not knowing it and IMDb
-  // calling it a film does (a film in the library, or one on a channel now).
-  const atlantic = atlanticTitle(tile.input);
-  if (atlantic?.kind === 'film') {
-    const film = await xrayFilm(tile, name, { tmdb: atlantic.tmdb }, listing);
+  // A film: any of the three movie links says so; otherwise TVmaze (shows only) not knowing it
+  // and IMDb calling it a film does (a film in the library, or one on a channel now).
+  const filmInfo = filmForInput(tile.input);
+  if (filmInfo) {
+    const film = await xrayFilm(tile, name, { tmdb: filmInfo.tmdb }, listing);
     if (film) return film;
   }
+  const atlantic = atlanticTitle(tile.input);
   // An Atlantic series is matched exactly (its TMDB number → Wikidata → IMDb → TVmaze), else by name.
-  const show = (atlantic?.kind === 'show' ? await exactShow(atlantic.tmdb) : null) || parseShow(await tvmaze(showSearchUrl(lookup)));
-  if (!show || atlantic?.kind === 'film') {
+  const show = filmInfo ? null : ((atlantic?.kind === 'show' ? await exactShow(atlantic.tmdb) : null) || parseShow(await tvmaze(showSearchUrl(lookup))));
+  if (!show || filmInfo) {
     const known = await imdbScore(lookup).catch(() => null);
     if (known?.kind === 'film' && (!show || normTitle(show.name) !== normTitle(titleOf(lookup).title))) {
       const film = await xrayFilm(tile, name, { imdb: known.id }, listing);
@@ -5813,7 +5880,10 @@ function titleCard(title, poster) {
 
 /** Play a title from a person's page: where you left off if it's in Favorites or Continue watching, else Atlantic. */
 function playTitle(title) {
-  const same = (input) => { const found = atlanticTitle(input); return found && found.tmdb === title.tmdb && found.kind === title.kind; };
+  const same = (input) => {
+    const found = titleFavoriteInfo(input);
+    return found && Number(found.tmdb) === Number(title.tmdb) && found.kind === title.kind;
+  };
   const saved = listPlaces(50).find((place) => same(place.input))?.input || listFavorites().find((item) => same(item.input))?.input;
   const input = saved || atlanticLink(title);
   if (!input) return;
@@ -6764,7 +6834,7 @@ function streamCard({ input, name, event = null, player = null, phone = false })
     match: withClock(espnMatchFor(event)),
     guide: info?.current ? info : null,
     series: seriesProgress(input) || episodeLine(input),
-    film: atlanticTitle(input)?.kind === 'film' ? 'Film' : '',
+    film: filmForInput(input) ? 'Film' : '',
     player,
   });
   if (!card) return null;
@@ -12516,8 +12586,7 @@ function filmProgress(input) {
 function moviesChannelOverlay(tile, source, name) {
   const input = favoriteInputOf(tile);
   const favorite = listFavorites().find((item) => item.input === input);
-  const filmTitle = atlanticTitle(tile.input)?.kind === 'film'
-    ? atlanticTitle(tile.input) : atlanticTitle(input)?.kind === 'film' ? atlanticTitle(input) : null;
+  const filmTitle = filmForInput(tile.input) || filmForInput(input);
   const film = Boolean(filmTitle);
   if (!film && !isMoviesFolder(favorite?.group || '')) return null;
   if (episodeOf(source.url || '')) return null;

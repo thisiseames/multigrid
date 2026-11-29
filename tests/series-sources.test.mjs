@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { atlanticMovieUrl, atlanticUrl, cinejoyUrl, flexUrl, seriesLink, seriesSearchUrl } from '../src/series-sources.js';
+import { atlanticMovieUrl, atlanticUrl, cinejoyMovieUrl, cinejoyUrl, flexMovieUrl, flexUrl, movieLink, movieUrl, seriesLink, seriesSearchUrl } from '../src/series-sources.js';
 
 test('an Atlantic watch link carries its TMDB id, season and episode', () => {
   assert.deepEqual(
@@ -66,4 +66,25 @@ test('the search fallbacks are the sites own search pages', () => {
   assert.equal(seriesSearchUrl('flex', 'Tulsa King'), 'https://www.1flex.org/search?q=Tulsa%20King');
   assert.equal(seriesSearchUrl('cinejoy', 'Tulsa King'), '');
   assert.equal(seriesSearchUrl('atlantic', '  '), '');
+});
+
+
+test('film links from all three sites are films, not episodes', () => {
+  assert.deepEqual({ ...movieLink('https://atlantic.bz/watch/693134'), url: undefined }, { source: 'atlantic', tmdb: 693134, url: undefined });
+  assert.deepEqual({ ...movieLink('https://atlantic.bz/movie/693134'), url: undefined }, { source: 'atlantic', tmdb: 693134, url: undefined });
+  assert.deepEqual({ ...movieLink('https://cinejoy.pk/watch/movie/693134'), url: undefined }, { source: 'cinejoy', tmdb: 693134, url: undefined });
+  assert.deepEqual({ ...movieLink('https://www.1flex.org/play?id=693134&type=movie'), url: undefined }, { source: 'flex', tmdb: 693134, url: undefined });
+  assert.equal(movieLink('https://atlantic.bz/watch/693134/1/1'), null);
+  assert.equal(movieLink('https://cinejoy.pk/watch/tv/693134/1/1'), null);
+  assert.equal(movieLink('https://www.1flex.org/play?id=693134&type=tv'), null);
+});
+
+test('film links are built for the chosen source', () => {
+  assert.equal(atlanticMovieUrl(693134), 'https://atlantic.bz/watch/693134');
+  assert.equal(flexMovieUrl(693134), 'https://www.1flex.org/play?id=693134&type=movie');
+  assert.equal(cinejoyMovieUrl(693134), 'https://cinejoy.pk/watch/movie/693134');
+  assert.equal(movieUrl('atlantic', 693134), atlanticMovieUrl(693134));
+  assert.equal(movieUrl('flex', 693134), flexMovieUrl(693134));
+  assert.equal(movieUrl('cinejoy', 693134), cinejoyMovieUrl(693134));
+  assert.equal(movieUrl('nope', 693134), atlanticMovieUrl(693134));
 });

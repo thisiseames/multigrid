@@ -69,6 +69,50 @@ export function atlanticMovieUrl(tmdb) {
   return id ? `https://atlantic.bz/watch/${id}` : '';
 }
 
+/** The source, TMDB id and URL in a film link from any of the three sites, or null. */
+export function movieLink(input) {
+  let url;
+  try { url = new URL(String(input)); } catch { return null; }
+  if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+  const host = url.hostname.toLocaleLowerCase().replace(/^www\./, '');
+  const parts = url.pathname.split('/').filter(Boolean);
+  if (host === ATLANTIC_HOST) {
+    const film = (parts.length === 2 && (parts[0] === 'watch' || parts[0] === 'movie'))
+      || (parts.length === 3 && (parts[0] === 'title' || parts[0] === 'embed') && parts[1] === 'movie');
+    const id = film ? tmdbId(parts[parts.length - 1]) : 0;
+    return id ? { source: 'atlantic', tmdb: id, url: url.href } : null;
+  }
+  if (host === CINEJOY_HOST) {
+    if (parts[0] !== 'watch' || parts[1] !== 'movie') return null;
+    const id = tmdbId(parts[2]);
+    return id ? { source: 'cinejoy', tmdb: id, url: url.href } : null;
+  }
+  if (host === FLEX_HOST && parts[0] === 'play' && url.searchParams.get('type') === 'movie') {
+    const id = tmdbId(url.searchParams.get('id'));
+    return id ? { source: 'flex', tmdb: id, url: url.href } : null;
+  }
+  return null;
+}
+
+/** A 1Flex film link. Films have no season or episode. */
+export function flexMovieUrl(tmdb) {
+  const id = tmdbId(tmdb);
+  return id ? `https://www.1flex.org/play?id=${id}&type=movie` : '';
+}
+
+/** A Cinejoy film link. */
+export function cinejoyMovieUrl(tmdb) {
+  const id = tmdbId(tmdb);
+  return id ? `https://cinejoy.pk/watch/movie/${id}` : '';
+}
+
+/** A film link for the chosen source. */
+export function movieUrl(source, tmdb) {
+  if (source === 'flex') return flexMovieUrl(tmdb);
+  if (source === 'cinejoy') return cinejoyMovieUrl(tmdb);
+  return atlanticMovieUrl(tmdb);
+}
+
 /** A Cinejoy watch link for one episode. */
 export function cinejoyUrl(tmdb, season = 1, episode = 1) {
   const id = tmdbId(tmdb);

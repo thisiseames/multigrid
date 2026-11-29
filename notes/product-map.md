@@ -72,7 +72,7 @@ Live at https://thisiseames.github.io/multigrid. Plain ES modules, no build step
 - **Box scores and notes:** box-score tiles from Sports with live refresh; note tiles save with the layout. Neither takes favorites/sound/resume.
 - **Series pages:** a website series remembers the episode and position (extension page tracking); reload, pop-out and Continue open that episode; favorite cards show `S2 E8 · 34 min in`; new-episode date/badge from the TVmaze/episode jobs.
 - **Series sources:** a Series favourite can come from Atlantic (`/watch/<tmdb>/<s>/<e>`), 1Flex (`/play?id=<tmdb>&type=tv&season=<s>&episode=<e>&token=…`, the full site page in the tile, no extension) or Cinejoy (`/watch/tv/<tmdb>/<s>/<e>`). All three use the same TMDB number. Cinejoy refuses framing unless MULTIGRID Sound 1.17's tab lift strips the headers; it is laptop Chrome only and has no phone route. Atlantic and 1Flex work on laptop and phone. Fix stream switches the tile between them without adding a tile; the original favourite stays.
-- **Movie titles:** a film added from a home billboard or Find a movie is saved in the existing MOVIES folder as Atlantic `/watch/<tmdb>`; movies are Atlantic-only, and 1Flex/Cinejoy movie playback is not built.
+- **Movie titles:** a film added from a home billboard or Find a movie is saved in the existing MOVIES folder from Atlantic `/watch/<tmdb>`, 1Flex `?type=movie` or Cinejoy `/watch/movie/<tmdb>`. Find a movie offers Atlantic, 1Flex and (laptop Chrome with MULTIGRID Sound) Cinejoy; a film tile’s Fix stream leads with **This movie** and switches the same TMDB film in place while keeping the star. Local files are unchanged.
 - **Resume/Continue:** only content at least 10 minutes long, watched past 1 minute and before 95%; live never. Covers YouTube, HLS recordings, local files/playlists, series pages and podcasts; per-device, places sync.
 - **Pop-out:** Chrome Document Picture-in-Picture for any stream except Reader via pop.html; Safari can float only a plain video; hidden from the iPhone home-screen app.
 - **Cast/AirPlay:** only HLS tiles; Chrome/Edge Google Cast, Safari AirPlay; appears when a TV is found. No casting for YouTube, Twitch, TikTok, X, Kick or iframe tiles.
@@ -132,7 +132,7 @@ Live at https://thisiseames.github.io/multigrid. Plain ES modules, no build step
 - Live radio (Radio Browser) or Pluto TV.
 - TMDB/movie API; movie posters come from Wikipedia/local poster/frame. (Find a show/movie/title reads TMDB's public search pages through r.jina.ai; it does not use the API or a key.)
 - Any paid/keyed service.
-- Movies on 1Flex or Cinejoy, a native 1Flex room, or Cinejoy on iPhone (no Sound extension); Cinejoy is a laptop Chrome Fix stream alternate.
+- A native 1Flex room, Cinejoy on iPhone (no Sound extension), or Cinejoy without the laptop Chrome extension; Cinejoy films are a laptop Chrome Fix stream alternate.
 
 ## Duplicate traps from real mistakes
 

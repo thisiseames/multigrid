@@ -605,3 +605,4 @@ Outside dependencies that can break without notice: r.jina.ai (free, unkeyed ~20
 - Nov 29: Reels menu: **TikTok Following** is the first row, above YouTube Shorts (owner); opens the same feed as the TikTok menu (Vertical Room on the laptop), + beside while the room is open; TikTok note logo cropped to fill its square.
 
 - Nov 29: Reels menu: SHORTS and Bluesky get the + (add beside) while the Vertical Room is open; "Trending on Bluesky" is now just **Bluesky** (owner).
+- Nov 29: Films, every source (plan notes/plans/film-sources.md): Find a movie now offers Atlantic / 1Flex / Cinejoy (Cinejoy on laptop Chrome with MULTIGRID Sound), and adds the chosen movie URL. A film tile’s Fix stream leads with **This movie** and switches the same TMDB film between the three in place, keeping the star. Film X-Ray, franchises, progress and saved-title matching recognise all three movie links. 670 tests; checked at 1440 and 390, including a real 1Flex film and the phone sheet.
