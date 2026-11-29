@@ -47,11 +47,18 @@ same vertical scroller the account feeds already use.
 
 ## Steps (tick + commit + push each)
 - [x] 1. src/tiktok-following.js: order (rounds, 14-day rule, no repeats), append-only growth + tests.
-- [ ] 2. `tiktokfeed:following` source + player (scroller fed as accounts arrive).
-- [ ] 3. Following row at the top of the TikTok menu (laptop + phone).
+- [x] 2. `tiktokfeed:following` source + player (scroller fed as accounts arrive).
+- [x] 3. Following row at the top of the TikTok menu (laptop + phone).
 - [ ] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map, owner-rules: the lifted no), DONE.
 
 ## Gotchas found while building
 - Step 1: src/tiktok-following.js followingOrder (rounds; 14-day rule via an offset of 1; starred = +1 day; swap at
   round seams so no account plays twice in a row), growFollowing (append-only), postedAt(id), FOLLOWING_INPUT.
   "Same day" by calendar day depended on the epoch boundary → starred is a +24 h boost instead (transitive sort).
+- Steps 2–3: sources.js `tiktokfeed:following` → kind 'tiktok', tiktok: { following: true } (shares the vertical
+  tile). players.js tiktokFollowingPlayer: job ids (feeds.json) first for an instant start, then loadTikTokAccount
+  for every account with 3 workers; redraw (throttled 1.5 s) = growFollowing(current cards refreshed with new
+  covers/titles, followingOrder(all known)); the scroller's fill() names each card's own account. Accounts come from
+  the page: tiktok-following.js setFollowingAccounts(tiktokMenuAccounts) — starred (dock order) then A–Z.
+  Menu: .tiktok-feed-row under the search box, above the dock (left-aligned via CSS; .reels-add centred it).
+  Test: scratchpad tkf.mjs (TikTok player answered with a blank page; strip Next is outside .tiktok-feed-tile).

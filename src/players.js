@@ -16,6 +16,7 @@ import { mergeShortsAfter, readShortsSettings, roundRobinShorts, selectedShortsC
 import { chooseAgain, findFile, reopen } from './local-files.js';
 import { buildEmbedUrl, isBlockedMixedContent, parseSource } from './sources.js';
 import { tiktokFeedCards } from './tiktok-feed.js';
+import { followingAccounts, followingOrder, growFollowing } from './tiktok-following.js';
 import { loadTikTokAccount, loadTikTokProfile, shortTikTokCount } from './tiktok-profile.js';
 import { loadYouTubeChannel } from './youtube-channel.js';
 import { zliveEmbed } from './zlive.js';
@@ -660,6 +661,8 @@ function makeTikTokScroller({
   };
 
   const fill = (card) => {
+    // A mixed feed (TikTok Following) names each video's own account.
+    if (card?.handle) name.textContent = `@${card.handle}`;
     applyAvatar();
     title.textContent = card?.title || '';
     views.textContent = [
@@ -2695,7 +2698,95 @@ function tiktokProfilePlayer(source, options) {
   };
 }
 
+/** TikTok Following (notes/plans/tiktok-following.md): every account's newest video, one account at a time, in the
+ * same scroller. Accounts are read a few at a time (starred first); the feed grows below, never above, the video
+ * you're on. */
+function tiktokFollowingPlayer(source, options) {
+  const { muted, volume, env, onCapability, onPlayState, onError } = options;
+  const base = makeTikTokScroller({
+    cards: [], startIndex: 0, handle: '', muted, volume, env,
+    wrap: false, withStrip: true, tile: true, status: 'Loading your feed…',
+    onCapability, onPlayState,
+  });
+  let started = false;
+  let stopped = false;
+  let cards = [];
+  const known = new Map(); // handle → { handle, starred, videos }
+
+  const redraw = () => {
+    if (stopped) return;
+    const next = followingOrder([...known.values()]);
+    // Cards already shown keep their place but pick up covers/titles that arrived since.
+    const fresh = new Map(next.map((card) => [card.id, card]));
+    cards = growFollowing(cards.map((card) => fresh.get(card.id) || card), next).map((card) => ({ ...card, url: card.url || `https://www.tiktok.com/@${card.handle}/video/${card.id}` }));
+    if (cards.length) base.setCards(cards);
+  };
+  let timer = 0;
+  const soon = () => { if (!timer) timer = setTimeout(() => { timer = 0; redraw(); }, cards.length ? 1500 : 300); };
+
+  const load = async () => {
+    const accounts = followingAccounts();
+    if (!accounts.length) { base.setStatus('TikTok', 'Follow a few TikTok accounts first.'); return; }
+    // The job's saved lists for the built-in accounts start the feed at once (no covers yet).
+    const data = await loadFeeds().catch(() => null);
+    for (const account of accounts) {
+      const ids = (data?.tiktok?.[String(account.handle).toLowerCase()]?.videos || []).filter((id) => /^\d{15,25}$/.test(String(id)));
+      if (ids.length) known.set(account.handle, { handle: account.handle, starred: account.starred, videos: ids.slice(0, 10).map((id) => ({ id: String(id) })) });
+    }
+    if (known.size) redraw();
+    let next = 0;
+    const worker = async () => {
+      while (!stopped && next < accounts.length) {
+        const account = accounts[next++];
+        const answer = await loadTikTokAccount(account.handle).catch(() => null);
+        if (stopped) return;
+        if (!answer?.videos?.length) continue;
+        const handle = answer.user?.handle || account.handle;
+        known.delete(account.handle);
+        known.set(handle, { handle, starred: account.starred, videos: answer.videos });
+        soon();
+      }
+    };
+    await Promise.all([worker(), worker(), worker()]);
+    if (stopped) return;
+    clearTimeout(timer);
+    timer = 0;
+    redraw();
+    if (!cards.length) {
+      const message = "Couldn't reach TikTok right now. Try again in a minute.";
+      base.setStatus('TikTok unavailable', message);
+      onError?.(message);
+    }
+  };
+
+  return {
+    el: base.el,
+    get canMute() { return base.canMute; },
+    get canVolume() { return base.canVolume; },
+    get canPause() { return base.canPause; },
+    get canSeek() { return base.canSeek; },
+    stripButtons: base.stripButtons,
+    info: () => base.info(),
+    start() {
+      if (started) return;
+      started = true;
+      base.start();
+      load();
+    },
+    setPaused(next) { base.setPaused(next); },
+    setMuted(next) { base.setMuted(next); },
+    setVolume(next) { base.setVolume(next); },
+    seekBy(seconds) { base.seekBy(seconds); },
+    destroy() {
+      stopped = true;
+      clearTimeout(timer);
+      base.destroy();
+    },
+  };
+}
+
 function tiktokPlayer(source, options) {
+  if (source.tiktok.following) return tiktokFollowingPlayer(source, options);
   if (source.tiktok.profile) return tiktokFeedPlayer(source, options);
   const { muted, volume, autoplay, env, onError, onEnded, loop = true } = options;
   const frame = makeFrame(buildEmbedUrl(source, { muted, autoplay, loop }, env));

@@ -105,6 +105,7 @@ import { DAY, artistSearchUrl, coverUrl, mergeNew, newFor, nextOffset, pickArtis
 import { loadYouTubeChannel, loadYouTubePlaylist, readYouTubeSearch } from './youtube-channel.js';
 import { channelHandle, highlightGame, oembedUrl, storiesFor, trailerName } from './youtube-xray.js';
 import { articleOf, articleQuery, extractOf, triviaFacts, wikiTextUrl } from './trivia.js';
+import { FOLLOWING_INPUT, setFollowingAccounts } from './tiktok-following.js';
 import { isDocked as isTikTokDocked, moveDock as moveTikTokDock, readDock as readTikTokDock, toggleDock as toggleTikTokDock, writeDock as writeTikTokDock } from './tiktok-dock.js';
 import { ageDays as videoAge, musicVideos, recentVideos, videoSearchUrl, videoSongTitle } from './music-videos.js';
 import { ROUNDS as ARTIST_ROUNDS, artistKey, artistPool, artistsForYou, emptyArtistTaste, leadArtist, mergeArtistTaste, neighbours as artistNeighbours, nextArtistPair } from './pick-artists.js';
@@ -18343,6 +18344,24 @@ function buildReelsMenu(focusInput = null) {
   }
 }
 
+/** The accounts the Following feed reads: starred ones first (in dock order), then the rest of the menu A–Z. */
+function tiktokMenuAccounts() {
+  const names = new Map();
+  for (const item of listFavorites()) {
+    const source = parseSource(item.input);
+    if (source.kind === 'tiktok' && source.tiktok?.profile) names.set(source.tiktok.profile.toLocaleLowerCase(), source.tiktok.profile);
+  }
+  for (const account of tiktokAccounts()) {
+    const name = String(account.name || '').replace(/^@/, '').trim();
+    if (name && !names.has(name.toLocaleLowerCase())) names.set(name.toLocaleLowerCase(), name);
+  }
+  const dock = readTikTokDock().map((name) => name.toLocaleLowerCase());
+  const starred = dock.filter((key) => names.has(key)).map((key) => ({ handle: names.get(key), starred: true }));
+  const rest = [...names].filter(([key]) => !dock.includes(key)).sort((a, b) => a[1].localeCompare(b[1], undefined, { sensitivity: 'base' })).map(([, handle]) => ({ handle, starred: false }));
+  return [...starred, ...rest];
+}
+setFollowingAccounts(tiktokMenuAccounts);
+
 function buildTikTokMenu() {
   const menu = $('tiktok-menu');
   const accounts = new Map();
@@ -18562,6 +18581,15 @@ function buildTikTokMenu() {
       el('span', { textContent: 'TikTok' }),
       count),
     el('div', { class: 'tiktok-search' }, form, error),
+    // Following (notes/plans/tiktok-following.md): every account's newest video, one account at a time.
+    el('button', {
+      type: 'button',
+      class: 'reels-add tiktok-feed-row',
+      title: 'Your accounts\' newest videos, one account at a time',
+      on: { click() { closePopovers(); addStream(FOLLOWING_INPUT, { mode: 'add' }, 'TikTok · Following'); } },
+    },
+    icon('phone', 16),
+    el('span', { class: 'reels-text' }, el('b', { textContent: 'Following' }), el('small', { textContent: `Newest from your ${list.length} accounts` }))),
     dockHolder,
     el('button', {
       type: 'button',

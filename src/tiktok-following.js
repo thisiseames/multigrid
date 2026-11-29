@@ -63,3 +63,8 @@ export function growFollowing(current, next) {
   }
   return out;
 }
+
+// The accounts to read, best first: [{ handle, starred }]. The page supplies them (the TikTok menu's accounts).
+let accountsOf = () => [];
+export const setFollowingAccounts = (fn) => { accountsOf = typeof fn === 'function' ? fn : () => []; };
+export const followingAccounts = () => { try { return accountsOf() || []; } catch { return []; } };

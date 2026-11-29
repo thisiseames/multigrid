@@ -415,6 +415,10 @@ export function parseSource(raw) {
     };
   }
   // A native, read-only profile: the header and latest videos, without TikTok's page in a frame.
+  // TikTok Following: one feed of all your accounts' newest videos (notes/plans/tiktok-following.md).
+  if (/^tiktokfeed:following$/i.test(input)) {
+    return { ok: true, input, kind: 'tiktok', label: 'TikTok · Following', openUrl: 'https://www.tiktok.com/following', tiktok: { following: true } };
+  }
   if (/^tiktokprofile:/i.test(input)) {
     const name = input.slice('tiktokprofile:'.length).trim().replace(/^@/, '');
     if (!/^[\w.]{2,24}$/.test(name)) return fail(input, "That isn't a TikTok username.");

@@ -5273,3 +5273,8 @@ body.is-phone .pick-promo-text small { display: none; }
 .mv-card small { font-size: 11px; color: var(--text-2); }
 body.is-phone .mv-list > li { width: 150px; }
 .mv-home-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* TikTok Following row (notes/plans/tiktok-following.md): left-aligned like the account rows. */
+.tiktok-feed-row { justify-content: flex-start; text-align: left; gap: 12px; }
+.tiktok-feed-row .reels-text { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
+.tiktok-feed-row .reels-text small { color: var(--text-2); font-weight: 500; }
