@@ -67,3 +67,9 @@ picture-in-picture, etc. never touches the vertical rail, and both can run at on
   open (the row redraws whichever menu is open) and a + "Add … beside" per row. User-facing "Live Room" → "Vertical
   Room". Gotcha: layout.js fitLiveStage only made tiles 9:16 when every tile was a TikTok live, so feeds/Reels came
   out 16:9 (388×243) → it now treats any room workspace (ws.liveRoom) as 9:16. Test: scratchpad vroom.mjs.
+- Follow-up (owner, Nov 29: "no volume control on TikTok feed", "no favorite icon on the verticals", "the add to dock
+  issue"): the room's strips hid everything but mute/fullscreen/close (built for lives) → .strip-star and .strip-dock
+  shown too; liveGrid handlers onEditFavorite / onDock (roomTileById); syncDockButtons covers room tiles. The sound
+  row (mixer) lists room videos too (viewAnywhere, changeRoomVolume, room-aware mute/close/pause); renderLivePanel
+  re-renders it. TikTok's volume slider still depends on the player's canVolume (MULTIGRID Sound extension), as on
+  the wall. Test: scratchpad vroom2.mjs.

@@ -4963,7 +4963,8 @@ body.is-phone .dock-edge, body.is-phone .dock { display: none !important; }
 .live-room[hidden] { display: none; }
 .live-room-stage { flex: 1; min-height: 0; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .live-room-grid { position: relative; }
-.live-room-grid .strip-actions > *:not(.strip-mute):not(.strip-full):not(.strip-close) { display: none !important; }
+/* The Vertical Room keeps mute, fullscreen, close, the favourite star and Add to Dock (notes/plans/vertical-room.md). */
+.live-room-grid .strip-actions > *:not(.strip-mute):not(.strip-full):not(.strip-close):not(.strip-star):not(.strip-dock) { display: none !important; }
 .live-room-grid .strip-grip { display: none; }
 body.is-phone .live-room { display: none !important; }
 /* The four formats and Close Live Room sit in the Live menu, not on the rail. */

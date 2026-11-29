@@ -328,16 +328,19 @@ const grid = new GridView($('grid'), $('stage'), env, {
 
 const tileById = (id) => ws.tiles.find((tile) => tile.id === id);
 
+// The sound row also lists the Vertical Room's videos (notes/plans/vertical-room.md), so they keep a volume control.
+const roomTileById = (id) => liveWs?.tiles.find((tile) => tile.id === id) || null;
+const viewAnywhere = (id) => (roomTileById(id) ? liveGrid : grid).viewFor(id);
 const mixer = createMixer($('mixer'), {
-  labelOf,
-  player: (tile) => grid.viewFor(tile.id)?.player,
-  isPaused: (tile) => Boolean(grid.viewFor(tile.id)?.paused),
-  onTogglePause: togglePause,
-  onSeek: (id, seconds) => grid.viewFor(id)?.player?.seekBy?.(seconds),
-  onToggleMute: toggleMute,
-  onVolume: changeVolume,
-  onVolumeDone: commit,
-  onClose: removeStream,
+  labelOf: (tile) => (roomTileById(tile.id) ? labelOfLiveTile(tile.id) : labelOf(tile)),
+  player: (tile) => viewAnywhere(tile.id)?.player,
+  isPaused: (tile) => Boolean(viewAnywhere(tile.id)?.paused),
+  onTogglePause: (id) => togglePause(id),
+  onSeek: (id, seconds) => viewAnywhere(id)?.player?.seekBy?.(seconds),
+  onToggleMute: (id) => { if (roomTileById(id)) { toggleLivePanelMute(id); renderSound(); } else toggleMute(id); },
+  onVolume: (id, volume) => (roomTileById(id) ? changeRoomVolume(id, volume) : changeVolume(id, volume)),
+  onVolumeDone: () => commit(),
+  onClose: (id) => (roomTileById(id) ? removeLivePanelTile(id) : removeStream(id)),
 });
 
 // Picture in picture on a computer: Swap screens sits in the sound row.
@@ -367,7 +370,15 @@ const liveGrid = new GridView($('live-room-grid'), $('live-room-stage'), env, {
     mainLiveRoomTile(liveWs, id);
     renderLivePanel();
   },
-  onEditFavorite: () => {},
+  // Favourite star and Add to Dock work on the Vertical Room's videos as on the wall's.
+  onEditFavorite(id, anchor) {
+    const tile = roomTileById(id);
+    if (tile) editFavorite(tile.input, labelOfLiveTile(id), anchor);
+  },
+  onDock: (id) => {
+    const tile = roomTileById(id);
+    if (tile) toggleTileDock(tile);
+  },
   onFixStream: () => openLiveRoomPicker(),
   onReplace: () => openLiveRoomPicker(),
   onChannelSwitch: () => {},
@@ -398,7 +409,7 @@ function labelOf(tile) {
 
 /** Pauses or plays one stream. Not saved: a reload plays everything again. */
 function togglePause(id) {
-  const view = grid.viewFor(id);
+  const view = viewAnywhere(id);
   if (!view?.player?.canPause) return;
   // The browser's own pause can be ahead of our last event, so trust the media element.
   const media = view.player.el instanceof HTMLMediaElement ? view.player.el : null;
@@ -3198,7 +3209,8 @@ function renderSound() {
   button.replaceChildren(icon(anyAudible ? 'sound' : 'muted'), el('span', { class: 'bar-sub', aria: { hidden: 'true' }, textContent: 'Sound' }));
 
   const playing = streams.filter((tile) => grid.viewFor(tile.id)?.player && !grid.viewFor(tile.id).player.silent);
-  mixer.render(open ? playing : []);
+  const roomPlaying = (liveWs?.tiles ?? []).filter((tile) => tile.input && isVisible(tile) && liveGrid.viewFor(tile.id)?.player);
+  mixer.render(open ? [...playing, ...roomPlaying] : []);
   const insetCount = document.querySelectorAll('.grid.is-pip .tile.is-pip-inset').length;
   const onPhone = document.body.classList.contains('is-phone');
   mixerSwap.hidden = insetCount !== 1 || onPhone;
@@ -3847,6 +3859,8 @@ function renderLivePanel() {
   document.body.classList.add('has-live-room');
   liveGrid.render(liveWs);
   saveVerticalRoom();
+  syncDockButtons();
+  renderSound();
   paintLivePanel();
   requestAnimationFrame(() => {
     liveGrid.fit();
@@ -6001,6 +6015,10 @@ function syncDockButtons() {
     if (!tile.input) continue;
     grid.viewFor(tile.id)?.syncDockButton?.(isDockAdded(data, tile.input), isDockPinned(data, tile.input));
   }
+  for (const tile of liveWs?.tiles ?? []) {
+    if (!tile.input) continue;
+    liveGrid.viewFor(tile.id)?.syncDockButton?.(isDockAdded(data, tile.input), isDockPinned(data, tile.input));
+  }
 }
 
 function dockSources() {
@@ -6487,6 +6505,21 @@ function toggleMute(id) {
   view?.setMuted(tile.muted);
   if (!tile.muted) muteOthers(id);
   commit();
+}
+
+/** A Vertical Room video's volume from the sound row. */
+function changeRoomVolume(id, volume) {
+  const tile = roomTileById(id);
+  if (!tile) return;
+  const view = liveGrid.viewFor(id);
+  tile.volume = volume;
+  view?.setVolume?.(volume);
+  const muted = volume === 0;
+  if (muted !== tile.muted) {
+    if (muted) { tile.muted = true; view?.setMuted(true); } else toggleLivePanelMute(id);
+  }
+  view?.syncControls();
+  renderSound();
 }
 
 /** The slider moving. Saved when it's let go, because this fires for every step. */
