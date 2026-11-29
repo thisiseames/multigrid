@@ -1,5 +1,5 @@
 {
- "updated": 1795923184226,
+ "updated": 1795924768288,
  "games": {
   "401873079": {
    "league": "NFL",
@@ -772,12 +772,31 @@
    "title": "Bulls 108–107 Pacers",
    "start": 1795914000000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "eURJSBqBp-0",
+     "title": "PACERS at BULLS | FULL GAME HIGHLIGHTS | November 28, 2026",
+     "rank": 3.5
+    }
+   ]
   },
   "401910049": {
    "league": "NBA",
    "title": "Bucks 119–111 Thunder",
    "start": 1795914000000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "muGvqw-3fmY",
+     "title": "THUNDER at BUCKS | FULL GAME HIGHLIGHTS | November 28, 2026",
+     "rank": 3.5
+    }
+   ]
+  },
+  "401910050": {
+   "league": "NBA",
+   "title": "Rockets 131–93 76ers",
+   "start": 1795915800000,
    "sources": "feeds",
    "videos": []
   },
