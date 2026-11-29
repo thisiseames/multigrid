@@ -11,6 +11,7 @@ import { GridView } from './grid-view.js';
 import { clock, folderAfter, guideKey, guideUpdated, loadGuide, logoFor, nowAndNext, showsBetween } from './guide.js';
 import { addTikTokAccounts, createPlayer, loadTikTokFeeds, lookupTikTokLive, newestUpload, readerStoryPage, removeTikTokAccounts, saveTikTokFollowing, tiktokAccounts, tiktokFollowing } from './players.js';
 import { channelTitle, eventLabelFor, extraFeedFor } from './channels.js';
+import { coverageGroups } from './coverage.js';
 import { otherLiveChannels, readChannelOverlay, writeChannelOverlay } from './channel-overlay.js';
 import { plays } from './backups.js';
 import { parseFollowingList } from './tiktok-list.js';
@@ -99,6 +100,7 @@ import {
   loadDock, movePin as moveDockPin, noteOpen as noteDockOpen, pin as dockPin, removeFromDock,
   reorderPin as reorderDockPin, saveDock, unpin as dockUnpin,
 } from './dock.js';
+import { canListen, dockPlace } from './audio-dock.js';
 import { agoText, episodeUrl, parseEpisode, parseShow, previousNumber, replayClips, scoringPlays, showSearchUrl, winChance } from './xray.js';
 import { atlanticLink, atlanticTitle, castQuery, directorWorksQuery, filmQuery, knownFor, parseCast, parseFilm, parseIntro, parsePerson, parseTitles, parsePersonId, parseSummary as parseWikiSummary, parseWikiImages, personByNameQuery, personInfoQuery, personWorksQuery, runtimeText, sparqlUrl, wikiImagesUrl, wikiIntroUrl, wikiSummaryUrl } from './films.js';
 import { PAIR_MINUTES, isSyncing, joinWithCode, lastSynced, offerCode, restartSync, setSyncsSocial, startSync, stopSync, syncsSocial } from './sync.js';
@@ -287,6 +289,8 @@ const grid = new GridView($('grid'), $('stage'), env, {
     addStream(input, { mode: 'replace', id }, favoriteName(input) || '');
   },
   onCast: (id) => castStream(id),
+  onListen: (id) => sendToAudioDock(id),
+  canListen: (id) => audioDockCan(id),
   // Picture in picture: the small screen becomes the big one.
   onStreamMenu: (id, anchor) => togglePopover(anchor, $('stream-menu'), () => buildStreamMenu(id)),
   onDock: (id) => {
@@ -3147,8 +3151,10 @@ function muteableTiles() {
 function renderSound() {
   const button = $('mixer-button');
   const streams = ws.tiles.filter((tile) => isStream(tile) && isVisible(tile) && parseSource(tile.input).kind !== 'note');
-  button.hidden = !streams.length;
-  const anyAudible = muteableTiles().some((tile) => !tile.muted) || podcastAssignedSound();
+  button.hidden = !streams.length && !audioDock;
+  const anyAudible = muteableTiles().some((tile) => !tile.muted)
+    || podcastAssignedSound()
+    || Boolean(audioDock && !audioDock.paused && !audioDock.muted);
   const open = isMixerOpen();
   const label = document.body.classList.contains('is-phone') ? 'Sound' : open ? 'Close sound mixer' : 'Open sound mixer';
   button.title = label;
@@ -3287,6 +3293,7 @@ function prepareAutoplaySound() {
     pendingSound.clear();
     if (restored) {
       mutePodcastForStream();
+      muteAudioDockForStream();
       commit();
     }
   };
@@ -3311,6 +3318,11 @@ function setPodcastMuted(muted) {
 function mutePodcastForStream() {
   if (!isOneSound() || !podcastHasSound()) return false;
   return setPodcastMuted(true);
+}
+
+function muteAudioDockForStream() {
+  if (!isOneSound() || !audioDock || audioDock.muted) return false;
+  return setAudioDockMuted(true);
 }
 
 function muteStreamsForPodcast() {
@@ -3339,6 +3351,7 @@ function muteOthers(id) {
     view?.syncControls();
   }
   mutePodcastForStream();
+  muteAudioDockForStream();
 }
 
 /* RedZone (laptop): with several games on the grid, the game with the biggest moment right now
@@ -3658,13 +3671,27 @@ function saveRoomNow({ create = false } = {}) {
   return saveNamed(existing?.name || roomName(room), fitToStreams(ws));
 }
 
+/** Open an already-built room. Coverage and the tile menu share this. */
+function openRoom(room) {
+  if (!room) return false;
+  roomToken += 1;
+  if (deskOn) setDesk(false);
+  if ($('guide-dialog').open) $('guide-dialog').close();
+  closePopovers();
+  if (xr.id) closeXRay();
+  roomReturn = JSON.parse(JSON.stringify(ws));
+  ws = workspaceForRoom(room);
+  commit();
+  const saved = saveRoomNow({ create: true });
+  toast(saved ? 'Event Room opened.' : "Event Room opened, but this browser couldn't save it.", { label: 'Undo', run() { exitRoom(); } });
+  return true;
+}
+
 async function openEventRoom(id) {
   const tile = tileById(id);
   if (!tile) return;
-  if (deskOn) setDesk(false);
   const input = tile.input;
   const token = ++roomToken;
-  closePopovers();
   const data = await loadGameData().catch(() => null);
   if (!data) { toast("Couldn't read the feeds right now."); return; }
   const current = tileById(id);
@@ -3678,12 +3705,7 @@ async function openEventRoom(id) {
     toast('No other feeds found for this event. Add another feed to the wall, then try again.');
     return;
   }
-  if (xr.id) closeXRay();
-  roomReturn = JSON.parse(JSON.stringify(ws));
-  ws = workspaceForRoom(room);
-  commit();
-  const saved = saveRoomNow({ create: true });
-  toast(saved ? 'Event Room opened.' : "Event Room opened, but this browser couldn't save it.", { label: 'Undo', run() { exitRoom(); } });
+  openRoom(room);
 }
 
 function exitRoom() {
@@ -5245,7 +5267,10 @@ function changeVolume(id, volume) {
 
 function muteAll() {
   const reachable = muteableTiles();
-  const muted = reachable.some((tile) => !tile.muted) || podcastAssignedSound() || Boolean(musicState && !musicState.muted);
+  const muted = reachable.some((tile) => !tile.muted)
+    || podcastAssignedSound()
+    || Boolean(musicState && !musicState.muted)
+    || Boolean(audioDock && !audioDock.muted);
   // Asking for every stream's sound means One sound has to step aside.
   if (!muted && isOneSound()) setOneSound(false);
   for (const tile of reachable) {
@@ -5256,11 +5281,13 @@ function muteAll() {
   }
   const podcastChanged = setPodcastMuted(muted);
   const musicChanged = setMusicMuted(muted);
+  const audioChanged = audioDock ? setAudioDockMuted(muted) : false;
   commit();
   const others = ws.tiles.filter((tile) => isVisible(tile) && isStream(tile) && !reachable.includes(tile));
   const playing = others.filter((tile) => grid.viewFor(tile.id)?.player && !grid.viewFor(tile.id).player.silent);
   if (!reachable.length) {
-    if (musicChanged) toast(muted ? 'Music muted.' : 'Music unmuted.');
+    if (audioChanged) toast(muted ? 'Video audio muted.' : 'Video audio unmuted.');
+    else if (musicChanged) toast(muted ? 'Music muted.' : 'Music unmuted.');
     else if (podcastChanged) toast(muted ? 'Podcast muted.' : 'Podcast unmuted.');
     else toast('None of these tiles have sound that can be controlled from here.');
   } else if (playing.length) {
@@ -7459,6 +7486,7 @@ function drawPodcastDock() {
 function openPodcast(input, extra = {}) {
   const source = parseSource(input);
   if (!source.ok || source.kind !== 'audio') return;
+  if (audioDock) closeAudioDock({ restoreDocks: false });
   const restore = Boolean(extra.restore);
   if (musicState && !musicPaused) musicPause();
   if (podcastState && podcastAudio && podcastState.url === source.url) {
@@ -7521,6 +7549,11 @@ let musicVolumeSliding = false;
 let musicTimer = null;
 let musicPendingSeek = 0;
 let musicLastSave = 0;
+const AUDIO_DOCK_STORE = 'multigrid.audiodock.v1';
+// var, not let: the sound renderer can run before this part of the file has run.
+var audioDock = null; // eslint-disable-line no-var
+var audioDockUI = null; // eslint-disable-line no-var
+var audioDockTimer = null; // eslint-disable-line no-var
 
 const musicLibrary = () => musicArtistGroups(listFavorites().filter((item) => item.group.toLocaleLowerCase() === 'music'));
 const musicListOf = (album) => parseSource(album?.input || '').youtube?.list || '';
@@ -7691,6 +7724,7 @@ function startMusicTimer() {
 }
 
 function beginMusic(group, album, tracks, index, at = 0) {
+  if (audioDock) closeAudioDock({ restoreDocks: false });
   const list = musicListOf(album);
   const queue = Array.isArray(tracks) ? tracks : [];
   // A single (New from your artists) plays as one video, with no playlist.
@@ -8579,6 +8613,328 @@ function restoreMusic() {
   syncMusicButton();
   paintMusic();
 }
+
+/* ---------- Audio Dock: a video player in the music dock slot ---------- */
+
+const readAudioDock = () => {
+  try { return JSON.parse(localStorage.getItem(AUDIO_DOCK_STORE) || 'null'); } catch { return null; }
+};
+const writeAudioDock = (value) => {
+  try {
+    if (value) localStorage.setItem(AUDIO_DOCK_STORE, JSON.stringify(value));
+    else localStorage.removeItem(AUDIO_DOCK_STORE);
+  } catch { /* not remembered */ }
+};
+
+function audioDockCan(id) {
+  const tile = tileById(id);
+  if (!tile?.input) return false;
+  const view = grid.viewFor(id);
+  const source = view?.source || parseSource(tile.input);
+  return canListen(source, {
+    phone: onPhoneScreen(),
+    room: Boolean(ws.room),
+    pip: isPipPreset(ws.presetId),
+    tv: document.body.classList.contains('is-tv'),
+    fullscreen: document.body.classList.contains('is-fullscreen'),
+  });
+}
+
+function audioDockElement() {
+  if (audioDockUI) return audioDockUI;
+  const dock = el('section', { id: 'audio-dock', class: 'music-dock audio-dock', hidden: true, aria: { label: 'Video audio player' } });
+  const holder = el('span', { class: 'music-video audio-dock-video' });
+  const title = el('b', { class: 'adock-title' });
+  const sub = el('small', { class: 'adock-sub' });
+  const play = el('button', { type: 'button', class: 'adock-play', aria: { label: 'Pause' } }, icon('pause'));
+  const mute = el('button', { type: 'button', class: 'adock-mute', aria: { label: 'Volume' } }, icon('sound'));
+  const back = el('button', { type: 'button', class: 'adock-back', title: 'Back to video', aria: { label: 'Back to video' } }, icon('tiles', 14), el('span', { textContent: 'Video' }));
+  const close = el('button', { type: 'button', class: 'adock-close', title: 'Close audio player', aria: { label: 'Close audio player' } }, icon('close', 14));
+  const seek = el('input', { type: 'range', class: 'adock-seek', min: '0', max: '0', value: '0', aria: { label: 'Seek in this video' } });
+  const time = el('small', { class: 'adock-time' });
+  const volume = el('input', { type: 'range', class: 'adock-volume', min: '0', max: '100', value: '100', aria: { label: 'Audio volume' } });
+  const volumePop = el('span', { class: 'adock-volume-pop', hidden: true }, volume);
+  const volumeWrap = el('span', { class: 'adock-volume-wrap' }, mute, volumePop);
+  const controls = el('span', { class: 'adock-controls' }, play, volumeWrap, back, close);
+  dock.append(holder, el('span', { class: 'adock-text' }, title, sub), controls, el('span', { class: 'adock-line' }, seek, time));
+  $('music-dock')?.after(dock);
+
+  play.addEventListener('click', () => toggleAudioDock());
+  mute.addEventListener('click', () => { volumePop.hidden = !volumePop.hidden; mute.setAttribute('aria-expanded', String(!volumePop.hidden)); });
+  volume.addEventListener('input', () => setAudioDockVolume(Number(volume.value)));
+  back.addEventListener('click', () => returnAudioDock());
+  close.addEventListener('click', () => closeAudioDock());
+  seek.addEventListener('input', () => {
+    if (!audioDock?.player || audioDock.live) return;
+    audioDock.at = Number(seek.value) || 0;
+    audioDock.player.seekBy(audioDock.at - (audioDock.player.info?.()?.at || 0));
+    audioDockPaint();
+  });
+  audioDockUI = { dock, holder, title, sub, play, mute, back, close, seek, time, volume, volumePop };
+  return audioDockUI;
+}
+
+function audioDockStopTimer() {
+  clearInterval(audioDockTimer);
+  audioDockTimer = null;
+}
+
+function audioDockStartTimer() {
+  audioDockStopTimer();
+  audioDockTimer = setInterval(() => { if (audioDock) audioDockPaint(); }, 1000);
+}
+
+function audioDockSave() {
+  if (!audioDock) { writeAudioDock(null); return; }
+  const info = audioDock.player?.info?.() || {};
+  if (!audioDock.live && Number.isFinite(info.at)) audioDock.at = Math.max(0, info.at);
+  writeAudioDock({
+    input: audioDock.input,
+    title: audioDock.title,
+    at: audioDock.at,
+    volume: audioDock.volume,
+    muted: audioDock.muted,
+    live: audioDock.live,
+    paused: audioDock.paused,
+  });
+}
+
+function audioDockPaint() {
+  const ui = audioDockUI;
+  if (!ui) return;
+  if (!audioDock) { ui.dock.hidden = true; return; }
+  const info = audioDock.player?.info?.() || {};
+  const length = Number(info.length) || 0;
+  if (!audioDock.live && Number.isFinite(info.at)) audioDock.at = Math.max(0, info.at);
+  if (!favoriteName(audioDock.input) && info.title) audioDock.title = info.title;
+  const kind = { youtube: 'YouTube', twitch: 'Twitch', kick: 'Kick', hls: 'HLS', iframe: 'Website', file: 'Video file' }[audioDock.source?.kind] || audioDock.source?.label || '';
+  ui.title.textContent = audioDock.title || 'Video';
+  ui.sub.textContent = [audioDock.live ? 'LIVE' : '', info.author || kind].filter(Boolean).join(' · ');
+  const canPause = Boolean(audioDock.player?.canPause);
+  const canMute = Boolean(audioDock.player?.canMute);
+  ui.play.replaceChildren(icon(audioDock.paused ? 'play' : 'pause'));
+  ui.play.title = audioDock.paused ? 'Play' : 'Pause';
+  ui.play.setAttribute('aria-label', ui.play.title);
+  ui.play.disabled = !canPause;
+  ui.mute.replaceChildren(icon(audioDock.muted ? 'muted' : 'sound'));
+  ui.mute.disabled = !canMute;
+  ui.volume.disabled = !canMute;
+  ui.volume.value = String(audioDock.muted ? 0 : audioDock.volume);
+  ui.seek.max = String(Math.max(0, Math.round(length)));
+  ui.seek.value = String(Math.max(0, Math.round(audioDock.at)));
+  ui.seek.disabled = audioDock.live || !length;
+  ui.time.textContent = audioDock.live ? 'LIVE' : length ? `${musicClock(info.at)} / ${musicClock(length)}` : '';
+  $('music-dock').hidden = true;
+  $('podcast-dock').hidden = true;
+  ui.dock.hidden = false;
+}
+
+function toggleAudioDock() {
+  if (!audioDock?.player) return;
+  audioDock.paused = !audioDock.paused;
+  audioDock.player.setPaused?.(audioDock.paused);
+  audioDockPaint();
+  audioDockSave();
+  renderSound();
+}
+
+function setAudioDockMuted(next) {
+  if (!audioDock?.player) return false;
+  audioDock.muted = Boolean(next);
+  audioDock.player.setMuted?.(audioDock.muted);
+  audioDockPaint();
+  audioDockSave();
+  renderSound();
+  return true;
+}
+
+function setAudioDockVolume(value) {
+  if (!audioDock?.player) return;
+  audioDock.volume = Math.max(0, Math.min(100, Math.round(Number(value) || 0)));
+  audioDock.muted = audioDock.volume === 0;
+  audioDock.player.setVolume?.(audioDock.volume);
+  audioDock.player.setMuted?.(audioDock.muted);
+  audioDockPaint();
+  audioDockSave();
+  renderSound();
+}
+
+function closeAudioDock({ restoreDocks = true } = {}) {
+  audioDockStopTimer();
+  const player = audioDock?.player;
+  audioDock = null;
+  player?.destroy?.();
+  writeAudioDock(null);
+  if (audioDockUI) {
+    audioDockUI.dock.hidden = true;
+    audioDockUI.holder.replaceChildren();
+    audioDockUI.volumePop.hidden = true;
+  }
+  if (restoreDocks) {
+    if (musicState) drawMusicDock();
+    else $('music-dock').hidden = true;
+    if (podcastState) drawPodcastDock();
+  }
+  renderSound();
+}
+
+function audioDockFailed(message) {
+  const failed = audioDock;
+  if (!failed) return;
+  closeAudioDock({ restoreDocks: false });
+  if (message) toast(message);
+  if (failed.input) addStream(failed.input, { mode: 'add' }, failed.title);
+}
+
+function drawAudioDock({ autoplay = false } = {}) {
+  const ui = audioDockElement();
+  if (!audioDock) { ui.dock.hidden = true; return false; }
+  audioDock.player?.destroy?.();
+  audioDock.player = null;
+  ui.holder.replaceChildren();
+  let player = null;
+  try {
+    player = createPlayer(audioDock.source, {
+      muted: audioDock.muted,
+      volume: audioDock.volume,
+      autoplay,
+      env,
+      describe: () => ({ input: audioDock.input, name: audioDock.title }),
+      onCapability: () => audioDockPaint(),
+      onPlayState: (paused) => {
+        if (!audioDock) return;
+        audioDock.paused = paused;
+        audioDockPaint();
+        audioDockSave();
+        renderSound();
+      },
+      onError: (message) => audioDockFailed(message),
+    });
+  } catch {
+    player = null;
+  }
+  if (!player || !audioDock) {
+    player?.destroy?.();
+    if (!player) audioDockFailed('This source cannot play in the audio dock.');
+    return false;
+  }
+  audioDock.player = player;
+  ui.holder.append(player.el);
+  audioDock.paused = !autoplay;
+  player.start();
+  player.setVolume?.(audioDock.volume);
+  player.setMuted?.(audioDock.muted);
+  if (!autoplay) player.setPaused?.(true);
+  if (!audioDock.live && audioDock.at > 0) {
+    const at = audioDock.at;
+    setTimeout(() => {
+      if (audioDock?.player === player && !audioDock.live) player.seekBy(at - (player.info?.()?.at || 0));
+    }, 700);
+  }
+  ui.dock.hidden = false;
+  audioDockStartTimer();
+  audioDockPaint();
+  audioDockSave();
+  renderSound();
+  return true;
+}
+
+function muteTilesForAudioDock() {
+  if (!isOneSound()) return;
+  for (const tile of muteableTiles()) {
+    if (tile.muted) continue;
+    tile.muted = true;
+    const view = grid.viewFor(tile.id);
+    view?.setMuted(true);
+    view?.syncControls();
+  }
+  commit();
+}
+
+/** Move a supported tile into the dock, leaving its grid slot empty. */
+function sendToAudioDock(id) {
+  const tile = tileById(id);
+  const view = grid.viewFor(id);
+  if (!audioDockCan(id)) return false;
+  const info = view.player?.info?.() || {};
+  const page = view.page || (tile.page?.for === tile.input ? tile.page.href : '');
+  const input = page || tile.input;
+  const source = page ? parseSource(page) : view.source;
+  if (!canListen(source)) return false;
+  const place = source.kind === 'iframe' ? { live: false, at: 0 } : dockPlace(info);
+  const title = labelOf(tile);
+  const volume = Math.max(0, Math.min(100, Number(tile.volume) || 100));
+  closePopovers();
+  if (musicState) musicPause();
+  if (podcastAudio && !podcastAudio.paused) podcastAudio.pause();
+  if (audioDock) closeAudioDock({ restoreDocks: false });
+  ws = removeTile(ws, id, { keepSlot: true });
+  commit();
+  audioDock = { input, title, source, volume, muted: false, live: place.live, at: place.at, paused: false, player: null };
+  muteTilesForAudioDock();
+  drawAudioDock({ autoplay: true });
+  return true;
+}
+
+/** Put the audio source back on the wall, in the first free slot. */
+function returnAudioDock() {
+  if (!audioDock) return;
+  if (streamCount(ws) >= MAX_STREAMS) {
+    toast('No free tile to bring this back to. Remove or free one first.');
+    return;
+  }
+  const state = audioDock;
+  const info = state.player?.info?.() || {};
+  const at = state.live ? 0 : Math.max(0, Number(info.at) || state.at || 0);
+  const paused = state.paused;
+  closeAudioDock({ restoreDocks: false });
+  const added = addStream(state.input, { mode: 'add' }, state.title);
+  if (!added) {
+    toast('The audio player is closed, but the source could not return to the wall.');
+    return;
+  }
+  const tile = tileById(added);
+  if (tile) {
+    tile.muted = false;
+    grid.viewFor(added)?.setMuted(false);
+  }
+  if (!state.live && at > 0) {
+    const view = grid.viewFor(added);
+    setTimeout(() => view?.player?.seekBy?.(at - (view.player.info?.()?.at || 0)), 700);
+  }
+  if (paused) {
+    const view = grid.viewFor(added);
+    view && (view.paused = true);
+    view?.player?.setPaused(true);
+  }
+  commit();
+  renderSound();
+}
+
+function restoreAudioDock() {
+  const saved = readAudioDock();
+  if (!saved?.input) return;
+  const source = parseSource(saved.input);
+  if (!canListen(source)) { writeAudioDock(null); return; }
+  audioDock = {
+    input: saved.input,
+    title: saved.title || source.label,
+    source,
+    volume: Math.max(0, Math.min(100, Number(saved.volume) || 100)),
+    muted: Boolean(saved.muted),
+    live: Boolean(saved.live),
+    at: Math.max(0, Number(saved.at) || 0),
+    paused: true,
+    player: null,
+  };
+  drawAudioDock({ autoplay: false });
+}
+
+document.addEventListener('pointerdown', (event) => {
+  for (const pop of document.querySelectorAll('.adock-volume-pop:not([hidden])')) {
+    if (!pop.closest('.adock-volume-wrap')?.contains(event.target)) pop.hidden = true;
+  }
+});
 
 document.addEventListener('pointerdown', (event) => {
   for (const pop of document.querySelectorAll('.music-volume-pop:not([hidden])')) {
@@ -10121,7 +10477,11 @@ function syncGuideButton() {
 const GUIDE_VIEW_KEY = 'multigrid.guideview.v1';
 const remember = (key, fallback) => { try { return localStorage.getItem(key) ?? fallback; } catch { return fallback; } };
 const keep = (key, value) => { try { localStorage.setItem(key, value); } catch { /* the choice just isn't remembered */ } };
-let guideView = remember(GUIDE_VIEW_KEY, 'now') === 'timeline' ? 'timeline' : 'now';
+const guideViewSaved = remember(GUIDE_VIEW_KEY, 'now');
+let guideView = ['now', 'timeline', 'coverage'].includes(guideViewSaved)
+  && !(onPhoneScreen() && guideViewSaved === 'coverage') ? guideViewSaved : 'now';
+let coverageData = null;
+let coverageLoading = false;
 // The Guide always opens on All. Folders picked while it's open are forgotten when it closes.
 let guideFolder = '';
 // Earlier versions remembered the last folder, Games tab and Standings league. Tidy those away.
@@ -10572,6 +10932,85 @@ function guideResultRow({ item, show }) {
     guideWatchButton(item));
 }
 
+const coverageEmpty = (text) => el('p', { class: 'match-quiet is-empty gcover-empty', textContent: text });
+
+function coverageShows(rows, manUtd, manUtdList) {
+  const now = Date.now();
+  if (manUtd) {
+    return manUtdList.map(({ item, show }) => ({
+      ...show, channel: item.name, name: item.name, input: item.input,
+    }));
+  }
+  return rows.flatMap(({ item }) => showsBetween(item.name, parseSource(item.input), now, now + 30 * 3600000)
+    .map((show) => ({ ...show, channel: item.name, name: item.name, input: item.input })));
+}
+
+function coverageChip(name) {
+  const logo = logoFor(name);
+  const chip = el('span', { class: 'gcover-feed', title: name });
+  if (logo) {
+    const image = el('img', { src: logo.url, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' });
+    image.addEventListener('error', () => image.remove(), { once: true });
+    chip.append(image);
+  }
+  chip.append(el('span', { textContent: name }));
+  return chip;
+}
+
+function coverageCard(group) {
+  const names = [...new Set(group.room.feeds.map((feed) => feed.name))];
+  const shown = names.slice(0, 3);
+  const meta = roomEventMeta(group.room);
+  return el('li', { class: 'gcover' },
+    el('div', { class: 'gcover-main' },
+      el('div', { class: 'gcover-head' },
+        group.live ? liveTag() : null,
+        el('b', { class: 'gcover-title', textContent: group.label }),
+        el('span', { class: 'gcover-count', textContent: `${group.total} ${group.total === 1 ? 'feed' : 'feeds'}` })),
+      meta ? el('p', { class: 'gcover-meta', textContent: meta }) : null,
+      el('div', { class: 'gcover-feeds' }, ...shown.map(coverageChip),
+        group.total > shown.length ? el('span', { class: 'gcover-more', textContent: `+${group.total - shown.length}` }) : null)),
+    el('button', { type: 'button', class: 'gcover-open', on: { click: () => openRoom(group.room) } }, icon('tiles', 14), 'Open room'));
+}
+
+function coverageBody(rows, manUtd, manUtdList) {
+  const body = el('div', { class: 'gbody is-coverage' });
+  const shows = coverageShows(rows, manUtd, manUtdList);
+  if (!shows.length) {
+    body.append(coverageEmpty('No events with more than one feed right now. Single-channel shows are in Now and Timeline.'));
+    return body;
+  }
+  if (!coverageData) {
+    body.append(el('p', { class: 'gcover-loading', textContent: 'Checking coverage…' }));
+    if (!coverageLoading) {
+      coverageLoading = true;
+      loadGameData().then((data) => {
+        coverageData = data;
+        coverageLoading = false;
+        if (guideView === 'coverage' && $('guide-dialog').open) {
+          $('guide-dialog').querySelector('.gbody')?.remove();
+          renderGuide();
+        }
+      }).catch(() => {
+        coverageData = { games: [], guide: [], catalog: [], zlive: [] };
+        coverageLoading = false;
+        if (guideView === 'coverage' && $('guide-dialog').open) {
+          $('guide-dialog').querySelector('.gbody')?.remove();
+          renderGuide();
+        }
+      });
+    }
+    return body;
+  }
+  const groups = coverageGroups({ shows, data: coverageData, favorites: listFavorites(), tiles: ws.tiles, now: Date.now() });
+  if (!groups.length) {
+    body.append(coverageEmpty('No events with more than one feed right now. Single-channel shows are in Now and Timeline.'));
+    return body;
+  }
+  body.append(el('ul', { class: 'gcover-list' }, ...groups.map(coverageCard)));
+  return body;
+}
+
 function renderGuide() {
   const box = $('guide-dialog');
   const { total } = guideSections();
@@ -10586,7 +11025,9 @@ function renderGuide() {
 
   const manUtd = sameGuideFolder(guideFolder, MAN_UTD_FOLDER);
   const manUtdList = manUtd ? manUtdPicks() : [];
-  const views = el('div', { class: 'gviews', role: 'tablist' }, ...[['now', 'Now'], ['timeline', 'Timeline']].map(([id, label]) => el('button', {
+  if (guideView === 'coverage' && onPhoneScreen()) guideView = 'now';
+  const viewList = [['now', 'Now'], ['timeline', 'Timeline'], ...(onPhoneScreen() ? [] : [['coverage', 'Coverage']])];
+  const views = el('div', { class: 'gviews', role: 'tablist' }, ...viewList.map(([id, label]) => el('button', {
     type: 'button',
     role: 'tab',
     class: `gview${guideView === id ? ' is-on' : ''}`,
@@ -10611,6 +11052,8 @@ function renderGuide() {
       : el('p', { class: 'match-quiet is-empty', textContent: `No shows on your channels match “${guideQuery}” in the guide, which runs about a day ahead.` }));
   } else if (guideView === 'timeline') {
     body = el('div', { class: 'gbody is-timeline' }, timelineView(manUtd ? manUtdList.map(({ item }) => ({ item })) : rows, manUtd ? isManUtdShow : null));
+  } else if (guideView === 'coverage') {
+    body = coverageBody(rows, manUtd, manUtdList);
   } else {
     const shown = guideSections().sections.reduce((sum, section) => sum + section.rows.length, 0);
     const withoutSchedule = Math.max(0, total - shown - twitchRows.length);
@@ -10650,6 +11093,8 @@ function renderGuide() {
 async function openGuide() {
   guideFolder = '';
   guideQuery = '';
+  coverageData = null;
+  coverageLoading = false;
   guideSearchInput.value = '';
   guideSearchClear.hidden = true;
   $('guide-dialog').querySelector('.gbody')?.remove();
@@ -16461,6 +16906,7 @@ function initDesk() {
 hydrateIcons();
 restorePodcast();
 restoreMusic();
+restoreAudioDock();
 syncMusicButton();
 
 /* Today's icon: a calendar page showing today's date, redrawn when the day changes. */

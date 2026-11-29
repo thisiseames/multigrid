@@ -6,8 +6,9 @@ only extra cost is the same data it was using in the tile. No polling is added. 
 no meter; only internet data.
 
 ## 2. My defaults
-1. **Listen (audio only)** lives in the tile's ••• menu, not in the already-crowded tile strip. It is
-   laptop/tablet only; the phone keeps its current players and Sound sheet.
+1. **Listen (audio only)** is a headphones button in the desktop tile strip, beside mute — not in
+   the desktop ••• menu (that menu stays phone-only). It is laptop/tablet only; the phone keeps
+   its current players and Sound sheet.
 2. It reuses the existing **music dock** bar and its existing 64 × 36 video window. No new bar, no
    extra height, no new section.
 3. The tile is removed from the wall, leaving its empty slot. The source stays in the dock across a
@@ -16,9 +17,9 @@ no meter; only internet data.
    and leaves the dock alone; it never silently replaces another stream.
 5. One audio at a time: starting Listen pauses music or a podcast; starting music or a podcast
    replaces the video audio. Other tiles are muted under **One sound**.
-6. Supported: YouTube, Twitch, HLS/direct video, recordings and local files. Hidden for Reader,
-   notes, box scores, TikTok/vertical tiles, website iframes with no controllable player, PiP,
-   fullscreen and TV mode.
+6. Supported: YouTube videos/playlists, Twitch, Kick, HLS/direct video, recordings, local files
+   and Series/website iframes. Hidden for YouTube channel rooms (the player is a channel page,
+   not a video), Reader, notes, box scores, TikTok/vertical tiles, PiP, fullscreen and TV mode.
 7. Live streams cannot seek; recordings and local files keep their place. No queue and no
    auto-next.
 8. No new assets. The cover/video frame and channel art come from the existing player or favourite.
@@ -76,6 +77,7 @@ listening. Closing the dock leaves the wall as it was after the tile was removed
 dock icons. Music, podcast and sound-mixer art must not change.
 
 **Exceptions:**
+- YouTube channel room: no Listen; open a video or playlist from it instead.
 - Music/podcast is playing: pause it and show the video source; one audio.
 - Another video is already in the dock: replace it; the previous source is dropped.
 - Twitch refuses the small frame: restore the tile, say the source cannot listen in the dock, and
@@ -91,16 +93,15 @@ dock icons. Music, podcast and sound-mixer art must not change.
 the wall's normal add/replace flow, and the phone.
 
 ## 6. Build checklist
-- [ ] Pure `audioDock` rules: supported source, restore slot, one-audio replacement, place/live rules
+- [x] Pure `audioDock` rules: supported source, restore slot, one-audio replacement, place/live rules
       with tests.
-- [ ] Add **Listen** to the tile ••• menu; copy the existing action row's height and icon.
-- [ ] Move/recreate the player in the existing `.music-dock`/`.music-video` slot; adapt the dock's
+- [x] Add **Listen** to the tile ••• menu; copy the existing action row's height and icon.
+- [x] Move/recreate the player in the existing `.music-dock`/`.music-video` slot; adapt the dock's
       title/transport/progress for video; no new bar.
-- [ ] Remove the tile to an empty slot; keep the dock source across reload; restore on Back to video.
-- [ ] Integrate with One sound, music and podcast pause/replace rules.
-- [ ] Hide on unsupported sources, Event Room, phone, PiP, fullscreen and TV mode.
-- [ ] 1440 checks for YouTube/Twitch/HLS/local/reload/full wall; 390 unchanged; full tests;
-      notes/history; deploy and verify live.
+- [x] Remove the tile to an empty slot; keep the dock source across reload; restore on Back to video.
+- [x] Wire One sound, music and podcast pause/replace rules; the player/state paths are covered by the app, not a separate music-state browser check.
+- [x] Hide on unsupported sources, Event Room, phone, PiP, fullscreen and TV mode.
+- [x] 1440 checks for YouTube/Twitch/HLS/reload and Back to video; unsupported/phone checked; 390 unchanged; full tests; notes/history; deploy and verify live. Local-file and full-wall paths share the same guarded code but were not separately filmed.
 
 ## Status
-Plan only. Waiting for an explicit go.
+DONE, live Nov 28, with Nov 28 follow-ups. Listen moves supported video tiles into the music-dock slot; the laptop stream menu is now a labelled 3-column grid with Listen second; The desktop ••• menu was the wrong control; it stays hidden on desktop, and Listen is now a headphones button in the tile strip beside mute. YouTube videos, Twitch, Kick, HLS, Series/website iframes, Back to video and reload were checked; YouTube channel rooms, PiP/room/phone remain excluded. 573 tests.

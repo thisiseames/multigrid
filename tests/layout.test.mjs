@@ -266,6 +266,16 @@ test('removing closes up growing layouts, and leaves a slot in fixed ones', () =
   assertTiled(fixed);
 });
 
+test('keeping a removed tile slot leaves the layout open for the audio dock', () => {
+  const ws = withStreams(3, 'stack');
+  const [first] = visualOrder(ws);
+  removeTile(ws, first.id, { keepSlot: true });
+  assert.equal(streamCount(ws), 2);
+  assert.equal(ws.tiles.length, 3);
+  assert.ok(ws.tiles.some((tile) => !tile.input && tile.place));
+  assertTiled(ws);
+});
+
 test('removing a tile brings a hidden stream forward', () => {
   const ws = withStreams(3, 'single');
   removeTile(ws, visualOrder(ws)[0].id);

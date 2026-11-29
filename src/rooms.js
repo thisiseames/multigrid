@@ -71,6 +71,7 @@ export function roomForGame(game, data = {}, { favorites = [], tiles = [], mainI
     starts: Number(game.starts) || 0,
     ends: 0,
     event: gameLink(game),
+    total: feeds.length,
     feeds: orderFeeds(feeds, mainInput).slice(0, MAX_FEEDS),
   };
 }
@@ -106,6 +107,7 @@ export function roomForShow(show, data = {}, { favorites = [], tiles = [], mainI
     kind: 'show',
     starts: Number(show.start) || 0,
     ends: Number(show.end) || 0,
+    total: feeds.length,
     feeds: orderFeeds(feeds, mainInput).slice(0, MAX_FEEDS),
   };
 }

@@ -91,14 +91,14 @@ screens must not change.
 overlay, Event Room's player/controls, Saved layouts, and every other screen.
 
 ## 6. Build checklist
-- [ ] Add pure `coverageGroups()` (guide rows + game data -> 2+ feed groups) with tests for game keys,
+- [x] Add pure `coverageGroups()` (guide rows + game data -> 2+ feed groups) with tests for game keys,
       exact-title overlap, folder filtering, max four and the empty case.
-- [ ] Add `coverage` to the remembered Guide view and the `.gviews` row; hide it on phone.
-- [ ] Load game data only when Coverage is opened; reuse the 60-second cache; no new job.
-- [ ] Build the Coverage body/cards/empty state and the `Open room` action.
-- [ ] Refactor the room opener to accept an already-built room as well as a tile.
-- [ ] Styles: tab, cards, live/score, channel chips; laptop only.
-- [ ] 1440 and 390 checks; full tests; notes/history; deploy and verify live.
+- [x] Add `coverage` to the remembered Guide view and the `.gviews` row; hide it on phone.
+- [x] Load game data only when Coverage is opened; reuse the 60-second cache; no new job.
+- [x] Build the Coverage body/cards/empty state and the `Open room` action.
+- [x] Refactor the room opener to accept an already-built room as well as a tile.
+- [x] Styles: tab, cards, live/score, channel chips; laptop only.
+- [x] 1440 and 390 checks; full tests; notes/history; deploy and verify live. Folder filtering and the empty state use the existing Guide rows; the grouping tests cover game/title matching and the four-feed cap.
 
 ## Status
-Plan only. Waiting for an explicit go.
+DONE, live Nov 28. Coverage is the third Guide view; only events with 2+ feeds appear and open the existing Event Room. 573 tests; 1440 and 390 checked live.

@@ -1,5 +1,5 @@
 {
- "updated": 1795904305990,
+ "updated": 1795910585999,
  "games": {
   "401873079": {
    "league": "NFL",
@@ -163,9 +163,9 @@
      "rank": 2.5
     },
     {
-     "id": "7apAiRSv8bw",
-     "title": "Nottingham Forest 3-2 Chelsea | HIGHLIGHTS | Premier League 2026/27",
-     "rank": 2
+     "id": "cPUBveTIYZI",
+     "title": "Nottingham Forest 3-2 Chelsea | Premier League | Extended Highlights 📺",
+     "rank": 2.5
     }
    ]
   },
@@ -215,6 +215,11 @@
      "id": "QLSuj3IriN8",
      "title": "REAL MADRID 1 - 2 DEPORTIVO ALAVÉS | RESUMEN LALIGA EA SPORTS",
      "rank": 3.5
+    },
+    {
+     "id": "QJ3Cj16Gl_U",
+     "title": "HIGHLIGHTS | Real Madrid 1-2 Alavés | LaLiga",
+     "rank": 2.5
     }
    ]
   },
@@ -348,29 +353,6 @@
      "id": "QOGRLUDveF4",
      "title": "Two Quick Responses! | VFB STUTTGART - EINTRACHT FRANKFURT | Highlights | Matchday 11 – Bundesliga",
      "rank": 3
-    }
-   ]
-  },
-  "401909314": {
-   "league": "NBA",
-   "title": "Magic 86–104 Pistons",
-   "start": 1795564800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "K4gN0RJ1Ghs",
-     "title": "PISTONS at MAGIC | EMIRATES NBA CUP 🏆 | FULL GAME HIGHLIGHTS | November 24, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "gexTFF5Em9k",
-     "title": "POSTGAME HIGHLIGHTS: DETROIT PISTONS VS. ORLANDO MAGIC 11.24.26 PRESENTED BY PLANET FITNESS",
-     "rank": 2.5
-    },
-    {
-     "id": "0mqQGKwkqxg",
-     "title": "FULL GAME HIGHLIGHTS: DETROIT PISTONS VS. ORLANDO MAGIC 11.24.26",
-     "rank": 2.5
     }
    ]
   },
@@ -1045,6 +1027,12 @@
  "club": {
   "360": [
    {
+    "id": "Hy6iNSOtgm0",
+    "title": "Mourinho Is Ruining Real Madrid For Vinicius???!!",
+    "published": 1795907669000,
+    "source": "Adikastakes"
+   },
+   {
     "id": "KYSgAXYuKw4",
     "title": "Brentford bludgeon baffling Manchester United | Premier League Update",
     "published": 1795902133000,
@@ -1058,13 +1046,13 @@
    },
    {
     "id": "-InrmuLefo0",
-    "title": "“We need to know our reality” | Pochettino after Brentford loss with Man Utd in relegation zone",
+    "title": "Mauricio Pochettino admits Man Utd job tougher than expected after 4-0 defeat to Brentford",
     "published": 1795900969000,
     "source": "Sky Sports News"
    },
    {
     "id": "nAY-yoEntDw",
-    "title": "\"Players need to change!\" 😬 | Ashley Young reacts to Man Utd's 4-0 defeat to Brentford",
+    "title": "\"Manchester Utd are in the bottom three\" Ashley Young's brutal Man Utd verdict",
     "published": 1795899018000,
     "source": "Sky Sports Premier League"
    },
@@ -1169,12 +1157,6 @@
     "title": "Manchester United vs. Brentford FC | PREMIER LEAGUE HIGHLIGHTS | Week 12 | Fubo Canada",
     "published": 1795886400000,
     "source": "Fubo Canada"
-   },
-   {
-    "id": "L2s8hFyNYhc",
-    "title": "Kristoffer Ajer smashes Brentford 3-0 in front of shell-shocked Man United | Premier League",
-    "published": 1795885519000,
-    "source": "NBC Sports"
    },
    {
     "id": "UpXe4O0b_Gw",
@@ -1451,18 +1433,6 @@
     "title": "How bad it’s got… 😑",
     "published": 1795598754000,
     "source": "Stephen Howson"
-   },
-   {
-    "id": "TILvfkk3dD0",
-    "title": "Real Madrid Can Stop PSG From Winning The UCL. They Look Scary!",
-    "published": 1795564782000,
-    "source": "Adikastakes"
-   },
-   {
-    "id": "XU6dSJHqHlg",
-    "title": "'WE NEED BETTER FROM GYOKERES!' Arsenal 1-1 BVB REACTION",
-    "published": 1795562503000,
-    "source": "DR Sports"
    }
   ]
  }
