@@ -62,3 +62,8 @@ should always show, even with no artists saved.
 - Tests: scratchpad pdock.mjs (CDP touch: tap vs hold Watch, hold item → Pin, swipe down, tap outside, tap plays,
   other tab closes; laptop has no panel) and pdsync.mjs (laptop pin → phone in ~2 s, fresh phone doesn't wipe it,
   phone pin → laptop in ~2 s). The laptop Dock is only built when needed (same on the old live site).
+- Follow-up (owner, Nov 29: "I don't see how I add items to the dock from the phone"; go given): the stream sheet's
+  **Add to Dock** is now on for the phone too (buildStreamMenu `dockable` no longer excludes the phone), and the
+  favorite box has a **Pin to the Dock** checkbox on phone and laptop (favorite-box.js `dockPinned`, applied on Save
+  through setDockPin, so the full-Dock message still shows). Not offered for local files or podcast shows.
+  Test: scratchpad padd.mjs.

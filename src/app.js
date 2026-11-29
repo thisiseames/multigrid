@@ -516,7 +516,8 @@ function buildStreamMenu(id) {
   const redraw = () => buildStreamMenu(id);
   const then = (action) => () => { closePopovers(); action(); };
   const favorite = favoriteNameOfTile(tile) !== null;
-  const dockable = !onPhoneScreen() && Boolean(tile.input) && !String(tile.input).startsWith('local:');
+  // The phone has a Dock too now (hold Watch), so its stream sheet can add to it.
+  const dockable = Boolean(tile.input) && !String(tile.input).startsWith('local:');
   const dock = dockable ? loadDock() : null;
   const dockAdded = dock ? isDockAdded(dock, tile.input) : false;
   const dockPinned = dock ? isDockPinned(dock, tile.input) : false;
@@ -6769,11 +6770,14 @@ function editFavorite(input, suggestedName, anchor) {
     folder: isLive ? liveFolderName() : current?.group ?? '',
     folders,
     removable: Boolean(current),
-    onSave(name, folder) {
+    // The Dock holds any favorite but files on this device and podcast shows (as dockSources).
+    dockPinned: input.startsWith('local:') || isPodcastShowInput(input) ? null : isDockPinned(loadDock(), input),
+    onSave(name, folder, { dockPinned } = {}) {
       if (!saveFavorite(input, name, isLive ? liveFolderName() : folder)) {
         toast(STORAGE_FULL);
         return;
       }
+      if (typeof dockPinned === 'boolean' && dockPinned !== isDockPinned(loadDock(), input)) setDockPin({ input, name });
       if (isReelsFolder(folder) && isWebsite(input)) {
         const tile = ws.tiles.find((candidate) => candidate.input === input);
         const existing = ws.tiles.find((candidate) => candidate.reels === true

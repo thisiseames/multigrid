@@ -22,7 +22,7 @@ function place(box, anchor) {
   box.style.top = `${Math.max(margin, top)}px`;
 }
 
-export function openFavoriteBox({ anchor, title, name, folder, folders, removable, onSave, onRemove }) {
+export function openFavoriteBox({ anchor, title, name, folder, folders, removable, dockPinned = null, onSave, onRemove }) {
   const box = document.getElementById('favorite-box');
   if (box.open) return;
 
@@ -53,6 +53,9 @@ export function openFavoriteBox({ anchor, title, name, folder, folders, removabl
     save.disabled = !nameInput.value.trim();
   });
 
+  // "Pin to the Dock" (notes/plans/phone-dock.md): only offered where the Dock can hold it; applied on Save.
+  const dockBox = dockPinned === null ? null : el('input', { type: 'checkbox', checked: Boolean(dockPinned) });
+
   const remove = removable ? el('button', {
     type: 'button',
     class: 'plain-button favorite-remove',
@@ -77,7 +80,7 @@ export function openFavoriteBox({ anchor, title, name, folder, folders, removabl
         const finalName = nameInput.value.trim();
         if (!finalName) return;
         box.close();
-        onSave(finalName, folderInput.value.trim());
+        onSave(finalName, folderInput.value.trim(), dockBox ? { dockPinned: dockBox.checked } : {});
       },
     },
   },
@@ -85,6 +88,7 @@ export function openFavoriteBox({ anchor, title, name, folder, folders, removabl
   el('label', {}, 'Name', nameInput),
   el('label', {}, 'Folder', folderInput),
   chips.length ? el('div', { class: 'folder-chips' }, ...chips) : null,
+  dockBox ? el('label', { class: 'favorite-dock' }, dockBox, el('span', { textContent: 'Pin to the Dock' })) : null,
   el('div', { class: 'dialog-actions' },
     remove,
     el('button', { type: 'button', class: 'plain-button', textContent: 'Cancel', on: { click: () => box.close() } }),
