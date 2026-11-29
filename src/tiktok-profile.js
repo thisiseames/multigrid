@@ -295,3 +295,20 @@ export function loadTikTokProfile(raw, { force = false, signal } = {}) {
   profileInflight.set(key, ask);
   return ask;
 }
+
+const captionCache = new Map();
+/** One video's caption and cover from its public page (TikTok Following fills cards that arrived without one). */
+export function loadTikTokVideoCaption(handle, id, { signal } = {}) {
+  const key = String(id);
+  if (!/^\d{15,25}$/.test(key)) return Promise.resolve(null);
+  if (!captionCache.has(key)) {
+    const name = String(handle || '').replace(/^@/, '');
+    captionCache.set(key, readerHtml(`https://www.tiktok.com/@${encodeURIComponent(name)}/video/${key}`, signal)
+      .then((html) => {
+        const video = readTikTokVideo(html);
+        return video?.id === key ? { title: video.title || '', cover: video.cover || '', views: video.views || '' } : null;
+      })
+      .catch(() => { captionCache.delete(key); return null; }));
+  }
+  return captionCache.get(key);
+}

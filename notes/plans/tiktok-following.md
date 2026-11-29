@@ -63,3 +63,12 @@ same vertical scroller the account feeds already use.
   Menu: .tiktok-feed-row under the search box, above the dock (left-aligned via CSS; .reels-add centred it).
   Test: scratchpad tkf.mjs (TikTok player answered with a blank page; strip Next is outside .tiktok-feed-tile).
 - Live: the laptop got an empty feed because the account list (feeds.json built-ins) wasn't loaded yet → the player awaits loadFeeds() before followingAccounts(); the menu row says "Newest from your accounts" until the count is known.
+- Follow-up (owner, Nov 29: Following cards sometimes have no caption): cards started from feeds.json's saved ids have
+  no captions; ESPN's saved ids weren't on its page at all (0 of 10), failed page reads left saved-only cards, and
+  placed cards were never replaced. Now: players.js fillCaptions (every 1.5 s, the card you're on + next two) →
+  tiktok-profile.js loadTikTokVideoCaption (the video's own page through the reader, cached; TikTok's oEmbed via the
+  reader has no title); failed accounts get one more read (force); saved ids an account's page doesn't list are
+  `stale` and dropped once they're further than the next card (the playing card and the next are never touched);
+  the scroller exposes position(). Checked: Next ×11 moves 1→12 one by one, 251→244 cards, every caption filled
+  except @axrockyy's, which has none on TikTok either. Owner also: removed "Newest from your N accounts"; a line
+  and room between Following and the favourites dock.

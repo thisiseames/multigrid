@@ -17,7 +17,7 @@ import { chooseAgain, findFile, reopen } from './local-files.js';
 import { buildEmbedUrl, isBlockedMixedContent, parseSource } from './sources.js';
 import { tiktokFeedCards } from './tiktok-feed.js';
 import { followingAccounts, followingOrder, growFollowing } from './tiktok-following.js';
-import { loadTikTokAccount, loadTikTokProfile, shortTikTokCount } from './tiktok-profile.js';
+import { loadTikTokAccount, loadTikTokProfile, loadTikTokVideoCaption, shortTikTokCount } from './tiktok-profile.js';
 import { loadYouTubeChannel } from './youtube-channel.js';
 import { zliveEmbed } from './zlive.js';
 import { listFavorites } from './storage.js';
@@ -915,6 +915,7 @@ function makeTikTokScroller({
     stripButtons: withStrip ? [back, counter, next] : undefined,
     setStatus,
     setCards,
+    position: () => index,
     info: () => {
       const card = cards[index];
       return {
@@ -2903,15 +2904,50 @@ function tiktokFollowingPlayer(source, options) {
   let stopped = false;
   let cards = [];
   const known = new Map(); // handle → { handle, starred, videos }
+  const jobIds = new Map(); // handle → the job's saved ids (no captions) used to start at once
+  const stale = new Set(); // saved ids the account's own page doesn't list (e.g. ESPN's): dropped once out of reach
+  const captions = new Map(); // id → { title, cover, views } looked up for cards that came without one
+  const asked = new Set();
 
+  // A card keeps the best it knows: its own caption/cover, the account page's, or a looked-up one.
+  const best = (card, fresh) => {
+    const found = captions.get(card.id);
+    return {
+      ...card,
+      ...(fresh || {}),
+      title: fresh?.title || card.title || found?.title || '',
+      cover: fresh?.cover || card.cover || found?.cover || '',
+      views: fresh?.views || card.views || found?.views || '',
+      url: card.url || `https://www.tiktok.com/@${card.handle}/video/${card.id}`,
+    };
+  };
   const redraw = () => {
     if (stopped) return;
     const next = followingOrder([...known.values()]);
-    // Cards already shown keep their place but pick up covers/titles that arrived since.
     const fresh = new Map(next.map((card) => [card.id, card]));
-    cards = growFollowing(cards.map((card) => fresh.get(card.id) || card), next).map((card) => ({ ...card, url: card.url || `https://www.tiktok.com/@${card.handle}/video/${card.id}` }));
+    // Never touch the card playing or the next one (autoplay goes there); further ahead, drop stale saved ids.
+    const at = base.position?.() ?? 0;
+    const kept = cards.filter((card, index) => index <= at + 1 || !stale.has(card.id));
+    cards = growFollowing(kept.map((card) => best(card, fresh.get(card.id))), next).map((card) => best(card, null));
     if (cards.length) base.setCards(cards);
   };
+
+  // The card you're on and the next two: any without a caption get one from the video's own page.
+  const fillCaptions = () => {
+    if (stopped || !cards.length) return;
+    const at = base.position?.() ?? 0;
+    for (const card of cards.slice(at, at + 3)) {
+      if (card.title || asked.has(card.id)) continue;
+      asked.add(card.id);
+      loadTikTokVideoCaption(card.handle, card.id).then((found) => {
+        if (stopped || !found || (!found.title && !found.cover)) return;
+        captions.set(card.id, found);
+        cards = cards.map((other) => (other.id === card.id ? best(other, null) : other));
+        base.setCards(cards);
+      });
+    }
+  };
+  let captionTimer = 0;
   let timer = 0;
   const soon = () => { if (!timer) timer = setTimeout(() => { timer = 0; redraw(); }, cards.length ? 1500 : 300); };
 
@@ -2924,23 +2960,33 @@ function tiktokFollowingPlayer(source, options) {
     // The job's saved lists for the built-in accounts start the feed at once (no covers yet).
     for (const account of accounts) {
       const ids = (data?.tiktok?.[String(account.handle).toLowerCase()]?.videos || []).filter((id) => /^\d{15,25}$/.test(String(id)));
-      if (ids.length) known.set(account.handle, { handle: account.handle, starred: account.starred, videos: ids.slice(0, 10).map((id) => ({ id: String(id) })) });
+      if (!ids.length) continue;
+      known.set(account.handle, { handle: account.handle, starred: account.starred, videos: ids.slice(0, 10).map((id) => ({ id: String(id) })) });
+      jobIds.set(account.handle, ids.slice(0, 10).map(String));
     }
     if (known.size) redraw();
-    let next = 0;
-    const worker = async () => {
-      while (!stopped && next < accounts.length) {
-        const account = accounts[next++];
-        const answer = await loadTikTokAccount(account.handle).catch(() => null);
-        if (stopped) return;
-        if (!answer?.videos?.length) continue;
-        const handle = answer.user?.handle || account.handle;
-        known.delete(account.handle);
-        known.set(handle, { handle, starred: account.starred, videos: answer.videos });
-        soon();
-      }
+    const failed = [];
+    const readAll = async (list, workers) => {
+      let next = 0;
+      const worker = async () => {
+        while (!stopped && next < list.length) {
+          const account = list[next++];
+          const answer = await loadTikTokAccount(account.handle, { force: list === failed }).catch(() => null);
+          if (stopped) return;
+          if (!answer?.videos?.length) { if (list !== failed) failed.push(account); continue; }
+          const handle = answer.user?.handle || account.handle;
+          const listed = new Set(answer.videos.map((video) => String(video.id)));
+          for (const id of jobIds.get(account.handle) || []) if (!listed.has(id)) stale.add(id);
+          known.delete(account.handle);
+          known.set(handle, { handle, starred: account.starred, videos: answer.videos });
+          soon();
+        }
+      };
+      await Promise.all(Array.from({ length: workers }, worker));
     };
-    await Promise.all([worker(), worker(), worker()]);
+    await readAll(accounts, 3);
+    // Accounts whose page didn't answer get one more try.
+    if (!stopped && failed.length) await readAll(failed, 2);
     if (stopped) return;
     clearTimeout(timer);
     timer = 0;
@@ -2965,6 +3011,7 @@ function tiktokFollowingPlayer(source, options) {
       started = true;
       base.start();
       load();
+      captionTimer = setInterval(fillCaptions, 1500);
     },
     setPaused(next) { base.setPaused(next); },
     setMuted(next) { base.setMuted(next); },
@@ -2973,6 +3020,7 @@ function tiktokFollowingPlayer(source, options) {
     destroy() {
       stopped = true;
       clearTimeout(timer);
+      clearInterval(captionTimer);
       base.destroy();
     },
   };
