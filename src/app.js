@@ -9292,7 +9292,7 @@ function onStageRow(item) {
 
 /* Music videos (notes/plans/music-videos.md): an artist's official videos from one YouTube search plus their channel's
    newest uploads, kept a day (multigrid.musicvideos.v1). Tap plays in the Music player; Play all plays them in a row. */
-const MV_KEY = 'multigrid.musicvideos.v1';
+const MV_KEY = 'multigrid.musicvideos.v2';
 const mvLoading = new Map();
 const mvStore = () => { try { return JSON.parse(localStorage.getItem(MV_KEY) || '{}') || {}; } catch { return {}; } };
 const mvChannelId = (group) => String(group?.channel?.input || '').match(/\/channel\/(UC[\w-]{22})/)?.[1] || '';
@@ -9313,7 +9313,8 @@ function mvLoad(group) {
     const search = readYouTubeSearch(page);
     if (!search && !channel) return null; // nothing came back: ask again next time
     const videos = musicVideos({ uploads: channel?.videos ?? [], search: search ?? [] }, name, channelId)
-      .map(({ id, title, cover, published }) => ({ id, title: videoSongTitle(title, name), cover: cover || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, published }));
+      // YouTube's plain 16:9 picture: the search page's own links are signed and can stop working.
+      .map(({ id, title, published }) => ({ id, title: videoSongTitle(title, name), cover: `https://i.ytimg.com/vi/${id}/mqdefault.jpg`, published }));
     const store = mvStore();
     store[key] = { at: Date.now(), videos };
     try { localStorage.setItem(MV_KEY, JSON.stringify(store)); } catch { /* kept for this visit */ }
@@ -9373,6 +9374,58 @@ function mvPlay(group, videos, index) {
   const first = tracks[index] || tracks[0];
   if (!first) return;
   beginMusic(group, { input: first.url, name: 'Music videos', poster: first.cover, videos: true }, tracks, index);
+}
+
+/** New music videos: each of your artists' official videos from the last 30 days, newest first. Looked up once a day
+   (one artist at a time, in the background); the row and the Music tab use what's kept. */
+const MV_DAY_KEY = 'multigrid.musicvideos.day';
+let mvChecking = false;
+function newMusicVideos() {
+  const out = [];
+  for (const group of musicLibrary()) {
+    const recent = recentVideos(mvCached(group) || mvStore()[onScreenKey(group.channel.name)]?.videos || []);
+    recent.forEach((video) => out.push({ video, group, list: recent }));
+  }
+  return out.sort((a, b) => videoAge(a.video.published) - videoAge(b.video.published));
+}
+async function checkNewVideos() {
+  const today = nrToday();
+  if (mvChecking) return;
+  try { if (localStorage.getItem(MV_DAY_KEY) === today) return; } catch { /* ask */ }
+  mvChecking = true;
+  try {
+    for (const group of musicLibrary()) {
+      if (!mvCached(group)) await mvLoad(group).catch(() => null);
+    }
+    try { localStorage.setItem(MV_DAY_KEY, today); } catch { /* ask again */ }
+  } finally { mvChecking = false; }
+  if (homeOpen) drawHome();
+  if (!$('music-menu').hidden && musicMenuView.mode === 'root') buildMusicMenu();
+}
+function newVideoCards() {
+  checkNewVideos();
+  return newMusicVideos().map(({ video, group, list }) => ({
+    key: `mv:${video.id}`, label: 'New music videos', title: video.title,
+    meta: `${capsToTitle(group.channel.name)} · ${video.published}`, cardMeta: `${capsToTitle(group.channel.name)} · ${video.published}`,
+    backdrop: video.cover,
+    art: () => el('span', { class: 'title-card mv-home-card' }, el('img', { src: video.cover, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' }), el('span', { class: 'title-card-kind', textContent: 'Video' }), el('span', { class: 'title-card-name', textContent: video.title })),
+    playLabel: 'Play',
+    play: () => mvPlay(group, list, list.indexOf(video)),
+  }));
+}
+/** The Music → New releases tab's strip of them. */
+function newVideosStrip() {
+  const items = newMusicVideos();
+  if (!items.length) return null;
+  return el('section', { class: 'music-artist-section mv-section' },
+    el('div', { class: 'mv-head' }, el('h3', { textContent: 'New music videos' })),
+    el('ul', { class: 'mv-list' }, ...items.map(({ video, group, list }) => el('li', {}, el('button', {
+      type: 'button', class: 'mv-card', title: `Play ${video.title}`,
+      on: { click: () => mvPlay(group, list, list.indexOf(video)) },
+    },
+    el('span', { class: 'mv-thumb' }, el('img', { src: video.cover, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.remove(); } } })),
+    el('b', { textContent: video.title }),
+    el('small', { textContent: `${capsToTitle(group.channel.name)} · ${video.published}` }))))));
 }
 
 function musicVideosSection(group) {
@@ -10194,13 +10247,14 @@ function buildMusicMenu() {
     checkNewReleases();
     // Two tabs (owner, Nov 29): the artists, and New from your artists, so the new list doesn't push the
     // artists down. The New tab shows only when there is something.
-    const hasNew = Boolean(nr.items?.length);
+    checkNewVideos();
+    const hasNew = Boolean(nr.items?.length) || newMusicVideos().length > 0;
     if (!hasNew && musicRootTab === 'new') musicRootTab = 'artists';
     checkForYou();
     const tab = (key, label) => el('button', { type: 'button', role: 'tab', class: `matches-tab${musicRootTab === key ? ' is-on' : ''}`, aria: { selected: String(musicRootTab === key) }, textContent: label, on: { click: () => { musicRootTab = key; buildMusicMenu(); } } });
-    const tabs = el('div', { class: 'addp-pills music-tabs', role: 'tablist' }, tab('artists', 'Artists'), hasNew ? tab('new', `New releases · ${nr.items.length}`) : null, tab('foryou', 'For you'));
+    const tabs = el('div', { class: 'addp-pills music-tabs', role: 'tablist' }, tab('artists', 'Artists'), hasNew ? tab('new', `New releases · ${(nr.items?.length || 0) + newMusicVideos().length}`) : null, tab('foryou', 'For you'));
     body = !groups.length ? null
-      : musicRootTab === 'new' ? el('div', {}, tabs, newReleasesShelf())
+      : musicRootTab === 'new' ? el('div', {}, tabs, newVideosStrip(), newReleasesShelf())
       : musicRootTab === 'foryou' ? el('div', {}, tabs, forYouShelf())
       : el('div', {}, tabs, el('section', { class: 'music-artist-section' },
         null,
@@ -11505,7 +11559,7 @@ async function drawHome() {
   matchdayRow?.classList.add('is-matchday');
   md.drawnData = Boolean(md.data);
   // The owner's order and choice of rows (Edit home); Matchday leads until its post-match hold ends.
-  const rowItems = { continue: cont, newmusic: newReleaseCards(), recent: recentGridItems(), teams, fresh, onnow: onNow, ten: tenTop, netflix: netflixTop, trending: trendingTop, trailers: trailerTop, ...pickRows };
+  const rowItems = { continue: cont, newmusic: newReleaseCards(), newvideos: newVideoCards(), recent: recentGridItems(), teams, fresh, onnow: onNow, ten: tenTop, netflix: netflixTop, trending: trendingTop, trailers: trailerTop, ...pickRows };
   const visibleRows = layout.rows.filter((row) => row.on);
   let previewRows = preview?.rows;
   if (preview?.id === 'morning' && weekend) previewRows = ['teams', 'fresh', 'continue', 'onnow', 'ten', 'netflix', 'trending', 'recent'];

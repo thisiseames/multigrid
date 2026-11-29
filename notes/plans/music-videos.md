@@ -48,7 +48,7 @@ artists.
 - [x] 1. src/music-videos.js: official filter, merge, recent + tests.
 - [x] 2. Artist page shelf + Play all + tap plays in the dock (laptop + phone).
 - [x] 3. Watch big (tile / full screen) and Back.
-- [ ] 4. New music videos row (Home + Music → New releases).
+- [x] 4. New music videos row (Home + Music → New releases).
 - [ ] 5. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
@@ -70,3 +70,8 @@ artists.
   the saved queue at the tile's second. Gotchas: musicAlbumFromState must carry `videos` or Next loses Watch big;
   on the phone Watch big keeps the player (paused, hidden, no state — the ready-made state) so Back reuses it inside
   the tap (a new player would be refused sound by the iPhone).
+- Step 4: homelayout.js row `newvideos` ("New music videos") right after `newmusic` (also in every daypart order;
+  homelayout tests updated). app.js newMusicVideos / checkNewVideos (once a day, one artist at a time,
+  multigrid.musicvideos.day) / newVideoCards (Home) / newVideosStrip (top of Music → New releases; the tab now
+  shows when there are new videos too and counts them). Pictures: YouTube's plain mqdefault.jpg — the search page's
+  thumbnails are signed links that can stop working (store key bumped to multigrid.musicvideos.v2). Test: mv2.mjs.
