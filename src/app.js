@@ -4142,8 +4142,6 @@ async function xrayShow(tile, name, source) {
   } else if (story) {
     parts.push(xrSection('The story', el('p', { class: 'xr-text', textContent: story })));
   }
-  // Trivia: the series' Wikipedia page from its IMDb id (TVmaze → Wikidata).
-  if (show?.imdb && !listing) parts.push(triviaSection('', show.imdb));
   // Extras: trailers, promos and interviews. A dedicated recap card replaces the Recap row.
   if (show) {
     const extras = extrasSection(tile, extrasClips ?? [], null, { skipRecap: Boolean(recap?.clip) });
@@ -4154,6 +4152,8 @@ async function xrayShow(tile, name, source) {
       castList(show.cast.map((role) => ({ name: role.name, photo: role.photo, character: role.character }))),
       show.castCount > show.cast.length && show.url ? el('a', { class: 'xr-more', href: `${show.url}/cast`, target: '_blank', rel: 'noopener noreferrer', textContent: 'Full cast on TVmaze' }) : null));
   }
+  // Trivia goes after Cast (owner, Nov 29): the series' Wikipedia page from its IMDb id (TVmaze → Wikidata).
+  if (show?.imdb && !listing) parts.push(triviaSection('', show.imdb));
   if (show && !listing) {
     parts.push(xrSection('Next episode', el('p', { class: 'xr-text', textContent: show.next ? `S${show.next.season} E${show.next.number} · ${show.next.name}${show.next.airdate ? ` · ${new Date(`${show.next.airdate}T12:00`).toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' })}` : ''}` : 'No next episode announced.' })));
   }
@@ -4765,7 +4765,6 @@ async function xrayFilm(tile, name, ref, listing) {
     parts.push(xrSection('The story', el('p', { class: 'xr-text', textContent: story.trim() }),
       film.wiki ? el('a', { class: 'xr-more', href: `https://en.wikipedia.org/wiki/${film.wiki}`, target: '_blank', rel: 'noopener noreferrer', textContent: 'More on Wikipedia' }) : null));
   }
-  if (film.wiki) parts.push(triviaSection(film.wiki));
   // Extras: the trailer and the job's clips at once; behind the scenes and interviews for any film join
   // when one YouTube search (via r.jina.ai) answers, so X-Ray never waits for it.
   const trailer = film.trailer ? { id: film.trailer, title: `${film.name}: official trailer`, note: 'Trailer · YouTube' } : null;
@@ -4781,6 +4780,8 @@ async function xrayFilm(tile, name, ref, listing) {
   // Music in this film fills in on its own, like Music in this episode.
   parts.push(songsSection('Music in this film', songsForFilm(film.name, film.year)));
   if (cast?.length) parts.push(xrSection('Cast', castList(cast.slice(0, 12))));
+  // Trivia goes after Cast (owner, Nov 29).
+  if (film.wiki) parts.push(triviaSection(film.wiki));
   // More like this goes last, as for series.
   // Wikidata doesn't keep billing order; the film's Wikipedia summary names its lead ("… leads an ensemble cast").
   const story = summary?.text || '';

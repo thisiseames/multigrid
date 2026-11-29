@@ -16,7 +16,7 @@ local pub in Brighton."
   it to the English Wikipedia page. One extra Wikidata request per series, cached.
 
 ## My defaults (each: change it?)
-1. **Where:** right after The story, in film X-Ray and series X-Ray (laptop column and phone sheet). Also for
+1. **Where:** right after Cast (owner, Nov 29: "it shouldn't go above cast"; was after The story), in film X-Ray and series X-Ray (laptop column and phone sheet). Also for
    trailers on YouTube tiles, since those open the same X-Ray.
 2. **Sections read:** Production and its parts: Development, Writing, Casting, Filming / Principal photography,
    Design, Visual effects, Music, Post-production (not Plot, Release, Reception, Box office).
