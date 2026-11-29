@@ -1,4 +1,4 @@
-# Pick One — plan (waiting for go)
+# Pick One — plan (owner said go Nov 29; building)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Owner's devices: MacBook (Chrome) + iPhone.
@@ -60,10 +60,18 @@ pairwise choices take less effort and are more reliable than star ratings for a 
   shows; no periwinkle.
 
 ## Steps (tick + commit + push each)
-- [ ] 1. Classics in the catalog job (1990s, 2000s, 2010s; films and series; nothing before 1990) + tests; run it.
+- [x] 1. Classics in the catalog job (1990s, 2000s, 2010s; films and series; nothing before 1990) + tests; run it.
 - [ ] 2. src/pick-one.js: pool, pairs, Elo, picks, taste (with all favourites) + tests.
 - [ ] 3. The Pick One sheet (laptop + phone), Home card and the Ten's button; Play/Add.
 - [ ] 4. Sync the taste (Pick One choices, Seen it); the Ten uses the fuller, synced taste.
 - [ ] 5. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
+- Classics (step 1): tools/catalog-rows.mjs CLASSIC_QUERIES (1990s/2000s/2010s × films/series: JustWatch filter
+  releaseYear {min,max} + objectTypes) and CLASSICS_FROM = 1990; build-catalog.mjs writes them as catalog.json
+  `classics` (titles already in `titles` left out), so The Multigrid Ten (reads `titles`) is unchanged. A local run:
+  495 classics (285 films, 210 series), earliest 1990. "Popular" is popular in Canada now within each decade
+  (Home Alone tops the 1990s in late November).
+- "Cap it at 1990" applies to the whole Pick One pool: list/similar titles before 1990 are left out too (owner said
+  go without answering; this follows his cap).
+- catalog.json is job-owned: after a local run, `git checkout -- catalog.json`.

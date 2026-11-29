@@ -47,3 +47,11 @@ test('the same title from several genres is one entry with all its genres', () =
   assert.deepEqual(merged[0].genres, ['Drama', 'Crime', 'Thriller']);
   assert.equal(merged[0].imdbVotes, 90000);
 });
+
+test('Pick One classics: 1990s, 2000s and 2010s films and series, nothing before 1990', async () => {
+  const { CLASSIC_QUERIES, CLASSICS_FROM } = await import('../tools/catalog-rows.mjs');
+  assert.equal(CLASSICS_FROM, 1990);
+  assert.deepEqual(CLASSIC_QUERIES.map((query) => query.name), ['1990s films', '1990s series', '2000s films', '2000s series', '2010s films', '2010s series']);
+  assert.match(CLASSIC_QUERIES[0].filter, /releaseYear: \{ min: 1990, max: 1999 \}, objectTypes: \[MOVIE\]/);
+  assert.ok(CLASSIC_QUERIES.every((query) => !/min: 19[0-8]/.test(query.filter)));
+});

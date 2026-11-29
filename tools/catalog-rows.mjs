@@ -21,6 +21,16 @@ export const GENRE_QUERIES = [
   { code: 'scf', name: 'Sci-Fi' },
 ];
 
+/**
+ * Pick One's classics (notes/plans/pick-one.md): popular films and series by decade, 1990–2019 only
+ * (owner: "cap it at 1990"). JustWatch filters: release year and kind.
+ */
+export const CLASSIC_QUERIES = [1990, 2000, 2010].flatMap((from) => ['MOVIE', 'SHOW'].map((type) => ({
+  name: `${from}s ${type === 'MOVIE' ? 'films' : 'series'}`,
+  filter: `releaseYear: { min: ${from}, max: ${from + 9} }, objectTypes: [${type}]`,
+})));
+export const CLASSICS_FROM = 1990;
+
 const plain = (text) => String(text || '')
   .replace(/<[^>]+>/g, ' ')
   .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&nbsp;/g, ' ')
@@ -63,6 +73,7 @@ export function catalogTitles(answer) {
 }
 
 const keyOf = (entry) => `${titleKey(entry.title)}|${entry.year || ''}`;
+export const titleKeyOf = keyOf;
 
 /** The same title from several genres is one entry, with all its genres and its best scores. */
 export function mergeCatalog(entries) {

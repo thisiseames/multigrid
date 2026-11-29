@@ -4,7 +4,7 @@
 // Run daily by .github/workflows/catalog.yml.   node tools/build-catalog.mjs
 
 import { writeFileSync } from 'node:fs';
-import { catalogTitles, GENRE_QUERIES, mergeCatalog } from './catalog-rows.mjs';
+import { CLASSIC_QUERIES, CLASSICS_FROM, catalogTitles, GENRE_QUERIES, mergeCatalog, titleKeyOf } from './catalog-rows.mjs';
 
 const FILE = new URL('../catalog.json', import.meta.url);
 const JUSTWATCH = 'https://apis.justwatch.com/graphql';
@@ -63,5 +63,16 @@ if (answered < 4 || titles.length < 200) {
   process.exit(0);
 }
 
-writeFileSync(FILE, JSON.stringify({ updated: Math.floor(Date.now() / 1000), titles }));
-console.log(`${titles.length} titles from ${answered} answers written to catalog.json`);
+// Pick One's classics (1990–2019), kept apart so The Multigrid Ten's "what's good now" pool is unchanged.
+const older = [];
+for (const query of CLASSIC_QUERIES) {
+  const found = catalogTitles(await ask(query.filter)).filter((entry) => entry.year >= CLASSICS_FROM);
+  console.log(`classics, ${query.name}: ${found.length}`);
+  older.push(...found);
+  await pause(400);
+}
+const current = new Set(titles.map(titleKeyOf));
+const classics = mergeCatalog(older).filter((entry) => !current.has(titleKeyOf(entry)));
+
+writeFileSync(FILE, JSON.stringify({ updated: Math.floor(Date.now() / 1000), titles, classics }));
+console.log(`${titles.length} titles from ${answered} answers and ${classics.length} classics written to catalog.json`);
