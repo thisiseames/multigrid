@@ -1394,6 +1394,8 @@ body.is-phone .gdetail-actions .match-watch { height: 44px; padding: 0 18px; fon
 }
 
 /* ---------- TikTok feeds ---------- */
+.tiktok-scroll { position: relative; width: 100%; height: 100%; min-height: 0; overflow: hidden; background: #000; }
+.shorts-card-error { position: absolute; left: 12px; right: 12px; top: 50%; z-index: 1; margin: 0; transform: translateY(-50%); padding: 10px 12px; border-radius: 9px; background: rgba(0, 0, 0, .78); color: #fff; font-size: 12px; line-height: 1.4; text-align: center; pointer-events: none; }
 /* A feed is vertical video, so it keeps a phone's 9:16 shape and takes the tile's full
    height. In a wide tile it sits centred on black instead of shrinking to a stamp. */
 .tile-body iframe.frame-feed {
@@ -1690,6 +1692,7 @@ body.is-phone .bsky-hide-menu button { min-height: 44px; font-size: 13.5px; }
 .feed-count { align-self: center; min-width: 30px; padding: 0 2px; font-size: 11px; text-align: center; color: var(--text-2); font-variant-numeric: tabular-nums; }
 .feed-note { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; margin: 0; padding: 0 14px; background: #000; color: var(--text-2); font: 13px system-ui, sans-serif; text-align: center; }
 .grid.stacked .tile-body:has(.frame-feed) { aspect-ratio: 9 / 16; max-height: 78vh; }
+.grid.stacked .tile-body:has(.tiktok-feed-tile) { aspect-ratio: 9 / 16; max-height: 78vh; }
 /* In a phone layout the feed tile itself is a real 9:16 column: full height, with
    the rest of the grid taking the remaining width. */
 .grid.has-phone .tile.is-phone { height: 100%; aspect-ratio: 9 / 16; justify-self: end; }

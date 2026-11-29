@@ -15,7 +15,8 @@ import { isPetVideo, loadBlueskyVideos } from './bluesky.js';
 import { mergeShortsAfter, readShortsSettings, roundRobinShorts, selectedShortsChannels, uniqueYouTubeChannels } from './shorts.js';
 import { chooseAgain, findFile, reopen } from './local-files.js';
 import { buildEmbedUrl, isBlockedMixedContent, parseSource } from './sources.js';
-import { loadTikTokProfile, shortTikTokCount } from './tiktok-profile.js';
+import { tiktokFeedCards } from './tiktok-feed.js';
+import { loadTikTokAccount, loadTikTokProfile, shortTikTokCount } from './tiktok-profile.js';
 import { loadYouTubeChannel } from './youtube-channel.js';
 import { zliveEmbed } from './zlive.js';
 import { listFavorites } from './storage.js';
@@ -584,15 +585,363 @@ const TIKTOK_ERRORS = {
   3001: "This TikTok video couldn't play.",
 };
 
+/* One vertical TikTok video list: a scroll-snap stack of covers with one live TikTok player.
+   Used by the account feed and by a profile video opened over the profile. */
+function makeTikTokScroller({
+  cards: initialCards = [], startIndex = 0, handle = '', avatar: initialAvatar = '',
+  muted = true, volume = 100, env, wrap = false, withStrip = false, tile = false,
+  status = 'Loading videos…', onCapability, onPlayState,
+} = {}) {
+  const handleText = String(handle || '').replace(/^@/, '');
+  let cards = Array.isArray(initialCards) ? [...initialCards] : [];
+  let index = Math.max(0, Math.min(cards.length - 1, Number(startIndex) || 0));
+  let avatarUrl = String(initialAvatar || '');
+  let current = null;
+  let currentId = '';
+  let wantedMuted = Boolean(muted);
+  let level = Number(volume) || 100;
+  let paused = false;
+  let started = false;
+  let stopped = false;
+  let scrollTimer = 0;
+  let lastHeight = 0;
+
+  const avatar = el('img', { class: 'shorts-avatar', alt: '', referrerPolicy: 'no-referrer' });
+  avatar.addEventListener('error', () => { avatar.hidden = true; });
+  const name = el('b', { class: 'shorts-name', textContent: handleText ? `@${handleText}` : 'TikTok' });
+  const title = el('p', { class: 'shorts-title', textContent: '' });
+  const views = el('small', { class: 'shorts-views', textContent: '' });
+  const overlay = el('div', { class: 'shorts-overlay' },
+    el('div', { class: 'shorts-caption' },
+      el('div', { class: 'shorts-who' }, avatar, name),
+      title, views));
+  const statusKicker = el('span', { class: 'live-status-kicker', textContent: 'TIKTOK' });
+  const statusTitle = el('b', { class: 'live-status-title', textContent: 'TikTok' });
+  const statusText = el('p', { class: 'live-status-text', textContent: status });
+  const statusBox = el('div', { class: 'live-status shorts-status' }, statusKicker, statusTitle, statusText);
+  const counter = el('span', { class: 'feed-count', textContent: '' });
+  const back = iconButton('back', 'Previous video', () => go(-1));
+  const next = iconButton('next', 'Next video', () => go(1));
+  const scroll = el('div', { class: 'shorts-scroll' });
+  const track = el('div', { class: 'shorts-track' });
+  scroll.append(track);
+  const stage = el('div', { class: 'shorts-stage' }, scroll, overlay);
+  const box = el('div', { class: `tiktok-scroll${tile ? ' tiktok-feed-tile' : ''}` }, stage, statusBox);
+  const cardsEls = new Map();
+  overlay.hidden = true;
+
+  const setStatus = (heading, message) => {
+    statusBox.hidden = false;
+    overlay.hidden = true;
+    statusTitle.textContent = heading || 'TikTok';
+    statusText.textContent = message || '';
+  };
+
+  const applyAvatar = () => {
+    avatar.hidden = !avatarUrl;
+    if (avatarUrl && avatar.src !== avatarUrl) avatar.src = avatarUrl;
+  };
+
+  const fill = (card) => {
+    applyAvatar();
+    title.textContent = card?.title || '';
+    views.textContent = [
+      card?.views || '',
+      card?.likes ? `${shortTikTokCount(card.likes)} likes` : '',
+      card?.comments ? `${shortTikTokCount(card.comments)} comments` : '',
+    ].filter(Boolean).join(' · ');
+    counter.textContent = cards.length ? `${index + 1}/${cards.length}` : '';
+    overlay.hidden = !card;
+  };
+
+  const cleanup = () => {
+    if (!current) return;
+    const player = current;
+    current = null;
+    if (player.el?.isConnected) player.el.remove();
+    player.destroy();
+  };
+
+  const positionCards = () => {
+    const height = scroll.clientHeight;
+    if (!height) return;
+    lastHeight = height;
+    track.style.height = `${Math.max(cards.length, 1) * height}px`;
+    for (const [at, node] of cardsEls) {
+      node.style.height = `${height}px`;
+      node.style.top = `${at * height}px`;
+    }
+  };
+
+  const cardFor = (at) => {
+    const node = el('div', { class: 'shorts-card' });
+    node.dataset.index = String(at);
+    const item = cards[at];
+    if (item?.cover) {
+      const cover = el('img', {
+        class: 'shorts-cover', src: item.cover, alt: '', loading: 'lazy', draggable: false,
+        referrerPolicy: 'no-referrer',
+      });
+      cover.addEventListener('error', () => cover.remove(), { once: true });
+      node.append(cover);
+    }
+    cardsEls.set(at, node);
+    track.append(node);
+    return node;
+  };
+
+  const renderWindow = (center = index) => {
+    if (!cards.length) {
+      for (const node of cardsEls.values()) node.remove();
+      cardsEls.clear();
+      positionCards();
+      return;
+    }
+    const start = Math.max(0, center - 3);
+    const end = Math.min(cards.length - 1, center + 4);
+    for (const [at, node] of [...cardsEls]) {
+      if (at < start || at > end) {
+        node.remove();
+        cardsEls.delete(at);
+      }
+    }
+    for (let at = start; at <= end; at += 1) {
+      if (!cardsEls.has(at)) cardFor(at);
+    }
+    positionCards();
+  };
+
+  const showCardError = (message) => {
+    const node = cardsEls.get(index);
+    if (!node || node.querySelector('.shorts-card-error')) return;
+    node.append(el('p', {
+      class: 'shorts-card-error',
+      textContent: message || 'This video did not play. Scroll for the next.',
+    }));
+  };
+
+  const mount = (at) => {
+    if (stopped || !cards.length) return;
+    const target = Math.max(0, Math.min(cards.length - 1, at));
+    const card = cards[target];
+    if (!card?.id) return;
+    if (current && currentId === card.id) {
+      index = target;
+      fill(card);
+      const node = cardsEls.get(target);
+      if (node && current.el.parentElement !== node) node.append(current.el);
+      if (!paused) current.setPaused?.(false);
+      return;
+    }
+    index = target;
+    currentId = card.id;
+    paused = false;
+    cleanup();
+    fill(card);
+    renderWindow(target);
+    const node = cardsEls.get(target);
+    if (!node) return;
+    node.querySelector('.shorts-card-error')?.remove();
+    current = tiktokPlayer({ kind: 'tiktok', tiktok: { id: card.id } }, {
+      muted: wantedMuted,
+      volume: level,
+      autoplay: true,
+      loop: false,
+      env,
+      onError: (message) => {
+        showCardError(message);
+        setTimeout(() => { if (!stopped && currentId === card.id) go(1); }, 1200);
+      },
+      onCapability: () => onCapability?.(),
+      onPlayState: (nextPaused) => { paused = Boolean(nextPaused); onPlayState?.(nextPaused); },
+      onEnded: () => { if (!stopped && currentId === card.id) go(1); },
+    });
+    node.append(current.el);
+    current.start();
+    statusBox.hidden = true;
+  };
+
+  const show = (at) => {
+    if (!started || stopped || !cards.length) return;
+    const target = Math.max(0, Math.min(cards.length - 1, at));
+    mount(target);
+    const height = scroll.clientHeight;
+    if (height) scroll.scrollTop = target * height;
+  };
+
+  const scrollToIndex = (at, smooth = true) => {
+    const height = scroll.clientHeight;
+    if (!height) return;
+    scroll.scrollTo({ top: at * height, behavior: smooth ? 'smooth' : 'auto' });
+  };
+
+  const go = (delta) => {
+    if (!cards.length) return;
+    const from = index;
+    let target = from + delta;
+    let wrapped = false;
+    if (target < 0) {
+      if (!wrap) return;
+      target = cards.length - 1;
+      wrapped = true;
+    }
+    if (target >= cards.length) {
+      if (!wrap) return;
+      target = 0;
+      wrapped = true;
+    }
+    if (target === from) return;
+    mount(target);
+    scrollToIndex(target, !wrapped);
+  };
+
+  const onScroll = () => {
+    if (stopped || !cards.length) return;
+    const height = scroll.clientHeight;
+    if (!height) return;
+    const at = Math.min(cards.length - 1, Math.max(0, Math.round(scroll.scrollTop / height)));
+    if (at === index) return;
+    index = at;
+    fill(cards[at]);
+    current?.setPaused?.(true);
+    renderWindow(at);
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => {
+      scrollTimer = 0;
+      if (!stopped) mount(at);
+    }, 140);
+  };
+
+  const setCards = (nextCards, { avatar: nextAvatar = '' } = {}) => {
+    cards = (Array.isArray(nextCards) ? nextCards : []).filter((card) => card?.id);
+    if (nextAvatar) avatarUrl = String(nextAvatar);
+    if (!cards.length) {
+      cleanup();
+      currentId = '';
+      index = 0;
+      for (const node of cardsEls.values()) node.remove();
+      cardsEls.clear();
+      positionCards();
+      overlay.hidden = true;
+      counter.textContent = '';
+      setStatus('TikTok', 'No videos right now.');
+      return;
+    }
+    const previous = currentId;
+    const found = previous ? cards.findIndex((card) => card.id === previous) : -1;
+    if (current && found === index) {
+      fill(cards[index]);
+      const active = cardsEls.get(index);
+      if (active && cards[index].cover && !active.querySelector('.shorts-cover')) {
+        const cover = el('img', {
+          class: 'shorts-cover', src: cards[index].cover, alt: '', loading: 'lazy', draggable: false,
+          referrerPolicy: 'no-referrer',
+        });
+        cover.addEventListener('error', () => cover.remove(), { once: true });
+        active.prepend(cover);
+      }
+      for (const [at, node] of [...cardsEls]) {
+        if (at !== index) {
+          node.remove();
+          cardsEls.delete(at);
+        }
+      }
+      renderWindow(index);
+      const height = scroll.clientHeight;
+      if (height) scroll.scrollTop = index * height;
+      statusBox.hidden = true;
+      return;
+    }
+    if (current) cleanup();
+    currentId = '';
+    index = found >= 0 ? found : Math.max(0, Math.min(cards.length - 1, Number(startIndex) || 0));
+    for (const node of cardsEls.values()) node.remove();
+    cardsEls.clear();
+    renderWindow(index);
+    fill(cards[index]);
+    if (started) show(index);
+  };
+
+  const resize = typeof ResizeObserver === 'function' ? new ResizeObserver(() => {
+    const height = scroll.clientHeight;
+    if (!height || height === lastHeight) return;
+    lastHeight = height;
+    positionCards();
+    if (cards.length) scroll.scrollTop = index * height;
+  }) : null;
+  resize?.observe(scroll);
+
+  let tap = null;
+  scroll.addEventListener('pointerdown', (event) => {
+    tap = { x: event.clientX, y: event.clientY, at: Date.now() };
+  });
+  scroll.addEventListener('pointerup', (event) => {
+    if (!tap || stopped) return;
+    const moved = Math.hypot(event.clientX - tap.x, event.clientY - tap.y);
+    const quick = Date.now() - tap.at < 500;
+    tap = null;
+    if (moved > 10 || !quick || !current) return;
+    paused = !paused;
+    current.setPaused?.(paused);
+  });
+  scroll.addEventListener('scroll', onScroll, { passive: true });
+
+  return {
+    el: box,
+    get canMute() { return Boolean(current?.canMute); },
+    get canVolume() { return Boolean(current?.canVolume); },
+    get canPause() { return Boolean(current?.canPause); },
+    get canSeek() { return Boolean(current?.canSeek); },
+    stripButtons: withStrip ? [back, counter, next] : undefined,
+    setStatus,
+    setCards,
+    info: () => {
+      const card = cards[index];
+      return {
+        live: false,
+        title: card?.title || (handleText ? `@${handleText}` : 'TikTok'),
+        author: handleText ? `TikTok · @${handleText}` : 'TikTok',
+        at: current?.info?.()?.at || 0,
+        length: current?.info?.()?.length || 0,
+      };
+    },
+    start() {
+      if (started || stopped) return;
+      started = true;
+      if (cards.length) show(index);
+    },
+    setPaused(next) {
+      paused = Boolean(next);
+      current?.setPaused?.(paused);
+    },
+    setMuted(next) {
+      wantedMuted = Boolean(next);
+      current?.setMuted?.(wantedMuted);
+    },
+    setVolume(next) {
+      level = Number(next) || 0;
+      current?.setVolume?.(level);
+    },
+    seekBy(seconds) {
+      current?.seekBy?.(seconds);
+    },
+    destroy() {
+      stopped = true;
+      clearTimeout(scrollTimer);
+      resize?.disconnect();
+      cleanup();
+      cardsEls.clear();
+    },
+  };
+}
+
 /* A TikTok account plays as a feed: its latest videos, one after another, in TikTok's own
    player. Built-in lists come from feeds.json, which the GitHub job refreshes every 3 hours.
    An account that isn't in that list is looked up once in this browser and kept for six
    hours, so any public account can be added without changing the site. */
 const FEEDS_TTL = 15 * 60 * 1000;
-const ACCOUNT_TTL = 6 * 60 * 60 * 1000;
 const ACCOUNT_KEY = 'multigrid.tiktok.accounts';
 const FOLLOWING_KEY = 'multigrid.tiktok.following';
-const FEED_READER = 'https://r.jina.ai/';
 let feeds = null;
 let feedsAt = 0;
 
@@ -680,34 +1029,6 @@ export function tiktokAccounts() {
   return [...list.values()].sort((a, b) => a.name.localeCompare(b.name));
 }
 
-/** The second a TikTok video was posted sits in the top 32 bits of its number. */
-function postedAt(id) {
-  try { return Number(BigInt(id) >> 32n); } catch { return 0; }
-}
-
-function newestVideos(ids) {
-  const now = Math.floor(Date.now() / 1000);
-  return [...new Set(ids)]
-    .map((id) => ({ id, at: postedAt(id) }))
-    .filter(({ at }) => at > now - 30 * 86400 && at <= now + 3600)
-    .sort((a, b) => b.at - a.at)
-    .slice(0, 20)
-    .map(({ id }) => id);
-}
-
-async function lookupAccount(name) {
-  const response = await fetch(`${FEED_READER}https://www.tiktok.com/embed/@${encodeURIComponent(name)}?lang=en-US`, {
-    cache: 'no-cache',
-    signal: AbortSignal.timeout?.(20000),
-  });
-  if (!response.ok) throw new Error(`Lookup failed (${response.status})`);
-  const text = await response.text();
-  const ids = [...text.matchAll(/video\/(\d{15,25})/g)].map((match) => match[1]);
-  const videos = newestVideos(ids);
-  if (!videos.length) throw new Error('No recent videos found');
-  return videos;
-}
-
 function loadFeeds() {
   if (feeds && Date.now() - feedsAt < FEEDS_TTL) return Promise.resolve(feeds);
   return fetch('feeds.json', { cache: 'no-cache' })
@@ -729,148 +1050,68 @@ function loadFeeds() {
 /** The built-in feed list, so the account menu can include it on a first open. */
 export const loadTikTokFeeds = () => loadFeeds();
 
-/** A feed for `name`, looked up now if this browser hasn't seen it recently. */
-async function accountVideos(name) {
-  const saved = localAccounts()[name];
-  if (saved?.videos?.length && Date.now() - (saved.at || 0) < ACCOUNT_TTL) return saved.videos;
-  const videos = await lookupAccount(name);
-  saveAccount(name, { title: saved?.title || null, videos, at: Date.now() });
-  return videos;
-}
-
 function tiktokFeedPlayer(source, options) {
-  const { muted, volume, onError } = options;
-  const profile = source.tiktok.profile.toLowerCase();
-  const frame = makeFrame('about:blank');
-  frame.className = 'frame-feed';
-  const extension = hasSoundExtension() ? extensionSound(frame, muted, volume) : null;
-  let feed = [];
-  let videos = [];
-  let index = 0;
-  let wanted = muted;
-  let ready = false;
-  let playing = false;
-  let advanced = false;
-  let progressed = false;
-  let destroyed = false;
-  let feedPaused = false;
-  let feedTime = 0;
-  const send = (type) => frame.contentWindow?.postMessage({ type, 'x-tiktok-player': true }, '*');
-  const show = (at) => {
-    if (!videos.length || destroyed) return;
-    index = (at + videos.length) % videos.length;
-    ready = false;
-    // Until the new video says it's ready, end signals still arriving from the last one don't count.
-    advanced = true;
-    progressed = false;
-    const params = new URLSearchParams({ autoplay: '1', muted: wanted ? '1' : '0', loop: '0', rel: '0', native_context_menu: '0', closed_caption: '0' });
-    frame.src = `https://www.tiktok.com/player/v1/${videos[index]}?${params}`;
-    counter.textContent = `${index + 1}/${videos.length}`;
-  };
-  const next = () => {
-    if (advanced) return;
-    advanced = true;
-    show(index + 1);
-  };
-  const onMessage = (event) => {
-    if (event.source !== frame.contentWindow || !event.data?.['x-tiktok-player']) return;
-    const { type, value } = event.data;
-    if (type === 'onPlayerReady') {
-      ready = true;
-      advanced = false;
-      send(wanted ? 'mute' : 'unMute');
-      if (!feedPaused) send('play');
-    } else if (type === 'onStateChange') {
-      playing = value === 1 || value === 3;
-      if (value === 1) options.onPlayState?.(false);
-      if (value === 2) options.onPlayState?.(true);
-      if (value === 0 && progressed) next();
-    } else if (type === 'onCurrentTime') {
-      feedTime = Number(value?.currentTime) || 0;
-      // The ended signal doesn't always come, so the clock decides too, but only for a video
-      // that really played. A phone that blocks autoplay mustn't race through the feed.
-      const current = Number(value?.currentTime);
-      const duration = Number(value?.duration);
-      if (current >= 1) progressed = true;
-      if (progressed && duration > 0 && current >= duration - 0.4) next();
-    } else if (type === 'onPlayerError') {
-      // A removed or private video moves the feed along. Blocked autoplay waits for a tap.
-      if (TIKTOK_ERRORS[value?.errorCode]) setTimeout(next, 800);
+  const { muted, volume, env, onCapability, onPlayState, onError } = options;
+  const profile = String(source.tiktok.profile || '').toLowerCase();
+  const base = makeTikTokScroller({
+    cards: [], startIndex: 0, handle: profile, muted, volume, env,
+    wrap: true, withStrip: true, tile: true, status: 'Loading TikTok…',
+    onCapability, onPlayState,
+  });
+  let started = false;
+  let stopped = false;
+
+  const load = async () => {
+    const data = await loadFeeds();
+    if (stopped) return;
+    const saved = localAccounts()[profile];
+    const builtIn = Boolean(data?.tiktok?.[profile]?.videos?.length);
+    let ids = (data?.tiktok?.[profile]?.videos || saved?.videos || [])
+      .filter((id) => /^\d{15,25}$/.test(String(id)));
+    if (ids.length) base.setCards(tiktokFeedCards(ids, [], profile));
+    else base.setStatus('TikTok', `Looking up @${profile}…`);
+    const account = await loadTikTokAccount(profile).catch(() => null);
+    if (stopped) return;
+    if (!account?.videos?.length) {
+      if (!ids.length) {
+        const message = `Couldn't look up @${profile} right now. Check the spelling, or try again in a minute.`;
+        base.setStatus('TikTok unavailable', message);
+        onError?.(message);
+      }
+      return;
+    }
+    if (!ids.length) ids = account.videos.map((video) => video.id);
+    base.setCards(tiktokFeedCards(ids, account.videos, profile), { avatar: account.user?.avatar || '' });
+    if (!builtIn && !saved?.videos?.length) {
+      saveAccount(profile, {
+        title: account.user?.name || saved?.title || null,
+        videos: ids,
+        at: Date.now(),
+      });
     }
   };
-  const counter = el('span', { class: 'feed-count', textContent: '' });
-  const stripButtons = [
-    iconButton('back', 'Previous video', () => show(index - 1)),
-    counter,
-    iconButton('next', 'Next video', () => show(index + 1)),
-  ];
+
   return {
-    el: frame,
-    canMute: true,
-    canVolume: Boolean(extension) && levelWorks,
-    canPause: true,
-    setPaused(next) {
-      feedPaused = Boolean(next);
-      if (ready) send(next ? 'pause' : 'play');
+    el: base.el,
+    get canMute() { return base.canMute; },
+    get canVolume() { return base.canVolume; },
+    get canPause() { return base.canPause; },
+    get canSeek() { return base.canSeek; },
+    stripButtons: base.stripButtons,
+    info: () => base.info(),
+    start() {
+      if (started) return;
+      started = true;
+      base.start();
+      load();
     },
-    canSeek: true,
-    seekBy(seconds) {
-      if (ready) frame.contentWindow?.postMessage({ type: 'seekTo', value: Math.max(0, feedTime + seconds), 'x-tiktok-player': true }, '*');
-    },
-    stripButtons,
-    async start() {
-      window.addEventListener('message', onMessage);
-      extension?.start();
-      const data = await loadFeeds();
-      if (destroyed) return;
-      videos = data?.tiktok?.[profile]?.videos?.filter((id) => /^\d{15,25}$/.test(id)) ?? [];
-      const saved = localAccounts()[profile];
-      if (saved && Date.now() - (saved.at || 0) > ACCOUNT_TTL) {
-        // Refresh an account this browser added a while ago, ready for the next visit.
-        lookupAccount(profile)
-          .then((fresh) => saveAccount(profile, { title: saved.title || null, videos: fresh, at: Date.now() }))
-          .catch(() => {});
-      }
-      if (!videos.length) {
-        const note = (text) => {
-          const doc = frame.contentDocument;
-          if (!doc) return;
-          doc.body.style.cssText = 'margin:0;height:100%;display:flex;align-items:center;justify-content:center;background:#000;color:#9a9aa2;font:13px system-ui,sans-serif;text-align:center;padding:0 14px;box-sizing:border-box';
-          doc.body.textContent = text;
-        };
-        frame.src = 'about:blank';
-        note(`Looking up @${source.tiktok.profile}…`);
-        try {
-          videos = await accountVideos(profile);
-        } catch {
-          if (destroyed) return;
-          onError(`Couldn't look up @${source.tiktok.profile} right now. Check the spelling, or try again in a minute.`);
-          return;
-        }
-        if (destroyed) return;
-        if (!videos.length) {
-          onError(`@${source.tiktok.profile} has no videos from the last month.`);
-          return;
-        }
-      }
-      show(0);
-    },
-    setMuted(next) {
-      wanted = next;
-      extension?.setMuted(next);
-      if (!ready) return;
-      const resume = playing;
-      send(next ? 'mute' : 'unMute');
-      if (resume) send('play');
-    },
-    setVolume(next) {
-      extension?.setVolume(next);
-    },
+    setPaused(next) { base.setPaused(next); },
+    setMuted(next) { base.setMuted(next); },
+    setVolume(next) { base.setVolume(next); },
+    seekBy(seconds) { base.seekBy(seconds); },
     destroy() {
-      destroyed = true;
-      extension?.stop();
-      window.removeEventListener('message', onMessage);
-      frame.removeAttribute('src');
+      stopped = true;
+      base.destroy();
     },
   };
 }
@@ -2195,10 +2436,9 @@ function tiktokProfilePlayer(source, options) {
   let generation = 0;
   let wantedMuted = Boolean(muted);
   let wantedVolume = Number.isFinite(Number(volume)) ? Number(volume) : 100;
-  let video = null;
-  let videoTitle = '';
+  let feed = null;
+  let profileData = null;
   let lastCard = null;
-  let lastVideo = null;
 
   const refresh = el('button', {
     type: 'button', class: 'tik-profile-refresh', title: 'Refresh profile',
@@ -2220,59 +2460,40 @@ function tiktokProfilePlayer(source, options) {
   const layer = el('div', { class: 'tik-video-layer', hidden: true }, stage, back);
   const root = el('div', { class: 'tik-profile' }, top, body, layer);
 
-  /** A card opens TikTok's own player over the profile, inside this same tile. */
-  function showVideo(item, card) {
-    if (stopped || !item?.id) return;
-    if (video) video.destroy();
-    video = null;
+  /** A card opens the profile's videos in the scroll feed, starting at the clicked one. */
+  function openVideoFeed(at, card = null) {
+    if (stopped || !profileData?.videos?.length) return;
+    const index = Math.max(0, Math.min(profileData.videos.length - 1, Number(at) || 0));
     lastCard = card || lastCard;
-    lastVideo = item;
-    videoTitle = item.title || '';
-    const player = tiktokPlayer({ kind: 'tiktok', tiktok: { id: item.id } }, {
+    if (feed) feed.destroy();
+    const user = profileData.user || {};
+    const cards = tiktokFeedCards(null, profileData.videos, user.handle || username);
+    feed = makeTikTokScroller({
+      cards,
+      startIndex: index,
+      handle: user.handle || username,
+      avatar: user.avatar || '',
       muted: wantedMuted,
       volume: wantedVolume,
-      autoplay: Boolean(autoplay),
       env,
-      onError: (message) => showVideoError(message),
+      wrap: false,
+      onCapability: () => onCapability?.(),
       onPlayState,
     });
-    if (!player) return;
-    video = player;
-    player.el.classList.add('tik-video-frame');
-    stage.replaceChildren(player.el);
+    stage.replaceChildren(feed.el);
     layer.hidden = false;
     body.inert = true;
     top.inert = true;
     body.setAttribute('aria-hidden', 'true');
-    player.start();
-    onCapability?.();
-  }
-
-  /** A video TikTok can't play stays in the overlay, with Back and Try again still available. */
-  function showVideoError(message) {
-    if (layer.hidden) return;
-    video?.destroy();
-    video = null;
-    const retry = el('button', {
-      type: 'button', class: 'tik-profile-retry', textContent: 'Try again',
-      on: { click: () => { if (lastVideo && !stopped) showVideo(lastVideo, lastCard); } },
-    });
-    stage.replaceChildren(
-      el('div', { class: 'tik-video-status' },
-        el('img', { class: 'tik-video-status-mark', src: 'assets/tiktok-logo.svg', alt: '' }),
-        el('b', { class: 'tik-video-status-title', textContent: "This TikTok video didn't play." }),
-        el('p', { class: 'tik-video-status-text', textContent: message || 'Try another video, or open this one on TikTok.' }),
-        retry));
+    feed.start();
     onCapability?.();
   }
 
   /** Back to the profile, at the same scroll position. */
   function closeVideo(refocus = true) {
     if (layer.hidden) return;
-    video?.destroy();
-    video = null;
-    videoTitle = '';
-    lastVideo = null;
+    feed?.destroy();
+    feed = null;
     stage.replaceChildren();
     layer.hidden = true;
     body.inert = false;
@@ -2316,6 +2537,7 @@ function tiktokProfilePlayer(source, options) {
   const render = (data) => {
     const user = data.user;
     const videos = data.videos;
+    profileData = data;
     refresh.hidden = false;
     const fallback = el('span', {
       class: 'tik-profile-avatar-fallback',
@@ -2362,7 +2584,7 @@ function tiktokProfilePlayer(source, options) {
       return el('button', {
         type: 'button', class: 'tik-card',
         title: video.title || `Open video ${index + 1}`,
-        on: { click: (event) => { if (!stopped) showVideo(video, event.currentTarget); } },
+        on: { click: (event) => { if (!stopped) openVideoFeed(index, event.currentTarget); } },
       },
       cover,
       el('span', { class: 'tik-card-title', textContent: video.title || 'Open video' }),
@@ -2417,14 +2639,14 @@ function tiktokProfilePlayer(source, options) {
 
   return {
     el: root,
-    // Only the video overlay has sound or playback controls; the profile itself is silent.
-    get canMute() { return Boolean(video?.canMute); },
-    get canVolume() { return Boolean(video?.canVolume); },
-    get canPause() { return Boolean(video?.canPause); },
-    get canSeek() { return Boolean(video?.canSeek); },
-    get silent() { return !video; },
+    // Only the video layer has sound or playback controls; the profile itself is silent.
+    get canMute() { return Boolean(feed?.canMute); },
+    get canVolume() { return Boolean(feed?.canVolume); },
+    get canPause() { return Boolean(feed?.canPause); },
+    get canSeek() { return Boolean(feed?.canSeek); },
+    get silent() { return !feed; },
     info() {
-      return layer.hidden ? null : { live: false, title: videoTitle || `@${username}`, author: 'TikTok video' };
+      return layer.hidden ? null : feed?.info?.() || { live: false, title: `@${username}`, author: 'TikTok video' };
     },
     start() {
       if (started || stopped) return;
@@ -2433,50 +2655,63 @@ function tiktokProfilePlayer(source, options) {
     },
     setMuted(next) {
       wantedMuted = Boolean(next);
-      video?.setMuted(wantedMuted);
+      feed?.setMuted(wantedMuted);
     },
     setVolume(next) {
       wantedVolume = Number(next) || 0;
-      video?.setVolume(wantedVolume);
+      feed?.setVolume(wantedVolume);
     },
     setPaused(next) {
-      video?.setPaused(Boolean(next));
+      feed?.setPaused(Boolean(next));
     },
     seekBy(seconds) {
-      video?.seekBy(seconds);
+      feed?.seekBy(seconds);
     },
     destroy() {
       stopped = true;
       generation += 1;
       loading = false;
-      video?.destroy();
-      video = null;
+      feed?.destroy();
+      feed = null;
+      profileData = null;
     },
   };
 }
 
 function tiktokPlayer(source, options) {
   if (source.tiktok.profile) return tiktokFeedPlayer(source, options);
-  const { muted, volume, autoplay, env, onError } = options;
-  const frame = makeFrame(buildEmbedUrl(source, { muted, autoplay }, env));
+  const { muted, volume, autoplay, env, onError, onEnded, loop = true } = options;
+  const frame = makeFrame(buildEmbedUrl(source, { muted, autoplay, loop }, env));
   const extension = hasSoundExtension() ? extensionSound(frame, muted, volume) : null;
   let wanted = muted;
   let ready = false;
   let playing = false;
   let clipTime = 0;
+  let clipLength = 0;
+  let ended = false;
   const send = (type) => frame.contentWindow?.postMessage({ type, 'x-tiktok-player': true }, '*');
+  const finish = () => {
+    if (ended) return;
+    ended = true;
+    onEnded?.();
+  };
   const onMessage = (event) => {
     if (event.source !== frame.contentWindow || !event.data?.['x-tiktok-player']) return;
     if (event.data.type === 'onCurrentTime') {
       clipTime = Number(event.data.value?.currentTime) || 0;
+      clipLength = Number(event.data.value?.duration) || clipLength;
+      // The ended event is not always sent, so the clock finishes the video too.
+      if (clipLength > 0 && clipTime >= clipLength - 0.4) finish();
     } else if (event.data.type === 'onPlayerReady') {
       ready = true;
+      ended = false;
       if (wanted) send('mute'); else send('unMute');
       if (autoplay) send('play');
     } else if (event.data.type === 'onStateChange') {
       playing = event.data.value === 1 || event.data.value === 3;
       if (event.data.value === 1) options.onPlayState?.(false);
       if (event.data.value === 2) options.onPlayState?.(true);
+      if (event.data.value === 0) finish();
     } else if (event.data.type === 'onPlayerError') {
       const message = TIKTOK_ERRORS[event.data.value?.errorCode];
       if (message) onError(message);
@@ -2494,6 +2729,7 @@ function tiktokPlayer(source, options) {
     seekBy(seconds) {
       if (ready) frame.contentWindow?.postMessage({ type: 'seekTo', value: Math.max(0, clipTime + seconds), 'x-tiktok-player': true }, '*');
     },
+    info: () => ({ live: false, title: '', author: '', at: clipTime, length: clipLength }),
     start() {
       window.addEventListener('message', onMessage);
       extension?.start();

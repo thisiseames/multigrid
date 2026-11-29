@@ -196,6 +196,13 @@ test('YouTube Shorts opens a native vertical feed', () => {
   assert.equal(parseSource('shorts:something-else').ok, false);
 });
 
+test('a TikTok feed player can stop at the end instead of looping', () => {
+  const quiet = embed('https://www.tiktok.com/@example/video/7314531310154825774', { muted: true, autoplay: true, loop: false }).url;
+  assert.equal(quiet.searchParams.get('loop'), '0');
+  assert.equal(quiet.searchParams.get('muted'), '1');
+  assert.equal(embed('https://www.tiktok.com/@example/video/7314531310154825774').url.searchParams.get('loop'), null);
+});
+
 test('tiktok live links become a native live source', () => {
   for (const input of [
     'https://www.tiktok.com/@typicalgamer/live',

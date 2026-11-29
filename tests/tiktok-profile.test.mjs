@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadTikTokProfile, readTikTokEmbed, readTikTokProfile, readTikTokVideo, shortTikTokCount } from '../src/tiktok-profile.js';
+import { loadTikTokAccount, loadTikTokProfile, readTikTokEmbed, readTikTokProfile, readTikTokVideo, shortTikTokCount } from '../src/tiktok-profile.js';
 
 const scope = (value) => `<script id="__UNIVERSAL_DATA_FOR_REHYDRATION__" type="application/json">${JSON.stringify(value)}</script>`;
 const connect = (value) => `<script id="__FRONTITY_CONNECT_STATE__" type="application/json">${JSON.stringify(value)}</script>`;
@@ -214,6 +214,37 @@ test('a profile fetch merges the exact header with the embed videos and caches t
     const cached = await loadTikTokProfile(handle);
     assert.equal(cached.user.handle, handle);
     assert.equal(asked.length, calls, 'a second look inside ten minutes uses the cache');
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+
+test('the account cover read returns the embed videos and caches them', async () => {
+  const realFetch = globalThis.fetch;
+  let calls = 0;
+  globalThis.fetch = async () => {
+    calls += 1;
+    return new Response(connect({
+      source: {
+        data: {
+          '/embed/@coveraccount?lang=en-US': {
+            userInfo: { uniqueId: 'coveraccount', nickname: 'Cover', avatarThumbUrl: 'https://cdn.example/avatar.jpg' },
+            videoList: [{ id: '7709581433802657054', desc: 'Cover clip', coverUrl: 'https://cdn.example/cover.jpg', playCount: 1700 }],
+          },
+        },
+      },
+    }), { status: 200 });
+  };
+  try {
+    const data = await loadTikTokAccount('coveraccount', { force: true });
+    assert.equal(data.user.handle, 'coveraccount');
+    assert.equal(data.user.avatar, 'https://cdn.example/avatar.jpg');
+    assert.equal(data.videos.length, 1);
+    assert.equal(data.videos[0].cover, 'https://cdn.example/cover.jpg');
+    const again = await loadTikTokAccount('coveraccount');
+    assert.equal(again.user.handle, 'coveraccount');
+    assert.equal(calls, 1, 'a second look inside ten minutes uses the cache');
   } finally {
     globalThis.fetch = realFetch;
   }
