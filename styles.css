@@ -4914,3 +4914,6 @@ body.is-phone .ly-line.is-now { font-size: 24px; }
 .nr-item .music-artist-text { flex-basis: calc(100% - 60px); }
 .nr-item .music-artist-text b { -webkit-line-clamp: 2; }
 .nr-actions { width: 100%; padding-left: 49px; }
+
+/* Music menu tabs: Artists | New from your artists. */
+.music-menu .music-tabs { display: flex; align-items: center; padding: 2px 4px 6px; gap: 22px; }

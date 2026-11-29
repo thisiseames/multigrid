@@ -7543,6 +7543,7 @@ const musicTrackAsks = new Set();
 let musicState = null;
 let musicPlayer = null;
 let musicMenuView = { mode: 'root' };
+let musicRootTab = 'artists'; // Music menu: 'artists' | 'new' (New from your artists)
 let musicPaused = true;
 let musicScrubbing = false;
 let musicVolumeSliding = false;
@@ -8175,7 +8176,6 @@ function nrCover(item, cls = 'music-artist-art is-cover') {
 function newReleasesShelf() {
   if (!nr.items?.length) return null;
   return el('section', { class: 'music-artist-section nr-shelf' },
-    el('h3', { textContent: 'New from your artists' }),
     el('ul', {}, ...nr.items.map((item) => {
       const added = item.kind !== 'Single' && nrAdded(item);
       return el('li', { class: 'nr-item' },
@@ -8519,9 +8519,16 @@ function buildMusicMenu() {
   let body;
   if (musicMenuView.mode === 'root') {
     checkNewReleases();
-    body = groups.length
-      ? el('div', {}, newReleasesShelf(), el('section', { class: 'music-artist-section' },
-        el('h3', { textContent: 'Artists' }),
+    // Two tabs (owner, Nov 29): the artists, and New from your artists, so the new list doesn't push the
+    // artists down. The New tab shows only when there is something.
+    const hasNew = Boolean(nr.items?.length);
+    if (!hasNew) musicRootTab = 'artists';
+    const tab = (key, label) => el('button', { type: 'button', role: 'tab', class: `matches-tab${musicRootTab === key ? ' is-on' : ''}`, aria: { selected: String(musicRootTab === key) }, textContent: label, on: { click: () => { musicRootTab = key; buildMusicMenu(); } } });
+    const tabs = hasNew ? el('div', { class: 'addp-pills music-tabs', role: 'tablist' }, tab('artists', 'Artists'), tab('new', `New from your artists · ${nr.items.length}`)) : null;
+    body = !groups.length ? null
+      : musicRootTab === 'new' ? el('div', {}, tabs, newReleasesShelf())
+      : el('div', {}, tabs, el('section', { class: 'music-artist-section' },
+        hasNew ? null : el('h3', { textContent: 'Artists' }),
         el('ul', {}, ...groups.map((entry) => el('li', {},
           el('button', {
             type: 'button', class: 'music-artist-pick', title: `Open ${entry.channel.name}`,
@@ -8529,8 +8536,8 @@ function buildMusicMenu() {
           },
           musicArtistArt(entry),
           el('span', { class: 'music-artist-text' }, el('b', { textContent: entry.channel.name }), el('small', { textContent: `${entry.albums.length} album${entry.albums.length === 1 ? '' : 's'}` })),
-          icon('next', 14)))))))
-      : el('p', { class: 'music-empty', textContent: 'No music yet. Add an artist channel and its albums to the MUSIC folder.' });
+          icon('next', 14)))))));
+    body ||= el('p', { class: 'music-empty', textContent: 'No music yet. Add an artist channel and its albums to the MUSIC folder.' });
   } else if (musicMenuView.mode === 'artist') {
     body = el('div', {},
       el('div', { class: 'music-artist-hero' },

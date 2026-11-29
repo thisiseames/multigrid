@@ -17,7 +17,9 @@ export function musicArtistGroups(items = []) {
         && item.name.trim().toLocaleLowerCase().startsWith(prefix);
     });
     return albums.length ? { channel, albums } : null;
-  }).filter(Boolean);
+  }).filter(Boolean)
+    // Alphabetical (owner, Nov 29), not the order they were added.
+    .sort((a, b) => a.channel.name.localeCompare(b.channel.name, undefined, { sensitivity: 'base', numeric: true }));
 }
 
 /** "DRAKE · TAKE CARE" → "TAKE CARE"; anything else is left alone. */

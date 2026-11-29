@@ -106,3 +106,4 @@ three May 15, 2026 albums: ICEMAN, HABIBTI, MAID OF HONOUR; the card stops at $o
   artist (Kanye otherwise filled half the list with YE LIVE IN MEXICO, WAR, YE-VANGELION, Donda 2…).
 - Test script: scratchpad nr2.mjs (Music pack entries for Kanye, Fall Out Boy, Akon, Vegedream, Yung Bleu; plays
   each single). Watch out: a playing song keeps re-saving multigrid.music.v1, so check the album name exactly.
+- Nov 29 (owner): the shelf became its own tab (Artists | New from your artists · N) so it doesn't push the artists down; artists sorted A–Z in musicArtistGroups (all MUSIC views).

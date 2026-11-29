@@ -31,3 +31,10 @@ test('the artist prefix is removed from an album name only when it matches', () 
   assert.equal(musicAlbumTitle('', 'TAKE CARE'), 'TAKE CARE');
   assert.equal(musicAlbumTitle('DRAKE', ''), '');
 });
+
+test('artists are alphabetical, not in the order they were added (owner, Nov 29)', () => {
+  const ch = (name, id) => ({ input: `https://www.youtube.com/channel/UC${id.padEnd(22, 'x')}/videos`, name, group: 'MUSIC' });
+  const al = (name, n) => ({ input: `https://music.youtube.com/playlist?list=OLAK5uy_${String(n).padEnd(33, 'x')}`, name, group: 'MUSIC' });
+  const groups = musicArtistGroups([ch('THE WEEKND', 'a'), al('THE WEEKND · STARBOY', 1), ch('AKON', 'b'), al('AKON · TROUBLE', 2), ch('drake', 'c'), al('drake · VIEWS', 3)]);
+  assert.deepEqual(groups.map((group) => group.channel.name), ['AKON', 'drake', 'THE WEEKND']);
+});
