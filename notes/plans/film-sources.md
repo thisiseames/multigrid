@@ -32,9 +32,13 @@ adds their film links for the same TMDB number.
   `streamCard`, `playTitle`.
 - [x] Find a movie: source chips and add from the chosen source.
 - [x] Fix stream: This movie row for films, in place and keeping the star.
-- [ ] Notes/product map/history. Full tests and 1440/390 checks; push, live check.
+- [x] Notes/product map/history. Full tests and 1440/390 checks; push, live check.
 
 ## Gotchas
 - An Atlantic film is `/watch/<tmdb>` (two parts); a series is `/watch/<tmdb>/<season>/<episode>`.
 - Cinejoy film is `/watch/movie/<tmdb>`, 1Flex film is `?type=movie`.
 - Keep the series source row untouched.
+
+
+## Status
+LIVE Nov 29, 2026 at ee88086. Find a movie offers Atlantic, 1Flex and Cinejoy (Cinejoy only with the laptop extension); a film tile’s Fix stream switches the same TMDB film between sources in place. 670 tests; 1440 and 390 checked locally and live.
