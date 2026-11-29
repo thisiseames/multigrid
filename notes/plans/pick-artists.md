@@ -1,4 +1,4 @@
-# Pick One for artists — plan (owner said go Nov 29; building)
+# Pick One for artists — DONE (Nov 29; live — owner to hear the clips)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Owner's devices: MacBook (Chrome) + iPhone (Chrome).
@@ -51,7 +51,7 @@ folder) so New releases and Singles follow them.
 - [x] 1. src/pick-artists.js: pool, pairs (broad → narrow), result ranking, taste + tests; sync items.
 - [x] 2. The sheet: Find new artists card, two artist cards with clip on hover/hold, Neither / Already know them,
        result list with Play and + Add (laptop + phone).
-- [ ] 3. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
+- [x] 3. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
 - Step 1: src/pick-artists.js — artistKey, leadArtist (chart credit → lead; NOT split on commas: "Tyler, The
