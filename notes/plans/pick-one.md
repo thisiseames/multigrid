@@ -62,7 +62,7 @@ pairwise choices take less effort and are more reliable than star ratings for a 
 ## Steps (tick + commit + push each)
 - [x] 1. Classics in the catalog job (1990s, 2000s, 2010s; films and series; nothing before 1990) + tests; run it.
 - [x] 2. src/pick-one.js: pool, pairs, Elo, picks, taste (with all favourites) + tests.
-- [ ] 3. The Pick One sheet (laptop + phone), Home card and the Ten's button; Play/Add.
+- [x] 3. The Pick One sheet (laptop + phone), Home card and the Ten's button; Play/Add.
 - [ ] 4. Sync the taste (Pick One choices, Seen it); the Ten uses the fuller, synced taste.
 - [ ] 5. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
@@ -82,3 +82,11 @@ pairwise choices take less effort and are more reliable than star ratings for a 
   0.55, rating 0.3, More-like-this 0.25, fame 0.05; different lead genres), mergeTaste (sync).
   A simulated crime/thriller chooser: Forrest Gump vs Cabin in the Woods … The Departed vs Michael Clayton →
   Shutter Island, Memento, Fight Club. Fixture: tests/fixtures/pick-catalog.json (catalog with classics).
+- Page (step 3): app.js openPickOne / drawPickOne / pickChoose / pickSeen / pickPlay (TMDB match via
+  searchTmdbTitles + bestTmdbMatch → playTitle → Atlantic tile; no match → Find a title), withPickOne (the card
+  above the Ten). Taste in localStorage multigrid.pickone.v1 { picks, seen } (+ .kind for Films/Series/Both);
+  'multigrid:pickone' event on change. Keep going skips the spread rounds (session.more).
+- Change from default 2: only the "Not sure what to watch?" card above The Multigrid Ten (laptop + phone); the
+  extra Pick One button in the Ten's heading sat right under it, a duplicate, so it was dropped.
+- Test script: scratchpad pk.mjs (Neither, Seen it, 10 rounds, picks, Play → atlantic.bz/watch/<tmdb>/1/1 tile).
+  images.justwatch.com is blocked on the test machine (blank card pictures there).

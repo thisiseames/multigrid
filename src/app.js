@@ -78,6 +78,7 @@ import { linkLabel, nextName, tidyIssues } from './tidy.js';
 import { BANNER_PARTS, PICK_ROW_IDS, bannerShows, daypartFor, daypartOrder, homeLayout, homeRowOrder, loadHomeLayout, moveRow as moveHomeRow, saveHomeLayout, setBanner, setRow } from './homelayout.js';
 import { atlanticTarget, topCharts, topLine } from './top10.js';
 import { basisText, catalogFresh, rankForYou, tasteOf, titleKey } from './for-you.js';
+import { ROUNDS as PICK_ROUNDS, emptyTaste, genreWeights, mergeTaste, nextPair, picksFor, poolOf, randomOf } from './pick-one.js';
 import { roomForGame, roomForShow, roomForTile, roomName, workspaceForRoom } from './rooms.js';
 import {
   LIVE_ROOM_MAX, LIVE_ROOM_LAYOUTS, addLiveRoomFeed, applyLiveRoomLayout,
@@ -4500,6 +4501,145 @@ function triviaSection(wiki, imdb = '') {
     section.style.display = '';
   })().catch(() => {});
   return section;
+}
+
+/* Pick One (hand-off notes: notes/plans/pick-one.md): two cards, "Which would you rather watch?", 10 rounds,
+   then 3 picks for tonight with Play and Add. The choices and Seen it marks are your taste (they sync), and
+   The Multigrid Ten uses it. */
+const PICK_KEY = 'multigrid.pickone.v1';
+function pickTaste() {
+  try { const taste = JSON.parse(localStorage.getItem(PICK_KEY) || 'null'); return taste && Array.isArray(taste.picks) ? { picks: taste.picks, seen: Array.isArray(taste.seen) ? taste.seen : [] } : emptyTaste(); } catch { return emptyTaste(); }
+}
+function savePickTaste(taste) {
+  try { localStorage.setItem(PICK_KEY, JSON.stringify(mergeTaste(taste, emptyTaste()))); } catch { /* full: kept for this visit */ }
+  window.dispatchEvent(new CustomEvent('multigrid:pickone'));
+}
+let pickSession = null;
+
+/** The Ten row with Pick One just above it: a "Not sure what to watch?" card. */
+function withPickOne(row) {
+  const card = el('section', { class: 'home-row pick-promo' },
+    el('button', { type: 'button', class: 'pick-promo-card', on: { click: () => openPickOne() } },
+      el('span', { class: 'pick-promo-cards' }, el('span'), el('span')),
+      el('span', { class: 'pick-promo-text' }, el('b', { textContent: 'Not sure what to watch?' }), el('small', { textContent: 'Pick One: choose between two, ten times, and get three picks for tonight.' })),
+      el('span', { class: 'pick-promo-go', textContent: 'Pick One' })));
+  // The card sits right above the Ten, so the Ten's heading needs no second Pick One button.
+  if (!row) return card;
+  return el('div', { class: 'pick-ten' }, card, row);
+}
+
+async function openPickOne(kind) {
+  let box = document.getElementById('pick-box');
+  if (!box) {
+    box = el('dialog', { id: 'pick-box', class: 'dialog pick-box', aria: { label: 'Pick One' } });
+    box.addEventListener('close', () => { pickSession = null; });
+    document.body.append(box);
+  }
+  const catalog = await loadJob('catalog.json');
+  const similar = await loadJob('similar.json').catch(() => null);
+  const last = (() => { try { return localStorage.getItem(`${PICK_KEY}.kind`) || ''; } catch { return ''; } })();
+  const want = kind ?? last;
+  const favorites = listFavorites();
+  // Your starting point: favourites, part-watched and finished titles (the Ten's taste), over the whole pool.
+  const everything = [...(catalog?.titles ?? []), ...(catalog?.classics ?? [])];
+  const base = tasteOf({ favorites, places: allPlaces(), watched: watchedTitles(), catalog: everything });
+  const taste = pickTaste();
+  const skip = new Set([...base.seen, ...taste.seen, ...favorites.map((item) => titleKey(item.name))]);
+  pickSession = { kind: want, pool: poolOf(catalog, want), similar, base: base.weights, skip, shown: new Set(), round: 0, pair: null, picks: null, random: randomOf(Date.now()) };
+  pickSession.pair = nextPair(pickSession.pool, { round: 0, weights: genreWeights(taste, pickSession.pool, pickSession.base), shown: pickSession.shown, skip, random: pickSession.random });
+  drawPickOne();
+  if (!box.open) openDialog(box);
+}
+
+function pickChoose(winner, loser) {
+  const session = pickSession;
+  if (!session) return;
+  const taste = pickTaste();
+  if (winner && loser) taste.picks.push({ w: winner.key, l: loser.key, at: Date.now() });
+  savePickTaste(taste);
+  session.pair?.forEach((entry) => session.shown.add(entry.key));
+  if (winner) session.round += 1;
+  const weights = genreWeights(taste, session.pool, session.base);
+  if (session.round >= PICK_ROUNDS) {
+    session.picks = picksFor(session.pool, { taste, weights, shown: session.shown, skip: session.skip, similar: session.similar });
+    session.pair = null;
+  } else {
+    // Keep going skips the broad opening pairs: it already knows your lean.
+    session.pair = nextPair(session.pool, { round: session.round + (session.more ? 4 : 0), weights, shown: session.shown, skip: session.skip, random: session.random });
+    if (!session.pair) session.picks = picksFor(session.pool, { taste, weights, shown: session.shown, skip: session.skip, similar: session.similar });
+  }
+  drawPickOne();
+}
+
+function pickSeen(entry) {
+  const taste = pickTaste();
+  taste.seen.push(entry.key);
+  savePickTaste(taste);
+  pickSession?.skip.add(entry.key);
+  // A new pair, without counting a round.
+  pickChoose(null, null);
+}
+
+async function pickPlay(entry) {
+  toast(`Finding ${entry.title}…`);
+  const answer = await searchTmdbTitles(entry.title, entry.kind).catch(() => null);
+  const match = answer ? bestTmdbMatch(answer.items, { title: entry.title, year: entry.year, kind: entry.kind }) : null;
+  if (!match) { openSeriesSearch({ query: entry.title, kind: entry.kind, year: entry.year }); return; }
+  document.getElementById('pick-box')?.close();
+  closeHomeForPlay();
+  playTitle({ tmdb: String(match.id), kind: entry.kind, name: entry.title });
+}
+function closeHomeForPlay() { homeOpen = false; }
+
+function pickCard(entry, other) {
+  const meta = [entry.year, (entry.genres || []).slice(0, 2).join(' · ')].filter(Boolean).join(' · ');
+  return el('div', { class: 'pick-side' },
+    el('button', { type: 'button', class: 'pick-card', title: `I'd rather watch ${entry.title}`, on: { click: () => pickChoose(entry, other) } },
+      el('img', { src: entry.image, alt: '', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.remove(); } } }),
+      el('span', { class: 'pick-card-text' },
+        el('b', { textContent: entry.title }),
+        el('small', { textContent: meta }),
+        el('small', { class: 'pick-card-score', textContent: scoreLine(entry) || '' }))),
+    el('button', { type: 'button', class: 'pick-seen', textContent: 'Seen it', on: { click: () => pickSeen(entry) } }));
+}
+
+function drawPickOne() {
+  const box = document.getElementById('pick-box');
+  const session = pickSession;
+  if (!box || !session) return;
+  const tab = (key, label) => el('button', { type: 'button', role: 'tab', class: `matches-tab${session.kind === key ? ' is-on' : ''}`, aria: { selected: String(session.kind === key) }, textContent: label, on: { click: () => { try { localStorage.setItem(`${PICK_KEY}.kind`, key); } catch { /* fine */ } openPickOne(key); } } });
+  const head = el('div', { class: 'pick-head' },
+    el('h2', { textContent: 'Pick One' }),
+    el('div', { class: 'addp-pills pick-kinds', role: 'tablist' }, tab('film', 'Films'), tab('show', 'Series'), tab('', 'Both')),
+    iconButton('close', 'Close', () => box.close()));
+  let body;
+  if (session.picks) {
+    body = el('div', { class: 'pick-body' },
+      el('p', { class: 'pick-question', textContent: session.picks.length ? 'Your picks for tonight' : 'That was everything for now.' }),
+      el('ul', { class: 'pick-results' }, ...session.picks.map((entry) => {
+        const add = homeAddAction({ title: entry.title, year: entry.year, kind: entry.kind });
+        return el('li', { class: 'pick-result' },
+          el('span', { class: 'pick-result-art' }, el('img', { src: entry.image, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.remove(); } } })),
+          el('span', { class: 'pick-result-text' },
+            el('b', { textContent: entry.title }),
+            el('small', { textContent: [entry.year, entry.kind === 'film' ? 'Film' : 'Series', (entry.genres || []).slice(0, 2).join(' · ')].filter(Boolean).join(' · ') }),
+            el('small', { textContent: scoreLine(entry) || '' }),
+            entry.desc ? el('span', { class: 'pick-result-desc', textContent: entry.desc }) : null),
+          el('span', { class: 'pick-result-actions' },
+            el('button', { type: 'button', class: 'pick-btn', textContent: 'Play', on: { click: () => pickPlay(entry) } }),
+            el('button', { type: 'button', class: 'pick-btn', textContent: add.label, on: { click: () => { add.run(); } } })));
+      })),
+      el('div', { class: 'pick-foot' }, el('button', { type: 'button', class: 'pick-btn', textContent: 'Keep going', on: { click: () => { session.round = 0; session.more = true; session.picks = null; pickChoose(null, null); } } })));
+  } else if (session.pair) {
+    const [a, b] = session.pair;
+    body = el('div', { class: 'pick-body' },
+      el('p', { class: 'pick-question' }, 'Which would you rather watch?', el('small', { textContent: `${session.round + 1} of ${PICK_ROUNDS}` })),
+      el('div', { class: 'pick-pair' }, pickCard(a, b), el('span', { class: 'pick-or', textContent: 'or' }), pickCard(b, a)),
+      el('div', { class: 'pick-foot' }, el('button', { type: 'button', class: 'pick-btn', textContent: 'Neither', on: { click: () => pickChoose(null, null) } })));
+  } else {
+    body = el('div', { class: 'pick-body' }, el('p', { class: 'pick-question', textContent: 'Titles are still loading. Try again in a minute.' }));
+  }
+  box.replaceChildren(head, body);
 }
 
 /** A replay plays in a tile of its own beside the game, with the sound; it closes itself at the end. */
@@ -10276,7 +10416,7 @@ async function drawHome() {
   const orderedRows = preview ? daypartOrder({ ...preview, rows: previewRows }, visibleRows) : visibleRows;
   const rowElements = new Map(orderedRows.map((row) => [
     row.id,
-    row.id === 'ten' ? homeRow(row.title, tenTop, tenNote)
+    row.id === 'ten' ? withPickOne(homeRow(row.title, tenTop, tenNote))
       : row.id === 'youtube' ? youtubeSection
         // Daypart home leaves Charts out, as before it was a row.
         : row.id === 'charts' ? (preview ? null : chartsSection)

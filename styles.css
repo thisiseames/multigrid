@@ -4963,3 +4963,64 @@ body.is-phone .ly-line.is-now { font-size: 24px; }
 .xr-trivia { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .xr-trivia li { display: flex; flex-direction: column; gap: 3px; font-size: 13px; line-height: 1.45; color: var(--text); }
 .xr-trivia-tag { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-2); }
+
+/* Pick One: full-screen sheet, two big cards, outlined controls (the cards are the choice). */
+.pick-box { width: min(1100px, 100vw); max-width: 100vw; height: min(760px, 100dvh); max-height: 100dvh; padding: 0; border: 1px solid var(--border); border-radius: 16px; background: #0b0b0d; color: var(--text); }
+.pick-head { display: flex; align-items: center; gap: 16px; padding: 14px 18px; border-bottom: 1px solid var(--border); }
+.pick-head h2 { margin: 0; font-size: 18px; font-weight: 800; }
+.pick-kinds { flex: 1; display: flex; padding: 0; gap: 18px; }
+.pick-body { padding: 18px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto; max-height: calc(100% - 62px); box-sizing: border-box; }
+.pick-question { margin: 0; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 20px; font-weight: 750; }
+.pick-question small { font-size: 12px; font-weight: 600; color: var(--text-2); }
+.pick-pair { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; }
+.pick-or { color: var(--text-2); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.pick-side { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.pick-card { position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; padding: 0; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: #1a1a1e; color: #fff; text-align: left; cursor: pointer; }
+.pick-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pick-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,.85)); }
+.pick-card:hover { border-color: #f5f5f7; }
+.pick-card-text { position: absolute; left: 14px; right: 14px; bottom: 12px; z-index: 1; display: flex; flex-direction: column; gap: 3px; }
+.pick-card-text b { font-size: 20px; line-height: 1.15; }
+.pick-card-text small { font-size: 12px; color: rgba(255,255,255,.8); }
+.pick-seen, .pick-btn { align-self: flex-start; min-height: 32px; padding: 0 12px; border: 1px solid var(--border-strong); border-radius: 8px; background: transparent; color: var(--text); font-size: 12.5px; font-weight: 600; }
+.pick-seen:hover, .pick-btn:hover { background: var(--hover); }
+.pick-foot { display: flex; justify-content: center; }
+.pick-results { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.pick-result { display: flex; gap: 14px; align-items: center; padding: 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.pick-result-art { flex: none; width: 200px; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #1a1a1e; }
+.pick-result-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pick-result-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.pick-result-text b { font-size: 16px; }
+.pick-result-text small { font-size: 12px; color: var(--text-2); }
+.pick-result-desc { font-size: 12.5px; line-height: 1.4; color: var(--text-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pick-result-actions { flex: none; display: flex; flex-direction: column; gap: 6px; }
+/* The way in: a card above The Multigrid Ten, and a button in its heading. */
+.pick-promo-card { display: flex; align-items: center; gap: 16px; width: 100%; padding: 14px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--text); text-align: left; cursor: pointer; }
+.pick-promo-card:hover { background: var(--hover); }
+.pick-promo-cards { flex: none; position: relative; width: 56px; height: 40px; }
+.pick-promo-cards span { position: absolute; top: 4px; width: 30px; height: 36px; border-radius: 5px; border: 1px solid var(--border-strong); background: #1f1f23; }
+.pick-promo-cards span:first-child { left: 0; transform: rotate(-8deg); }
+.pick-promo-cards span:last-child { right: 0; transform: rotate(8deg); }
+.pick-promo-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.pick-promo-text b { font-size: 15px; }
+.pick-promo-text small { font-size: 12px; color: var(--text-2); }
+.pick-promo-go { flex: none; padding: 7px 12px; border: 1px solid var(--border-strong); border-radius: 8px; font-size: 12.5px; font-weight: 600; }
+.pick-row-button { margin: -4px 0 10px 48px; min-height: 28px; padding: 0 10px; border: 1px solid var(--border-strong); border-radius: 8px; background: transparent; color: var(--text); font-size: 12px; font-weight: 600; }
+.pick-promo { padding: 0 48px; }
+.pick-ten .pick-promo { margin-bottom: 22px; }
+.pick-question small { white-space: nowrap; }
+@media (max-width: 640px) {
+  .pick-box { width: 100vw; height: 100dvh; border-radius: 0; border: 0; }
+  .pick-head { flex-wrap: wrap; gap: 8px 16px; }
+  .pick-kinds { order: 3; flex-basis: 100%; }
+  .pick-pair { grid-template-columns: 1fr; gap: 10px; }
+  .pick-or { text-align: center; }
+  .pick-card { aspect-ratio: 16 / 9; }
+  .pick-card-text b { font-size: 17px; }
+  .pick-result { flex-wrap: wrap; }
+  .pick-result-art { width: 100%; }
+  .pick-result-actions { flex-direction: row; }
+}
+body.is-phone .pick-promo { padding: 0 16px; }
+body.is-phone .pick-row-button { margin-left: 16px; }
+body.is-phone .pick-promo-text small { display: none; }
