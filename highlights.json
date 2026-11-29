@@ -1,5 +1,5 @@
 {
- "updated": 1795985857014,
+ "updated": 1795987413373,
  "games": {
   "401873079": {
    "league": "NFL",
@@ -85,6 +85,60 @@
      "rank": 3.5
     }
    ]
+  },
+  "401873084": {
+   "league": "NFL",
+   "title": "Vikings 28–14 Falcons",
+   "start": 1795975200000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "PZbioPAkTXA",
+     "title": "Atlanta Falcons vs. Minnesota Vikings Game Highlights | NFL 2026 Season Week 12",
+     "rank": 3.5
+    }
+   ]
+  },
+  "401873085": {
+   "league": "NFL",
+   "title": "Texans 26–23 Ravens",
+   "start": 1795975200000,
+   "sources": "feeds",
+   "videos": []
+  },
+  "401873087": {
+   "league": "NFL",
+   "title": "Bengals 19–9 Saints",
+   "start": 1795975200000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "q_oHaSZLQ4Y",
+     "title": "New Orleans Saints vs. Cincinnati Bengals Game Highlights | NFL 2026 Season Week 12",
+     "rank": 3.5
+    }
+   ]
+  },
+  "401873088": {
+   "league": "NFL",
+   "title": "Colts 30–34 Giants",
+   "start": 1795975200000,
+   "sources": "feeds",
+   "videos": []
+  },
+  "401873089": {
+   "league": "NFL",
+   "title": "Dolphins 12–23 Jets",
+   "start": 1795975200000,
+   "sources": "feeds",
+   "videos": []
+  },
+  "401873090": {
+   "league": "NFL",
+   "title": "Jaguars 37–20 Titans",
+   "start": 1795975200000,
+   "sources": "feeds",
+   "videos": []
   },
   "401876386": {
    "league": "Ligue 1",
@@ -1162,10 +1216,19 @@
   "bundesliga:132": "UCZkcxFIsqW5htimoUQKA0iA",
   "laliga:93": "UCUiLE_NqFKarAXFhhmXiIFA",
   "ligue1:3236": "",
-  "ligue1:170": ""
+  "ligue1:170": "",
+  "nfl:34": "",
+  "nfl:11": "UCyYn26HPC4HIedifGnNbjBw",
+  "nfl:1": "UCzjCfV3LHyarKbdb-2ScGZg"
  },
  "club": {
   "360": [
+   {
+    "id": "Gn8gw0LS7-4",
+    "title": "Title race drama, Man Utd laps of honour and Man City issue statement | The Gary Neville Podcast",
+    "published": 1795986758000,
+    "source": "Sky Sports Premier League"
+   },
    {
     "id": "hQkJuzMLfZ4",
     "title": "PREMIER LEAGUE OFFICIATING IS A JOKE. (Arsenal 2-2 Man City)",
