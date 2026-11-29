@@ -1,4 +1,4 @@
-# Pick One — plan (owner said go Nov 29; building)
+# Pick One — plan — DONE, live Nov 29
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Owner's devices: MacBook (Chrome) + iPhone.
@@ -64,7 +64,7 @@ pairwise choices take less effort and are more reliable than star ratings for a 
 - [x] 2. src/pick-one.js: pool, pairs, Elo, picks, taste (with all favourites) + tests.
 - [x] 3. The Pick One sheet (laptop + phone), Home card and the Ten's button; Play/Add.
 - [x] 4. Sync the taste (Pick One choices, Seen it); the Ten uses the fuller, synced taste.
-- [ ] 5. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
+- [x] 5. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
 - Classics (step 1): tools/catalog-rows.mjs CLASSIC_QUERIES (1990s/2000s/2010s × films/series: JustWatch filter
@@ -96,3 +96,12 @@ pairwise choices take less effort and are more reliable than star ratings for a 
   phone in 2 s, phone → laptop in 2 s.
 - The Multigrid Ten's taste now = tasteOf over titles + classics (more favourites count) + Pick One's genreWeights
   + Seen it in `seen`; Home redraws when the Pick One sheet closes.
+
+## Verified live (multigrid.club, Nov 29, 1280 + 390)
+- Home: "Not sure what to watch?" card above The Multigrid Ten (laptop and phone).
+- Laptop: The Boys vs Memento → Neither → Westworld vs Friends → Seen it → … Station Eleven vs Children of Men →
+  picks Arrival, Dune, Coherence; Play → atlantic.bz/watch/329865 tile, sheet closed.
+- Phone: La La Land vs Harry Potter … Magnolia vs Prisoners → picks Mad Men, Your Mother Your Mother Your Mother,
+  Shutter Island.
+- Sync: paired laptop and phone; choices and Seen it crossed both ways in about 2 s.
+- Not seen here: JustWatch pictures (blocked on the test machine), Atlantic playback.
