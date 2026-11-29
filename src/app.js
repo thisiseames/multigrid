@@ -10971,6 +10971,15 @@ function favoriteArt(item, source, highRes = false) {
       artPicture(art, status.avatar, quiet);
       return art;
     }
+    art.className = 'fart is-picture';
+    artPicture(art, 'assets/tiktok-logo.svg', quiet);
+    return art;
+  }
+  if (source.kind === 'tiktok' && !source.tiktok?.profile) {
+    // A single TikTok video or the Following feed has no account picture; use TikTok's mark.
+    art.className = 'fart is-picture';
+    artPicture(art, 'assets/tiktok-logo.svg', quiet);
+    return art;
   }
   if (source.kind === 'youtubeshorts') {
     art.className = 'fart is-logo is-dark';
@@ -18522,7 +18531,9 @@ function buildTikTokMenu() {
     dockHolder.hidden = !dock.length;
     dockHolder.replaceChildren(...dock.map((username, index) => {
       const status = liveStatus.get(`tiktok:${username.toLocaleLowerCase()}`);
-      const art = el('span', { class: 'tiktok-dock-art' }, icon('music', 18));
+      const art = el('span', { class: 'tiktok-dock-art' }, el('img', {
+        class: 'tiktok-dock-logo', src: 'assets/tiktok-logo.svg', alt: '',
+      }));
       // Its picture now (the same cached avatar as its row), also for accounts starred after the menu opened.
       avatarFor('tiktok', username).then((url) => {
         if (!url || !art.isConnected) return;
