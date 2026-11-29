@@ -304,6 +304,8 @@ const grid = new GridView($('grid'), $('stage'), env, {
   },
   onCast: (id) => castStream(id),
   onListen: (id) => sendToAudioDock(id),
+  musicBackFor: (id) => isMusicBig(id),
+  onMusicBack: (id) => musicBack(id),
   canListen: (id) => audioDockCan(id),
   // Picture in picture: the small screen becomes the big one.
   onStreamMenu: (id, anchor) => togglePopover(anchor, $('stream-menu'), () => buildStreamMenu(id)),
@@ -531,6 +533,7 @@ function buildStreamMenu(id) {
     bigButton('crown', tile.primary ? 'Primary' : 'Make primary', then(() => togglePrimary(id)), { on: Boolean(tile.primary) }),
     view.cinemaButton ? bigButton('film', 'Cinema', then(() => view.toggleCinema()), { on: Boolean(getCinema(tile.input)) }) : null,
     view.cropButton ? bigButton('crop', 'Crop', then(() => view.editCrop())) : null,
+    isMusicBig(id) ? bigButton('headphones', 'Back to the Music player', then(() => musicBack(id))) : null,
     view.starButton ? bigButton(favorite ? 'starFilled' : 'star', favorite ? 'Favorite' : 'Add to favorites', then(() => editFavorite(favoriteInputOf(tile), labelOf(tile), null)), { on: favorite }) : null,
     dock && !dockPinned ? bigButton('saved', dockAdded ? 'Remove from Dock' : 'Add to Dock', then(() => (dockAdded ? removeTileFromDock(tile) : addTileToDock(tile))), { on: dockAdded }) : null,
     feed && !feed[0].hidden ? bigButton('back', feedLabels[0], () => feed[0].click()) : null,
@@ -8776,7 +8779,7 @@ const storeOnStage = (key, patch) => {
 const musicLibrary = () => musicArtistGroups(listFavorites().filter((item) => item.group.toLocaleLowerCase() === 'music'));
 const musicListOf = (album) => parseSource(album?.input || '').youtube?.list || '';
 const musicCurrentTrack = () => musicState?.tracks?.[musicState.index] || null;
-const musicAlbumFromState = () => (musicState ? { input: musicState.albumInput, name: musicState.albumName, poster: musicState.cover } : null);
+const musicAlbumFromState = () => (musicState ? { input: musicState.albumInput, name: musicState.albumName, poster: musicState.cover, videos: Boolean(musicState.videos) } : null);
 const musicGroupFromState = () => (musicState ? { channel: { name: musicState.artist, input: '' }, albums: [] } : null);
 const musicClock = (value) => {
   const seconds = Math.max(0, Math.round(Number(value) || 0));
@@ -9318,6 +9321,49 @@ function mvLoad(group) {
   })().finally(() => mvLoading.delete(key));
   mvLoading.set(key, ask);
   return ask;
+}
+
+/* Watch big: the music video playing in the dock moves to a tile of its own (full width on the phone), at the same
+   moment; that tile's Back to the Music player button returns it, with the rest of the videos queued. */
+let mvBig = null;
+function isMusicBig(id) { return Boolean(mvBig && (mvBig.pending || mvBig.id === id)); }
+function musicWatchBig() {
+  if (!musicState?.videos) return;
+  const track = musicCurrentTrack();
+  if (!track?.id) return;
+  const at = Math.floor(Number(musicPlayer?.info?.()?.at) || 0);
+  const state = { ...musicState, at };
+  if (isPhoneScreen() && musicPlayer) {
+    // Phone: keep the player, paused and hidden (the ready-made state), so Back can start it inside the tap —
+    // the iPhone won't start a new player with sound (notes/plans/phone-music.md).
+    closeLyrics();
+    clearInterval(musicTimer);
+    musicTimer = null;
+    musicPlayer.setPaused(true);
+    musicState = null;
+    musicPaused = true;
+    writeMusicStore(null);
+    drawMusicDock();
+    syncMusicButton();
+    paintMusic();
+    renderSound();
+  } else closeMusic();
+  mvBig = { pending: true, state };
+  const id = addStream(`https://www.youtube.com/watch?v=${track.id}${at > 2 ? `&t=${at}s` : ''}`, { mode: 'add' }, track.title);
+  if (!id) { mvBig = null; return; }
+  mvBig = { id, state };
+  const tile = tileById(id);
+  if (tile) { tile.muted = false; tile.volume = state.volume || 100; commit(); grid.viewFor(id)?.setMuted(false); }
+}
+function musicBack(id) {
+  const big = mvBig;
+  if (!big || big.id !== id) return;
+  const at = Math.floor(Number(grid.viewFor(id)?.player?.info?.()?.at) || big.state.at || 0);
+  removeTile(ws, id);
+  commit();
+  mvBig = null;
+  const state = big.state;
+  beginMusic({ channel: { name: state.artist, input: '' }, albums: [] }, { input: state.albumInput, name: state.albumName, poster: state.cover, videos: true }, state.tracks, state.index, at);
 }
 
 /** The videos as a Music player queue: each one a "song" whose video is the official video. */
@@ -9972,7 +10018,9 @@ function drawMusicDock() {
     open.classList.add('music-now-open');
     const close = iconButton('close', 'Close music player', closeMusic);
     close.classList.add('music-now-close');
-    controls.append(open, close);
+    const big = iconButton('expand', 'Watch big', musicWatchBig);
+    big.classList.add('music-now-big');
+    controls.append(big, open, close);
     dock.replaceChildren(
       holder,
       el('span', { class: 'music-now-art' }),
@@ -10017,6 +10065,7 @@ function paintMusic() {
     node.disabled = !state;
   }
   for (const node of document.querySelectorAll('.music-now-prev, .music-now-next')) node.disabled = !state;
+  for (const node of document.querySelectorAll('.music-now-big')) node.hidden = !state?.videos;
   for (const node of document.querySelectorAll('.music-now-mute')) {
     node.replaceChildren(icon(state?.muted ? 'muted' : 'sound'));
     node.title = 'Volume';

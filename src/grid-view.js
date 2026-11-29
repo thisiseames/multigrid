@@ -480,6 +480,10 @@ class TileView {
     this.listenButton = handlers.onListen && handlers.canListen?.(this.id)
       ? iconButton('headphones', 'Listen (audio only)', () => handlers.onListen(this.id)) : null;
     this.listenButton?.classList.add('strip-listen');
+    // A music video opened big from the Music player goes back to it (notes/plans/music-videos.md).
+    this.musicBackButton = handlers.musicBackFor?.(this.id)
+      ? iconButton('headphones', 'Back to the Music player', () => handlers.onMusicBack?.(this.id)) : null;
+    this.musicBackButton?.classList.add('strip-music-back');
     this.fullButton = iconButton('expand', 'Fullscreen', () => this.toggleFullscreen());
     this.fullButton.classList.add('strip-full');
     this.starButton = this.source.ok && !isNote ? iconButton('star', 'Add to favorites', () => handlers.onEditFavorite(this.id, this.starButton)) : null;
@@ -524,6 +528,7 @@ class TileView {
       this.cropButton,
       this.muteButton,
       this.listenButton,
+      this.musicBackButton,
       this.fullButton,
       iconButton('reload', 'Reload this stream', () => this.reload()),
       this.popButton,

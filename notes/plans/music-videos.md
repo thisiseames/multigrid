@@ -47,7 +47,7 @@ artists.
 ## Steps (tick + commit + push each)
 - [x] 1. src/music-videos.js: official filter, merge, recent + tests.
 - [x] 2. Artist page shelf + Play all + tap plays in the dock (laptop + phone).
-- [ ] 3. Watch big (tile / full screen) and Back.
+- [x] 3. Watch big (tile / full screen) and Back.
 - [ ] 4. New music videos row (Home + Music → New releases).
 - [ ] 5. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
@@ -63,3 +63,10 @@ artists.
   so its playlist counter (1/14) overwrote the queue's place and Next stepped the old playlist → startMusicTimer
   and musicStep only use the player's playlist buttons when musicState.list is set. Test: scratchpad mv.mjs;
   phmusic.mjs now opens Music from the phone's Music tab.
+- Step 3: dock button .music-now-big (shown only when musicState.videos) → musicWatchBig: the video at the same
+  second becomes a tile (mode 'add', sound on); the tile gets a strip button .strip-music-back (grid-view
+  handlers.musicBackFor / onMusicBack; `mvBig.pending` so the strip built during addStream already has it) and
+  the phone stream sheet a "Back to the Music player" big button → musicBack: removes the tile, beginMusic with
+  the saved queue at the tile's second. Gotchas: musicAlbumFromState must carry `videos` or Next loses Watch big;
+  on the phone Watch big keeps the player (paused, hidden, no state — the ready-made state) so Back reuses it inside
+  the tap (a new player would be refused sound by the iPhone).
