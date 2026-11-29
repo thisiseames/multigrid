@@ -401,10 +401,14 @@ const liveGrid = new GridView($('live-room-grid'), $('live-room-stage'), env, {
   favoriteName: (input) => favoriteName(input),
 }, { secondary: true });
 
+const SHORTS_FEED = /^(?:shorts|youtubeshorts):(?:feed)?$/i;
+/** The Shorts feed keeps its short name even when an older saved favourite says "YouTube Shorts". */
+const displayNameFor = (input, name) => (SHORTS_FEED.test(String(input || '')) ? 'SHORTS' : name || '');
+
 function labelOf(tile) {
   const source = parseSource(tile.input);
   if (!source.ok) return 'Not playable';
-  return favoriteNameOfTile(tile) ?? tile.title ?? source.label;
+  return displayNameFor(tile.input, favoriteNameOfTile(tile) ?? tile.title ?? source.label);
 }
 
 /** Pauses or plays one stream. Not saved: a reload plays everything again. */
@@ -6033,7 +6037,8 @@ function drawDock() {
   const dock = document.getElementById('dock');
   if (!dock) return;
   const { favorites, recent } = dockSources();
-  const items = dockItems(loadDock(), favorites, recent);
+  const items = dockItems(loadDock(), favorites, recent)
+    .map((item) => ({ ...item, name: displayNameFor(item.input, item.name) }));
   dock.replaceChildren(...items.map((item) => dockItem(item)));
   placeDockEdge();
 }
@@ -6224,7 +6229,8 @@ function openPhoneDock() {
 function drawPhoneDock() {
   if (!phoneDock) return;
   const { favorites, recent } = dockSources();
-  const items = dockItems(loadDock(), favorites, recent);
+  const items = dockItems(loadDock(), favorites, recent)
+    .map((item) => ({ ...item, name: displayNameFor(item.input, item.name) }));
   const grid = el('div', { class: 'phone-dock-grid' }, ...items.map((item) => phoneDockItem(item)));
   phoneDock.panel.replaceChildren(
     el('div', { class: 'phone-dock-head' }, el('b', { textContent: 'Dock' }), el('small', { textContent: 'Hold one to pin, move or remove it' })),
