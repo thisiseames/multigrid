@@ -1,4 +1,4 @@
-# Channel X-Ray for Twitch and Kick — plan — DONE, checked locally Nov 29
+# Channel X-Ray for Twitch and Kick — plan — DONE, live Nov 29
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md "Same feature, every place it makes sense", AGENTS.md).
@@ -98,12 +98,14 @@ with a zero or a placeholder. The same X-Ray column/sheet is used; there is no n
 - The card waits for the profile and clips before drawing. Warm caches open immediately; a cold Kick clip read
   through the reader is the slowest part (about 7 s on the test machine).
 
-## Verified locally (Nov 29, 1440 + 390)
-- Twitch HasanAbi: banner, avatar, partner check, 3.1M followers, bio, live title/category/30k watching/start,
-  six clips newest first. Clip replaced the tile; **Back to live** in X-Ray returned. Phone sheet closed on
-  clip tap, toast returned, ••• **Back to live** returned, and reopening X-Ray showed the channel card.
-- Kick xQc (offline): banner, avatar, verified check, 1.9M followers, bio, "Offline right now", six clips.
-  Kick clip played through the native HLS player and Back to live returned.
-- Twitch Riot Games (offline): 7.4M followers, bio, "Offline right now", **Last stream** "GEN vs BLG |
-  WORLDS 2026 | Finals · Nov 14", six recent clips.
-- 677 tests pass.
+## Verified live (multigrid.club, Nov 29, 1440 + 390)
+- Twitch HasanAbi at 1440: banner, avatar, partner check, 3.1M followers, bio, live title/category/
+  30k watching/start, six clips newest first. A clip replaced the tile; the X-Ray **Back to live** arrow
+  returned the channel.
+- Twitch HasanAbi on the phone: the sheet closed when a clip started, the toast's **Back to live** returned,
+  the ••• sheet showed **Back to live**, and reopening X-Ray showed the channel card with its own back arrow.
+- Kick xQc (offline) at 390: banner, avatar, verified check, 1.9M followers, bio, "Offline right now", six
+  clips. A Kick clip played in the native HLS player and **Back to live** returned the channel.
+- Twitch Riot Games (offline) at 1440 and 390: 7.4M followers, bio, "Offline right now", **Last stream**
+  "GEN vs BLG | WORLDS 2026 | Finals · Nov 14", six recent clips.
+- 677 tests pass. Live at 3ddc00b.
