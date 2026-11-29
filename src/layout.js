@@ -751,7 +751,8 @@ export function fitStage(ws, width, height, stripHeight, cinema = null) {
 export function fitLiveStage(ws, width, height, stripHeight) {
   if (!ws.fit || isPipPreset(ws.presetId)) return null;
   const shown = ws.tiles.filter((tile) => tile.place && isStream(tile));
-  if (!shown.length || !shown.every((tile) => parseSource(tile.input).kind === 'tiktoklive')) return null;
+  // The Vertical Room (ws.liveRoom) is always 9:16, whatever it holds (TikTok feeds, Reels); a wall only when it is all lives.
+  if (!shown.length || !(ws.liveRoom || shown.every((tile) => parseSource(tile.input).kind === 'tiktoklive'))) return null;
   const colUnits = sum(ws.cols);
   const rowUnits = sum(ws.rows);
   const strips = ws.rows.length * stripHeight;

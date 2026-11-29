@@ -50,7 +50,7 @@ picture-in-picture, etc. never touches the vertical rail, and both can run at on
 
 ## Steps (tick + commit + push each)
 - [x] 1. Rail rules: which inputs are "vertical" + room add/switch/restore + tests (live-room.js).
-- [ ] 2. Laptop: every way of opening TikTok/Reels goes to the rail; formats + × in the TikTok and Reels menus;
+- [x] 2. Laptop: every way of opening TikTok/Reels goes to the rail; formats + × in the TikTok and Reels menus;
        saved layouts' TikTok/Reels tiles move to the rail; restore after reload.
 - [~] 3. Phone: NOT doing — owner: "Go for laptop"; the phone stays as it is today.
 - [ ] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
@@ -59,3 +59,11 @@ picture-in-picture, etc. never touches the vertical rail, and both can run at on
 - Step 1: live-room.js isVerticalRoomSource(source, { reels }) (tiktok of any shape, tiktoklive, tiktokprofile,
   youtubeshorts, blueskyvideos, or a Reel), the `reels` flag carried by workspaceForLiveRoom / addLiveRoomFeed /
   replaceLiveRoomMain, roomSnapshot / roomFromSnapshot for the reload. Tests in live-room.test.mjs.
+- Step 2 (app.js): liveRoomFeed accepts every vertical source (+ reels flag); addStream sends TikTok/Shorts/Bluesky/
+  Reels to the room on the laptop (plain open → replaceLiveInRoom = switch the main one; newLive/newTile → add
+  beside); render() calls moveVerticalTilesToRoom() so TikTok/Reels tiles from older layouts or a synced
+  workspace leave the wall; saveVerticalRoom on every renderLivePanel/close (multigrid.verticalroom.v1) and
+  restoreVerticalRoom before the first render. TikTok and Reels menus show liveRoomLayoutRow() while the room is
+  open (the row redraws whichever menu is open) and a + "Add … beside" per row. User-facing "Live Room" → "Vertical
+  Room". Gotcha: layout.js fitLiveStage only made tiles 9:16 when every tile was a TikTok live, so feeds/Reels came
+  out 16:9 (388×243) → it now treats any room workspace (ws.liveRoom) as 9:16. Test: scratchpad vroom.mjs.

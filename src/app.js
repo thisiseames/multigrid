@@ -84,8 +84,7 @@ import { ROUNDS as PICK_ROUNDS, emptyTaste, genreWeights, mergeTaste, nextPair, 
 import { roomForGame, roomForShow, roomForTile, roomName, workspaceForRoom } from './rooms.js';
 import {
   LIVE_ROOM_MAX, LIVE_ROOM_LAYOUTS, addLiveRoomFeed, applyLiveRoomLayout,
-  liveRoomLayout, mainLiveRoomTile, replaceLiveRoomMain, workspaceForLiveRoom,
-} from './live-room.js';
+  liveRoomLayout, mainLiveRoomTile, replaceLiveRoomMain, workspaceForLiveRoom, isVerticalRoomSource, roomFromSnapshot, roomSnapshot } from './live-room.js';
 import { similarFor } from './similar.js';
 import { searchLiveSources } from './live-search.js';
 import { LRCLIB_HEADERS, bestMatch, cleanTitle, currentLine, getUrl, lyricsFor, retryDelay, searchUrl } from './lyrics.js';
@@ -359,7 +358,7 @@ const liveGrid = new GridView($('live-room-grid'), $('live-room-stage'), env, {
   tileInfo: () => null,
   onTileArt(id) {
     const tile = liveWs?.tiles.find((candidate) => candidate.id === id);
-    return tile ? liveArt(liveStatusFor(tile.input), 'fart', 'tiktok') : null;
+    return tile && parseSource(tile.input).kind === 'tiktoklive' ? liveArt(liveStatusFor(tile.input), 'fart', 'tiktok') : null;
   },
   onRemove: (id) => removeLivePanelTile(id),
   onToggleMute: (id) => toggleLivePanelMute(id),
@@ -3130,6 +3129,7 @@ function render() {
   // The top bar goes the same black as the splash and home screen, so it's one black screen.
   document.body.classList.toggle('is-wall', showHome);
   syncHome(showHome);
+  if (moveVerticalTilesToRoom()) renderLivePanel();
   $('stage').style.alignItems = '';
   if (showWelcome) renderFavorites($('welcome-favorites'), () => ({ mode: 'add' }));
   grid.render(ws);
@@ -3755,13 +3755,45 @@ function exitRoom() {
 
 /* ---------- Live Room: a vertical rail beside the wall ---------- */
 
-function liveRoomFeed(input, name = '') {
+function liveRoomFeed(input, name = '', reels = false) {
   const source = parseSource(input);
-  if (source.kind !== 'tiktoklive') return null;
+  // The Vertical Room (notes/plans/vertical-room.md): TikTok of every kind, Shorts, Bluesky and Reels, not just lives.
+  if (!isVerticalRoomSource(source, { reels })) return null;
   return {
     input,
-    name: name || favoriteName(input) || source.label || `@${source.tiktoklive.username}`,
+    name: name || favoriteName(input) || source.label || (source.tiktoklive ? `@${source.tiktoklive.username}` : ''),
+    ...(reels ? { reels: true } : {}),
   };
+}
+
+const VERTICAL_ROOM_KEY = 'multigrid.verticalroom.v1';
+/** The room is kept so a reload brings it back (laptop). */
+function saveVerticalRoom() {
+  try {
+    const saved = liveWs ? roomSnapshot(liveWs) : null;
+    if (saved) localStorage.setItem(VERTICAL_ROOM_KEY, JSON.stringify(saved));
+    else localStorage.removeItem(VERTICAL_ROOM_KEY);
+  } catch { /* not kept */ }
+}
+function restoreVerticalRoom() {
+  if (onPhoneScreen() || liveWs) return;
+  try { liveWs = roomFromSnapshot(JSON.parse(localStorage.getItem(VERTICAL_ROOM_KEY) || 'null')); } catch { liveWs = null; }
+}
+/** TikTok and Reels never sit in a wall tile on the laptop: any that are there (an older saved layout, a synced
+ *  workspace) move into the Vertical Room. */
+function moveVerticalTilesToRoom() {
+  if (onPhoneScreen()) return false;
+  const moving = ws.tiles.filter((tile) => tile.input && isVerticalRoomSource(parseSource(tile.input), { reels: tile.reels === true }));
+  if (!moving.length) return false;
+  for (const tile of moving) {
+    const feed = liveRoomFeed(tile.input, tile.title || '', tile.reels === true);
+    removeTile(ws, tile.id);
+    if (!feed) continue;
+    if (!liveWs) liveWs = workspaceForLiveRoom([feed], 'single');
+    else if (!liveWs.tiles.some((other) => other.input === feed.input)) addLiveRoomFeed(liveWs, feed);
+  }
+  saveCurrent(ws);
+  return true;
 }
 
 function labelOfLiveTile(id) {
@@ -3814,6 +3846,7 @@ function renderLivePanel() {
   panel.hidden = false;
   document.body.classList.add('has-live-room');
   liveGrid.render(liveWs);
+  saveVerticalRoom();
   paintLivePanel();
   requestAnimationFrame(() => {
     liveGrid.fit();
@@ -3835,7 +3868,10 @@ function liveRoomLayoutRow() {
       on: {
         click() {
           chooseLiveRoomLayout(item.id);
-          buildLiveMenu();
+          // Whichever menu showed the formats (Live, TikTok or Reels) redraws with the new one marked.
+          if (!$('tiktok-menu').hidden) buildTikTokMenu();
+          else if (!$('reels-menu').hidden) buildReelsMenu();
+          else buildLiveMenu();
         },
       },
     }, layoutDiagram(presetDiagram(preset), 26, 17)));
@@ -3843,18 +3879,18 @@ function liveRoomLayoutRow() {
   row.append(el('button', {
     type: 'button',
     class: 'live-room-format is-close',
-    title: 'Close Live Room',
-    aria: { label: 'Close Live Room' },
+    title: 'Close Vertical Room',
+    aria: { label: 'Close Vertical Room' },
     on: { click: () => closeLivePanel() },
   }, icon('close', 15)));
   return row;
 }
 
-function openLiveRoom(input, name = '') {
-  const feed = liveRoomFeed(input, name);
+function openLiveRoom(input, name = '', reels = false) {
+  const feed = liveRoomFeed(input, name, reels);
   if (!feed) return false;
   liveRoomAddMode = false;
-  if (liveWs) return Boolean(addLiveToRoom(input, name));
+  if (liveWs) return Boolean(addLiveToRoom(input, name, reels));
   if (onPhoneScreen()) {
     toast('The Live Room is for the laptop. Add a live to the wall on the phone.');
     return false;
@@ -3867,7 +3903,7 @@ function openLiveRoom(input, name = '') {
   liveTab = 'tiktok';
   render();
   renderLivePanel();
-  toast('Live Room open.', { label: 'Close', run: closeLivePanel });
+  toast('Vertical Room open.', { label: 'Close', run: closeLivePanel });
   return true;
 }
 
@@ -3881,16 +3917,17 @@ function closeLivePanel() {
   liveGrid.clear();
   closePopovers();
   grid.fit();
-  toast('Live Room closed.');
+  saveVerticalRoom();
+  toast('Vertical Room closed.');
 }
 
 /** Kept for anything that still calls the old room name. */
-function addLiveToRoom(input, name = '') {
+function addLiveToRoom(input, name = '', reels = false) {
   if (!liveWs) {
-    openLiveRoom(input, name);
+    openLiveRoom(input, name, reels);
     return liveWs?.tiles.find((tile) => tile.input === input)?.id || '';
   }
-  const feed = liveRoomFeed(input, name);
+  const feed = liveRoomFeed(input, name, reels);
   if (!feed) return '';
   const existing = liveWs.tiles.find((tile) => tile.input === feed.input);
   if (existing) {
@@ -3901,7 +3938,7 @@ function addLiveToRoom(input, name = '') {
   }
   const id = addLiveRoomFeed(liveWs, feed);
   if (!id) {
-    toast('The Live Room holds four lives. Remove one first.');
+    toast('The Vertical Room holds four. Remove one first.');
     return '';
   }
   closePopovers();
@@ -3909,12 +3946,12 @@ function addLiveToRoom(input, name = '') {
   return id;
 }
 
-function replaceLiveInRoom(input, name = '') {
+function replaceLiveInRoom(input, name = '', reels = false) {
   if (!liveWs) {
-    openLiveRoom(input, name);
+    openLiveRoom(input, name, reels);
     return liveWs?.tiles.find((tile) => tile.input === input)?.id || '';
   }
-  const feed = liveRoomFeed(input, name);
+  const feed = liveRoomFeed(input, name, reels);
   if (!feed) return '';
   const id = replaceLiveRoomMain(liveWs, feed);
   if (!id) return '';
@@ -3963,7 +4000,7 @@ function toggleLivePanelMute(id) {
 function openLiveRoomPicker() {
   if (!liveWs) return;
   if (liveWs.tiles.filter((tile) => tile.input).length >= LIVE_ROOM_MAX) {
-    toast('The Live Room holds four lives. Remove one first.');
+    toast('The Vertical Room holds four. Remove one first.');
     return;
   }
   closePopovers();
@@ -3977,7 +4014,7 @@ function chooseLiveRoomLayout(id) {
   applyLiveRoomLayout(liveWs, id);
   renderLivePanel();
   const hidden = hiddenTiles(liveWs).length;
-  if (hidden) toast(`${hidden} ${hidden === 1 ? 'live is' : 'lives are'} hidden by this layout. Choose 2 × 2 to show them.`);
+  if (hidden) toast(`${hidden} ${hidden === 1 ? 'is' : 'are'} hidden by this layout. Choose 2 × 2 to show them.`);
 }
 
 async function retuneRoom({ silent = false } = {}) {
@@ -6512,10 +6549,15 @@ function addStream(input, target = { mode: 'add' }, title = '', page = '', event
     ? options.favorite.trim()
     : '';
   const source = parseSource(input);
-  // TikTok lives added while the Live Room is open go into the rail, never into the wall.
-  if (liveWs && source.kind === 'tiktoklive') return addLiveToRoom(input, title) || null;
   const savedFavorite = listFavorites().find((item) => item.input === input);
   const reels = Boolean(target.reels) || (isWebsite(input) && isReelsFolder(savedFavorite?.group));
+  // The Vertical Room (laptop; notes/plans/vertical-room.md): TikTok, Shorts, Bluesky and Reels open beside the wall,
+  // never in a tile. A plain open switches the room's main picture; "another"/+ adds one beside it.
+  if (!onPhoneScreen() && isVerticalRoomSource(source, { reels })) {
+    const name = title || favoriteName(input) || '';
+    const id = target.newLive === true || target.newTile === true ? addLiveToRoom(input, name, reels) : replaceLiveInRoom(input, name, reels);
+    return id || null;
+  }
   // A podcast is audio, so it plays in the dock instead of taking a tile.
   if (source.kind === 'audio') {
     openPodcast(input, { title: title || favoriteName(input) || '', from: '' });
@@ -18308,6 +18350,7 @@ function buildReelsMenu(focusInput = null) {
     return el('li', { class: 'saved-row reels-item' },
       main,
       el('span', { class: 'row-actions reels-actions' },
+        liveWs ? action('plus', `Add ${item.name} beside`, false, () => { closePopovers(); addStream(item.input, { mode: 'add', reels: true, newTile: true }); }) : null,
         action('up', `Move ${item.name} up`, index === 0, () => move(item, -1)),
         action('down', `Move ${item.name} down`, index === reels.length - 1, () => move(item, 1)),
         action('trash', `Remove ${item.name} from Reels`, false, () => remove(item), true)));
@@ -18349,6 +18392,8 @@ function buildReelsMenu(focusInput = null) {
     el('div', { class: 'reels-head' },
       el('span', { textContent: 'Reels' }),
       el('small', { textContent: reels.length ? `${reels.length} ${reels.length === 1 ? 'feed' : 'feeds'}` : 'Vertical feeds' })),
+    // The Vertical Room's formats and × while it's open (notes/plans/vertical-room.md).
+    liveWs ? liveRoomLayoutRow() : null,
     el('ul', { class: 'reels-list' }, shortsRow, blueskyRow, ...reels.map(row)),
     reels.length ? null : el('p', { class: 'reels-empty', textContent: 'Save a website in a folder called REELS to add another reel.' }),
     el('div', { class: 'reels-foot' },
@@ -18516,6 +18561,11 @@ function buildTikTokMenu() {
       },
       art,
       el('span', { class: 'reels-text' }, el('b', { textContent: account.label }), sub ? el('small', { textContent: sub }) : null)),
+      // With the Vertical Room open, + puts this account beside what's playing instead of switching it.
+      liveWs ? el('button', {
+        type: 'button', class: 'tiktok-star tiktok-beside', title: `Add ${account.label} beside`, aria: { label: `Add ${account.label} beside` },
+        on: { click(event) { event.stopPropagation(); closePopovers(); addStream(account.input, { mode: 'add', newTile: true }); } },
+      }, icon('plus', 14)) : null,
       el('button', {
         type: 'button', class: 'tiktok-profile-action',
         title: `Open ${account.label} profile`,
@@ -18602,6 +18652,7 @@ function buildTikTokMenu() {
     el('div', { class: 'reels-head' },
       el('span', { textContent: 'TikTok' }),
       count),
+    liveWs ? liveRoomLayoutRow() : null,
     el('div', { class: 'tiktok-search' }, form, error),
     // Following (notes/plans/tiktok-following.md): every account's newest video, one account at a time.
     el('button', {
@@ -19282,7 +19333,9 @@ buildStarters();
 prepareAutoplaySound();
 if (daypartPreview) homeOpen = true;
 ensureLiveFolder();
+restoreVerticalRoom();
 render();
+if (liveWs) renderLivePanel();
 initDesk();
 if (daypartPreview) toast(`Daypart home: ${daypartFor(previewClock()).label}.`);
 if (typeof ResizeObserver === 'function') new ResizeObserver(() => { if (tvMode) requestAnimationFrame(fitTvTiles); }).observe($('stage'));
