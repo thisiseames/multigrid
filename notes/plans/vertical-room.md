@@ -28,7 +28,8 @@ picture-in-picture, etc. never touches the vertical rail, and both can run at on
    as now.
 7. **Phone:** no room for a side rail, so on the phone vertical things open as a full-screen vertical layer over
    the wall (the wall keeps playing underneath, muted while the layer has the sound), with × to close. TikTok lives on
-   the phone still need the laptop extension (unchanged).
+   the phone still need the laptop extension (unchanged). Catch (house rule: nothing over a Twitch player): a Twitch
+   stream under the layer would pause while the layer is open — the other choice is to keep the phone as it is today.
 8. **Sound:** one sound — when the rail item is unmuted, the wall mutes (as the Live Room does).
 
 ## Researched (Nov 29)
