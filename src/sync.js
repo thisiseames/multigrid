@@ -45,7 +45,7 @@ export function setSyncsSocial(on) {
 }
 
 /** Every favorite, saved layout and Continue watching place as keyed items. Local items stay here. */
-export function itemsOf({ favorites, layouts, places = {}, taste = null, tiktokDock = null }, { social = true } = {}) {
+export function itemsOf({ favorites, layouts, places = {}, taste = null, tiktokDock = null, dock = null }, { social = true } = {}) {
   const items = {};
   for (const { input, name, group, logo, poster, sources } of favorites) {
     if (isLocalFavorite({ input, group }, social)) continue;
@@ -68,6 +68,8 @@ export function itemsOf({ favorites, layouts, places = {}, taste = null, tiktokD
   for (const key of (taste?.seen ?? []).slice(-MAX_SEEN)) if (key) items[`ts:${key}`] = 1;
   // The TikTok favourites dock travels with TikTok follows: only when that setting is on (notes/plans/tiktok-dock.md).
   if (social && Array.isArray(tiktokDock)) items['tkdock'] = { list: tiktokDock };
+  // The Dock's pins, added and removed tiles (notes/plans/phone-dock.md); "most opened" stays on each device.
+  if (dock && typeof dock === 'object') items['dock'] = { pins: dock.pins || [], added: dock.added || [], hidden: dock.hidden || [] };
   return items;
 }
 
@@ -120,7 +122,12 @@ export function listsOf(doc, { favorites, layouts }, { social = true } = {}) {
     seen: live('ts:').map(([key]) => key.slice(3)),
   };
   const dock = doc.tkdock?.v?.list;
-  return { favorites: [...added, ...kept], layouts: lays, places, taste, ...(social && Array.isArray(dock) ? { tiktokDock: dock } : {}) };
+  const shared = doc.dock?.v;
+  return {
+    favorites: [...added, ...kept], layouts: lays, places, taste,
+    ...(social && Array.isArray(dock) ? { tiktokDock: dock } : {}),
+    ...(shared && typeof shared === 'object' ? { dock: shared } : {}),
+  };
 }
 
 /** A fresh pairing code like "K7Q2-M9XD". */
@@ -293,6 +300,8 @@ export async function startSync(store, onApplied) {
     const keep = new Set(lists.favorites.filter((item) => isLocalFavorite(item, social)).map((item) => `f:${item.input}`));
     // With follows kept local, this device's TikTok dock neither travels nor counts as removed for the others.
     if (!social) keep.add('tkdock');
+    // A device that never set up its Dock sends none; that isn't a removal of the others' Dock.
+    keep.add('dock');
     const changes = stamp(itemsOf(lists, { social }), readState()?.seen || {}, Date.now(), keep);
     if (!Object.keys(changes).length) return false;
     doc = merge(doc, changes);

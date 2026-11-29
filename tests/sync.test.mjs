@@ -219,3 +219,14 @@ test('Pick One taste travels: choices and Seen it marks round-trip through the d
   const many = itemsOf({ favorites: [], layouts: [], taste: { picks: Array.from({ length: 300 }, (_, i) => ({ w: `a${i}`, l: `b${i}`, at: i })), seen: [] } });
   assert.equal(Object.keys(many).length, 200, 'the newest 200 choices');
 });
+
+test('the Dock travels as one item; none from a device that never set it up', async () => {
+  const { itemsOf, listsOf } = await import('../src/sync.js');
+  const base = { favorites: [], layouts: [] };
+  assert.equal('dock' in itemsOf(base), false);
+  const items = itemsOf({ ...base, dock: { pins: ['a'], added: [], hidden: [] } });
+  assert.deepEqual(items.dock, { pins: ['a'], added: [], hidden: [] });
+  const doc = { dock: { t: 1, v: items.dock } };
+  assert.deepEqual(listsOf(doc, base).dock, { pins: ['a'], added: [], hidden: [] });
+  assert.equal('dock' in listsOf({}, base), false);
+});

@@ -108,7 +108,7 @@ import { articleOf, articleQuery, extractOf, triviaFacts, wikiTextUrl } from './
 import { isDocked as isTikTokDocked, moveDock as moveTikTokDock, readDock as readTikTokDock, toggleDock as toggleTikTokDock, writeDock as writeTikTokDock } from './tiktok-dock.js';
 import { READER_HEADERS as FAL_HEADERS, deezerSearchUrl, deezerTopUrl, fansAlsoLike, fansText, forYou, parseSimilar, parseTop, pickDeezer, readJson as falJson, similarUrl } from './fans-also-like.js';
 import {
-  addToDock, canPinToDock, dockItems, freeDockSlots, isAdded as isDockAdded, isPinned as isDockPinned,
+  addToDock, canPinToDock, dockItems, dockShared, freeDockSlots, withSharedDock, isAdded as isDockAdded, isPinned as isDockPinned,
   loadDock, movePin as moveDockPin, noteOpen as noteDockOpen, pin as dockPin, removeFromDock,
   reorderPin as reorderDockPin, saveDock, unpin as dockUnpin,
 } from './dock.js';
@@ -16295,17 +16295,19 @@ $('today-button').addEventListener('click', () => {
 
 // Paired devices keep favorites and saved layouts the same. See sync.js.
 const syncStore = {
-  read: () => ({ ...syncedLists(), places: allPlaces(), taste: pickTaste(), tiktokDock: readTikTokDock() }),
+  read: () => ({ ...syncedLists(), places: allPlaces(), taste: pickTaste(), tiktokDock: readTikTokDock(), dock: dockShared(loadDock()) }),
   write: (lists) => {
     replaceSynced(lists); replacePlaces(lists.places);
     if (lists.taste) replacePickTaste(lists.taste);
     if (Array.isArray(lists.tiktokDock)) writeTikTokDock(lists.tiktokDock);
+    if (lists.dock) { saveDock(withSharedDock(loadDock(), lists.dock), { quiet: true }); drawDock(); }
   },
   onChange: (watch) => {
     onSyncedChange(() => watch('list'));
     // Pick One's choices and Seen it marks travel too.
     window.addEventListener('multigrid:pickone', () => watch('list'));
     window.addEventListener('multigrid:tiktokdock', () => watch('list'));
+    window.addEventListener('multigrid:dock', () => watch('list'));
     onPlacesChange((now) => watch(now ? 'pause' : 'place'));
   },
 };

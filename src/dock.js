@@ -34,7 +34,23 @@ export function dockData(saved) {
   const hidden = Array.isArray(saved?.hidden)
     ? saved.hidden.filter((input, at, list) => typeof input === 'string' && input && list.indexOf(input) === at)
     : [];
-  return { pins, opens, added, hidden };
+  const edited = Number.isFinite(saved?.edited) ? saved.edited : 0;
+  return { pins, opens, added, hidden, ...(edited ? { edited } : {}) };
+}
+
+const sharedOf = (data) => ({ pins: data.pins, added: data.added, hidden: data.hidden });
+
+/** What Sync carries between devices: the pins, added tiles and removed ones (not "most opened", which is each
+ * device's own). Null for a dock never set up on this device, so a fresh phone can't wipe the laptop's pins. */
+export function dockShared(data) {
+  const shared = sharedOf(data);
+  return data.edited || shared.pins.length || shared.added.length || shared.hidden.length ? shared : null;
+}
+
+/** The dock with another device's pins, added and removed tiles; this device's opens stay. */
+export function withSharedDock(data, shared) {
+  const incoming = dockData({ ...shared, opens: data.opens });
+  return { ...incoming, opens: data.opens, edited: data.edited || Date.now() };
 }
 
 /** The dock with one more open of a stream; opens older than 30 days are dropped. */
@@ -151,6 +167,11 @@ export function loadDock() {
   try { return dockData(JSON.parse(localStorage.getItem(KEY) || 'null')); } catch { return dockData(null); }
 }
 
-export function saveDock(data) {
-  try { localStorage.setItem(KEY, JSON.stringify(data)); } catch { /* not remembered */ }
+/** Store the dock. A change to what Sync carries is stamped and announced ('multigrid:dock'). */
+export function saveDock(data, { quiet = false } = {}) {
+  const before = loadDock();
+  const changed = JSON.stringify(sharedOf(before)) !== JSON.stringify(sharedOf(dockData(data)));
+  const out = changed && !quiet ? { ...data, edited: Date.now() } : { ...data, ...(data.edited || before.edited ? { edited: data.edited || before.edited } : {}) };
+  try { localStorage.setItem(KEY, JSON.stringify(out)); } catch { /* not remembered */ }
+  if (changed && !quiet) globalThis.dispatchEvent?.(new CustomEvent('multigrid:dock'));
 }

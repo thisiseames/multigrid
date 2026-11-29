@@ -42,8 +42,12 @@ should always show, even with no artists saved.
 
 ## Steps (tick + commit + push each)
 - [x] 1. Music tab always shown (phone.js / index.html).
-- [ ] 2. Dock in Sync: src/sync.js item for pins/added/hidden + tests; app wiring (read/write/onChange).
+- [x] 2. Dock in Sync: src/sync.js item for pins/added/hidden + tests; app wiring (read/write/onChange).
 - [ ] 3. Phone Dock panel: hold Watch opens it; 4 × 3 grid; tap plays; hold item menu; close by tap outside/swipe.
 - [ ] 4. Check at 390 + 1280 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
+- Step 2: dock.js `dockShared(data)` (pins/added/hidden, or null for a dock never set up — so a fresh phone can't wipe
+  the laptop's pins), `withSharedDock(data, shared)` (keeps this device's opens), `saveDock` stamps `edited` and fires
+  'multigrid:dock' only when the shared part changes (opens don't); `{ quiet: true }` for incoming. sync.js: one
+  `dock` item; `keep.add('dock')` so a device without one isn't a removal. app.js syncStore read/write/onChange.

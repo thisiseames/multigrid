@@ -104,3 +104,34 @@ test('pin, unpin, and old opens dropped', () => {
   data = noteOpen(data, at(3), now);
   assert.deepEqual(Object.keys(data.opens), [at(3)]);
 });
+
+test('Sync carries pins, added and removed tiles, never a fresh dock (notes/plans/phone-dock.md)', async () => {
+  const { dockShared, withSharedDock, saveDock, loadDock } = await import('../src/dock.js');
+  assert.equal(dockShared(dockData(null)), null);
+  assert.deepEqual(dockShared(dockData({ pins: ['a'], opens: { b: [1] } })), { pins: ['a'], added: [], hidden: [] });
+  // Once this device changed its dock, even an empty one travels (unpinning the last pin must sync).
+  assert.deepEqual(dockShared(dockData({ edited: 5 })), { pins: [], added: [], hidden: [] });
+  const mine = dockData({ pins: ['x'], opens: { x: [10] } });
+  const merged = withSharedDock(mine, { pins: ['a', 'b'], added: [{ input: 'c', name: 'C' }], hidden: ['d'] });
+  assert.deepEqual(merged.pins, ['a', 'b']);
+  assert.deepEqual(merged.added, [{ input: 'c', name: 'C' }]);
+  assert.deepEqual(merged.hidden, ['d']);
+  assert.deepEqual(merged.opens, { x: [10] });
+  // saveDock stamps and announces only changes to what Sync carries.
+  const store = new Map();
+  globalThis.localStorage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v), removeItem: (k) => store.delete(k) };
+  let told = 0;
+  globalThis.addEventListener ??= () => {};
+  const realDispatch = globalThis.dispatchEvent;
+  globalThis.dispatchEvent = () => { told += 1; return true; };
+  saveDock(dockData({ opens: { a: [1] } }));
+  assert.equal(told, 0);
+  assert.equal(loadDock().edited, undefined);
+  saveDock({ ...loadDock(), pins: ['a'] });
+  assert.equal(told, 1);
+  assert.ok(loadDock().edited > 0);
+  saveDock({ ...loadDock(), pins: ['b'] }, { quiet: true });
+  assert.equal(told, 1);
+  globalThis.dispatchEvent = realDispatch;
+  delete globalThis.localStorage;
+});
