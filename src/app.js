@@ -1814,7 +1814,7 @@ function homeAddAction({ title, year = 0, kind = '', favorites = listFavorites()
 let personSearchBox = null;
 
 /** A person's existing X-Ray profile in its own sheet, with no stream required to search. */
-async function openPersonProfile(person) {
+async function openPersonProfile(person, { fromQuery = '' } = {}) {
   if (!personSearchBox) {
     personSearchBox = el('dialog', { id: 'person-box', class: 'dialog tidy-box xray-box person-box', aria: { label: 'Person' } });
     personSearchBox.addEventListener('click', (event) => { if (event.target === personSearchBox) personSearchBox.close(); });
@@ -1822,6 +1822,10 @@ async function openPersonProfile(person) {
   }
   const box = personSearchBox;
   const head = el('div', { class: 'xr-head' },
+    fromQuery ? iconButton('back', 'Back to search', () => {
+      box.close();
+      openSeriesSearch({ kind: 'person', query: fromQuery, selectQuery: true });
+    }) : null,
     el('span', { class: 'xr-title', textContent: 'Person' }),
     iconButton('close', 'Close', () => box.close()));
   const body = el('div', { class: 'xr-body' });
@@ -1935,7 +1939,7 @@ async function openTvCalendar() {
 }
 
 /** Find a film, show or both by name, then add the chosen result. */
-function openSeriesSearch({ query = '', kind = 'show', year = 0 } = {}) {
+function openSeriesSearch({ query = '', kind = 'show', year = 0, selectQuery = false } = {}) {
   const personMode = kind === 'person';
   const media = personMode ? 'person' : kind === 'film' ? 'film' : kind === 'any' ? 'any' : 'show';
   const heading = personMode ? 'Find a person' : media === 'film' ? 'Find a movie' : media === 'any' ? 'Find a title' : 'Find a show';
@@ -2005,7 +2009,7 @@ function openSeriesSearch({ query = '', kind = 'show', year = 0 } = {}) {
       }
       return el('button', {
         type: 'button', class: 'ch-row show-row', title: `Open ${item.name}`,
-        on: { click: () => { box.close(); openPersonProfile(item); } },
+        on: { click: () => { box.close(); openPersonProfile(item, { fromQuery: input.value }); } },
       },
       art,
       el('span', { class: 'ch-text' },
@@ -2096,6 +2100,7 @@ function openSeriesSearch({ query = '', kind = 'show', year = 0 } = {}) {
   }));
   openDialog(box);
   input.focus();
+  if (selectQuery) input.select();
   if (query.trim()) search(query);
 }
 
