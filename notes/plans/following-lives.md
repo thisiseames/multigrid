@@ -1,4 +1,4 @@
-# Lives in Following — plan (waiting for the owner's go)
+# Lives in Following — plan (owner said go Nov 29; building)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Owner's devices: MacBook (Chrome) + iPhone (Chrome).
@@ -38,9 +38,12 @@ card, and the Following rows in the TikTok and Reels menus show how many are liv
   adds it to the Vertical Room; an ended reply removes it. 390: no LIVE cards, nothing broken.
 
 ## Steps (tick + commit + push each)
-- [ ] 1. Which accounts to check + live list (tiktok-following.js) + tests.
+- [x] 1. Which accounts to check + live list (tiktok-following.js) + tests.
 - [ ] 2. Background check every 2 minutes (laptop, extension) → live list; menu marks.
 - [ ] 3. LIVE cards in the Following scroller (live player in the card, Open beside, ended → move on).
 - [ ] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
+- Step 1: tiktok-following.js liveCandidates (starred, Live folder, most watched; max 25), liveCardsFrom (live only,
+  most viewers first, id `live:<name>`), noteWatched / watchCounts (multigrid.tiktokwatchcount.v1, local), the live
+  list (setFollowingLives / followingLives, event 'multigrid:followinglives').

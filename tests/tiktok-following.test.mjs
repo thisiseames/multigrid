@@ -70,3 +70,18 @@ test('the watched list travels with Sync', async () => {
   const doc = Object.fromEntries(Object.entries(items).map(([key, val]) => [key, { t: 1, v: val }]));
   assert.deepEqual(listsOf(doc, { favorites: [], layouts: [] }).tiktokSeen, { '7000000000000000001': 5 });
 });
+
+test('Lives in Following: which accounts are checked, and the LIVE cards', async () => {
+  const { liveCandidates, liveCardsFrom, noteWatched, watchCounts } = await import('../src/tiktok-following.js');
+  const list = liveCandidates({ starred: ['@NBA', 'espn'], liveFolder: ['nba', 'kaicenat'], counts: { hasandpiker: 9, espn: 4, other: 1 }, mostWatched: 2, max: 25 });
+  assert.deepEqual(list, ['nba', 'espn', 'kaicenat', 'hasandpiker']);
+  assert.equal(liveCandidates({ starred: Array.from({ length: 40 }, (_, i) => `a${i}`) }).length, 25);
+  const cards = liveCardsFrom({ nba: { live: true, viewers: 50, title: 'Game' }, espn: { live: false }, kaicenat: { live: true, viewers: 9000, username: 'KaiCenat' } });
+  assert.deepEqual(cards.map((card) => card.id), ['live:kaicenat', 'live:nba']);
+  assert.equal(cards[0].handle, 'KaiCenat');
+  assert.equal(cards[0].live, true);
+  const store = new Map();
+  const storage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) };
+  noteWatched('@ESPN', storage); noteWatched('espn', storage);
+  assert.deepEqual(watchCounts(storage), { espn: 2 });
+});
