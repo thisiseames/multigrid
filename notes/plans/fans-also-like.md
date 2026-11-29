@@ -1,4 +1,4 @@
-# Fans also like (Music) — plan (owner said go Nov 29; building)
+# Fans also like (Music) — plan — DONE, live Nov 29
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Owner's devices: MacBook (Chrome) + iPhone.
@@ -55,7 +55,7 @@ Music's own "More like this": artists similar to yours that you don't have yet.
 - [x] 1. src/fans-also-like.js: addresses, parses (ListenBrainz, Deezer), skip yours, For you ranking + tests.
 - [x] 2. Fans also like row + the new artist's page (top songs, albums, Play).
 - [x] 3. Add to Music (album + channel → artist card); For you tab.
-- [ ] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
+- [x] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
 - src/fans-also-like.js (step 1): similarUrl / deezerSearchUrl / deezerTopUrl (through r.jina.ai, header
@@ -74,3 +74,13 @@ Music's own "More like this": artists similar to yours that you don't have yet.
   the reader answered 27–31 reads with 200 in a run).
 - Deezer pictures (cdn-images.dzcdn.net) are blocked on the test machine: blank circles there.
 - Test script: scratchpad fal.mjs / fal2.mjs (Music pack + Drake; MusicBrainz through Node; stand-in YouTube).
+
+## Verified live (multigrid.club, Nov 29, 1280 + 390; Music pack + Drake)
+- Drake → Fans also like: Kendrick Lamar, Rihanna, Travis Scott, Nicki Minaj, Future, JAŸ-Z (Ye, The Weeknd, Lil Wayne
+  skipped as yours).
+- Kendrick Lamar's page: 6.2M fans on Deezer; Top songs Not Like Us, luther, HUMBLE., All The Stars, tv off; Albums
+  GNX, Mr. Morale…, DAMN., To Pimp a Butterfly…; Play Not Like Us → Music player (stand-in YouTube); Add to Music on
+  GNX → "KENDRICK LAMAR · GNX" + KENDRICK LAMAR channel (Topic) → his card.
+- For you (laptop, complete): Travis Scott (like Bad Bunny, Childish Gambino, Drake +7), Rihanna, Ariana Grande,
+  Post Malone, Future… Phone: fills in artist by artist (was partial when read).
+- Not seen here: real YouTube playback, Deezer pictures (blocked on the test machine).
