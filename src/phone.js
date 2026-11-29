@@ -111,10 +111,7 @@ const syncGuideTab = () => { $('tab-guide').hidden = $('guide-button').hidden; }
 new MutationObserver(syncGuideTab).observe($('guide-button'), { attributes: true, attributeFilter: ['hidden'] });
 syncGuideTab();
 
-// The Music tab shows when the Music player does: it needs artists in the MUSIC folder (or a song playing).
-const syncMusicTab = () => { $('tab-music').hidden = $('music-button').hidden; };
-new MutationObserver(syncMusicTab).observe($('music-button'), { attributes: true, attributeFilter: ['hidden'] });
-syncMusicTab();
+// The Music tab is always there (owner, Nov 29); with no artists it opens the Music sheet's empty message.
 
 /* ---------- Sheet head: close, Matches/Standings, swipe down ---------- */
 

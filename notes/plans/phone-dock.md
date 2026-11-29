@@ -1,4 +1,4 @@
-# Phone Dock (hold Watch) + Music tab always shown — plan (waiting for the owner's go)
+# Phone Dock (hold Watch) + Music tab always shown — plan (owner said go Nov 29; building)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Owner's devices: MacBook (Chrome) + iPhone (Chrome).
@@ -41,7 +41,7 @@ should always show, even with no artists saved.
 - Not testable here: a real iPhone's hold feel. The owner checks on his iPhone.
 
 ## Steps (tick + commit + push each)
-- [ ] 1. Music tab always shown (phone.js / index.html).
+- [x] 1. Music tab always shown (phone.js / index.html).
 - [ ] 2. Dock in Sync: src/sync.js item for pins/added/hidden + tests; app wiring (read/write/onChange).
 - [ ] 3. Phone Dock panel: hold Watch opens it; 4 × 3 grid; tap plays; hold item menu; close by tap outside/swipe.
 - [ ] 4. Check at 390 + 1280 locally, push, verify live, notes (history, product-map), plan DONE.
