@@ -1,4 +1,4 @@
-# Trivia for songs (Music X-Ray) — plan (owner said go Nov 29; building)
+# Trivia for songs (Music X-Ray) — plan — DONE, live Nov 29
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md "Same feature, every place it makes sense", AGENTS.md).
@@ -52,7 +52,7 @@ Timbaland and Justin Timberlake; Patrick Stump deliberately slurred the "Sugar, 
 ## Steps (tick + commit + push each)
 - [x] 1. src/trivia.js: music sections + song-article check; tests with saved extracts.
 - [x] 2. About: find the song's article (work → Wikidata, else guesses), Trivia section (+ album fallback).
-- [ ] 3. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
+- [x] 3. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
 - src/trivia.js (step 1): productionSections(extract, 'song') reads SONG_SECTIONS (Background, Development,
@@ -69,3 +69,9 @@ Timbaland and Justin Timberlake; Patrick Stump deliberately slurred the "Sugar, 
   "Album"), cached a week in filmsCached.
 - Test script: scratchpad st.mjs (Graduation from the Music pack, stand-in YouTube, MusicBrainz/Wikipedia/Wikidata
   through Node). "Stronger" → 7 facts; "Drunk and Hot Girls" (no article) → 4 Graduation facts.
+
+## Verified live (multigrid.club, Nov 29, 1280 + 390; stand-in YouTube, Wikimedia/MusicBrainz through Node)
+- Kanye West "Stronger" (Graduation) → About → Trivia: the Timbaland/Timberlake challenge, the drums (Pharrell, Swizz
+  Beatz), Mike Dean's outro, the three studios, the 12-day guerrilla video shoot, the Daft Punk cameos.
+- Checked locally: "Drunk and Hot Girls" (no article) → 4 Graduation facts tagged ALBUM.
+- Not seen here: real YouTube playback. The Fall Out Boy song was covered by the unit test (deliberately slurred chorus).
