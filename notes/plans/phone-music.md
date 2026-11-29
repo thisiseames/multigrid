@@ -1,4 +1,4 @@
-# Music plays on the iPhone — plan (owner said go Nov 29; building)
+# Music plays on the iPhone — DONE (Nov 29; live — owner to confirm on his iPhone)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Owner's devices: MacBook (Chrome) + iPhone (Chrome).
@@ -38,7 +38,7 @@ Any agent can pick this up: do the steps in order, tick each box, commit + push 
 ## Steps (tick + commit + push each)
 - [x] 1. Dock state: Play until YouTube reports playing (`musicPaused` true on start; onPlayState sets it).
 - [x] 2. Phone: ready-made music player when the Music sheet opens; song taps load + unmute + play inside the tap.
-- [ ] 3. Check with the user-gesture autoplay rule at 390 and 1280, push, verify live, notes, plan DONE.
+- [x] 3. Check with the user-gesture autoplay rule at 390 and 1280, push, verify live, notes, plan DONE.
 
 ## Gotchas found while building
 - Built (steps 1–2): app.js `beginMusic` starts with `musicPaused = true` (onPlayState flips it); `musicPause` always
