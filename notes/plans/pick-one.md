@@ -1,0 +1,68 @@
+# Pick One — plan (waiting for go)
+
+Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
+(push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Owner's devices: MacBook (Chrome) + iPhone.
+
+## What it is
+For when you don't know what to watch: two title cards side by side, "Which would you rather watch?", tap one,
+about 10 rounds (~1 minute), then **3 picks for tonight** with Play. Each pick also teaches MULTIGRID your taste
+(it syncs, and The Multigrid Ten uses it). Researched Nov 29: Flickchart (pairwise ranking since 2009), Elo-style
+"pick between two" apps, Beli-style ranking apps; Netflix's onboarding "choose a few titles"; recommender research:
+pairwise choices take less effort and are more reliable than star ratings for a new user.
+
+## Running cost: $0 a month
+- Titles: what MULTIGRID already has (catalog.json, lists.json, similar.json: 418 titles with pictures, genres and
+  scores) **plus classics**: the weekly catalog job (GitHub Actions, free on a public repo) also asks JustWatch's
+  free popularTitles for all-time popular films and series by decade (1970s–2010s), ~500–800 more titles.
+- Play/Add: Atlantic, as The Multigrid Ten does. No new service, no key, no account.
+
+## My defaults (each: change it?)
+1. **Name:** Pick One (owner's choice).
+2. **Ways in:** a "Not sure what to watch? Pick one" card on Home (laptop and phone), and a **Pick One** button in The
+   Multigrid Ten row's heading.
+3. **The sheet:** full screen; Films / Series / Both at the top (remembers the last); two big backdrop cards (title,
+   year, genres, IMDb and RT); tap a card = pick; **Neither** = new pair; **Seen it** on a card = never suggest it.
+   One white button rule: the cards are pictures, the controls outlined.
+4. **The question:** "Which would you rather watch?" (works for titles you haven't seen).
+5. **Rounds:** 10, then "Your picks": 3 titles not shown in the duels, each with Play (Atlantic) and Add (to Series /
+   Movies), like the Ten's billboard; **Keep going** = 10 more rounds and new picks.
+6. **Pairs:** the first 4 far apart (different genres and decades) to find your broad lean, then narrower (within
+   your leading genres: newer vs older, lighter vs darker); each title scored Elo-style; a title appears at most
+   once per session.
+7. **Picks:** from the winners' "More like this" neighbours (similar.json) and genre leanings, weighted by scores;
+   never something in your favourites, part-watched, finished or marked Seen it.
+8. **Starting point:** your Series/Movies favourites, part-watched places and finished titles (the Ten's taste),
+   so round 1 isn't blind; all of your favourites count (matched through the pool and their similar titles), not
+   only the ones in the 308-title catalogue (today's Ten limitation), and the Ten gets that fuller taste too.
+9. **Sync:** your Pick One choices and Seen it marks sync with your favourites; The Multigrid Ten's taste then
+   agrees on the MacBook and the iPhone.
+10. **Classics in the Ten:** the classics feed Pick One only; The Multigrid Ten keeps its current-popular pool
+    (so the Ten stays "what's good now").
+
+## Researched (Nov 29)
+- Pool today: catalog.json 308 (70 films, 238 series; title, year, kind, genres, image, desc, imdb, imdbVotes, rt),
+  lists.json 9 lists / 180 entries, similar.json 60 films + 48 series with neighbours → 418 unique titles with
+  pictures; 263 from 2020+, 82 before 2010, 26 before 2000.
+- tools/build-catalog.mjs asks JustWatch popularTitles (CA, first 100, a genre filter); a release-year filter per
+  decade gives the classics. catalog.yml runs it daily.
+- src/for-you.js tasteOf counts a favourite only if its title is in catalog.json (so most Atlantic series favourites
+  don't shape the Ten); "the taste never leaves the browser" today.
+- Sync (src/sync.js) carries favorites, layouts and Continue watching places as keyed items; Pick One adds keyed
+  taste items the same way.
+
+## How I'll verify
+- Unit tests: pair choice (spread first, then narrowing), Elo updates, picks (excluding favourites/seen, from
+  neighbours), taste merge with favourites, classics query/merge.
+- Run the catalog job locally: count classics by decade, spot-check a few.
+- Real Chrome at 1280 and 390, locally then on multigrid.club, throwaway profiles: Home card → 10 picks → 3 picks
+  with Play; Neither/Seen it; Keep going; a second profile synced to the first gets the same taste; the Ten still
+  shows; no periwinkle.
+
+## Steps (tick + commit + push each)
+- [ ] 1. Classics in the catalog job (decades, films and series) + tests; run it.
+- [ ] 2. src/pick-one.js: pool, pairs, Elo, picks, taste (with all favourites) + tests.
+- [ ] 3. The Pick One sheet (laptop + phone), Home card and the Ten's button; Play/Add.
+- [ ] 4. Sync the taste (Pick One choices, Seen it); the Ten uses the fuller, synced taste.
+- [ ] 5. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
+
+## Gotchas found while building
