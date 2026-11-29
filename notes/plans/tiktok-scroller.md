@@ -130,5 +130,5 @@ $0/month. No new key, account, job or paid service.
    real profile.
 
 ## 9. Status
-BUILT Nov 29, 2026. The account feed and the profile video layer use the same scroll-snap
-TikTok player. 633 tests pass; local 1440 and 390 checks passed. Live check follows deploy.
+LIVE Nov 29, 2026. The account feed and the profile video layer use the same scroll-snap
+TikTok player. 634 tests pass; 1440 and 390 checked live. Live at 26bed3b.
