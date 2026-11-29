@@ -398,7 +398,7 @@ export function parseSource(raw) {
   if (/^(?:shorts|youtubeshorts):(?:feed)?$/i.test(input)) {
     return {
       ok: true, input, kind: 'youtubeshorts',
-      label: 'YouTube Shorts',
+      label: 'SHORTS',
       openUrl: 'https://www.youtube.com/shorts/',
       shorts: { feed: true },
     };

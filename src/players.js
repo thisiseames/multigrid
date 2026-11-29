@@ -1947,7 +1947,7 @@ function shortsFeedPlayer(source, options) {
     el('div', { class: 'shorts-caption' },
       el('div', { class: 'shorts-who' }, avatar, name),
       title, views));
-  const statusKicker = el('span', { class: 'live-status-kicker', textContent: 'YOUTUBE SHORTS' });
+  const statusKicker = el('span', { class: 'live-status-kicker', textContent: 'SHORTS' });
   const statusTitle = el('b', { class: 'live-status-title', textContent: 'Shorts' });
   const statusText = el('p', { class: 'live-status-text', textContent: 'Loading channels…' });
   const status = el('div', { class: 'live-status shorts-status' }, statusKicker, statusTitle, statusText);
@@ -2160,7 +2160,7 @@ function shortsFeedPlayer(source, options) {
         lastDone = Date.now();
         if (/\b429\b/.test(String(error?.message || '')) && attempt === 0) {
           cooldownUntil = Date.now() + COOLDOWN;
-          if (!flat.length) setStatus('YouTube Shorts', 'YouTube is limiting channel reads. Trying again in 10 seconds.');
+          if (!flat.length) setStatus('SHORTS', 'YouTube is limiting channel reads. Trying again in 10 seconds.');
           continue;
         }
         channel.shorts = [];
@@ -2205,10 +2205,10 @@ function shortsFeedPlayer(source, options) {
     if (stopped) return;
     if (!channels.length) {
       loading = false;
-      setStatus('YouTube Shorts', 'No YouTube channels are ticked. Open the Reels menu and choose some.');
+      setStatus('SHORTS', 'No YouTube channels are ticked. Open the Reels menu and choose some.');
       return;
     }
-    setStatus('YouTube Shorts', 'Loading channels…');
+    setStatus('SHORTS', 'Loading channels…');
     for (const channel of channels) {
       if (stopped) return;
       await loadChannel(channel);
@@ -2216,7 +2216,7 @@ function shortsFeedPlayer(source, options) {
     if (stopped) return;
     loading = false;
     more.hidden = true;
-    if (!flat.length) setStatus('YouTube Shorts', 'No Shorts from these channels right now.');
+    if (!flat.length) setStatus('SHORTS', 'No Shorts from these channels right now.');
     else if (pendingNext) {
       pendingNext = false;
       go(1);
@@ -2258,8 +2258,8 @@ function shortsFeedPlayer(source, options) {
       const item = flat[index];
       return {
         live: false,
-        title: item?.title || 'YouTube Shorts',
-        author: item?.channel?.name ? `YouTube · ${item.channel.name}` : 'YouTube Shorts',
+        title: item?.title || 'SHORTS',
+        author: item?.channel?.name ? `YouTube · ${item.channel.name}` : 'SHORTS',
         at: current?.info?.()?.at || 0,
         length: current?.info?.()?.length || 0,
       };

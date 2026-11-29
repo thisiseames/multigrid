@@ -10795,7 +10795,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) saveM
 
 let addFolder = '';
 const KIND_NAMES = {
-  youtube: 'YouTube', youtubechannel: 'YouTube channel', youtubeshorts: 'YouTube Shorts', twitch: 'Twitch', tiktok: 'TikTok', tiktokprofile: 'TikTok profile', tiktoklive: 'TikTok Live', blueskyvideos: 'Bluesky videos', kick: 'Kick', x: 'X', file: 'Video file',
+  youtube: 'YouTube', youtubechannel: 'YouTube channel', youtubeshorts: 'SHORTS', twitch: 'Twitch', tiktok: 'TikTok', tiktokprofile: 'TikTok profile', tiktoklive: 'TikTok Live', blueskyvideos: 'Bluesky videos', kick: 'Kick', x: 'X', file: 'Video file',
   playlist: 'Video playlist', hls: 'Live stream', iframe: 'Website', audio: 'Podcast', reader: 'Story', note: 'Note',
   podcastshow: 'Podcast',
 };
@@ -18256,7 +18256,7 @@ function openShortsPicker() {
   }
   let box = document.getElementById('shorts-box');
   if (!box) {
-    box = el('dialog', { id: 'shorts-box', class: 'dialog channel-box shorts-box', aria: { label: 'YouTube Shorts channels' } });
+    box = el('dialog', { id: 'shorts-box', class: 'dialog channel-box shorts-box', aria: { label: 'SHORTS channels' } });
     box.addEventListener('click', (event) => { if (event.target === box) box.close(); });
     document.body.append(box);
   }
@@ -18312,7 +18312,7 @@ function openShortsPicker() {
   });
   box.replaceChildren(
     el('div', { class: 'ch-head' },
-      el('h2', { textContent: 'YouTube Shorts' }),
+      el('h2', { textContent: 'SHORTS' }),
       iconButton('close', 'Close', () => box.close())),
     el('p', { class: 'shorts-note', textContent: 'Every channel is ticked by default. Shorts are mixed one per channel in each round.' }),
     el('div', { class: 'shorts-tools' },
@@ -18402,7 +18402,7 @@ function buildReelsMenu(focusInput = null) {
     ? `${shortChannels.length} channels · vertical`
     : `${shortsCount} of ${shortChannels.length} channels · vertical`;
   const shortsRow = shortChannels.length ? el('li', { class: 'saved-row reels-item' }, el('button', {
-    type: 'button', class: 'reels-row', title: 'Open YouTube Shorts',
+    type: 'button', class: 'reels-row', title: 'Open SHORTS',
     on: {
       click() {
         closePopovers();
@@ -18412,9 +18412,9 @@ function buildReelsMenu(focusInput = null) {
     },
   },
   el('span', { class: 'reels-icon reels-youtube' }, el('img', { src: 'assets/youtube-shorts-logo.svg', alt: '' })),
-  el('span', { class: 'reels-text' }, el('b', { textContent: 'YouTube Shorts' }), el('small', { textContent: shortsNote }))),
+  el('span', { class: 'reels-text' }, el('b', { textContent: 'SHORTS' }), el('small', { textContent: shortsNote }))),
   el('span', { class: 'row-actions reels-actions' },
-    action('check', 'Choose YouTube Shorts channels', false, () => {
+    action('check', 'Choose SHORTS channels', false, () => {
       closePopovers();
       openShortsPicker();
     }))) : null;
