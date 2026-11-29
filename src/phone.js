@@ -34,6 +34,7 @@ const TAB_OF = {
   'transfers-menu': 'sports',
   'team-menu': 'sports',
   'reader-menu': 'reader',
+  'music-menu': 'music',
 };
 
 const tabbar = $('tabbar');
@@ -91,14 +92,14 @@ const OPEN = {
   reader: () => $('reader-button').click(),
   sports: () => $('matches-button').click(),
   guide: () => { closePopovers(); $('guide-button').click(); },
-  remote: () => { closePopovers(); $('remote-button').click(); },
+  music: () => { closePopovers(); $('music-button').click(); },
 };
 
 tabbar.addEventListener('click', (event) => {
   const button = event.target.closest('.tab');
   if (!button) return;
   const tab = button.dataset.tab;
-  if (tab !== 'watch' && tab !== 'remote' && openAtPress === tab) {
+  if (tab !== 'watch' && openAtPress === tab) {
     closePopovers();
     return;
   }
@@ -109,6 +110,11 @@ tabbar.addEventListener('click', (event) => {
 const syncGuideTab = () => { $('tab-guide').hidden = $('guide-button').hidden; };
 new MutationObserver(syncGuideTab).observe($('guide-button'), { attributes: true, attributeFilter: ['hidden'] });
 syncGuideTab();
+
+// The Music tab shows when the Music player does: it needs artists in the MUSIC folder (or a song playing).
+const syncMusicTab = () => { $('tab-music').hidden = $('music-button').hidden; };
+new MutationObserver(syncMusicTab).observe($('music-button'), { attributes: true, attributeFilter: ['hidden'] });
+syncMusicTab();
 
 /* ---------- Sheet head: close, Matches/Standings, swipe down ---------- */
 

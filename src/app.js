@@ -17311,7 +17311,7 @@ function buildSavedDrop() {
     onPhoneScreen() ? phoneDropRow('phone', 'Reels', 'Vertical feeds', () => $('reels-button').click()) : null,
     onPhoneScreen() ? phoneDropRow('live', 'Live', phoneLiveNote(), () => $('live-button').click()) : null,
     onPhoneScreen() ? phoneDropRow('sound', 'Sound', 'Mixer and mute', () => $('mixer-button').click()) : null,
-    onPhoneScreen() && musicLibrary().length ? phoneDropRow('headphones', 'Music', 'Artists and albums', () => $('music-button').click()) : null,
+    onPhoneScreen() ? phoneDropRow('remote', 'Remote', 'Control the laptop from here', () => { closePopovers(); $('remote-button').click(); }) : null,
     // Game mode's switch lives here too: live scores beside the streams (in the ticker on a phone).
     el('div', { class: 'sdrop-sep' }),
     el('button', {
