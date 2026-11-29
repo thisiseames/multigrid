@@ -18449,6 +18449,15 @@ function buildReelsMenu(focusInput = null) {
       closePopovers();
       openShortsPicker();
     }))) : null;
+  // TikTok Following at the top of Reels (owner, Nov 29): the same feed as the TikTok menu's Following row.
+  const tiktokFollowingRow = el('li', { class: 'reels-item reels-pick' }, el('button', {
+    type: 'button', class: 'reels-row', title: 'Open TikTok Following',
+    on: { click() { closePopovers(); addStream(FOLLOWING_INPUT, { mode: 'add' }, 'TikTok · Following'); } },
+  },
+  el('span', { class: 'reels-icon reels-tiktok' }, el('img', { src: 'assets/tiktok-logo.svg', alt: '' })),
+  el('span', { class: 'reels-text' }, el('b', { textContent: 'TikTok Following' }), el('small', { textContent: 'Newest from your accounts' }))),
+  liveWs ? el('span', { class: 'row-actions reels-actions' },
+    action('plus', 'Add TikTok Following beside', false, () => { closePopovers(); addStream(FOLLOWING_INPUT, { mode: 'add', newTile: true }, 'TikTok · Following'); })) : null);
   const blueskyRow = el('li', { class: 'reels-item reels-pick' }, el('button', {
     type: 'button', class: 'reels-row', title: 'Open Trending on Bluesky',
     on: {
@@ -18467,7 +18476,7 @@ function buildReelsMenu(focusInput = null) {
       el('small', { textContent: reels.length ? `${reels.length} ${reels.length === 1 ? 'feed' : 'feeds'}` : 'Vertical feeds' })),
     // The Vertical Room's formats and × while it's open (notes/plans/vertical-room.md).
     liveWs ? liveRoomLayoutRow() : null,
-    el('ul', { class: 'reels-list' }, shortsRow, blueskyRow, ...reels.map(row)),
+    el('ul', { class: 'reels-list' }, tiktokFollowingRow, shortsRow, blueskyRow, ...reels.map(row)),
     reels.length ? null : el('p', { class: 'reels-empty', textContent: 'Save a website in a folder called REELS to add another reel.' }),
     el('div', { class: 'reels-foot' },
       el('button', {

@@ -601,3 +601,5 @@ Outside dependencies that can break without notice: r.jina.ai (free, unkeyed ~20
 - Nov 29: The Dock now shows TikTok’s mark for a docked TikTok video, the Following feed or a live with no avatar; the TikTok menu’s favourites dock also uses the TikTok mark instead of a music note until the account avatar loads. Checked at 1440 and 390; 666 tests.
 - Nov 29: Renamed the YouTube Shorts feed to **SHORTS** everywhere it shows: the Reels row, channel picker, tile strip, Dock and player status. The internal `youtubeshorts` kind and `shorts:feed` address are unchanged. 666 tests; checked at 1440 and 390.
 - Nov 29: The Dock forces the Shorts feed’s label to **SHORTS** even when an older saved dock entry or favourite still says “YouTube Shorts”; the tile label follows the same rule. 666 tests; checked at 1440 and 390.
+
+- Nov 29: Reels menu: **TikTok Following** is the first row, above YouTube Shorts (owner); opens the same feed as the TikTok menu (Vertical Room on the laptop), + beside while the room is open; TikTok note logo cropped to fill its square.
