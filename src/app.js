@@ -10874,6 +10874,11 @@ function favoriteArt(item, source, highRes = false) {
       return art;
     }
   }
+  if (source.kind === 'youtubeshorts') {
+    art.className = 'fart is-logo is-dark';
+    artPicture(art, 'assets/youtube-shorts-logo.svg', quiet);
+    return art;
+  }
   if (source.kind === 'blueskyvideos') {
     art.className = 'fart is-picture';
     artPicture(art, 'assets/bluesky-logo.svg', quiet);
