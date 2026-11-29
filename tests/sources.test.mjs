@@ -180,6 +180,16 @@ test('Bluesky trending opens a native video feed', () => {
   assert.equal(parseSource('bluesky:something-else').ok, false);
 });
 
+test('YouTube Shorts opens a native vertical feed', () => {
+  for (const input of ['shorts:feed', 'youtubeshorts:feed', 'shorts:']) {
+    const source = parseSource(input);
+    assert.equal(source.ok, true, input);
+    assert.equal(source.kind, 'youtubeshorts', input);
+    assert.equal(source.shorts.feed, true, input);
+  }
+  assert.equal(parseSource('shorts:something-else').ok, false);
+});
+
 test('tiktok live links become a native live source', () => {
   for (const input of [
     'https://www.tiktok.com/@typicalgamer/live',

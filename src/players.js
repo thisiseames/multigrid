@@ -12,11 +12,13 @@
 // used: nothing pasted by the user reaches the page as HTML.
 
 import { isPetVideo, loadBlueskyVideos } from './bluesky.js';
+import { readShortsSettings, roundRobinShorts, selectedShortsChannels, uniqueYouTubeChannels } from './shorts.js';
 import { chooseAgain, findFile, reopen } from './local-files.js';
 import { buildEmbedUrl, isBlockedMixedContent, parseSource } from './sources.js';
 import { loadTikTokProfile, shortTikTokCount } from './tiktok-profile.js';
 import { loadYouTubeChannel } from './youtube-channel.js';
 import { zliveEmbed } from './zlive.js';
+import { listFavorites } from './storage.js';
 import { parseXProfile, parseXProfileHtml, parseXVideoPage, xPostedAt } from './x-feed.js';
 import { el, icon, iconButton, toast } from './ui.js';
 import { ago, hasKey, itemById, loadIndex, openStory, safeFragment, sourceColor } from './reader.js';
@@ -1459,6 +1461,204 @@ function blueskyVideoPlayer(source, options) {
   };
 }
 
+/* ---------- YouTube Shorts feed ---------- */
+
+/* One vertical Shorts feed from every ticked YouTube channel. The first channel starts
+   immediately; the rest join the round-robin in batches of three. */
+function shortsFeedPlayer(source, options) {
+  const { muted, volume, autoplay, env, onError, onCapability, onPlayState } = options;
+  const settings = readShortsSettings();
+  const channels = selectedShortsChannels(settings, uniqueYouTubeChannels(listFavorites()))
+    .map((channel) => ({ ...channel, shorts: [] }));
+  let flat = [];
+  let index = 0;
+  let current = null;
+  let currentId = '';
+  let wantedMuted = Boolean(muted);
+  let level = Number(volume) || 100;
+  let loading = channels.length > 0;
+  let pendingNext = false;
+  let started = false;
+  let stopped = false;
+
+  const frameHolder = el('div', { class: 'shorts-frame' });
+  const avatar = el('img', { class: 'shorts-avatar', alt: '', referrerPolicy: 'no-referrer' });
+  avatar.addEventListener('error', () => { avatar.hidden = true; });
+  const name = el('b', { class: 'shorts-name', textContent: '' });
+  const title = el('p', { class: 'shorts-title', textContent: '' });
+  const views = el('small', { class: 'shorts-views', textContent: '' });
+  const overlay = el('div', { class: 'shorts-overlay' },
+    el('div', { class: 'shorts-who' }, avatar, name),
+    el('div', { class: 'shorts-caption' }, title, views));
+  const statusKicker = el('span', { class: 'live-status-kicker', textContent: 'YOUTUBE SHORTS' });
+  const statusTitle = el('b', { class: 'live-status-title', textContent: 'Shorts' });
+  const statusText = el('p', { class: 'live-status-text', textContent: 'Loading channels…' });
+  const status = el('div', { class: 'live-status shorts-status' }, statusKicker, statusTitle, statusText);
+  const counter = el('span', { class: 'feed-count', textContent: '' });
+  const back = iconButton('back', 'Previous Short', () => step(-1));
+  const next = iconButton('next', 'Next Short', () => step(1));
+  const stage = el('div', { class: 'shorts-stage' }, frameHolder, overlay);
+  const box = el('div', { class: 'shorts-feed' }, stage, status);
+  overlay.hidden = true;
+
+  const setStatus = (heading, message) => {
+    status.hidden = false;
+    overlay.hidden = true;
+    statusTitle.textContent = heading;
+    statusText.textContent = message;
+  };
+
+  const cleanup = () => {
+    if (!current) return;
+    current.destroy();
+    current = null;
+    frameHolder.replaceChildren();
+  };
+
+  const fill = (item) => {
+    const channel = item?.channel || {};
+    avatar.hidden = !channel.avatar;
+    if (channel.avatar) avatar.src = channel.avatar;
+    name.textContent = channel.name || 'YouTube';
+    title.textContent = item?.title || '';
+    views.textContent = item?.views || '';
+    counter.textContent = flat.length ? `${index + 1}/${flat.length}` : '';
+  };
+
+  const show = (at) => {
+    if (stopped || !flat.length) return;
+    index = ((at % flat.length) + flat.length) % flat.length;
+    const item = flat[index];
+    currentId = item.id;
+    cleanup();
+    fill(item);
+    const parsed = parseSource(`https://www.youtube.com/shorts/${item.id}`);
+    if (!parsed.ok) { setStatus('YouTube Shorts', 'That Short could not be opened.'); return; }
+    current = youtubePlayer(parsed, {
+      muted: wantedMuted,
+      volume: level,
+      autoplay: true,
+      env,
+      onError: (message) => setStatus('YouTube Shorts', message || 'That Short did not play. Try Next.'),
+      onCapability: () => onCapability?.(),
+      onPlayState,
+    });
+    frameHolder.replaceChildren(current.el);
+    current.start();
+    overlay.hidden = false;
+    status.hidden = true;
+  };
+
+  const rebuild = () => {
+    const oldLength = flat.length;
+    flat = roundRobinShorts(channels);
+    if (currentId) {
+      const at = flat.findIndex((item) => item.id === currentId);
+      if (at >= 0) index = at;
+    }
+    counter.textContent = flat.length ? `${index + 1}/${flat.length}` : '';
+    if (pendingNext && flat.length > oldLength) {
+      pendingNext = false;
+      show(index + 1);
+    } else if (!current && flat.length) {
+      show(0);
+    }
+  };
+
+  const loadChannel = async (channel) => {
+    try {
+      const data = await loadYouTubeChannel(channel.id, { tab: 'shorts' });
+      channel.shorts = Array.isArray(data.shorts) ? data.shorts : [];
+    } catch {
+      channel.shorts = [];
+    }
+    if (!stopped) rebuild();
+  };
+
+  const step = (delta) => {
+    if (!flat.length) return;
+    if (delta > 0 && index + 1 >= flat.length && loading) {
+      pendingNext = true;
+      setStatus('YouTube Shorts', 'Loading more channels…');
+      return;
+    }
+    show(index + delta);
+  };
+
+  const begin = async () => {
+    if (stopped) return;
+    if (!channels.length) {
+      loading = false;
+      setStatus('YouTube Shorts', 'No YouTube channels are ticked. Open the Reels menu and choose some.');
+      return;
+    }
+    setStatus('YouTube Shorts', 'Loading channels…');
+    let rest = [...channels];
+    while (!stopped && rest.length && !flat.length) {
+      const channel = rest.shift();
+      await loadChannel(channel);
+    }
+    if (stopped || !flat.length) {
+      loading = rest.length > 0;
+      if (!loading) setStatus('YouTube Shorts', 'No Shorts from these channels right now.');
+    }
+    while (!stopped && rest.length) {
+      const batch = rest.splice(0, 3);
+      await Promise.all(batch.map(loadChannel));
+      if (stopped) return;
+    }
+    if (stopped) return;
+    loading = false;
+    if (!flat.length) setStatus('YouTube Shorts', 'No Shorts from these channels right now.');
+    else if (pendingNext) {
+      pendingNext = false;
+      show(index + 1);
+    }
+  };
+
+  return {
+    el: box,
+    canMute: true,
+    canVolume: true,
+    canPause: true,
+    canSeek: true,
+    stripButtons: [back, counter, next],
+    info: () => {
+      const item = flat[index];
+      return {
+        live: false,
+        title: item?.title || 'YouTube Shorts',
+        author: item?.channel?.name ? `YouTube · ${item.channel.name}` : 'YouTube Shorts',
+        at: current?.info?.()?.at || 0,
+        length: current?.info?.()?.length || 0,
+      };
+    },
+    start() {
+      if (started) return;
+      started = true;
+      begin();
+    },
+    setPaused(next) {
+      current?.setPaused?.(next);
+    },
+    setMuted(next) {
+      wantedMuted = next;
+      current?.setMuted?.(next);
+    },
+    setVolume(next) {
+      level = next;
+      current?.setVolume?.(next);
+    },
+    seekBy(seconds) {
+      current?.seekBy?.(seconds);
+    },
+    destroy() {
+      stopped = true;
+      cleanup();
+    },
+  };
+}
+
 /* ---------- YouTube channel room (native, read-only) ---------- */
 
 /* The channel page's public header and tabs, without YouTube's page in a frame. */
@@ -2804,6 +3004,7 @@ function notePlayer(source, options) {
 const PLAYERS = {
   youtube: youtubePlayer,
   youtubechannel: youtubeChannelPlayer,
+  youtubeshorts: shortsFeedPlayer,
   note: notePlayer,
   twitch: twitchPlayer,
   kick: addressMutedPlayer,

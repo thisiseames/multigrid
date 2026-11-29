@@ -67,6 +67,7 @@ import {
   pickArtistPerson, pickTrailer, trailerSearchUrl,
 } from './on-screen.js';
 import { onStageSearchUrl, pickLivePerformances } from './on-stage.js';
+import { readShortsSettings, uniqueYouTubeChannels, writeShortsSettings } from './shorts.js';
 import { bestTmdbMatch, favoriteTitle, searchTmdbTitles, tmdbPosterUrl } from './series-search.js';
 import {
   TRANSFER_PREFIX, deleteSaved, favoriteName, findSaved, folderForCategory, importFavorites, isFolderClosed, isMixerOpen, isOneSound, setOneSound, listFavorites, listFolders, listSaved,
@@ -5954,6 +5955,7 @@ function ensureLiveFolder() {
 }
 
 const isVerticalSource = (source) => source.kind === 'tiktoklive' || source.kind === 'blueskyvideos'
+  || source.kind === 'youtubeshorts'
   || source.kind === 'tiktokprofile'
   || (source.kind === 'tiktok' && Boolean(source.tiktok?.profile));
 
@@ -9558,14 +9560,14 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) saveM
 
 let addFolder = '';
 const KIND_NAMES = {
-  youtube: 'YouTube', youtubechannel: 'YouTube channel', twitch: 'Twitch', tiktok: 'TikTok', tiktokprofile: 'TikTok profile', tiktoklive: 'TikTok Live', blueskyvideos: 'Bluesky videos', kick: 'Kick', x: 'X', file: 'Video file',
+  youtube: 'YouTube', youtubechannel: 'YouTube channel', youtubeshorts: 'YouTube Shorts', twitch: 'Twitch', tiktok: 'TikTok', tiktokprofile: 'TikTok profile', tiktoklive: 'TikTok Live', blueskyvideos: 'Bluesky videos', kick: 'Kick', x: 'X', file: 'Video file',
   playlist: 'Video playlist', hls: 'Live stream', iframe: 'Website', audio: 'Podcast', reader: 'Story', note: 'Note',
   podcastshow: 'Podcast',
 };
 const kindName = (item, source) => (nowAndNext(item.name, source) ? 'TV' : KIND_NAMES[source.kind] || 'Stream');
 
-const KIND_ICONS = { youtube: 'play', youtubechannel: 'play', twitch: 'chat', kick: 'chat', x: 'chat', tiktok: 'phone', tiktokprofile: 'person', tiktoklive: 'live', blueskyvideos: 'play', hls: 'live', iframe: 'play', audio: 'sound', reader: 'reader', file: 'film', playlist: 'film', note: 'pencil', podcastshow: 'sound' };
-const NOT_TV_KINDS = new Set(['youtube', 'youtubechannel', 'twitch', 'tiktok', 'tiktokprofile', 'tiktoklive', 'blueskyvideos', 'x', 'kick', 'file', 'playlist', 'reader', 'audio', 'note', 'podcastshow']);
+const KIND_ICONS = { youtube: 'play', youtubechannel: 'play', youtubeshorts: 'play', twitch: 'chat', kick: 'chat', x: 'chat', tiktok: 'phone', tiktokprofile: 'person', tiktoklive: 'live', blueskyvideos: 'play', hls: 'live', iframe: 'play', audio: 'sound', reader: 'reader', file: 'film', playlist: 'film', note: 'pencil', podcastshow: 'sound' };
+const NOT_TV_KINDS = new Set(['youtube', 'youtubechannel', 'youtubeshorts', 'twitch', 'tiktok', 'tiktokprofile', 'tiktoklive', 'blueskyvideos', 'x', 'kick', 'file', 'playlist', 'reader', 'audio', 'note', 'podcastshow']);
 
 /** A picture that falls back to the quiet icon if it doesn't load, or is YouTube's grey stand-in. */
 function artPicture(art, url, fallBack, checkStandIn = false) {
@@ -12648,7 +12650,7 @@ const matchDetails = new Map();
 
 // ESPN's channel names that differ from what a favorite would be called.
 const CHANNEL_ALIASES = { USANET: 'USANETWORK', FOXSPORTS1: 'FS1', FS1: 'FOXSPORTS1' };
-const NOT_CHANNELS = new Set(['youtube', 'youtubechannel', 'twitch', 'tiktok', 'tiktokprofile', 'tiktoklive', 'blueskyvideos', 'x', 'kick', 'file', 'podcastshow']);
+const NOT_CHANNELS = new Set(['youtube', 'youtubechannel', 'youtubeshorts', 'twitch', 'tiktok', 'tiktokprofile', 'tiktoklive', 'blueskyvideos', 'x', 'kick', 'file', 'podcastshow']);
 
 /** A favorite showing one of the game's channels, if there is one. */
 function favoriteForChannels(names) {
@@ -16646,11 +16648,92 @@ function buildMoreMenu() {
   ].filter(Boolean));
 }
 
+/** The YouTube Shorts channel checklist. All channels are ticked unless the device excluded them. */
+function openShortsPicker() {
+  const all = uniqueYouTubeChannels(listFavorites());
+  if (!all.length) {
+    toast('Add YouTube channels to the YouTube folder first.');
+    return;
+  }
+  let box = document.getElementById('shorts-box');
+  if (!box) {
+    box = el('dialog', { id: 'shorts-box', class: 'dialog channel-box shorts-box', aria: { label: 'YouTube Shorts channels' } });
+    box.addEventListener('click', (event) => { if (event.target === box) box.close(); });
+    document.body.append(box);
+  }
+  const saved = readShortsSettings();
+  const excluded = new Set(saved.excluded || []);
+  const picked = new Set(all.filter((channel) => !excluded.has(channel.id)).map((channel) => channel.id));
+  const count = el('span', { class: 'shorts-count', textContent: '' });
+  const list = el('div', { class: 'shorts-list' });
+
+  const avatar = (channel) => {
+    const holder = el('span', { class: 'shorts-avatar' });
+    if (!channel.avatar) {
+      holder.append(icon('play', 16));
+      return holder;
+    }
+    const image = el('img', { src: channel.avatar, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' });
+    image.addEventListener('error', () => {
+      image.remove();
+      holder.append(icon('play', 16));
+    }, { once: true });
+    holder.append(image);
+    return holder;
+  };
+  const play = el('button', { type: 'button', class: 'shorts-play', textContent: 'Play' });
+  const refresh = () => {
+    count.textContent = `${picked.size} of ${all.length} channels`;
+    play.disabled = picked.size === 0;
+    list.replaceChildren(...all.map((channel) => {
+      const input = el('input', { type: 'checkbox', checked: picked.has(channel.id), aria: { label: channel.name } });
+      input.addEventListener('change', () => {
+        if (input.checked) picked.add(channel.id); else picked.delete(channel.id);
+        count.textContent = `${picked.size} of ${all.length} channels`;
+        play.disabled = picked.size === 0;
+      });
+      return el('label', { class: 'shorts-pick' }, input, avatar(channel), el('span', { class: 'shorts-pick-name', textContent: channel.name }));
+    }));
+  };
+  const toggleAll = (on) => {
+    picked.clear();
+    if (on) for (const channel of all) picked.add(channel.id);
+    refresh();
+  };
+  play.addEventListener('click', () => {
+    if (!picked.size) return;
+    writeShortsSettings({
+      v: 1,
+      channels: all,
+      excluded: all.filter((channel) => !picked.has(channel.id)).map((channel) => channel.id),
+    });
+    box.close();
+    closePopovers();
+    addStream('shorts:feed');
+  });
+  box.replaceChildren(
+    el('div', { class: 'ch-head' },
+      el('h2', { textContent: 'YouTube Shorts' }),
+      iconButton('close', 'Close', () => box.close())),
+    el('p', { class: 'shorts-note', textContent: 'Every channel is ticked by default. Shorts are mixed one per channel in each round.' }),
+    el('div', { class: 'shorts-tools' },
+      count,
+      el('button', { type: 'button', class: 'shorts-all', textContent: 'Select all', on: { click: () => toggleAll(true) } }),
+      el('button', { type: 'button', class: 'shorts-all', textContent: 'Clear', on: { click: () => toggleAll(false) } })),
+    list,
+    el('div', { class: 'shorts-foot' },
+      el('button', { type: 'button', class: 'shorts-cancel', textContent: 'Cancel', on: { click: () => box.close() } }),
+      play));
+  refresh();
+  openDialog(box);
+}
+
 function buildReelsMenu(focusInput = null) {
   const menu = $('reels-menu');
   const opened = !menu.hidden;
   const scroll = opened ? (menu.querySelector('.reels-list')?.scrollTop ?? 0) : 0;
   const reels = reelFavorites();
+  const shortChannels = uniqueYouTubeChannels(listFavorites());
   const host = (input) => {
     try { return new URL(input).hostname.replace(/^www\./i, ''); } catch { return 'Website'; }
   };
@@ -16711,6 +16794,13 @@ function buildReelsMenu(focusInput = null) {
         action('down', `Move ${item.name} down`, index === reels.length - 1, () => move(item, 1)),
         action('trash', `Remove ${item.name} from Reels`, false, () => remove(item), true)));
   };
+  const shortsRow = shortChannels.length ? el('li', { class: 'reels-item reels-pick' }, el('button', {
+    type: 'button', class: 'reels-row', title: 'Open YouTube Shorts',
+    on: { click() { closePopovers(); openShortsPicker(); } },
+  },
+  el('span', { class: 'reels-icon' }, icon('play', 18)),
+  el('span', { class: 'reels-text' }, el('b', { textContent: 'YouTube Shorts' }), el('small', { textContent: `${shortChannels.length} channels · vertical` })),
+  el('span', { class: 'reels-mark' }, icon('next', 14)))) : null;
   const blueskyRow = el('li', { class: 'reels-item reels-pick' }, el('button', {
     type: 'button', class: 'reels-row', title: 'Open Trending on Bluesky',
     on: {
@@ -16727,7 +16817,7 @@ function buildReelsMenu(focusInput = null) {
     el('div', { class: 'reels-head' },
       el('span', { textContent: 'Reels' }),
       el('small', { textContent: reels.length ? `${reels.length} ${reels.length === 1 ? 'feed' : 'feeds'}` : 'Vertical feeds' })),
-    el('ul', { class: 'reels-list' }, blueskyRow, ...reels.map(row)),
+    el('ul', { class: 'reels-list' }, shortsRow, blueskyRow, ...reels.map(row)),
     reels.length ? null : el('p', { class: 'reels-empty', textContent: 'Save a website in a folder called REELS to add another reel.' }),
     el('div', { class: 'reels-foot' },
       el('button', {
