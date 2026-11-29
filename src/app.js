@@ -18450,7 +18450,8 @@ function buildReelsMenu(focusInput = null) {
       openShortsPicker();
     }))) : null;
   // TikTok Following at the top of Reels (owner, Nov 29): the same feed as the TikTok menu's Following row.
-  const tiktokFollowingRow = el('li', { class: 'reels-item reels-pick' }, el('button', {
+  // Laid out like the Shorts row, so its + sits on the right of the same line.
+  const tiktokFollowingRow = el('li', { class: 'saved-row reels-item' }, el('button', {
     type: 'button', class: 'reels-row', title: 'Open TikTok Following',
     on: { click() { closePopovers(); addStream(FOLLOWING_INPUT, { mode: 'add' }, 'TikTok · Following'); } },
   },
