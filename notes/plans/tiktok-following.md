@@ -72,3 +72,10 @@ same vertical scroller the account feeds already use.
   the scroller exposes position(). Checked: Next ×11 moves 1→12 one by one, 251→244 cards, every caption filled
   except @axrockyy's, which has none on TikTok either. Owner also: removed "Newest from your N accounts"; a line
   and room between Following and the favourites dock.
+- Follow-up (owner, Nov 29: "every time I click Following it starts with that same video"; the sound row flipping
+  to "No sound control"): watched videos now go to the back — a card on screen 3 s (checked every 0.5 s) is marked
+  watched (tiktok-following.js markSeen, multigrid.tiktokseen.v1, newest 1,000); followingOrder(…, { seen }) puts
+  everything unseen first (same rules), then the watched ones; the seen set is read when the feed opens so nothing
+  reshuffles while watching. Synced as `tw:<id>` items (newest 300), merged as a union. The scroller now always
+  reports canMute (and canVolume with MULTIGRID Sound), so the sound row stays put between cards. Checked: 6
+  watched → the second open started with 4 different videos; sound row never showed "No sound control".

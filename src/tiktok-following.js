@@ -17,7 +17,18 @@ export const postedAt = (id) => {
  * newest first (starred accounts count as a day newer). Each later round takes the next video of every account.
  * The same account never plays twice in a row. Each card is the video plus its `handle`.
  */
-export function followingOrder(accounts, { now = Date.now() / 1000, recentDays = RECENT_DAYS } = {}) {
+export function followingOrder(accounts, { now = Date.now() / 1000, recentDays = RECENT_DAYS, seen = null } = {}) {
+  // Videos you've watched come after all the ones you haven't, each part in the same order.
+  if (seen?.size) {
+    const part = (watched) => followingOrder((accounts || []).map((account) => ({
+      ...account,
+      videos: (account?.videos || []).filter((video) => seen.has(String(video?.id)) === watched),
+    })), { now, recentDays });
+    const fresh = part(false);
+    const old = part(true);
+    if (fresh.length && old.length && fresh[fresh.length - 1].handle === old[0].handle && old.length > 1) [old[0], old[1]] = [old[1], old[0]];
+    return [...fresh, ...old];
+  }
   const lists = (accounts || []).map((account) => {
     const handle = String(account?.handle || '').replace(/^@/, '');
     const seen = new Set();
@@ -68,3 +79,28 @@ export function growFollowing(current, next) {
 let accountsOf = () => [];
 export const setFollowingAccounts = (fn) => { accountsOf = typeof fn === 'function' ? fn : () => []; };
 export const followingAccounts = () => { try { return accountsOf() || []; } catch { return []; } };
+
+// Watched TikToks (synced): { id: when }. The newest 1,000 are kept.
+export const SEEN_KEY = 'multigrid.tiktokseen.v1';
+export const SEEN_MAX = 1000;
+const seenStore = (storage = globalThis.localStorage) => { try { return JSON.parse(storage?.getItem(SEEN_KEY) || '{}') || {}; } catch { return {}; } };
+export const readSeen = (storage) => new Set(Object.keys(seenStore(storage)));
+/** Keeps the newest SEEN_MAX watched ids. */
+export function trimSeen(map) {
+  return Object.fromEntries(Object.entries(map || {}).filter(([id, at]) => /^\d{15,25}$/.test(id) && Number.isFinite(at)).sort((a, b) => b[1] - a[1]).slice(0, SEEN_MAX));
+}
+export function writeSeen(map, storage = globalThis.localStorage) {
+  try { storage?.setItem(SEEN_KEY, JSON.stringify(trimSeen(map))); } catch { /* full: kept for this visit */ }
+}
+export function markSeen(id, { storage = globalThis.localStorage, now = Date.now() } = {}) {
+  const key = String(id || '');
+  if (!/^\d{15,25}$/.test(key)) return;
+  const map = seenStore(storage);
+  if (map[key]) return;
+  map[key] = now;
+  writeSeen(map, storage);
+  globalThis.dispatchEvent?.(new CustomEvent('multigrid:tiktokseen'));
+}
+/** Another device's watched list joined with this one's. */
+export const mergeSeen = (mine, theirs) => trimSeen({ ...(theirs || {}), ...(mine || {}) });
+export const seenMap = (storage) => seenStore(storage);

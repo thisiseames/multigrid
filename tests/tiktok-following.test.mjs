@@ -47,3 +47,26 @@ test('post time from a TikTok id', () => {
   assert.equal(postedAt('7713309067787242774') > 1_700_000_000, true);
   assert.equal(postedAt('x'), 0);
 });
+
+test('watched videos go after the ones you have not seen; the watched list trims and merges', async () => {
+  const { trimSeen, mergeSeen, SEEN_MAX } = await import('../src/tiktok-following.js');
+  const accounts = [
+    { handle: 'a', videos: [v('a1', 1), v('a2', 2)] },
+    { handle: 'b', videos: [v('b1', 0.5), v('b2', 3)] },
+  ];
+  const feed = followingOrder(accounts, { now: NOW, seen: new Set(['b1', 'a1']) });
+  assert.deepEqual(feed.slice(0, 2).map((card) => card.id).sort(), ['a2', 'b2']);
+  assert.deepEqual(feed.slice(2).map((card) => card.id).sort(), ['a1', 'b1']);
+  for (let i = 1; i < feed.length; i += 1) assert.notEqual(feed[i].handle, feed[i - 1].handle);
+  const big = Object.fromEntries(Array.from({ length: SEEN_MAX + 5 }, (_, i) => [String(7000000000000000000n + BigInt(i)), i]));
+  assert.equal(Object.keys(trimSeen(big)).length, SEEN_MAX);
+  assert.deepEqual(Object.keys(mergeSeen({ '7000000000000000001': 5 }, { '7000000000000000002': 6 })).sort(), ['7000000000000000001', '7000000000000000002']);
+});
+
+test('the watched list travels with Sync', async () => {
+  const { itemsOf, listsOf } = await import('../src/sync.js');
+  const items = itemsOf({ favorites: [], layouts: [], tiktokSeen: { '7000000000000000001': 5 } });
+  assert.equal(items['tw:7000000000000000001'], 5);
+  const doc = Object.fromEntries(Object.entries(items).map(([key, val]) => [key, { t: 1, v: val }]));
+  assert.deepEqual(listsOf(doc, { favorites: [], layouts: [] }).tiktokSeen, { '7000000000000000001': 5 });
+});

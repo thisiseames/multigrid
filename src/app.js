@@ -104,7 +104,7 @@ import { DAY, artistSearchUrl, coverUrl, mergeNew, newFor, nextOffset, pickArtis
 import { loadYouTubeChannel, loadYouTubePlaylist, readYouTubeSearch } from './youtube-channel.js';
 import { channelHandle, highlightGame, oembedUrl, storiesFor, trailerName } from './youtube-xray.js';
 import { articleOf, articleQuery, extractOf, triviaFacts, wikiTextUrl } from './trivia.js';
-import { FOLLOWING_INPUT, setFollowingAccounts } from './tiktok-following.js';
+import { FOLLOWING_INPUT, mergeSeen as mergeTikTokSeen, seenMap as tiktokSeenMap, setFollowingAccounts, writeSeen as writeTikTokSeen } from './tiktok-following.js';
 import { isDocked as isTikTokDocked, moveDock as moveTikTokDock, readDock as readTikTokDock, toggleDock as toggleTikTokDock, writeDock as writeTikTokDock } from './tiktok-dock.js';
 import { ageDays as videoAge, musicVideos, recentVideos, videoSearchUrl, videoSongTitle } from './music-videos.js';
 import { ROUNDS as ARTIST_ROUNDS, artistKey, artistPool, artistsForYou, emptyArtistTaste, leadArtist, mergeArtistTaste, neighbours as artistNeighbours, nextArtistPair } from './pick-artists.js';
@@ -16978,11 +16978,12 @@ $('today-button').addEventListener('click', () => {
 
 // Paired devices keep favorites and saved layouts the same. See sync.js.
 const syncStore = {
-  read: () => ({ ...syncedLists(), places: allPlaces(), taste: pickTaste(), tiktokDock: readTikTokDock(), dock: dockShared(loadDock()), artistTaste: artistTaste() }),
+  read: () => ({ ...syncedLists(), places: allPlaces(), taste: pickTaste(), tiktokDock: readTikTokDock(), dock: dockShared(loadDock()), artistTaste: artistTaste(), tiktokSeen: tiktokSeenMap() }),
   write: (lists) => {
     replaceSynced(lists); replacePlaces(lists.places);
     if (lists.taste) replacePickTaste(lists.taste);
     if (lists.artistTaste) replaceArtistTaste(lists.artistTaste);
+    if (lists.tiktokSeen) writeTikTokSeen(mergeTikTokSeen(tiktokSeenMap(), lists.tiktokSeen));
     if (Array.isArray(lists.tiktokDock)) writeTikTokDock(lists.tiktokDock);
     if (lists.dock) { saveDock(withSharedDock(loadDock(), lists.dock), { quiet: true }); drawDock(); }
   },
@@ -16993,6 +16994,7 @@ const syncStore = {
     window.addEventListener('multigrid:tiktokdock', () => watch('list'));
     window.addEventListener('multigrid:dock', () => watch('list'));
     window.addEventListener('multigrid:pickartists', () => watch('list'));
+    window.addEventListener('multigrid:tiktokseen', () => watch('list'));
     onPlacesChange((now) => watch(now ? 'pause' : 'place'));
   },
 };

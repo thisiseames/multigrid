@@ -16,7 +16,7 @@ import { mergeShortsAfter, readShortsSettings, roundRobinShorts, selectedShortsC
 import { chooseAgain, findFile, reopen } from './local-files.js';
 import { buildEmbedUrl, isBlockedMixedContent, parseSource } from './sources.js';
 import { tiktokFeedCards } from './tiktok-feed.js';
-import { followingAccounts, followingOrder, growFollowing } from './tiktok-following.js';
+import { followingAccounts, followingOrder, growFollowing, markSeen, readSeen } from './tiktok-following.js';
 import { loadTikTokAccount, loadTikTokProfile, loadTikTokVideoCaption, shortTikTokCount } from './tiktok-profile.js';
 import { loadYouTubeChannel } from './youtube-channel.js';
 import { zliveEmbed } from './zlive.js';
@@ -908,8 +908,10 @@ function makeTikTokScroller({
 
   return {
     el: box,
-    get canMute() { return Boolean(current?.canMute); },
-    get canVolume() { return Boolean(current?.canVolume); },
+    // TikTok always takes mute (and volume with MULTIGRID Sound): say so between cards too, so the sound row
+    // doesn't flip to "No sound control" while the next video loads.
+    get canMute() { return true; },
+    get canVolume() { return Boolean(current?.canVolume) || (hasSoundExtension() && levelWorks); },
     get canPause() { return Boolean(current?.canPause); },
     get canSeek() { return Boolean(current?.canSeek); },
     stripButtons: withStrip ? [back, counter, next] : undefined,
@@ -2908,6 +2910,18 @@ function tiktokFollowingPlayer(source, options) {
   const stale = new Set(); // saved ids the account's own page doesn't list (e.g. ESPN's): dropped once out of reach
   const captions = new Map(); // id → { title, cover, views } looked up for cards that came without one
   const asked = new Set();
+  const seen = readSeen(); // what you'd watched when this feed opened
+  let watchAt = -1;
+  let watchSince = 0;
+  let watchDone = false;
+  // A card on screen for 3 seconds counts as watched for the next time Following opens (checked twice a second).
+  const watch = () => {
+    if (stopped || !cards.length) return;
+    const at = base.position?.() ?? 0;
+    if (at !== watchAt) { watchAt = at; watchSince = Date.now(); watchDone = false; return; }
+    if (!watchDone && Date.now() - watchSince >= 3000 && cards[at]) { watchDone = true; markSeen(cards[at].id); }
+  };
+  let watchTimer = 0;
 
   // A card keeps the best it knows: its own caption/cover, the account page's, or a looked-up one.
   const best = (card, fresh) => {
@@ -2923,7 +2937,8 @@ function tiktokFollowingPlayer(source, options) {
   };
   const redraw = () => {
     if (stopped) return;
-    const next = followingOrder([...known.values()]);
+    // Watched videos go after the ones you haven't seen (as of when the feed opened, so nothing reshuffles under you).
+    const next = followingOrder([...known.values()], { seen });
     const fresh = new Map(next.map((card) => [card.id, card]));
     // Never touch the card playing or the next one (autoplay goes there); further ahead, drop stale saved ids.
     const at = base.position?.() ?? 0;
@@ -3012,6 +3027,7 @@ function tiktokFollowingPlayer(source, options) {
       base.start();
       load();
       captionTimer = setInterval(fillCaptions, 1500);
+      watchTimer = setInterval(watch, 500);
     },
     setPaused(next) { base.setPaused(next); },
     setMuted(next) { base.setMuted(next); },
@@ -3021,6 +3037,7 @@ function tiktokFollowingPlayer(source, options) {
       stopped = true;
       clearTimeout(timer);
       clearInterval(captionTimer);
+      clearInterval(watchTimer);
       base.destroy();
     },
   };
