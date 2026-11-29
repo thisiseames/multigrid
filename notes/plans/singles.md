@@ -1,0 +1,58 @@
+# Singles in your artists + "New releases" name — plan (waiting for go)
+
+Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
+(push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Builds on notes/plans/new-releases.md.
+
+## What it is
+Owner, Nov 29: "I just played ACES by Fall Out Boy because it was new… I like it. What do I do now?" Today a
+single in New from your artists has Play only and drops off after 120 days.
+1. **Add to Music for singles:** the same button albums have; the single joins that artist's card.
+2. **Singles in the artist sheet:** opening an artist shows **Albums** and **Singles**; a single plays in the
+   Music player (Lyrics and About work as for any song).
+3. **Rename** "New from your artists" → **New releases** (Music tab and Home row).
+
+## Running cost: $0 a month
+- Add uses the same single YouTube search (via r.jina.ai, free) that Play already does, only when tapped.
+- Saved singles are ordinary favorites in MUSIC: nothing new stored, they sync like everything else.
+
+## My defaults (each: change it?)
+1. **Button:** "Add to Music" on singles too (not a separate Like); shows **Added** once saved.
+2. **How a single is saved:** name "ARTIST · TITLE" (the folder's convention), input = its official video
+   (youtube.com/watch?v=…), poster = its cover. A video link means single; a playlist means album, so the
+   app tells them apart with nothing new to store. A single that only exists as a YouTube Music single
+   playlist (Doomsday Generation) is saved by its song's video, taken from the same search result.
+3. **Where Singles show:** under Albums in the Music menu's artist view (laptop + phone), and in the MUSIC
+   folder's artist dialog (Favorites / Add stream), same feature in both places. Newest added first.
+   The artist line reads "11 albums · 2 singles".
+4. **Playing a saved single:** tap → the Music player plays that one song (as Play in New releases does now).
+5. **An artist needs at least one album** to have a card today; a channel with only singles will also get a
+   card once it has one single.
+6. **Rename:** Music tab "Artists | New releases · N"; Home row "New releases" (Edit home shows the new name).
+
+## Researched (Nov 29)
+- MUSIC cards come from musicArtistGroups (src/music.js): the channel favourite + favourites named
+  "ARTIST · …" whose input is a YouTube *playlist*. A video favourite with that name today shows as a loose
+  row in the MUSIC folder, outside the card, so the grouping must learn singles.
+- The single's YouTube search result for a playlist-only single carries its first song's video:
+  "[Doomsday Generation (Slacker For The Ages)](…watch?v=Cj6fYm8obic&list=OLAK5uy_n8i8…)".
+- beginMusic already plays a single video with no playlist (built for New releases Play).
+- The folder artist dialog is openMusicArtist (app.js); the Music menu artist view is buildMusicMenu.
+
+## How I'll verify
+- Unit tests: musicArtistGroups puts "ARTIST · TITLE" video favourites under singles (not albums, not loose),
+  albums unchanged, a singles-only artist gets a card; pickRelease gives a video id for a playlist-only single.
+- Real Chrome at 1280 and 390, locally then on multigrid.club, throwaway profile with Fall Out Boy from the
+  Music pack: New releases → ACES → Add to Music → Added; Fall Out Boy shows Singles: ACES (Music menu and
+  folder dialog); tap → plays in the Music player (stand-in YouTube); Doomsday Generation adds by its video;
+  tab and Home row read "New releases"; no periwinkle.
+- Not testable here: real YouTube playback.
+
+## Steps (tick + commit + push each)
+- [ ] 1. musicArtistGroups learns singles (src/music.js) + tests; pickRelease returns the song video for a
+       playlist-only single.
+- [ ] 2. Add to Music for singles (New releases); Singles in the Music menu artist view and the folder
+       artist dialog; play a saved single.
+- [ ] 3. Rename to "New releases" (tab, Home row, Edit home).
+- [ ] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
+
+## Gotchas found while building
