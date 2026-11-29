@@ -1555,6 +1555,7 @@ function blueskyVideoPlayer(source, options) {
   };
 
   const cleanup = () => {
+    active = '';
     if (hls) {
       hls.destroy();
       hls = null;
@@ -1563,7 +1564,6 @@ function blueskyVideoPlayer(source, options) {
     video.removeAttribute('src');
     video.load();
     video.remove();
-    active = '';
   };
 
   const clearCards = () => {
