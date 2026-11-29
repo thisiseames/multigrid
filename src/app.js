@@ -5996,7 +5996,7 @@ function dockItem(item) {
     title: [item.name, listing?.current?.title].filter(Boolean).join(' · '),
     aria: { label: `${item.name}${listing?.current ? `, on now: ${listing.current.title}` : ''}` },
   }, favoriteArt(item, source), live ? el('span', { class: 'dock-live', textContent: 'LIVE' }) : null, el('span', { class: 'dock-name', textContent: item.name }));
-  // Press and drag onto a tile to swap it, onto another pin to reorder, or just click to add.
+  // Press and drag onto a tile to swap it, onto a pinned item to pin/reorder it, or just click to add.
   button.addEventListener('dragstart', (event) => event.preventDefault());
   button.addEventListener('pointerdown', (event) => {
     if (event.button !== 0) return;
@@ -6015,15 +6015,34 @@ function dockItem(item) {
       reorderTarget = null;
     };
     button.setPointerCapture(event.pointerId);
+    const dockBox = document.getElementById('dock')?.getBoundingClientRect();
     const move = (moveEvent) => {
-      if (!dragging && Math.hypot(moveEvent.clientX - startX, moveEvent.clientY - startY) < 6) return;
+      if (!dragging && Math.hypot(moveEvent.clientX - startX, moveEvent.clientY - startY) < 4) return;
       if (!dragging) { dragging = true; dockDragging = true; coverage.add(); document.body.append(ghost); }
       ghost.style.left = `${moveEvent.clientX}px`;
       ghost.style.top = `${moveEvent.clientY}px`;
       const under = document.elementFromPoint(moveEvent.clientX, moveEvent.clientY);
-      const underSlot = item.pinned ? under?.closest('.dock-slot') : null;
-      const nextReorder = underSlot && underSlot !== slot && underSlot.dataset.pinned === 'true' && underSlot.dataset.input
-        ? underSlot : null;
+      // A hand wobbles while dragging. Keep the nearest pinned slot live while the pointer is
+      // anywhere around the dock, not only when it is exactly over a slot. Higher up, a tile
+      // drop still wins, so dragging onto a stream works as before.
+      const nearDock = dockBox
+        && moveEvent.clientX >= dockBox.left - 24 && moveEvent.clientX <= dockBox.right + 24
+        && moveEvent.clientY >= dockBox.top - 48 && moveEvent.clientY <= dockBox.bottom + 40;
+      let nextReorder = null;
+      if (nearDock) {
+        let best = null;
+        for (const candidate of document.getElementById('dock')?.querySelectorAll('.dock-slot[data-pinned="true"][data-input]') ?? []) {
+          if (candidate === slot) continue;
+          const rect = candidate.getBoundingClientRect();
+          const distance = Math.abs(rect.left + rect.width / 2 - moveEvent.clientX);
+          if (!best || distance < best.distance) best = { candidate, distance };
+        }
+        nextReorder = best?.candidate ?? null;
+      } else {
+        const underSlot = under?.closest('.dock-slot');
+        nextReorder = underSlot && underSlot !== slot && underSlot.dataset.pinned === 'true' && underSlot.dataset.input
+          ? underSlot : null;
+      }
       if (nextReorder !== reorderTarget) {
         clearReorder();
         reorderTarget = nextReorder;
@@ -6054,7 +6073,10 @@ function dockItem(item) {
         coverage.remove();
         dockDragging = false;
         if (droppedSlot) {
-          saveDock(reorderDockPin(loadDock(), item.input, droppedSlot.dataset.input, droppedAfter));
+          let data = loadDock();
+          // An item added or picked automatically becomes a pin when dropped on the pin row.
+          if (!isDockPinned(data, item.input)) data = dockPin(data, item.input);
+          saveDock(reorderDockPin(data, item.input, droppedSlot.dataset.input, droppedAfter));
           drawDock();
         } else if (target) {
           const tile = ws.tiles.find((candidate) => grid.viewFor(candidate.id)?.root === target);
