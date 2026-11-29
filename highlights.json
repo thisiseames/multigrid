@@ -1,5 +1,5 @@
 {
- "updated": 1795918479753,
+ "updated": 1795920038423,
  "games": {
   "401873079": {
    "league": "NFL",
@@ -767,7 +767,18 @@
    "title": "Hornets 116–118 Nets",
    "start": 1795906800000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "u3Ga3WSnJeE",
+     "title": "NETS at HORNETS | FULL GAME HIGHLIGHTS | November 28, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "8igy7HM0aSE",
+     "title": "Game Highlights | Hornets vs Nets | 11/28/2026",
+     "rank": 2.5
+    }
+   ]
   },
   "401915291": {
    "league": "Champions League",
