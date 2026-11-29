@@ -102,7 +102,7 @@ Live at https://thisiseames.github.io/multigrid. Plain ES modules, no build step
 
 ## Tests
 
-`node --test tests/*.test.mjs` — 633 tests as of Nov 29.
+`node --test tests/*.test.mjs` — 634 tests as of Nov 29.
 
 - **Watch the story (Reader, Nov 29):** a story with a matching official video shows it in place of its picture: ▶ Play (plays in the story, with sound) and "Play in a tile"; cards get the ▶ Video mark. The Reader job (tools/build-reader.mjs) reads 13 official channels' YouTube feeds (src/story-video.js STORY_CHANNELS) and matches strictly (≤36 h, shared names, words rare that day; programmes/Shorts/live dropped); a match report about a finished game in your leagues takes that game's highlights from highlights.json (Canada-playable). Videos that refuse embedding (oEmbed) are left out; stories keep their video when the feed moves on. Plan notes/plans/watch-the-story.md.
 
