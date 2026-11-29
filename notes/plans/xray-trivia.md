@@ -1,4 +1,4 @@
-# Trivia in X-Ray (films and series) — plan (waiting for go)
+# Trivia in X-Ray (films and series) — plan (owner said go Nov 29; building)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md "Same feature, every place it makes sense", AGENTS.md).
@@ -47,9 +47,17 @@ local pub in Brighton."
   shows it; a title without production text shows no section; no periwinkle.
 
 ## Steps (tick + commit + push each)
-- [ ] 1. src/trivia.js: section list/text URLs, production-section pick, fact sentences; tests with saved pages.
+- [x] 1. src/trivia.js: section list/text URLs, production-section pick, fact sentences; tests with saved pages.
 - [ ] 2. Film X-Ray: Trivia after The story (film.wiki).
 - [ ] 3. Series X-Ray: Wikipedia page via TVmaze IMDb id → Wikidata; Trivia after The story.
 - [ ] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
+- Source changed from the plan's two parse requests to ONE plain-text extract (prop=extracts&explaintext=1&
+  exsectionformat=wiki): headings come as "== Production ==" lines and reference marks/stylesheets are already
+  gone. src/trivia.js: wikiTextUrl, productionSections, triviaFacts (≤2 per tag; 5 when the page has one kind of
+  section, as many series do), extractOf. Sentences of 6–45 words.
+- Saint-Fabien isn't in the extract as its own sentence (only "…with Saint-Fabien serving as Montana", inside a
+  longer one): Arrival's facts are the 56-day shoot, the real house used as Banks's home, the novella, etc.
+- Fixtures: tests/fixtures/trivia-{arrival,black-doves,dune-2}.json. Wikipedia rate-limits this machine: the dump
+  script (scratchpad trdump.mjs) waits and retries.
