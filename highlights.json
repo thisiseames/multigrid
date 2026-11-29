@@ -1,5 +1,5 @@
 {
- "updated": 1795989003026,
+ "updated": 1795990599874,
  "games": {
   "401873079": {
    "league": "NFL",
@@ -145,6 +145,11 @@
      "id": "rNUTGdo8t0Q",
      "title": "New York Giants vs. Indianapolis Colts Game Highlights | NFL 2026 Season Week 12",
      "rank": 3.5
+    },
+    {
+     "id": "ouNQAU_ZN-k",
+     "title": "Highlights: Giants vs. Colts | 2026 Regular Season Week 12 | New York Giants",
+     "rank": 1.5
     }
    ]
   },
@@ -175,6 +180,11 @@
     {
      "id": "z9PdMHc__4k",
      "title": "Titans vs. Jaguars Week 12 Highlights | Jacksonville Jaguars",
+     "rank": 2
+    },
+    {
+     "id": "kcmLdvB7yMo",
+     "title": "Liam Coen Recaps Win Over the Titans in Week 12 | Jacksonville Jaguars",
      "rank": 2
     }
    ]
@@ -282,6 +292,16 @@
      "id": "WU1dOaqfaaQ",
      "title": "Sunderland AFC vs. Tottenham Hotspur | PREMIER LEAGUE HIGHLIGHTS | Week 12 | Fubo Canada",
      "rank": 3.5
+    },
+    {
+     "id": "YMK5co0siMU",
+     "title": "Sunderland AFC 0-2 Tottenham Hotspur | Premier League Highlights",
+     "rank": 2.5
+    },
+    {
+     "id": "-maE2V49pIU",
+     "title": "Maddison OLIMPICO! 🚨 | Sunderland 0-2 Tottenham | Premier League Highlights",
+     "rank": 2
     }
    ]
   },
@@ -354,6 +374,11 @@
      "id": "7g9f-sEsYxE",
      "title": "Fulham FC vs. AFC Bournemouth | PREMIER LEAGUE HIGHLIGHTS | Week 12 | Fubo Canada",
      "rank": 3.5
+    },
+    {
+     "id": "d6R2f9Qq8QM",
+     "title": "Muniz penalty, Kluivert winner | Fulham 1-2 Bournemouth | Premier League Highlights",
+     "rank": 2.5
     }
    ]
   },
@@ -380,6 +405,11 @@
      "id": "CLw5R_qMuSk",
      "title": "Crystal Palace vs. Hull City | PREMIER LEAGUE HIGHLIGHTS | Week 12 | Fubo Canada",
      "rank": 3.5
+    },
+    {
+     "id": "uYREYdM1grI",
+     "title": "Match Highlights | Crystal Palace 2-3 Hull City | Premier League",
+     "rank": 2.5
     }
    ]
   },
@@ -388,7 +418,13 @@
    "title": "Brighton 0–1 Newcastle",
    "start": 1795961100000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "oBdLuqbnzqs",
+     "title": "Brighton & Hove Albion 0 Newcastle United 1 | Premier League Highlights",
+     "rank": 2
+    }
+   ]
   },
   "401882787": {
    "league": "LaLiga",
@@ -399,6 +435,19 @@
     {
      "id": "0cbK4WQ7XCE",
      "title": "VALENCIA CF 1 - 1 CA OSASUNA | RESUMEN LALIGA EA SPORTS",
+     "rank": 3.5
+    }
+   ]
+  },
+  "401882788": {
+   "league": "LaLiga",
+   "title": "Real Sociedad 2–4 Sevilla",
+   "start": 1795982400000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "rr2jU3wKMsA",
+     "title": "REAL SOCIEDAD 2 - 4 SEVILLA FC | RESUMEN LALIGA EA SPORTS",
      "rank": 3.5
     }
    ]
@@ -616,24 +665,6 @@
      "id": "o3RiaLXHCbs",
      "title": "Game Turned Upside Down! | BORUSSIA DORTMUND - BAYER 04 LEVERKUSEN | Highlights | MD 11 – Bundesliga",
      "rank": 3
-    }
-   ]
-  },
-  "401909317": {
-   "league": "NBA",
-   "title": "76ers 111–104 Heat",
-   "start": 1795644000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "ZrlEGz6KlW0",
-     "title": "HEAT at 76ERS | EMIRATES NBA CUP 🏆 | FULL GAME HIGHLIGHTS | November 25, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "LxVYg_oWtq8",
-     "title": "EXTENDED: HEAT at 76ERS | EMIRATES NBA CUP 🏆 | FULL GAME HIGHLIGHTS | November 25, 2026",
-     "rank": 3.5
     }
    ]
   },
@@ -1270,6 +1301,12 @@
  "club": {
   "360": [
    {
+    "id": "5KMFX5k5fLE",
+    "title": "Stop Calling La Liga a Farmers' League! Barcelona Are Just THAT Good!",
+    "published": 1795989654000,
+    "source": "Adikastakes"
+   },
+   {
     "id": "Gn8gw0LS7-4",
     "title": "Title race drama, Man Utd laps of honour and Man City issue statement | The Gary Neville Podcast",
     "published": 1795986758000,
@@ -1664,12 +1701,6 @@
     "title": "Manchester United Remain WINLESS Under Pochettino... | Sporting 2-2 United.",
     "published": 1795647293000,
     "source": "Culture Cams"
-   },
-   {
-    "id": "E-8L8RzaTrs",
-    "title": "We Need To Talk About The Officiating! | Sporting 2-2 Manchester United (REACTION)",
-    "published": 1795644955000,
-    "source": "MinaFootball"
    }
   ]
  }
