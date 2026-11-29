@@ -106,6 +106,7 @@ import { loadYouTubeChannel, loadYouTubePlaylist } from './youtube-channel.js';
 import { channelHandle, highlightGame, oembedUrl, storiesFor, trailerName } from './youtube-xray.js';
 import { articleOf, articleQuery, extractOf, triviaFacts, wikiTextUrl } from './trivia.js';
 import { isDocked as isTikTokDocked, moveDock as moveTikTokDock, readDock as readTikTokDock, toggleDock as toggleTikTokDock, writeDock as writeTikTokDock } from './tiktok-dock.js';
+import { ROUNDS as ARTIST_ROUNDS, artistKey, artistPool, artistsForYou, emptyArtistTaste, leadArtist, mergeArtistTaste, neighbours as artistNeighbours, nextArtistPair } from './pick-artists.js';
 import { READER_HEADERS as FAL_HEADERS, deezerSearchUrl, deezerTopUrl, fansAlsoLike, fansText, forYou, parseSimilar, parseTop, pickDeezer, readJson as falJson, similarUrl } from './fans-also-like.js';
 import {
   addToDock, canPinToDock, dockItems, dockShared, freeDockSlots, withSharedDock, isAdded as isDockAdded, isPinned as isDockPinned,
@@ -4818,9 +4819,15 @@ async function falPlaySong(track, artist, button) {
 }
 
 /** For you: artists similar to several of yours (each of your artists' similar list, a week old at most). */
-const fy = { rows: new Map(), busy: false, day: '' };
-async function checkForYou() {
-  if (fy.busy || fy.day === nrToday()) return;
+const fy = { rows: new Map(), busy: false, day: '', running: null };
+/** Resolves when the look-up (this one, or one already running) is done, so callers can wait for the rows. */
+function checkForYou() {
+  if (fy.running) return fy.running;
+  if (fy.day === nrToday()) return Promise.resolve();
+  fy.running = checkForYouNow().finally(() => { fy.running = null; });
+  return fy.running;
+}
+async function checkForYouNow() {
   fy.busy = true;
   try {
     for (const entry of musicLibrary()) {
@@ -4834,9 +4841,256 @@ async function checkForYou() {
 }
 function forYouShelf() {
   const list = forYou([...fy.rows].map(([artist, similar]) => ({ artist, similar })), falMine());
-  if (!list.length) return el('p', { class: 'music-empty', textContent: fy.busy ? 'Finding artists like yours…' : 'Nothing yet. Add a few artists to the MUSIC folder.' });
+  const promo = pickArtistsPromo();
+  if (!list.length) return el('div', {}, promo, el('p', { class: 'music-empty', textContent: fy.busy ? 'Finding artists like yours…' : 'Nothing yet. Add a few artists to the MUSIC folder.' }));
   const like = (names) => `Like ${names.slice(0, 3).map((name) => capsToTitle(name)).join(', ')}${names.length > 3 ? ` +${names.length - 3}` : ''}`;
-  return el('section', { class: 'music-artist-section' }, el('ul', {}, ...list.map((artist) => falRow(artist, like(artist.because), { mode: 'root' }))));
+  return el('div', {}, promo, el('section', { class: 'music-artist-section' }, el('ul', {}, ...list.map((artist) => falRow(artist, like(artist.because), { mode: 'root' })))));
+}
+
+/* Pick One for artists (notes/plans/pick-artists.md): two artists you don't have, tap the one you'd rather follow,
+   10 rounds, then Artists for you with + Add. Hover (laptop) / hold (phone) plays 30 seconds of their top song. */
+const ARTIST_PICK_KEY = 'multigrid.pickartists.v1';
+function artistTaste() {
+  try {
+    const taste = JSON.parse(localStorage.getItem(ARTIST_PICK_KEY) || 'null');
+    return taste && Array.isArray(taste.picks) ? { picks: taste.picks, known: Array.isArray(taste.known) ? taste.known : [] } : emptyArtistTaste();
+  } catch { return emptyArtistTaste(); }
+}
+function saveArtistTaste(taste) {
+  try { localStorage.setItem(ARTIST_PICK_KEY, JSON.stringify(mergeArtistTaste(taste, emptyArtistTaste()))); } catch { /* kept for this visit */ }
+  window.dispatchEvent(new CustomEvent('multigrid:pickartists'));
+}
+/** The taste as the synced doc has it; no sync event, no loop. */
+function replaceArtistTaste(taste) {
+  try { localStorage.setItem(ARTIST_PICK_KEY, JSON.stringify({ picks: taste.picks || [], known: taste.known || [] })); } catch { /* kept for this visit */ }
+}
+let artistSession = null;
+// December's charts fill with old Christmas songs; their singers aren't artists to discover.
+const HOLIDAY_SONG = /christmas|xmas|jingle|holiday|santa|snow|sleigh|mistletoe|rudolph|navidad|feliz|winter wonderland|silent night|noel|reindeer/i;
+let artistClip = null;
+const falTopClips = (id) => falAsk(`top2:${id}`, deezerTopUrl(id), (answer) => parseTop(answer));
+
+function pickArtistsPromo() {
+  return el('button', { type: 'button', class: 'pick-promo-card pa-promo', on: { click: () => openPickArtists() } },
+    el('span', { class: 'pick-promo-cards' }, el('span'), el('span')),
+    el('span', { class: 'pick-promo-text' }, el('b', { textContent: 'Find new artists' }), el('small', { textContent: 'Pick One: choose between two artists, ten times, and add the ones you like.' })),
+    el('span', { class: 'pick-promo-go', textContent: 'Pick One' }));
+}
+
+function stopArtistClip() {
+  if (artistClip) { artistClip.pause(); artistClip.removeAttribute('src'); artistClip.load?.(); }
+}
+function playArtistClip(url) {
+  if (!url) return;
+  if (!artistClip) artistClip = new Audio();
+  // Music and podcasts wait while a clip plays.
+  if (musicState && !musicPaused) musicPause();
+  if (podcastAudio && !podcastAudio.paused) podcastAudio.pause();
+  artistClip.src = url;
+  artistClip.volume = 0.9;
+  artistClip.play().catch(() => {});
+}
+
+async function openPickArtists() {
+  let box = document.getElementById('pick-artists-box');
+  if (!box) {
+    box = el('dialog', { id: 'pick-artists-box', class: 'dialog pick-box pa-box', aria: { label: 'Find new artists' } });
+    box.addEventListener('close', () => { stopArtistClip(); artistSession = null; });
+    document.body.append(box);
+  }
+  artistSession = { loading: true, pool: [], shown: new Set(), round: 0, pair: null, results: null, similarOf: new Map(), random: randomOf(Date.now()), more: false };
+  drawPickArtists();
+  if (!box.open) openDialog(box);
+  if (!fy.rows.size) await checkForYou().catch(() => {});
+  const charts = await loadJob('charts.json').catch(() => null);
+  const chartNames = [...new Set((charts?.charts ?? []).flatMap((chart) => (chart.entries ?? []).slice(0, 25).filter((entry) => !HOLIDAY_SONG.test(`${entry.title} ${entry.artist}`)).map((entry) => leadArtist(entry.artist))).filter(Boolean))];
+  if (!artistSession) return;
+  const taste = artistTaste();
+  artistSession.pool = artistPool([...fy.rows].map(([artist, similar]) => ({ artist, similar })), chartNames, falMine(), taste.known);
+  artistSession.loading = false;
+  artistNext();
+}
+
+function artistNear(taste) { return artistNeighbours(taste, artistSession?.similarOf); }
+
+function artistNext() {
+  const session = artistSession;
+  if (!session) return;
+  const taste = artistTaste();
+  const near = artistNear(taste);
+  if (session.round >= ARTIST_ROUNDS) {
+    session.results = artistsForYou(session.pool, { taste, near });
+    session.pair = null;
+  } else {
+    session.pair = nextArtistPair(session.pool, { round: session.round + (session.more ? 4 : 0), taste, near, shown: session.shown, random: session.random });
+    if (!session.pair) session.results = artistsForYou(session.pool, { taste, near });
+  }
+  drawPickArtists();
+}
+
+/** The artist you picked: their own similar artists join the pool and steer the next pairs. */
+async function artistLearn(item) {
+  const session = artistSession;
+  const mbid = item.mbid || await falMbid(item.name).catch(() => '');
+  const similar = mbid ? await falSimilar(mbid) : null;
+  if (!similar || artistSession !== session) return;
+  session.similarOf.set(item.key, similar);
+  const known = new Set(session.pool.map((entry) => entry.key));
+  for (const extra of artistPool([{ artist: item.name, similar }], [], falMine(), artistTaste().known)) {
+    if (!known.has(extra.key)) session.pool.push(extra);
+  }
+}
+
+function artistChoose(winner, loser) {
+  const session = artistSession;
+  if (!session) return;
+  stopArtistClip();
+  if (winner && loser) {
+    const taste = artistTaste();
+    taste.picks.push({ w: winner.key, l: loser.key, at: Date.now() });
+    saveArtistTaste(taste);
+    artistLearn(winner);
+    session.round += 1;
+  }
+  session.pair?.forEach((item) => session.shown.add(item.key));
+  artistNext();
+}
+
+function artistKnown(item) {
+  const taste = artistTaste();
+  taste.known.push(item.key);
+  saveArtistTaste(taste);
+  if (artistSession) artistSession.pool = artistSession.pool.filter((entry) => entry.key !== item.key);
+  artistChoose(null, null);
+}
+
+const artistNote = (item) => (item.because.length
+  ? `Like ${item.because.slice(0, 2).map((name) => capsToTitle(name)).join(', ')}${item.because.length > 2 ? ` +${item.because.length - 2}` : ''}`
+  : item.chart ? 'On the charts' : '');
+
+/** Picture, best-known song and its clip, filled in when Deezer answers. */
+function artistDetails(item, { picture, song, onClip }) {
+  falDeezer(item.name).then(async (artist) => {
+    if (artist?.picture && picture) picture.append(el('img', { src: artist.picture, alt: '', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.remove(); } } }));
+    const top = artist?.id ? await falTopClips(artist.id) : null;
+    const first = top?.[0];
+    if (first) {
+      item.top = first;
+      if (song) song.textContent = `♪ ${first.title}`;
+      onClip?.(first.preview || '');
+    }
+  });
+}
+
+function artistCard(item, other) {
+  const picture = el('span', { class: 'pa-photo' });
+  const song = el('small', { class: 'pa-song', textContent: '' });
+  let clip = '';
+  let held = false;
+  let timer = null;
+  const card = el('button', { type: 'button', class: 'pick-card pa-card', title: `I'd rather follow ${item.name}` },
+    picture,
+    el('span', { class: 'pick-card-text' }, el('b', { textContent: item.name }), el('small', { textContent: artistNote(item) }), song));
+  // Laptop: hover plays the clip. Phone: press and hold plays it; letting go stops it (and isn't a pick).
+  card.addEventListener('mouseenter', () => { if (!onPhoneScreen()) playArtistClip(clip); });
+  card.addEventListener('mouseleave', () => { if (!onPhoneScreen()) stopArtistClip(); });
+  card.addEventListener('contextmenu', (event) => event.preventDefault());
+  card.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'mouse') return;
+    held = false;
+    clearTimeout(timer);
+    timer = setTimeout(() => { held = true; playArtistClip(clip); }, 300);
+  });
+  const release = () => { clearTimeout(timer); if (held) stopArtistClip(); };
+  card.addEventListener('pointerup', release);
+  card.addEventListener('pointercancel', release);
+  card.addEventListener('click', () => {
+    if (held) { held = false; return; }
+    artistChoose(item, other);
+  });
+  artistDetails(item, { picture, song, onClip: (url) => { clip = url; card.dataset.clip = url ? 'yes' : 'no'; } });
+  return el('div', { class: 'pick-side' }, card,
+    el('button', { type: 'button', class: 'pick-seen', textContent: 'Already know them', on: { click: () => artistKnown(item) } }));
+}
+
+/** + Add: the artist's YouTube channel (from their top song's official video) and their best-known album. */
+async function pickAddArtist(item, button) {
+  if (button.disabled) return;
+  button.disabled = true;
+  button.textContent = 'Adding…';
+  const folder = String(item.name).toUpperCase();
+  try {
+    if (!item.top) {
+      const artist = await falDeezer(item.name);
+      item.top = artist?.id ? (await falTopClips(artist.id))?.[0] : null;
+    }
+    const song = item.top;
+    const id = song ? await songLink({ title: song.title, artist: item.name }).catch(() => '') : '';
+    const about = id ? await ytOembed(id) : null;
+    const direct = String(about?.author_url || '').match(/\/channel\/(UC[\w-]{22})/)?.[1] || '';
+    const handle = direct ? '' : channelHandle(about);
+    const channel = direct || (handle ? (await loadYouTubeChannel(handle).catch(() => null))?.header?.id : '');
+    if (!channel) { toast(`Couldn't find ${item.name}'s YouTube channel.`); return; }
+    saveFavorite(`https://www.youtube.com/channel/${channel}/videos`, folder, 'MUSIC');
+    // Their best-known album; if YouTube Music has none by that name, the song itself as a single. An artist
+    // card needs one or the other to show in Music.
+    let album = false;
+    if (song?.album && artistKey(song.album) !== artistKey(song.title)) {
+      const pick = await nrFind({ id: `pa:${item.key}:${artistKey(song.album)}`, title: song.album, artist: item.name, kind: 'Album', folder }).catch(() => null);
+      if (pick?.list) { saveFavorite(`https://music.youtube.com/playlist?list=${pick.list}`, `${folder} · ${song.album.toUpperCase()}`, 'MUSIC', undefined, song.cover || undefined); album = true; }
+    }
+    if (!album) saveFavorite(`https://www.youtube.com/watch?v=${id}`, `${folder} · ${song.title.toUpperCase()}`, 'MUSIC', undefined, song.cover || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`);
+    refreshFavorites();
+    toast(`${item.name} is in your Music now.`);
+    button.textContent = 'Added';
+  } finally {
+    if (button.textContent !== 'Added') { button.disabled = false; button.textContent = '+ Add'; }
+  }
+}
+
+function drawPickArtists() {
+  const box = document.getElementById('pick-artists-box');
+  const session = artistSession;
+  if (!box || !session) return;
+  const head = el('div', { class: 'pick-head' },
+    el('h2', { textContent: 'Find new artists' }),
+    el('span', { class: 'pick-kinds' }),
+    iconButton('close', 'Close', () => box.close()));
+  let body;
+  if (session.loading) {
+    body = el('div', { class: 'pick-body' }, el('p', { class: 'pick-question', textContent: 'Finding artists like yours…' }));
+  } else if (session.results) {
+    body = el('div', { class: 'pick-body' },
+      el('p', { class: 'pick-question', textContent: session.results.length ? 'Artists for you' : 'That was everyone for now.' }),
+      el('ul', { class: 'pick-results' }, ...session.results.map((item) => {
+        const picture = el('span', { class: 'pick-result-art pa-result-art' });
+        const song = el('small', { textContent: '' });
+        artistDetails(item, { picture, song });
+        const added = falMine().some((name) => artistKey(name) === item.key);
+        return el('li', { class: 'pick-result' }, picture,
+          el('span', { class: 'pick-result-text' }, el('b', { textContent: item.name }), el('small', { textContent: artistNote(item) }), song),
+          el('span', { class: 'pick-result-actions' },
+            el('button', { type: 'button', class: 'pick-btn', textContent: 'Play top song', on: { async click(event) {
+              const button = event.currentTarget;
+              if (!item.top) { const artist = await falDeezer(item.name); item.top = artist?.id ? (await falTopClips(artist.id))?.[0] : null; }
+              if (!item.top) { toast(`${item.name}: no song found.`); return; }
+              stopArtistClip();
+              falPlaySong(item.top, { name: item.name }, button);
+            } } }),
+            el('button', { type: 'button', class: 'pick-btn pa-add', textContent: added ? 'Added' : '+ Add', disabled: added, on: { click: (event) => pickAddArtist(item, event.currentTarget) } })));
+      })),
+      el('div', { class: 'pick-foot' }, el('button', { type: 'button', class: 'pick-btn', textContent: 'Keep going', on: { click: () => { session.round = 0; session.more = true; session.results = null; artistNext(); } } })));
+  } else if (session.pair) {
+    const [a, b] = session.pair;
+    body = el('div', { class: 'pick-body' },
+      el('p', { class: 'pick-question' }, 'Which would you rather follow?', el('small', { textContent: `${session.round + 1} of ${ARTIST_ROUNDS}` })),
+      el('p', { class: 'pa-hint', textContent: onPhoneScreen() ? 'Press and hold a card to hear them.' : 'Point at a card to hear them.' }),
+      el('div', { class: 'pick-pair' }, artistCard(a, b), el('span', { class: 'pick-or', textContent: 'or' }), artistCard(b, a)),
+      el('div', { class: 'pick-foot' }, el('button', { type: 'button', class: 'pick-btn', textContent: 'Neither', on: { click: () => artistChoose(null, null) } })));
+  } else {
+    body = el('div', { class: 'pick-body' }, el('p', { class: 'pick-question', textContent: 'Add a few artists to the MUSIC folder first, then try again.' }));
+  }
+  box.replaceChildren(head, body);
 }
 
 /** A replay plays in a tile of its own beside the game, with the sound; it closes itself at the end. */
@@ -16406,10 +16660,11 @@ $('today-button').addEventListener('click', () => {
 
 // Paired devices keep favorites and saved layouts the same. See sync.js.
 const syncStore = {
-  read: () => ({ ...syncedLists(), places: allPlaces(), taste: pickTaste(), tiktokDock: readTikTokDock(), dock: dockShared(loadDock()) }),
+  read: () => ({ ...syncedLists(), places: allPlaces(), taste: pickTaste(), tiktokDock: readTikTokDock(), dock: dockShared(loadDock()), artistTaste: artistTaste() }),
   write: (lists) => {
     replaceSynced(lists); replacePlaces(lists.places);
     if (lists.taste) replacePickTaste(lists.taste);
+    if (lists.artistTaste) replaceArtistTaste(lists.artistTaste);
     if (Array.isArray(lists.tiktokDock)) writeTikTokDock(lists.tiktokDock);
     if (lists.dock) { saveDock(withSharedDock(loadDock(), lists.dock), { quiet: true }); drawDock(); }
   },
@@ -16419,6 +16674,7 @@ const syncStore = {
     window.addEventListener('multigrid:pickone', () => watch('list'));
     window.addEventListener('multigrid:tiktokdock', () => watch('list'));
     window.addEventListener('multigrid:dock', () => watch('list'));
+    window.addEventListener('multigrid:pickartists', () => watch('list'));
     onPlacesChange((now) => watch(now ? 'pause' : 'place'));
   },
 };

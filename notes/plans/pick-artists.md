@@ -49,7 +49,7 @@ folder) so New releases and Singles follow them.
 
 ## Steps (tick + commit + push each)
 - [x] 1. src/pick-artists.js: pool, pairs (broad → narrow), result ranking, taste + tests; sync items.
-- [ ] 2. The sheet: Find new artists card, two artist cards with clip on hover/hold, Neither / Already know them,
+- [x] 2. The sheet: Find new artists card, two artist cards with clip on hover/hold, Neither / Already know them,
        result list with Play and + Add (laptop + phone).
 - [ ] 3. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
@@ -59,3 +59,15 @@ folder) so New releases and Singles follow them.
   rounds: different circles / chart vs similar; then lead with neighbours of your picks), artistsForYou (wins,
   neighbours; losers-only and known left out), mergeArtistTaste. sync.js `ap:` picks / `ak:` known marks, listsOf
   returns artistTaste. fans-also-like.js parseTop now keeps Deezer's 30-second `preview` (https only).
+- Step 2: app.js pickArtistsPromo (top of For you), openPickArtists / artistNext / artistChoose / artistKnown /
+  artistLearn (a pick's own ListenBrainz similar list joins the pool and drives `neighbours`), artistCard (hover =
+  clip on laptop; touch hold 300 ms = clip, and that release isn't a pick), drawPickArtists, pickAddArtist.
+  multigrid.pickartists.v1; 'multigrid:pickartists' → Sync. Gotchas:
+  - checkForYou returned at once when a look-up was already running, so the sheet got no similar artists and
+    fell back to chart artists only → it now returns the running promise (fy.running).
+  - An artist with a channel but no album/single doesn't show in Music (musicArtistGroups) → + Add saves the top
+    song's album (nrFind) or, failing that, the top song as a single (ARTIST · SONG watch link).
+  - December charts are Christmas songs → HOLIDAY_SONG filter on chart artists; charts top 25 only.
+  - Deezer top songs are cached under `top2:` (the older `top:` cache has no preview field).
+  - Phone: .pa-card 2:1 so both cards fit; .pick-kinds hidden so the close button sits right.
+- Test: scratchpad pa.mjs (MusicBrainz routed through Node; play() stubbed to record clip addresses).
