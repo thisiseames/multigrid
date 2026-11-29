@@ -45,7 +45,7 @@ export function setSyncsSocial(on) {
 }
 
 /** Every favorite, saved layout and Continue watching place as keyed items. Local items stay here. */
-export function itemsOf({ favorites, layouts, places = {}, taste = null, tiktokDock = null, dock = null }, { social = true } = {}) {
+export function itemsOf({ favorites, layouts, places = {}, taste = null, tiktokDock = null, dock = null, artistTaste = null }, { social = true } = {}) {
   const items = {};
   for (const { input, name, group, logo, poster, sources } of favorites) {
     if (isLocalFavorite({ input, group }, social)) continue;
@@ -66,6 +66,9 @@ export function itemsOf({ favorites, layouts, places = {}, taste = null, tiktokD
   // on every synced device.
   for (const pick of (taste?.picks ?? []).slice(-MAX_PICKS)) if (pick?.w && pick?.l) items[`tp:${pick.w}|${pick.l}|${pick.at || 0}`] = { w: pick.w, l: pick.l, at: pick.at || 0 };
   for (const key of (taste?.seen ?? []).slice(-MAX_SEEN)) if (key) items[`ts:${key}`] = 1;
+  // Pick One for artists (notes/plans/pick-artists.md): its choices and "Already know them" marks.
+  for (const pick of (artistTaste?.picks ?? []).slice(-MAX_PICKS)) if (pick?.w && pick?.l) items[`ap:${pick.w}|${pick.l}|${pick.at || 0}`] = { w: pick.w, l: pick.l, at: pick.at || 0 };
+  for (const key of (artistTaste?.known ?? []).slice(-MAX_SEEN)) if (key) items[`ak:${key}`] = 1;
   // The TikTok favourites dock travels with TikTok follows: only when that setting is on (notes/plans/tiktok-dock.md).
   if (social && Array.isArray(tiktokDock)) items['tkdock'] = { list: tiktokDock };
   // The Dock's pins, added and removed tiles (notes/plans/phone-dock.md); "most opened" stays on each device.
@@ -121,10 +124,14 @@ export function listsOf(doc, { favorites, layouts }, { social = true } = {}) {
     picks: live('tp:').map(([, entry]) => entry.v).filter((pick) => pick?.w && pick?.l).sort((x, y) => (x.at || 0) - (y.at || 0)),
     seen: live('ts:').map(([key]) => key.slice(3)),
   };
+  const artistTaste = {
+    picks: live('ap:').map(([, entry]) => entry.v).filter((pick) => pick?.w && pick?.l).sort((x, y) => (x.at || 0) - (y.at || 0)),
+    known: live('ak:').map(([key]) => key.slice(3)),
+  };
   const dock = doc.tkdock?.v?.list;
   const shared = doc.dock?.v;
   return {
-    favorites: [...added, ...kept], layouts: lays, places, taste,
+    favorites: [...added, ...kept], layouts: lays, places, taste, artistTaste,
     ...(social && Array.isArray(dock) ? { tiktokDock: dock } : {}),
     ...(shared && typeof shared === 'object' ? { dock: shared } : {}),
   };

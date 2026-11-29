@@ -1,4 +1,4 @@
-# Pick One for artists — plan (waiting for the owner's go)
+# Pick One for artists — plan (owner said go Nov 29; building)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Owner's devices: MacBook (Chrome) + iPhone (Chrome).
@@ -48,9 +48,14 @@ folder) so New releases and Singles follow them.
   address being set; the owner hears it.
 
 ## Steps (tick + commit + push each)
-- [ ] 1. src/pick-artists.js: pool, pairs (broad → narrow), result ranking, taste + tests; sync items.
+- [x] 1. src/pick-artists.js: pool, pairs (broad → narrow), result ranking, taste + tests; sync items.
 - [ ] 2. The sheet: Find new artists card, two artist cards with clip on hover/hold, Neither / Already know them,
        result list with Play and + Add (laptop + phone).
 - [ ] 3. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
+- Step 1: src/pick-artists.js — artistKey, leadArtist (chart credit → lead; NOT split on commas: "Tyler, The
+  Creator"), artistPool(rows, chartNames, mine, known), neighbours(taste, similarOf), nextArtistPair (broad 4
+  rounds: different circles / chart vs similar; then lead with neighbours of your picks), artistsForYou (wins,
+  neighbours; losers-only and known left out), mergeArtistTaste. sync.js `ap:` picks / `ak:` known marks, listsOf
+  returns artistTaste. fans-also-like.js parseTop now keeps Deezer's 30-second `preview` (https only).

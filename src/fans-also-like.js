@@ -68,7 +68,7 @@ export function pickDeezer(answer, name) {
   return hit ? { id: hit.id, name: hit.name, picture: hit.picture_big || hit.picture_medium || '', fans: Number(hit.nb_fan) || 0 } : null;
 }
 
-/** Deezer's top songs → [{ title, artist, album, cover, seconds }]. */
+/** Deezer's top songs → [{ title, artist, album, cover, seconds, preview (a 30-second clip) }]. */
 export function parseTop(answer) {
   return (answer?.data ?? []).filter((track) => track?.title).map((track) => ({
     title: track.title_short || track.title,
@@ -76,6 +76,7 @@ export function parseTop(answer) {
     album: track.album?.title || '',
     cover: track.album?.cover_big || track.album?.cover_medium || '',
     seconds: Number(track.duration) || 0,
+    preview: /^https:\/\//.test(track.preview || '') ? track.preview : '',
   }));
 }
 
