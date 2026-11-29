@@ -67,7 +67,7 @@ import {
   pickArtistPerson, pickTrailer, trailerSearchUrl,
 } from './on-screen.js';
 import { onStageSearchUrl, pickLivePerformances } from './on-stage.js';
-import { readShortsSettings, uniqueYouTubeChannels, writeShortsSettings } from './shorts.js';
+import { readShortsSettings, selectedShortsChannels, uniqueYouTubeChannels, writeShortsSettings } from './shorts.js';
 import { bestTmdbMatch, favoriteTitle, searchTmdbTitles, tmdbPosterUrl } from './series-search.js';
 import {
   TRANSFER_PREFIX, deleteSaved, favoriteName, findSaved, folderForCategory, importFavorites, isFolderClosed, isMixerOpen, isOneSound, setOneSound, listFavorites, listFolders, listSaved,
@@ -16924,6 +16924,9 @@ function buildReelsMenu(focusInput = null) {
   const scroll = opened ? (menu.querySelector('.reels-list')?.scrollTop ?? 0) : 0;
   const reels = reelFavorites();
   const shortChannels = uniqueYouTubeChannels(listFavorites());
+  const shortsSettings = readShortsSettings();
+  const shortsSelected = selectedShortsChannels(shortsSettings, shortChannels);
+  const shortsReady = shortsSettings.channels.length > 0 && shortsSelected.length > 0;
   const host = (input) => {
     try { return new URL(input).hostname.replace(/^www\./i, ''); } catch { return 'Website'; }
   };
@@ -16984,13 +16987,27 @@ function buildReelsMenu(focusInput = null) {
         action('down', `Move ${item.name} down`, index === reels.length - 1, () => move(item, 1)),
         action('trash', `Remove ${item.name} from Reels`, false, () => remove(item), true)));
   };
-  const shortsRow = shortChannels.length ? el('li', { class: 'reels-item reels-pick' }, el('button', {
+  const shortsCount = shortsReady ? shortsSelected.length : shortChannels.length;
+  const shortsNote = shortsCount === shortChannels.length
+    ? `${shortChannels.length} channels · vertical`
+    : `${shortsCount} of ${shortChannels.length} channels · vertical`;
+  const shortsRow = shortChannels.length ? el('li', { class: 'saved-row reels-item' }, el('button', {
     type: 'button', class: 'reels-row', title: 'Open YouTube Shorts',
-    on: { click() { closePopovers(); openShortsPicker(); } },
+    on: {
+      click() {
+        closePopovers();
+        if (shortsReady) addStream('shorts:feed');
+        else openShortsPicker();
+      },
+    },
   },
   el('span', { class: 'reels-icon' }, icon('play', 18)),
-  el('span', { class: 'reels-text' }, el('b', { textContent: 'YouTube Shorts' }), el('small', { textContent: `${shortChannels.length} channels · vertical` })),
-  el('span', { class: 'reels-mark' }, icon('next', 14)))) : null;
+  el('span', { class: 'reels-text' }, el('b', { textContent: 'YouTube Shorts' }), el('small', { textContent: shortsNote }))),
+  el('span', { class: 'row-actions reels-actions' },
+    action('check', 'Choose YouTube Shorts channels', false, () => {
+      closePopovers();
+      openShortsPicker();
+    }))) : null;
   const blueskyRow = el('li', { class: 'reels-item reels-pick' }, el('button', {
     type: 'button', class: 'reels-row', title: 'Open Trending on Bluesky',
     on: {
