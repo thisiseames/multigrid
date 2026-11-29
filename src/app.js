@@ -5698,6 +5698,7 @@ function dockSources() {
 
 function drawDock() {
   syncDockButtons();
+  drawPhoneDock();
   const dock = document.getElementById('dock');
   if (!dock) return;
   const { favorites, recent } = dockSources();
@@ -5835,6 +5836,112 @@ function dockMenu(button, item) {
 }
 
 window.addEventListener('resize', () => placeDockEdge());
+
+/* Phone Dock (notes/plans/phone-dock.md): hold the Watch tab for the laptop Dock's 12 slots, in a 4 × 3 panel just
+   above the tab bar. Tap plays (like a Dock click on the laptop); hold an item for Pin / Move / Remove. */
+const PHONE_DOCK_HOLD = 450;
+let phoneDock = null;
+
+function closePhoneDock() {
+  phoneDock?.scrim.remove();
+  phoneDock?.panel.remove();
+  phoneDock = null;
+}
+
+function openPhoneDock() {
+  closePhoneDock();
+  const bar = $('tabbar');
+  const bottom = bar ? Math.max(0, window.innerHeight - bar.getBoundingClientRect().top) : 0;
+  const scrim = el('div', { class: 'phone-dock-scrim' });
+  scrim.style.bottom = `${bottom}px`;
+  scrim.addEventListener('pointerdown', (event) => { event.preventDefault(); closePhoneDock(); });
+  const panel = el('div', { class: 'phone-dock', role: 'dialog', aria: { label: 'Dock' } });
+  panel.style.bottom = `${bottom}px`;
+  // Swipe the panel down to close it.
+  panel.addEventListener('touchstart', (event) => { panel.dataset.y = String(event.touches[0].clientY); }, { passive: true });
+  panel.addEventListener('touchend', (event) => {
+    const start = Number(panel.dataset.y);
+    if (Number.isFinite(start) && event.changedTouches[0].clientY - start > 60) closePhoneDock();
+  });
+  document.body.append(scrim, panel);
+  phoneDock = { scrim, panel };
+  drawPhoneDock();
+}
+
+function drawPhoneDock() {
+  if (!phoneDock) return;
+  const { favorites, recent } = dockSources();
+  const items = dockItems(loadDock(), favorites, recent);
+  const grid = el('div', { class: 'phone-dock-grid' }, ...items.map((item) => phoneDockItem(item)));
+  phoneDock.panel.replaceChildren(
+    el('div', { class: 'phone-dock-head' }, el('b', { textContent: 'Dock' }), el('small', { textContent: 'Hold one to pin, move or remove it' })),
+    items.length ? grid : el('p', { class: 'phone-dock-empty', textContent: 'Save a few favorites and they show up here.' }));
+}
+
+function phoneDockItem(item) {
+  const source = parseSource(item.input);
+  const live = Boolean(nowAndNext(item.name, source)?.current?.live);
+  const button = el('button', {
+    type: 'button',
+    class: `phone-dock-item${item.pinned ? ' is-pinned' : ''}`,
+    aria: { label: item.name },
+  }, el('span', { class: 'phone-dock-art' }, favoriteArt(item, source)), live ? el('span', { class: 'dock-live', textContent: 'LIVE' }) : null,
+  el('span', { class: 'phone-dock-name', textContent: item.name }));
+  let timer = null;
+  let held = false;
+  button.addEventListener('contextmenu', (event) => event.preventDefault());
+  button.addEventListener('pointerdown', () => {
+    held = false;
+    clearTimeout(timer);
+    timer = setTimeout(() => { held = true; phoneDockMenu(item); }, PHONE_DOCK_HOLD);
+  });
+  for (const type of ['pointerup', 'pointercancel', 'pointerleave']) button.addEventListener(type, () => clearTimeout(timer));
+  button.addEventListener('click', () => {
+    if (held) { held = false; return; }
+    closePhoneDock();
+    addStream(item.input);
+  });
+  return button;
+}
+
+function phoneDockMenu(item) {
+  if (!phoneDock) return;
+  const data = loadDock();
+  const pinned = isDockPinned(data, item.input);
+  const order = data.pins.indexOf(item.input);
+  const back = () => drawPhoneDock();
+  const choice = (label, run) => el('button', { type: 'button', class: 'phone-dock-choice', textContent: label, on: { click() { run(); drawDock(); } } });
+  phoneDock.panel.replaceChildren(
+    el('div', { class: 'phone-dock-head' }, el('b', { textContent: item.name }), el('small', { textContent: pinned ? 'Pinned' : 'In the Dock' })),
+    el('div', { class: 'phone-dock-menu' },
+      choice(pinned ? 'Unpin' : 'Pin', () => setDockPin(item)),
+      pinned && order > 0 ? choice('Move left', () => saveDock(moveDockPin(loadDock(), item.input, -1))) : null,
+      pinned && order < data.pins.length - 1 ? choice('Move right', () => saveDock(moveDockPin(loadDock(), item.input, 1))) : null,
+      choice('Remove from Dock', () => { saveDock(removeFromDock(loadDock(), item.input)); toast(`${item.name} is off the Dock.`); }),
+      el('button', { type: 'button', class: 'phone-dock-choice is-quiet', textContent: 'Back', on: { click: back } })));
+}
+
+// Hold Watch to open it; a normal tap on Watch does what it always did.
+{
+  const watchTab = document.querySelector('#tabbar [data-tab="watch"]');
+  let timer = null;
+  let opened = false;
+  watchTab?.addEventListener('contextmenu', (event) => event.preventDefault());
+  watchTab?.addEventListener('pointerdown', () => {
+    opened = false;
+    clearTimeout(timer);
+    timer = setTimeout(() => { opened = true; closePopovers(); openPhoneDock(); }, PHONE_DOCK_HOLD);
+  });
+  for (const type of ['pointerup', 'pointercancel', 'pointerleave']) watchTab?.addEventListener(type, () => clearTimeout(timer));
+  watchTab?.addEventListener('click', (event) => {
+    if (!opened) { closePhoneDock(); return; }
+    opened = false;
+    event.stopImmediatePropagation();
+    event.preventDefault();
+  });
+  // Any other tab closes it.
+  $('tabbar')?.addEventListener('click', (event) => { if (!event.target.closest('[data-tab="watch"]')) closePhoneDock(); }, true);
+}
 
 /* Game mode: live scores beside the grid, on the laptop in a column of its own (so it never
    covers a stream) and on a phone in the bottom ticker. Only on when switched on. */

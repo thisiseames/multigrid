@@ -43,7 +43,7 @@ should always show, even with no artists saved.
 ## Steps (tick + commit + push each)
 - [x] 1. Music tab always shown (phone.js / index.html).
 - [x] 2. Dock in Sync: src/sync.js item for pins/added/hidden + tests; app wiring (read/write/onChange).
-- [ ] 3. Phone Dock panel: hold Watch opens it; 4 × 3 grid; tap plays; hold item menu; close by tap outside/swipe.
+- [x] 3. Phone Dock panel: hold Watch opens it; 4 × 3 grid; tap plays; hold item menu; close by tap outside/swipe.
 - [ ] 4. Check at 390 + 1280 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
@@ -51,3 +51,14 @@ should always show, even with no artists saved.
   the laptop's pins), `withSharedDock(data, shared)` (keeps this device's opens), `saveDock` stamps `edited` and fires
   'multigrid:dock' only when the shared part changes (opens don't); `{ quiet: true }` for incoming. sync.js: one
   `dock` item; `keep.add('dock')` so a device without one isn't a removal. app.js syncStore read/write/onChange.
+- Step 3: app.js openPhoneDock / drawPhoneDock / phoneDockItem / phoneDockMenu + a block that wires the Watch tab
+  (450 ms hold; the click after a hold is swallowed with stopImmediatePropagation on the tab, which runs before
+  phone.js's tabbar listener; any other tab closes the panel). drawDock() calls drawPhoneDock() first so every
+  existing Dock change (pin, remove, sync) redraws the open panel. The scrim stops at the tab bar's top so the
+  finger lifting off Watch doesn't land on it. Item hold opens the menu inside the panel (Pin/Unpin, Move left/right
+  for pins, Remove from Dock — offered for every item, as removeFromDock hides automatic ones too, Back).
+  styles.css: .phone-dock*, and the tab bar gets -webkit-touch-callout:none / user-select:none (iPhone hold menus).
+  .phone-dock-art needs overflow:hidden or tall logos (BBC) spill out.
+- Tests: scratchpad pdock.mjs (CDP touch: tap vs hold Watch, hold item → Pin, swipe down, tap outside, tap plays,
+  other tab closes; laptop has no panel) and pdsync.mjs (laptop pin → phone in ~2 s, fresh phone doesn't wipe it,
+  phone pin → laptop in ~2 s). The laptop Dock is only built when needed (same on the old live site).
