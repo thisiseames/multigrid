@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { roundRobinShorts, selectedShortsChannels, uniqueYouTubeChannels } from '../src/shorts.js';
+import { mergeShortsAfter, roundRobinShorts, selectedShortsChannels, uniqueYouTubeChannels } from '../src/shorts.js';
 
 const channel = (id) => `https://www.youtube.com/channel/${id}/videos`;
 
@@ -62,4 +62,12 @@ test('a Short id is never repeated across channels', () => {
 
 test('channels with no Shorts are skipped', () => {
   assert.deepEqual(roundRobinShorts([{ id: 'a', shorts: [] }, { id: 'b', shorts: [{ id: 'b1' }] }]).map((item) => item.id), ['b1']);
+});
+
+test('new channels mix in behind the Short being watched without moving it', () => {
+  const feed = [{ id: 'a1' }, { id: 'a2' }, { id: 'a3' }];
+  const incoming = [{ id: 'a1' }, { id: 'b1' }, { id: 'a2' }, { id: 'b2' }, { id: 'a3' }];
+  assert.deepEqual(mergeShortsAfter(feed, incoming, 0).map((item) => item.id), ['a1', 'b1', 'a2', 'b2', 'a3']);
+  assert.deepEqual(mergeShortsAfter(feed, incoming, 2).map((item) => item.id), ['a1', 'a2', 'a3', 'b1', 'b2']);
+  assert.deepEqual(mergeShortsAfter(feed, incoming, 1).map((item) => item.id), ['a1', 'a2', 'b1', 'a3', 'b2']);
 });

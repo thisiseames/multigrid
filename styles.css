@@ -1488,24 +1488,33 @@ body.is-phone .bsky-hide-menu button { min-height: 44px; font-size: 13.5px; }
 @media (max-width: 700px) {
   .shorts-stage { width: 100%; height: auto; max-height: 100%; }
 }
-.shorts-frame { position: absolute; inset: 0; background: #000; }
-.shorts-frame iframe { width: 100%; height: 100%; display: block; border: 0; }
+.shorts-scroll { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; scroll-snap-type: y mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; background: #000; touch-action: pan-y; }
+.shorts-scroll::-webkit-scrollbar { display: none; }
+.shorts-track { position: relative; width: 100%; }
+.shorts-card { position: absolute; left: 0; width: 100%; overflow: hidden; background: #000; scroll-snap-align: start; scroll-snap-stop: always; }
+.shorts-card iframe { position: absolute; inset: 0; width: 100%; height: 100%; display: block; border: 0; pointer-events: none; }
+.shorts-cover { width: 100%; height: 100%; display: block; object-fit: cover; }
+.shorts-more { position: absolute; left: 50%; bottom: 112px; z-index: 2; transform: translateX(-50%); padding: 6px 12px; border-radius: 999px; background: rgba(0, 0, 0, .74); color: #fff; font-size: 11.5px; white-space: nowrap; pointer-events: none; }
 .shorts-overlay {
   position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  display: flex; flex-direction: column; justify-content: space-between;
+  display: flex; flex-direction: column; justify-content: flex-end;
   padding: 11px 12px 12px;
-  background: linear-gradient(180deg, rgba(0, 0, 0, .62), rgba(0, 0, 0, 0) 24%, rgba(0, 0, 0, 0) 62%, rgba(0, 0, 0, .78));
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 64%, rgba(0, 0, 0, .68) 84%, rgba(0, 0, 0, .9));
 }
 .shorts-overlay[hidden] { display: none; }
-.shorts-who { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.shorts-who { display: flex; align-items: center; gap: 7px; min-width: 0; margin-bottom: 3px; }
 .shorts-avatar { flex: none; width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 50%; background: #1c1c1f; color: #fff; object-fit: cover; }
 .shorts-avatar img { width: 100%; height: 100%; display: block; object-fit: cover; }
 .shorts-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #fff; font-size: 12px; font-weight: 650; text-shadow: 0 1px 4px rgba(0, 0, 0, .8); }
-.shorts-caption { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.shorts-caption { align-self: flex-start; max-width: 100%; display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 7px 9px; border-radius: 10px; background: rgba(0, 0, 0, .58); }
 .shorts-title { margin: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: rgba(255, 255, 255, .95); font-size: 12px; line-height: 1.35; text-shadow: 0 1px 4px rgba(0, 0, 0, .85); }
 .shorts-views { color: rgba(255, 255, 255, .7); font-size: 10.5px; text-shadow: 0 1px 4px rgba(0, 0, 0, .8); }
 .shorts-status { position: absolute; inset: 0; z-index: 2; }
 .grid.stacked .tile-body:has(.shorts-feed) { aspect-ratio: 9 / 16; max-height: 78vh; }
+@media (max-width: 700px) {
+  .shorts-overlay { padding-bottom: 70px; }
+  .shorts-more { bottom: 168px; }
+}
 
 /* ---------- Native TikTok profile ---------- */
 .tik-profile { position: absolute; inset: 0; display: flex; flex-direction: column; background: #101014; color: var(--text); }

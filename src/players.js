@@ -12,7 +12,7 @@
 // used: nothing pasted by the user reaches the page as HTML.
 
 import { isPetVideo, loadBlueskyVideos } from './bluesky.js';
-import { readShortsSettings, roundRobinShorts, selectedShortsChannels, uniqueYouTubeChannels } from './shorts.js';
+import { mergeShortsAfter, readShortsSettings, roundRobinShorts, selectedShortsChannels, uniqueYouTubeChannels } from './shorts.js';
 import { chooseAgain, findFile, reopen } from './local-files.js';
 import { buildEmbedUrl, isBlockedMixedContent, parseSource } from './sources.js';
 import { loadTikTokProfile, shortTikTokCount } from './tiktok-profile.js';
@@ -1464,9 +1464,10 @@ function blueskyVideoPlayer(source, options) {
 /* ---------- YouTube Shorts feed ---------- */
 
 /* One vertical Shorts feed from every ticked YouTube channel. The first channel starts
-   immediately; the rest join the round-robin in batches of three. */
+   immediately; other channels join behind the Short being watched. Scroll or swipe to move,
+   or use Back/Next. */
 function shortsFeedPlayer(source, options) {
-  const { muted, volume, autoplay, env, onError, onCapability, onPlayState } = options;
+  const { muted, volume, env, onCapability, onPlayState } = options;
   const settings = readShortsSettings();
   const channels = selectedShortsChannels(settings, uniqueYouTubeChannels(listFavorites()))
     .map((channel) => ({ ...channel, shorts: [] }));
@@ -1478,27 +1479,37 @@ function shortsFeedPlayer(source, options) {
   let level = Number(volume) || 100;
   let loading = channels.length > 0;
   let pendingNext = false;
+  let paused = false;
   let started = false;
   let stopped = false;
+  let scrollTimer = 0;
+  let pendingRebuild = false;
+  let lastHeight = 0;
 
-  const frameHolder = el('div', { class: 'shorts-frame' });
   const avatar = el('img', { class: 'shorts-avatar', alt: '', referrerPolicy: 'no-referrer' });
   avatar.addEventListener('error', () => { avatar.hidden = true; });
   const name = el('b', { class: 'shorts-name', textContent: '' });
   const title = el('p', { class: 'shorts-title', textContent: '' });
   const views = el('small', { class: 'shorts-views', textContent: '' });
   const overlay = el('div', { class: 'shorts-overlay' },
-    el('div', { class: 'shorts-who' }, avatar, name),
-    el('div', { class: 'shorts-caption' }, title, views));
+    el('div', { class: 'shorts-caption' },
+      el('div', { class: 'shorts-who' }, avatar, name),
+      title, views));
   const statusKicker = el('span', { class: 'live-status-kicker', textContent: 'YOUTUBE SHORTS' });
   const statusTitle = el('b', { class: 'live-status-title', textContent: 'Shorts' });
   const statusText = el('p', { class: 'live-status-text', textContent: 'Loading channels…' });
   const status = el('div', { class: 'live-status shorts-status' }, statusKicker, statusTitle, statusText);
+  const more = el('div', { class: 'shorts-more', textContent: 'Loading more channels…' });
+  more.hidden = true;
   const counter = el('span', { class: 'feed-count', textContent: '' });
-  const back = iconButton('back', 'Previous Short', () => step(-1));
-  const next = iconButton('next', 'Next Short', () => step(1));
-  const stage = el('div', { class: 'shorts-stage' }, frameHolder, overlay);
+  const back = iconButton('back', 'Previous Short', () => go(-1));
+  const next = iconButton('next', 'Next Short', () => go(1));
+  const scroll = el('div', { class: 'shorts-scroll' });
+  const track = el('div', { class: 'shorts-track' });
+  scroll.append(track);
+  const stage = el('div', { class: 'shorts-stage' }, scroll, overlay, more);
   const box = el('div', { class: 'shorts-feed' }, stage, status);
+  const cards = new Map();
   overlay.hidden = true;
 
   const setStatus = (heading, message) => {
@@ -1510,9 +1521,10 @@ function shortsFeedPlayer(source, options) {
 
   const cleanup = () => {
     if (!current) return;
-    current.destroy();
+    const player = current;
     current = null;
-    frameHolder.replaceChildren();
+    if (player.el?.isConnected) player.el.remove();
+    player.destroy();
   };
 
   const fill = (item) => {
@@ -1525,64 +1537,215 @@ function shortsFeedPlayer(source, options) {
     counter.textContent = flat.length ? `${index + 1}/${flat.length}` : '';
   };
 
-  const show = (at) => {
+  const positionCards = () => {
+    const height = scroll.clientHeight;
+    if (!height) return;
+    lastHeight = height;
+    track.style.height = `${Math.max(flat.length, 1) * height}px`;
+    for (const [at, card] of cards) {
+      card.style.height = `${height}px`;
+      card.style.top = `${at * height}px`;
+    }
+  };
+
+  const cardFor = (at) => {
+    const made = el('div', { class: 'shorts-card' });
+    made.dataset.index = String(at);
+    const item = flat[at];
+    if (item?.cover) {
+      const cover = el('img', {
+        class: 'shorts-cover', src: item.cover, alt: '', loading: 'lazy', draggable: false,
+      });
+      cover.addEventListener('error', () => cover.remove(), { once: true });
+      made.append(cover);
+    }
+    cards.set(at, made);
+    track.append(made);
+    return made;
+  };
+
+  const renderWindow = (center = index) => {
+    if (!flat.length) {
+      for (const card of cards.values()) card.remove();
+      cards.clear();
+      positionCards();
+      return;
+    }
+    const start = Math.max(0, center - 3);
+    const end = Math.min(flat.length - 1, center + 4);
+    for (const [at, card] of [...cards]) {
+      if (at < start || at > end) {
+        card.remove();
+        cards.delete(at);
+      }
+    }
+    for (let at = start; at <= end; at += 1) {
+      if (!cards.has(at)) cardFor(at);
+    }
+    positionCards();
+  };
+
+  const mount = (at) => {
     if (stopped || !flat.length) return;
-    index = ((at % flat.length) + flat.length) % flat.length;
-    const item = flat[index];
+    const target = Math.max(0, Math.min(flat.length - 1, at));
+    const item = flat[target];
+    if (!item?.id) return;
+    if (current && currentId === item.id) {
+      index = target;
+      fill(item);
+      const card = cards.get(target);
+      if (card && current.el.parentElement !== card) card.append(current.el);
+      if (!paused) current.setPaused?.(false);
+      return;
+    }
+    index = target;
     currentId = item.id;
+    paused = false;
     cleanup();
     fill(item);
-    const parsed = parseSource(`https://www.youtube.com/shorts/${item.id}`);
-    if (!parsed.ok) { setStatus('YouTube Shorts', 'That Short could not be opened.'); return; }
+    renderWindow(target);
+    const card = cards.get(target);
+    if (!card) return;
+    const parsed = parseSource(item.url || `https://www.youtube.com/shorts/${item.id}`);
+    if (!parsed.ok) { toast('That Short could not be opened.'); return; }
     current = youtubePlayer(parsed, {
       muted: wantedMuted,
       volume: level,
       autoplay: true,
       env,
-      onError: (message) => setStatus('YouTube Shorts', message || 'That Short did not play. Try Next.'),
+      onError: (message) => toast(message || 'That Short did not play. Scroll for the next.'),
       onCapability: () => onCapability?.(),
-      onPlayState,
+      onPlayState: (nextPaused) => { paused = Boolean(nextPaused); onPlayState?.(nextPaused); },
     });
-    frameHolder.replaceChildren(current.el);
+    current.onEnded = () => go(1);
+    card.append(current.el);
     current.start();
     overlay.hidden = false;
     status.hidden = true;
+    more.hidden = true;
   };
 
-  const rebuild = () => {
-    const oldLength = flat.length;
-    flat = roundRobinShorts(channels);
-    if (currentId) {
-      const at = flat.findIndex((item) => item.id === currentId);
-      if (at >= 0) index = at;
-    }
-    counter.textContent = flat.length ? `${index + 1}/${flat.length}` : '';
-    if (pendingNext && flat.length > oldLength) {
-      pendingNext = false;
-      show(index + 1);
-    } else if (!current && flat.length) {
-      show(0);
-    }
+  const show = (at) => {
+    if (stopped || !flat.length) return;
+    const target = Math.max(0, Math.min(flat.length - 1, at));
+    mount(target);
+    const height = scroll.clientHeight;
+    if (height) scroll.scrollTop = target * height;
   };
 
-  const loadChannel = async (channel) => {
-    try {
-      const data = await loadYouTubeChannel(channel.id, { tab: 'shorts' });
-      channel.shorts = Array.isArray(data.shorts) ? data.shorts : [];
-    } catch {
-      channel.shorts = [];
-    }
-    if (!stopped) rebuild();
+  const scrollToIndex = (at, smooth = true) => {
+    const height = scroll.clientHeight;
+    if (!height) return;
+    scroll.scrollTo({ top: at * height, behavior: smooth ? 'smooth' : 'auto' });
   };
 
-  const step = (delta) => {
+  const go = (delta) => {
     if (!flat.length) return;
     if (delta > 0 && index + 1 >= flat.length && loading) {
       pendingNext = true;
-      setStatus('YouTube Shorts', 'Loading more channels…');
+      more.hidden = false;
       return;
     }
-    show(index + delta);
+    pendingNext = false;
+    const from = index;
+    let target = from + delta;
+    let wrapped = false;
+    if (target < 0) { target = flat.length - 1; wrapped = true; }
+    if (target >= flat.length) { target = 0; wrapped = true; }
+    if (target === from) return;
+    mount(target);
+    scrollToIndex(target, !wrapped);
+  };
+
+  const onScroll = () => {
+    if (stopped || !flat.length) return;
+    const height = scroll.clientHeight;
+    if (!height) return;
+    const at = Math.min(flat.length - 1, Math.max(0, Math.round(scroll.scrollTop / height)));
+    more.hidden = !(loading && at >= flat.length - 1);
+    if (at === index) return;
+    pendingNext = false;
+    index = at;
+    const item = flat[at];
+    fill(item);
+    current?.setPaused?.(true);
+    renderWindow(at);
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => {
+      scrollTimer = 0;
+      if (stopped) return;
+      mount(at);
+      if (pendingRebuild) {
+        pendingRebuild = false;
+        rebuild();
+      }
+    }, 140);
+  };
+
+  // r.jina.ai's free reader allows about 20 requests a minute and dislikes overlapping
+  // reads. Wait until each channel read finishes, then wait again before the next one; a
+  // 429 pauses everything for 10 seconds and retries that channel once.
+  const READ_GAP = 3500;
+  const COOLDOWN = 10000;
+  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  let lastDone = 0;
+  let cooldownUntil = 0;
+  const loadChannel = async (channel) => {
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      const delay = Math.max(lastDone + READ_GAP, cooldownUntil) - Date.now();
+      if (delay > 0) await wait(delay);
+      if (stopped) return;
+      try {
+        const began = Date.now();
+        const data = await loadYouTubeChannel(channel.id, { tab: 'shorts' });
+        // The channel room's ten-minute cache answers instantly; don't pace cached channels.
+        lastDone = Date.now() - began < 200 ? 0 : Date.now();
+        channel.shorts = Array.isArray(data.shorts) ? data.shorts : [];
+        if (!stopped) rebuild();
+        return;
+      } catch (error) {
+        lastDone = Date.now();
+        if (/\b429\b/.test(String(error?.message || '')) && attempt === 0) {
+          cooldownUntil = Date.now() + COOLDOWN;
+          if (!flat.length) setStatus('YouTube Shorts', 'YouTube is limiting channel reads. Trying again in 10 seconds.');
+          continue;
+        }
+        channel.shorts = [];
+        if (!stopped) rebuild();
+        return;
+      }
+    }
+  };
+
+  const rebuild = () => {
+    // Don't insert cards under the user's finger; wait until the scroll settles.
+    if (scrollTimer) {
+      pendingRebuild = true;
+      return;
+    }
+    const before = flat.length;
+    flat = mergeShortsAfter(flat, roundRobinShorts(channels), index);
+    const added = flat.length - before;
+    counter.textContent = flat.length ? `${index + 1}/${flat.length}` : '';
+    if (!added) {
+      if (!current && flat.length) show(index);
+      return;
+    }
+    more.hidden = true;
+    // The cards after the insertion point now hold different Shorts. Keep the active card
+    // (with its playing frame) and rebuild the rest so covers never point at the wrong item.
+    for (const [at, card] of [...cards]) {
+      if (at !== index) {
+        card.remove();
+        cards.delete(at);
+      }
+    }
+    renderWindow(index);
+    if (!current) show(index);
+    if (pendingNext) {
+      pendingNext = false;
+      go(1);
+    }
   };
 
   const begin = async () => {
@@ -1593,28 +1756,43 @@ function shortsFeedPlayer(source, options) {
       return;
     }
     setStatus('YouTube Shorts', 'Loading channels…');
-    let rest = [...channels];
-    while (!stopped && rest.length && !flat.length) {
-      const channel = rest.shift();
-      await loadChannel(channel);
-    }
-    if (stopped || !flat.length) {
-      loading = rest.length > 0;
-      if (!loading) setStatus('YouTube Shorts', 'No Shorts from these channels right now.');
-    }
-    while (!stopped && rest.length) {
-      const batch = rest.splice(0, 3);
-      await Promise.all(batch.map(loadChannel));
+    for (const channel of channels) {
       if (stopped) return;
+      await loadChannel(channel);
     }
     if (stopped) return;
     loading = false;
+    more.hidden = true;
     if (!flat.length) setStatus('YouTube Shorts', 'No Shorts from these channels right now.');
     else if (pendingNext) {
       pendingNext = false;
-      show(index + 1);
+      go(1);
     }
   };
+
+  const resize = typeof ResizeObserver === 'function' ? new ResizeObserver(() => {
+    const height = scroll.clientHeight;
+    if (!height || height === lastHeight) return;
+    lastHeight = height;
+    positionCards();
+    if (flat.length) scroll.scrollTop = index * height;
+  }) : null;
+  resize?.observe(scroll);
+
+  let tap = null;
+  scroll.addEventListener('pointerdown', (event) => {
+    tap = { x: event.clientX, y: event.clientY, at: Date.now() };
+  });
+  scroll.addEventListener('pointerup', (event) => {
+    if (!tap || stopped) return;
+    const moved = Math.hypot(event.clientX - tap.x, event.clientY - tap.y);
+    const quick = Date.now() - tap.at < 500;
+    tap = null;
+    if (moved > 10 || !quick || !current) return;
+    paused = !paused;
+    current.setPaused?.(paused);
+  });
+  scroll.addEventListener('scroll', onScroll, { passive: true });
 
   return {
     el: box,
@@ -1639,6 +1817,7 @@ function shortsFeedPlayer(source, options) {
       begin();
     },
     setPaused(next) {
+      paused = Boolean(next);
       current?.setPaused?.(next);
     },
     setMuted(next) {
@@ -1654,7 +1833,10 @@ function shortsFeedPlayer(source, options) {
     },
     destroy() {
       stopped = true;
+      clearTimeout(scrollTimer);
+      resize?.disconnect();
       cleanup();
+      cards.clear();
     },
   };
 }

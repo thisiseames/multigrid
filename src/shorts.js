@@ -73,6 +73,29 @@ export function selectedShortsChannels(settings, all = null) {
 }
 
 /**
+ * Mix unseen Shorts into the cards after the one being watched, one new Short per existing card.
+ * New channels then join without moving the current card, which matters for a scroll-snap list.
+ */
+export function mergeShortsAfter(feed, incoming, at = 0) {
+  const base = Array.isArray(feed) ? [...feed] : [];
+  const seen = new Set(base.map((item) => item?.id).filter(Boolean));
+  const add = (Array.isArray(incoming) ? incoming : []).filter((item) => item?.id && !seen.has(item.id));
+  if (!add.length) return base;
+  const head = base.slice(0, Math.min(Math.max(0, Number(at) || 0) + 1, base.length));
+  const tail = base.slice(head.length);
+  const out = [...head];
+  let used = 0;
+  // Put one new Short between each Short already after the current card. That mixes the new
+  // channels into the feed without moving the card being watched.
+  for (const item of tail) {
+    if (used < add.length) out.push(add[used++]);
+    out.push(item);
+  }
+  while (used < add.length) out.push(add[used++]);
+  return out;
+}
+
+/**
  * Round-robin: one Short from each channel in each round, then the next round. A channel with
  * no Shorts is skipped; the same Short id appears once.
  */
