@@ -4973,7 +4973,8 @@ function artistDetails(item, { picture, song, onClip }) {
   falDeezer(item.name).then(async (artist) => {
     if (artist?.picture && picture) picture.append(el('img', { src: artist.picture, alt: '', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.remove(); } } }));
     const top = artist?.id ? await falTopClips(artist.id) : null;
-    const first = top?.[0];
+    item.tops = artistOwnSongs(top, item);
+    const first = item.tops[0];
     if (first) {
       item.top = first;
       if (song) song.textContent = `♪ ${first.title}`;
@@ -5013,6 +5014,12 @@ function artistCard(item, other) {
     el('button', { type: 'button', class: 'pick-seen', textContent: 'Already know them', on: { click: () => artistKnown(item) } }));
 }
 
+/** Their own songs first (Deezer's top list includes ones they're only featured on, like GloRilla's "Sticky"). */
+function artistOwnSongs(top, item) {
+  const list = Array.isArray(top) ? top : [];
+  return [...list.filter((song) => artistKey(song.artist) === item.key), ...list.filter((song) => artistKey(song.artist) !== item.key)];
+}
+
 /** + Add: the artist's YouTube channel (from their top song's official video) and their best-known album. */
 async function pickAddArtist(item, button) {
   if (button.disabled) return;
@@ -5020,16 +5027,25 @@ async function pickAddArtist(item, button) {
   button.textContent = 'Adding…';
   const folder = String(item.name).toUpperCase();
   try {
-    if (!item.top) {
+    if (!item.tops) {
       const artist = await falDeezer(item.name);
-      item.top = artist?.id ? (await falTopClips(artist.id))?.[0] : null;
+      item.tops = artistOwnSongs(artist?.id ? await falTopClips(artist.id) : null, item);
     }
-    const song = item.top;
-    const id = song ? await songLink({ title: song.title, artist: item.name }).catch(() => '') : '';
-    const about = id ? await ytOembed(id) : null;
-    const direct = String(about?.author_url || '').match(/\/channel\/(UC[\w-]{22})/)?.[1] || '';
-    const handle = direct ? '' : channelHandle(about);
-    const channel = direct || (handle ? (await loadYouTubeChannel(handle).catch(() => null))?.header?.id : '');
+    // Up to three of their songs, until one's official video names their channel.
+    let song = null;
+    let id = '';
+    let channel = '';
+    for (const candidate of (item.tops || []).slice(0, 3)) {
+      const video = await songLink({ title: candidate.title, artist: item.name }).catch(() => '');
+      const about = video ? await ytOembed(video) : null;
+      // Their channel only ("LilWayneVEVO", "Lil Wayne - Topic"), never the main artist of a song they're on.
+      const squash = (text) => artistKey(text).replace(/ /g, '');
+      if (!about || !squash(about.author_name).includes(squash(item.name))) continue;
+      const direct = String(about?.author_url || '').match(/\/channel\/(UC[\w-]{22})/)?.[1] || '';
+      const handle = direct ? '' : channelHandle(about);
+      const found = direct || (handle ? (await loadYouTubeChannel(handle).catch(() => null))?.header?.id : '');
+      if (found) { song = candidate; id = video; channel = found; break; }
+    }
     if (!channel) { toast(`Couldn't find ${item.name}'s YouTube channel.`); return; }
     saveFavorite(`https://www.youtube.com/channel/${channel}/videos`, folder, 'MUSIC');
     // Their best-known album; if YouTube Music has none by that name, the song itself as a single. An artist
@@ -5072,7 +5088,7 @@ function drawPickArtists() {
           el('span', { class: 'pick-result-actions' },
             el('button', { type: 'button', class: 'pick-btn', textContent: 'Play top song', on: { async click(event) {
               const button = event.currentTarget;
-              if (!item.top) { const artist = await falDeezer(item.name); item.top = artist?.id ? (await falTopClips(artist.id))?.[0] : null; }
+              if (!item.top) { const artist = await falDeezer(item.name); item.top = artistOwnSongs(artist?.id ? await falTopClips(artist.id) : null, item)[0] || null; }
               if (!item.top) { toast(`${item.name}: no song found.`); return; }
               stopArtistClip();
               falPlaySong(item.top, { name: item.name }, button);

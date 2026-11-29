@@ -71,3 +71,6 @@ folder) so New releases and Singles follow them.
   - Deezer top songs are cached under `top2:` (the older `top:` cache has no preview field).
   - Phone: .pa-card 2:1 so both cards fit; .pick-kinds hidden so the close button sits right.
 - Test: scratchpad pa.mjs (MusicBrainz routed through Node; play() stubbed to record clip addresses).
+  - Deezer's top list includes songs they're only featured on (Lil Wayne → GloRilla's "Sticky"), so + Add failed:
+    artistOwnSongs puts their own songs first, + Add tries up to three, and only accepts a channel whose name
+    contains the artist's ("LilWayneVEVO", "Lil Wayne - Topic") so it can never save the wrong artist's channel.
