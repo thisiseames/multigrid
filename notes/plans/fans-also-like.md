@@ -1,4 +1,4 @@
-# Fans also like (Music) — plan (waiting for go)
+# Fans also like (Music) — plan (owner said go Nov 29; building)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Owner's devices: MacBook (Chrome) + iPhone.
@@ -52,9 +52,14 @@ Music's own "More like this": artists similar to yours that you don't have yet.
 - Not testable here: real YouTube playback; ListenBrainz/Deezer only through the reader on this machine.
 
 ## Steps (tick + commit + push each)
-- [ ] 1. src/fans-also-like.js: addresses, parses (ListenBrainz, Deezer), skip yours, For you ranking + tests.
+- [x] 1. src/fans-also-like.js: addresses, parses (ListenBrainz, Deezer), skip yours, For you ranking + tests.
 - [ ] 2. Fans also like row + the new artist's page (top songs, albums, Play).
 - [ ] 3. Add to Music (album + channel → artist card); For you tab.
 - [ ] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
+- src/fans-also-like.js (step 1): similarUrl / deezerSearchUrl / deezerTopUrl (through r.jina.ai, header
+  X-Return-Format: text; readJson strips anything before the JSON), parseSimilar, isMine (same name, or a comment
+  "formerly X" naming yours: Ye = Kanye West), fansAlsoLike (6), forYou (count of yours pointing, then closeness),
+  pickDeezer (exact name, most fans), parseTop, fansText. Drake with Ye/The Weeknd/Lil Wayne in the folder →
+  Kendrick Lamar, Rihanna, Travis Scott, Nicki Minaj, Future, JAŸ-Z. Fixtures tests/fixtures/fal-*.json.
