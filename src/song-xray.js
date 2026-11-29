@@ -10,7 +10,7 @@ export const MB_GAP = 1100;
 const quote = (text) => `"${String(text).replace(/["\\]/g, ' ').trim()}"`;
 export const searchUrl = ({ title, artist }) => `${MB}/recording?query=${encodeURIComponent(`recording:${quote(title)} AND artist:${quote(artist)}`)}&fmt=json&limit=15`;
 export const recordingUrl = (id) => `${MB}/recording/${id}?inc=artist-credits+recording-rels+artist-rels+work-rels+url-rels+releases&fmt=json`;
-export const workUrl = (id) => `${MB}/work/${id}?inc=artist-rels&fmt=json`;
+export const workUrl = (id) => `${MB}/work/${id}?inc=artist-rels+url-rels&fmt=json`;
 export const linksUrl = (id) => `${MB}/recording/${id}?inc=artist-credits+url-rels&fmt=json`;
 export const mbPage = (id) => `https://musicbrainz.org/recording/${id}`;
 
@@ -119,3 +119,15 @@ export function albumYear(recording, album = '') {
 
 /** Wikipedia's summary is the album only if its description says so ("2007 studio album by …"). */
 export const isAlbumSummary = (summary) => /\balbum\b|\bmixtape\b|\bEP\b/i.test(String(summary?.description || ''));
+
+/** The Wikidata item ("Q1192489") a MusicBrainz work or recording links to, or ''. Song trivia (notes/plans/song-trivia.md). */
+export const wikidataIdOf = (entity) => String((entity?.relations ?? []).find((rel) => rel?.type === 'wikidata')?.url?.resource || '').match(/\/(Q\d+)$/)?.[1] || '';
+/** Wikidata: an item's English Wikipedia page. */
+export const enwikiUrl = (qid) => `https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${encodeURIComponent(qid)}&props=sitelinks&sitefilter=enwiki&format=json&origin=*`;
+export const enwikiOf = (answer, qid) => answer?.entities?.[qid]?.sitelinks?.enwiki?.title || '';
+/** A Wikipedia summary that is a song (or single) by this artist — a title guess is only kept when it is. */
+export function isSongSummary(summary, artist) {
+  const text = `${summary?.description || ''} ${summary?.extract || ''}`.toLowerCase();
+  const who = String(artist || '').toLowerCase().replace(/^the /, '').trim();
+  return /\b(song|single)\b/.test(String(summary?.description || '').toLowerCase()) && Boolean(who) && text.includes(who);
+}

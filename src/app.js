@@ -91,7 +91,7 @@ import { LRCLIB_HEADERS, bestMatch, cleanTitle, currentLine, getUrl, lyricsFor, 
 import { airText, episodeLink, episodesUrl, imdbByTmdbTvQuery, lookupImdbUrl, markOf, parseEpisodes, parseImdb, showByIdUrl } from './episode-list.js';
 import { episodeUrl as tunefindEpisodeUrl, filmSlugs, filmUrl as tunefindFilmUrl, isMissing as tunefindMissing, parseEpisodeSongs, parseSeason as parseTunefindSeason, pickSearchVideo, seasonUrl as tunefindSeasonUrl, showSlug, youtubeSearchUrl } from './episode-music.js';
 import { extrasSearchUrl, pickFilmExtras } from './film-extras.js';
-import { MB_GAP, albumYear, creditsOf, isAlbumSummary, linksUrl, mbPage, playableOf, rankRecordings, recordingUrl, sampledByOf, samplesOf, searchUrl as mbSearchUrl, workIdOf, workUrl } from './song-xray.js';
+import { MB_GAP, albumYear, creditsOf, enwikiOf, enwikiUrl, isAlbumSummary, isSongSummary, linksUrl, mbPage, playableOf, rankRecordings, recordingUrl, sampledByOf, samplesOf, searchUrl as mbSearchUrl, wikidataIdOf, workIdOf, workUrl } from './song-xray.js';
 import {
   channelFamily, channelKey, channelName, channelFromInput, gameForName, gameForTile, gameLink,
   gamesOnNow, mergeGames, resolveGameSources, sameGame, sourceIdentity, sourcesForChannel,
@@ -9018,7 +9018,19 @@ function songAbout(song) {
       const summary = await wikiJson(wikiSummaryUrl(page));
       if (summary && isAlbumSummary(summary)) { story = summary; break; }
     }
-    return { found: true, id: rec.id, credits: creditsOf(rec, work), samples, sampledBy, year: albumYear(rec, song.album), story };
+    // The song's own Wikipedia page, for Trivia: the work's (or recording's) Wikidata link, else a checked title guess.
+    let songPage = '';
+    const qid = wikidataIdOf(work) || wikidataIdOf(rec);
+    if (qid) songPage = enwikiOf(await wikiJson(enwikiUrl(qid)), qid);
+    if (!songPage) {
+      const title = capsToTitle(song.title);
+      for (const page of [`${title} (${artist} song)`, `${title} (song)`, title]) {
+        const summary = await wikiJson(wikiSummaryUrl(page));
+        if (summary && isSongSummary(summary, artist)) { songPage = summary.titles?.canonical || page; break; }
+      }
+    }
+    const albumPage = story?.titles?.canonical || '';
+    return { found: true, id: rec.id, credits: creditsOf(rec, work), samples, sampledBy, year: albumYear(rec, song.album), story, songPage, albumPage };
   })().catch(() => ({ found: false }));
   songAbouts.set(song.key, job);
   job.then((about) => { if (!about?.found) songAbouts.delete(song.key); });
@@ -9075,9 +9087,29 @@ async function drawSongAbout(holder, head, song) {
         el('p', { class: 'xr-text', textContent: text.trim() }),
         about.story.content_urls?.desktop?.page ? el('a', { class: 'xr-more', href: about.story.content_urls.desktop.page, target: '_blank', rel: 'noopener noreferrer', textContent: 'More on Wikipedia' }) : null));
     }
+    if (about.songPage || about.albumPage) parts.push(songTriviaSection(about));
     parts.push(el('p', { class: 'ly-credit', textContent: about.story ? 'Credits from MusicBrainz · album story from Wikipedia' : 'Credits from MusicBrainz' }));
   }
   body.replaceChildren(...parts);
+}
+
+/** Trivia for the song (notes/plans/song-trivia.md): its article's making-of facts, else up to 4 from the album's. */
+function songTriviaSection(about) {
+  const list = el('ul', { class: 'xr-trivia' });
+  const section = xrSection('Trivia', list, el('p', { class: 'ly-credit', textContent: 'From Wikipedia' }));
+  section.style.display = 'none';
+  const factsOf = (page, options) => filmsCached(`songtrivia:${page}:${options.max}`, () => wikiJson(wikiTextUrl(page)).then((answer) => (answer ? triviaFacts(extractOf(answer), options) : null)));
+  (async () => {
+    let facts = about.songPage ? await factsOf(about.songPage, { kind: 'song', max: 8 }) : null;
+    if (!facts || facts.length < 2) {
+      const album = about.albumPage ? await factsOf(about.albumPage, { kind: 'song', max: 4 }) : null;
+      facts = [...(facts || []), ...(album || []).map((fact) => ({ ...fact, tag: 'Album' }))];
+    }
+    if (!facts || facts.length < 2) return;
+    list.replaceChildren(...facts.map((fact) => el('li', {}, el('span', { class: 'xr-trivia-tag', textContent: fact.tag }), el('span', { textContent: fact.text }))));
+    section.style.display = '';
+  })().catch(() => {});
+  return section;
 }
 
 function followLyrics() {

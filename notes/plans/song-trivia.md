@@ -51,7 +51,7 @@ Timbaland and Justin Timberlake; Patrick Stump deliberately slurred the "Sugar, 
 
 ## Steps (tick + commit + push each)
 - [x] 1. src/trivia.js: music sections + song-article check; tests with saved extracts.
-- [ ] 2. About: find the song's article (work → Wikidata, else guesses), Trivia section (+ album fallback).
+- [x] 2. About: find the song's article (work → Wikidata, else guesses), Trivia section (+ album fallback).
 - [ ] 3. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
@@ -62,3 +62,10 @@ Timbaland and Justin Timberlake; Patrick Stump deliberately slurred the "Sugar, 
   social media, crew credits), half-quotes, and "by"-lists; it cuts ", saying …"/", adding …" tails so a quoted
   fact survives ("Stump … deliberately slurred the lyrics … to make it sound better.").
 - Fixtures: tests/fixtures/trivia-song-{stronger,sugar,hotline,blinding,take-care}.json.
+- About (step 2): song-xray.js workUrl asks url-rels; wikidataIdOf / enwikiUrl / enwikiOf (Wikidata wbgetentities,
+  origin=*) / isSongSummary; app.js songAbout adds songPage (work → Wikidata → enwiki, else "<Song> (<Artist> song)",
+  "<Song> (song)", "<Song>" accepted only when the summary's description says song/single and names the artist) and
+  albumPage (the album story's page); songTriviaSection fills Trivia (song facts, else up to 4 album facts tagged
+  "Album"), cached a week in filmsCached.
+- Test script: scratchpad st.mjs (Graduation from the Music pack, stand-in YouTube, MusicBrainz/Wikipedia/Wikidata
+  through Node). "Stronger" → 7 facts; "Drunk and Hot Girls" (no article) → 4 Graduation facts.
