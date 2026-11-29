@@ -309,7 +309,8 @@ export async function startSync(store, onApplied) {
     // A favorite that is local-only on this device leaves the shared set, but must not become a removal.
     const keep = new Set(lists.favorites.filter((item) => isLocalFavorite(item, social)).map((item) => `f:${item.input}`));
     // With follows kept local, this device's TikTok dock neither travels nor counts as removed for the others.
-    if (!social) keep.add('tkdock');
+    // A device that sends no starred list (never had one) isn't removing anyone else's (Nov 29 fix).
+    keep.add('tkdock');
     // A device that never set up its Dock sends none; that isn't a removal of the others' Dock.
     keep.add('dock');
     const changes = stamp(itemsOf(lists, { social }), readState()?.seen || {}, Date.now(), keep);

@@ -105,7 +105,7 @@ import { loadYouTubeChannel, loadYouTubePlaylist, readYouTubeSearch } from './yo
 import { channelHandle, highlightGame, oembedUrl, storiesFor, trailerName } from './youtube-xray.js';
 import { articleOf, articleQuery, extractOf, triviaFacts, wikiTextUrl } from './trivia.js';
 import { FOLLOWING_INPUT, mergeSeen as mergeTikTokSeen, seenMap as tiktokSeenMap, setFollowingAccounts, writeSeen as writeTikTokSeen } from './tiktok-following.js';
-import { isDocked as isTikTokDocked, moveDock as moveTikTokDock, readDock as readTikTokDock, toggleDock as toggleTikTokDock, writeDock as writeTikTokDock } from './tiktok-dock.js';
+import { dockForSync as tiktokDockForSync, isDocked as isTikTokDocked, moveDock as moveTikTokDock, readDock as readTikTokDock, toggleDock as toggleTikTokDock, writeDock as writeTikTokDock } from './tiktok-dock.js';
 import { ageDays as videoAge, musicVideos, recentVideos, videoSearchUrl, videoSongTitle } from './music-videos.js';
 import { ROUNDS as ARTIST_ROUNDS, artistKey, artistPool, artistsForYou, emptyArtistTaste, leadArtist, mergeArtistTaste, neighbours as artistNeighbours, nextArtistPair } from './pick-artists.js';
 import { READER_HEADERS as FAL_HEADERS, deezerSearchUrl, deezerTopUrl, fansAlsoLike, fansText, forYou, parseSimilar, parseTop, pickDeezer, readJson as falJson, similarUrl } from './fans-also-like.js';
@@ -17060,7 +17060,7 @@ $('today-button').addEventListener('click', () => {
 
 // Paired devices keep favorites and saved layouts the same. See sync.js.
 const syncStore = {
-  read: () => ({ ...syncedLists(), places: allPlaces(), taste: pickTaste(), tiktokDock: readTikTokDock(), dock: dockShared(loadDock()), artistTaste: artistTaste(), tiktokSeen: tiktokSeenMap() }),
+  read: () => ({ ...syncedLists(), places: allPlaces(), taste: pickTaste(), tiktokDock: tiktokDockForSync(), dock: dockShared(loadDock()), artistTaste: artistTaste(), tiktokSeen: tiktokSeenMap() }),
   write: (lists) => {
     replaceSynced(lists); replacePlaces(lists.places);
     if (lists.taste) replacePickTaste(lists.taste);
@@ -18619,7 +18619,7 @@ function buildTikTokMenu() {
   const dockHolder = el('div', { class: 'tiktok-dock' });
   const starButtons = new Map();
   const saveDock = (list) => {
-    writeTikTokDock(list);
+    writeTikTokDock(list, undefined, { edited: true });
     window.dispatchEvent(new CustomEvent('multigrid:tiktokdock'));
     drawDock();
     for (const [name, button] of starButtons) paintStar(button, name);

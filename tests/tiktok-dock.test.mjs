@@ -28,3 +28,18 @@ test('the dock syncs only with "Sync YouTube and TikTok follows" on', () => {
   assert.deepEqual(listsOf(doc, { favorites: [], layouts: [] }, { social: true }).tiktokDock, ['skysports', 'espn']);
   assert.equal(listsOf(doc, { favorites: [], layouts: [] }, { social: false }).tiktokDock, undefined);
 });
+
+test('a device that never had a starred list sends none (it once wiped the laptop\'s 10)', async () => {
+  const { dockForSync, writeDock } = await import('../src/tiktok-dock.js');
+  const store = new Map();
+  const storage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) };
+  assert.equal(dockForSync(storage), null);
+  writeDock(['nba'], storage); // brought in by Sync
+  assert.deepEqual(dockForSync(storage), ['nba']);
+  const fresh = new Map();
+  const other = { getItem: (k) => fresh.get(k) ?? null, setItem: (k, v) => fresh.set(k, v) };
+  writeDock([], other, { edited: true }); // you unstarred the last one here: that does travel
+  assert.deepEqual(dockForSync(other), []);
+  const { itemsOf } = await import('../src/sync.js');
+  assert.equal('tkdock' in itemsOf({ favorites: [], layouts: [], tiktokDock: dockForSync(storage === null ? null : { getItem: () => null }) }), false);
+});

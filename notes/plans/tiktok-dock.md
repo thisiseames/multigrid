@@ -57,3 +57,11 @@ tile. A ☆ on every account row adds it (★ takes it off). As many as you star
   place the laptop drag broke (native image drag) → img draggable=false, pointer-events none.
 - Tests: scratchpad tkd.mjs (laptop + phone: star 3, drag with mouse / CDP touch, unstar, tap) and tkdsync.mjs
   (paired laptop ↔ phone: 1–2 s each way).
+- BUG (owner, Nov 29 evening: all ~10 starred accounts gone on both devices): a paired device that had last synced
+  before the starred row existed opened, its startup local() stamped its missing list as a new `tkdock` change
+  ({ list: [] }, newest), and newest-wins replaced the laptop's 10 everywhere. Reproduced on the live site
+  (scratchpad tkdwipe2.mjs: laptop 10 → []). Fix: tiktok-dock.js dockForSync() — Sync sends the list only from a
+  device that has one (starred/moved here: `multigrid.tiktokdock.edited`, or a non-empty list Sync brought in);
+  writeDock(..., { edited: true }) from the star/drag; sync.js keep.add('tkdock') always. Re-run: the old phone
+  receives all 10, the laptop keeps them. Same guard the laptop Dock got (dockShared null). Lesson: any whole-list
+  sync item needs "never set here → send nothing".
