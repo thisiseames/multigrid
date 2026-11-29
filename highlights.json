@@ -1,5 +1,5 @@
 {
- "updated": 1795993751028,
+ "updated": 1795995330438,
  "games": {
   "401873079": {
    "league": "NFL",
@@ -1181,6 +1181,43 @@
      "rank": 1
     }
    ]
+  },
+  "401910051": {
+   "league": "NBA",
+   "title": "Grizzlies 95–103 Lakers",
+   "start": 1795986000000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "IKajfs8MEAk",
+     "title": "Memphis Grizzlies Highlights vs Los Angeles Lakers",
+     "rank": 1
+    },
+    {
+     "id": "-wVjawDtnAs",
+     "title": "Kris Murray Highlights vs  Los Angeles Lakers",
+     "rank": 1
+    },
+    {
+     "id": "pGW6mgV4-kI",
+     "title": "Cedric Coward Highlights vs  Los Angeles Lakers",
+     "rank": 1
+    }
+   ]
+  },
+  "401910052": {
+   "league": "NBA",
+   "title": "Spurs 126–105 Celtics",
+   "start": 1795986000000,
+   "sources": "feeds",
+   "videos": []
+  },
+  "401910054": {
+   "league": "NBA",
+   "title": "Cavaliers 119–124 Heat",
+   "start": 1795984200000,
+   "sources": "feeds",
+   "videos": []
   }
  },
  "clubs": {
@@ -1734,18 +1771,6 @@
     "title": "Manchester United Are CURSED.",
     "published": 1795649950000,
     "source": "Lyes"
-   },
-   {
-    "id": "6fpp8dkhyls",
-    "title": "MAN UNITED WERE ROBBED! THIS IS CORRUPTION!",
-    "published": 1795649493000,
-    "source": "Adikastakes"
-   },
-   {
-    "id": "r5kFspNfwjg",
-    "title": "PSG, We Are Coming For You! Liverpool Is Back!!!",
-    "published": 1795648312000,
-    "source": "Adikastakes"
    }
   ]
  }
