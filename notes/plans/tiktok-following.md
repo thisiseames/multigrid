@@ -1,4 +1,4 @@
-# TikTok Following feed — plan (owner said go Nov 29; building)
+# TikTok Following feed — DONE (Nov 29; live)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Owner's devices: MacBook (Chrome) + iPhone (Chrome).
@@ -49,7 +49,7 @@ same vertical scroller the account feeds already use.
 - [x] 1. src/tiktok-following.js: order (rounds, 14-day rule, no repeats), append-only growth + tests.
 - [x] 2. `tiktokfeed:following` source + player (scroller fed as accounts arrive).
 - [x] 3. Following row at the top of the TikTok menu (laptop + phone).
-- [ ] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map, owner-rules: the lifted no), DONE.
+- [x] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map, owner-rules: the lifted no), DONE.
 
 ## Gotchas found while building
 - Step 1: src/tiktok-following.js followingOrder (rounds; 14-day rule via an offset of 1; starred = +1 day; swap at
@@ -62,3 +62,4 @@ same vertical scroller the account feeds already use.
   the page: tiktok-following.js setFollowingAccounts(tiktokMenuAccounts) — starred (dock order) then A–Z.
   Menu: .tiktok-feed-row under the search box, above the dock (left-aligned via CSS; .reels-add centred it).
   Test: scratchpad tkf.mjs (TikTok player answered with a blank page; strip Next is outside .tiktok-feed-tile).
+- Live: the laptop got an empty feed because the account list (feeds.json built-ins) wasn't loaded yet → the player awaits loadFeeds() before followingAccounts(); the menu row says "Newest from your accounts" until the count is known.
