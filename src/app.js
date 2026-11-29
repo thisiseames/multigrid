@@ -4166,8 +4166,8 @@ async function xrayShow(tile, name, source) {
   if ((show?.imdb || atlantic?.tmdb) && !listing) {
     const key = `franchise:show:${show?.imdb || atlantic?.tmdb}`;
     const known = franchiseMemo(key);
-    const section = known ? franchiseSection(known) : null;
-    parts.push(section || franchisePlaceholder(() => franchiseForShow(show, atlantic)));
+    const section = known ? franchiseSection(known, show?.image || '') : null;
+    parts.push(section || franchisePlaceholder(() => franchiseForShow(show, atlantic), show?.image || ''));
   }
   // Recommendations go last: the show's own recap, episode, extras, cast and next episode come first.
   if (similar) parts.push(similar);
@@ -5259,9 +5259,11 @@ function franchiseCard(entry, currentKey, observer, refresh = null) {
   return button;
 }
 
-function franchiseSection(franchise) {
+function franchiseSection(franchise, currentPoster = '') {
   if (!franchise?.entries?.length || !franchise.currentKey) return null;
-  if (!franchise.entries.some((entry) => entry.key === franchise.currentKey)) return null;
+  const currentEntry = franchise.entries.find((entry) => entry.key === franchise.currentKey);
+  if (!currentEntry) return null;
+  if (currentPoster && !currentEntry.poster) currentEntry.poster = currentPoster;
   let order = franchiseOrders.get(franchise.id) || 'release';
   const section = el('section', { class: 'xr-section xr-franchise' });
   let posterObserver = null;
@@ -5343,12 +5345,12 @@ function franchiseSection(franchise) {
   return section;
 }
 
-function franchisePlaceholder(load) {
+function franchisePlaceholder(load, currentPoster = '') {
   const tileId = xr.id;
   const section = el('section', { class: 'xr-section' },
     el('p', { class: 'xr-loading', textContent: 'Finding the franchise…' }));
   load().then((franchise) => {
-    const built = franchise ? franchiseSection(franchise) : null;
+    const built = franchise ? franchiseSection(franchise, currentPoster) : null;
     if (built && section.isConnected) {
       section.replaceWith(built);
       return;
@@ -5406,8 +5408,8 @@ async function xrayFilm(tile, name, ref, listing) {
   // The franchise row fills in on its own; it never holds up the film's own details.
   if (film.tmdb) {
     const known = franchiseMemo(`franchise:film:${film.tmdb}`);
-    const section = known ? franchiseSection(known) : null;
-    parts.push(section || franchisePlaceholder(() => franchiseForFilm(film)));
+    const section = known ? franchiseSection(known, summary?.image || '') : null;
+    parts.push(section || franchisePlaceholder(() => franchiseForFilm(film), summary?.image || ''));
   }
   // More like this goes last, as for series.
   // Wikidata doesn't keep billing order; the film's Wikipedia summary names its lead ("… leads an ensemble cast").
