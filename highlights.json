@@ -1,5 +1,5 @@
 {
- "updated": 1795987413373,
+ "updated": 1795989003026,
  "games": {
   "401873079": {
    "league": "NFL",
@@ -96,6 +96,11 @@
      "id": "PZbioPAkTXA",
      "title": "Atlanta Falcons vs. Minnesota Vikings Game Highlights | NFL 2026 Season Week 12",
      "rank": 3.5
+    },
+    {
+     "id": "xWoXQZh5blc",
+     "title": "Minnesota Vikings Game Highlights vs. Atlanta Falcons | 2026 Regular Season Week 12",
+     "rank": 2.5
     }
    ]
   },
@@ -104,7 +109,13 @@
    "title": "Texans 26–23 Ravens",
    "start": 1795975200000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "2UOGxHxrq1w",
+     "title": "Baltimore Ravens vs. Houston Texans Game Highlights | NFL 2026 Season Week 12",
+     "rank": 3.5
+    }
+   ]
   },
   "401873087": {
    "league": "NFL",
@@ -116,6 +127,11 @@
      "id": "q_oHaSZLQ4Y",
      "title": "New Orleans Saints vs. Cincinnati Bengals Game Highlights | NFL 2026 Season Week 12",
      "rank": 3.5
+    },
+    {
+     "id": "s-8C58eNmU0",
+     "title": "Kellen Moore Recaps Saints' Loss to Cincinnati Bengals",
+     "rank": 1.5
     }
    ]
   },
@@ -124,21 +140,44 @@
    "title": "Colts 30–34 Giants",
    "start": 1795975200000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "rNUTGdo8t0Q",
+     "title": "New York Giants vs. Indianapolis Colts Game Highlights | NFL 2026 Season Week 12",
+     "rank": 3.5
+    }
+   ]
   },
   "401873089": {
    "league": "NFL",
    "title": "Dolphins 12–23 Jets",
    "start": 1795975200000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "Y9Ne4bTAgPg",
+     "title": "New York Jets vs Miami Dolphins Game Highlights | 2026 NFL Season Week 12",
+     "rank": 3.5
+    }
+   ]
   },
   "401873090": {
    "league": "NFL",
    "title": "Jaguars 37–20 Titans",
    "start": 1795975200000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "Avdf5AnKaFc",
+     "title": "Tennessee Titans vs Jacksonville Jaguars Game Highlights | 2026 NFL Season Week 12",
+     "rank": 3.5
+    },
+    {
+     "id": "z9PdMHc__4k",
+     "title": "Titans vs. Jaguars Week 12 Highlights | Jacksonville Jaguars",
+     "rank": 2
+    }
+   ]
   },
   "401876386": {
    "league": "Ligue 1",
@@ -158,6 +197,13 @@
    "league": "Ligue 1",
    "title": "Nice 4–1 Troyes",
    "start": 1795895100000,
+   "sources": "feeds",
+   "videos": []
+  },
+  "401876389": {
+   "league": "Ligue 1",
+   "title": "Lyon 1–3 Monaco",
+   "start": 1795981500000,
    "sources": "feeds",
    "videos": []
   },
@@ -1618,12 +1664,6 @@
     "title": "Manchester United Remain WINLESS Under Pochettino... | Sporting 2-2 United.",
     "published": 1795647293000,
     "source": "Culture Cams"
-   },
-   {
-    "id": "gv2ru2iiDyI",
-    "title": "PROUD POCH! Pochettino Reacts to Man United’s Draw Against Sporting",
-    "published": 1795647062000,
-    "source": "TNT Sports"
    },
    {
     "id": "E-8L8RzaTrs",
