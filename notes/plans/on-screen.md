@@ -106,4 +106,4 @@ Donald Glover's Known For.
 6. Local 1440 and 390 checks, full tests, notes/history; deploy and live-check the same artists.
 
 ## 8. Status
-BUILT locally; full tests and 1440/390 checks pass. Deploy pending.
+DONE, live Nov 29. Bad Bunny's artist page shows eight On Screen cards; 1440 and 390 checked live. The first card's trailer played in a tile and closed the Music menu. 596 tests.
