@@ -1,4 +1,4 @@
-# Lives in Following — plan — PAUSED Nov 29 (owner: regroup on who gets checked)
+# Lives in Following — plan — DROPPED Nov 29
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Owner's devices: MacBook (Chrome) + iPhone (Chrome).
@@ -51,3 +51,4 @@ card, and the Following rows in the TikTok and Reels menus show how many are liv
   the accounts I watch a lot do not go live." Default 5 (most-watched accounts) is wrong. Steps 2–3 were not pushed;
   the unfinished work is kept as a patch in the session scratchpad only. Step 1's helpers are in src/tiktok-following.js
   but unused. Waiting for the owner's choice of which accounts to check.
+- DROPPED (owner, Nov 29): the Live menu already checks the Live folder, shows LIVE/viewers and opens lives beside the wall; Following would only repeat it. Step 1's helpers removed from src/tiktok-following.js.
