@@ -46,7 +46,7 @@ artists.
 
 ## Steps (tick + commit + push each)
 - [x] 1. src/music-videos.js: official filter, merge, recent + tests.
-- [ ] 2. Artist page shelf + Play all + tap plays in the dock (laptop + phone).
+- [x] 2. Artist page shelf + Play all + tap plays in the dock (laptop + phone).
 - [ ] 3. Watch big (tile / full screen) and Back.
 - [ ] 4. New music videos row (Home + Music → New releases).
 - [ ] 5. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
@@ -57,3 +57,9 @@ artists.
   One search "ARTIST official music video" already returns ~12–20 real official videos with channel ids and "2w
   ago" dates (checked on The Weeknd), so the shelf limit is 20 (12 cut "Blinding Lights"). ageDays: match the long
   unit words first ("1 month" read as minutes before).
+- Step 2: app.js mvLoad (search page as HTML + channel Videos tab, kept a day in multigrid.musicvideos.v1),
+  musicVideosSection (after Singles; Play all; tap → mvPlay → beginMusic with the videos as a queue, album
+  `videos: true` → musicState.videos). Gotcha: on the phone the ready-made player was made from an album playlist,
+  so its playlist counter (1/14) overwrote the queue's place and Next stepped the old playlist → startMusicTimer
+  and musicStep only use the player's playlist buttons when musicState.list is set. Test: scratchpad mv.mjs;
+  phmusic.mjs now opens Music from the phone's Music tab.

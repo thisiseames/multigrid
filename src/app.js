@@ -102,10 +102,11 @@ import { PAUSE_MS, liveGame, momentOf, noteChance, pickBig } from './redzone.js'
 import { findScore, normTitle, scoreLine, shardKey, votesText } from './scores.js';
 import { musicAlbumTitle, musicArtistGroups, musicCountText } from './music.js';
 import { DAY, artistSearchUrl, coverUrl, mergeNew, newFor, nextOffset, pickArtist, pickRelease, albumSearchUrl, singleSearchUrl, releaseLine, releasesOf, releasesUrl, sameTitle } from './new-releases.js';
-import { loadYouTubeChannel, loadYouTubePlaylist } from './youtube-channel.js';
+import { loadYouTubeChannel, loadYouTubePlaylist, readYouTubeSearch } from './youtube-channel.js';
 import { channelHandle, highlightGame, oembedUrl, storiesFor, trailerName } from './youtube-xray.js';
 import { articleOf, articleQuery, extractOf, triviaFacts, wikiTextUrl } from './trivia.js';
 import { isDocked as isTikTokDocked, moveDock as moveTikTokDock, readDock as readTikTokDock, toggleDock as toggleTikTokDock, writeDock as writeTikTokDock } from './tiktok-dock.js';
+import { ageDays as videoAge, musicVideos, recentVideos, videoSearchUrl, videoSongTitle } from './music-videos.js';
 import { ROUNDS as ARTIST_ROUNDS, artistKey, artistPool, artistsForYou, emptyArtistTaste, leadArtist, mergeArtistTaste, neighbours as artistNeighbours, nextArtistPair } from './pick-artists.js';
 import { READER_HEADERS as FAL_HEADERS, deezerSearchUrl, deezerTopUrl, fansAlsoLike, fansText, forYou, parseSimilar, parseTop, pickDeezer, readJson as falJson, similarUrl } from './fans-also-like.js';
 import {
@@ -8843,7 +8844,7 @@ function musicToggle() {
 
 function musicStep(delta) {
   if (!musicState) return;
-  const button = musicPlayer?.stripButtons?.[delta < 0 ? 0 : 2];
+  const button = musicState.list ? musicPlayer?.stripButtons?.[delta < 0 ? 0 : 2] : null;
   if (button && !button.hidden) { button.click(); return; }
   if (musicState.tracks.length) {
     const index = Math.max(0, Math.min(musicState.tracks.length - 1, musicState.index + delta));
@@ -8923,7 +8924,9 @@ function startMusicTimer() {
       if (Math.abs(delta) > 2) musicPlayer.seekBy(delta);
       musicPendingSeek = 0;
     }
-    const counter = musicPlayer.stripButtons?.[1]?.textContent || '';
+    // The player's own playlist place, only when this music is a playlist (a queue of videos, like Music videos,
+    // has none; the phone's ready-made player can still carry an old album's count).
+    const counter = musicState.list && !musicPlayer.stripButtons?.[1]?.hidden ? musicPlayer.stripButtons?.[1]?.textContent || '' : '';
     const shown = Number(counter.split('/')[0]);
     if (Number.isInteger(shown) && shown > 0 && musicState.tracks.length) {
       const index = shown - 1;
@@ -9027,6 +9030,8 @@ function beginMusic(group, album, tracks, index, at = 0) {
     muted,
     trackTitle: track?.title || album.name || 'Music',
     cover: track?.cover || album.poster || '',
+    // Music videos (notes/plans/music-videos.md): the dock offers Watch big.
+    videos: Boolean(album.videos),
   };
   // The dock shows Play until YouTube says the song is playing: the iPhone can refuse to start it,
   // and a Pause button over a silent player made the first tap do nothing (plan notes/plans/phone-music.md).
@@ -9280,6 +9285,71 @@ function onStageRow(item) {
   art,
   el('span', { class: 'music-artist-text' }, el('b', { textContent: item.title }), el('small', { textContent: 'Live · YouTube' })),
   icon('play', 14)));
+}
+
+/* Music videos (notes/plans/music-videos.md): an artist's official videos from one YouTube search plus their channel's
+   newest uploads, kept a day (multigrid.musicvideos.v1). Tap plays in the Music player; Play all plays them in a row. */
+const MV_KEY = 'multigrid.musicvideos.v1';
+const mvLoading = new Map();
+const mvStore = () => { try { return JSON.parse(localStorage.getItem(MV_KEY) || '{}') || {}; } catch { return {}; } };
+const mvChannelId = (group) => String(group?.channel?.input || '').match(/\/channel\/(UC[\w-]{22})/)?.[1] || '';
+function mvCached(group) {
+  const entry = mvStore()[onScreenKey(group.channel.name)];
+  return entry && Date.now() - entry.at < DAY ? entry.videos : null;
+}
+function mvLoad(group) {
+  const key = onScreenKey(group.channel.name);
+  if (mvLoading.has(key)) return mvLoading.get(key);
+  const name = capsToTitle(group.channel.name);
+  const channelId = mvChannelId(group);
+  const ask = (async () => {
+    const [page, channel] = await Promise.all([
+      fetch(videoSearchUrl(name), { headers: { 'X-Return-Format': 'html', Accept: 'text/html' } }).then((answer) => (answer.ok ? answer.text() : '')).catch(() => ''),
+      channelId ? loadYouTubeChannel(channelId, { tab: 'videos' }).catch(() => null) : null,
+    ]);
+    const search = readYouTubeSearch(page);
+    if (!search && !channel) return null; // nothing came back: ask again next time
+    const videos = musicVideos({ uploads: channel?.videos ?? [], search: search ?? [] }, name, channelId)
+      .map(({ id, title, cover, published }) => ({ id, title: videoSongTitle(title, name), cover: cover || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, published }));
+    const store = mvStore();
+    store[key] = { at: Date.now(), videos };
+    try { localStorage.setItem(MV_KEY, JSON.stringify(store)); } catch { /* kept for this visit */ }
+    return videos;
+  })().finally(() => mvLoading.delete(key));
+  mvLoading.set(key, ask);
+  return ask;
+}
+
+/** The videos as a Music player queue: each one a "song" whose video is the official video. */
+const mvTracks = (videos) => videos.map((video) => ({ id: video.id, title: video.title, cover: video.cover, url: `https://www.youtube.com/watch?v=${video.id}` }));
+function mvPlay(group, videos, index) {
+  const tracks = mvTracks(videos);
+  const first = tracks[index] || tracks[0];
+  if (!first) return;
+  beginMusic(group, { input: first.url, name: 'Music videos', poster: first.cover, videos: true }, tracks, index);
+}
+
+function musicVideosSection(group) {
+  const section = el('section', { class: 'music-artist-section mv-section', aria: { label: 'Music videos' } });
+  const draw = (videos) => {
+    if (!videos?.length) { section.hidden = true; return; }
+    section.hidden = false;
+    section.replaceChildren(
+      el('div', { class: 'mv-head' },
+        el('h3', { textContent: 'Music videos' }),
+        el('button', { type: 'button', class: 'nr-btn', textContent: 'Play all', on: { click: () => mvPlay(group, videos, 0) } })),
+      el('ul', { class: 'mv-list' }, ...videos.map((video, index) => el('li', {}, el('button', {
+        type: 'button', class: 'mv-card', title: `Play ${video.title}`,
+        on: { click: () => mvPlay(group, videos, index) },
+      },
+      el('span', { class: 'mv-thumb' }, el('img', { src: video.cover, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.remove(); } } })),
+      el('b', { textContent: video.title }),
+      el('small', { textContent: video.published || '' }))))));
+  };
+  const cached = mvCached(group);
+  if (cached) draw(cached);
+  else { section.hidden = true; mvLoad(group).then(draw).catch(() => {}); }
+  return section;
 }
 
 function onStageSection(group) {
@@ -10110,6 +10180,7 @@ function buildMusicMenu() {
           el('span', { class: 'music-artist-text' }, el('b', { textContent: musicAlbumTitle(group.channel.name, item.name) }), el('small', { textContent: 'Album playlist' })),
           icon('next', 14)))))),
       musicSinglesSection(group),
+      musicVideosSection(group),
       onScreenSection(group),
       onStageSection(group),
       fansSection(group.channel.name, null, { mode: 'artist', group }));
