@@ -1,0 +1,54 @@
+# Music videos — plan (waiting for the owner's go)
+
+Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
+(push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Owner's devices: MacBook (Chrome) + iPhone (Chrome).
+
+## What it is
+Owner said yes (Nov 29) to: a **Music videos** shelf on every artist page in Music (their official videos), playable
+in the Music player with a **Watch big** option, **Play all videos**, and a **New music videos** row from your
+artists.
+
+## Running cost: $0 a month
+- Nothing new: each artist's YouTube channel (already in the MUSIC folder) read through r.jina.ai the way the app
+  already reads channels (loadYouTubeChannel), plus one YouTube search per artist (as the Music player's song
+  search does). No key, no account.
+
+## My defaults (each: change it?)
+1. **Shelf:** on the artist page after Albums and Singles: thumbnail, title, "3 years ago". Up to 12, newest first.
+   Only official videos: title has "Official Video", "Official Music Video" or "(Video)", or the upload is from the
+   artist's VEVO channel. No Shorts, lyric videos, visualisers, interviews, live streams, trailers.
+2. **Where the videos come from:** the newest uploads on the artist's own channel (Videos tab) **plus** one YouTube
+   search "ARTIST official music video" (kept only if the video is from their channel, their VEVO or "ARTIST - Topic"),
+   so older hits ("Blinding Lights") show even when the channel has posted a lot since. Kept a day.
+3. **Tap a video:** plays in the Music player (dock), with lyrics/About/trivia like any song.
+4. **Watch big:** a button in the dock while a music video plays: laptop → a full tile on the wall (the dock closes;
+   it's the same video at the same moment); phone → full screen. Back → returns to the dock.
+5. **Play all videos:** at the top of the shelf; plays them back to back in the Music player.
+6. **New music videos row:** on Home and at the top of Music → New releases: official videos posted in the last
+   **30 days** by your artists, newest first; hidden when there are none. Checked once a day.
+7. Laptop and phone the same.
+
+## Researched (Nov 29)
+- src/youtube-channel.js loadYouTubeChannel(id, {tab:'videos'}) → { header, videos: [{ id, title, cover, duration,
+  views, published }] } (about 30 newest, 10-minute cache).
+- src/episode-music.js youtubeSearchUrl / pickSearchVideo (one YouTube search page through the reader).
+- app.js artist page: buildMusicMenu mode 'artist' (Albums, musicSinglesSection, onScreenSection, onStageSection,
+  fansSection); beginMusic(group, album, tracks, index) plays one video or a queue; New releases shelf/Home row
+  (src/new-releases.js, homelayout.js) as the model for the new row.
+
+## How I'll verify
+- Unit tests: official-video filter (keeps "Official Video", drops lyric/visualiser/Shorts/interviews), merge of
+  channel + search results (no repeats, only their channels), "posted in the last 30 days" from "2 weeks ago" text.
+- Real Chrome at 1280 and 390, locally and on multigrid.club: The Weeknd / Kanye shelves list real official videos;
+  tap plays in the dock; Play all advances; Watch big → tile / full screen and Back; New music videos row shows or
+  hides correctly. YouTube can't play on the test machine (stand-in player), so playback is checked by the video id
+  handed to the player.
+
+## Steps (tick + commit + push each)
+- [ ] 1. src/music-videos.js: official filter, merge, recent + tests.
+- [ ] 2. Artist page shelf + Play all + tap plays in the dock (laptop + phone).
+- [ ] 3. Watch big (tile / full screen) and Back.
+- [ ] 4. New music videos row (Home + Music → New releases).
+- [ ] 5. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
+
+## Gotchas found while building
