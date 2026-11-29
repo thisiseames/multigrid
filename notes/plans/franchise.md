@@ -222,6 +222,6 @@ $0/month. No new key, account, job or paid service.
    Breaking Bad with real data.
 
 ## 12. Status
-BUILT Nov 29, 2026. `src/franchise.js`, the X-Ray section for films and series, the story switch
-and the MOVIES tab This saga group are in the working tree. 642 tests pass; local 1440 and 390
-checks passed. Live check follows deploy.
+LIVE Nov 29, 2026. `src/franchise.js`, the X-Ray section for films and series, the story switch
+and the MOVIES tab This saga group are live. 642 tests pass; 1440 and 390 checked live. Live at
+3cac4f3.
