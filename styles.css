@@ -4958,3 +4958,8 @@ body.is-phone .ly-line.is-now { font-size: 24px; }
 .xr-yt-channel { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; }
 .xr-yt-avatar { flex: none; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: #1f1f23; display: flex; align-items: center; justify-content: center; color: var(--text-2); }
 .xr-yt-more { margin: 2px 2px 4px; color: var(--text-2); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+
+/* Trivia in X-Ray: short facts, each with a small grey tag. */
+.xr-trivia { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.xr-trivia li { display: flex; flex-direction: column; gap: 3px; font-size: 13px; line-height: 1.45; color: var(--text); }
+.xr-trivia-tag { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-2); }

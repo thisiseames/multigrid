@@ -36,6 +36,7 @@ export function parseShow(show) {
     image: httpsImage(show.image),
     summary: plainText(show.summary),
     network: show.network?.name || show.webChannel?.name || '',
+    imdb: /^tt\d+$/.test(show.externals?.imdb || '') ? show.externals.imdb : '',
     url: /^https:\/\/www\.tvmaze\.com\//.test(show.url || '') ? show.url : '',
     cast: (embedded.cast ?? []).slice(0, CAST_LIMIT).map((role) => ({
       name: role.person?.name || '',

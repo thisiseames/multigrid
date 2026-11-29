@@ -48,8 +48,8 @@ local pub in Brighton."
 
 ## Steps (tick + commit + push each)
 - [x] 1. src/trivia.js: section list/text URLs, production-section pick, fact sentences; tests with saved pages.
-- [ ] 2. Film X-Ray: Trivia after The story (film.wiki).
-- [ ] 3. Series X-Ray: Wikipedia page via TVmaze IMDb id → Wikidata; Trivia after The story.
+- [x] 2. Film X-Ray: Trivia after The story (film.wiki).
+- [x] 3. Series X-Ray: Wikipedia page via TVmaze IMDb id → Wikidata; Trivia after The story.
 - [ ] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
@@ -61,3 +61,10 @@ local pub in Brighton."
   longer one): Arrival's facts are the 56-day shoot, the real house used as Banks's home, the novella, etc.
 - Fixtures: tests/fixtures/trivia-{arrival,black-doves,dune-2}.json. Wikipedia rate-limits this machine: the dump
   script (scratchpad trdump.mjs) waits and retries.
+- Code: app.js triviaSection(wiki, imdb) (next to playReplay): hidden until ≥2 facts; film X-Ray passes film.wiki,
+  series X-Ray passes show.imdb (parseShow in src/xray.js now keeps TVmaze's externals.imdb) → articleQuery
+  (Wikidata) → page. Cached in filmsCached (article:<imdb>, trivia:<page>). Trailer tiles get it through xrayShow.
+- Sentences opening with a pronoun or "The site/scene…" are dropped (they lean on the sentence before).
+- Test script: scratchpad trx.mjs (films via Atlantic links; Wikimedia through Node with 429 retries) + yx.mjs
+  trailer case for a series. "Failed to fetch" page errors there come from hosts blocked on the test machine
+  (Matchora, Atlantic's player), not Trivia.

@@ -101,6 +101,7 @@ import { musicAlbumTitle, musicArtistGroups, musicCountText } from './music.js';
 import { DAY, artistSearchUrl, coverUrl, mergeNew, newFor, nextOffset, pickArtist, pickRelease, albumSearchUrl, singleSearchUrl, releaseLine, releasesOf, releasesUrl, sameTitle } from './new-releases.js';
 import { loadYouTubeChannel, loadYouTubePlaylist } from './youtube-channel.js';
 import { channelHandle, highlightGame, oembedUrl, storiesFor, trailerName } from './youtube-xray.js';
+import { articleOf, articleQuery, extractOf, triviaFacts, wikiTextUrl } from './trivia.js';
 import {
   addToDock, canPinToDock, dockItems, freeDockSlots, isAdded as isDockAdded, isPinned as isDockPinned,
   loadDock, movePin as moveDockPin, noteOpen as noteDockOpen, pin as dockPin, removeFromDock,
@@ -4141,6 +4142,8 @@ async function xrayShow(tile, name, source) {
   } else if (story) {
     parts.push(xrSection('The story', el('p', { class: 'xr-text', textContent: story })));
   }
+  // Trivia: the series' Wikipedia page from its IMDb id (TVmaze → Wikidata).
+  if (show?.imdb && !listing) parts.push(triviaSection('', show.imdb));
   // Extras: trailers, promos and interviews. A dedicated recap card replaces the Recap row.
   if (show) {
     const extras = extrasSection(tile, extrasClips ?? [], null, { skipRecap: Boolean(recap?.clip) });
@@ -4482,6 +4485,23 @@ function switchYouTube(tile, videoId, title = '') {
   else setTimeout(() => { if (xr.id === tile.id) drawXRay(); }, 1500);
 }
 
+/* Trivia (hand-off notes: notes/plans/xray-trivia.md): behind-the-scenes facts from the title's Wikipedia
+   production sections, filled in after X-Ray draws (hidden until there are at least 2). */
+function triviaSection(wiki, imdb = '') {
+  const list = el('ul', { class: 'xr-trivia' });
+  const section = xrSection('Trivia', list, el('p', { class: 'ly-credit', textContent: 'From Wikipedia' }));
+  section.style.display = 'none';
+  (async () => {
+    const page = wiki || (imdb ? await filmsCached(`article:${imdb}`, () => askWikidata(articleQuery(imdb)).then((answer) => (answer ? articleOf(answer) : null))) : '');
+    if (!page) return;
+    const facts = await filmsCached(`trivia:${page}`, () => wikiJson(wikiTextUrl(page)).then((answer) => (answer ? triviaFacts(extractOf(answer)) : null)));
+    if (!facts || facts.length < 2) return;
+    list.replaceChildren(...facts.map((fact) => el('li', {}, el('span', { class: 'xr-trivia-tag', textContent: fact.tag }), el('span', { textContent: fact.text }))));
+    section.style.display = '';
+  })().catch(() => {});
+  return section;
+}
+
 /** A replay plays in a tile of its own beside the game, with the sound; it closes itself at the end. */
 function playReplay(gameId, clip) {
   // On the phone the replay plays right in the X-Ray sheet, so you never leave it.
@@ -4745,6 +4765,7 @@ async function xrayFilm(tile, name, ref, listing) {
     parts.push(xrSection('The story', el('p', { class: 'xr-text', textContent: story.trim() }),
       film.wiki ? el('a', { class: 'xr-more', href: `https://en.wikipedia.org/wiki/${film.wiki}`, target: '_blank', rel: 'noopener noreferrer', textContent: 'More on Wikipedia' }) : null));
   }
+  if (film.wiki) parts.push(triviaSection(film.wiki));
   // Extras: the trailer and the job's clips at once; behind the scenes and interviews for any film join
   // when one YouTube search (via r.jina.ai) answers, so X-Ray never waits for it.
   const trailer = film.trailer ? { id: film.trailer, title: `${film.name}: official trailer`, note: 'Trailer · YouTube' } : null;

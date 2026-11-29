@@ -71,6 +71,8 @@ export function triviaFacts(extract, { max = 8, perSection = 2 } = {}) {
       if ((taken.get(section.tag) || 0) >= perTag || facts.length >= max) break;
       const words = sentence.split(/\s+/).length;
       if (words < 6 || words > 45 || !TELLING.test(sentence) || DULL.test(sentence) || seen.has(sentence)) continue;
+      // A sentence that leans on the one before ("She features…", "The site doubled…") makes no sense alone.
+      if (/^(she|he|it|they|this|these|that|those|his|her|their|its|the (?:site|scene|scenes|location|film's|series'|show's|same|latter|former))\b/i.test(sentence)) continue;
       // Long run-on cast lists ("…, …, …, … and …") aren't trivia.
       if ((sentence.match(/,/g) || []).length > 5) continue;
       seen.add(sentence);
@@ -83,3 +85,11 @@ export function triviaFacts(extract, { max = 8, perSection = 2 } = {}) {
 
 /** The plain text from a wikiTextUrl answer, or ''. */
 export const extractOf = (answer) => answer?.query?.pages?.[0]?.extract || '';
+
+/** Wikidata: the English Wikipedia page of the title with this IMDb id (a series from TVmaze). */
+export const articleQuery = (imdb) => `SELECT ?article WHERE { ?x wdt:P345 "${String(imdb).replace(/[^\w]/g, '')}". ?article schema:about ?x; schema:isPartOf <https://en.wikipedia.org/>. } LIMIT 1`;
+/** The page name ("Black_Doves") from articleQuery's answer, or ''. */
+export function articleOf(answer) {
+  const url = answer?.results?.bindings?.[0]?.article?.value || '';
+  return url.startsWith('https://en.wikipedia.org/wiki/') ? decodeURIComponent(url.slice('https://en.wikipedia.org/wiki/'.length)) : '';
+}

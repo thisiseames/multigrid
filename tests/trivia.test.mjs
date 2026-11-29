@@ -24,6 +24,7 @@ test('facts: specific things, at most 2 per tag, at most 8', () => {
   const dune = triviaFacts(page('dune-2'));
   assert.ok(dune.length <= 8);
   assert.ok(dune.some((fact) => fact.tag === 'Filming' && /Budapest/.test(fact.text)));
+  assert.ok(!dune.some((fact) => /^(She|The site) /.test(fact.text)), 'no sentence that leans on the one before');
   for (const tag of new Set(dune.map((fact) => fact.tag))) assert.ok(dune.filter((fact) => fact.tag === tag).length <= 2, tag);
 });
 
