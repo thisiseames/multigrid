@@ -1,4 +1,4 @@
-# Trivia for songs (Music X-Ray) — plan (waiting for go)
+# Trivia for songs (Music X-Ray) — plan (owner said go Nov 29; building)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md "Same feature, every place it makes sense", AGENTS.md).
@@ -50,8 +50,15 @@ Timbaland and Justin Timberlake; Patrick Stump deliberately slurred the "Sugar, 
 - Not testable here: real YouTube playback.
 
 ## Steps (tick + commit + push each)
-- [ ] 1. src/trivia.js: music sections + song-article check; tests with saved extracts.
+- [x] 1. src/trivia.js: music sections + song-article check; tests with saved extracts.
 - [ ] 2. About: find the song's article (work → Wikidata, else guesses), Trivia section (+ album fallback).
 - [ ] 3. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
+- src/trivia.js (step 1): productionSections(extract, 'song') reads SONG_SECTIONS (Background, Development,
+  Writing, Recording, Production, Composition, Lyrics, Music video…; a Music video's sub-sections keep the "Music
+  video" tag) and skips release/reception/charts/accolades/track listing/personnel/covers; triviaFacts(…, { kind:
+  'song' }) also needs SONG_TELLING or TELLING, drops CHARTS and SONG_DULL (key/tempo/duration, covers, critics,
+  social media, crew credits), half-quotes, and "by"-lists; it cuts ", saying …"/", adding …" tails so a quoted
+  fact survives ("Stump … deliberately slurred the lyrics … to make it sound better.").
+- Fixtures: tests/fixtures/trivia-song-{stronger,sugar,hotline,blinding,take-care}.json.

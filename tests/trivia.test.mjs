@@ -38,3 +38,19 @@ test('a series with one Production section: more from it, no cast lists or renew
 test('no production section → no facts (no Trivia section)', () => {
   assert.deepEqual(triviaFacts('== Plot ==\nA man walks into a bar in Toronto in 1999 and orders 12 drinks.\n== Reception ==\nCritics praised it.'), []);
 });
+
+// Songs (Music X-Ray, notes/plans/song-trivia.md): real Wikipedia song/album articles saved Nov 29.
+const song = (name) => triviaFacts(page(`song-${name}`), { kind: 'song' }).map((fact) => fact.text).join('\n');
+test('song trivia: how it was made, not charts, keys, covers or critics', () => {
+  assert.match(song('stronger'), /conceived as a challenge to compete with producer Timbaland/);
+  assert.match(song('stronger'), /shot guerrilla-style over 12 days/);
+  assert.match(song('sugar'), /deliberately slurred the lyrics/);
+  assert.doesNotMatch(song('sugar'), /Taylor Swift covered/);
+  assert.match(song('hotline'), /inspired by Sean Paul's "Gimme The Light"/);
+  assert.match(song('blinding'), /Fremont Street, Las Vegas/);
+  assert.match(song('take-care'), /Noah "40" Shebib/);
+  const all = ['stronger', 'sugar', 'hotline', 'blinding', 'take-care'].map(song).join('\n');
+  assert.doesNotMatch(all, /key of|beats per minute|Billboard|certified|Grammy|Pitchfork|Instagram|VFX by/);
+  const tags = triviaFacts(page('song-stronger'), { kind: 'song' }).map((fact) => fact.tag);
+  assert.ok(tags.includes('Background') && tags.includes('Recording') && tags.includes('Music video'));
+});
