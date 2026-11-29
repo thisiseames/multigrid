@@ -1450,13 +1450,17 @@ const shortCount = (value) => {
 };
 
 function blueskyVideoPlayer(source, options) {
-  const { muted, volume, autoplay, onError, onPlayState } = options;
+  const { muted, volume, autoplay, onPlayState } = options;
   let feed = [];
   let videos = [];
   let index = 0;
   let hls = null;
   let stopped = false;
   let started = false;
+  let paused = false;
+  let scrollTimer = 0;
+  let lastHeight = 0;
+  let active = '';
 
   const video = document.createElement('video');
   video.className = 'bsky-video';
@@ -1470,11 +1474,16 @@ function blueskyVideoPlayer(source, options) {
   video.addEventListener('pause', () => onPlayState?.(true));
   video.addEventListener('playing', () => {
     if (stopped) return;
-    status.hidden = true;
+    cards.get(index)?.querySelector('.shorts-card-error')?.remove();
+    hideMenu.hidden = true;
     overlay.hidden = false;
+    status.hidden = true;
+  });
+  video.addEventListener('error', () => {
+    if (!stopped && active) showCardError('This video didn’t play. Scroll for the next.');
   });
   video.addEventListener('ended', () => {
-    if (!stopped && videos.length) show(index + 1);
+    if (!stopped && videos.length) go(1);
   });
 
   const avatar = el('img', { class: 'bsky-avatar', alt: '', referrerPolicy: 'no-referrer' });
@@ -1500,29 +1509,49 @@ function blueskyVideoPlayer(source, options) {
       el('div', { class: 'bsky-author' }, avatar, el('span', { class: 'bsky-person' }, name, handle)),
       text,
       stats));
+
   const statusKicker = el('span', { class: 'live-status-kicker', textContent: 'BLUESKY' });
   const statusTitle = el('b', { class: 'live-status-title', textContent: 'Trending videos' });
   const statusText = el('p', { class: 'live-status-text', textContent: 'Loading videos…' });
   const retry = el('button', { type: 'button', class: 'live-retry', textContent: 'Try again', hidden: true });
   const clearHidden = el('button', { type: 'button', class: 'live-retry', textContent: 'Clear hidden filters', hidden: true });
   const status = el('div', { class: 'live-status bsky-status' }, statusKicker, statusTitle, statusText, retry, clearHidden);
-  const box = el('div', { class: 'bsky-feed' }, video, overlay, hideMenu, status);
+
   const counter = el('span', { class: 'feed-count', textContent: '' });
+  const scroll = el('div', { class: 'shorts-scroll' });
+  const track = el('div', { class: 'shorts-track' });
+  scroll.append(track);
+  const stage = el('div', { class: 'shorts-stage' }, scroll, overlay, hideMenu);
+  const box = el('div', { class: 'bsky-feed' }, stage, status);
+  const cards = new Map();
   overlay.hidden = true;
   avatar.hidden = true;
 
   const setStatus = (title, message, canRetry = false) => {
+    video.pause();
     status.hidden = false;
     overlay.hidden = true;
+    hideMenu.hidden = true;
     statusTitle.textContent = title;
     statusText.textContent = message;
     retry.hidden = !canRetry;
     clearHidden.hidden = true;
   };
+
   const showFilterEmpty = () => {
+    clearCards();
     setStatus('Bluesky', 'No videos after filters. Try again.', true);
     const hiddenNow = readBskyHidden();
     clearHidden.hidden = !(hiddenNow.accounts.length || hiddenNow.words.length);
+  };
+
+  const showCardError = (message) => {
+    const card = cards.get(index);
+    if (!card || card.querySelector('.shorts-card-error')) return;
+    card.append(el('p', {
+      class: 'shorts-card-error',
+      textContent: message || 'This video did not play. Scroll for the next.',
+    }));
   };
 
   const cleanup = () => {
@@ -1533,6 +1562,185 @@ function blueskyVideoPlayer(source, options) {
     video.pause();
     video.removeAttribute('src');
     video.load();
+    video.remove();
+    active = '';
+  };
+
+  const clearCards = () => {
+    cleanup();
+    for (const card of cards.values()) card.remove();
+    cards.clear();
+    track.style.height = '0px';
+    counter.textContent = '';
+  };
+
+  const fill = (item) => {
+    avatar.hidden = !item?.avatar;
+    if (item?.avatar) avatar.src = item.avatar;
+    name.textContent = item?.name || (item?.handle ? `@${item.handle}` : 'Bluesky');
+    handle.textContent = item?.name && item?.handle ? `@${item.handle}` : 'Bluesky';
+    text.textContent = item?.text || '';
+    likes.lastElementChild.textContent = shortCount(item?.likes);
+    reposts.lastElementChild.textContent = shortCount(item?.reposts);
+    counter.textContent = videos.length ? `${index + 1}/${videos.length}` : '';
+  };
+
+  const positionCards = () => {
+    const height = scroll.clientHeight;
+    if (!height) return;
+    lastHeight = height;
+    track.style.height = `${Math.max(videos.length, 1) * height}px`;
+    for (const [at, card] of cards) {
+      card.style.height = `${height}px`;
+      card.style.top = `${at * height}px`;
+    }
+  };
+
+  const cardFor = (at) => {
+    const made = el('div', { class: 'shorts-card' });
+    made.dataset.index = String(at);
+    const item = videos[at];
+    if (item?.thumbnail) {
+      const cover = el('img', {
+        class: 'shorts-cover', src: item.thumbnail, alt: '', loading: 'lazy', draggable: false,
+        referrerPolicy: 'no-referrer',
+      });
+      cover.addEventListener('error', () => cover.remove(), { once: true });
+      made.append(cover);
+    }
+    cards.set(at, made);
+    track.append(made);
+    return made;
+  };
+
+  const renderWindow = (center = index) => {
+    if (!videos.length) {
+      for (const card of cards.values()) card.remove();
+      cards.clear();
+      positionCards();
+      return;
+    }
+    const start = Math.max(0, center - 3);
+    const end = Math.min(videos.length - 1, center + 4);
+    for (const [at, card] of [...cards]) {
+      if (at < start || at > end) {
+        card.remove();
+        cards.delete(at);
+      }
+    }
+    for (let at = start; at <= end; at += 1) {
+      if (!cards.has(at)) cardFor(at);
+    }
+    positionCards();
+  };
+
+  const scrollToIndex = (at, smooth = true) => {
+    const height = scroll.clientHeight;
+    if (!height) return;
+    scroll.scrollTo({ top: at * height, behavior: smooth ? 'smooth' : 'auto' });
+  };
+
+  const go = (delta) => {
+    if (!videos.length) return;
+    const from = index;
+    let target = from + delta;
+    let wrapped = false;
+    if (target < 0) {
+      target = videos.length - 1;
+      wrapped = true;
+    }
+    if (target >= videos.length) {
+      target = 0;
+      wrapped = true;
+    }
+    if (target === from) return;
+    mount(target);
+    scrollToIndex(target, !wrapped);
+  };
+
+  const mount = (at) => {
+    if (stopped || !videos.length) return;
+    const target = Math.max(0, Math.min(videos.length - 1, at));
+    const item = videos[target];
+    if (!item) return;
+    if (active === item.uri && video.parentElement) {
+      index = target;
+      fill(item);
+      if (!paused) video.play().catch(() => {});
+      return;
+    }
+    index = target;
+    paused = false;
+    cleanup();
+    active = item.uri;
+    fill(item);
+    hideMenu.hidden = true;
+    renderWindow(target);
+    const card = cards.get(target);
+    if (!card) return;
+    card.querySelector('.shorts-card-error')?.remove();
+    card.append(video);
+    overlay.hidden = false;
+    status.hidden = true;
+    const play = async () => {
+      try {
+        await loadScript('vendor/hls.min.js');
+        if (stopped || active !== item.uri) return;
+        const Hls = window.Hls;
+        if (Hls?.isSupported()) {
+          hls = new Hls({ lowLatencyMode: false });
+          hls.on(Hls.Events.ERROR, (_event, data) => {
+            if (!data?.fatal || stopped || active !== item.uri) return;
+            showCardError('This video didn’t play. Scroll for the next.');
+          });
+          hls.loadSource(item.playlist);
+          hls.attachMedia(video);
+        } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+          video.src = item.playlist;
+        } else {
+          throw new Error('HLS is not supported');
+        }
+        if (autoplay) video.play().catch(() => {});
+      } catch {
+        if (!stopped && active === item.uri) showCardError('This video didn’t play. Scroll for the next.');
+      }
+    };
+    play();
+  };
+
+  const show = (at) => {
+    if (stopped || !videos.length) return;
+    const target = Math.max(0, Math.min(videos.length - 1, at));
+    mount(target);
+    const height = scroll.clientHeight;
+    if (height) scroll.scrollTop = target * height;
+  };
+
+  const rebuild = () => {
+    clearCards();
+    if (!videos.length) return;
+    index = Math.max(0, Math.min(index, videos.length - 1));
+    renderWindow(index);
+    fill(videos[index]);
+    show(index);
+  };
+
+  const onScroll = () => {
+    if (stopped || !videos.length) return;
+    const height = scroll.clientHeight;
+    if (!height) return;
+    const at = Math.min(videos.length - 1, Math.max(0, Math.round(scroll.scrollTop / height)));
+    if (at === index) return;
+    index = at;
+    hideMenu.hidden = true;
+    fill(videos[at]);
+    video.pause();
+    renderWindow(at);
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => {
+      scrollTimer = 0;
+      if (!stopped) mount(at);
+    }, 140);
   };
 
   const filterFeed = (items, hidden = readBskyHidden()) => items.filter((item) => !isPetVideo(item) && !bskyHiddenHit(item, hidden));
@@ -1551,7 +1759,7 @@ function blueskyVideoPlayer(source, options) {
         return;
       }
       index = Math.min(index, videos.length - 1);
-      show(index);
+      rebuild();
       toast(message, {
         label: 'Undo',
         run() {
@@ -1560,7 +1768,7 @@ function blueskyVideoPlayer(source, options) {
           videos = filterFeed(feed, hidden);
           if (!videos.length) { showFilterEmpty(); return; }
           index = Math.min(index, videos.length - 1);
-          show(index);
+          rebuild();
         },
       });
     };
@@ -1581,8 +1789,8 @@ function blueskyVideoPlayer(source, options) {
             hideMenu.hidden = true;
             videos = filterFeed(feed, readBskyHidden());
             if (!videos.length) { showFilterEmpty(); return; }
-            index = Math.min(index, videos.length - 1);
-            show(index);
+            index = 0;
+            rebuild();
           },
         },
       }, 'Clear hidden filters') : null,
@@ -1590,6 +1798,7 @@ function blueskyVideoPlayer(source, options) {
     hideMenu.replaceChildren(...buttons);
     hideMenu.hidden = false;
   };
+
   hideButton.addEventListener('click', (event) => {
     event.stopPropagation();
     if (hideMenu.hidden) openHideMenu();
@@ -1603,53 +1812,8 @@ function blueskyVideoPlayer(source, options) {
       return;
     }
     index = 0;
-    show(0);
+    rebuild();
   });
-
-  const fill = (item) => {
-    avatar.hidden = !item.avatar;
-    if (item.avatar) avatar.src = item.avatar;
-    name.textContent = item.name || `@${item.handle}`;
-    handle.textContent = item.name && item.handle ? `@${item.handle}` : 'Bluesky';
-    text.textContent = item.text || '';
-    likes.lastElementChild.textContent = shortCount(item.likes);
-    reposts.lastElementChild.textContent = shortCount(item.reposts);
-    counter.textContent = `${index + 1}/${videos.length}`;
-  };
-
-  const show = (at) => {
-    if (stopped || !videos.length) return;
-    index = (at + videos.length) % videos.length;
-    const item = videos[index];
-    hideMenu.hidden = true;
-    cleanup();
-    fill(item);
-    setStatus('Bluesky', 'Loading video…');
-    const play = async () => {
-      try {
-        await loadScript('vendor/hls.min.js');
-        if (stopped) return;
-        const Hls = window.Hls;
-        if (Hls?.isSupported()) {
-          hls = new Hls({ lowLatencyMode: false });
-          hls.on(Hls.Events.ERROR, (_event, data) => {
-            if (!data?.fatal || stopped) return;
-            setStatus('Bluesky', 'This video didn’t play. Try Next.', false);
-          });
-          hls.loadSource(item.playlist);
-          hls.attachMedia(video);
-        } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-          video.src = item.playlist;
-        } else {
-          throw new Error('HLS is not supported');
-        }
-        if (autoplay) video.play().catch(() => {});
-      } catch {
-        if (!stopped) setStatus('Bluesky', 'This video didn’t play. Try Next.', false);
-      }
-    };
-    play();
-  };
 
   const begin = async () => {
     if (stopped) return;
@@ -1664,17 +1828,43 @@ function blueskyVideoPlayer(source, options) {
         showFilterEmpty();
         return;
       }
-      show(0);
+      index = 0;
+      rebuild();
     } catch {
       if (!stopped) setStatus('Bluesky', 'Trending videos didn’t load. Try again.', true);
     }
   };
   retry.addEventListener('click', () => { if (!started) return; begin(); });
 
+  const resize = typeof ResizeObserver === 'function' ? new ResizeObserver(() => {
+    const height = scroll.clientHeight;
+    if (!height || height === lastHeight) return;
+    lastHeight = height;
+    positionCards();
+    if (videos.length) scroll.scrollTop = index * height;
+  }) : null;
+  resize?.observe(scroll);
+
+  let tap = null;
+  scroll.addEventListener('pointerdown', (event) => {
+    tap = { x: event.clientX, y: event.clientY, at: Date.now() };
+  });
+  scroll.addEventListener('pointerup', (event) => {
+    if (!tap || stopped) return;
+    const moved = Math.hypot(event.clientX - tap.x, event.clientY - tap.y);
+    const quick = Date.now() - tap.at < 500;
+    tap = null;
+    if (moved > 10 || !quick || !active) return;
+    paused = !paused;
+    if (paused) video.pause();
+    else video.play().catch(() => {});
+  });
+  scroll.addEventListener('scroll', onScroll, { passive: true });
+
   const stripButtons = [
-    iconButton('back', 'Previous Bluesky video', () => show(index - 1)),
+    iconButton('back', 'Previous Bluesky video', () => go(-1)),
     counter,
-    iconButton('next', 'Next Bluesky video', () => show(index + 1)),
+    iconButton('next', 'Next Bluesky video', () => go(1)),
   ];
 
   return {
@@ -1700,14 +1890,15 @@ function blueskyVideoPlayer(source, options) {
       begin();
     },
     setPaused(next) {
-      if (next) video.pause();
+      paused = Boolean(next);
+      if (paused) video.pause();
       else video.play().catch(() => {});
     },
     setMuted(next) {
-      video.muted = next;
+      video.muted = Boolean(next);
     },
     setVolume(next) {
-      video.volume = next / 100;
+      video.volume = (Number(next) || 0) / 100;
     },
     seekBy(seconds) {
       if (!Number.isFinite(video.duration)) return;
@@ -1715,9 +1906,9 @@ function blueskyVideoPlayer(source, options) {
     },
     destroy() {
       stopped = true;
-      cleanup();
-      video.removeAttribute('src');
-      video.load();
+      clearTimeout(scrollTimer);
+      resize?.disconnect();
+      clearCards();
     },
   };
 }
