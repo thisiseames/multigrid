@@ -92,6 +92,7 @@ import { leftText, tileCard, xrayAvailable } from './tileinfo.js';
 import { PAUSE_MS, liveGame, momentOf, noteChance, pickBig } from './redzone.js';
 import { findScore, normTitle, scoreLine, shardKey, votesText } from './scores.js';
 import { musicAlbumTitle, musicArtistGroups } from './music.js';
+import { DAY, artistSearchUrl, coverUrl, mergeNew, newFor, nextOffset, pickArtist, pickRelease, albumSearchUrl, releaseLine, releasesOf, releasesUrl, sameTitle } from './new-releases.js';
 import { loadYouTubePlaylist } from './youtube-channel.js';
 import {
   addToDock, canPinToDock, dockItems, freeDockSlots, isAdded as isDockAdded, isPinned as isDockPinned,
@@ -7691,12 +7692,13 @@ function startMusicTimer() {
 
 function beginMusic(group, album, tracks, index, at = 0) {
   const list = musicListOf(album);
-  if (!list) { toast('This album has no YouTube playlist.'); return; }
   const queue = Array.isArray(tracks) ? tracks : [];
+  // A single (New from your artists) plays as one video, with no playlist.
+  if (!list && !queue[0]?.id) { toast('This album has no YouTube playlist.'); return; }
   const chosen = Number.isInteger(index) ? Math.min(Math.max(0, index), Math.max(0, queue.length - 1)) : 0;
   const track = queue[chosen] || null;
   const url = track
-    ? `https://www.youtube.com/watch?v=${track.id}&list=${list}&index=${chosen + 1}`
+    ? (list ? `https://www.youtube.com/watch?v=${track.id}&list=${list}&index=${chosen + 1}` : `https://www.youtube.com/watch?v=${track.id}`)
     : `https://www.youtube.com/playlist?list=${list}`;
   const source = parseSource(url);
   if (!source.ok) { toast(source.error || "That music link can't play here."); return; }
@@ -7994,7 +7996,7 @@ function drawLyrics() {
    opened, one request at a time at least 1.1 s apart (MusicBrainz allows about one a second), kept
    for the visit. */
 let mbLast = 0;
-async function askMB(url) {
+async function askMB(url, { quiet = false } = {}) {
   for (let attempt = 0; attempt < 4; attempt += 1) {
     const wait = mbLast + MB_GAP - Date.now();
     if (wait > 0) await new Promise((done) => setTimeout(done, wait));
@@ -8003,10 +8005,165 @@ async function askMB(url) {
     if (answer?.ok) return answer.json();
     // 503 = over the rate: wait a little longer and try again.
     if (answer && answer.status !== 503) return null;
-    paintAboutNote('More in a moment…');
+    if (!quiet) paintAboutNote('More in a moment…');
     await new Promise((done) => setTimeout(done, 2000 * (attempt + 1)));
   }
   return null;
+}
+/* New from your artists (Music; hand-off notes: notes/plans/new-releases.md). New albums, EPs and
+   singles from the MUSIC folder's artists, and albums missing from their cards, from MusicBrainz:
+   each artist's id is kept a month, its release list a day, asked in the background one at a time
+   (the askMB queue). Play / Add find the official YouTube Music playlist with one YouTube search. */
+const NR_KEY = 'multigrid.newreleases.v1';
+const nr = { items: null, busy: false, day: '' };
+const nrFound = new Map();
+const nrToday = () => new Date().toISOString().slice(0, 10);
+function nrCache() {
+  try { const cache = JSON.parse(localStorage.getItem(NR_KEY)); return cache && typeof cache === 'object' ? cache : {}; } catch { return {}; }
+}
+function nrKeep(cache) {
+  try { localStorage.setItem(NR_KEY, JSON.stringify(cache)); } catch { /* full: asked again next time */ }
+}
+/** Folder names are capitals ("THE WEEKND"); shown as "The Weeknd". */
+const nrArtist = (name) => capsToTitle(name);
+function nrItemsFrom(cache, groups) {
+  const lists = groups.map((group) => {
+    const id = cache.ids?.[group.channel.name.toLowerCase()]?.id;
+    const releases = id ? cache.releases?.[id]?.list : null;
+    if (!releases) return [];
+    const have = group.albums.map((album) => musicAlbumTitle(group.channel.name, album.name));
+    return newFor(nrArtist(group.channel.name), releases, have).map((item) => ({ ...item, folder: group.channel.name }));
+  });
+  return mergeNew(lists);
+}
+async function checkNewReleases() {
+  const groups = musicLibrary();
+  if (!groups.length || nr.busy || nr.day === nrToday()) return;
+  nr.busy = true;
+  const cache = nrCache();
+  cache.ids ||= {};
+  cache.releases ||= {};
+  nr.items = nrItemsFrom(cache, groups);
+  // The shelf fills in artist by artist as answers come.
+  const show = () => {
+    const before = JSON.stringify(nr.items);
+    nr.items = nrItemsFrom(cache, musicLibrary());
+    if (JSON.stringify(nr.items) !== before) nrRepaint();
+  };
+  let missed = false;
+  try {
+    for (const group of groups) {
+      const name = group.channel.name;
+      let found = cache.ids[name.toLowerCase()];
+      if (!found || Date.now() - found.at > 30 * DAY) {
+        const answer = await askMB(artistSearchUrl(name), { quiet: true });
+        if (!answer) { missed = true; continue; }
+        found = cache.ids[name.toLowerCase()] = { id: pickArtist(answer, name), at: Date.now() };
+        nrKeep(cache);
+      }
+      if (!found.id || cache.releases[found.id]?.day === nrToday()) continue;
+      const answers = [];
+      let offset = 0;
+      let cut = false;
+      do {
+        const answer = await askMB(releasesUrl(found.id, offset), { quiet: true });
+        if (!answer) { missed = true; cut = true; break; }
+        answers.push(answer);
+        offset = nextOffset(answer, offset);
+      } while (offset);
+      if (!answers.length) continue;
+      // A list cut short is shown but asked again.
+      cache.releases[found.id] = { day: cut ? '' : nrToday(), list: releasesOf(answers).map(({ id, title, kind, date }) => ({ id, title, kind, date })) };
+      nrKeep(cache);
+      show();
+    }
+    // Asked again next time Music or Home opens if MusicBrainz didn't answer for someone.
+    if (!missed) nr.day = nrToday();
+  } finally {
+    nr.busy = false;
+  }
+  show();
+}
+function nrRepaint() {
+  if (!$('music-menu').hidden && musicMenuView.mode === 'root') buildMusicMenu();
+  if (homeOpen) drawHome();
+}
+/** Already in that artist's card. */
+const nrAdded = (item) => musicLibrary().some((group) => group.channel.name === item.folder
+  && group.albums.some((album) => sameTitle(musicAlbumTitle(group.channel.name, album.name), item.title)));
+async function nrFind(item) {
+  if (!nrFound.has(item.id)) {
+    nrFound.set(item.id, fetch(albumSearchUrl(item)).then((answer) => (answer.ok ? answer.text() : '')).catch(() => '')
+      .then((page) => pickRelease(page, item)));
+  }
+  const pick = await nrFound.get(item.id);
+  if (!pick) nrFound.delete(item.id); // ask again next time: YouTube's results vary between reads
+  return pick;
+}
+const nrAlbum = (item, list) => ({ input: `https://music.youtube.com/playlist?list=${list}`, name: `${item.folder} · ${item.title.toUpperCase()}`, poster: coverUrl(item.id) });
+async function playNewRelease(item, button) {
+  if (button.disabled) return;
+  button.disabled = true;
+  button.textContent = 'Finding…';
+  const pick = await nrFind(item);
+  button.disabled = false;
+  button.textContent = 'Play';
+  if (!pick) { toast(`${item.title}: not found to play.`); return; }
+  const group = musicLibrary().find((entry) => entry.channel.name === item.folder) || { channel: { name: item.folder, input: '' }, albums: [] };
+  if (pick.list) beginMusic(group, nrAlbum(item, pick.list), [], 0, 0);
+  else beginMusic(group, { input: `https://www.youtube.com/watch?v=${pick.video}`, name: item.title, poster: coverUrl(item.id) }, [{ id: pick.video, title: item.title, cover: `https://i.ytimg.com/vi/${pick.video}/hqdefault.jpg`, url: `https://www.youtube.com/watch?v=${pick.video}` }], 0, 0);
+}
+async function addNewRelease(item, button) {
+  if (button.disabled) return;
+  button.disabled = true;
+  button.textContent = 'Finding…';
+  const pick = await nrFind(item);
+  button.disabled = false;
+  button.textContent = 'Add to Music';
+  if (!pick?.list) { toast(`${item.title}: not found on YouTube Music.`); return; }
+  const folder = musicLibrary().find((entry) => entry.channel.name === item.folder)?.channel.group || 'MUSIC';
+  const album = nrAlbum(item, pick.list);
+  saveFavorite(album.input, album.name, folder, undefined, album.poster);
+  refreshFavorites();
+  toast(`Added ${item.title} to ${nrArtist(item.folder)}.`);
+  nrRepaint();
+}
+function nrCover(item, cls = 'music-artist-art is-cover') {
+  return el('span', { class: cls }, icon('music', 18), el('img', {
+    src: coverUrl(item.id), alt: '', loading: 'lazy', referrerPolicy: 'no-referrer',
+    on: { error(event) { event.target.remove(); } },
+  }));
+}
+/** The shelf at the top of the Music menu. */
+function newReleasesShelf() {
+  if (!nr.items?.length) return null;
+  return el('section', { class: 'music-artist-section nr-shelf' },
+    el('h3', { textContent: 'New from your artists' }),
+    el('ul', {}, ...nr.items.map((item) => {
+      const added = item.kind !== 'Single' && nrAdded(item);
+      return el('li', { class: 'nr-item' },
+        nrCover(item),
+        el('span', { class: 'music-artist-text' },
+          el('b', {}, item.isNew ? el('span', { class: 'nr-badge', textContent: 'NEW' }) : null, item.title),
+          el('small', { textContent: `${item.artist} · ${releaseLine(item)}` })),
+        el('span', { class: 'nr-actions' },
+          el('button', { type: 'button', class: 'nr-btn', textContent: 'Play', on: { click(event) { playNewRelease(item, event.currentTarget); } } }),
+          item.kind === 'Single' ? null
+            : added ? el('span', { class: 'nr-added', textContent: 'Added' })
+              : el('button', { type: 'button', class: 'nr-btn', textContent: 'Add to Music', on: { click(event) { addNewRelease(item, event.currentTarget); } } })));
+    })));
+}
+/** The Home row: the same items as cards. */
+function newReleaseCards() {
+  checkNewReleases();
+  return (nr.items ?? []).map((item) => ({
+    key: `nr:${item.id}`, label: 'New from your artists', title: item.title,
+    meta: `${item.artist} · ${releaseLine(item)}`, cardMeta: `${item.artist} · ${releaseLine(item)}`,
+    backdrop: coverUrl(item.id),
+    art: () => el('span', { class: 'title-card nr-card' }, nrCover(item, 'nr-card-art'), el('span', { class: 'title-card-kind', textContent: item.isNew ? 'New' : item.kind }), el('span', { class: 'title-card-name', textContent: item.title })),
+    playLabel: 'Play',
+    play: () => playNewRelease(item, { disabled: false }),
+  }));
 }
 function paintAboutNote(text) {
   const note = lyricsHolder()?.querySelector('.ab-note');
@@ -8324,8 +8481,10 @@ function buildMusicMenu() {
     iconButton('close', 'Close', () => closePopovers()));
   let body;
   if (musicMenuView.mode === 'root') {
+    checkNewReleases();
     body = groups.length
-      ? el('section', { class: 'music-artist-section' },
+      ? el('div', {}, newReleasesShelf(), el('section', { class: 'music-artist-section' },
+        el('h3', { textContent: 'Artists' }),
         el('ul', {}, ...groups.map((entry) => el('li', {},
           el('button', {
             type: 'button', class: 'music-artist-pick', title: `Open ${entry.channel.name}`,
@@ -8333,7 +8492,7 @@ function buildMusicMenu() {
           },
           musicArtistArt(entry),
           el('span', { class: 'music-artist-text' }, el('b', { textContent: entry.channel.name }), el('small', { textContent: `${entry.albums.length} album${entry.albums.length === 1 ? '' : 's'}` })),
-          icon('next', 14))))))
+          icon('next', 14)))))))
       : el('p', { class: 'music-empty', textContent: 'No music yet. Add an artist channel and its albums to the MUSIC folder.' });
   } else if (musicMenuView.mode === 'artist') {
     body = el('div', {},
@@ -9289,7 +9448,7 @@ async function drawHome() {
   matchdayRow?.classList.add('is-matchday');
   md.drawnData = Boolean(md.data);
   // The owner's order and choice of rows (Edit home); Matchday leads until its post-match hold ends.
-  const rowItems = { continue: cont, recent: recentGridItems(), teams, fresh, onnow: onNow, ten: tenTop, netflix: netflixTop, trending: trendingTop, trailers: trailerTop, ...pickRows };
+  const rowItems = { continue: cont, newmusic: newReleaseCards(), recent: recentGridItems(), teams, fresh, onnow: onNow, ten: tenTop, netflix: netflixTop, trending: trendingTop, trailers: trailerTop, ...pickRows };
   const visibleRows = layout.rows.filter((row) => row.on);
   let previewRows = preview?.rows;
   if (preview?.id === 'morning' && weekend) previewRows = ['teams', 'fresh', 'continue', 'onnow', 'ten', 'netflix', 'trending', 'recent'];

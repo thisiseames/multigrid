@@ -29,7 +29,7 @@ test('the standard layout: every row in order and on; Ten, Top 10 and Trending o
 
 test('a saved layout: its order, The Ten after On now, unknown and repeated ids dropped', () => {
   const layout = homeLayout({ order: ['trending', 'gone', 'continue', 'trending'], hidden: ['onnow', 'gone'], banner: { netflix: true, teams: 'yes' } });
-  assert.deepEqual(layout.rows.map((row) => row.id), ['trending', ...PICK_ROW_IDS, 'continue', 'recent', 'teams', 'fresh', 'onnow', 'ten', 'netflix', 'trailers', 'youtube']);
+  assert.deepEqual(layout.rows.map((row) => row.id), ['trending', ...PICK_ROW_IDS, 'continue', 'newmusic', 'recent', 'teams', 'fresh', 'onnow', 'ten', 'netflix', 'trailers', 'youtube']);
   assert.equal(layout.rows.find((row) => row.id === 'onnow').on, false);
   assert.equal(layout.banner.netflix, true);
   assert.equal(layout.banner.teams, true);
@@ -70,7 +70,7 @@ test('every edition can cycle the new rows after Trending in Canada', () => {
 test('moving, hiding and the banner', () => {
   let layout = homeLayout(null);
   layout = moveRow(layout, 'trending', -1);
-  assert.deepEqual(layout.rows.slice(5, 8).map((row) => row.id), ['ten', 'trending', 'netflix']);
+  assert.deepEqual(layout.rows.slice(6, 9).map((row) => row.id), ['ten', 'trending', 'netflix']);
   assert.equal(moveRow(layout, 'continue', -1), layout);
   assert.equal(moveRow(layout, 'youtube', 1), layout);
   layout = setRow(layout, 'continue', false);
@@ -99,8 +99,15 @@ test('a daypart orders only the rows that are switched on', () => {
   const layout = homeLayout({ order: ['ten', 'continue'], hidden: ['teams'] });
   const visible = layout.rows.filter((row) => row.on);
   const prime = daypartFor(new Date(2026, 10, 24, 20));
-  assert.deepEqual(daypartOrder(prime, visible).map((row) => row.id), ['onnow', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'trailers', 'youtube', 'fresh', 'continue', 'recent']);
+  assert.deepEqual(daypartOrder(prime, visible).map((row) => row.id), ['onnow', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'trailers', 'youtube', 'fresh', 'continue', 'newmusic', 'recent']);
   const all = homeLayout(null).rows.filter((row) => row.on);
-  assert.deepEqual(daypartOrder(prime, all).map((row) => row.id), ['teams', 'onnow', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'trailers', 'youtube', 'fresh', 'continue', 'recent']);
-  assert.deepEqual(daypartOrder(daypartFor(new Date(2026, 10, 24, 8)), all).map((row) => row.id), ['continue', 'teams', 'fresh', 'onnow', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'trailers', 'youtube', 'recent']);
+  assert.deepEqual(daypartOrder(prime, all).map((row) => row.id), ['teams', 'onnow', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'trailers', 'youtube', 'fresh', 'continue', 'newmusic', 'recent']);
+  assert.deepEqual(daypartOrder(daypartFor(new Date(2026, 10, 24, 8)), all).map((row) => row.id), ['continue', 'newmusic', 'teams', 'fresh', 'onnow', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'trailers', 'youtube', 'recent']);
+});
+
+test('New from your artists sits under Continue watching, also in older saved layouts', () => {
+  assert.equal(homeLayout(null).rows[1].id, 'newmusic');
+  const old = homeLayout({ order: ['teams', 'continue', 'ten'] });
+  assert.deepEqual(old.rows.slice(0, 3).map((row) => row.id), ['teams', 'continue', 'newmusic']);
+  for (const part of DAYPARTS) assert.equal(part.rows[part.rows.indexOf('continue') + 1], 'newmusic', part.id);
 });

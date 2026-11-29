@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { albumSearchUrl, artistSearchUrl, coverUrl, mergeNew, newFor, nextOffset, pickArtist, pickRelease, releaseLine, releasesOf, releasesUrl } from '../src/new-releases.js';
+import { sameTitle, albumSearchUrl, artistSearchUrl, coverUrl, mergeNew, newFor, nextOffset, pickArtist, pickRelease, releaseLine, releasesOf, releasesUrl } from '../src/new-releases.js';
 
 // Real MusicBrainz answers and a YouTube search (via r.jina.ai), saved Nov 28.
 const fixture = (name) => JSON.parse(readFileSync(new URL(`./fixtures/nr-${name}.json`, import.meta.url)));
@@ -66,4 +66,10 @@ test('playing it: the official album playlist from a search page, no guess', () 
 test('release lines', () => {
   assert.equal(releaseLine({ kind: 'Album', date: '2026-05-15' }, new Date(now)), 'Album · May 15');
   assert.equal(releaseLine({ kind: 'EP', date: '2024-08-10' }, new Date(now)), 'EP · Aug 10, 2024');
+});
+
+test('nothing not out yet; title matching', () => {
+  assert.deepEqual(newFor('X', [{ id: 'f', title: 'Later', kind: 'Album', date: '2027-02-01' }], [], now), []);
+  assert.ok(sameTitle('$ome $exy $ongs 4 U', 'Some Sexy Songs 4 U'));
+  assert.ok(!sameTitle('Views', 'Scorpion'));
 });

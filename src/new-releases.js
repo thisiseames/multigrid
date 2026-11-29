@@ -45,8 +45,10 @@ export function releasesOf(answers) {
 export function newFor(artist, releases, have = [], now = Date.now(), days = 120) {
   const cutoff = new Date(now - days * DAY).toISOString().slice(0, 10);
   const owned = new Set(have.map(norm));
-  const recent = releases.filter((release) => release.date >= cutoff && release.date <= new Date(now).toISOString().slice(0, 10));
-  const missing = releases.filter((release) => release.kind !== 'Single' && !owned.has(norm(release.title)));
+  const today = new Date(now).toISOString().slice(0, 10);
+  const recent = releases.filter((release) => release.date >= cutoff && release.date <= today);
+  // Not out yet: nothing to play.
+  const missing = releases.filter((release) => release.kind !== 'Single' && release.date <= today && !owned.has(norm(release.title)));
   const albums = new Set([...recent, ...missing].filter((release) => release.kind !== 'Single').map((release) => norm(release.title)));
   const picked = [...recent, ...missing]
     .filter((release, index, list) => list.findIndex((other) => other.id === release.id) === index)
@@ -58,6 +60,9 @@ export function newFor(artist, releases, have = [], now = Date.now(), days = 120
     inCard: owned.has(norm(release.title)),
   }));
 }
+
+/** The same release name ("$ome $exy $ongs 4 U" = "Some Sexy Songs 4 U"; case, accents and "&" aside). */
+export const sameTitle = (a, b) => norm(a) === norm(b);
 
 /** Everyone's new items together, newest first, at most `max`. */
 export const mergeNew = (lists, max = 12) => lists.flat().sort((a, b) => b.date.localeCompare(a.date)).slice(0, max);

@@ -59,8 +59,8 @@ three May 15, 2026 albums: ICEMAN, HABIBTI, MAID OF HONOUR; the card stops at $o
 ## Steps (tick + commit + push each)
 - [x] 1. src/new-releases.js: MusicBrainz addresses + release filtering + new/missing rules; album playlist
        pick from a search page. Tests + fixtures.
-- [ ] 2. Background daily check (queue, cache) and the Music menu shelf (laptop + phone).
-- [ ] 3. Play and Add to Music; the Home row.
+- [x] 2. Background daily check (queue, cache) and the Music menu shelf (laptop + phone).
+- [x] 3. Play and Add to Music; the Home row.
 - [ ] 4. Check at 1280 + 390 locally, push, verify live, notes, plan DONE.
 
 ## Gotchas found while building
@@ -73,3 +73,16 @@ three May 15, 2026 albums: ICEMAN, HABIBTI, MAID OF HONOUR; the card stops at $o
   "### [ICEMAN](…&list=OLAK…)" with the artist's channel link on the next line; both handled. Results vary
   between reads (HABIBTI wasn't on the ICEMAN page): a release whose playlist isn't found says "Not found to
   play".
+- Code (app.js, "New from your artists" block next to askMB): checkNewReleases (daily, cache
+  multigrid.newreleases.v1 = { ids: {name: {id, at}}, releases: {mbid: {day, list}} }), newReleasesShelf
+  (Music menu root, above Artists), newReleaseCards (Home row 'newmusic', right after 'continue' in
+  HOME_ROWS, saved layouts and every edition), playNewRelease / addNewRelease (nrFind = one YouTube search).
+- If MusicBrainz doesn't answer for an artist, the day isn't marked done (asked again next open); a
+  release list cut short is shown but asked again. The shelf fills in artist by artist.
+- Singles play as one video: beginMusic now accepts a single track with no playlist.
+- Future-dated releases (announced, not out) are left out.
+- Once added, an older album (not from the last 120 days) leaves the list on the next check (it's in the card).
+- coverartarchive.org is blocked on this cloud test machine (proxy 403): local checks used a stand-in image.
+  The site's CSP allows it (img-src https:).
+- Test script: scratchpad nr.mjs pattern (MUSIC folder of Drake + The Weeknd with /channel/UC… inputs —
+  @handles don't count as artist channels; MusicBrainz through Node with retries; stand-in YT API).

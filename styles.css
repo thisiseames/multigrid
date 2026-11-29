@@ -4843,3 +4843,21 @@ body.is-phone .ly-line.is-now { font-size: 24px; }
 .em-art .xr-clip-play { left: auto; right: 4px; bottom: 4px; width: 20px; height: 20px; }
 .em-song[disabled] { cursor: default; opacity: .7; }
 .em-song .xr-clip-text small { white-space: normal; }
+
+/* New from your artists (Music menu shelf + Home row). Outlined buttons: the screen's one white button stays elsewhere. */
+.nr-item { display: flex; align-items: center; gap: 9px; padding: 6px; border-radius: 10px; background: var(--surface); border: 1px solid rgba(255,255,255,.05); }
+.nr-item .music-artist-art.is-cover, .nr-card-art { position: relative; }
+.nr-item .music-artist-art.is-cover img, .nr-card-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.nr-badge { display: inline-block; margin-right: 6px; padding: 1px 5px; border-radius: 4px; background: #f5f5f7; color: #0b0b0d; font-size: 9px; font-weight: 800; letter-spacing: .08em; vertical-align: 1px; }
+.nr-actions { flex: none; display: flex; align-items: center; gap: 5px; }
+.nr-btn { min-height: 28px; padding: 0 10px; border: 1px solid var(--border-strong); border-radius: 8px; background: transparent; color: var(--text); font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+.nr-btn:hover { background: var(--hover); }
+.nr-btn:disabled { color: var(--text-2); }
+.nr-added { padding: 0 6px; color: var(--text-2); font-size: 11.5px; }
+.nr-card-art { position: absolute; top: 12px; right: 12px; width: 44%; aspect-ratio: 1; max-height: calc(100% - 24px); display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 6px; background: #1f1f23; color: var(--text-2); }
+.nr-card .title-card-name { max-width: 50%; }
+/* Stacked (buttons under the title) so long titles and dates fit the narrow menu. */
+.nr-item { flex-wrap: wrap; }
+.nr-item .music-artist-text { flex-basis: calc(100% - 60px); }
+.nr-item .music-artist-text b { -webkit-line-clamp: 2; }
+.nr-actions { width: 100%; padding-left: 49px; }
