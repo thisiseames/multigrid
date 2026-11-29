@@ -1,0 +1,67 @@
+# Watch the story (Reader) — plan (waiting for go)
+
+Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
+(push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md).
+
+## What it is
+A Reader story that has a matching video from an official news or sports channel shows it: the article's
+picture becomes **Play** and the video plays right there in the story; list cards with a video get a small
+▶ mark. E.g. The Athletic "Man Utd 0 Brentford 4" → the match highlights; NBC "aftershocks follow
+5-magnitude earthquake near L.A." → NBC's earthquake report; CBC "Student-led protests in Albania turn
+violent" → CNN's report.
+
+## Running cost: $0 a month
+- The Reader job (reader.yml, every ~25 min, GitHub Actions: free on a public repo) also reads ~12 official
+  channels' public YouTube feeds (youtube.com/feeds/videos.xml, free, no key, 15 newest uploads each) and
+  matches them to stories. About +30–60 s a run. Nothing new in the browser but one field per story.
+- A video is checked once with YouTube's oEmbed (free) so ones that refuse to play on other sites are left out
+  (the highlights job already does this).
+
+## My defaults (each: change it?)
+1. **Channels:** News: CNN, CBC News, Global News, CityNews Toronto, Sky News, BBC News, Al Jazeera English,
+   NBC News, ABC News, Guardian News. Sport: TSN, Sportsnet, Sky Sports News, ESPN. Official channels only.
+2. **Match reports use the game's highlights first:** a story about a finished game in your leagues
+   (Man Utd 0 Brentford 4) takes that game's video from highlights.json, which the Reader job already
+   builds from Canada-playable official sources (Fubo Canada for the Premier League, TSN, Sportsnet, clubs).
+3. **Matching (strict; no doubtful matches):** the video went up within 36 hours of the story, and the two
+   titles share at least 3 distinctive words (names, places, numbers like a score), or 2 plus a word from the
+   story's first summary sentence; dates, "live", "full coverage", show names ("NewsNight", "The Wrap",
+   "Rosemary Barton Live") and Shorts don't count. One video per story; the best match wins.
+4. **In the story:** the picture shows a ▶ Play button and the channel's name ("Video · CNN"). Tap → it plays
+   in place, with sound (you tapped it), YouTube's own controls. A small "Play in a tile" link puts it on the
+   wall instead. Works in a Reader tile, the Desk's Reader column and the phone's Reader.
+5. **In the list:** a ▶ mark on the card's picture (the hero and the rows), like the existing "Video" badge.
+6. **Which stories:** all Reader groups (News, Sport, Man United, Entertainment, Tech, Travel); in practice
+   News and Sport get most.
+
+## Researched (Nov 29)
+- A rough test on that day's Reader: 12 channels' feeds = 165 videos; 57 of 303 articles matched, most right
+  (Man Utd–Brentford highlights; LA earthquake; Albania protests; Falklands ruling; MSF staff killed in Gaza;
+  Bronson Reed tribute; Mamdani's surgery) and a few wrong (a NYT Connections hints article → "Rosemary
+  Barton Live | Nov. 29"; a Trump opinion piece → a CNN weekly show): default 3's stricter rules remove those.
+  Script: scratchpad storymatch.mjs (copy its approach into the job).
+- Reader items (reader/index.json) are written by tools/build-reader.mjs; stories open through
+  readerStoryPage in src/players.js (tile and Desk) — the picture is `img.reader-hero`; list cards use
+  readerHero/readerPicture + kindBadge in app.js.
+- tools/build-highlights.mjs (same job) notes: GitHub's computers are in the US, so it reads channels' own
+  feeds (not searches) and drops videos whose owner blocks embedding (oEmbed 401). Sky Sports' Premier League
+  clips can be blocked in Canada, so the game's highlights.json video beats a Sky Sports match.
+- YouTube channel feeds load fine from servers (checked: CNN, CBC News, Sky News, BBC News).
+
+## How I'll verify
+- Unit tests (pure matcher in src/story-video.js, used by the job): the real matches above match; the wrong
+  ones don't (Connections hints, the weekly show); a match report takes the highlights.json video.
+- Run the job's matching locally on the current Reader; read every match by eye; aim for "no wrong ones".
+- Real Chrome at 1280 and 390, locally then on multigrid.club: a matched story shows ▶ on its card; open it
+  → Play → the video starts in place (YouTube can't play on the test machine: check the player is created
+  with the right id); "Play in a tile" adds the tile; an unmatched story looks as today; no periwinkle.
+- Not testable here: real YouTube playback.
+
+## Steps (tick + commit + push each)
+- [ ] 1. src/story-video.js: matcher (+ tests with saved feeds and Reader titles).
+- [ ] 2. Job: build-reader.mjs reads the channel feeds, checks oEmbed, adds `watch: { video, channel }` to
+       matched stories (highlights.json first for game reports).
+- [ ] 3. Page: ▶ on cards; Play in the story (tile, Desk, phone); "Play in a tile".
+- [ ] 4. Check at 1280 + 390 locally, push, verify live after a job run, notes (history, product-map), plan DONE.
+
+## Gotchas found while building
