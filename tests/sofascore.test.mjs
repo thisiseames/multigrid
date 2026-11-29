@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeName, parseSofascoreMomentum, parseSofascorePositions, parseSofascoreRatings, parseSofascoreStats, sofascoreEvents } from '../src/sofascore.js';
+import { normalizeName, parseSofascoreMomentum, parseSofascorePlayers, parseSofascorePositions, parseSofascoreRatings, parseSofascoreStats, sofascoreEvents } from '../src/sofascore.js';
 
 test('SofaScore gaps: xG and big chances by period', () => {
   const answer = {
@@ -39,6 +39,28 @@ test('SofaScore ratings use normalized player names', () => {
   assert.equal(ratings.home.get(normalizeName('Bruno Fernandes')), 7.1);
   assert.equal(ratings.home.has(normalizeName('No Rating')), false);
   assert.equal(ratings.away.get(normalizeName('Callum Wilson')), 7.24);
+});
+
+test('SofaScore line-up stats keep only the fields it sent', () => {
+  const lineups = {
+    home: { players: [
+      { player: { name: 'Bruno Fernandes' }, statistics: {
+        rating: 7.42, minutesPlayed: 90, goals: 0, goalAssist: 1, totalShots: 5, onTargetScoringAttempt: 2,
+        accuratePass: 49, totalPass: 66, duelWon: 4, duelLost: 4, keyPass: 3,
+      } },
+      { player: { name: 'Senne Lammens' }, statistics: { rating: 0, minutesPlayed: 90, goals: 0, assists: 0 } },
+      { player: { name: 'No Stats' }, statistics: {} },
+    ] },
+    away: { players: [{ player: { name: 'Callum Wilson' }, statistics: { rating: 8.67, minutesPlayed: 53, goals: 2, assists: 0 } }] },
+  };
+  const players = parseSofascorePlayers(lineups);
+  assert.deepEqual(players.home.get(normalizeName('Bruno Fernandes')), {
+    rating: 7.42, minutes: 90, goals: 0, assists: 1, shots: 5, shotsOnTarget: 2,
+    passes: 49, passesTotal: 66, duelsWon: 4, duelsTotal: 8, keyPasses: 3,
+  });
+  assert.deepEqual(players.home.get(normalizeName('Senne Lammens')), { minutes: 90, goals: 0, assists: 0 });
+  assert.equal(players.home.has(normalizeName('No Stats')), false);
+  assert.equal(players.away.get(normalizeName('Callum Wilson')).goals, 2);
 });
 
 test('SofaScore average positions map by player name', () => {

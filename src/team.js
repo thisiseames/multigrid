@@ -31,6 +31,7 @@ export function parseTransfermarktSquad(markdown = '') {
     const value = line.match(/\[€([\d.]+)([MK])\]/);
     rows.push({
       name: player[1],
+      shirt: Number(line.match(/^\|\s*(\d+)\s*\|/)?.[1]) || 0,
       position,
       age: Number(line.match(/\((\d+)\)/)?.[1]) || 0,
       contract: dates.at(-1) ?? '',
@@ -40,22 +41,66 @@ export function parseTransfermarktSquad(markdown = '') {
   return rows;
 }
 
+/**
+ * The last five finished FPL games, oldest first. `teams` is FPL's bootstrap teams list;
+ * a game without both scores (not finished) is left out.
+ */
+export function parseFplRecent(history = [], teams = [], now = Date.now()) {
+  const names = new Map((Array.isArray(teams) ? teams : []).map((team) => [Number(team.id), team.short_name || team.name || '']));
+  return (Array.isArray(history) ? history : [])
+    .filter((game) => {
+      const at = Date.parse(game?.kickoff_time || '');
+      const finished = game?.team_h_score !== null && game?.team_h_score !== undefined
+        && game?.team_a_score !== null && game?.team_a_score !== undefined;
+      return Number.isFinite(at) && at <= now && finished;
+    })
+    .sort((a, b) => (Number(a.round) || 0) - (Number(b.round) || 0))
+    .slice(-5)
+    .map((game) => ({
+      round: Number(game.round) || 0,
+      opponent: names.get(Number(game.opponent_team)) || '?',
+      home: Boolean(game.was_home),
+      minutes: Number(game.minutes) || 0,
+      goals: Number(game.goals_scored) || 0,
+      assists: Number(game.assists) || 0,
+      points: Number(game.total_points) || 0,
+      bonus: Number(game.bonus) || 0,
+      date: String(game.kickoff_time || '').slice(0, 10),
+    }));
+}
+
 /** FPL players with the Transfermarkt contract/position where a name matches. */
 export function mergeSquad(elements = [], transfermarkt = []) {
   return elements.map((player) => {
     const full = `${player.first_name ?? ''} ${player.second_name ?? ''}`.trim();
     const web = player.web_name ?? full;
     const rows = transfermarkt;
-    const exact = rows.find((row) => plain(row.name) === plain(full))
-      ?? rows.find((row) => plain(row.name) === plain(web));
+    const wanted = [...new Set([full, web].filter(Boolean))].map((name) => {
+      const parts = plain(name).split(' ').filter(Boolean);
+      return { whole: parts.join(' '), first: parts[0] || '', last: parts.at(-1) || '' };
+    });
+    const rowName = (row) => {
+      const parts = plain(row.name).split(' ').filter(Boolean);
+      return { whole: parts.join(' '), first: parts[0] || '', last: parts.at(-1) || '' };
+    };
+    const exact = rows.find((row) => wanted.some((name) => rowName(row).whole === name.whole));
+    // "B.Fernandes" is "Bruno Fernandes" on Transfermarkt; match the initial and the surname,
+    // and only when exactly one row fits, so two Fletchers cannot be confused.
+    const samePerson = exact ? [] : rows.filter((row) => {
+      const found = rowName(row);
+      return wanted.some((name) => name.last === found.last
+        && (name.first === found.first || (name.first.length === 1 && found.first.startsWith(name.first))));
+    });
     const row = exact ?? rows.find((item) => {
       const a = plain(item.name);
       const b = plain(web);
       return a.includes(b) || b.includes(a);
-    });
+    }) ?? (samePerson.length === 1 ? samePerson[0] : undefined);
     return {
       name: web || full,
       full,
+      id: Number(player.id) || 0,
+      shirt: Number(row?.shirt) || Number(player.squad_number) || 0,
       group: groupFor(row?.position) || GROUPS[player.element_type] || 'MID',
       position: row?.position ?? '',
       age: row?.age ?? 0,
@@ -73,6 +118,26 @@ export function mergeSquad(elements = [], transfermarkt = []) {
   }).sort((a, b) => (GROUP_ORDER[a.group] - GROUP_ORDER[b.group])
     || (a.age - b.age)
     || a.name.localeCompare(b.name));
+}
+
+/**
+ * The United squad row for an ESPN line-up name. Full names match first; a surname matches
+ * only when it is unique, so "Fernandes" cannot pull in the wrong player.
+ */
+export function findSquadPlayer(name, players = []) {
+  const wanted = plain(name);
+  if (!wanted) return null;
+  const exact = players.find((player) => plain(player.full || player.name) === wanted
+    || plain(player.name) === wanted);
+  if (exact) return exact;
+  const last = wanted.split(' ').pop();
+  if (!last) return null;
+  const matches = players.filter((player) => {
+    const full = plain(player.full || player.name);
+    const web = plain(player.name);
+    return full === last || web === last || full.endsWith(` ${last}`) || web.endsWith(` ${last}`);
+  });
+  return matches.length === 1 ? matches[0] : null;
 }
 
 export function availability(player) {

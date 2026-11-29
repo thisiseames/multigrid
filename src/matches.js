@@ -73,6 +73,9 @@ const playerOf = (entry) => {
   return {
     name,
     short: athlete.shortName || shortName(name),
+    id: String(athlete.id || ''),
+    photo: typeof athlete.headshot === 'string' ? athlete.headshot : athlete.headshot?.href || '',
+    starter: Boolean(entry?.starter),
     jersey: entry?.jersey != null ? String(entry.jersey) : '',
     // ESPN labels every substitute "SUB"; that is a bench tag, not a position.
     position: /^sub(stitute)?$/i.test(position) ? '' : position,

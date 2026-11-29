@@ -4,7 +4,7 @@
 
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { loansFromTransfers, mergeSquad, parseTransfermarktSquad } from '../src/team.js';
+import { loansFromTransfers, mergeSquad, parseFplRecent, parseTransfermarktSquad } from '../src/team.js';
 
 const OUT = new URL('../team.json', import.meta.url);
 const TRANSFERS = new URL('../transfers.json', import.meta.url);
@@ -52,7 +52,6 @@ async function main() {
   const before = new Map((previous.players ?? []).map((player) => [player.name.toLowerCase(), player]));
   const fresh = mergeSquad(elements, transfermarkt);
   const players = fresh.map((player) => {
-    if (player.contract && player.value) return player;
     const old = before.get(player.name.toLowerCase());
     return old ? {
       ...player,
@@ -60,8 +59,24 @@ async function main() {
       value: player.value || old.value,
       age: player.age || old.age,
       position: player.position || old.position,
+      shirt: player.shirt || old.shirt || 0,
     } : player;
   });
+
+  // Recent league form: one FPL read per player. A failed read keeps last hour's form.
+  for (let at = 0; at < players.length; at += 5) {
+    await Promise.all(players.slice(at, at + 5).map(async (player) => {
+      const old = before.get(player.name.toLowerCase());
+      if (!player.id) {
+        player.recent = old?.recent ?? [];
+        return;
+      }
+      const answer = await get(`https://fantasy.premierleague.com/api/element-summary/${player.id}/`, true, 20000);
+      player.recent = answer?.history?.length
+        ? parseFplRecent(answer.history, fpl.teams, now)
+        : old?.recent ?? [];
+    }));
+  }
 
   const data = {
     updated: now,

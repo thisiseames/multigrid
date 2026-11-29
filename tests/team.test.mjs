@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  availability, contractSummary, contractText, loansFromTransfers, mergeSquad, parseTransfermarktSquad, teamNews, valueInPounds,
+  availability, contractSummary, contractText, findSquadPlayer, loansFromTransfers, mergeSquad, parseFplRecent, parseTransfermarktSquad, teamNews, valueInPounds,
 } from '../src/team.js';
 
 const tm = `
@@ -22,7 +22,7 @@ test('the squad page gives position, age, contract and value', () => {
   const rows = parseTransfermarktSquad(tm);
   assert.equal(rows.length, 5);
   assert.deepEqual(rows[1], {
-    name: 'Carlos Baleba', position: 'Defensive Midfield', age: 22,
+    name: 'Carlos Baleba', shirt: 20, position: 'Defensive Midfield', age: 22,
     contract: '2031-06-30', value: '€65.00M',
   });
   assert.equal(rows[0].contract, '2029-06-30');
@@ -32,7 +32,7 @@ test('the squad page gives position, age, contract and value', () => {
 
 test('FPL availability and form merge with the contract rows by name', () => {
   const players = mergeSquad([
-    element('Carlos', 'Baleba', 'Baleba', 3, { code: 535301, status: 'i', news: 'Hamstring injury - Unknown return date', minutes: 232, total_points: 8 }),
+    element('Carlos', 'Baleba', 'Baleba', 3, { id: 42, squad_number: 18, code: 535301, status: 'i', news: 'Hamstring injury - Unknown return date', minutes: 232, total_points: 8 }),
     element('Andrey', 'Nascimento dos Santos', 'Andrey Santos', 3),
     element('Kobbie', 'Mainoo', 'Mainoo', 3),
     element('Senne', 'Lammens', 'Lammens', 1),
@@ -44,12 +44,32 @@ test('FPL availability and form merge with the contract rows by name', () => {
   assert.equal(baleba.age, 22);
   assert.equal(baleba.contract, '2031-06-30');
   assert.equal(baleba.minutes, 232);
+  assert.equal(baleba.id, 42);
+  assert.equal(baleba.shirt, 20);
   assert.ok(baleba.photo.endsWith('/p535301.png'));
   assert.equal(players[0].group, 'GK');
   const santos = players.find((player) => player.name === 'Andrey Santos');
   assert.equal(santos.contract, '2031-06-30');
   assert.equal(players.find((player) => player.name === 'Mainoo').contract, '');
   assert.equal(players.find((player) => player.name === 'Mbeumo').group, 'FWD');
+});
+
+test('an FPL initial finds the full Transfermarkt name without guessing a shared surname', () => {
+  const rows = [
+    { name: 'Bruno Fernandes', shirt: 8, position: 'Attacking Midfield', age: 31, contract: '2027-06-30', value: '€70.00M' },
+    { name: 'Tyler Fletcher', shirt: 38, position: 'Central Midfield', age: 19, contract: '2028-06-30', value: '€2.00M' },
+  ];
+  const players = mergeSquad([
+    element('Bruno', 'Borges Fernandes', 'B.Fernandes', 3),
+    element('Jack', 'Fletcher', 'J.Fletcher', 3),
+    element('Tyler', 'Fletcher', 'Fletcher', 3),
+  ], rows);
+  const bruno = players.find((player) => player.name === 'B.Fernandes');
+  assert.equal(bruno.contract, '2027-06-30');
+  assert.equal(bruno.shirt, 8);
+  assert.equal(bruno.position, 'Attacking Midfield');
+  assert.equal(players.find((player) => player.name === 'J.Fletcher').contract, '');
+  assert.equal(players.find((player) => player.name === 'Fletcher').contract, '2028-06-30');
 });
 
 test('availability labels cover fit, doubt, injury, suspension and loan', () => {
@@ -85,4 +105,38 @@ test('loans come from the transfer desk and only include loans out', () => {
     { player: 'Radek Vitek', direction: 'out', kind: 'Sold', club: 'Middlesbrough', date: 2 },
     { player: 'Carlos Baleba', direction: 'in', kind: 'Signed', club: 'Brighton', date: 1 },
   ] }), [{ player: 'Dan Gore', club: 'Luton', date: 3, link: undefined }]);
+});
+
+
+test('FPL history becomes the last five finished games', () => {
+  const teams = [{ id: 7, short_name: 'EVE' }, { id: 11, short_name: 'MCI' }];
+  const history = [
+    { round: 10, opponent_team: 7, was_home: true, kickoff_time: '2026-11-01T15:00:00Z', minutes: 92, goals_scored: 1, assists: 0, total_points: 8, bonus: 2, team_h_score: 2, team_a_score: 1 },
+    { round: 11, opponent_team: 11, was_home: false, kickoff_time: '2026-11-08T15:00:00Z', minutes: 0, goals_scored: 0, assists: 0, total_points: 0, bonus: 0, team_h_score: 3, team_a_score: 0 },
+    { round: 12, opponent_team: 7, was_home: false, kickoff_time: '2099-01-01T15:00:00Z', minutes: 90, goals_scored: 2, assists: 0, total_points: 12, bonus: 3, team_h_score: null, team_a_score: null },
+  ];
+  const recent = parseFplRecent(history, teams, Date.parse('2026-11-30T00:00:00Z'));
+  assert.deepEqual(recent, [
+    { round: 10, opponent: 'EVE', home: true, minutes: 92, goals: 1, assists: 0, points: 8, bonus: 2, date: '2026-11-01' },
+    { round: 11, opponent: 'MCI', home: false, minutes: 0, goals: 0, assists: 0, points: 0, bonus: 0, date: '2026-11-08' },
+  ]);
+  assert.deepEqual(parseFplRecent([], teams), []);
+});
+
+test('a line-up name finds its United squad row, without guessing between surnames', () => {
+  const players = [
+    { name: 'B.Fernandes', full: 'Bruno Borges Fernandes' },
+    { name: 'Martinez', full: 'Lisandro Martínez' },
+    { name: 'Lammens', full: 'Senne Lammens' },
+    { name: 'Fletcher', full: 'Tyler Fletcher' },
+    { name: 'J.Fletcher', full: 'Jack Fletcher' },
+  ];
+  assert.equal(findSquadPlayer('Bruno Fernandes', players)?.name, 'B.Fernandes');
+  assert.equal(findSquadPlayer('Lisandro Martinez', players)?.name, 'Martinez');
+  assert.equal(findSquadPlayer('Senne Lammens', players)?.name, 'Lammens');
+  assert.equal(findSquadPlayer('Fletcher', players)?.name, 'Fletcher');
+  assert.equal(findSquadPlayer('Jack Fletcher', players)?.name, 'J.Fletcher');
+  assert.equal(findSquadPlayer('Callum Wilson', players), null);
+  assert.equal(findSquadPlayer('', players), null);
+  assert.equal(findSquadPlayer('Smith', [{ name: 'A', full: 'Alex Smith' }, { name: 'B', full: 'Sam Smith' }]), null);
 });

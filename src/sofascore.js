@@ -156,6 +156,50 @@ export function parseSofascoreRatings(lineups) {
 }
 
 /**
+ * The player stats already inside SofaScore's line-up payload, keyed by normalized name.
+ * SofaScore leaves out what it does not have; this keeps only the fields it sent, so the
+ * card can show a short match line instead of a grid of invented zeroes.
+ */
+export function parseSofascorePlayers(lineups) {
+  const side = (team) => {
+    const players = new Map();
+    for (const entry of team?.players ?? []) {
+      const name = entry?.player?.name;
+      if (!name) continue;
+      const raw = entry?.statistics ?? {};
+      const value = (key) => {
+        const number = numberValue(raw[key]);
+        return number != null && number >= 0 ? number : null;
+      };
+      const rating = value('rating');
+      const passes = value('accuratePass') ?? value('accuratePasses');
+      const passesTotal = value('totalPass') ?? value('passesTotal') ?? value('totalPasses');
+      const duelsWon = value('duelWon') ?? value('duelsWon');
+      const duelsLost = value('duelLost');
+      const duelsTotal = value('duelsTotal') ?? value('totalDuels')
+        ?? (duelsWon != null && duelsLost != null ? duelsWon + duelsLost : null);
+      const stats = {
+        rating: rating > 0 ? rating : null,
+        minutes: value('minutesPlayed') ?? value('minutes'),
+        goals: value('goals'),
+        assists: value('goalAssist') ?? value('assists'),
+        shots: value('totalShots') ?? value('shotsTotal'),
+        shotsOnTarget: value('onTargetScoringAttempt') ?? value('shotsOnTarget') ?? value('onTarget'),
+        passes,
+        passesTotal,
+        duelsWon,
+        duelsTotal,
+        keyPasses: value('keyPass') ?? value('keyPasses'),
+      };
+      for (const key of Object.keys(stats)) if (stats[key] == null) delete stats[key];
+      if (Object.keys(stats).length) players.set(normalizeName(name), stats);
+    }
+    return players;
+  };
+  return { home: side(lineups?.home), away: side(lineups?.away) };
+}
+
+/**
  * SofaScore's average positions, keyed by normalized name. X runs from the team's own goal
  * (about 0) to the opponent's (about 100); Y runs across the pitch.
  */
@@ -196,6 +240,7 @@ export async function loadSofascoreGaps(match) {
     event: found.event,
     stats: parseSofascoreStats(stats),
     ratings: parseSofascoreRatings(lineups),
+    players: parseSofascorePlayers(lineups),
     positions: parseSofascorePositions(positions),
     momentum: parseSofascoreMomentum(momentum),
   };

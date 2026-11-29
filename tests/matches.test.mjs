@@ -40,7 +40,12 @@ const starter = (jersey, name, position, formationPlace, subbedIn = false, subbe
   formationPlace,
   subbedIn,
   subbedOut,
-  athlete: { displayName: name, shortName: name.split(' ').length > 1 ? `${name[0]}. ${name.split(' ').slice(1).join(' ')}` : name },
+  athlete: {
+    id: `athlete-${jersey}`,
+    headshot: { href: `https://a.espncdn.com/i/headshots/${jersey}.png` },
+    displayName: name,
+    shortName: name.split(' ').length > 1 ? `${name[0]}. ${name.split(' ').slice(1).join(' ')}` : name,
+  },
 });
 const sub = (jersey, name, position) => ({ ...starter(jersey, name, position, 0), starter: false });
 
@@ -96,6 +101,10 @@ test('lineups: ESPN rosters become starters and substitutes', () => {
   assert.equal(lineups[0].subs.length, 2);
   assert.equal(lineups[0].starters[0].short, 'S. Lammens');
   assert.equal(lineups[0].starters[0].jersey, '1');
+  assert.equal(lineups[0].starters[0].starter, true);
+  assert.equal(lineups[0].starters[0].id, 'athlete-1');
+  assert.equal(lineups[0].starters[0].photo, 'https://a.espncdn.com/i/headshots/1.png');
+  assert.equal(lineups[0].subs[0].starter, false);
   assert.deepEqual(parseLineups({ rosters: [{ homeAway: 'home', formation: null, roster: [] }] }), []);
 });
 

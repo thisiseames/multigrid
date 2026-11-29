@@ -24,7 +24,7 @@ import { TABS as MATCH_TABS, crest, formationRows, isMine, loadDetails, loadTab,
 import { dangerMan, formOf, lastMeeting, lastResult } from './programme.js';
 import { KEY_PREFIX, ago, hasKey, keyFromText, loadIndex, markAllRead, markRead, readIds, saveKey, sourceColor } from './reader.js';
 import { sourceTier, transferNews, windowState } from './transfers.js';
-import { availability, contractSummary, contractText, teamNews, valueInPounds } from './team.js';
+import { availability, contractSummary, contractText, findSquadPlayer, teamNews, valueInPounds } from './team.js';
 import { chooseFiles, filesFromDrop, registerChosen, registerFiles } from './local-files.js';
 import { chooseLibrary, clearMoviePosters, fileForEntry, forgetLibrary, librarySupported, loadLibrary, moviePoster, refreshLibrary } from './library.js';
 import { episodeMeta, loadMovieMeta, loadShowMeta } from './library-meta.js';
@@ -12450,6 +12450,15 @@ $('guide-dialog').addEventListener('keydown', (event) => {
 });
 
 $('lineup-close').addEventListener('click', () => $('lineup-dialog').close());
+$('player-close').addEventListener('click', () => $('player-dialog').close());
+$('player-back').addEventListener('click', () => $('player-dialog').close());
+$('player-dialog').addEventListener('click', (event) => {
+  if (event.target === $('player-dialog')) $('player-dialog').close();
+});
+$('player-dialog').addEventListener('close', () => {
+  playerAsked += 1;
+  $('player-body').replaceChildren();
+});
 $('programme-close').addEventListener('click', () => $('programme-dialog').close());
 $('programme-dialog').addEventListener('click', (event) => { if (event.target === $('programme-dialog')) $('programme-dialog').close(); });
 $('list-close').addEventListener('click', () => $('list-dialog').close());
@@ -12932,23 +12941,33 @@ function teamGroupTable(players, body, desk) {
   return el('div', { class: 'tdesk-table' },
     el('div', { class: 'tdesk-thead' },
       el('span', { textContent: 'Player' }), el('span', { textContent: 'Value' }), el('span', { textContent: 'Contract' }), el('span', { textContent: 'Min' }), el('span', { textContent: 'Pts' }), el('span', { textContent: 'Status' })),
-    ...rows.map((player) => el('div', { class: 'tdesk-row' },
-      el('span', { class: 'tdesk-player' },
-        teamAvatar(player, 'is-row'),
-        el('span', { class: 'tdesk-player-info' },
-          el('b', { textContent: player.name }),
-          el('span', { textContent: `${player.position || player.group} · ${player.age || '—'}` }))),
-      el('span', { class: 'tdesk-value', textContent: valueInPounds(player.value, desk.fx) || player.value || '—', title: player.value || '' }),
-      el('span', { class: 'tdesk-cell', textContent: contractText(player.contract) || '—' }),
-      el('span', { class: 'tdesk-cell', textContent: String(player.minutes) }),
-      el('span', { class: 'tdesk-cell', textContent: String(player.points) }),
-      teamStatus(player, true))));
+    ...rows.map((player) => el('button', {
+      type: 'button',
+      class: 'tdesk-row',
+      title: `Open player card for ${player.full || player.name}`,
+      on: { click() { openPlayerCard(player, { desk, from: 'team' }); } },
+    },
+    el('span', { class: 'tdesk-player' },
+      teamAvatar(player, 'is-row'),
+      el('span', { class: 'tdesk-player-info' },
+        el('b', { textContent: player.name }),
+        el('span', { textContent: `${player.position || player.group} · ${player.age || '—'}` }))),
+    el('span', { class: 'tdesk-value', textContent: valueInPounds(player.value, desk.fx) || player.value || '—', title: player.value || '' }),
+    el('span', { class: 'tdesk-cell', textContent: contractText(player.contract) || '—' }),
+    el('span', { class: 'tdesk-cell', textContent: String(player.minutes) }),
+    el('span', { class: 'tdesk-cell', textContent: String(player.points) }),
+    teamStatus(player, true))));
 }
 
-function openTeamNews(news) {
-  openList('Team news', ...news.map((player) => el('div', { class: 'tdesk-news-row' },
-    teamAvatar(player, 'is-news'),
-    el('div', { class: 'tdesk-news-copy' }, el('b', { textContent: player.name }), teamStatus(player), el('span', { class: 'tdesk-news-line', textContent: player.news || 'No return date' })))));
+function openTeamNews(news, desk) {
+  openList('Team news', ...news.map((player) => el('button', {
+    type: 'button',
+    class: 'tdesk-news-row',
+    title: `Open player card for ${player.full || player.name}`,
+    on: { click() { openPlayerCard(player, { desk, from: 'team' }); } },
+  },
+  teamAvatar(player, 'is-news'),
+  el('div', { class: 'tdesk-news-copy' }, el('b', { textContent: player.name }), teamStatus(player), el('span', { class: 'tdesk-news-line', textContent: player.news || 'No return date' })))));
 }
 
 function openLoansList(loans) {
@@ -12978,11 +12997,16 @@ function renderTeamDesk(body, desk) {
 
     el('div', { class: 'tdesk-sec-head' },
       el('h4', { class: 'tdesk-label', textContent: 'Availability' }),
-      news.length > 3 ? el('button', { type: 'button', class: 'tdesk-action', textContent: `All ${news.length}`, on: { click: () => openTeamNews(news) } }) : null),
+      news.length > 3 ? el('button', { type: 'button', class: 'tdesk-action', textContent: `All ${news.length}`, on: { click: () => openTeamNews(news, desk) } }) : null),
     news.length
-      ? el('div', { class: 'tdesk-news' }, ...news.slice(0, 3).map((player) => el('div', { class: 'tdesk-news-card' },
-        teamAvatar(player, 'is-news'),
-        el('div', { class: 'tdesk-news-copy' }, el('b', { textContent: player.name }), teamStatus(player), el('span', { class: 'tdesk-news-line', textContent: player.news || 'No return date' })))))
+      ? el('div', { class: 'tdesk-news' }, ...news.slice(0, 3).map((player) => el('button', {
+        type: 'button',
+        class: 'tdesk-news-card',
+        title: `Open player card for ${player.full || player.name}`,
+        on: { click() { openPlayerCard(player, { desk, from: 'team' }); } },
+      },
+      teamAvatar(player, 'is-news'),
+      el('div', { class: 'tdesk-news-copy' }, el('b', { textContent: player.name }), teamStatus(player), el('span', { class: 'tdesk-news-line', textContent: player.news || 'No return date' })))))
       : el('p', { class: 'xd-quiet', textContent: 'Everyone fit.' }),
 
     el('div', { class: 'tdesk-sec-head' },
@@ -13548,10 +13572,13 @@ function lineupPitch(side) {
       const average = playerValue(positionMap, player);
       const left = pitchLeft(row.length, index, average);
       const rating = playerValue(ratingMap, player);
-      pitch.append(el('span', {
+      pitch.append(el('button', {
+        type: 'button',
         class: 'lp-player',
         style: `left:${left}%;top:${y}%`,
         title: [player.name, player.position, rating ? `SofaScore ${rating.toFixed(1)}` : ''].filter(Boolean).join(' · '),
+        aria: { label: `Open player card for ${player.name}` },
+        on: { click() { openPlayerCard(player, { side, match: lineupMatch }); } },
       },
       el('span', { class: 'lp-shirt' }, player.jersey || '•', rating != null ? el('span', { class: 'lp-rating', textContent: rating.toFixed(1) }) : null),
       el('small', { class: 'lp-name', textContent: player.short || player.name })));
@@ -13576,10 +13603,15 @@ function renderLineups(match, lineups) {
     const bench = side.subs.slice().sort((a, b) => (Number(a.jersey) || 999) - (Number(b.jersey) || 999) || a.name.localeCompare(b.name));
     const subs = bench.length
       ? [el('h4', { class: 'lineup-label', textContent: `Subs (${bench.length})` }),
-        el('ul', { class: 'lineup-subs' }, ...bench.map((player) => el('li', { class: 'lineup-sub' },
-          el('span', { class: 'lp-sub-num', textContent: player.jersey || '' }),
-          el('span', { class: 'lp-sub-name', textContent: player.name, title: player.name }),
-          player.position ? el('span', { class: 'lp-sub-pos', textContent: player.position }) : null)))]
+        el('div', { class: 'lineup-subs' }, ...bench.map((player) => el('button', {
+          type: 'button',
+          class: 'lineup-sub',
+          title: `Open player card for ${player.name}`,
+          on: { click() { openPlayerCard(player, { side, match: lineupMatch }); } },
+        },
+        el('span', { class: 'lp-sub-num', textContent: player.jersey || '' }),
+        el('span', { class: 'lp-sub-name', textContent: player.name, title: player.name }),
+        player.position ? el('span', { class: 'lp-sub-pos', textContent: player.position }) : null)))]
       : [];
     panel.replaceChildren(
       el('div', { class: 'lineup-meta' }, el('span', { textContent: 'Starting XI' }), el('b', { textContent: side.formation || 'Formation' })),
@@ -13664,6 +13696,194 @@ function openLineups(match) {
   $('lineup-body').replaceChildren(lineupNote(match, 'Checking lineups…', 'Asking ESPN for the teams.', false));
   openDialog($('lineup-dialog'));
   fetchLineups();
+}
+
+/* ---------- Player card ---------- */
+
+// A player is a face on the line-up or a row in the Team desk; the card is the detail behind
+// that face. United players get the squad's season and form; an opponent gets this match only.
+
+let playerAsked = 0;
+
+const UNITED_TEAM_ID = '360';
+const UNITED_CREST = 'https://a.espncdn.com/i/teamlogos/soccer/500/360.png';
+
+const isUnitedTeam = (team) => String(team?.id ?? '') === UNITED_TEAM_ID
+  || /man(?:chester)?\s+(?:united|utd)\b/i.test(String(team?.name || team?.full || ''));
+
+function playerRole(player, match) {
+  if (!match) return '';
+  if (player.starter) {
+    if (match.state === 'pre') return 'Starting XI';
+    return player.subbedOut ? 'Started · off' : 'Started';
+  }
+  if (player.subbedIn) return 'Sub · on';
+  return match.state === 'pre' ? 'Sub' : 'Sub · not on yet';
+}
+
+function playerStatTile(label, value) {
+  return el('div', { class: 'pc-stat' }, el('b', { textContent: String(value) }), el('span', { textContent: label }));
+}
+
+/** The short match line: minutes, goals, assists, shots, passes, duels, only where sent. */
+function playerMatchTiles(stats) {
+  if (!stats) return [];
+  const tiles = [];
+  if (stats.minutes != null) tiles.push(['Minutes', `${stats.minutes}'`]);
+  if (stats.goals != null) tiles.push(['Goals', stats.goals]);
+  if (stats.assists != null) tiles.push(['Assists', stats.assists]);
+  if (stats.shots != null) tiles.push(['Shots', stats.shotsOnTarget != null ? `${stats.shots} (${stats.shotsOnTarget})` : stats.shots]);
+  if (stats.passes != null) tiles.push(['Passes', stats.passesTotal != null ? `${stats.passes}/${stats.passesTotal}` : stats.passes]);
+  if (stats.duelsWon != null) tiles.push(['Duels', stats.duelsTotal != null ? `${stats.duelsWon}/${stats.duelsTotal}` : stats.duelsWon]);
+  return tiles;
+}
+
+function playerMatchLine(match) {
+  if (!match) return '';
+  if (match.state === 'pre') {
+    return `${match.home.name} v ${match.away.name} · ${dayLabel(match.start)} ${clock(match.start)}`;
+  }
+  const score = `${match.home.score ?? ''}–${match.away.score ?? ''}`.trim();
+  const when = match.state === 'in' ? (match.detail || 'Live') : finalText(match);
+  return `${match.home.name} ${score} ${match.away.name} · ${when}`.replace(/\s+/g, ' ').trim();
+}
+
+function playerFormRow(game) {
+  const dnp = !(Number(game?.minutes) > 0);
+  const date = game?.date ? String(game.date) : '';
+  return el('div', {
+    class: `pc-form-row${dnp ? ' is-dnp' : ''}`,
+    title: [date, game?.round ? `Round ${game.round}` : ''].filter(Boolean).join(' · '),
+  },
+  el('span', { class: 'pc-form-opp' }, el('b', { textContent: game?.opponent || '?' }), el('i', { textContent: game?.home ? 'H' : 'A' })),
+  el('span', { class: 'pc-form-min', textContent: dnp ? 'DNP' : `${game.minutes}'` }),
+  el('span', { class: 'pc-form-ga', textContent: dnp ? '—' : `${game.goals || 0}G ${game.assists || 0}A` }),
+  el('span', { class: 'pc-form-pts', textContent: dnp ? '—' : `${game.points || 0} pts` }));
+}
+
+function playerSection(label, note, ...children) {
+  return el('section', { class: 'pc-sec' },
+    el('div', { class: 'pc-sec-head' },
+      el('h4', { class: 'pc-label', textContent: label }),
+      note ? el('span', { class: 'pc-note', textContent: note }) : null),
+    ...children.filter(Boolean));
+}
+
+function playerCard(player, context, squad) {
+  const fromTeam = context.from === 'team';
+  const match = context.match;
+  const side = context.side;
+  const team = fromTeam ? { name: 'Man Utd', id: UNITED_TEAM_ID, logo: UNITED_CREST } : side?.match;
+  const united = fromTeam || isUnitedTeam(team);
+  const desk = context.desk || teamCache;
+  const name = squad?.full || player.full || player.name || 'Player';
+  const shirt = squad?.shirt || Number(player.jersey) || 0;
+  const position = squad?.position || player.group || player.position || '';
+  const age = squad?.age || player.age || 0;
+  const photo = squad?.photo || player.photo;
+  const role = playerRole(player, match);
+  const liveMatch = match && String(match.id) === String(mdMatch()?.id);
+  const stats = liveMatch ? playerValue(mdGapPlayers()?.[side?.home ? 'home' : 'away'], player) : null;
+  const rating = Number(stats?.rating);
+  const ratingClass = Number.isFinite(rating) && rating > 0
+    ? (rating >= 7.5 ? ' is-good' : rating < 6.5 ? ' is-low' : '')
+    : '';
+  const subline = [position, age ? `${age}` : '', shirt ? `#${shirt}` : ''].filter(Boolean).join(' · ');
+  const availability = squad ? teamStatus(squad) : null;
+  const blank = () => el('span', { class: 'pc-photo is-blank', textContent: initialsOf(name) });
+  const photoNode = photo ? el('img', { class: 'pc-photo', src: photo, alt: '', loading: 'lazy' }) : blank();
+  if (photo) photoNode.addEventListener('error', () => photoNode.replaceWith(blank()), { once: true });
+
+  const hero = el('div', { class: 'pc-hero' },
+    photoNode,
+    el('div', { class: 'pc-id' },
+      el('h3', { class: 'pc-name', textContent: name }),
+      subline ? el('p', { class: 'pc-sub', textContent: subline }) : null,
+      team ? el('div', { class: 'pc-club' }, crestOf(team, 18), el('span', { textContent: team.name || 'Man Utd' })) : null,
+      role || availability
+        ? el('div', { class: 'pc-tags' },
+          role ? el('span', { class: 'pc-tag', textContent: role }) : null,
+          availability)
+        : null),
+    Number.isFinite(rating) && rating > 0
+      ? el('div', { class: `pc-rating${ratingClass}`, title: 'This match' }, el('b', { textContent: rating.toFixed(1) }), el('span', { textContent: 'rating' }))
+      : null);
+
+  const sections = [];
+  if (match) {
+    const tiles = (player.starter || player.subbedIn) && stats?.minutes !== 0 ? playerMatchTiles(stats) : [];
+    const quiet = match.state === 'pre'
+      ? (player.starter ? 'Line-ups are in. Stats appear after kick-off.' : 'On the bench. Stats appear if they come on.')
+      : role === 'Sub · not on yet' ? 'Not on yet.'
+        : role ? `${role}.` : 'No match stats yet.';
+    sections.push(playerSection('This match', '', el('p', { class: 'pc-match', textContent: playerMatchLine(match) }),
+      tiles.length
+        ? el('div', { class: 'pc-stats' }, ...tiles.map(([label, value]) => playerStatTile(label, value)))
+        : el('p', { class: 'pc-quiet', textContent: quiet })));
+  }
+
+  if (squad) {
+    const contract = contractText(squad.contract);
+    const worth = valueInPounds(squad.value, desk?.fx) || squad.value || '';
+    const facts = [
+      contract ? `Contract ${contract}` : '',
+      worth ? `Value ${worth}` : '',
+    ].filter(Boolean).map((text) => el('span', { class: 'pc-fact', textContent: text }));
+    sections.push(playerSection('This season', 'Premier League',
+      el('div', { class: 'pc-stats is-four' },
+        playerStatTile('Minutes', squad.minutes ?? 0),
+        playerStatTile('Goals', squad.goals ?? 0),
+        playerStatTile('Assists', squad.assists ?? 0),
+        playerStatTile('Points', squad.points ?? 0)),
+      facts.length ? el('div', { class: 'pc-facts' }, ...facts) : null));
+
+    if (Array.isArray(squad.recent) && squad.recent.length) {
+      sections.push(playerSection('Last five', 'Premier League',
+        el('div', { class: 'pc-form' }, ...squad.recent.map(playerFormRow))));
+    }
+  }
+
+  const next = md?.next;
+  if (united && next && (!match || String(next.id) !== String(match.id))) {
+    const when = Number.isFinite(next.start) ? `${dayLabel(next.start)} · ${clock(next.start)}` : '';
+    sections.push(playerSection('Next', when,
+      el('div', { class: 'pc-next-line' },
+        crestOf(next.home, 20), el('b', { textContent: next.home.name }),
+        el('span', { class: 'pc-next-v', textContent: 'v' }),
+        crestOf(next.away, 20), el('b', { textContent: next.away.name }))));
+  }
+
+  if (!united) {
+    sections.push(el('p', { class: 'pc-foot', textContent: 'Opposition player: this match’s card. Season and contract are shown for the United squad.' }));
+  }
+
+  return [hero, ...sections];
+}
+
+function openPlayerCard(player, context = {}) {
+  if (!player) return;
+  const asked = ++playerAsked;
+  const box = $('player-dialog');
+  const fromTeam = context.from === 'team';
+  const united = fromTeam || isUnitedTeam(context.side?.match);
+  const known = fromTeam ? player
+    : teamCache ? findSquadPlayer(player.name, teamCache.players) : null;
+  $('player-back-label').textContent = fromTeam ? 'Back to Team' : 'Back to line-up';
+  box.setAttribute('aria-label', `Player card for ${player.full || player.name || 'player'}`);
+  const draw = (squad) => {
+    if (asked !== playerAsked) return;
+    $('player-body').replaceChildren(...playerCard(player, context, squad));
+    $('player-body').scrollTop = 0;
+  };
+  draw(known);
+  if (!box.open) openDialog(box);
+  if (united && !fromTeam && !known && !teamCache) {
+    loadTeam().then((desk) => {
+      if (asked !== playerAsked) return;
+      const squad = findSquadPlayer(player.name, desk.players);
+      if (squad) draw(squad);
+    }).catch(() => {});
+  }
 }
 
 function fillDetails(match, holder, refresh = false) {
@@ -13782,6 +14002,7 @@ function syncMatchdayColour() {
 /* SofaScore first; when it is blocked, the already-loaded FotMob JSON fills the same gaps. */
 const mdGapStats = () => (md?.gaps?.stats?.all?.length ? md.gaps.stats : md?.fotmobGaps?.stats);
 const mdGapRatings = () => ((md?.gaps?.ratings?.home?.size || md?.gaps?.ratings?.away?.size) ? md.gaps.ratings : md?.fotmobGaps?.ratings);
+const mdGapPlayers = () => ((md?.gaps?.players?.home?.size || md?.gaps?.players?.away?.size) ? md.gaps.players : md?.fotmobGaps?.players);
 const mdGapPositions = () => ((md?.gaps?.positions?.home?.size || md?.gaps?.positions?.away?.size) ? md.gaps.positions : md?.fotmobGaps?.positions);
 const mdGapMomentum = () => (md?.gaps?.momentum?.length ? md.gaps.momentum : md?.fotmobGaps?.momentum);
 const mdGapEvent = () => ((md?.gaps?.event?.referee?.name || md?.gaps?.event?.attendance) ? md.gaps.event : md?.fotmobGaps?.event);

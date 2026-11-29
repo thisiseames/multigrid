@@ -162,6 +162,58 @@ export function parseFotmobRatings(payload) {
   return { home: side(payload?.content?.lineup?.homeTeam), away: side(payload?.content?.lineup?.awayTeam) };
 }
 
+/**
+ * The player stats in FotMob's match payload, keyed by normalized name. The line-up says who
+ * played; `playerStats` holds the numbers. Only the fields that are present are kept.
+ */
+export function parseFotmobPlayers(payload) {
+  const tableFor = (id) => {
+    const detail = payload?.content?.playerStats?.[String(id ?? '')];
+    const table = new Map();
+    for (const group of detail?.stats ?? []) {
+      for (const item of Object.values(group?.stats ?? {})) {
+        if (item?.key) table.set(item.key, item.stat ?? null);
+      }
+    }
+    return table;
+  };
+  const valueOf = (table, key) => {
+    const number = Number(table.get(key)?.value);
+    return Number.isFinite(number) && number >= 0 ? number : null;
+  };
+  const totalOf = (table, key) => {
+    const number = Number(table.get(key)?.total);
+    return Number.isFinite(number) && number >= 0 ? number : null;
+  };
+  const side = (team) => {
+    const players = new Map();
+    for (const entry of [...(team?.starters ?? []), ...(team?.subs ?? [])]) {
+      if (!entry?.name) continue;
+      const table = tableFor(entry.id);
+      const shown = Number(entry?.performance?.rating);
+      const duelsWon = valueOf(table, 'duel_won');
+      const duelsLost = valueOf(table, 'duel_lost');
+      const stats = {
+        rating: valueOf(table, 'rating_title') ?? (Number.isFinite(shown) && shown > 0 ? shown : null),
+        minutes: valueOf(table, 'minutes_played'),
+        goals: valueOf(table, 'goals'),
+        assists: valueOf(table, 'assists'),
+        shots: valueOf(table, 'total_shots'),
+        shotsOnTarget: valueOf(table, 'ShotsOnTarget') ?? valueOf(table, 'shots_on_target'),
+        passes: valueOf(table, 'accurate_passes'),
+        passesTotal: totalOf(table, 'accurate_passes'),
+        duelsWon,
+        duelsTotal: duelsWon != null && duelsLost != null ? duelsWon + duelsLost : valueOf(table, 'duels_total'),
+        keyPasses: valueOf(table, 'chances_created'),
+      };
+      for (const key of Object.keys(stats)) if (stats[key] == null) delete stats[key];
+      if (Object.keys(stats).length) players.set(playerName(entry.name), stats);
+    }
+    return players;
+  };
+  return { home: side(payload?.content?.lineup?.homeTeam), away: side(payload?.content?.lineup?.awayTeam) };
+}
+
 /** FotMob's momentum points, positive for the home side. */
 export function parseFotmobMomentum(payload) {
   return (payload?.content?.momentum?.main?.data ?? [])
@@ -188,6 +240,7 @@ export function parseFotmobGaps(payload) {
     event: parseFotmobFacts(payload),
     stats: parseFotmobStats(payload),
     ratings: parseFotmobRatings(payload),
+    players: parseFotmobPlayers(payload),
     positions: { home: new Map(), away: new Map() },
     momentum: parseFotmobMomentum(payload),
   };

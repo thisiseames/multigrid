@@ -1,11 +1,13 @@
 {
- "updated": 1795952968471,
+ "updated": 1795965194230,
  "team": "Man Utd",
  "fx": 0.83504,
  "players": [
   {
    "name": "Lammens",
    "full": "Senne Lammens",
+   "id": 412,
+   "shirt": 1,
    "group": "GK",
    "position": "Goalkeeper",
    "age": 24,
@@ -18,11 +20,70 @@
    "minutes": 1080,
    "goals": 0,
    "assists": 0,
-   "points": 23
+   "points": 23,
+   "recent": [
+    {
+     "round": 8,
+     "opponent": "BOU",
+     "home": true,
+     "minutes": 90,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-10-25"
+    },
+    {
+     "round": 9,
+     "opponent": "CHE",
+     "home": false,
+     "minutes": 90,
+     "goals": 0,
+     "assists": 0,
+     "points": 3,
+     "bonus": 0,
+     "date": "2026-10-31"
+    },
+    {
+     "round": 10,
+     "opponent": "AVL",
+     "home": true,
+     "minutes": 90,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-11-08"
+    },
+    {
+     "round": 11,
+     "opponent": "LIV",
+     "home": false,
+     "minutes": 90,
+     "goals": 0,
+     "assists": 0,
+     "points": 2,
+     "bonus": 0,
+     "date": "2026-11-22"
+    },
+    {
+     "round": 12,
+     "opponent": "BRE",
+     "home": true,
+     "minutes": 90,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-28"
+    }
+   ]
   },
   {
    "name": "Darlow",
    "full": "Karl Darlow",
+   "id": 325,
+   "shirt": 12,
    "group": "GK",
    "position": "Goalkeeper",
    "age": 36,
@@ -35,11 +96,70 @@
    "minutes": 0,
    "goals": 0,
    "assists": 0,
-   "points": 0
+   "points": 0,
+   "recent": [
+    {
+     "round": 8,
+     "opponent": "BOU",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-10-25"
+    },
+    {
+     "round": 9,
+     "opponent": "CHE",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-10-31"
+    },
+    {
+     "round": 10,
+     "opponent": "AVL",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-08"
+    },
+    {
+     "round": 11,
+     "opponent": "LIV",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-22"
+    },
+    {
+     "round": 12,
+     "opponent": "BRE",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-28"
+    }
+   ]
   },
   {
    "name": "Heaton",
    "full": "Tom Heaton",
+   "id": 414,
+   "shirt": 22,
    "group": "GK",
    "position": "Goalkeeper",
    "age": 40,
@@ -52,11 +172,70 @@
    "minutes": 0,
    "goals": 0,
    "assists": 0,
-   "points": 0
+   "points": 0,
+   "recent": [
+    {
+     "round": 8,
+     "opponent": "BOU",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-10-25"
+    },
+    {
+     "round": 9,
+     "opponent": "CHE",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-10-31"
+    },
+    {
+     "round": 10,
+     "opponent": "AVL",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-08"
+    },
+    {
+     "round": 11,
+     "opponent": "LIV",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-22"
+    },
+    {
+     "round": 12,
+     "opponent": "BRE",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-28"
+    }
+   ]
   },
   {
    "name": "Amass",
    "full": "Harry Amass",
+   "id": 424,
+   "shirt": 41,
    "group": "DEF",
    "position": "Left-Back",
    "age": 19,
@@ -69,11 +248,70 @@
    "minutes": 0,
    "goals": 0,
    "assists": 0,
-   "points": 0
+   "points": 0,
+   "recent": [
+    {
+     "round": 8,
+     "opponent": "BOU",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-10-25"
+    },
+    {
+     "round": 9,
+     "opponent": "CHE",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-10-31"
+    },
+    {
+     "round": 10,
+     "opponent": "AVL",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-08"
+    },
+    {
+     "round": 11,
+     "opponent": "LIV",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-22"
+    },
+    {
+     "round": 12,
+     "opponent": "BRE",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-28"
+    }
+   ]
   },
   {
    "name": "Heaven",
    "full": "Ayden Heaven",
+   "id": 421,
+   "shirt": 26,
    "group": "DEF",
    "position": "Centre-Back",
    "age": 20,
@@ -86,11 +324,70 @@
    "minutes": 224,
    "goals": 0,
    "assists": 0,
-   "points": 2
+   "points": 2,
+   "recent": [
+    {
+     "round": 8,
+     "opponent": "BOU",
+     "home": true,
+     "minutes": 64,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-10-25"
+    },
+    {
+     "round": 9,
+     "opponent": "CHE",
+     "home": false,
+     "minutes": 24,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-10-31"
+    },
+    {
+     "round": 10,
+     "opponent": "AVL",
+     "home": true,
+     "minutes": 45,
+     "goals": 0,
+     "assists": 0,
+     "points": -1,
+     "bonus": 0,
+     "date": "2026-11-08"
+    },
+    {
+     "round": 11,
+     "opponent": "LIV",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-22"
+    },
+    {
+     "round": 12,
+     "opponent": "BRE",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-28"
+    }
+   ]
   },
   {
    "name": "Yoro",
    "full": "Leny Yoro",
+   "id": 420,
+   "shirt": 15,
    "group": "DEF",
    "position": "Centre-Back",
    "age": 21,
@@ -103,11 +400,70 @@
    "minutes": 537,
    "goals": 0,
    "assists": 0,
-   "points": 8
+   "points": 8,
+   "recent": [
+    {
+     "round": 8,
+     "opponent": "BOU",
+     "home": true,
+     "minutes": 90,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-10-25"
+    },
+    {
+     "round": 9,
+     "opponent": "CHE",
+     "home": false,
+     "minutes": 90,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-10-31"
+    },
+    {
+     "round": 10,
+     "opponent": "AVL",
+     "home": true,
+     "minutes": 90,
+     "goals": 0,
+     "assists": 0,
+     "points": 2,
+     "bonus": 0,
+     "date": "2026-11-08"
+    },
+    {
+     "round": 11,
+     "opponent": "LIV",
+     "home": false,
+     "minutes": 7,
+     "goals": 0,
+     "assists": 0,
+     "points": -4,
+     "bonus": 0,
+     "date": "2026-11-22"
+    },
+    {
+     "round": 12,
+     "opponent": "BRE",
+     "home": true,
+     "minutes": 90,
+     "goals": 0,
+     "assists": 0,
+     "points": -1,
+     "bonus": 0,
+     "date": "2026-11-28"
+    }
+   ]
   },
   {
    "name": "Dalot",
    "full": "Diogo Dalot Teixeira",
+   "id": 417,
+   "shirt": 2,
    "group": "DEF",
    "position": "Right-Back",
    "age": 27,
@@ -120,11 +476,70 @@
    "minutes": 892,
    "goals": 0,
    "assists": 0,
-   "points": 16
+   "points": 16,
+   "recent": [
+    {
+     "round": 8,
+     "opponent": "BOU",
+     "home": true,
+     "minutes": 90,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-10-25"
+    },
+    {
+     "round": 9,
+     "opponent": "CHE",
+     "home": false,
+     "minutes": 90,
+     "goals": 0,
+     "assists": 0,
+     "points": 3,
+     "bonus": 0,
+     "date": "2026-10-31"
+    },
+    {
+     "round": 10,
+     "opponent": "AVL",
+     "home": true,
+     "minutes": 65,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-08"
+    },
+    {
+     "round": 11,
+     "opponent": "LIV",
+     "home": false,
+     "minutes": 90,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-22"
+    },
+    {
+     "round": 12,
+     "opponent": "BRE",
+     "home": true,
+     "minutes": 90,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-28"
+    }
+   ]
   },
   {
    "name": "De Ligt",
    "full": "Matthijs de Ligt",
+   "id": 416,
+   "shirt": 4,
    "group": "DEF",
    "position": "Centre-Back",
    "age": 27,
@@ -137,11 +552,70 @@
    "minutes": 90,
    "goals": 0,
    "assists": 0,
-   "points": 2
+   "points": 2,
+   "recent": [
+    {
+     "round": 8,
+     "opponent": "BOU",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-10-25"
+    },
+    {
+     "round": 9,
+     "opponent": "CHE",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-10-31"
+    },
+    {
+     "round": 10,
+     "opponent": "AVL",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-08"
+    },
+    {
+     "round": 11,
+     "opponent": "LIV",
+     "home": false,
+     "minutes": 90,
+     "goals": 0,
+     "assists": 0,
+     "points": 2,
+     "bonus": 0,
+     "date": "2026-11-22"
+    },
+    {
+     "round": 12,
+     "opponent": "BRE",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-28"
+    }
+   ]
   },
   {
    "name": "Martinez",
    "full": "Lisandro Martínez",
+   "id": 419,
+   "shirt": 6,
    "group": "DEF",
    "position": "Centre-Back",
    "age": 28,
@@ -154,11 +628,70 @@
    "minutes": 717,
    "goals": 0,
    "assists": 0,
-   "points": 8
+   "points": 8,
+   "recent": [
+    {
+     "round": 8,
+     "opponent": "BOU",
+     "home": true,
+     "minutes": 25,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-10-25"
+    },
+    {
+     "round": 9,
+     "opponent": "CHE",
+     "home": false,
+     "minutes": 62,
+     "goals": 0,
+     "assists": 0,
+     "points": -2,
+     "bonus": 0,
+     "date": "2026-10-31"
+    },
+    {
+     "round": 10,
+     "opponent": "AVL",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-08"
+    },
+    {
+     "round": 11,
+     "opponent": "LIV",
+     "home": false,
+     "minutes": 90,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-22"
+    },
+    {
+     "round": 12,
+     "opponent": "BRE",
+     "home": true,
+     "minutes": 45,
+     "goals": 0,
+     "assists": 0,
+     "points": -1,
+     "bonus": 0,
+     "date": "2026-11-28"
+    }
+   ]
   },
   {
    "name": "Mazraoui",
    "full": "Noussair Mazraoui",
+   "id": 422,
+   "shirt": 3,
    "group": "DEF",
    "position": "Right-Back",
    "age": 29,
@@ -171,11 +704,70 @@
    "minutes": 257,
    "goals": 0,
    "assists": 1,
-   "points": 9
+   "points": 9,
+   "recent": [
+    {
+     "round": 8,
+     "opponent": "BOU",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-10-25"
+    },
+    {
+     "round": 9,
+     "opponent": "CHE",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-10-31"
+    },
+    {
+     "round": 10,
+     "opponent": "AVL",
+     "home": true,
+     "minutes": 90,
+     "goals": 0,
+     "assists": 1,
+     "points": 3,
+     "bonus": 0,
+     "date": "2026-11-08"
+    },
+    {
+     "round": 11,
+     "opponent": "LIV",
+     "home": false,
+     "minutes": 25,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-22"
+    },
+    {
+     "round": 12,
+     "opponent": "BRE",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-28"
+    }
+   ]
   },
   {
    "name": "Shaw",
    "full": "Luke Shaw",
+   "id": 423,
+   "shirt": 23,
    "group": "DEF",
    "position": "Left-Back",
    "age": 31,
@@ -188,11 +780,70 @@
    "minutes": 470,
    "goals": 0,
    "assists": 1,
-   "points": 12
+   "points": 12,
+   "recent": [
+    {
+     "round": 8,
+     "opponent": "BOU",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-10-25"
+    },
+    {
+     "round": 9,
+     "opponent": "CHE",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-10-31"
+    },
+    {
+     "round": 10,
+     "opponent": "AVL",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-08"
+    },
+    {
+     "round": 11,
+     "opponent": "LIV",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-22"
+    },
+    {
+     "round": 12,
+     "opponent": "BRE",
+     "home": true,
+     "minutes": 45,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-28"
+    }
+   ]
   },
   {
    "name": "Maguire",
    "full": "Harry Maguire",
+   "id": 418,
+   "shirt": 5,
    "group": "DEF",
    "position": "Centre-Back",
    "age": 33,
@@ -205,28 +856,70 @@
    "minutes": 1013,
    "goals": 0,
    "assists": 1,
-   "points": 18
-  },
-  {
-   "name": "B.Fernandes",
-   "full": "Bruno Borges Fernandes",
-   "group": "MID",
-   "position": "",
-   "age": 0,
-   "contract": "",
-   "value": "",
-   "photo": "https://resources.premierleague.com/premierleague/photos/players/110x140/p141746.png",
-   "status": "a",
-   "news": "",
-   "chance": 100,
-   "minutes": 990,
-   "goals": 4,
-   "assists": 2,
-   "points": 51
+   "points": 18,
+   "recent": [
+    {
+     "round": 8,
+     "opponent": "BOU",
+     "home": true,
+     "minutes": 90,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-10-25"
+    },
+    {
+     "round": 9,
+     "opponent": "CHE",
+     "home": false,
+     "minutes": 90,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-10-31"
+    },
+    {
+     "round": 10,
+     "opponent": "AVL",
+     "home": true,
+     "minutes": 45,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-08"
+    },
+    {
+     "round": 11,
+     "opponent": "LIV",
+     "home": false,
+     "minutes": 68,
+     "goals": 0,
+     "assists": 0,
+     "points": 3,
+     "bonus": 0,
+     "date": "2026-11-22"
+    },
+    {
+     "round": 12,
+     "opponent": "BRE",
+     "home": true,
+     "minutes": 90,
+     "goals": 0,
+     "assists": 0,
+     "points": -1,
+     "bonus": 0,
+     "date": "2026-11-28"
+    }
+   ]
   },
   {
    "name": "Bendito Mantato",
    "full": "Bendito Mantato",
+   "id": 437,
+   "shirt": 0,
    "group": "MID",
    "position": "",
    "age": 0,
@@ -239,11 +932,70 @@
    "minutes": 0,
    "goals": 0,
    "assists": 0,
-   "points": 0
+   "points": 0,
+   "recent": [
+    {
+     "round": 8,
+     "opponent": "BOU",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-10-25"
+    },
+    {
+     "round": 9,
+     "opponent": "CHE",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-10-31"
+    },
+    {
+     "round": 10,
+     "opponent": "AVL",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-08"
+    },
+    {
+     "round": 11,
+     "opponent": "LIV",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-22"
+    },
+    {
+     "round": 12,
+     "opponent": "BRE",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-28"
+    }
+   ]
   },
   {
    "name": "J.Fletcher",
    "full": "Jack Fletcher",
+   "id": 434,
+   "shirt": 0,
    "group": "MID",
    "position": "",
    "age": 0,
@@ -256,11 +1008,70 @@
    "minutes": 0,
    "goals": 0,
    "assists": 0,
-   "points": 0
+   "points": 0,
+   "recent": [
+    {
+     "round": 8,
+     "opponent": "BOU",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-10-25"
+    },
+    {
+     "round": 9,
+     "opponent": "CHE",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-10-31"
+    },
+    {
+     "round": 10,
+     "opponent": "AVL",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-08"
+    },
+    {
+     "round": 11,
+     "opponent": "LIV",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-22"
+    },
+    {
+     "round": 12,
+     "opponent": "BRE",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-28"
+    }
+   ]
   },
   {
    "name": "Fletcher",
    "full": "Tyler Fletcher",
+   "id": 438,
+   "shirt": 39,
    "group": "MID",
    "position": "Central Midfield",
    "age": 19,
@@ -273,11 +1084,70 @@
    "minutes": 0,
    "goals": 0,
    "assists": 0,
-   "points": 0
+   "points": 0,
+   "recent": [
+    {
+     "round": 8,
+     "opponent": "BOU",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-10-25"
+    },
+    {
+     "round": 9,
+     "opponent": "CHE",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-10-31"
+    },
+    {
+     "round": 10,
+     "opponent": "AVL",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-08"
+    },
+    {
+     "round": 11,
+     "opponent": "LIV",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-22"
+    },
+    {
+     "round": 12,
+     "opponent": "BRE",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-28"
+    }
+   ]
   },
   {
    "name": "Mainoo",
    "full": "Kobbie Mainoo",
+   "id": 432,
+   "shirt": 37,
    "group": "MID",
    "position": "Central Midfield",
    "age": 21,
@@ -290,11 +1160,70 @@
    "minutes": 742,
    "goals": 0,
    "assists": 1,
-   "points": 36
+   "points": 36,
+   "recent": [
+    {
+     "round": 8,
+     "opponent": "BOU",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-10-25"
+    },
+    {
+     "round": 9,
+     "opponent": "CHE",
+     "home": false,
+     "minutes": 32,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-10-31"
+    },
+    {
+     "round": 10,
+     "opponent": "AVL",
+     "home": true,
+     "minutes": 90,
+     "goals": 0,
+     "assists": 0,
+     "points": 4,
+     "bonus": 0,
+     "date": "2026-11-08"
+    },
+    {
+     "round": 11,
+     "opponent": "LIV",
+     "home": false,
+     "minutes": 86,
+     "goals": 0,
+     "assists": 0,
+     "points": 4,
+     "bonus": 0,
+     "date": "2026-11-22"
+    },
+    {
+     "round": 12,
+     "opponent": "BRE",
+     "home": true,
+     "minutes": 90,
+     "goals": 0,
+     "assists": 0,
+     "points": 2,
+     "bonus": 0,
+     "date": "2026-11-28"
+    }
+   ]
   },
   {
    "name": "Andrey Santos",
    "full": "Andrey Nascimento dos Santos",
+   "id": 162,
+   "shirt": 17,
    "group": "MID",
    "position": "Defensive Midfield",
    "age": 22,
@@ -307,11 +1236,70 @@
    "minutes": 330,
    "goals": 0,
    "assists": 0,
-   "points": 11
+   "points": 11,
+   "recent": [
+    {
+     "round": 8,
+     "opponent": "BOU",
+     "home": true,
+     "minutes": 90,
+     "goals": 0,
+     "assists": 0,
+     "points": 3,
+     "bonus": 0,
+     "date": "2026-10-25"
+    },
+    {
+     "round": 9,
+     "opponent": "CHE",
+     "home": false,
+     "minutes": 65,
+     "goals": 0,
+     "assists": 0,
+     "points": 2,
+     "bonus": 0,
+     "date": "2026-10-31"
+    },
+    {
+     "round": 10,
+     "opponent": "AVL",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-08"
+    },
+    {
+     "round": 11,
+     "opponent": "LIV",
+     "home": false,
+     "minutes": 3,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-11-22"
+    },
+    {
+     "round": 12,
+     "opponent": "BRE",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-28"
+    }
+   ]
   },
   {
    "name": "Baleba",
    "full": "Carlos Baleba",
+   "id": 131,
+   "shirt": 20,
    "group": "MID",
    "position": "Defensive Midfield",
    "age": 22,
@@ -324,11 +1312,70 @@
    "minutes": 232,
    "goals": 0,
    "assists": 0,
-   "points": 8
+   "points": 8,
+   "recent": [
+    {
+     "round": 8,
+     "opponent": "BOU",
+     "home": true,
+     "minutes": 71,
+     "goals": 0,
+     "assists": 0,
+     "points": 2,
+     "bonus": 0,
+     "date": "2026-10-25"
+    },
+    {
+     "round": 9,
+     "opponent": "CHE",
+     "home": false,
+     "minutes": 57,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-10-31"
+    },
+    {
+     "round": 10,
+     "opponent": "AVL",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-08"
+    },
+    {
+     "round": 11,
+     "opponent": "LIV",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-22"
+    },
+    {
+     "round": 12,
+     "opponent": "BRE",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-28"
+    }
+   ]
   },
   {
    "name": "Ugarte",
    "full": "Manuel Ugarte Ribeiro",
+   "id": 433,
+   "shirt": 25,
    "group": "MID",
    "position": "Defensive Midfield",
    "age": 25,
@@ -341,11 +1388,70 @@
    "minutes": 0,
    "goals": 0,
    "assists": 0,
-   "points": 0
+   "points": 0,
+   "recent": [
+    {
+     "round": 8,
+     "opponent": "BOU",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-10-25"
+    },
+    {
+     "round": 9,
+     "opponent": "CHE",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-10-31"
+    },
+    {
+     "round": 10,
+     "opponent": "AVL",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-08"
+    },
+    {
+     "round": 11,
+     "opponent": "LIV",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-22"
+    },
+    {
+     "round": 12,
+     "opponent": "BRE",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-28"
+    }
+   ]
   },
   {
    "name": "Mount",
    "full": "Mason Mount",
+   "id": 430,
+   "shirt": 7,
    "group": "MID",
    "position": "Attacking Midfield",
    "age": 27,
@@ -358,11 +1464,70 @@
    "minutes": 196,
    "goals": 0,
    "assists": 0,
-   "points": 8
+   "points": 8,
+   "recent": [
+    {
+     "round": 8,
+     "opponent": "BOU",
+     "home": true,
+     "minutes": 90,
+     "goals": 0,
+     "assists": 0,
+     "points": 2,
+     "bonus": 0,
+     "date": "2026-10-25"
+    },
+    {
+     "round": 9,
+     "opponent": "CHE",
+     "home": false,
+     "minutes": 24,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-10-31"
+    },
+    {
+     "round": 10,
+     "opponent": "AVL",
+     "home": true,
+     "minutes": 24,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-11-08"
+    },
+    {
+     "round": 11,
+     "opponent": "LIV",
+     "home": false,
+     "minutes": 25,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-11-22"
+    },
+    {
+     "round": 12,
+     "opponent": "BRE",
+     "home": true,
+     "minutes": 7,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-11-28"
+    }
+   ]
   },
   {
    "name": "Tielemans",
    "full": "Youri Tielemans",
+   "id": 43,
+   "shirt": 18,
    "group": "MID",
    "position": "Central Midfield",
    "age": 29,
@@ -375,11 +1540,146 @@
    "minutes": 799,
    "goals": 1,
    "assists": 1,
-   "points": 37
+   "points": 37,
+   "recent": [
+    {
+     "round": 8,
+     "opponent": "BOU",
+     "home": true,
+     "minutes": 45,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-10-25"
+    },
+    {
+     "round": 9,
+     "opponent": "CHE",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-10-31"
+    },
+    {
+     "round": 10,
+     "opponent": "AVL",
+     "home": true,
+     "minutes": 65,
+     "goals": 1,
+     "assists": 0,
+     "points": 7,
+     "bonus": 0,
+     "date": "2026-11-08"
+    },
+    {
+     "round": 11,
+     "opponent": "LIV",
+     "home": false,
+     "minutes": 64,
+     "goals": 0,
+     "assists": 0,
+     "points": 4,
+     "bonus": 0,
+     "date": "2026-11-22"
+    },
+    {
+     "round": 12,
+     "opponent": "BRE",
+     "home": true,
+     "minutes": 82,
+     "goals": 0,
+     "assists": 0,
+     "points": 2,
+     "bonus": 0,
+     "date": "2026-11-28"
+    }
+   ]
+  },
+  {
+   "name": "B.Fernandes",
+   "full": "Bruno Borges Fernandes",
+   "id": 426,
+   "shirt": 8,
+   "group": "MID",
+   "position": "Attacking Midfield",
+   "age": 32,
+   "contract": "2027-06-30",
+   "value": "€35.00M",
+   "photo": "https://resources.premierleague.com/premierleague/photos/players/110x140/p141746.png",
+   "status": "a",
+   "news": "",
+   "chance": 100,
+   "minutes": 990,
+   "goals": 4,
+   "assists": 2,
+   "points": 51,
+   "recent": [
+    {
+     "round": 8,
+     "opponent": "BOU",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-10-25"
+    },
+    {
+     "round": 9,
+     "opponent": "CHE",
+     "home": false,
+     "minutes": 90,
+     "goals": 0,
+     "assists": 0,
+     "points": 2,
+     "bonus": 0,
+     "date": "2026-10-31"
+    },
+    {
+     "round": 10,
+     "opponent": "AVL",
+     "home": true,
+     "minutes": 90,
+     "goals": 1,
+     "assists": 1,
+     "points": 10,
+     "bonus": 0,
+     "date": "2026-11-08"
+    },
+    {
+     "round": 11,
+     "opponent": "LIV",
+     "home": false,
+     "minutes": 90,
+     "goals": 0,
+     "assists": 0,
+     "points": 2,
+     "bonus": 0,
+     "date": "2026-11-22"
+    },
+    {
+     "round": 12,
+     "opponent": "BRE",
+     "home": true,
+     "minutes": 90,
+     "goals": 0,
+     "assists": 0,
+     "points": 4,
+     "bonus": 0,
+     "date": "2026-11-28"
+    }
+   ]
   },
   {
    "name": "Lacey",
    "full": "Shea Lacey",
+   "id": 435,
+   "shirt": 31,
    "group": "FWD",
    "position": "Right Winger",
    "age": 19,
@@ -392,11 +1692,70 @@
    "minutes": 66,
    "goals": 0,
    "assists": 0,
-   "points": 4
+   "points": 4,
+   "recent": [
+    {
+     "round": 8,
+     "opponent": "BOU",
+     "home": true,
+     "minutes": 12,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-10-25"
+    },
+    {
+     "round": 9,
+     "opponent": "CHE",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-10-31"
+    },
+    {
+     "round": 10,
+     "opponent": "AVL",
+     "home": true,
+     "minutes": 24,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-11-08"
+    },
+    {
+     "round": 11,
+     "opponent": "LIV",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-22"
+    },
+    {
+     "round": 12,
+     "opponent": "BRE",
+     "home": true,
+     "minutes": 20,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-11-28"
+    }
+   ]
   },
   {
    "name": "Dorgu",
    "full": "Patrick Dorgu",
+   "id": 415,
+   "shirt": 13,
    "group": "FWD",
    "position": "Left Winger",
    "age": 22,
@@ -409,11 +1768,70 @@
    "minutes": 328,
    "goals": 1,
    "assists": 2,
-   "points": 25
+   "points": 25,
+   "recent": [
+    {
+     "round": 8,
+     "opponent": "BOU",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-10-25"
+    },
+    {
+     "round": 9,
+     "opponent": "CHE",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-10-31"
+    },
+    {
+     "round": 10,
+     "opponent": "AVL",
+     "home": true,
+     "minutes": 24,
+     "goals": 1,
+     "assists": 1,
+     "points": 11,
+     "bonus": 2,
+     "date": "2026-11-08"
+    },
+    {
+     "round": 11,
+     "opponent": "LIV",
+     "home": false,
+     "minutes": 64,
+     "goals": 0,
+     "assists": 0,
+     "points": 2,
+     "bonus": 0,
+     "date": "2026-11-22"
+    },
+    {
+     "round": 12,
+     "opponent": "BRE",
+     "home": true,
+     "minutes": 69,
+     "goals": 0,
+     "assists": 0,
+     "points": 2,
+     "bonus": 0,
+     "date": "2026-11-28"
+    }
+   ]
   },
   {
    "name": "Šeško",
    "full": "Benjamin Sesko",
+   "id": 439,
+   "shirt": 30,
    "group": "FWD",
    "position": "Centre-Forward",
    "age": 23,
@@ -426,11 +1844,70 @@
    "minutes": 76,
    "goals": 1,
    "assists": 0,
-   "points": 8
+   "points": 8,
+   "recent": [
+    {
+     "round": 8,
+     "opponent": "BOU",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-10-25"
+    },
+    {
+     "round": 9,
+     "opponent": "CHE",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-10-31"
+    },
+    {
+     "round": 10,
+     "opponent": "AVL",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-08"
+    },
+    {
+     "round": 11,
+     "opponent": "LIV",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-22"
+    },
+    {
+     "round": 12,
+     "opponent": "BRE",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-28"
+    }
+   ]
   },
   {
    "name": "Amad",
    "full": "Amad Diallo",
+   "id": 431,
+   "shirt": 16,
    "group": "FWD",
    "position": "Right Winger",
    "age": 24,
@@ -443,11 +1920,70 @@
    "minutes": 411,
    "goals": 0,
    "assists": 0,
-   "points": 10
+   "points": 10,
+   "recent": [
+    {
+     "round": 8,
+     "opponent": "BOU",
+     "home": true,
+     "minutes": 77,
+     "goals": 0,
+     "assists": 0,
+     "points": 2,
+     "bonus": 0,
+     "date": "2026-10-25"
+    },
+    {
+     "round": 9,
+     "opponent": "CHE",
+     "home": false,
+     "minutes": 76,
+     "goals": 0,
+     "assists": 0,
+     "points": 2,
+     "bonus": 0,
+     "date": "2026-10-31"
+    },
+    {
+     "round": 10,
+     "opponent": "AVL",
+     "home": true,
+     "minutes": 65,
+     "goals": 0,
+     "assists": 0,
+     "points": 2,
+     "bonus": 0,
+     "date": "2026-11-08"
+    },
+    {
+     "round": 11,
+     "opponent": "LIV",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-22"
+    },
+    {
+     "round": 12,
+     "opponent": "BRE",
+     "home": true,
+     "minutes": 45,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-11-28"
+    }
+   ]
   },
   {
    "name": "Zirkzee",
    "full": "Joshua Zirkzee",
+   "id": 440,
+   "shirt": 11,
    "group": "FWD",
    "position": "Centre-Forward",
    "age": 25,
@@ -460,11 +1996,70 @@
    "minutes": 196,
    "goals": 1,
    "assists": 0,
-   "points": 12
+   "points": 12,
+   "recent": [
+    {
+     "round": 8,
+     "opponent": "BOU",
+     "home": true,
+     "minutes": 18,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-10-25"
+    },
+    {
+     "round": 9,
+     "opponent": "CHE",
+     "home": false,
+     "minutes": 13,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-10-31"
+    },
+    {
+     "round": 10,
+     "opponent": "AVL",
+     "home": true,
+     "minutes": 7,
+     "goals": 1,
+     "assists": 0,
+     "points": 5,
+     "bonus": 0,
+     "date": "2026-11-08"
+    },
+    {
+     "round": 11,
+     "opponent": "LIV",
+     "home": false,
+     "minutes": 45,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-11-22"
+    },
+    {
+     "round": 12,
+     "opponent": "BRE",
+     "home": true,
+     "minutes": 62,
+     "goals": 0,
+     "assists": 0,
+     "points": 2,
+     "bonus": 0,
+     "date": "2026-11-28"
+    }
+   ]
   },
   {
    "name": "Cunha",
    "full": "Matheus Santos Carneiro da Cunha",
+   "id": 428,
+   "shirt": 10,
    "group": "FWD",
    "position": "Centre-Forward",
    "age": 27,
@@ -477,11 +2072,70 @@
    "minutes": 775,
    "goals": 1,
    "assists": 4,
-   "points": 47
+   "points": 47,
+   "recent": [
+    {
+     "round": 8,
+     "opponent": "BOU",
+     "home": true,
+     "minutes": 45,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-10-25"
+    },
+    {
+     "round": 9,
+     "opponent": "CHE",
+     "home": false,
+     "minutes": 65,
+     "goals": 0,
+     "assists": 0,
+     "points": 2,
+     "bonus": 0,
+     "date": "2026-10-31"
+    },
+    {
+     "round": 10,
+     "opponent": "AVL",
+     "home": true,
+     "minutes": 90,
+     "goals": 0,
+     "assists": 1,
+     "points": 5,
+     "bonus": 0,
+     "date": "2026-11-08"
+    },
+    {
+     "round": 11,
+     "opponent": "LIV",
+     "home": false,
+     "minutes": 45,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-11-22"
+    },
+    {
+     "round": 12,
+     "opponent": "BRE",
+     "home": true,
+     "minutes": 27,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-11-28"
+    }
+   ]
   },
   {
    "name": "Mbeumo",
    "full": "Bryan Mbeumo",
+   "id": 427,
+   "shirt": 19,
    "group": "FWD",
    "position": "Right Winger",
    "age": 27,
@@ -494,11 +2148,70 @@
    "minutes": 958,
    "goals": 4,
    "assists": 1,
-   "points": 48
+   "points": 48,
+   "recent": [
+    {
+     "round": 8,
+     "opponent": "BOU",
+     "home": true,
+     "minutes": 90,
+     "goals": 0,
+     "assists": 0,
+     "points": 2,
+     "bonus": 0,
+     "date": "2026-10-25"
+    },
+    {
+     "round": 9,
+     "opponent": "CHE",
+     "home": false,
+     "minutes": 90,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-10-31"
+    },
+    {
+     "round": 10,
+     "opponent": "AVL",
+     "home": true,
+     "minutes": 82,
+     "goals": 0,
+     "assists": 0,
+     "points": 2,
+     "bonus": 0,
+     "date": "2026-11-08"
+    },
+    {
+     "round": 11,
+     "opponent": "LIV",
+     "home": false,
+     "minutes": 21,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-11-22"
+    },
+    {
+     "round": 12,
+     "opponent": "BRE",
+     "home": true,
+     "minutes": 45,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-11-28"
+    }
+   ]
   },
   {
    "name": "Rashford",
    "full": "Marcus Rashford",
+   "id": 429,
+   "shirt": 9,
    "group": "FWD",
    "position": "Left Winger",
    "age": 29,
@@ -511,7 +2224,64 @@
    "minutes": 352,
    "goals": 0,
    "assists": 0,
-   "points": 11
+   "points": 11,
+   "recent": [
+    {
+     "round": 8,
+     "opponent": "BOU",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-10-25"
+    },
+    {
+     "round": 9,
+     "opponent": "CHE",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-10-31"
+    },
+    {
+     "round": 10,
+     "opponent": "AVL",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-08"
+    },
+    {
+     "round": 11,
+     "opponent": "LIV",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-22"
+    },
+    {
+     "round": 12,
+     "opponent": "BRE",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-11-28"
+    }
+   ]
   }
  ],
  "loans": [

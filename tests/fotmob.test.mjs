@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { findFotmobFixture, fotmobShots, parseFotmobAttackingZones, parseFotmobGaps, parseFotmobHeatmap, parseFotmobPage, parseFotmobStats, parseFotmobWeather, sameTeam, shotPitchX } from '../src/fotmob.js';
+import { findFotmobFixture, fotmobShots, parseFotmobAttackingZones, parseFotmobGaps, parseFotmobHeatmap, parseFotmobPage, parseFotmobPlayers, parseFotmobStats, parseFotmobWeather, sameTeam, shotPitchX } from '../src/fotmob.js';
 
 const props = {
   fallback: {
@@ -85,6 +85,44 @@ test('FotMob gap stats survive duplicate empty rows and periods', () => {
   ]);
   assert.equal(stats.first.length, 2);
   assert.deepEqual(stats.second, [{ key: 'Expected goals', label: 'xG', home: 0, away: 0.02, decimals: 2 }]);
+});
+
+test('FotMob player stats follow the line-up ids and keep only real values', () => {
+  const stat = (key, value, total) => ({ key, stat: total == null ? { value } : { value, total } });
+  const payload = { content: {
+    lineup: {
+      homeTeam: {
+        starters: [{ id: 422685, name: 'Bruno Fernandes', performance: { rating: 7.4 } }],
+        subs: [{ id: 163604, name: 'Karl Darlow', performance: {} }],
+      },
+      awayTeam: { starters: [{ id: 184321, name: 'Callum Wilson', performance: { rating: 8.67 } }] },
+    },
+    playerStats: {
+      422685: { stats: [
+        { stats: {
+          'FotMob rating': stat('rating_title', 7.42),
+          'Minutes played': stat('minutes_played', 90),
+          Goals: stat('goals', 0),
+          Assists: stat('assists', 1),
+          'Total shots': stat('total_shots', 5),
+          'Shots on target': stat('ShotsOnTarget', 0),
+          'Accurate passes': stat('accurate_passes', 49, 66),
+          'Duels won': stat('duel_won', 4),
+          'Duels lost': stat('duel_lost', 4),
+          'Chances created': stat('chances_created', 3),
+        } },
+      ] },
+      163604: { stats: [] },
+      184321: { stats: [{ stats: { Goals: stat('goals', 2), 'Minutes played': stat('minutes_played', 53) } }] },
+    },
+  } };
+  const players = parseFotmobPlayers(payload);
+  assert.deepEqual(players.home.get('bruno fernandes'), {
+    rating: 7.42, minutes: 90, goals: 0, assists: 1, shots: 5, shotsOnTarget: 0,
+    passes: 49, passesTotal: 66, duelsWon: 4, duelsTotal: 8, keyPasses: 3,
+  });
+  assert.equal(players.home.has('karl darlow'), false);
+  assert.deepEqual(players.away.get('callum wilson'), { rating: 8.67, minutes: 53, goals: 2 });
 });
 
 test('FotMob gaps carry ratings, momentum, referee and weather separately', () => {

@@ -253,12 +253,14 @@ export function closePopovers() {
 document.addEventListener('pointerdown', (event) => {
   // A sheet's own head (its handle, title and close button) belongs to the panel.
   if (event.target.closest?.('[data-sheet-chrome]')) return;
+  // A modal dialog sits above the panel: clicking inside it is not a click away from the panel.
+  if (event.target.closest?.('dialog[open]')) return;
   for (const [popover, button] of openPopovers) {
     if (!popover.contains(event.target) && !button.contains(event.target)) closePopovers();
   }
 });
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') closePopovers();
+  if (event.key === 'Escape' && !event.target.closest?.('dialog[open]')) closePopovers();
 });
 // A click inside a video's own frame never reaches this page, but it does take focus away.
 // A player can also take focus by itself, so the menu stays if the mouse is still on it.
