@@ -67,7 +67,7 @@ import {
   pickArtistPerson, pickTrailer, trailerSearchUrl,
 } from './on-screen.js';
 import { onStageSearchUrl, pickLivePerformances } from './on-stage.js';
-import { readShortsSettings, selectedShortsChannels, uniqueYouTubeChannels, writeShortsSettings } from './shorts.js';
+import { readShortsSettings, selectedShortsChannels, uniqueYouTubeChannels, writeShortsSettings, mergeShortsSeen, shortsSeenMap, writeShortsSeen } from './shorts.js';
 import { bestTmdbMatch, favoriteTitle, searchTmdbTitles, tmdbPosterUrl } from './series-search.js';
 import { collectionIdFromMovieHtml, franchiseCandidatesQuery, franchiseKey, franchisePartsQuery, franchiseState, hasStoryOrder, isFuture, nextEntry, orderFranchise, parseFranchiseCandidates, parseFranchiseParts, parseMoviePoster, parseTmdbCollection, shortDate } from './franchise.js';
 import {
@@ -17060,12 +17060,13 @@ $('today-button').addEventListener('click', () => {
 
 // Paired devices keep favorites and saved layouts the same. See sync.js.
 const syncStore = {
-  read: () => ({ ...syncedLists(), places: allPlaces(), taste: pickTaste(), tiktokDock: tiktokDockForSync(), dock: dockShared(loadDock()), artistTaste: artistTaste(), tiktokSeen: tiktokSeenMap() }),
+  read: () => ({ ...syncedLists(), places: allPlaces(), taste: pickTaste(), tiktokDock: tiktokDockForSync(), dock: dockShared(loadDock()), artistTaste: artistTaste(), tiktokSeen: tiktokSeenMap(), shortsSeen: shortsSeenMap() }),
   write: (lists) => {
     replaceSynced(lists); replacePlaces(lists.places);
     if (lists.taste) replacePickTaste(lists.taste);
     if (lists.artistTaste) replaceArtistTaste(lists.artistTaste);
     if (lists.tiktokSeen) writeTikTokSeen(mergeTikTokSeen(tiktokSeenMap(), lists.tiktokSeen));
+    if (lists.shortsSeen) writeShortsSeen(mergeShortsSeen(shortsSeenMap(), lists.shortsSeen));
     if (Array.isArray(lists.tiktokDock)) writeTikTokDock(lists.tiktokDock);
     if (lists.dock) { saveDock(withSharedDock(loadDock(), lists.dock), { quiet: true }); drawDock(); }
   },
@@ -17077,6 +17078,7 @@ const syncStore = {
     window.addEventListener('multigrid:dock', () => watch('list'));
     window.addEventListener('multigrid:pickartists', () => watch('list'));
     window.addEventListener('multigrid:tiktokseen', () => watch('list'));
+    window.addEventListener('multigrid:shortsseen', () => watch('list'));
     onPlacesChange((now) => watch(now ? 'pause' : 'place'));
   },
 };

@@ -45,7 +45,7 @@ export function setSyncsSocial(on) {
 }
 
 /** Every favorite, saved layout and Continue watching place as keyed items. Local items stay here. */
-export function itemsOf({ favorites, layouts, places = {}, taste = null, tiktokDock = null, dock = null, artistTaste = null, tiktokSeen = null }, { social = true } = {}) {
+export function itemsOf({ favorites, layouts, places = {}, taste = null, tiktokDock = null, dock = null, artistTaste = null, tiktokSeen = null, shortsSeen = null }, { social = true } = {}) {
   const items = {};
   for (const { input, name, group, logo, poster, sources } of favorites) {
     if (isLocalFavorite({ input, group }, social)) continue;
@@ -74,6 +74,8 @@ export function itemsOf({ favorites, layouts, places = {}, taste = null, tiktokD
   // The Dock's pins, added and removed tiles (notes/plans/phone-dock.md); "most opened" stays on each device.
   // Watched TikToks (notes/plans/tiktok-following.md): the newest 300, so Following starts with new ones everywhere.
   for (const [id, at] of Object.entries(tiktokSeen || {}).sort((a, b) => b[1] - a[1]).slice(0, 300)) items[`tw:${id}`] = at;
+  // Watched Shorts, the same way (notes/plans/shorts-watched.md).
+  for (const [id, at] of Object.entries(shortsSeen || {}).sort((a, b) => b[1] - a[1]).slice(0, 300)) items[`sw:${id}`] = at;
   if (dock && typeof dock === 'object') items['dock'] = { pins: dock.pins || [], added: dock.added || [], hidden: dock.hidden || [] };
   return items;
 }
@@ -127,6 +129,7 @@ export function listsOf(doc, { favorites, layouts }, { social = true } = {}) {
     seen: live('ts:').map(([key]) => key.slice(3)),
   };
   const tiktokSeen = Object.fromEntries(live('tw:').map(([key, entry]) => [key.slice(3), Number(entry.v) || entry.t]));
+  const shortsSeen = Object.fromEntries(live('sw:').map(([key, entry]) => [key.slice(3), Number(entry.v) || entry.t]));
   const artistTaste = {
     picks: live('ap:').map(([, entry]) => entry.v).filter((pick) => pick?.w && pick?.l).sort((x, y) => (x.at || 0) - (y.at || 0)),
     known: live('ak:').map(([key]) => key.slice(3)),
@@ -134,7 +137,7 @@ export function listsOf(doc, { favorites, layouts }, { social = true } = {}) {
   const dock = doc.tkdock?.v?.list;
   const shared = doc.dock?.v;
   return {
-    favorites: [...added, ...kept], layouts: lays, places, taste, artistTaste, tiktokSeen,
+    favorites: [...added, ...kept], layouts: lays, places, taste, artistTaste, tiktokSeen, shortsSeen,
     ...(social && Array.isArray(dock) ? { tiktokDock: dock } : {}),
     ...(shared && typeof shared === 'object' ? { dock: shared } : {}),
   };

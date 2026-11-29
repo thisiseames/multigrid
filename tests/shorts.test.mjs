@@ -71,3 +71,21 @@ test('new channels mix in behind the Short being watched without moving it', () 
   assert.deepEqual(mergeShortsAfter(feed, incoming, 2).map((item) => item.id), ['a1', 'a2', 'a3', 'b1', 'b2']);
   assert.deepEqual(mergeShortsAfter(feed, incoming, 1).map((item) => item.id), ['a1', 'a2', 'b1', 'a3', 'b2']);
 });
+
+test('watched Shorts go after the ones you have not seen, one channel at a time; the list trims and merges', async () => {
+  const { roundRobinShorts, trimShortsSeen, mergeShortsSeen } = await import('../src/shorts.js');
+  const channels = [
+    { id: 'UCa', shorts: [{ id: 'aaaaaaaaaa1' }, { id: 'aaaaaaaaaa2' }] },
+    { id: 'UCb', shorts: [{ id: 'bbbbbbbbbb1' }, { id: 'bbbbbbbbbb2' }] },
+  ];
+  assert.deepEqual(roundRobinShorts(channels).map((item) => item.id), ['aaaaaaaaaa1', 'bbbbbbbbbb1', 'aaaaaaaaaa2', 'bbbbbbbbbb2']);
+  const feed = roundRobinShorts(channels, { seen: new Set(['aaaaaaaaaa1', 'bbbbbbbbbb1']) }).map((item) => item.id);
+  assert.deepEqual(feed, ['aaaaaaaaaa2', 'bbbbbbbbbb2', 'aaaaaaaaaa1', 'bbbbbbbbbb1']);
+  assert.deepEqual(Object.keys(trimShortsSeen({ aaaaaaaaaa1: 1, nope: 2 })), ['aaaaaaaaaa1']);
+  assert.deepEqual(Object.keys(mergeShortsSeen({ aaaaaaaaaa1: 1 }, { bbbbbbbbbb1: 2 })).sort(), ['aaaaaaaaaa1', 'bbbbbbbbbb1']);
+  const { itemsOf, listsOf } = await import('../src/sync.js');
+  const items = itemsOf({ favorites: [], layouts: [], shortsSeen: { aaaaaaaaaa1: 5 } });
+  assert.equal(items['sw:aaaaaaaaaa1'], 5);
+  const doc = Object.fromEntries(Object.entries(items).map(([key, v]) => [key, { t: 1, v }]));
+  assert.deepEqual(listsOf(doc, { favorites: [], layouts: [] }).shortsSeen, { aaaaaaaaaa1: 5 });
+});

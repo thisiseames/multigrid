@@ -12,7 +12,7 @@
 // used: nothing pasted by the user reaches the page as HTML.
 
 import { isPetVideo, loadBlueskyVideos } from './bluesky.js';
-import { mergeShortsAfter, readShortsSettings, roundRobinShorts, selectedShortsChannels, uniqueYouTubeChannels } from './shorts.js';
+import { mergeShortsAfter, readShortsSettings, roundRobinShorts, selectedShortsChannels, uniqueYouTubeChannels, markShortSeen, readShortsSeen } from './shorts.js';
 import { chooseAgain, findFile, reopen } from './local-files.js';
 import { buildEmbedUrl, isBlockedMixedContent, parseSource } from './sources.js';
 import { tiktokFeedCards } from './tiktok-feed.js';
@@ -1927,6 +1927,12 @@ function shortsFeedPlayer(source, options) {
   const channels = selectedShortsChannels(settings, uniqueYouTubeChannels(listFavorites()))
     .map((channel) => ({ ...channel, shorts: [] }));
   let flat = [];
+  // Watched Shorts go after the ones you haven't seen (as of opening; nothing reshuffles while you watch).
+  const watchedAtOpen = readShortsSeen();
+  let watchId = '';
+  let watchSince = 0;
+  let watchDone = false;
+  let watchTimer = 0;
   let index = 0;
   let current = null;
   let currentId = '';
@@ -2180,7 +2186,7 @@ function shortsFeedPlayer(source, options) {
       return;
     }
     const before = flat.length;
-    flat = mergeShortsAfter(flat, roundRobinShorts(channels), index);
+    flat = mergeShortsAfter(flat, roundRobinShorts(channels, { seen: watchedAtOpen }), index);
     const added = flat.length - before;
     counter.textContent = flat.length ? `${index + 1}/${flat.length}` : '';
     if (!added) {
@@ -2271,6 +2277,12 @@ function shortsFeedPlayer(source, options) {
       if (started) return;
       started = true;
       begin();
+      // A Short on screen for 3 seconds counts as watched (checked twice a second).
+      watchTimer = setInterval(() => {
+        if (stopped || !currentId) return;
+        if (currentId !== watchId) { watchId = currentId; watchSince = Date.now(); watchDone = false; return; }
+        if (!watchDone && Date.now() - watchSince >= 3000) { watchDone = true; markShortSeen(currentId); }
+      }, 500);
     },
     setPaused(next) {
       paused = Boolean(next);
@@ -2289,6 +2301,7 @@ function shortsFeedPlayer(source, options) {
     },
     destroy() {
       stopped = true;
+      clearInterval(watchTimer);
       clearTimeout(scrollTimer);
       resize?.disconnect();
       cleanup();

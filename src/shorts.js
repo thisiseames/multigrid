@@ -99,7 +99,15 @@ export function mergeShortsAfter(feed, incoming, at = 0) {
  * Round-robin: one Short from each channel in each round, then the next round. A channel with
  * no Shorts is skipped; the same Short id appears once.
  */
-export function roundRobinShorts(channels = []) {
+export function roundRobinShorts(channels = [], { seen: watchedIds = null } = {}) {
+  // Watched Shorts come after every one you haven't watched, each part one channel at a time.
+  if (watchedIds?.size) {
+    const part = (watched) => roundRobinShorts((Array.isArray(channels) ? channels : []).map((channel) => ({
+      ...channel,
+      shorts: (channel?.shorts || []).filter((item) => watchedIds.has(String(item?.id)) === watched),
+    })));
+    return [...part(false), ...part(true)];
+  }
   const lists = (Array.isArray(channels) ? channels : [])
     .filter((channel) => channel?.id && Array.isArray(channel.shorts) && channel.shorts.length)
     .map((channel) => ({ channel, shorts: channel.shorts }));
@@ -118,3 +126,27 @@ export function roundRobinShorts(channels = []) {
   }
   return out;
 }
+
+// Watched Shorts (synced, notes/plans/shorts-watched.md): { id: when }, the newest 1,000 kept.
+export const SHORTS_SEEN_KEY = 'multigrid.shortsseen.v1';
+const SHORTS_SEEN_MAX = 1000;
+const shortId = (id) => /^[\w-]{11}$/.test(String(id || ''));
+export function shortsSeenMap(storage = globalThis.localStorage) {
+  try { return JSON.parse(storage?.getItem(SHORTS_SEEN_KEY) || '{}') || {}; } catch { return {}; }
+}
+export const readShortsSeen = (storage) => new Set(Object.keys(shortsSeenMap(storage)));
+export function trimShortsSeen(map) {
+  return Object.fromEntries(Object.entries(map || {}).filter(([id, at]) => shortId(id) && Number.isFinite(at)).sort((a, b) => b[1] - a[1]).slice(0, SHORTS_SEEN_MAX));
+}
+export function writeShortsSeen(map, storage = globalThis.localStorage) {
+  try { storage?.setItem(SHORTS_SEEN_KEY, JSON.stringify(trimShortsSeen(map))); } catch { /* full */ }
+}
+export function markShortSeen(id, { storage = globalThis.localStorage, now = Date.now() } = {}) {
+  if (!shortId(id)) return;
+  const map = shortsSeenMap(storage);
+  if (map[id]) return;
+  map[id] = now;
+  writeShortsSeen(map, storage);
+  globalThis.dispatchEvent?.(new CustomEvent('multigrid:shortsseen'));
+}
+export const mergeShortsSeen = (mine, theirs) => trimShortsSeen({ ...(theirs || {}), ...(mine || {}) });
