@@ -672,6 +672,7 @@ class TileView {
     this.channelTabLive.hidden = !data.live;
     this.channelKicker.textContent = data.kicker || 'On now';
     const tabLabel = data.kind === 'series' ? 'Open other series'
+      : data.kind === 'movies' ? 'Open other movies'
       : data.kind === 'youtube' ? 'Open other YouTube channels' : 'Open the TV guide';
     this.channelTab.title = tabLabel;
     this.channelTab.setAttribute('aria-label', tabLabel);

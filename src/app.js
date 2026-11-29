@@ -11413,6 +11413,54 @@ function seriesChannelOverlay(tile, source, name) {
   };
 }
 
+/* MOVIES tab (hand-off notes: notes/plans/movies-overlay.md): parity with SERIES for a film playing full screen:
+   Now playing, then More movies (the Movies folder, A–Z) with progress; tapping one switches the tile in place. */
+const isMoviesFolder = (folder) => /\b(movies?|films?|cinema)\b/i.test(folder || '');
+function filmProgress(input) {
+  const place = embedPlace(input);
+  if (!place || !(place.at > 0)) return 'Not started';
+  if (place.length > 0 && place.at / place.length >= 0.9) return 'Watched';
+  const minutes = Math.floor(place.at / 60);
+  return minutes >= 1 ? `${minutes} min in` : 'Not started';
+}
+function moviesChannelOverlay(tile, source, name) {
+  const input = favoriteInputOf(tile);
+  const favorite = listFavorites().find((item) => item.input === input);
+  const film = atlanticTitle(tile.input)?.kind === 'film' || atlanticTitle(input)?.kind === 'film';
+  if (!film && !isMoviesFolder(favorite?.group || '')) return null;
+  if (episodeOf(source.url || '')) return null;
+  const seen = new Set();
+  const others = listFavorites()
+    .filter((item) => isMoviesFolder(item.group))
+    .filter((item) => item.input !== input && item.input !== tile.input)
+    .filter((item) => { if (seen.has(item.input)) return false; seen.add(item.input); return true; })
+    .map((item) => ({
+      name: item.name,
+      input: item.input,
+      poster: item.poster ? tmdbPosterUrl(item.poster) : '',
+      posterLookup: '',
+      meta: filmProgress(item.input),
+      mark: 'film',
+    }))
+    // Alphabetical, like More series ("The …" stays under T).
+    .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base', numeric: true }));
+  return {
+    kind: 'movies',
+    tab: 'MOVIES',
+    kicker: 'Now playing',
+    othersHeading: 'More movies',
+    empty: 'No other movies in your Movies folder.',
+    name: favorite?.name || name,
+    poster: favorite?.poster ? tmdbPosterUrl(favorite.poster) : '',
+    posterLookup: '',
+    mark: 'film',
+    type: 'FILM',
+    live: false,
+    meta: filmProgress(input),
+    others,
+  };
+}
+
 /** A YouTube channel is an uploads feed, a bare UC… id, a channel page, or the native room. */
 function isYouTubeChannelFavorite(input) {
   if (/^UC[\w-]{22}$/i.test(String(input || ''))) return true;
@@ -11509,6 +11557,7 @@ function channelOverlayFor(id, player = null) {
   const name = labelOf(tile);
   return tvChannelOverlay(tile, name, source)
     ?? seriesChannelOverlay(tile, source, name)
+    ?? moviesChannelOverlay(tile, source, name)
     ?? youtubeChannelOverlay(tile, source, name, player);
 }
 function manUtdResults() {
