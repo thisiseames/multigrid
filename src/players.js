@@ -2725,10 +2725,12 @@ function tiktokFollowingPlayer(source, options) {
   const soon = () => { if (!timer) timer = setTimeout(() => { timer = 0; redraw(); }, cards.length ? 1500 : 300); };
 
   const load = async () => {
+    // The built-in accounts come from feeds.json: wait for it before asking for the account list.
+    const data = await loadFeeds().catch(() => null);
+    if (stopped) return;
     const accounts = followingAccounts();
     if (!accounts.length) { base.setStatus('TikTok', 'Follow a few TikTok accounts first.'); return; }
     // The job's saved lists for the built-in accounts start the feed at once (no covers yet).
-    const data = await loadFeeds().catch(() => null);
     for (const account of accounts) {
       const ids = (data?.tiktok?.[String(account.handle).toLowerCase()]?.videos || []).filter((id) => /^\d{15,25}$/.test(String(id)));
       if (ids.length) known.set(account.handle, { handle: account.handle, starred: account.starred, videos: ids.slice(0, 10).map((id) => ({ id: String(id) })) });
