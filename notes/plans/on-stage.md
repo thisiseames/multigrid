@@ -98,4 +98,4 @@ performances.
    artists.
 
 ## 8. Status
-BUILT locally; 599 tests and 1440/390 checks pass. Deploy pending.
+BUILT locally; 601 tests and 1440/390 checks pass. Deploy pending.
