@@ -1,4 +1,4 @@
-# Lives in Following — plan (owner said go Nov 29; building)
+# Lives in Following — plan — PAUSED Nov 29 (owner: regroup on who gets checked)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Owner's devices: MacBook (Chrome) + iPhone (Chrome).
@@ -47,3 +47,7 @@ card, and the Following rows in the TikTok and Reels menus show how many are liv
 - Step 1: tiktok-following.js liveCandidates (starred, Live folder, most watched; max 25), liveCardsFrom (live only,
   most viewers first, id `live:<name>`), noteWatched / watchCounts (multigrid.tiktokwatchcount.v1, local), the live
   list (setFollowingLives / followingLives, event 'multigrid:followinglives').
+- PAUSED (owner, Nov 29): "there's a difference between accounts that go live and accounts I watch a lot … most of
+  the accounts I watch a lot do not go live." Default 5 (most-watched accounts) is wrong. Steps 2–3 were not pushed;
+  the unfinished work is kept as a patch in the session scratchpad only. Step 1's helpers are in src/tiktok-following.js
+  but unused. Waiting for the owner's choice of which accounts to check.
