@@ -1,0 +1,46 @@
+# TikTok favourites dock — plan (waiting for go)
+
+Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
+(push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Owner's devices: MacBook (Chrome) + iPhone.
+
+## What it is
+Owner's idea (Nov 29): a favourites dock in the TikTok drop-down. At the top of the TikTok menu, under the search
+box, a row of round avatars with names for the accounts you star; one tap opens that account's feed in the TikTok
+tile. A ☆ on every account row adds it (★ takes it off). As many as you star (owner); the row scrolls sideways.
+
+## Running cost: $0 a month
+- Nothing new: the menu's existing avatars (loadAvatar) and TikTok live checks (lookupTikTokLive, already run for
+  saved accounts); the dock list in the browser, synced like TikTok follows.
+
+## My defaults (each: change it?)
+1. **Place:** directly under the search/add box, above the A–Z list; hidden until you star one.
+2. **Each docked account:** round avatar (the same picture as its row), name under it (one line), a small LIVE mark
+   when it's live (tap then opens the live, as the Live menu does).
+3. **Tap = the feed** (owner), same as tapping its row today; **Profile** stays on the rows.
+4. **Star:** a ☆/★ button on each row (next to Profile); starring doesn't close the menu.
+5. **Order:** the order you starred them; drag to reorder on the laptop, press-and-hold-and-drag on the phone.
+6. **No cap** (owner); the dock scrolls sideways.
+7. **Sync:** follows the existing "Sync YouTube and TikTok follows" setting: on → the dock syncs between the MacBook
+   and the iPhone; off → it stays on each device.
+8. **Phone:** the same row at the top of the TikTok sheet.
+
+## Researched (Nov 29)
+- buildTikTokMenu (app.js ~17125): accounts from TikTok-profile favourites + tiktokAccounts() (built-in + imported),
+  A–Z, avatars lazy-loaded (artJobs/loadAvatar), Profile button per row; search filters rows.
+- Live: lookupTikTokLive(username) (players.js) is what the Live menu and Today use.
+- Sync: src/sync.js keeps social items (YouTube/TikTok follows) local when the setting is off (isLocalFavorite /
+  social flag); the dock list goes the same way.
+
+## How I'll verify
+- Unit tests: dock add/remove/reorder, the synced items (only with the social setting on), merge.
+- Real Chrome at 1280 and 390, locally then on multigrid.club: star 3 accounts → they appear in that order under the
+  search box with avatars; tap one → its feed in the TikTok tile; unstar → gone; reorder by drag (laptop); a second
+  synced profile gets the same dock with the setting on and not with it off; no periwinkle.
+- Not testable here: TikTok playback and real LIVE marks (TikTok is blocked on the test machine).
+
+## Steps (tick + commit + push each)
+- [ ] 1. src/tiktok-dock.js: the list (add, remove, move, merge) + tests; sync items behind the social setting.
+- [ ] 2. The dock row and ☆/★ in the TikTok menu (laptop + phone sheet), tap = feed, LIVE mark, drag to reorder.
+- [ ] 3. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
+
+## Gotchas found while building
