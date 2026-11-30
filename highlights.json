@@ -1,5 +1,5 @@
 {
- "updated": 1795995330438,
+ "updated": 1795996911850,
  "games": {
   "401873079": {
    "league": "NFL",
@@ -725,24 +725,6 @@
     }
    ]
   },
-  "401909318": {
-   "league": "NBA",
-   "title": "Hornets 105–107 Bulls",
-   "start": 1795651200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "7W5dg0c7C3A",
-     "title": "BULLS at HORNETS | EMIRATES NBA CUP 🏆 | FULL GAME HIGHLIGHTS | November 25, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "Z2U-1bo-j_E",
-     "title": "Game Highlights | Hornets vs Bulls | 11/25/2026",
-     "rank": 2.5
-    }
-   ]
-  },
   "401909319": {
    "league": "NBA",
    "title": "Knicks 121–102 Cavaliers",
@@ -1189,6 +1171,11 @@
    "sources": "feeds",
    "videos": [
     {
+     "id": "jdUuaAwqGsU",
+     "title": "LAKERS at GRIZZLIES | FULL GAME HIGHLIGHTS | November 29, 2026",
+     "rank": 3.5
+    },
+    {
      "id": "IKajfs8MEAk",
      "title": "Memphis Grizzlies Highlights vs Los Angeles Lakers",
      "rank": 1
@@ -1196,11 +1183,6 @@
     {
      "id": "-wVjawDtnAs",
      "title": "Kris Murray Highlights vs  Los Angeles Lakers",
-     "rank": 1
-    },
-    {
-     "id": "pGW6mgV4-kI",
-     "title": "Cedric Coward Highlights vs  Los Angeles Lakers",
      "rank": 1
     }
    ]
@@ -1210,14 +1192,31 @@
    "title": "Spurs 126–105 Celtics",
    "start": 1795986000000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "jVzL9SO-Q7Q",
+     "title": "CELTICS at SPURS | FULL GAME HIGHLIGHTS | November 29, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "ONcHNR137To",
+     "title": "The Boston Celtics fall to the San Antonio Spurs 126 - 105 | Extended Highlights",
+     "rank": 2
+    }
+   ]
   },
   "401910054": {
    "league": "NBA",
    "title": "Cavaliers 119–124 Heat",
    "start": 1795984200000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "7zlyFX_dCow",
+     "title": "HEAT at CAVALIERS | FULL GAME HIGHLIGHTS | November 29, 2026",
+     "rank": 3.5
+    }
+   ]
   }
  },
  "clubs": {
@@ -1753,24 +1752,6 @@
     "title": "Why Pochettino's Tactics Saved Us from Referee DISASTER! | Paddock Analysis",
     "published": 1795652404000,
     "source": "Stretford Paddock"
-   },
-   {
-    "id": "niK6ZqdZpx0",
-    "title": "Mauricio Pochettino Post-Sporting | Press Conference",
-    "published": 1795650914000,
-    "source": "Man Utd"
-   },
-   {
-    "id": "e2AKMm4hOtw",
-    "title": "\"That Sums Up Our Season!\" | Andy Tate REACTS! | Sporting CP 2-2 Manchester United",
-    "published": 1795650563000,
-    "source": "Stretford Paddock"
-   },
-   {
-    "id": "c7TixgYRmtY",
-    "title": "Manchester United Are CURSED.",
-    "published": 1795649950000,
-    "source": "Lyes"
    }
   ]
  }
