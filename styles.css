@@ -5318,3 +5318,22 @@ body.is-phone .reels-search-input { font-size: 16px; }
 }
 /* A live status from the last visit, until this visit's check answers (owner, Nov 30). */
 .live-badge.is-stale { opacity: .5; }
+
+/* Song radio (notes/plans/song-radio.md): Radio on the artist page, Up next rows, the player's Radio button. */
+.music-radio-start { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; min-height: 30px; padding: 0 12px; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--raised); color: var(--text); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.music-radio-start:hover { background: var(--hover); }
+.music-radio-start:disabled { opacity: .6; cursor: default; }
+.radio-section ul { display: grid; gap: 2px; }
+.radio-row { display: flex; align-items: center; gap: 6px; padding-right: 4px; border-radius: 10px; background: var(--surface); border: 1px solid rgba(255,255,255,.05); }
+.radio-row:hover { background: #1d1d21; }
+.music-menu .radio-row .radio-song { flex: 1 1 auto; min-width: 0; background: transparent; border: 0; }
+.radio-row .music-artist-art.is-cover { width: 40px; height: 40px; border-radius: 6px; flex: none; }
+.radio-row .music-artist-art img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.radio-add { flex: none; min-height: 28px; padding: 0 10px; border: 1px solid var(--border-strong); border-radius: 999px; background: transparent; color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.radio-add:hover { background: var(--hover); }
+.radio-add:disabled { opacity: .55; cursor: default; }
+.radio-remove { flex: none; opacity: .7; }
+.radio-remove:hover { opacity: 1; }
+.music-now-radio.is-on { color: #f5f5f7; background: rgba(245, 245, 247, .14); border-radius: 50%; }
+/* Inside the Music menu, "Open music" would open the menu you're in: its room goes to Radio. */
+.music-menu .music-now.is-menu .music-now-open { display: none; }

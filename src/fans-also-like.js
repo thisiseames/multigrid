@@ -8,7 +8,7 @@ export const READER_HEADERS = { 'X-Return-Format': 'text' };
 const LB_ALGORITHM = 'session_based_days_7500_session_300_contribution_5_threshold_10_limit_100_filter_True_skip_30';
 export const similarUrl = (mbid) => `${READER}https://labs.api.listenbrainz.org/similar-artists/json?artist_mbids=${encodeURIComponent(mbid)}&algorithm=${LB_ALGORITHM}`;
 export const deezerSearchUrl = (name) => `${READER}https://api.deezer.com/search/artist?q=${encodeURIComponent(String(name).trim())}&limit=5`;
-export const deezerTopUrl = (id) => `${READER}https://api.deezer.com/artist/${encodeURIComponent(id)}/top?limit=5`;
+export const deezerTopUrl = (id, limit = 5) => `${READER}https://api.deezer.com/artist/${encodeURIComponent(id)}/top?limit=${limit}`;
 
 const norm = (text) => String(text || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/&/g, ' and ').replace(/\$/g, 's').replace(/[^a-z0-9]+/g, ' ').trim();
 

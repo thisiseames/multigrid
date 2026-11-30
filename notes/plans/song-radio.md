@@ -1,4 +1,4 @@
-# Song radio — plan (waiting for the owner's go)
+# Song radio — DONE (Nov 30; live)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Owner's devices: MacBook (Chrome) + iPhone (Chrome).
@@ -41,9 +41,22 @@ mixed with songs from similar artists, played in the existing Music player.
 - Can't check here: the iPhone's real sound between songs. The owner checks that on the iPhone.
 
 ## Steps (tick + commit + push each)
-- [ ] 1. src/song-radio.js: the mix, refill, skips, heard-this-week + tests.
-- [ ] 2. Radio in the Music player: start from an artist or song, find videos ahead, Next/auto-next, refill.
-- [ ] 3. Up next in the Music menu (jump, remove), + Artist, Radio buttons (artist page, player, phone sheet).
-- [ ] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
+- [x] 1. src/song-radio.js: the mix, refill, skips, heard-this-week + tests.
+- [x] 2. Radio in the Music player: start from an artist or song, find videos ahead, Next/auto-next, refill.
+- [x] 3. Up next in the Music menu (jump, remove), + Artist, Radio buttons (artist page, player, phone sheet).
+- [x] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
+- Step 1: src/song-radio.js mixRadio (seed first; 1 own : 2 others round-robin; spread so no artist twice in a row;
+  heard to the back), refillRadio, radioNeedsMore (5 left), dropArtist, removeFromRadio, nextSeedArtist,
+  readHeard/markHeard (multigrid.radioheard.v1, 7 days), pickRadioVideo. Tests: tests/song-radio.test.mjs.
+- Steps 2–3 (app.js): startRadio plays the artist's own songs at once and mixes the 10 similar artists into the
+  unplayed part when they arrive (waiting for them first made the start 20–70 s). radioVideo = the artist's cached
+  official video (Music videos) or one HTML YouTube search read with readYouTubeSearch + pickRadioVideo (own channel
+  first — the text search picked a fan "lyrics" upload); no MusicBrainz fallback (12 s+). radioPlay looks up the
+  next two at the same time; a song slower than 3 s moves behind the next one if that's ready. musicState.radio:
+  musicStep → radioStep; the player's onEnded → radioEnded (beginMusic clears onEnded for everything else). From
+  the song playing: musicState switches to the radio in place (the song keeps playing). Quick skip never drops the
+  starting artist. Up next only on the Music menu's first page (Artists tab). The menu's own now-bar hides "Open
+  music" (it opened the menu you're in) to make room for the Radio button. Radio isn't restored after a reload
+  (restoreMusic needs a playlist). Deezer covers can't load on the test machine. Test: scratchpad radio.mjs.

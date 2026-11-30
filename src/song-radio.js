@@ -100,3 +100,26 @@ export function markHeard(song, { storage = globalThis.localStorage, now = Date.
   kept[songKey(song)] = now;
   try { storage?.setItem(HEARD_KEY, JSON.stringify(kept)); } catch { /* full: not remembered */ }
 }
+
+const words = (text) => String(text || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').split(' ').filter((word) => word.length > 1);
+const squash = (text) => words(text).join('');
+const NOT_THE_SONG = /\b(mix|live|cover|karaoke|instrumental|reaction|remix|sped up|slowed|8d|nightcore|tutorial|lesson|piano version|guitar|1 hour|10 hours|loop)\b/i;
+
+/**
+ * The song's video from a YouTube search ([{ id, title, channel }]): titles naming the whole song only (no covers,
+ * remixes, live or sped-up versions). The artist's own channel first ("KendrickLamarVEVO", "Drake - Topic", "Drake"),
+ * then a title saying "official", then the first fit.
+ */
+export function pickRadioVideo(results, song) {
+  const want = words(String(song?.title || '').replace(/\s*[([].*?[)\]]\s*/g, ' '));
+  const artist = squash(String(song?.artist || '').split(/,| & | feat\.? | ft\.? /i)[0]);
+  if (!want.length || !artist) return '';
+  const fits = (results || []).filter((video) => {
+    if (!video?.id || NOT_THE_SONG.test(video.title || '')) return false;
+    const have = new Set(words(video.title));
+    return want.every((word) => have.has(word));
+  });
+  const theirs = (video) => squash(video.channel).includes(artist);
+  const named = (video) => squash(video.title).includes(artist);
+  return (fits.find(theirs) || fits.find((video) => named(video) && /official/i.test(video.title)) || fits.find(named) || null)?.id || '';
+}

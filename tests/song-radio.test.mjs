@@ -64,3 +64,15 @@ test('heard list keeps 7 days', () => {
   assert.equal(readHeard({ storage, now: 6 * 86400000 }).size, 2);
   assert.deepEqual([...readHeard({ storage, now: 8 * 86400000 })], [songKey(s('B', '1'))]);
 });
+
+test('the artist\'s own channel first, never a cover or a fan upload over it', async () => {
+  const { pickRadioVideo } = await import('../src/song-radio.js');
+  const results = [
+    { id: 'fan', title: 'Kendrick lamar- Not Like Us official video lyrics', channel: 'Mayank S' },
+    { id: 'cov', title: 'Not Like Us (Cover) Kendrick Lamar', channel: 'Someone' },
+    { id: 'own', title: 'Kendrick Lamar - Not Like Us', channel: 'KendrickLamarVEVO' },
+  ];
+  assert.equal(pickRadioVideo(results, { title: 'Not Like Us', artist: 'Kendrick Lamar' }), 'own');
+  assert.equal(pickRadioVideo(results.slice(0, 2), { title: 'Not Like Us', artist: 'Kendrick Lamar' }), 'fan');
+  assert.equal(pickRadioVideo([{ id: 'x', title: 'Other Song', channel: 'KendrickLamarVEVO' }], { title: 'Not Like Us', artist: 'Kendrick Lamar' }), '');
+});

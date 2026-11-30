@@ -108,6 +108,7 @@ import { topicInput, topicOf } from './topic-feeds.js';
 import { FOLLOWING_INPUT, mergeSeen as mergeTikTokSeen, seenMap as tiktokSeenMap, setFollowingAccounts, writeSeen as writeTikTokSeen } from './tiktok-following.js';
 import { dockForSync as tiktokDockForSync, isDocked as isTikTokDocked, moveDock as moveTikTokDock, readDock as readTikTokDock, toggleDock as toggleTikTokDock, writeDock as writeTikTokDock } from './tiktok-dock.js';
 import { ageDays as videoAge, musicVideos, recentVideos, videoSearchUrl, videoSongTitle } from './music-videos.js';
+import { QUICK_SKIP, dropArtist, pickRadioVideo, songKey, markHeard, mixRadio, nextSeedArtist, radioNeedsMore, readHeard, refillRadio, removeFromRadio, roundRobin } from './song-radio.js';
 import { ROUNDS as ARTIST_ROUNDS, artistKey, artistPool, artistsForYou, emptyArtistTaste, leadArtist, mergeArtistTaste, neighbours as artistNeighbours, nextArtistPair } from './pick-artists.js';
 import { READER_HEADERS as FAL_HEADERS, deezerSearchUrl, deezerTopUrl, fansAlsoLike, fansText, forYou, parseSimilar, parseTop, pickDeezer, readJson as falJson, similarUrl } from './fans-also-like.js';
 import {
@@ -5295,6 +5296,265 @@ async function pickAddArtist(item, button) {
   }
 }
 
+/* Song radio (hand-off notes: notes/plans/song-radio.md): a queue that never ends — the artist's top songs mixed
+   with their similar artists' (ListenBrainz + Deezer, as Fans also like), each song's YouTube video found just
+   before it plays (songLink). A skip in the first 30 seconds takes that artist out; songs played to the end steer
+   what's added next; songs heard this week go to the back. */
+let radio = null; // { start, queue: [{ title, artist, cover, album, id? }], index, grown, liked, used: Set, pool, growing, token }
+const RADIO_SIMILAR = 10;
+const radioTop = (id) => falAsk(`top10:${id}`, deezerTopUrl(id, 10), (answer) => parseTop(answer));
+/** An artist's own top songs (Deezer), up to 10. */
+async function radioSongsOf(name) {
+  const artist = await falDeezer(name).catch(() => null);
+  if (!artist?.id) return [];
+  const top = (await radioTop(artist.id).catch(() => null)) || [];
+  const key = artistKey(name);
+  const own = top.filter((song) => artistKey(song.artist) === key);
+  return (own.length ? own : top).map((song) => ({ title: song.title, artist: song.artist || name, cover: song.cover, album: song.album }));
+}
+/** Similar artists' names, best first (none when MusicBrainz or ListenBrainz don't know them). */
+async function radioSimilar(name) {
+  const mbid = await falMbid(name).catch(() => '');
+  return ((await falSimilar(mbid).catch(() => null)) || []).map((entry) => entry.name);
+}
+/** The next `count` similar artists not used yet, with their songs. */
+async function radioOthers(names, count) {
+  const picked = [];
+  for (const name of names) {
+    if (picked.length >= count) break;
+    const key = artistKey(name);
+    if (!key || radio.used.has(key)) continue;
+    radio.used.add(key);
+    picked.push(name);
+  }
+  return Promise.all(picked.map(async (name) => ({ artist: name, songs: await radioSongsOf(name) })));
+}
+
+/** Radio from an artist (Music menu) or from the song playing (`seed`). It starts on the artist's own songs as soon
+ * as they're known; the similar artists' songs are mixed into what hasn't played yet when they arrive. */
+async function startRadio(artist, { seed = null, button = null } = {}) {
+  // Your library's names are in capitals ("DRAKE"): the radio says "Drake".
+  const name = capsToTitle(String(artist || '').trim());
+  if (seed) seed.artist = capsToTitle(seed.artist);
+  if (!name) return;
+  const token = {};
+  radio = { start: name, queue: [], index: 0, grown: [name], liked: [], used: new Set([artistKey(name)]), pool: [], growing: true, token, loading: true };
+  if (button) { button.disabled = true; button.dataset.label = button.textContent; button.textContent = 'Starting radio…'; }
+  toast(`Starting ${name} radio…`);
+  const similarAsk = radioSimilar(name);
+  try {
+    const own = await radioSongsOf(name);
+    if (radio?.token !== token) return;
+    const queue = mixRadio({ seed, own, heard: readHeard() });
+    if (!queue.length || (!seed && !own.length)) { toast(`Couldn't make a ${name} radio right now.`); radio = null; return; }
+    radio.queue = queue;
+    radio.loading = false;
+    // The Music menu shows Up next on its first page.
+    musicMenuView = { mode: 'root' };
+    musicRootTab = 'artists';
+    if (seed && musicState) {
+      // From the song playing: it keeps playing; the radio follows it.
+      seed.id = musicCurrentTrack()?.id || '';
+      radio.index = 0;
+      musicState.list = '';
+      musicState.radio = true;
+      musicState.albumInput = `radio:${name}`;
+      musicState.albumName = `Radio · ${name}`;
+      musicState.tracks = radioTracks();
+      musicState.index = 0;
+      if (musicPlayer) musicPlayer.onEnded = radioEnded;
+      radio.startedAt = Date.now();
+      markHeard(seed);
+      saveMusic();
+      paintMusic();
+      paintRadio();
+    } else await radioPlay(0);
+    if (radio?.token !== token) return;
+    // The similar artists, mixed into the songs still to come.
+    const similar = await similarAsk;
+    if (radio?.token !== token) return;
+    radio.pool = similar;
+    const others = await radioOthers(similar, RADIO_SIMILAR);
+    if (radio?.token !== token) return;
+    const played = radio.queue.slice(0, radio.index + 1);
+    const later = radio.queue.slice(radio.index + 1);
+    const mixed = mixRadio({ own: later, others, heard: readHeard() }).filter((song) => !played.some((done) => songKey(done) === songKey(song)));
+    radio.queue = refillRadio(played, mixed);
+    if (musicState?.radio) musicState.tracks = radioTracks();
+    paintRadio();
+  } finally {
+    if (button) { button.disabled = false; button.textContent = button.dataset.label || 'Radio'; }
+    if (radio?.token === token) { radio.loading = false; radio.growing = false; radioAhead(); }
+  }
+}
+
+/** A radio song's YouTube video: one of your artist's known official videos with that title, else a YouTube search
+ * (no slower fallbacks: a song with no video is skipped). Kept for the visit. */
+const radioVideos = new Map();
+function radioVideo(song) {
+  const key = songKey(song);
+  if (!radioVideos.has(key)) {
+    radioVideos.set(key, (async () => {
+      const want = artistKey(song.title.replace(/\s*[([].*?[)\]]\s*/g, ' '));
+      for (const group of musicLibrary()) {
+        if (artistKey(group.channel.name) !== artistKey(song.artist)) continue;
+        const videos = mvCached(group) || mvStore()[onScreenKey(group.channel.name)]?.videos || [];
+        const hit = videos.find((video) => artistKey(videoSongTitle(video.title, group.channel.name).replace(/\s*[([].*?[)\]]\s*/g, ' ')) === want);
+        if (hit?.id) return hit.id;
+      }
+      const page = await fetch(youtubeSearchUrl(song), { headers: { 'X-Return-Format': 'html', Accept: 'text/html' } }).then((answer) => (answer.ok ? answer.text() : '')).catch(() => '');
+      return pickRadioVideo(readYouTubeSearch(page) || [], song);
+    })().catch(() => ''));
+  }
+  return radioVideos.get(key);
+}
+
+const radioTracks = () => radio.queue.map((song) => ({
+  id: song.id || '',
+  url: song.id ? `https://www.youtube.com/watch?v=${song.id}` : '',
+  title: song.title,
+  artist: song.artist,
+  cover: song.cover || (song.id ? `https://i.ytimg.com/vi/${song.id}/hqdefault.jpg` : ''),
+}));
+
+/** Plays queue song `index` (finding its video; a song with none is skipped, up to 5 in a row). */
+async function radioPlay(index, { tries = 0 } = {}) {
+  if (!radio) return;
+  const token = radio.token;
+  const song = radio.queue[index];
+  if (!song) return;
+  // The next two are looked up at the same time, so a song with no video doesn't hold the radio up.
+  for (const later of radio.queue.slice(index + 1, index + 3)) radioVideo(later).then((id) => { if (id) later.id = id; });
+  if (!song.id) {
+    // A song whose search is slow (over 3 seconds) waits its turn behind the next one, if that one is ready.
+    const slow = await Promise.race([radioVideo(song), new Promise((done) => setTimeout(() => done(null), 3000))]);
+    if (radio?.token !== token) return;
+    const next = radio.queue[index + 1];
+    if (slow === null && next?.id && tries < 5) {
+      radio.queue.splice(index, 1);
+      radio.queue.splice(index + 1, 0, song);
+      await radioPlay(index, { tries: tries + 1 });
+      return;
+    }
+    song.id = slow === null ? await radioVideo(song) : slow;
+  }
+  if (radio?.token !== token) return;
+  if (!song.id) {
+    radio.queue.splice(index, 1);
+    if (tries < 5 && radio.queue[index]) await radioPlay(index, { tries: tries + 1 });
+    else toast("Couldn't find the next song to play.");
+    return;
+  }
+  radio.index = index;
+  radio.startedAt = Date.now();
+  const tracks = radioTracks();
+  beginMusic({ channel: { name: song.artist, input: '' }, albums: [] }, { input: `radio:${radio.start}`, name: `Radio · ${radio.start}`, poster: tracks[index].cover, radio: true }, tracks, index, 0);
+  if (musicPlayer) musicPlayer.onEnded = radioEnded;
+  markHeard(song);
+  radioAhead();
+  paintRadio();
+}
+
+/** The next two songs' videos found ahead; more songs added when 5 are left. */
+function radioAhead() {
+  if (!radio) return;
+  for (const song of radio.queue.slice(radio.index + 1, radio.index + 3)) {
+    if (!song.id) radioVideo(song).then((id) => { if (id) song.id = id; });
+  }
+  if (radioNeedsMore(radio.queue, radio.index)) growRadio();
+}
+
+async function growRadio() {
+  if (!radio || radio.growing) return;
+  const token = radio.token;
+  radio.growing = true;
+  try {
+    let names = [];
+    // Artists of songs played to the end lead; then the rest of the starting artist's similar artists.
+    for (let tries = 0; tries < 3 && !names.length; tries += 1) {
+      const from = nextSeedArtist(radio.liked, radio.grown, '');
+      if (from) {
+        radio.grown.push(from);
+        names = (await radioSimilar(from)).filter((name) => !radio.used.has(artistKey(name)));
+      } else names = radio.pool.filter((name) => !radio.used.has(artistKey(name)));
+      if (radio?.token !== token) return;
+      if (!from) break;
+    }
+    const others = await radioOthers(names, 5);
+    if (radio?.token !== token || !others.length) return;
+    radio.queue = refillRadio(radio.queue, roundRobin(others), { heard: readHeard() });
+    if (musicState?.radio) musicState.tracks = radioTracks();
+    paintRadio();
+  } finally {
+    if (radio?.token === token) radio.growing = false;
+  }
+}
+
+function radioEnded() {
+  if (!radio || !musicState?.radio) return;
+  const song = radio.queue[radio.index];
+  if (song && !radio.liked.includes(song.artist)) radio.liked.push(song.artist);
+  radioPlay(radio.index + 1);
+}
+
+/** Next / previous in a radio; Next in the first 30 seconds takes that artist out. */
+function radioStep(delta) {
+  if (!radio) return;
+  if (delta > 0) {
+    const song = radio.queue[radio.index];
+    const at = Number(musicPlayer?.info?.()?.at);
+    const quick = Number.isFinite(at) ? at < QUICK_SKIP : Date.now() - (radio.startedAt || 0) < QUICK_SKIP * 1000;
+    if (song && quick && artistKey(song.artist) !== artistKey(radio.start)) radio.queue = dropArtist(radio.queue, radio.index, song.artist);
+    radioPlay(radio.index + 1);
+  } else if (radio.index > 0) radioPlay(radio.index - 1);
+}
+
+/** Up next: the radio's next 10 songs; tap to jump, × to remove, + Artist for ones you don't have. */
+function radioSection() {
+  if (!radio || !musicState?.radio) return null;
+  const mine = new Set(falMine().map(artistKey));
+  const next = radio.queue.slice(radio.index + 1, radio.index + 11);
+  const rows = next.map((song, offset) => {
+    const at = radio.index + 1 + offset;
+    const art = el('span', { class: 'music-artist-art is-cover' }, icon('music', 16));
+    if (song.cover) {
+      const img = el('img', { src: song.cover, alt: '', referrerPolicy: 'no-referrer' });
+      img.addEventListener('error', () => art.replaceChildren(icon('music', 16)), { once: true });
+      art.replaceChildren(img);
+    }
+    const play = el('button', { type: 'button', class: 'music-artist-pick radio-song', title: `Play ${song.title}`, on: { click: () => radioPlay(at) } },
+      art, el('span', { class: 'music-artist-text' }, el('b', { textContent: song.title }), el('small', { textContent: song.artist })));
+    const add = mine.has(artistKey(song.artist)) ? null : el('button', {
+      type: 'button', class: 'radio-add', textContent: '+ Artist', title: `Add ${song.artist} to your Music`,
+      on: { click(event) { pickAddArtist({ name: song.artist, key: artistKey(song.artist) }, event.currentTarget); } },
+    });
+    const remove = iconButton('close', `Remove ${song.title}`, () => {
+      radio.queue = removeFromRadio(radio.queue, radio.index, at);
+      musicState.tracks = radioTracks();
+      radioAhead();
+      buildMusicMenu();
+    });
+    remove.classList.add('radio-remove');
+    return el('li', { class: 'radio-row' }, play, add, remove);
+  });
+  return el('section', { class: 'music-artist-section radio-section' },
+    el('h3', { textContent: `Radio · ${radio.start}` }),
+    rows.length ? el('ul', {}, ...rows) : el('p', { class: 'music-empty', textContent: 'Finding more songs…' }));
+}
+
+/** Redraws the parts of the Music menu that show the radio. */
+function paintRadio() {
+  if ($('music-menu') && !$('music-menu').hidden) buildMusicMenu();
+}
+
+/** Radio from the song playing (the player's Radio button). */
+function radioFromSong() {
+  const song = lyricsSong();
+  if (!song) { toast('Play a song first.'); return; }
+  if (musicState?.radio && radio) { toast(`${radio.start} radio is already playing.`); return; }
+  startRadio(leadArtist(song.artist), { seed: { title: song.title, artist: leadArtist(song.artist) } });
+}
+
 function drawPickArtists() {
   const box = document.getElementById('pick-artists-box');
   const session = artistSession;
@@ -9094,7 +9354,7 @@ const storeOnStage = (key, patch) => {
 const musicLibrary = () => musicArtistGroups(listFavorites().filter((item) => item.group.toLocaleLowerCase() === 'music'));
 const musicListOf = (album) => parseSource(album?.input || '').youtube?.list || '';
 const musicCurrentTrack = () => musicState?.tracks?.[musicState.index] || null;
-const musicAlbumFromState = () => (musicState ? { input: musicState.albumInput, name: musicState.albumName, poster: musicState.cover, videos: Boolean(musicState.videos) } : null);
+const musicAlbumFromState = () => (musicState ? { input: musicState.albumInput, name: musicState.albumName, poster: musicState.cover, videos: Boolean(musicState.videos), radio: Boolean(musicState.radio) } : null);
 const musicGroupFromState = () => (musicState ? { channel: { name: musicState.artist, input: '' }, albums: [] } : null);
 const musicClock = (value) => {
   const seconds = Math.max(0, Math.round(Number(value) || 0));
@@ -9162,6 +9422,7 @@ function musicToggle() {
 
 function musicStep(delta) {
   if (!musicState) return;
+  if (musicState.radio && radio) { radioStep(delta); return; }
   const button = musicState.list ? musicPlayer?.stripButtons?.[delta < 0 ? 0 : 2] : null;
   if (button && !button.hidden) { button.click(); return; }
   if (musicState.tracks.length) {
@@ -9218,6 +9479,7 @@ function closeMusic() {
   musicPlayer?.destroy();
   musicPlayer = null;
   musicState = null;
+  radio = null;
   musicPaused = true;
   musicPendingSeek = 0;
   writeMusicStore(null);
@@ -9318,9 +9580,11 @@ function beginMusic(group, album, tracks, index, at = 0) {
   if (audioDock) closeAudioDock({ restoreDocks: false });
   const list = musicListOf(album);
   const queue = Array.isArray(tracks) ? tracks : [];
-  // A single (New from your artists) plays as one video, with no playlist.
-  if (!list && !queue[0]?.id) { toast('This album has no YouTube playlist.'); return; }
   const chosen = Number.isInteger(index) ? Math.min(Math.max(0, index), Math.max(0, queue.length - 1)) : 0;
+  // A single (New from your artists) plays as one video, with no playlist.
+  if (!list && !queue[chosen]?.id) { toast('This album has no YouTube playlist.'); return; }
+  // Anything else chosen ends a Song radio.
+  if (!album.radio) radio = null;
   const track = queue[chosen] || null;
   const url = track
     ? (list ? `https://www.youtube.com/watch?v=${track.id}&list=${list}&index=${chosen + 1}` : `https://www.youtube.com/watch?v=${track.id}`)
@@ -9350,6 +9614,8 @@ function beginMusic(group, album, tracks, index, at = 0) {
     cover: track?.cover || album.poster || '',
     // Music videos (notes/plans/music-videos.md): the dock offers Watch big.
     videos: Boolean(album.videos),
+    // Song radio (notes/plans/song-radio.md): Next/Previous and the end of a song follow the radio.
+    radio: Boolean(album.radio),
   };
   // The dock shows Play until YouTube says the song is playing: the iPhone can refuse to start it,
   // and a Pause button over a silent player made the first tap do nothing (plan notes/plans/phone-music.md).
@@ -9375,6 +9641,7 @@ function beginMusic(group, album, tracks, index, at = 0) {
     musicPlayer.setVolume(volume);
     musicPlayer.setMuted(muted);
   }
+  if (musicPlayer) musicPlayer.onEnded = null;
   if (!queue.length) {
     musicTracks.set(list, { loading: true });
     hydrateMusicTracks(list, musicPlayer);
@@ -9871,7 +10138,10 @@ function musicControls({ compact = false } = {}) {
   const lyrics = iconButton('lyrics', 'Lyrics and credits', toggleLyrics);
   lyrics.classList.add('music-now-lyrics');
   lyrics.hidden = !lyr.key;
-  return el('span', { class: 'music-now-controls' }, prev, play, next, volumeWrap, lyrics, open, close);
+  // Song radio: a never-ending queue from the song playing (notes/plans/song-radio.md).
+  const radioButton = iconButton('radio', 'Radio from this song', radioFromSong);
+  radioButton.classList.add('music-now-radio');
+  return el('span', { class: 'music-now-controls' }, prev, play, next, volumeWrap, lyrics, radioButton, open, close);
 }
 
 /* Lyrics (hand-off notes: notes/plans/lyrics.md). The words for the song playing, from LRCLIB:
@@ -10444,6 +10714,10 @@ function paintMusic() {
   }
   for (const node of document.querySelectorAll('.music-now-prev, .music-now-next')) node.disabled = !state;
   for (const node of document.querySelectorAll('.music-now-big')) node.hidden = !state?.videos;
+  for (const node of document.querySelectorAll('.music-now-radio')) {
+    node.disabled = !state;
+    node.classList.toggle('is-on', Boolean(state?.radio));
+  }
   for (const node of document.querySelectorAll('.music-now-mute')) {
     node.replaceChildren(icon(state?.muted ? 'muted' : 'sound'));
     node.title = 'Volume';
@@ -10581,7 +10855,7 @@ function buildMusicMenu() {
     body = !groups.length ? null
       : musicRootTab === 'new' ? el('div', {}, tabs, newVideosStrip(), newReleasesShelf())
       : musicRootTab === 'foryou' ? el('div', {}, tabs, forYouShelf())
-      : el('div', {}, tabs, el('section', { class: 'music-artist-section' },
+      : el('div', {}, tabs, radioSection(), el('section', { class: 'music-artist-section' },
         null,
         el('ul', {}, ...groups.map((entry) => el('li', {},
           el('button', {
@@ -10596,7 +10870,8 @@ function buildMusicMenu() {
     body = el('div', {},
       el('div', { class: 'music-artist-hero' },
         favoriteArt(group.channel, parseSource(group.channel.input), true),
-        el('div', {}, el('span', { textContent: 'Artist' }), el('b', { textContent: group.channel.name }), el('small', { textContent: musicCountText(group) }))),
+        el('div', {}, el('span', { textContent: 'Artist' }), el('b', { textContent: group.channel.name }), el('small', { textContent: musicCountText(group) }),
+          el('button', { type: 'button', class: 'music-radio-start', on: { click(event) { startRadio(group.channel.name, { button: event.currentTarget }); } } }, icon('radio', 14), el('span', { textContent: 'Radio' })))),
       !group.albums.length ? null : el('section', { class: 'music-artist-section' },
         el('h3', { textContent: 'Albums' }),
         el('ul', {}, ...group.albums.map((item) => el('li', {},

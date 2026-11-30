@@ -44,6 +44,7 @@ const ICON_PATHS = {
   lyrics: '<path d="M2 4h9M2 7.2h9M2 10.4h5.5"/><path d="M13.4 13.2V8.4l1.6-.5"/><circle cx="12.4" cy="13.2" r="1.1"/>',
   music: '<path d="M6 12V3.5l7-1.5v8.5"/><circle cx="4.3" cy="12" r="1.7"/><circle cx="11.3" cy="10.5" r="1.7"/>',
   headphones: '<path d="M3 9V7.2a5 5 0 0 1 10 0V9"/><rect x="1.5" y="8.5" width="3.4" height="5" rx="1.5"/><rect x="11.1" y="8.5" width="3.4" height="5" rx="1.5"/>',
+  radio: '<rect x="1.5" y="5.5" width="13" height="8.5" rx="1.6"/><path d="M4 5.5 11.5 2"/><circle cx="10.6" cy="9.75" r="2"/><path d="M3.8 8.3h3M3.8 10.6h3"/>',
   person: '<circle cx="8" cy="5.2" r="2.6"/><path d="M3.4 13.2a4.6 4.6 0 0 1 9.2 0"/>',
   eye: '<path d="M1.7 8S4.1 4.2 8 4.2 14.3 8 14.3 8 11.9 11.8 8 11.8 1.7 8 1.7 8z"/><circle cx="8" cy="8" r="1.7"/>',
   heart: '<path d="M8 13.2S2.4 9.9 2.4 6.1A2.9 2.9 0 0 1 8 4.9a2.9 2.9 0 0 1 5.6 1.2c0 3.8-5.6 7.1-5.6 7.1z"/>',
