@@ -16554,7 +16554,8 @@ function chartNote(chart) {
 
 /** Billboard's charts, one tab each. The Top 10 lives on the home screen now. */
 function chartsView(data) {
-  const charts = (Array.isArray(data?.charts) ? data.charts : []).filter((chart) => typeof chart.name === 'string' && Array.isArray(chart.entries) && chart.entries.length);
+  // The Canadian Hot 100 is for the Music menu's chart stations only (notes/plans/chart-stations.md).
+  const charts = (Array.isArray(data?.charts) ? data.charts : []).filter((chart) => typeof chart.name === 'string' && Array.isArray(chart.entries) && chart.entries.length && chart.id !== 'canadian-hot-100');
   if (!charts.length) return null;
   let at = chartTab < charts.length ? chartTab : 0;
   const list = el('div', { class: 'chart-cards' });
