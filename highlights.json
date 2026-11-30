@@ -1,5 +1,5 @@
 {
- "updated": 1795998502015,
+ "updated": 1796000095563,
  "games": {
   "401873079": {
    "league": "NFL",
@@ -204,12 +204,25 @@
     }
    ]
   },
+  "401873091": {
+   "league": "NFL",
+   "title": "49ers 20–17 Seahawks",
+   "start": 1795987500000,
+   "sources": "feeds",
+   "videos": []
+  },
   "401873092": {
    "league": "NFL",
    "title": "Cardinals 17–27 Commanders",
    "start": 1795987500000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "ARgv6d60ExE",
+     "title": "Washington Commanders vs Arizona Cardinals Game Highlights | 2026 NFL Season Week 12",
+     "rank": 3.5
+    }
+   ]
   },
   "401873093": {
    "league": "NFL",
@@ -221,6 +234,11 @@
      "id": "4y8FKixkDjA",
      "title": "New England Patriots vs Los Angeles Chargers Game Highlights | 2026 NFL Season Week 12",
      "rank": 3.5
+    },
+    {
+     "id": "gSWdSNw_3UE",
+     "title": "New England Patriots vs. Los Angeles Chargers Game Highlights | 2026 NFL Season",
+     "rank": 2
     }
    ]
   },
@@ -745,32 +763,6 @@
     }
    ]
   },
-  "401909319": {
-   "league": "NBA",
-   "title": "Knicks 121–102 Cavaliers",
-   "start": 1795653000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "ijXNLi63Xxw",
-     "title": "CAVALIERS at KNICKS | EMIRATES NBA CUP 🏆 | FULL GAME HIGHLIGHTS | November 25, 2026",
-     "rank": 3.5
-    }
-   ]
-  },
-  "401909320": {
-   "league": "NBA",
-   "title": "Thunder 106–113 Timberwolves",
-   "start": 1795653000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "vWLULGo65pw",
-     "title": "TIMBERWOLVES at THUNDER | EMIRATES NBA CUP 🏆 | FULL GAME HIGHLIGHTS | November 25, 2026",
-     "rank": 3.5
-    }
-   ]
-  },
   "401909321": {
    "league": "NBA",
    "title": "Grizzlies 115–97 Clippers",
@@ -1235,7 +1227,13 @@
    "title": "Jazz 112–105 Suns",
    "start": 1795989600000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "kmcktbfXiCc",
+     "title": "SUNS at JAZZ | FULL GAME HIGHLIGHTS | November 29, 2026",
+     "rank": 3.5
+    }
+   ]
   },
   "401910054": {
    "league": "NBA",
@@ -1422,10 +1420,17 @@
   "nfl:34": "",
   "nfl:11": "UCyYn26HPC4HIedifGnNbjBw",
   "nfl:1": "UCzjCfV3LHyarKbdb-2ScGZg",
-  "nfl:17": "UCMm_V8YjmnZRhToXIqDYDuw"
+  "nfl:17": "UCMm_V8YjmnZRhToXIqDYDuw",
+  "nfl:26": ""
  },
  "club": {
   "360": [
+   {
+    "id": "sTKnrmBeG7c",
+    "title": "Arsenal v. Man City controversy galore; Man United’s a-Poch-calypse | The 2 Robbies Podcast (FULL)",
+    "published": 1795998737000,
+    "source": "NBC Sports"
+   },
    {
     "id": "5KMFX5k5fLE",
     "title": "Stop Calling La Liga a Farmers' League! Barcelona Are Just THAT Good!",
