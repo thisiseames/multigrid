@@ -21,9 +21,8 @@ top songs mixed with similar artists, played with the Song radio engine.
 1. **How they're grouped:** two of your artists are in the same mix when ListenBrainz lists one as similar to the
    other, or they share several similar artists. Groups of 2+ artists become mixes, biggest first; up to 6. An
    artist alike to no one joins the closest group. With fewer than 4 artists in Music, one mix of everything.
-2. **Name:** "Mix 1 · Drake, Kendrick Lamar, J. Cole" style — **"Drake Mix"** named after the group's most-played
-   artist (plays from the Music player history on this device; ties: the first in Music), with the other artists
-   listed under it.
+2. **Name:** **"Drake Mix"**, named after the group's most-played artist (from what the Music player played on this
+   device; ties: the first in Music), with the other artists listed under it ("Kendrick Lamar, J. Cole, Future").
 3. **What's in one:** ~50 songs: 60% your group's artists' top songs, 40% their similar artists you don't have; no
    artist twice in a row; songs heard in the last 7 days to the back. Plays like a station: after 50, carries on as
    radio. Quick skips as Song radio.
