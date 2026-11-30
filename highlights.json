@@ -1,5 +1,5 @@
 {
- "updated": 1796060768435,
+ "updated": 1796062360986,
  "games": {
   "401873080": {
    "league": "NFL",
@@ -16,24 +16,6 @@
      "id": "TyVh8GoGpVU",
      "title": "Philadelphia Eagles VS Dallas Cowboys | WEEK 12 Highlights",
      "rank": 1.5
-    }
-   ]
-  },
-  "401873081": {
-   "league": "NFL",
-   "title": "Lions 35–39 Bears",
-   "start": 1795716000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "6mDrkExeNSY",
-     "title": "Chicago Bears vs. Detroit Lions Game Highlights | 2026 NFL Season Week 12",
-     "rank": 3.5
-    },
-    {
-     "id": "wzcOumJMY2g",
-     "title": "Chicago Bears Highlights vs. Detroit Lions | 2026 Regular Season Week 12",
-     "rank": 0.5
     }
    ]
   },
@@ -1807,12 +1789,6 @@
     "title": "Mauricio Pochettino Is BUILT For The Champions League! | Uncensored",
     "published": 1795719600000,
     "source": "Stretford Paddock"
-   },
-   {
-    "id": "C02Vp7ZJb4w",
-    "title": "Sporting 2-2 Man Utd | Highlights | UEFA Champions League",
-    "published": 1795716002000,
-    "source": "Man Utd"
    }
   ]
  }
