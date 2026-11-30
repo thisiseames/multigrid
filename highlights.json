@@ -1,24 +1,6 @@
 {
- "updated": 1796000095563,
+ "updated": 1796001686558,
  "games": {
-  "401873079": {
-   "league": "NFL",
-   "title": "Rams 26–13 Packers",
-   "start": 1795654800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "__40m4hxmdA",
-     "title": "Green Bay Packers vs Los Angeles Rams Game Highlights | 2026 NFL Season Week 12",
-     "rank": 3.5
-    },
-    {
-     "id": "bdh8ZF97jJg",
-     "title": "Nate Landman, Kyren Williams & Kamren Kinchens Recap Fifth Straight Win After Beating the Packers",
-     "rank": 2
-    }
-   ]
-  },
   "401873080": {
    "league": "NFL",
    "title": "Cowboys 38–39 Eagles",
@@ -209,7 +191,13 @@
    "title": "49ers 20–17 Seahawks",
    "start": 1795987500000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "aVuLEYcBGtQ",
+     "title": "Seattle Seahawks vs. San Francisco 49ers Game Highlights | NFL 2026 Season Week 12",
+     "rank": 3.5
+    }
+   ]
   },
   "401873092": {
    "league": "NFL",
@@ -234,6 +222,11 @@
      "id": "4y8FKixkDjA",
      "title": "New England Patriots vs Los Angeles Chargers Game Highlights | 2026 NFL Season Week 12",
      "rank": 3.5
+    },
+    {
+     "id": "hlRRDoz0QA8",
+     "title": "Chargers vs. Patriots Full Game Highlights | 2026 Week 12",
+     "rank": 2.5
     },
     {
      "id": "gSWdSNw_3UE",
@@ -760,52 +753,6 @@
      "id": "H7124DPsEsI",
      "title": "What A Comeback! | BORUSSIA DORTMUND - BAYER 04 LEVERKUSEN | Highlights | Matchday 11 – Bundesliga",
      "rank": 3
-    }
-   ]
-  },
-  "401909321": {
-   "league": "NBA",
-   "title": "Grizzlies 115–97 Clippers",
-   "start": 1795654800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "gN2-ZSIz7ck",
-     "title": "CLIPPERS at GRIZZLIES | EMIRATES NBA CUP 🏆 | FULL GAME HIGHLIGHTS | November 25, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "jSJSKu6OZZ8",
-     "title": "Jaylen Wells Highlights vs. LA Clippers",
-     "rank": 1
-    },
-    {
-     "id": "MX14M4zVmoA",
-     "title": "Memphis Grizzlies Highlights vs LA Clippers",
-     "rank": 1
-    }
-   ]
-  },
-  "401909322": {
-   "league": "NBA",
-   "title": "Bucks 97–104 Nets",
-   "start": 1795654800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "kz3nvPo8EjQ",
-     "title": "NETS at BUCKS | EMIRATES NBA CUP 🏆 | FULL GAME HIGHLIGHTS | November 25, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "XIqGfDos7xc",
-     "title": "Highlights: Bucks 97 - Nets 104 | 11.25.26",
-     "rank": 2
-    },
-    {
-     "id": "2CKKzHDJt6k",
-     "title": "HIGHLIGHTS: Julius Randle & Noah Clowney Lead Nets to 104-97 Road Win in Milwaukee",
-     "rank": 2
     }
    ]
   },
