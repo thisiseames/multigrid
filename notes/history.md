@@ -624,3 +624,5 @@ Outside dependencies that can break without notice: r.jina.ai (free, unkeyed ~20
 - Nov 30: YouTube captions off by default (owner go): YouTube turns CC on for a video that starts muted (every tile does, for autoplay); youtubePlayer now calls unloadModule("captions"/"cc") once per video when it is ready/starts; the CC button still works and stays as you set it.
 
 - Nov 30: Live checks no longer put starred TikTok accounts first (owner: starred accounts and Live-folder accounts are different things — never mix them).
+
+- Nov 30: Live checks (owner: TikTok checker slow; refresh turns LIVE into Checking): the 20-account cap is gone (accounts past it were never checked) — every Live/Twitch/Kick account is checked, 6 at a time; TikTok/Twitch/Kick every 30 s; opening the Live menu checks at once if the last round is over 30 s old; every account keeps its last answer until its own fresh check replaces it (the save used to drop the not-yet-rechecked ones, so a second refresh showed Checking). Stand-in test, 30 TikTok lives: before 10 never checked and 10 back to Checking on every refresh; now all 30 in ~9 s and none on Checking after refreshes.

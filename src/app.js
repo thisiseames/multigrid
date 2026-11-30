@@ -7216,8 +7216,9 @@ function afterLiveStatuses() {
   syncLiveButton();
   try {
     const keep = {};
+    // Every account's last answer is kept until its own fresh check replaces it, so a refresh never turns a LIVE back
+    // into "Checking…" (a kept one keeps its original time).
     for (const [key, status] of liveStatus) {
-      if (status?.stale) continue;
       keep[key] = { live: Boolean(status?.live), title: status?.title || '', viewers: status?.viewers || 0, name: status?.name || '', username: status?.username || '', avatar: status?.avatar || status?.logo || '', at: status?.at || Date.now() };
     }
     if (Object.keys(keep).length) localStorage.setItem(LIVE_STATUS_KEY, JSON.stringify(keep));
@@ -7244,6 +7245,7 @@ function afterLiveStatuses() {
 }
 
 /** Twitch, Kick and TikTok: the quick checks. YouTube is slower, so it runs on its own. */
+let lastLiveCheck = 0;
 async function refreshLiveStatuses() {
   if (livePollBusy || document.hidden) return;
   const accounts = savedLiveAccounts();
@@ -7265,8 +7267,10 @@ async function refreshLiveStatuses() {
     // YouTube is checked at the same time, not after (it reads two at a time through the reader).
     refreshYouTubeStatuses(accounts.filter((account) => account.platform === 'youtube'));
     // Only the Live folder decides what's checked: starred TikTok accounts are a different thing (owner, Nov 30).
-    const quick = accounts.filter((account) => account.platform !== 'youtube').slice(0, 20);
-    await Promise.all(quick.map(async (account) => {
+    // Every account, six at a time (there used to be a cap of 20 — accounts past it were never checked).
+    const quick = accounts.filter((account) => account.platform !== 'youtube');
+    let nextAccount = 0;
+    const checkOne = async (account) => {
       let reply = null;
       if (account.platform === 'tiktok') {
         if (!sound) return;
@@ -7278,7 +7282,10 @@ async function refreshLiveStatuses() {
         reply = await kickStatus(account.username);
       }
       if (reply && !reply.error) { liveStatus.set(account.key, { ...reply, at: Date.now() }); afterLiveStatusesSoon(); }
-    }));
+    };
+    const worker = async () => { while (nextAccount < quick.length) await checkOne(quick[nextAccount++]).catch(() => {}); };
+    await Promise.all(Array.from({ length: 6 }, worker));
+    lastLiveCheck = Date.now();
   } finally {
     livePollBusy = false;
   }
@@ -19290,13 +19297,16 @@ function buildLiveMenu() {
 $('live-button').addEventListener('click', () => {
   liveRoomAddMode = false;
   togglePopover($('live-button'), $('live-menu'), buildLiveMenu);
+  // Opening the Live menu checks straight away if the last round is more than 30 seconds old.
+  if (!$('live-menu').hidden && Date.now() - lastLiveCheck > 30000) refreshLiveStatuses();
 });
 new ResizeObserver(() => { if (liveWs) sizeLivePanel(); }).observe($('live-room-stage'));
 window.addEventListener('resize', () => { if (liveWs) sizeLivePanel(); });
 $('tiktok-button').addEventListener('click', () => togglePopover($('tiktok-button'), $('tiktok-menu'), buildTikTokMenu));
 $('music-button').addEventListener('click', () => { togglePopover($('music-button'), $('music-menu'), buildMusicMenu); warmMusicPlayer(); });
 setTimeout(() => refreshLiveStatuses(), 2000);
-setInterval(() => { if (!document.hidden) refreshLiveStatuses(); }, 60000);
+// TikTok, Twitch and Kick every 30 seconds (YouTube keeps its own five-minute answers).
+setInterval(() => { if (!document.hidden) refreshLiveStatuses(); }, 30000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshLiveStatuses(); });
 
 $('reels-button').addEventListener('click', () => togglePopover($('reels-button'), $('reels-menu'), buildReelsMenu));
