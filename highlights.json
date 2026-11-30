@@ -1,24 +1,6 @@
 {
- "updated": 1796071936602,
+ "updated": 1796078300572,
  "games": {
-  "401873080": {
-   "league": "NFL",
-   "title": "Cowboys 38–39 Eagles",
-   "start": 1795728600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "jXmdND-z0_8",
-     "title": "Philadelphia Eagles vs. Dallas Cowboys Thanksgiving Day Game Highlights | 2026 NFL Season Week 12",
-     "rank": 3.5
-    },
-    {
-     "id": "TyVh8GoGpVU",
-     "title": "Philadelphia Eagles VS Dallas Cowboys | WEEK 12 Highlights",
-     "rank": 1.5
-    }
-   ]
-  },
   "401873082": {
    "league": "NFL",
    "title": "Bills 13–10 Chiefs",
@@ -602,6 +584,19 @@
     {
      "id": "bpCtUyLXPuc",
      "title": "LEVANTE UD 1 - 3 R. RACING CLUB | RESUMEN LALIGA EA SPORTS",
+     "rank": 3.5
+    }
+   ]
+  },
+  "401882792": {
+   "league": "LaLiga",
+   "title": "Espanyol 0–0 Getafe",
+   "start": 1796068800000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "r7LqscBwV0Y",
+     "title": "RCD ESPANYOL 0 - 0 GETAFE CF | RESUMEN LALIGA EA SPORTS",
      "rank": 3.5
     }
    ]
@@ -1450,10 +1445,23 @@
   "nfl:1": "UCzjCfV3LHyarKbdb-2ScGZg",
   "nfl:17": "UCMm_V8YjmnZRhToXIqDYDuw",
   "nfl:26": "",
-  "nfl:5": "UCQQQO7Kdo0cu9iEb19qOoYA"
+  "nfl:5": "UCQQQO7Kdo0cu9iEb19qOoYA",
+  "laliga:88": ""
  },
  "club": {
   "360": [
+   {
+    "id": "SX0ARMXUldE",
+    "title": "'This Manager Is Getting Away With It!' Matisse BLASTS Chelsea & Xabi Alonso",
+    "published": 1796076006000,
+    "source": "DR Sports"
+   },
+   {
+    "id": "seSK5vCskXw",
+    "title": "Are Man United The Worst Team In The League?!",
+    "published": 1796072419000,
+    "source": "DR Sports"
+   },
    {
     "id": "uuhB3dVtrJ4",
     "title": "Lee Judges LOSES IT, Gyökeres Handball DRAMA & Haaland FUMES! | DID YOU SEE?",
@@ -1462,7 +1470,7 @@
    },
    {
     "id": "TAmP0Hz7loY",
-    "title": "Are Man Utd in a relegation fight? | Mauricio Pochettino speaks after Brentford loss",
+    "title": "Are Man Utd in a relegation fight? | Mauricio Pochettino addresses concerns after Brentford loss",
     "published": 1796065012000,
     "source": "Sky Sports Premier League"
    },
@@ -1783,12 +1791,6 @@
     "title": "Academy Graduate Shares His Emotional Story | Together Against Suicide",
     "published": 1795780904000,
     "source": "Man Utd"
-   },
-   {
-    "id": "WxrMbJ9d0yk",
-    "title": "'The Easiest Prediction This Weekend!' Can Liverpool SMOKE Everton!",
-    "published": 1795728614000,
-    "source": "DR Sports"
    }
   ]
  }
