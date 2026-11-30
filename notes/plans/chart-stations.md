@@ -43,9 +43,21 @@ Music player: the chart in order, then it carries on as a radio built from the c
   YouTube can't play here (stand-in); covers from Billboard may not load on the test machine.
 
 ## Steps (tick + commit + push each)
-- [ ] 1. Charts job: Canadian Hot 100; top 50 (Billboard 200: 25); Home row still 10 + tests.
-- [ ] 2. src/song-radio.js: station queue + movement labels + tests; app.js: start a station (chart then radio).
-- [ ] 3. Music menu Charts tab (laptop + phone sheet), Up next with places.
+- [x] 1. Charts job: Canadian Hot 100; top 50 (Billboard 200: 25); Home row still 10 + tests.
+- [x] 2. src/song-radio.js: station queue + movement labels + tests; app.js: start a station (chart then radio).
+- [x] 3. Music menu Charts tab (laptop + phone sheet), Up next with places.
 - [ ] 4. Check at 1280 + 390 locally, push, verify live (after the job's next run), notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
+- Step 1: tools/build-charts.mjs per-chart `top` (song charts 50, Billboard 200 25, album charts 10), Canadian Hot
+  100 added; videos looked up only for rank ≤ 10 (TOP). Billboard's R&B/Hip-Hop, Latin and Afrobeats song pages list
+  25, so those stations are 25 long. chartsView (Home) filters out canadian-hot-100 and already slices 10. Ran the job
+  locally to check (8 charts) and put charts.json back: the job commits it.
+- Step 2: song-radio.js stationsOf (order + short names), chartMove (held = no mark), chartLabel, stationQueue
+  (album entries carry fromAlbum), creditLead (commas split unless ", The …"). app.js startStation (radio with
+  station id, pool = the chart's lead artists), radioAlbumSong (Deezer: the artist's top song from that album, else
+  their top song), radioPlay keeps chart order (no slow-song reordering for chart songs), quick skip never drops a
+  chart song. radioSongsOf now keeps an artist's own songs only (fallback to all gave other artists' songs).
+- Step 3: stationsShelf (loadJob charts.json when the tab opens), Up next on the Charts tab above the cards, heading
+  "Hot 100 · Station". Tabs scroll on a narrow phone. Test: scratchpad station.mjs (routes charts.json to the job's
+  new output until the live job runs).

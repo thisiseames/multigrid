@@ -108,7 +108,7 @@ import { topicInput, topicOf } from './topic-feeds.js';
 import { FOLLOWING_INPUT, mergeSeen as mergeTikTokSeen, seenMap as tiktokSeenMap, setFollowingAccounts, writeSeen as writeTikTokSeen } from './tiktok-following.js';
 import { dockForSync as tiktokDockForSync, isDocked as isTikTokDocked, moveDock as moveTikTokDock, readDock as readTikTokDock, toggleDock as toggleTikTokDock, writeDock as writeTikTokDock } from './tiktok-dock.js';
 import { ageDays as videoAge, musicVideos, recentVideos, videoSearchUrl, videoSongTitle } from './music-videos.js';
-import { QUICK_SKIP, dropArtist, pickRadioVideo, songKey, markHeard, mixRadio, nextSeedArtist, radioNeedsMore, readHeard, refillRadio, removeFromRadio, roundRobin } from './song-radio.js';
+import { QUICK_SKIP, chartLabel, creditLead, stationQueue, stationsOf, dropArtist, pickRadioVideo, songKey, markHeard, mixRadio, nextSeedArtist, radioNeedsMore, readHeard, refillRadio, removeFromRadio, roundRobin } from './song-radio.js';
 import { ROUNDS as ARTIST_ROUNDS, artistKey, artistPool, artistsForYou, emptyArtistTaste, leadArtist, mergeArtistTaste, neighbours as artistNeighbours, nextArtistPair } from './pick-artists.js';
 import { READER_HEADERS as FAL_HEADERS, deezerSearchUrl, deezerTopUrl, fansAlsoLike, fansText, forYou, parseSimilar, parseTop, pickDeezer, readJson as falJson, similarUrl } from './fans-also-like.js';
 import {
@@ -5310,7 +5310,8 @@ async function radioSongsOf(name) {
   const top = (await radioTop(artist.id).catch(() => null)) || [];
   const key = artistKey(name);
   const own = top.filter((song) => artistKey(song.artist) === key);
-  return (own.length ? own : top).map((song) => ({ title: song.title, artist: song.artist || name, cover: song.cover, album: song.album }));
+  // Their own songs only: an artist's Deezer top can be songs credited to someone else.
+  return own.map((song) => ({ title: song.title, artist: song.artist || name, cover: song.cover, album: song.album }));
 }
 /** Similar artists' names, best first (none when MusicBrainz or ListenBrainz don't know them). */
 async function radioSimilar(name) {
@@ -5403,7 +5404,7 @@ function radioVideo(song) {
         if (hit?.id) return hit.id;
       }
       const page = await fetch(youtubeSearchUrl(song), { headers: { 'X-Return-Format': 'html', Accept: 'text/html' } }).then((answer) => (answer.ok ? answer.text() : '')).catch(() => '');
-      return pickRadioVideo(readYouTubeSearch(page) || [], song);
+      return pickRadioVideo(readYouTubeSearch(page) || [], { ...song, artist: creditLead(song.artist) });
     })().catch(() => ''));
   }
   return radioVideos.get(key);
@@ -5423,6 +5424,12 @@ async function radioPlay(index, { tries = 0 } = {}) {
   const token = radio.token;
   const song = radio.queue[index];
   if (!song) return;
+  // A chart station's album entry (Billboard 200): the album's best-known song.
+  if (song.fromAlbum && !song.picked) {
+    song.title = await radioAlbumSong(song);
+    song.picked = true;
+    if (radio?.token !== token) return;
+  }
   // The next two are looked up at the same time, so a song with no video doesn't hold the radio up.
   for (const later of radio.queue.slice(index + 1, index + 3)) radioVideo(later).then((id) => { if (id) later.id = id; });
   if (!song.id) {
@@ -5430,7 +5437,8 @@ async function radioPlay(index, { tries = 0 } = {}) {
     const slow = await Promise.race([radioVideo(song), new Promise((done) => setTimeout(() => done(null), 3000))]);
     if (radio?.token !== token) return;
     const next = radio.queue[index + 1];
-    if (slow === null && next?.id && tries < 5) {
+    // (Not on a chart: the chart plays in its order.)
+    if (slow === null && next?.id && tries < 5 && !song.place) {
       radio.queue.splice(index, 1);
       radio.queue.splice(index + 1, 0, song);
       await radioPlay(index, { tries: tries + 1 });
@@ -5448,7 +5456,7 @@ async function radioPlay(index, { tries = 0 } = {}) {
   radio.index = index;
   radio.startedAt = Date.now();
   const tracks = radioTracks();
-  beginMusic({ channel: { name: song.artist, input: '' }, albums: [] }, { input: `radio:${radio.start}`, name: `Radio · ${radio.start}`, poster: tracks[index].cover, radio: true }, tracks, index, 0);
+  beginMusic({ channel: { name: song.artist, input: '' }, albums: [] }, { input: `radio:${radio.start}`, name: radioTitle(), poster: tracks[index].cover, radio: true }, tracks, index, 0);
   if (musicPlayer) musicPlayer.onEnded = radioEnded;
   markHeard(song);
   radioAhead();
@@ -5504,7 +5512,8 @@ function radioStep(delta) {
     const song = radio.queue[radio.index];
     const at = Number(musicPlayer?.info?.()?.at);
     const quick = Number.isFinite(at) ? at < QUICK_SKIP : Date.now() - (radio.startedAt || 0) < QUICK_SKIP * 1000;
-    if (song && quick && artistKey(song.artist) !== artistKey(radio.start)) radio.queue = dropArtist(radio.queue, radio.index, song.artist);
+    // A chart station's chart songs stay in (a skip just moves on).
+    if (song && quick && !song.place && artistKey(song.artist) !== artistKey(radio.start)) radio.queue = dropArtist(radio.queue, radio.index, song.artist);
     radioPlay(radio.index + 1);
   } else if (radio.index > 0) radioPlay(radio.index - 1);
 }
@@ -5523,7 +5532,7 @@ function radioSection() {
       art.replaceChildren(img);
     }
     const play = el('button', { type: 'button', class: 'music-artist-pick radio-song', title: `Play ${song.title}`, on: { click: () => radioPlay(at) } },
-      art, el('span', { class: 'music-artist-text' }, el('b', { textContent: song.title }), el('small', { textContent: song.artist })));
+      art, el('span', { class: 'music-artist-text' }, el('b', { textContent: song.title }), el('small', { textContent: [chartLabel(song.place), song.artist].filter(Boolean).join(' · ') })));
     const add = mine.has(artistKey(song.artist)) ? null : el('button', {
       type: 'button', class: 'radio-add', textContent: '+ Artist', title: `Add ${song.artist} to your Music`,
       on: { click(event) { pickAddArtist({ name: song.artist, key: artistKey(song.artist) }, event.currentTarget); } },
@@ -5538,8 +5547,72 @@ function radioSection() {
     return el('li', { class: 'radio-row' }, play, add, remove);
   });
   return el('section', { class: 'music-artist-section radio-section' },
-    el('h3', { textContent: `Radio · ${radio.start}` }),
+    el('h3', { textContent: radioTitle() }),
     rows.length ? el('ul', {}, ...rows) : el('p', { class: 'music-empty', textContent: 'Finding more songs…' }));
+}
+
+/** "Radio · Drake" or, for a chart station, "Hot 100 · Station". */
+const radioTitle = () => (radio?.station ? `${radio.start} · Station` : `Radio · ${radio?.start || ''}`);
+
+/** A Billboard 200 album's song: the artist's most popular song from that album (Deezer), else their top song. */
+async function radioAlbumSong(song) {
+  const artist = creditLead(song.artist);
+  const found = await falDeezer(artist).catch(() => null);
+  const top = found?.id ? ((await radioTop(found.id).catch(() => null)) || []) : [];
+  const want = artistKey(song.fromAlbum);
+  const hit = top.find((item) => artistKey(item.album) === want) || top.find((item) => artistKey(item.album).startsWith(want) || want.startsWith(artistKey(item.album))) || top[0];
+  if (hit?.cover && !song.cover) song.cover = hit.cover;
+  return hit?.title || song.fromAlbum;
+}
+
+/** Plays a Billboard chart as a station: the chart in order (#1 first), then a radio from the chart's artists. */
+async function startStation(chart) {
+  if (!chart?.entries?.length) return;
+  const token = {};
+  const artists = [...new Set(chart.entries.map((entry) => creditLead(entry.artist)).filter(Boolean))];
+  radio = { start: chart.name, station: chart.id, queue: stationQueue(chart), index: 0, grown: [], liked: [], used: new Set(), pool: artists, growing: false, token, loading: false };
+  musicMenuView = { mode: 'root' };
+  musicRootTab = 'charts';
+  toast(`Starting the ${chart.name} station…`);
+  paintRadio();
+  await radioPlay(0);
+}
+
+/** Music → Charts: one card per Billboard station (charts.json, loaded when the tab opens). */
+let musicCharts = null;
+let musicChartsAsked = false;
+function stationsShelf() {
+  if (!musicCharts) {
+    if (!musicChartsAsked) {
+      musicChartsAsked = true;
+      loadJob('charts.json').then((data) => { musicCharts = stationsOf(data?.charts); }).catch(() => { musicCharts = []; })
+        .finally(() => { musicChartsAsked = false; if (musicRootTab === 'charts') paintRadio(); });
+    }
+    return el('p', { class: 'music-empty', textContent: 'Loading the charts…' });
+  }
+  if (!musicCharts.length) return el('p', { class: 'music-empty', textContent: "The charts couldn't load. Try again in a minute." });
+  return el('section', { class: 'music-artist-section stations' },
+    el('h3', { textContent: 'Billboard stations' }),
+    el('ul', {}, ...musicCharts.map((chart) => {
+      const top = chart.entries[0];
+      const art = el('span', { class: 'music-artist-art is-cover' }, icon('music', 18));
+      if (top?.image) {
+        const img = el('img', { src: top.image, alt: '', referrerPolicy: 'no-referrer' });
+        img.addEventListener('error', () => art.replaceChildren(icon('music', 18)), { once: true });
+        art.replaceChildren(img);
+      }
+      const on = radio?.station === chart.id && musicState?.radio;
+      return el('li', {}, el('button', {
+        type: 'button', class: `music-artist-pick station-card${on ? ' is-on' : ''}`, title: `Play the ${chart.name} station`,
+        on: { click() { startStation(chart); } },
+      },
+      art,
+      el('span', { class: 'music-artist-text' },
+        el('b', { textContent: chart.name }),
+        el('small', { textContent: top ? `#1 ${top.artist} — ${top.title}` : '' }),
+        el('small', { class: 'station-week', textContent: on ? 'Playing' : chartNote(chart).replace(/^Billboard · week of /, 'Week of ') })),
+      icon(on ? 'sound' : 'play', 14)));
+    })));
 }
 
 /** Redraws the parts of the Music menu that show the radio. */
@@ -5551,7 +5624,7 @@ function paintRadio() {
 function radioFromSong() {
   const song = lyricsSong();
   if (!song) { toast('Play a song first.'); return; }
-  if (musicState?.radio && radio) { toast(`${radio.start} radio is already playing.`); return; }
+  if (musicState?.radio && radio) { toast(`${radioTitle()} is already playing.`); return; }
   startRadio(leadArtist(song.artist), { seed: { title: song.title, artist: leadArtist(song.artist) } });
 }
 
@@ -10851,10 +10924,11 @@ function buildMusicMenu() {
     if (!hasNew && musicRootTab === 'new') musicRootTab = 'artists';
     checkForYou();
     const tab = (key, label) => el('button', { type: 'button', role: 'tab', class: `matches-tab${musicRootTab === key ? ' is-on' : ''}`, aria: { selected: String(musicRootTab === key) }, textContent: label, on: { click: () => { musicRootTab = key; buildMusicMenu(); } } });
-    const tabs = el('div', { class: 'addp-pills music-tabs', role: 'tablist' }, tab('artists', 'Artists'), hasNew ? tab('new', `New releases · ${(nr.items?.length || 0) + newMusicVideos({ recent: true }).length}`) : null, tab('foryou', 'For you'));
+    const tabs = el('div', { class: 'addp-pills music-tabs', role: 'tablist' }, tab('artists', 'Artists'), hasNew ? tab('new', `New releases · ${(nr.items?.length || 0) + newMusicVideos({ recent: true }).length}`) : null, tab('foryou', 'For you'), tab('charts', 'Charts'));
     body = !groups.length ? null
       : musicRootTab === 'new' ? el('div', {}, tabs, newVideosStrip(), newReleasesShelf())
       : musicRootTab === 'foryou' ? el('div', {}, tabs, forYouShelf())
+      : musicRootTab === 'charts' ? el('div', {}, tabs, radio?.station ? radioSection() : null, stationsShelf())
       : el('div', {}, tabs, radioSection(), el('section', { class: 'music-artist-section' },
         null,
         el('ul', {}, ...groups.map((entry) => el('li', {},

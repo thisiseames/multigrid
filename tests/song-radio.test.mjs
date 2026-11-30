@@ -76,3 +76,25 @@ test('the artist\'s own channel first, never a cover or a fan upload over it', a
   assert.equal(pickRadioVideo(results.slice(0, 2), { title: 'Not Like Us', artist: 'Kendrick Lamar' }), 'fan');
   assert.equal(pickRadioVideo([{ id: 'x', title: 'Other Song', channel: 'KendrickLamarVEVO' }], { title: 'Not Like Us', artist: 'Kendrick Lamar' }), '');
 });
+
+test('chart stations: the order, movement labels and album entries', async () => {
+  const { stationsOf, chartMove, chartLabel, stationQueue } = await import('../src/song-radio.js');
+  const charts = [{ id: 'latin-albums', entries: [{}] }, { id: 'billboard-200', kind: 'album', name: 'Billboard 200', entries: [{ rank: 1, title: 'SOS', artist: 'SZA', mark: 'new' }] }, { id: 'hot-100', kind: 'song', name: 'Hot 100', entries: [{ rank: 1, title: 'A', artist: 'X', last: 4, video: 'abcdefghijk' }, { rank: 2, title: 'B', artist: 'Y', last: 1 }] }, { id: 'r-and-b-hip-hop-streaming-songs', name: 'R&B/Hip-Hop Songs', entries: [{}] }];
+  assert.deepEqual(stationsOf(charts).map((x) => x.name), ['Hot 100', 'R&B/Hip-Hop', 'Billboard 200']);
+  assert.equal(chartMove({ rank: 4, last: 7 }), '↑3');
+  assert.equal(chartMove({ rank: 7, last: 4 }), '↓3');
+  assert.equal(chartMove({ rank: 2, last: 2 }), '');
+  assert.equal(chartMove({ rank: 2, mark: 're-entry' }), 'BACK');
+  assert.equal(chartLabel({ rank: 4, move: '↑3' }), '#4 · ↑3');
+  const hot = stationQueue(charts[2]);
+  assert.deepEqual(hot.map((s) => [s.title, s.id, chartLabel(s.place)]), [['A', 'abcdefghijk', '#1 · ↑3'], ['B', undefined, '#2 · ↓1']]);
+  assert.equal(stationQueue(charts[1])[0].fromAlbum, 'SOS');
+});
+
+test('a chart credit\'s lead artist', async () => {
+  const { creditLead } = await import('../src/song-radio.js');
+  assert.equal(creditLead('DJ Goja, Jason Derulo & Melody'), 'DJ Goja');
+  assert.equal(creditLead('Victony, Don Toliver & Summer Walker'), 'Victony');
+  assert.equal(creditLead('Tyler, The Creator'), 'Tyler, The Creator');
+  assert.equal(creditLead('Sleepy Hallow Featuring Davido'), 'Sleepy Hallow');
+});

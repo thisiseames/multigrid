@@ -123,3 +123,50 @@ export function pickRadioVideo(results, song) {
   const named = (video) => squash(video.title).includes(artist);
   return (fits.find(theirs) || fits.find((video) => named(video) && /official/i.test(video.title)) || fits.find(named) || null)?.id || '';
 }
+
+/* Chart stations (notes/plans/chart-stations.md): a Billboard chart in order, then a radio from its artists. */
+export const STATION_CHARTS = ['hot-100', 'canadian-hot-100', 'r-and-b-hip-hop-streaming-songs', 'latin-streaming-songs', 'billboard-u-s-afrobeats-songs', 'billboard-200'];
+const STATION_NAMES = { 'r-and-b-hip-hop-streaming-songs': 'R&B/Hip-Hop', 'latin-streaming-songs': 'Latin' };
+
+/** The stations, in the Music menu's order, from charts.json's charts. */
+export function stationsOf(charts) {
+  const byId = new Map((charts || []).filter((chart) => chart?.entries?.length).map((chart) => [chart.id, chart]));
+  return STATION_CHARTS.filter((id) => byId.has(id)).map((id) => ({ ...byId.get(id), name: STATION_NAMES[id] || byId.get(id).name }));
+}
+
+/** How an entry moved: "↑3", "↓2", "NEW", "BACK" (a re-entry), or '' (held, or unknown). */
+export function chartMove(entry) {
+  if (entry?.mark === 'new') return 'NEW';
+  if (entry?.mark === 're-entry') return 'BACK';
+  const last = Number(entry?.last);
+  const rank = Number(entry?.rank);
+  if (!last || !rank) return '';
+  if (last > rank) return `↑${last - rank}`;
+  if (last < rank) return `↓${rank - last}`;
+  return ''; // held its place
+}
+
+/** "#4 · ↑3" */
+export const chartLabel = (place) => (place ? [`#${place.rank}`, place.move].filter(Boolean).join(' · ') : '');
+
+/**
+ * A station's opening queue: the chart in order. A song chart's entries are songs (with the job's video when it has
+ * one); an album chart's are albums, whose song the page picks when it's their turn (`fromAlbum`).
+ */
+export function stationQueue(chart) {
+  return (chart?.entries || []).filter((entry) => entry?.title && entry?.artist).map((entry) => ({
+    title: entry.title,
+    artist: entry.artist,
+    cover: entry.image || '',
+    ...(entry.video ? { id: entry.video } : {}),
+    ...(chart.kind === 'album' ? { fromAlbum: entry.title } : {}),
+    place: { rank: entry.rank, move: chartMove(entry) },
+  }));
+}
+
+/** A chart credit's lead artist: "DJ Goja, Jason Derulo & Melody" → "DJ Goja" ("Tyler, The Creator" stays whole). */
+export function creditLead(credit) {
+  const lead = String(credit || '').split(/\s+(?:&|x|and|with|featuring|feat\.?|ft\.?)\s+|\s+\/\s+/i)[0].trim();
+  const [first, ...rest] = lead.split(/,\s*/);
+  return rest.length && !/^the\s/i.test(rest[0]) ? first.trim() : lead;
+}

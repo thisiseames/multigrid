@@ -5337,3 +5337,14 @@ body.is-phone .reels-search-input { font-size: 16px; }
 .music-now-radio.is-on { color: #f5f5f7; background: rgba(245, 245, 247, .14); border-radius: 50%; }
 /* Inside the Music menu, "Open music" would open the menu you're in: its room goes to Radio. */
 .music-menu .music-now.is-menu .music-now-open { display: none; }
+/* Chart stations (notes/plans/chart-stations.md): Music → Charts. */
+.music-menu .station-card .music-artist-art.is-cover { width: 56px; height: 56px; border-radius: 8px; flex: none; }
+.music-menu .station-card .music-artist-art img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.music-menu .station-card .music-artist-text small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.music-menu .station-card .station-week { opacity: .7; }
+.music-menu .station-card.is-on { border-color: rgba(245, 245, 247, .35); }
+/* Four Music tabs (Charts added): on a narrow phone they scroll sideways rather than squeeze. */
+.music-menu .music-tabs { overflow-x: auto; scrollbar-width: none; }
+.music-menu .music-tabs::-webkit-scrollbar { display: none; }
+.music-menu .music-tabs > * { flex: none; white-space: nowrap; }
+body.is-phone .music-menu .music-tabs { gap: 18px; }
