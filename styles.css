@@ -5311,7 +5311,6 @@ body.is-phone .reels-search-input { font-size: 16px; }
 /* Ticker scores with team logos; on the phone, Game mode's live score takes the whole ticker (owner, Nov 30). */
 .ticker-score { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .ticker-logo { flex: none; width: 18px; height: 18px; object-fit: contain; }
-.ticker-count { flex: none; margin-left: auto; padding-left: 8px; color: var(--text-2); font-size: 11px; font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) {
   .ticker.is-game .ticker-lane { display: none; }
   .ticker.is-game .ticker-box { flex: 1; max-width: none; justify-content: flex-start; border-right: 0; font-size: 13px; }

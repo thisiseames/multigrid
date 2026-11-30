@@ -616,3 +616,5 @@ Outside dependencies that can break without notice: r.jina.ai (free, unkeyed ~20
 - Nov 30: Phone Music sheet: heading and × moved up under the grab bar — the sheet hid the standard sheet heading but still left its 64px (owner).
 
 - Nov 30: Ticker: team logos beside each side of the live score; on the phone, Game mode with a game on gives the whole ticker to the score (headlines hidden while it is), with "1/2" when several games take turns (owner).
+
+- Nov 30: Ticker: removed the "1/5" game counter (owner); games still take turns every 6 s.

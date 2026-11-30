@@ -56,8 +56,7 @@ export function createTicker(root, { clock, shortDay, onOpenStory, onOpenMatches
       box.className = 'ticker-box is-live';
       box.replaceChildren(el('span', { class: 'ticker-tag' }, el('span', { class: 'live-dot' }), 'LIVE'),
         scoreParts(match),
-        match.detail ? el('span', { class: 'ticker-minute', textContent: match.detail }) : null,
-        live.length > 1 ? el('span', { class: 'ticker-count', textContent: `${(shown % live.length) + 1}/${live.length}` }) : null);
+        match.detail ? el('span', { class: 'ticker-minute', textContent: match.detail }) : null);
       box.title = `${scoreLine(match)} · Open Matches`;
     }
   }
