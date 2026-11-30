@@ -121,3 +121,17 @@ test('Vertical Room: TikTok, Shorts, Bluesky and Reels go to the room; snapshots
   assert.equal(back.tiles.find((tile) => tile.input === 'https://example.com/reel').reels, true);
   assert.equal(roomFromSnapshot(null), null);
 });
+
+test('the Remote sees a vertical feed with its place and Next, and a live without', async () => {
+  const { remoteRoomItem, stepRoomPlayer } = await import('../src/live-room.js');
+  let clicked = '';
+  const button = (name, text = '') => ({ textContent: text, hidden: false, click() { clicked = name; } });
+  const feed = { stripButtons: [button('back'), button('', ' 3 / 40 '), button('next')], canPause: true, canMute: true, canVolume: false, info: () => ({ title: 'A caption' }) };
+  const item = remoteRoomItem({ id: 'v1', input: 'tiktokfeed:following', muted: true, volume: 40 }, { label: 'TikTok · Following', player: feed });
+  assert.deepEqual([item.place, item.canStep, item.playing, item.canPause, item.muted], ['3 / 40', true, 'A caption', true, true]);
+  assert.equal(stepRoomPlayer(feed, 1), true); assert.equal(clicked, 'next');
+  assert.equal(stepRoomPlayer(feed, -1), true); assert.equal(clicked, 'back');
+  const live = remoteRoomItem({ id: 'v2', input: 'tiktoklive:x' }, { label: '@x', player: { canPause: false, info: () => ({ title: '@x' }) } });
+  assert.deepEqual([live.canStep, live.place, live.playing], [false, '', '']);
+  assert.equal(stepRoomPlayer({}, 1), false);
+});

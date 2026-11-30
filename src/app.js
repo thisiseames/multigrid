@@ -84,7 +84,7 @@ import { ROUNDS as PICK_ROUNDS, emptyTaste, genreWeights, mergeTaste, nextPair, 
 import { roomForGame, roomForShow, roomForTile, roomName, workspaceForRoom } from './rooms.js';
 import {
   LIVE_ROOM_MAX, LIVE_ROOM_LAYOUTS, addLiveRoomFeed, applyLiveRoomLayout,
-  liveRoomLayout, mainLiveRoomTile, replaceLiveRoomMain, workspaceForLiveRoom, isVerticalRoomSource, roomFromSnapshot, roomSnapshot } from './live-room.js';
+  liveRoomLayout, mainLiveRoomTile, replaceLiveRoomMain, workspaceForLiveRoom, isVerticalRoomSource, remoteRoomItem, roomFromSnapshot, roomSnapshot, stepRoomPlayer } from './live-room.js';
 import { similarFor } from './similar.js';
 import { searchLiveSources } from './live-search.js';
 import { LRCLIB_HEADERS, bestMatch, cleanTitle, currentLine, getUrl, lyricsFor, retryDelay, searchUrl } from './lyrics.js';
@@ -3928,11 +3928,13 @@ function renderLivePanel() {
     document.body.classList.remove('has-live-room');
     liveGrid.clear();
     grid.fit();
+    remoteSync();
     return;
   }
   panel.hidden = false;
   document.body.classList.toggle('has-live-room', !panel.classList.contains('is-under-home'));
   liveGrid.render(liveWs);
+  remoteSync();
   saveVerticalRoom();
   syncDockButtons();
   renderSound();
@@ -20098,6 +20100,8 @@ function remoteState() {
         surfable: surfPool(tile).length > 1,
       };
     }),
+    // The Vertical Room (TikTok, Reels, lives) beside the wall (notes/plans/remote-vertical.md).
+    vertical: remoteVertical(),
     oneSound: isOneSound(),
     ticker: isTickerOn(),
     layout: ws.presetId,
@@ -20124,6 +20128,48 @@ function remoteState() {
   };
 }
 
+function remoteVertical() {
+  return (liveWs?.tiles ?? []).filter((tile) => tile.input && isVisible(tile)).map((tile) => {
+    const view = liveGrid.viewFor(tile.id);
+    return remoteRoomItem(tile, { label: labelOfLiveTile(tile.id), player: view?.player, paused: view?.paused });
+  });
+}
+// A feed moves on by itself (autoplay, a swipe on the laptop): the phone hears about it within 2 seconds.
+let remoteVerticalSeen = '';
+setInterval(() => {
+  if (!remoteHost || !remotePeers || !liveWs) return;
+  const now = JSON.stringify(remoteVertical().map((item) => [item.id, item.place, item.playing, item.paused, item.muted]));
+  if (now !== remoteVerticalSeen) { remoteVerticalSeen = now; remoteSync(); }
+}, 2000);
+
+/** A phone command for a Vertical Room item (pause, sound, Previous/Next, remove). */
+function remoteRoomCommand(cmd, tile) {
+  const view = liveGrid.viewFor(tile.id);
+  switch (cmd.type) {
+    case 'mute':
+      if (Boolean(cmd.value) !== Boolean(tile.muted)) { toggleLivePanelMute(tile.id); renderSound(); }
+      break;
+    case 'pause':
+      if (Boolean(cmd.value) !== Boolean(view?.paused)) togglePause(tile.id);
+      break;
+    case 'volume':
+      if (Number.isFinite(cmd.value)) changeRoomVolume(tile.id, Math.min(100, Math.max(0, Math.round(cmd.value))));
+      break;
+    case 'step':
+      if (cmd.step === 1 || cmd.step === -1) stepRoomPlayer(view?.player, cmd.step);
+      // The feed's counter moves once the next card mounts.
+      setTimeout(remoteSync, 400);
+      setTimeout(remoteSync, 1500);
+      return;
+    case 'remove':
+      removeLivePanelTile(tile.id);
+      break;
+    default:
+      return;
+  }
+  remoteSync();
+}
+
 function remoteSync() {
   if (!remoteHost || !remotePeers) return;
   clearTimeout(remoteSyncTimer);
@@ -20141,6 +20187,8 @@ function makeBig(id, on) {
 function remoteCommand(cmd) {
   if (!cmd || typeof cmd !== 'object' || typeof cmd.type !== 'string') return;
   const tile = typeof cmd.id === 'string' ? tileById(cmd.id) : null;
+  const roomTile = !tile && typeof cmd.id === 'string' ? roomTileById(cmd.id) : null;
+  if (roomTile) { remoteRoomCommand(cmd, roomTile); return; }
   const validInput = (value) => typeof value === 'string' && value.length < 4000 && parseSource(value).ok;
   switch (cmd.type) {
     case 'mute':
@@ -20570,6 +20618,58 @@ function remoteTileCard(tile) {
       el('button', { type: 'button', class: 'rm-pill is-danger', on: { click: () => remoteSend({ type: 'remove', id: tile.id }) } }, icon('trash'), 'Remove')));
 }
 
+/** A Vertical Room item on the phone Remote: what's playing, Previous / Next (buttons, or swipe up / down on the
+ * card's top like TikTok), pause, sound and remove (notes/plans/remote-vertical.md). */
+function remoteVerticalCard(item) {
+  const source = parseSource(item.input);
+  const step = (delta) => { if (item.canStep) remoteSend({ type: 'step', id: item.id, step: delta }); };
+  const action = (name, label, cls, onClick) => {
+    const button = iconButton(name, label, onClick);
+    button.classList.add('rm-action');
+    if (cls) button.classList.add(cls);
+    return button;
+  };
+  const volume = item.canVolume ? el('input', {
+    class: 'rm-volume', type: 'range', min: '0', max: '100', step: '1', value: String(item.muted ? 0 : item.volume),
+    aria: { label: `${item.label} volume` },
+    on: {
+      input(event) {
+        const value = Number(event.currentTarget.value);
+        if (Date.now() - remoteVolumeSend > 90) { remoteVolumeSend = Date.now(); remoteSend({ type: 'volume', id: item.id, value }); }
+      },
+      change(event) { remoteSend({ type: 'volume', id: item.id, value: Number(event.currentTarget.value) }); },
+    },
+  }) : null;
+  const top = el('div', { class: `rm-tile-top rm-vert-pad${item.canStep ? ' can-swipe' : ''}` },
+    favoriteArt({ name: item.label, input: item.input, group: '' }, source),
+    el('div', { class: 'rm-tile-text' },
+      el('b', { textContent: item.label }),
+      el('small', { textContent: [item.place, item.playing].filter(Boolean).join(' · ') || (item.canStep ? 'Vertical feed' : 'Live') }),
+      item.canStep ? el('small', { class: 'rm-vert-hint', textContent: 'Swipe up for the next video' }) : null),
+    item.canPause ? action(item.paused ? 'play' : 'pause', item.paused ? 'Play' : 'Pause', '', () => remoteSend({ type: 'pause', id: item.id, value: !item.paused })) : null,
+    item.canMute ? action(item.muted ? 'muted' : 'sound', item.muted ? 'Unmute' : 'Mute', item.muted ? '' : 'is-on', () => remoteSend({ type: 'mute', id: item.id, value: !item.muted })) : null);
+  if (item.canStep) {
+    let startY = null;
+    top.addEventListener('touchstart', (event) => { startY = event.touches[0]?.clientY ?? null; }, { passive: true });
+    top.addEventListener('touchend', (event) => {
+      const endY = event.changedTouches[0]?.clientY;
+      if (startY === null || endY === undefined) return;
+      const moved = endY - startY;
+      startY = null;
+      if (Math.abs(moved) < 40) return;
+      step(moved < 0 ? 1 : -1);
+    });
+  }
+  return el('li', { class: 'rm-tile rm-vert' },
+    top,
+    volume,
+    el('div', { class: 'rm-tile-actions' },
+      item.canStep ? el('span', { class: 'rm-vert-steps' },
+        el('button', { type: 'button', class: 'rm-pill rm-vert-step', on: { click: () => step(-1) } }, icon('back'), 'Previous'),
+        el('button', { type: 'button', class: 'rm-pill rm-vert-step', on: { click: () => step(1) } }, 'Next', icon('next'))) : null,
+      el('button', { type: 'button', class: 'rm-pill is-danger', on: { click: () => remoteSend({ type: 'remove', id: item.id }) } }, icon('trash'), 'Remove')));
+}
+
 /** The screen's TV guide for tonight: now/next on its favorite channels, with Watch. */
 async function openRemoteGuide() {
   if (!remoteView.state) return;
@@ -20686,13 +20786,17 @@ function drawRemoteScreen() {
         ? el('span', { class: 'remote-status is-off' }, el('span', { class: 'remote-dot' }), 'Screen not found. Open MULTIGRID on it')
         : el('span', { class: 'remote-status' }, el('span', { class: 'remote-dot' }), 'Looking for your screen…');
   const tiles = state?.tiles ?? [];
+  const vertical = Array.isArray(state?.vertical) ? state.vertical : [];
   const body = connected && state ? [
     remoteTransport(state),
     el('div', { class: 'rm-switches' },
       remoteSwitch('One sound', state.oneSound, () => remoteSend({ type: 'oneSound', value: !state.oneSound })),
       remoteSwitch('Ticker', state.ticker, () => remoteSend({ type: 'ticker', value: !state.ticker }))),
     remoteLayouts(state),
-    tiles.length ? el('ul', { class: 'rm-tiles' }, ...tiles.map(remoteTileCard)) : el('p', { class: 'match-quiet is-empty', textContent: 'Nothing is playing on the screen.' }),
+    vertical.length ? el('section', { class: 'rm-section rm-vertical' },
+      el('h3', { class: 'rm-label', textContent: 'Vertical' }),
+      el('ul', { class: 'rm-tiles' }, ...vertical.map(remoteVerticalCard))) : null,
+    tiles.length ? el('ul', { class: 'rm-tiles' }, ...tiles.map(remoteTileCard)) : vertical.length ? null : el('p', { class: 'match-quiet is-empty', textContent: 'Nothing is playing on the screen.' }),
   ] : [el('div', { class: 'matches-loading' }, ...Array.from({ length: 3 }, () => el('span', { class: 'skeleton' })))];
   screen.replaceChildren(...[
     el('header', { class: 'rm-head' },

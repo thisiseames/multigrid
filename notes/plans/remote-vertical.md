@@ -1,4 +1,4 @@
-# Vertical Room on the Remote — plan (waiting for the owner's go)
+# Vertical Room on the Remote — DONE (Nov 30; live)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Owner's devices: MacBook (Chrome) + iPhone (Chrome).
@@ -34,8 +34,16 @@ open I want to go to the next video."
   pause/mute/volume/× work; a TikTok live card has no Next. Pairing uses the existing relay test path.
 
 ## Steps (tick + commit + push each)
-- [ ] 1. Host: room items in remoteState (position, caption, can step); commands next/prev/pause/mute/volume/remove for room tiles + tests.
-- [ ] 2. Phone Remote: Vertical section, cards with Previous/Next and swipe.
-- [ ] 3. Check (laptop + paired phone page) locally, push, verify live, notes (history, product-map), plan DONE.
+- [x] 1. Host: room items in remoteState (position, caption, can step); commands next/prev/pause/mute/volume/remove for room tiles + tests.
+- [x] 2. Phone Remote: Vertical section, cards with Previous/Next and swipe.
+- [x] 3. Check (laptop + paired phone page) locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
+- live-room.js remoteRoomItem (label, place from the strip counter "2/81", caption from player.info, canStep = a
+  visible Next strip button) and stepRoomPlayer (clicks the strip's ‹ / ›); tests in live-room.test.mjs.
+- app.js remoteState.vertical = remoteVertical(); renderLivePanel (open/close/change) calls remoteSync; a 2 s
+  interval syncs when a feed's place/caption/pause/mute changes (autoplay, laptop swipes). remoteCommand → if the id
+  is a room tile, remoteRoomCommand (mute → toggleLivePanelMute, pause → togglePause, volume → changeRoomVolume,
+  step, remove → removeLivePanelTile); wall commands unchanged. Phone: remoteVerticalCard (Vertical section above the
+  stream cards; "Nothing is playing" only when both are empty); swipe = touchstart/touchend on the card's top, 40 px.
+  Test: scratchpad rmvert.mjs (laptop page + paired iPhone page over the real relays; SHORTS with a stand-in player).

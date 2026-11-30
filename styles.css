@@ -5348,3 +5348,9 @@ body.is-phone .reels-search-input { font-size: 16px; }
 .music-menu .music-tabs::-webkit-scrollbar { display: none; }
 .music-menu .music-tabs > * { flex: none; white-space: nowrap; }
 body.is-phone .music-menu .music-tabs { gap: 18px; }
+
+/* Vertical Room on the phone Remote (notes/plans/remote-vertical.md): Previous / Next and swipe. */
+.rm-vert .rm-vert-pad.can-swipe { touch-action: pan-x; }
+.rm-vert .rm-vert-hint { opacity: .6; }
+.rm-vert .rm-vert-steps { display: flex; gap: 8px; flex: 1 1 100%; width: 100%; grid-column: 1 / -1; }
+.rm-vert .rm-vert-step { flex: 1 1 0; justify-content: center; height: 44px; font-size: 15px; font-weight: 600; }

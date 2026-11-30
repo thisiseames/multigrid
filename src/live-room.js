@@ -140,3 +140,36 @@ export function roomFromSnapshot(saved) {
   const ordered = [tiles[main], ...tiles.filter((_, index) => index !== main)];
   return workspaceForLiveRoom(ordered.map((tile) => ({ input: tile.input, name: tile.name, reels: tile.reels })), saved.presetId || defaultLiveRoomLayout(ordered.length));
 }
+
+/**
+ * One Vertical Room item as the phone Remote shows it (notes/plans/remote-vertical.md). `player` is its player:
+ * Previous/Next come from its strip buttons (a feed's ‹ 3 / 40 ›); a live has none.
+ */
+export function remoteRoomItem(tile, { label = '', player = null, paused = false } = {}) {
+  const strip = Array.isArray(player?.stripButtons) ? player.stripButtons : [];
+  const counter = String(strip[1]?.textContent || '').trim();
+  let title = '';
+  try { title = String(player?.info?.()?.title || ''); } catch { /* not ready */ }
+  return {
+    id: tile.id,
+    input: tile.input,
+    label: label || tile.title || 'Vertical',
+    playing: title && title !== label ? title.slice(0, 140) : '',
+    place: /^\d+\s*\/\s*\d+$/.test(counter) ? counter.replace(/\s+/g, ' ') : '',
+    canStep: Boolean(strip[2] && !strip[2].hidden),
+    canPause: Boolean(player?.canPause),
+    paused: Boolean(paused),
+    muted: Boolean(tile.muted),
+    volume: Number(tile.volume) || 0,
+    canMute: Boolean(player?.canMute),
+    canVolume: Boolean(player?.canVolume),
+  };
+}
+
+/** A feed's Previous (-1) or Next (1), by its own strip buttons. False when it has none. */
+export function stepRoomPlayer(player, delta) {
+  const button = player?.stripButtons?.[delta < 0 ? 0 : 2];
+  if (!button || button.hidden || button.disabled) return false;
+  button.click();
+  return true;
+}
