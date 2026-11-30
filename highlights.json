@@ -1,5 +1,5 @@
 {
- "updated": 1796011270648,
+ "updated": 1796012864938,
  "games": {
   "401873080": {
    "league": "NFL",
@@ -103,6 +103,13 @@
      "rank": 1.5
     }
    ]
+  },
+  "401873086": {
+   "league": "NFL",
+   "title": "Browns 13–16 Raiders",
+   "start": 1796001600000,
+   "sources": "feeds",
+   "videos": []
   },
   "401873087": {
    "league": "NFL",
@@ -1223,6 +1230,19 @@
    "title": "Warriors 105–103 Clippers",
    "start": 1796002200000,
    "sources": "feeds",
+   "videos": [
+    {
+     "id": "DmLUdzB2l5c",
+     "title": "CLIPPERS at WARRIORS | FULL GAME HIGHLIGHTS | November 29, 2026",
+     "rank": 3.5
+    }
+   ]
+  },
+  "401910060": {
+   "league": "NBA",
+   "title": "Kings 98–116 Timberwolves",
+   "start": 1796004000000,
+   "sources": "feeds",
    "videos": []
   }
  },
@@ -1398,7 +1418,8 @@
   "nfl:11": "UCyYn26HPC4HIedifGnNbjBw",
   "nfl:1": "UCzjCfV3LHyarKbdb-2ScGZg",
   "nfl:17": "UCMm_V8YjmnZRhToXIqDYDuw",
-  "nfl:26": ""
+  "nfl:26": "",
+  "nfl:5": "UCQQQO7Kdo0cu9iEb19qOoYA"
  },
  "club": {
   "360": [
