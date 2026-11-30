@@ -6651,6 +6651,7 @@ function syncTicker(hasStreams) {
     onOpenStory: (item) => openItem(item),
     onOpenMatches: () => (mdPhase() !== 'off' ? openMatchday() : $('matches-button').click()),
     loadScores: () => (isGameOn() ? gameTickerScores() : tickerScores()),
+    gameMode: () => isGameOn(),
   });
   ticker.show(want);
   setTimeout(placeDockEdge, 50);

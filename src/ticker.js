@@ -25,7 +25,7 @@ export async function tickerScores(now = Date.now()) {
   return { live, next };
 }
 
-export function createTicker(root, { clock, shortDay, onOpenStory, onOpenMatches, loadScores = tickerScores }) {
+export function createTicker(root, { clock, shortDay, onOpenStory, onOpenMatches, loadScores = tickerScores, gameMode = () => false }) {
   const box = el('button', { type: 'button', class: 'ticker-box', on: { click: onOpenMatches } });
   const track = el('div', { class: 'ticker-track' });
   const lane = el('div', { class: 'ticker-lane' }, track);
@@ -40,18 +40,25 @@ export function createTicker(root, { clock, shortDay, onOpenStory, onOpenMatches
   // A phone is too narrow for both full names, so it uses the short codes: AVL 0–0 SUN.
   const team = (side) => (window.innerWidth <= 640 && side.abbr ? side.abbr : side.name);
   const scoreLine = (match) => `${team(match.home)} ${match.home.score}–${match.away.score} ${team(match.away)}`;
+  // Each team's logo beside its name (owner, Nov 30); a logo that won't load just goes away.
+  const logo = (side) => (side?.logo ? el('img', { class: 'ticker-logo', src: side.logo, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.remove(); } } }) : null);
+  const scoreParts = (match) => el('span', { class: 'ticker-score' },
+    logo(match.home), el('span', { textContent: `${team(match.home)} ${match.home.score}–${match.away.score} ${team(match.away)}` }), logo(match.away));
 
   // Only a game that's on stays pinned on the left; the next game scrolls by with the headlines.
   function drawBox() {
     const { live } = scores;
     box.hidden = !live.length;
+    // Game mode with a game on: the score takes the whole ticker on the phone (styles.css .ticker.is-game).
+    root.classList.toggle('is-game', Boolean(live.length && gameMode()));
     if (live.length) {
       const match = live[shown % live.length];
       box.className = 'ticker-box is-live';
       box.replaceChildren(el('span', { class: 'ticker-tag' }, el('span', { class: 'live-dot' }), 'LIVE'),
-        el('span', { class: 'ticker-score', textContent: scoreLine(match) }),
-        match.detail ? el('span', { class: 'ticker-minute', textContent: match.detail }) : null);
-      box.title = 'Open Matches';
+        scoreParts(match),
+        match.detail ? el('span', { class: 'ticker-minute', textContent: match.detail }) : null,
+        live.length > 1 ? el('span', { class: 'ticker-count', textContent: `${(shown % live.length) + 1}/${live.length}` }) : null);
+      box.title = `${scoreLine(match)} · Open Matches`;
     }
   }
 
