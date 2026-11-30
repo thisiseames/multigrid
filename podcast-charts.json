@@ -1,24 +1,24 @@
 {
-  "updated": 1796003740000,
+  "updated": 1796038507000,
   "country": "ca",
   "shows": [
     {
       "rank": 1,
-      "id": "1200361736",
-      "name": "The Daily",
-      "author": "The New York Times",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/ab/64/66/ab6466a9-9a7d-e20e-7a3d-bc5be37d29ce/mza_15084852813176276273.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-daily/id1200361736",
-      "genre": "News"
-    },
-    {
-      "rank": 2,
       "id": "1464919521",
       "name": "Dateline NBC",
       "author": "NBC News",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/8c/00/7a/8c007a42-e550-0214-d4cb-b59cd7edf194/mza_5305664083935674472.jpeg/600x600bb.jpg",
       "appleUrl": "https://podcasts.apple.com/ca/podcast/dateline-nbc/id1464919521",
       "genre": "True Crime"
+    },
+    {
+      "rank": 2,
+      "id": "1200361736",
+      "name": "The Daily",
+      "author": "The New York Times",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/ab/64/66/ab6466a9-9a7d-e20e-7a3d-bc5be37d29ce/mza_15084852813176276273.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-daily/id1200361736",
+      "genre": "News"
     },
     {
       "rank": 3,
@@ -31,42 +31,6 @@
     },
     {
       "rank": 4,
-      "id": "987967575",
-      "name": "20/20",
-      "author": "ABC News",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/81/6c/5d/816c5d57-7c3f-3df9-1557-08e17469dfe4/mza_1433648970787567135.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/20-20/id987967575",
-      "genre": "True Crime"
-    },
-    {
-      "rank": 5,
-      "id": "965818306",
-      "name": "48 Hours",
-      "author": "48 Hours",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c8/4f/8f/c84f8fa2-074d-6023-7f31-9c781b80dedc/mza_7616553513239265555.jpeg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/48-hours/id965818306",
-      "genre": "True Crime"
-    },
-    {
-      "rank": 6,
-      "id": "1322200189",
-      "name": "Crime Junkie",
-      "author": "Audiochuck",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/8c/35/04/8c350430-2fbf-98d0-0a25-00b76550ffeb/mza_13445204151221888086.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/crime-junkie/id1322200189",
-      "genre": "True Crime"
-    },
-    {
-      "rank": 7,
-      "id": "1521578868",
-      "name": "SmartLess",
-      "author": "Jason Bateman, Sean Hayes, Will Arnett",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b1/93/5f/b1935f9f-35be-9144-e813-626bd8dabfb4/mza_4132654708551836825.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/smartless/id1521578868",
-      "genre": "Comedy"
-    },
-    {
-      "rank": 8,
       "id": "1537788786",
       "name": "The Rest Is History",
       "author": "Goalhanger",
@@ -75,16 +39,43 @@
       "genre": "History"
     },
     {
-      "rank": 9,
-      "id": "1345682353",
-      "name": "Armchair Expert with Dax Shepard",
-      "author": "Armchair Umbrella",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/f0/13/8f/f0138f4b-8bc3-0a64-2c11-ef566840f60f/mza_3062409012210474882.jpeg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/armchair-expert-with-dax-shepard/id1345682353",
-      "genre": "Comedy"
+      "rank": 5,
+      "id": "987967575",
+      "name": "20/20",
+      "author": "ABC News",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/81/6c/5d/816c5d57-7c3f-3df9-1557-08e17469dfe4/mza_1433648970787567135.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/20-20/id987967575",
+      "genre": "True Crime"
     },
     {
-      "rank": 10,
+      "rank": 6,
+      "id": "965818306",
+      "name": "48 Hours",
+      "author": "48 Hours",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c8/4f/8f/c84f8fa2-074d-6023-7f31-9c781b80dedc/mza_7616553513239265555.jpeg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/48-hours/id965818306",
+      "genre": "True Crime"
+    },
+    {
+      "rank": 7,
+      "id": "201671138",
+      "name": "This American Life",
+      "author": "This American Life",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/fa/16/7d/fa167dfc-d04d-5676-fc83-ea4c2bc00e23/mza_16461113657293104053.png/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/this-american-life/id201671138",
+      "genre": "Society & Culture"
+    },
+    {
+      "rank": 8,
+      "id": "1322200189",
+      "name": "Crime Junkie",
+      "author": "Audiochuck",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/8c/35/04/8c350430-2fbf-98d0-0a25-00b76550ffeb/mza_13445204151221888086.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/crime-junkie/id1322200189",
+      "genre": "True Crime"
+    },
+    {
+      "rank": 9,
       "id": "278981407",
       "name": "Stuff You Should Know",
       "author": "iHeartPodcasts",
@@ -93,7 +84,25 @@
       "genre": "Society & Culture"
     },
     {
+      "rank": 10,
+      "id": "1521578868",
+      "name": "SmartLess",
+      "author": "Jason Bateman, Sean Hayes, Will Arnett",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b1/93/5f/b1935f9f-35be-9144-e813-626bd8dabfb4/mza_4132654708551836825.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/smartless/id1521578868",
+      "genre": "Comedy"
+    },
+    {
       "rank": 11,
+      "id": "1345682353",
+      "name": "Armchair Expert with Dax Shepard",
+      "author": "Armchair Umbrella",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/f0/13/8f/f0138f4b-8bc3-0a64-2c11-ef566840f60f/mza_3062409012210474882.jpeg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/armchair-expert-with-dax-shepard/id1345682353",
+      "genre": "Comedy"
+    },
+    {
+      "rank": 12,
       "id": "1291423644",
       "name": "The Diary Of A CEO with Steven Bartlett",
       "author": "DOAC",
@@ -102,16 +111,16 @@
       "genre": "Business"
     },
     {
-      "rank": 12,
-      "id": "679367618",
-      "name": "OverDrive",
-      "author": "TSN 1050 Radio",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/9d/ee/00/9dee00a4-00c7-fa37-67a1-df5f58449bba/mza_11985909601847748510.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/overdrive/id679367618",
-      "genre": "Sports"
+      "rank": 13,
+      "id": "998568017",
+      "name": "Casefile True Crime",
+      "author": "Casefile Presents",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/32/81/a3/3281a345-6fa5-1d0d-b0bc-f02b0850a0ae/mza_17562537467118278179.jpeg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/casefile-true-crime/id998568017",
+      "genre": "True Crime"
     },
     {
-      "rank": 13,
+      "rank": 14,
       "id": "1536352412",
       "name": "Giggly Squad",
       "author": "Hannah Berner & Paige DeSorbo",
@@ -120,22 +129,13 @@
       "genre": "Comedy"
     },
     {
-      "rank": 14,
-      "id": "278657031",
-      "name": "World Report",
-      "author": "CBC",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/82/1b/b4/821bb4d2-2ec3-e731-9ab0-40a79f69dc43/mza_5470566313026055939.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/world-report/id278657031",
-      "genre": "News"
-    },
-    {
       "rank": 15,
-      "id": "998568017",
-      "name": "Casefile True Crime",
-      "author": "Casefile Presents",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/32/81/a3/3281a345-6fa5-1d0d-b0bc-f02b0850a0ae/mza_17562537467118278179.jpeg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/casefile-true-crime/id998568017",
-      "genre": "True Crime"
+      "id": "1510240831",
+      "name": "The MeidasTouch Podcast",
+      "author": "MeidasTouch Network",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/73/32/80/733280d2-330a-2f24-c600-bc1088f9f899/mza_17833502176263457882.jpeg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-meidastouch-podcast/id1510240831",
+      "genre": "News"
     },
     {
       "rank": 16,
@@ -148,12 +148,12 @@
     },
     {
       "rank": 17,
-      "id": "1510240831",
-      "name": "The MeidasTouch Podcast",
-      "author": "MeidasTouch Network",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/73/32/80/733280d2-330a-2f24-c600-bc1088f9f899/mza_17833502176263457882.jpeg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-meidastouch-podcast/id1510240831",
-      "genre": "News"
+      "id": "1378040733",
+      "name": "Nothing much happens: bedtime stories to help you sleep",
+      "author": "Wellness Loud",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/87/f2/26/87f226c9-77ac-d4fe-6b98-4da2345de5c0/mza_5833691041544808336.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/nothing-much-happens-bedtime-stories-to-help-you-sleep/id1378040733",
+      "genre": "Health & Fitness"
     },
     {
       "rank": 18,
@@ -175,15 +175,24 @@
     },
     {
       "rank": 20,
-      "id": "1112425552",
-      "name": "Spittin Chiclets",
-      "author": "Barstool Sports",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/bf/ee/de/bfeedeee-11a2-6eda-c42b-e2d2abf631fd/mza_18403270500742374126.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/spittin-chiclets/id1112425552",
+      "id": "679367618",
+      "name": "OverDrive",
+      "author": "TSN 1050 Radio",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/9d/ee/00/9dee00a4-00c7-fa37-67a1-df5f58449bba/mza_11985909601847748510.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/overdrive/id679367618",
       "genre": "Sports"
     },
     {
       "rank": 21,
+      "id": "1145089790",
+      "name": "Snapped: Women Who Murder",
+      "author": "Oxygen",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/d4/ef/ff/d4efff91-8a69-ba8a-b5a8-634c029af6ff/mza_14265882527940743554.jpeg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/snapped-women-who-murder/id1145089790",
+      "genre": "True Crime"
+    },
+    {
+      "rank": 22,
       "id": "135067274",
       "name": "Global News Podcast",
       "author": "BBC World Service",
@@ -192,53 +201,44 @@
       "genre": "News"
     },
     {
-      "rank": 22,
-      "id": "1439621628",
-      "name": "Front Burner",
-      "author": "CBC",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b5/46/ed/b546edf2-9cd4-8464-850d-92af5b75e371/mza_1251446280715167527.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/front-burner/id1439621628",
-      "genre": "News"
-    },
-    {
       "rank": 23,
-      "id": "1615637724",
-      "name": "Betrayal Season 6",
-      "author": "iHeartPodcasts | Glass Podcasts",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/45/c0/ce/45c0cec7-f08f-a48c-505f-0796c7f75401/mza_6343213902657514244.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/betrayal-season-6/id1615637724",
-      "genre": "True Crime"
+      "id": "1112425552",
+      "name": "Spittin Chiclets",
+      "author": "Barstool Sports",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/bf/ee/de/bfeedeee-11a2-6eda-c42b-e2d2abf631fd/mza_18403270500742374126.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/spittin-chiclets/id1112425552",
+      "genre": "Sports"
     },
     {
       "rank": 24,
+      "id": "1579040306",
+      "name": "Short History Of...",
+      "author": "NOISER",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/57/9e/e8/579ee81e-be15-4b29-1d13-26abd9296e88/mza_9274260941010613844.jpeg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/short-history-of/id1579040306",
+      "genre": "History"
+    },
+    {
+      "rank": 25,
       "id": "1608813794",
       "name": "MrBallen Podcast: Strange, Dark & Mysterious Stories",
       "author": "Ballen Studios",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/a5/9c/8a/a59c8a0a-0cb2-9862-e0d6-7b5ee4e9e157/mza_12554888833857337425.jpg/600x600bb.jpg",
       "appleUrl": "https://podcasts.apple.com/ca/podcast/mrballen-podcast-strange-dark-mysterious-stories/id1608813794",
       "genre": "True Crime"
-    },
-    {
-      "rank": 25,
-      "id": "1332150124",
-      "name": "32 Thoughts: The Podcast",
-      "author": "Sportsnet",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/5d/c2/f4/5dc2f429-ec92-9d5b-fd79-4914a7ec8b13/mza_2796253123363471907.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/32-thoughts-the-podcast/id1332150124",
-      "genre": "Sports"
     }
   ],
   "episodes": [
     {
       "rank": 1,
-      "id": "1000804668624",
-      "title": "Sunday's top stories in 10 minutes",
-      "source": "World Report",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/82/1b/b4/821bb4d2-2ec3-e731-9ab0-40a79f69dc43/mza_5470566313026055939.jpg/600x600bb.jpg",
-      "audio": "https://mgln.ai/e/12/cbc.mc.tritondigital.com/CBC_WR_P/media/wr/wr-3iP4ggQk-20261129.mp3",
-      "length": 623,
-      "time": 1795972200000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/sundays-top-stories-in-10-minutes/id278657031?i=1000804668624&uo=4"
+      "id": "1000804382320",
+      "title": "Age of Extinction: The Last Beast of the Ice Age (Part 1)",
+      "source": "The Rest Is History",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b9/44/d6/b944d695-edf2-6a81-d789-f176e940b82f/mza_1668112806088131115.png/600x600bb.jpg",
+      "audio": "https://pdst.fm/e/traffic.megaphone.fm/GLT1518892138.mp3",
+      "length": 4670,
+      "time": 1795997100000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/age-of-extinction-the-last-beast-of-the-ice-age-part-1/id1537788786?i=1000804382320&uo=4"
     },
     {
       "rank": 2,
@@ -253,72 +253,28 @@
     },
     {
       "rank": 3,
-      "id": "1000804665539",
-      "title": "‘Modern Love’: Isabel Allende and Her Mother Told Each Other (Almost) Everything",
-      "source": "The Daily",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/36/b0/f2/36b0f263-5f1f-596a-e76d-bd6989b350ee/mza_1220361540717479576.jpg/600x600bb.jpg",
-      "audio": "https://dts.podtrac.com/redirect.mp3/pdst.fm/e/pfx.vpixl.com/6qj4J/pscrb.fm/rss/p/tracking.swap.fm/track/4jdbJYYRKqK96EGqOzQb/nyt.simplecastaudio.com/03d8b493-87fc-4bd1-931f-8a8e9b945d8a/episodes/e59242fc-3e2b-4bdb-b051-ba2c4c55640a/audio/128/default.mp3?aid=rss_feed&awCollectionId=03d8b493-87fc-4bd1-931f-8a8e9b945d8a&awEpisodeId=e59242fc-3e2b-4bdb-b051-ba2c4c55640a&feed=Sl5CSM3S",
-      "length": 2746,
-      "time": 1795950000000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/modern-love-isabel-allende-and-her-mother-told-each/id1200361736?i=1000804665539&uo=4"
+      "id": "1000804711430",
+      "title": "What's Next for the Jays Following Free Agent Spending Spree",
+      "source": "Blue Jays Talk",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/38/2d/0e/382d0eb3-7cf9-ccb1-a49f-eab1c3461b7c/mza_2422197675343596924.jpeg/600x600bb.jpg",
+      "audio": "https://rogers.simplecastaudio.com/e0bc7a33-ad95-468a-b4e6-82c0b44d92bc/episodes/24fa9b45-8adf-4e3e-882c-1e56ed3a011b/audio/128/default.mp3?aid=rss_feed&awCollectionId=e0bc7a33-ad95-468a-b4e6-82c0b44d92bc&awEpisodeId=24fa9b45-8adf-4e3e-882c-1e56ed3a011b&feed=rLsADPMR",
+      "length": 2909,
+      "time": 1795976989000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/whats-next-for-the-jays-following-free-agent-spending-spree/id430621876?i=1000804711430&uo=4"
     },
     {
       "rank": 4,
-      "id": "1000804572339",
-      "title": "Boomers, Waymos, and The Return of Jensen Huang",
-      "source": "The Tim Dillon Show",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/db/97/47/db9747ee-bd3d-87fd-74a6-ee251e2e825a/mza_17922787508538611172.jpg/600x600bb.jpg",
-      "audio": "https://clrtpod.com/m/pscrb.fm/rss/p/dts.podtrac.com/redirect.mp3/audioboom.com/posts/8982351.mp3?modified=1795884797&sid=5093219&source=rss",
-      "length": 4809,
-      "time": 1795885200000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/boomers-waymos-and-the-return-of-jensen-huang/id1135137367?i=1000804572339&uo=4"
+      "id": "1000804696458",
+      "title": "The Midterms and History, Shrinking Populations, the Problem of Loneliness",
+      "source": "Fareed Zakaria GPS",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/7b/6d/ec/7b6deca2-e1ef-bd33-6f8b-f9af9fbfe439/mza_3617658654711387260.jpeg/600x600bb.jpg",
+      "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY4898502014.mp3",
+      "length": 2532,
+      "time": 1795970880000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-midterms-and-history-shrinking-populations/id377785090?i=1000804696458&uo=4"
     },
     {
       "rank": 5,
-      "id": "1000804606114",
-      "title": "Jays Sign Reliever Adrian Morejón to Record-Breaking Deal",
-      "source": "Blair & Barker",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/4b/0d/1b/4b0d1b1c-dacb-da29-7906-43129282db9b/mza_9064070151310053752.jpg/600x600bb.jpg",
-      "audio": "https://rogers.simplecastaudio.com/7206b10b-8140-46fd-af9f-b99ab43d03b8/episodes/be0836e1-46e3-46b5-80d0-7d083c03eeb5/audio/128/default.mp3?aid=rss_feed&awCollectionId=7206b10b-8140-46fd-af9f-b99ab43d03b8&awEpisodeId=be0836e1-46e3-46b5-80d0-7d083c03eeb5&feed=3UhSEnAe",
-      "length": 1830,
-      "time": 1795910834000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/jays-sign-reliever-adrian-morej%C3%B3n-to-record-breaking-deal/id541972447?i=1000804606114&uo=4"
-    },
-    {
-      "rank": 6,
-      "id": "1000804644762",
-      "title": "Bouchard, Leon’s Late Heroics End the 5-Game Skid | Got Yer Back | Edmonton Oilers Postgame Show",
-      "source": "Got Yer Back - Rishaug & Strudwick",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/da/f7/8c/daf78c1a-7cd3-0a8a-1f1a-3b14beeb1de8/mza_16195507428212308108.jpg/600x600bb.jpg",
-      "audio": "https://traffic.omny.fm/d/clips/ef0b54d5-0945-45de-87e7-b03e0114d04c/c2b2f14c-2dd3-453f-8dc1-b06800414f59/96edf84b-1b23-45aa-a5a0-b511008036fb/audio.mp3?utm_source=Podcast&in_playlist=83e9a9b8-7b57-4f13-8b88-b06800414f87",
-      "length": 5256,
-      "time": 1795938792000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/bouchard-leons-late-heroics-end-the-5-game-skid-got/id1613939070?i=1000804644762&uo=4"
-    },
-    {
-      "rank": 7,
-      "id": "1000804632420",
-      "title": "Tashia Stuart",
-      "source": "Snapped: Women Who Murder",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/d4/ef/ff/d4efff91-8a69-ba8a-b5a8-634c029af6ff/mza_14265882527940743554.jpeg/600x600bb.jpg",
-      "audio": "https://pdst.fm/e/dts.podtrac.com/redirect.mp3/rss.art19.com/episodes/bfffbd35-b5b8-4567-8d3c-38eb40cc6cc4.mp3?rss_browser=BAhJIglpVE1TBjoGRVQ%3D--4577cbcc3cc5282be318e551563630a2c5c2f06f",
-      "length": 2524,
-      "time": 1795928400000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/tashia-stuart/id1145089790?i=1000804632420&uo=4"
-    },
-    {
-      "rank": 8,
-      "id": "1000804413800",
-      "title": "Giggling about eyebrow shamans, snow storms, and Italian thanksgiving",
-      "source": "Giggly Squad",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/64/dc/60/64dc6041-a211-112f-7a0d-0bceeecad5ee/mza_9794720747111576004.jpg/600x600bb.jpg",
-      "audio": "https://mgln.ai/e/2/dts.podtrac.com/redirect.mp3/stitcher.simplecastaudio.com/b46f75bd-4f1c-40c4-b4e8-38059bb77e29/episodes/53a709bb-df36-43af-8056-02e34d99f709/audio/128/default.mp3?aid=rss_feed&awCollectionId=b46f75bd-4f1c-40c4-b4e8-38059bb77e29&awEpisodeId=53a709bb-df36-43af-8056-02e34d99f709&feed=6J0Ivoq9",
-      "length": 3133,
-      "time": 1795796153000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/giggling-about-eyebrow-shamans-snow-storms-and/id1536352412?i=1000804413800&uo=4"
-    },
-    {
-      "rank": 9,
       "id": "1000804632362",
       "title": "Gangs of New York with David Lowery",
       "source": "Blank Check with Griffin & David",
@@ -329,15 +285,59 @@
       "appleUrl": "https://podcasts.apple.com/ca/podcast/gangs-of-new-york-with-david-lowery/id981330533?i=1000804632362&uo=4"
     },
     {
+      "rank": 6,
+      "id": "1000804632420",
+      "title": "Tashia Stuart",
+      "source": "Snapped: Women Who Murder",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/d4/ef/ff/d4efff91-8a69-ba8a-b5a8-634c029af6ff/mza_14265882527940743554.jpeg/600x600bb.jpg",
+      "audio": "https://pdst.fm/e/dts.podtrac.com/redirect.mp3/rss.art19.com/episodes/bfffbd35-b5b8-4567-8d3c-38eb40cc6cc4.mp3?rss_browser=BAhJIglpVE1TBjoGRVQ%3D--4577cbcc3cc5282be318e551563630a2c5c2f06f",
+      "length": 2524,
+      "time": 1795928400000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/tashia-stuart/id1145089790?i=1000804632420&uo=4"
+    },
+    {
+      "rank": 7,
+      "id": "1000800270333",
+      "title": "London Bridge",
+      "source": "Short History Of...",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/57/9e/e8/579ee81e-be15-4b29-1d13-26abd9296e88/mza_9274260941010613844.jpeg/600x600bb.jpg",
+      "audio": "https://pdst.fm/e/pscrb.fm/rss/p/traffic.megaphone.fm/NSR1805528337.mp3",
+      "length": 3218,
+      "time": 1795996800000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/london-bridge/id1579040306?i=1000800270333&uo=4"
+    },
+    {
+      "rank": 8,
+      "id": "1000804665539",
+      "title": "‘Modern Love’: Isabel Allende and Her Mother Told Each Other (Almost) Everything",
+      "source": "The Daily",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/36/b0/f2/36b0f263-5f1f-596a-e76d-bd6989b350ee/mza_1220361540717479576.jpg/600x600bb.jpg",
+      "audio": "https://dts.podtrac.com/redirect.mp3/pdst.fm/e/pfx.vpixl.com/6qj4J/pscrb.fm/rss/p/tracking.swap.fm/track/4jdbJYYRKqK96EGqOzQb/nyt.simplecastaudio.com/03d8b493-87fc-4bd1-931f-8a8e9b945d8a/episodes/e59242fc-3e2b-4bdb-b051-ba2c4c55640a/audio/128/default.mp3?aid=rss_feed&awCollectionId=03d8b493-87fc-4bd1-931f-8a8e9b945d8a&awEpisodeId=e59242fc-3e2b-4bdb-b051-ba2c4c55640a&feed=Sl5CSM3S",
+      "length": 2746,
+      "time": 1795950000000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/modern-love-isabel-allende-and-her-mother-told-each/id1200361736?i=1000804665539&uo=4"
+    },
+    {
+      "rank": 9,
+      "id": "1000804749137",
+      "title": "Spain elects a new government",
+      "source": "Your World Tonight",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/90/06/07/9006079e-740f-7df5-9282-9831720e2787/mza_9368552318938823240.jpg/600x600bb.jpg",
+      "audio": "https://mgln.ai/e/12/cbc.mc.tritondigital.com/CBC_W6_P/media/w6/w6-JI5W9OCE-20261130.mp3",
+      "length": 1707,
+      "time": 1795995600000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/spain-elects-a-new-government/id250083757?i=1000804749137&uo=4"
+    },
+    {
       "rank": 10,
-      "id": "1000803029853",
-      "title": "Two Minutes For Looking So Good: Star Athlete Endorsements",
-      "source": "Under the Influence with Terry O'Reilly",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/a9/a4/5d/a9a45d33-b759-16de-9959-317243b8b429/mza_10911190070755188429.jpeg/600x600bb.jpg",
-      "audio": "https://sphinx.acast.com/p/open/s/61d4ae405ad158001379010e/e/6aff3d843c298292f3f74222/media.mp3",
-      "length": 1692,
-      "time": 1795884960000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/two-minutes-for-looking-so-good-star-athlete-endorsements/id493536367?i=1000803029853&uo=4"
+      "id": "1000804572339",
+      "title": "Boomers, Waymos, and The Return of Jensen Huang",
+      "source": "The Tim Dillon Show",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/db/97/47/db9747ee-bd3d-87fd-74a6-ee251e2e825a/mza_17922787508538611172.jpg/600x600bb.jpg",
+      "audio": "https://clrtpod.com/m/pscrb.fm/rss/p/dts.podtrac.com/redirect.mp3/audioboom.com/posts/8982351.mp3?modified=1795884797&sid=5093219&source=rss",
+      "length": 4809,
+      "time": 1795885200000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/boomers-waymos-and-the-return-of-jensen-huang/id1135137367?i=1000804572339&uo=4"
     }
   ]
 }
