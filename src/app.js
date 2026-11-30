@@ -5587,15 +5587,19 @@ async function startStation(chart) {
    as Song radio), played through the radio engine. Made once a day (6 am), kept on this device. */
 const MIXES_KEY = 'multigrid.dailymixes.v1';
 let dmBuilding = null;
-function dailyMixes() {
+function dailyMixesKept() {
   try {
     const kept = JSON.parse(localStorage.getItem(MIXES_KEY) || 'null');
-    return kept?.day === mixDay() && Array.isArray(kept.mixes) && kept.mixes.length ? kept.mixes : null;
+    return kept?.day === mixDay() && Array.isArray(kept.mixes) && kept.mixes.length ? kept : null;
   } catch { return null; }
 }
-/** Makes today's mixes once (in the background); the Music menu and Home redraw when they're ready. */
+const dailyMixes = () => dailyMixesKept()?.mixes || null;
+/** Makes today's mixes once (in the background); the Music menu and Home redraw when they're ready. Mixes that came
+ * out short (some reads failed) are made again 10 minutes later; the short ones play meanwhile. */
 function checkDailyMixes() {
-  if (dailyMixes() || dmBuilding || !musicLibrary().length) return dmBuilding;
+  const kept = dailyMixesKept();
+  const retry = kept?.short && Date.now() - (kept.at || 0) > 10 * 60000;
+  if ((kept && !retry) || dmBuilding || !musicLibrary().length) return dmBuilding;
   dmBuilding = buildDailyMixes().catch(() => null).finally(() => {
     dmBuilding = null;
     if (!$('music-menu').hidden && musicMenuView.mode === 'root' && musicRootTab === 'foryou') buildMusicMenu();
@@ -5649,7 +5653,14 @@ async function buildDailyMixes() {
     mixes.push({ name, lead, rest, also, artists, pool: others.slice(8, 30), songs });
   }
   if (!mixes.length) return null;
-  try { localStorage.setItem(MIXES_KEY, JSON.stringify({ day, mixes })); } catch { /* full: made again next time */ }
+  const short = mixes.some((mix) => mix.songs.length < 40);
+  const before = dailyMixesKept();
+  // A retry that came out no better keeps the first ones (and stops retrying today).
+  if (before && mixes.reduce((n, mix) => n + mix.songs.length, 0) < before.mixes.reduce((n, mix) => n + mix.songs.length, 0)) {
+    try { localStorage.setItem(MIXES_KEY, JSON.stringify({ ...before, short: false })); } catch { /* not kept */ }
+    return before.mixes;
+  }
+  try { localStorage.setItem(MIXES_KEY, JSON.stringify({ day, mixes, short, at: Date.now() })); } catch { /* full: made again next time */ }
   return mixes;
 }
 /** fn over each item, six at a time (the reader drops requests when asked for dozens at once); results in order. */
@@ -5684,9 +5695,9 @@ async function playMix(mix) {
 /** Music → For you: Your mixes. */
 function mixesShelf() {
   if (!musicLibrary().length) return null;
+  checkDailyMixes();
   const mixes = dailyMixes();
   if (!mixes) {
-    checkDailyMixes();
     return el('section', { class: 'music-artist-section mix-section' }, el('h3', { textContent: 'Your mixes' }), el('p', { class: 'music-empty', textContent: "Making today's mixes…" }));
   }
   return el('section', { class: 'music-artist-section mix-section' },
@@ -5698,8 +5709,9 @@ function mixesShelf() {
 }
 /** Home: the Your mixes row. */
 function mixCards() {
+  checkDailyMixes();
   const mixes = dailyMixes();
-  if (!mixes) { checkDailyMixes(); return []; }
+  if (!mixes) return [];
   return mixes.map((mix) => ({
     key: `mix:${mix.lead}`, label: 'Your mixes', title: mix.name,
     meta: mixLine(mix), cardMeta: mixLine(mix),

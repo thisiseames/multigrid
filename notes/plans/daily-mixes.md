@@ -62,3 +62,6 @@ top songs mixed with similar artists, played with the Song radio engine.
   Drake (15 artists): 6 mixes in ~20 s — Drake (Kanye, The Weeknd, Tory Lanez, Yung Bleu), Lil Wayne (Akon, Young
   Dolph), Bad Bunny, Childish Gambino, Fall Out Boy, Michael Jackson; Morgan Wallen, Nickelback and Vegedream had no
   room (past six, like none of the groups). Test: scratchpad mixes.mjs.
+- Follow-up (live check): some reads still fail on a cold start, so a mix can come out short (20–40 songs). Mixes are
+  kept for the day, so a set with a mix under 40 songs is made again 10 minutes later (kept as `short`); a retry that
+  comes out no better keeps the first set and stops retrying for the day. Test: scratchpad mixretry.mjs.
