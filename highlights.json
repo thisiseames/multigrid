@@ -1,24 +1,6 @@
 {
- "updated": 1796073522131,
+ "updated": 1796075123785,
  "games": {
-  "401873080": {
-   "league": "NFL",
-   "title": "Cowboys 38–39 Eagles",
-   "start": 1795728600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "jXmdND-z0_8",
-     "title": "Philadelphia Eagles vs. Dallas Cowboys Thanksgiving Day Game Highlights | 2026 NFL Season Week 12",
-     "rank": 3.5
-    },
-    {
-     "id": "TyVh8GoGpVU",
-     "title": "Philadelphia Eagles VS Dallas Cowboys | WEEK 12 Highlights",
-     "rank": 1.5
-    }
-   ]
-  },
   "401873082": {
    "league": "NFL",
    "title": "Bills 13–10 Chiefs",
@@ -1789,12 +1771,6 @@
     "title": "Academy Graduate Shares His Emotional Story | Together Against Suicide",
     "published": 1795780904000,
     "source": "Man Utd"
-   },
-   {
-    "id": "WxrMbJ9d0yk",
-    "title": "'The Easiest Prediction This Weekend!' Can Liverpool SMOKE Everton!",
-    "published": 1795728614000,
-    "source": "DR Sports"
    }
   ]
  }
