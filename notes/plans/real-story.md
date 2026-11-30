@@ -1,4 +1,4 @@
-# The Real Story in X-Ray — plan — WAITING FOR GO
+# The Real Story in X-Ray — plan — BUILT LOCALLY, live check pending
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md).
@@ -19,7 +19,7 @@ not “true story.” A wholly made-up film shows nothing. No new tab, page or b
 ## Running cost: $0
 - Wikidata's public `based on` (P144) and `main subject` (P921) links, then Wikipedia summaries and
   pictures. Both are free with no key and are already used by X-Ray.
-- One Wikidata query per title; one Wikipedia summary per source/person/event, at most four; cached seven
+- One Wikidata query per title; one Wikipedia summary per source/person/event, at most six; cached seven
   days with the rest of X-Ray. Nothing new to run or pay for.
 
 ## My defaults (each: change it?)
@@ -70,11 +70,13 @@ not “true story.” A wholly made-up film shows nothing. No new tab, page or b
 - Run the full test suite.
 
 ## Steps (tick + commit + push each)
-- [ ] 1. `src/real-story.js`: `realStoryQuery` (P144/P921 + labels, descriptions, images, dates,
+- [x] 1. `src/real-story.js`: `realStoryQuery` (P144/P921 + labels, descriptions, images, dates,
        authors, Wikipedia pages), `parseRealStory`, `realStoryTimeline`; fixtures and tests.
-- [ ] 2. `src/app.js`: `realStorySection(item, imdb)` with the background fill, inserted after the
+- [x] 2. `src/app.js`: `realStorySection(item, imdb)` with the background fill, inserted after the
        story/episode block in `xrayFilm` and `xrayShow`; `styles.css` cards, photos and dates.
 - [ ] 3. Check 1440 + 390, full tests, push, verify live, notes (history, product-map), plan DONE.
+       Code and 684 tests are done. Chrome will not launch and GitHub is unreachable because this Mac’s
+       user/DNS service is failing; the 1440/390 render and live check are still outstanding.
 
 ## Gotchas found while building
 - P144/P921 are sparse and sometimes point to a franchise, edition or broad topic. Show the real label

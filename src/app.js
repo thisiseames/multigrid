@@ -122,6 +122,7 @@ import {
 import { canListen, dockPlace } from './audio-dock.js';
 import { agoText, episodeUrl, parseEpisode, parseShow, previousNumber, replayClips, scoringPlays, showSearchUrl, winChance } from './xray.js';
 import { atlanticLink, atlanticTitle, castQuery, directorWorksQuery, filmQuery, knownFor, parseCast, parseFilm, parseIntro, parsePerson, parseTitles, parsePersonId, parseSummary as parseWikiSummary, parseWikiImages, personByNameQuery, personInfoQuery, personWorksQuery, runtimeText, sparqlUrl, wikiImagesUrl, wikiIntroUrl, wikiSummaryUrl } from './films.js';
+import { parseRealStory, realStoryHeading, realStoryQuery, realStoryTimeline } from './real-story.js';
 import { PAIR_MINUTES, isSyncing, joinWithCode, lastSynced, offerCode, restartSync, setSyncsSocial, startSync, stopSync, syncsSocial } from './sync.js';
 import {
   closePopovers, coverage, el, fullscreen, hydrateIcons, icon, iconButton, layoutDiagram, openDialog, toast, togglePopover,
@@ -4386,6 +4387,10 @@ async function xrayShow(tile, name, source) {
   } else if (story) {
     parts.push(xrSection('The story', el('p', { class: 'xr-text', textContent: story })));
   }
+  if (show?.imdb && !listing) {
+    const real = realStorySection('', show.imdb);
+    if (real) parts.push(real);
+  }
   // Extras: trailers, promos and interviews. A dedicated recap card replaces the Recap row.
   if (show) {
     const extras = extrasSection(tile, extrasClips ?? [], null, { skipRecap: Boolean(recap?.clip) });
@@ -4825,6 +4830,63 @@ function triviaSection(wiki, imdb = '') {
     const facts = await filmsCached(`trivia:${page}`, () => wikiJson(wikiTextUrl(page)).then((answer) => (answer ? triviaFacts(extractOf(answer)) : null)));
     if (!facts || facts.length < 2) return;
     list.replaceChildren(...facts.map((fact) => el('li', {}, el('span', { class: 'xr-trivia-tag', textContent: fact.tag }), el('span', { textContent: fact.text }))));
+    section.style.display = '';
+  })().catch(() => {});
+  return section;
+}
+
+/** A short Wikipedia summary for a Real Story card; the rest stays on Wikipedia. */
+function realStoryText(text, max = 320) {
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max);
+  const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '));
+  return `${(end > 80 ? cut.slice(0, end + 1) : cut).trim()}…`;
+}
+
+function realStoryCard(entry) {
+  return el('div', { class: 'xr-real-card' },
+    entry.image ? el('img', { class: 'xr-real-art', src: entry.image, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.remove(); } } }) : null,
+    el('div', { class: 'xr-real-text' },
+      el('b', { textContent: entry.name }),
+      entry.description ? el('small', { textContent: entry.description }) : null,
+      entry.authors?.length ? el('small', { textContent: `By ${entry.authors.join(', ')}` }) : null,
+      entry.summary ? el('p', { class: 'xr-real-summary', textContent: entry.summary }) : null));
+}
+
+/** The source work and real people/events behind a title, filled in after X-Ray draws. */
+function realStorySection(item = '', imdb = '') {
+  if (!item && !imdb) return null;
+  const body = el('div', { class: 'xr-real-list' });
+  const section = xrSection('Based on', body);
+  section.style.display = 'none';
+  (async () => {
+    const story = await filmsCached(`realstory:${item || imdb}`, () => askWikidata(realStoryQuery({ item, imdb })).then((answer) => (answer ? parseRealStory(answer) || { sources: [], subjects: [] } : null)));
+    if (!story || (!story.sources.length && !story.subjects.length)) { section.remove(); return; }
+    const enrich = async (entry) => {
+      const summary = entry.wiki ? await filmSummary(entry.wiki) : null;
+      return { ...entry, summary: realStoryText(summary?.text || ''), image: entry.image || summary?.image || '' };
+    };
+    const [sources, subjects] = await Promise.all([
+      Promise.all(story.sources.map(enrich)),
+      Promise.all(story.subjects.map(enrich)),
+    ]);
+    const blocks = [];
+    if (sources.length) {
+      if (subjects.length) blocks.push(el('h4', { class: 'xr-subh', textContent: 'Based on' }));
+      blocks.push(el('div', { class: 'xr-real-list' }, ...sources.map(realStoryCard)));
+    }
+    if (subjects.length) {
+      if (sources.length) blocks.push(el('h4', { class: 'xr-subh', textContent: 'What really happened' }));
+      blocks.push(el('div', { class: 'xr-real-list' }, ...subjects.map(realStoryCard)));
+    }
+    const dates = realStoryTimeline(story);
+    if (dates.length >= 2) {
+      blocks.push(el('h4', { class: 'xr-subh', textContent: 'Key dates' }),
+        el('ul', { class: 'xr-real-dates' }, ...dates.map((fact) => el('li', {}, el('b', { textContent: String(fact.year) }), el('span', { textContent: fact.text })))));
+    }
+    section.querySelector('.xr-h').textContent = realStoryHeading(story);
+    body.replaceChildren(...blocks, el('p', { class: 'ly-credit', textContent: 'From Wikipedia and Wikidata' }));
     section.style.display = '';
   })().catch(() => {});
   return section;
@@ -6445,6 +6507,8 @@ async function xrayFilm(tile, name, ref, listing) {
     parts.push(xrSection('The story', el('p', { class: 'xr-text', textContent: story.trim() }),
       film.wiki ? el('a', { class: 'xr-more', href: `https://en.wikipedia.org/wiki/${film.wiki}`, target: '_blank', rel: 'noopener noreferrer', textContent: 'More on Wikipedia' }) : null));
   }
+  const real = realStorySection(film.id, film.imdb);
+  if (real) parts.push(real);
   // Extras: the trailer and the job's clips at once; behind the scenes and interviews for any film join
   // when one YouTube search (via r.jina.ai) answers, so X-Ray never waits for it.
   const trailer = film.trailer ? { id: film.trailer, title: `${film.name}: official trailer`, note: 'Trailer · YouTube' } : null;
