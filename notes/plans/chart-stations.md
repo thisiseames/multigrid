@@ -1,4 +1,4 @@
-# Chart stations — plan (waiting for the owner's go)
+# Chart stations — DONE (Nov 30; live)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Owner's devices: MacBook (Chrome) + iPhone (Chrome).
@@ -46,7 +46,7 @@ Music player: the chart in order, then it carries on as a radio built from the c
 - [x] 1. Charts job: Canadian Hot 100; top 50 (Billboard 200: 25); Home row still 10 + tests.
 - [x] 2. src/song-radio.js: station queue + movement labels + tests; app.js: start a station (chart then radio).
 - [x] 3. Music menu Charts tab (laptop + phone sheet), Up next with places.
-- [ ] 4. Check at 1280 + 390 locally, push, verify live (after the job's next run), notes (history, product-map), plan DONE.
+- [x] 4. Check at 1280 + 390 locally, push, verify live (after the job's next run), notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
 - Step 1: tools/build-charts.mjs per-chart `top` (song charts 50, Billboard 200 25, album charts 10), Canadian Hot
@@ -61,3 +61,5 @@ Music player: the chart in order, then it carries on as a radio built from the c
 - Step 3: stationsShelf (loadJob charts.json when the tab opens), Up next on the Charts tab above the cards, heading
   "Hot 100 · Station". Tabs scroll on a narrow phone. Test: scratchpad station.mjs (routes charts.json to the job's
   new output until the live job runs).
+- Step 4: the charts job ran at 3:18 pm (Nov 30): live charts.json has 8 charts (Hot 100 50, Canadian Hot 100 50,
+  Billboard 200 25, song charts 25). Checked live at 1280 and 390: Canadian Hot 100 and Billboard 200 start in ~2 s.
