@@ -108,9 +108,10 @@ import { topicInput, topicOf } from './topic-feeds.js';
 import { FOLLOWING_INPUT, mergeSeen as mergeTikTokSeen, seenMap as tiktokSeenMap, setFollowingAccounts, writeSeen as writeTikTokSeen } from './tiktok-following.js';
 import { dockForSync as tiktokDockForSync, isDocked as isTikTokDocked, moveDock as moveTikTokDock, readDock as readTikTokDock, toggleDock as toggleTikTokDock, writeDock as writeTikTokDock } from './tiktok-dock.js';
 import { ageDays as videoAge, musicVideos, recentVideos, videoSearchUrl, videoSongTitle } from './music-videos.js';
+import { buildMix, groupArtists, mixDay, mixName, notePlay, readPlays } from './daily-mixes.js';
 import { QUICK_SKIP, chartLabel, creditLead, stationQueue, stationsOf, dropArtist, pickRadioVideo, songKey, markHeard, mixRadio, nextSeedArtist, radioNeedsMore, readHeard, refillRadio, removeFromRadio, roundRobin } from './song-radio.js';
 import { ROUNDS as ARTIST_ROUNDS, artistKey, artistPool, artistsForYou, emptyArtistTaste, leadArtist, mergeArtistTaste, neighbours as artistNeighbours, nextArtistPair } from './pick-artists.js';
-import { READER_HEADERS as FAL_HEADERS, deezerSearchUrl, deezerTopUrl, fansAlsoLike, fansText, forYou, parseSimilar, parseTop, pickDeezer, readJson as falJson, similarUrl } from './fans-also-like.js';
+import { READER_HEADERS as FAL_HEADERS, deezerRelatedUrl, deezerSearchUrl, deezerTopUrl, fansAlsoLike, fansText, forYou, parseSimilar, parseTop, pickDeezer, readJson as falJson, similarUrl } from './fans-also-like.js';
 import {
   addToDock, canPinToDock, dockItems, dockShared, freeDockSlots, withSharedDock, isAdded as isDockAdded, isPinned as isDockPinned,
   loadDock, movePin as moveDockPin, noteOpen as noteDockOpen, pin as dockPin, removeFromDock,
@@ -5307,9 +5308,10 @@ const RADIO_SIMILAR = 10;
 const radioTop = (id) => falAsk(`top10:${id}`, deezerTopUrl(id, 10), (answer) => parseTop(answer));
 /** An artist's own top songs (Deezer), up to 10. */
 async function radioSongsOf(name) {
-  const artist = await falDeezer(name).catch(() => null);
+  // A read that fails (the reader is busy) is asked once more; failures aren't kept.
+  const artist = (await falDeezer(name).catch(() => null)) || (await falDeezer(name).catch(() => null));
   if (!artist?.id) return [];
-  const top = (await radioTop(artist.id).catch(() => null)) || [];
+  const top = (await radioTop(artist.id).catch(() => null)) || (await radioTop(artist.id).catch(() => null)) || [];
   const key = artistKey(name);
   const own = top.filter((song) => artistKey(song.artist) === key);
   // Their own songs only: an artist's Deezer top can be songs credited to someone else.
@@ -5515,7 +5517,7 @@ function radioStep(delta) {
     const at = Number(musicPlayer?.info?.()?.at);
     const quick = Number.isFinite(at) ? at < QUICK_SKIP : Date.now() - (radio.startedAt || 0) < QUICK_SKIP * 1000;
     // A chart station's chart songs stay in (a skip just moves on).
-    if (song && quick && !song.place && artistKey(song.artist) !== artistKey(radio.start)) radio.queue = dropArtist(radio.queue, radio.index, song.artist);
+    if (song && quick && !song.place && artistKey(song.artist) !== artistKey(radio.start) && !radio.keep?.has(artistKey(song.artist))) radio.queue = dropArtist(radio.queue, radio.index, song.artist);
     radioPlay(radio.index + 1);
   } else if (radio.index > 0) radioPlay(radio.index - 1);
 }
@@ -5554,7 +5556,7 @@ function radioSection() {
 }
 
 /** "Radio · Drake" or, for a chart station, "Hot 100 · Station". */
-const radioTitle = () => (radio?.station ? `${radio.start} · Station` : `Radio · ${radio?.start || ''}`);
+const radioTitle = () => (radio?.mix ? radio.start : radio?.station ? `${radio.start} · Station` : `Radio · ${radio?.start || ''}`);
 
 /** A Billboard 200 album's song: the artist's most popular song from that album (Deezer), else their top song. */
 async function radioAlbumSong(song) {
@@ -5578,6 +5580,133 @@ async function startStation(chart) {
   toast(`Starting the ${chart.name} station…`);
   paintRadio();
   await radioPlay(0);
+}
+
+/* Daily mixes (hand-off notes: notes/plans/daily-mixes.md): 3–6 mixes a day from your Music artists, grouped by how
+   alike they are (For you's ListenBrainz rows), each ~50 songs of their top songs and their similar artists' (Deezer,
+   as Song radio), played through the radio engine. Made once a day (6 am), kept on this device. */
+const MIXES_KEY = 'multigrid.dailymixes.v1';
+let dmBuilding = null;
+function dailyMixes() {
+  try {
+    const kept = JSON.parse(localStorage.getItem(MIXES_KEY) || 'null');
+    return kept?.day === mixDay() && Array.isArray(kept.mixes) && kept.mixes.length ? kept.mixes : null;
+  } catch { return null; }
+}
+/** Makes today's mixes once (in the background); the Music menu and Home redraw when they're ready. */
+function checkDailyMixes() {
+  if (dailyMixes() || dmBuilding || !musicLibrary().length) return dmBuilding;
+  dmBuilding = buildDailyMixes().catch(() => null).finally(() => {
+    dmBuilding = null;
+    if (!$('music-menu').hidden && musicMenuView.mode === 'root' && musicRootTab === 'foryou') buildMusicMenu();
+    if (homeOpen || document.body.classList.contains('is-wall')) drawHome();
+  });
+  return dmBuilding;
+}
+async function buildDailyMixes() {
+  const library = musicLibrary();
+  if (!library.length) return null;
+  // How alike your artists are: Deezer's related artists (fast; knows artists ListenBrainz has nothing for), then For
+  // you's ListenBrainz rows when they're there.
+  checkForYou().catch(() => {});
+  const fans = {};
+  const relatedOf = (id) => falAsk(`rel:${id}`, deezerRelatedUrl(id), (answer) => (answer?.data ?? []).filter((item) => item?.name).map((item) => ({ name: item.name }))).catch(() => null);
+  const rows = await sixAtATime(library, async (group) => {
+    const artist = capsToTitle(group.channel.name);
+    // A read that fails (the reader is busy) is asked once more: a missing list would split a mix.
+    const found = (await falDeezer(artist).catch(() => null)) || (await falDeezer(artist).catch(() => null));
+    if (found?.fans) fans[artistKey(artist)] = found.fans;
+    const related = found?.id ? ((await relatedOf(found.id)) || (await relatedOf(found.id)) || []) : [];
+    return { artist, similar: [...related, ...(fy.rows.get(group.channel.name) || [])] };
+  });
+  const mine = new Set(rows.map((row) => artistKey(row.artist)));
+  const plays = readPlays();
+  const day = mixDay();
+  const heard = readHeard();
+  const mixes = [];
+  for (const artists of groupArtists(rows)) {
+    const { lead, name, rest } = mixName(artists, plays, fans);
+    // Their similar artists you don't have, the ones most of the group share first.
+    const tally = new Map();
+    for (const artist of artists) {
+      (rows.find((row) => row.artist === artist)?.similar || []).slice(0, 15).forEach((entry, at) => {
+        const key = artistKey(entry.name);
+        if (!key || mine.has(key)) return;
+        const kept = tally.get(key) || { name: entry.name, score: 0 };
+        kept.score += 15 - at;
+        tally.set(key, kept);
+      });
+    }
+    const others = [...tally.values()].sort((a, b) => b.score - a.score).map((entry) => entry.name);
+    const own = await sixAtATime(artists, async (artist) => ({ artist, songs: await radioSongsOf(artist) }));
+    const theirs = await sixAtATime(others.slice(0, 8), async (artist) => ({ artist, songs: await radioSongsOf(artist) }));
+    // No Christmas songs in a mix (December charts are full of them).
+    const merry = (groups) => groups.map((g) => ({ ...g, songs: g.songs.filter((song) => !HOLIDAY_SONG.test(`${song.title} ${song.album || ''}`)) }));
+    const songs = buildMix({ own: merry(own), others: merry(theirs), heard, seed: `${day}|${lead}` });
+    if (songs.length < 10) continue;
+    // Who else is in it, for a mix of one of your artists: "With Ozuna, J. Balvin, Rauw Alejandro".
+    const also = [...new Set(songs.map((song) => creditLead(song.artist)).filter((artist) => !artists.some((own) => artistKey(own) === artistKey(artist))))].slice(0, 3);
+    mixes.push({ name, lead, rest, also, artists, pool: others.slice(8, 30), songs });
+  }
+  if (!mixes.length) return null;
+  try { localStorage.setItem(MIXES_KEY, JSON.stringify({ day, mixes })); } catch { /* full: made again next time */ }
+  return mixes;
+}
+/** fn over each item, six at a time (the reader drops requests when asked for dozens at once); results in order. */
+async function sixAtATime(items, fn) {
+  const out = new Array(items.length);
+  let next = 0;
+  const worker = async () => { while (next < items.length) { const at = next++; out[at] = await fn(items[at], at); } };
+  await Promise.all(Array.from({ length: Math.min(6, items.length) }, worker));
+  return out;
+}
+/** "Kanye West, The Weeknd" (your other artists in it), or "With Ozuna, J. Balvin" for a mix of one of yours. */
+const mixLine = (mix) => (mix.rest?.length ? mix.rest.join(', ') : mix.also?.length ? `With ${mix.also.join(', ')}` : `${mix.songs.length} songs`);
+/** A mix's cover: four of its artists' photos, two by two. */
+function mixCover(mix, cls = 'mix-cover') {
+  const faces = [...mix.artists, ...mix.songs.map((song) => creditLead(song.artist))].filter((name, at, list) => list.findIndex((other) => artistKey(other) === artistKey(name)) === at).slice(0, 4);
+  return el('span', { class: cls }, ...faces.map((name) => falPicture(name, 'mix-face')), el('span', { class: 'mix-cover-name', textContent: mix.lead }));
+}
+/** Plays a mix: its songs in order, then on as radio from its artists. */
+async function playMix(mix) {
+  if (!mix?.songs?.length) return;
+  const token = {};
+  radio = {
+    start: mix.name, mix: true, queue: mix.songs.map((song) => ({ ...song })), index: 0, grown: [], liked: [], used: new Set(),
+    pool: [...mix.artists, ...(mix.pool || [])], keep: new Set(mix.artists.map(artistKey)), growing: false, token, loading: false,
+  };
+  musicMenuView = { mode: 'root' };
+  musicRootTab = 'foryou';
+  toast(`Starting ${mix.name}…`);
+  paintRadio();
+  await radioPlay(0);
+}
+/** Music → For you: Your mixes. */
+function mixesShelf() {
+  if (!musicLibrary().length) return null;
+  const mixes = dailyMixes();
+  if (!mixes) {
+    checkDailyMixes();
+    return el('section', { class: 'music-artist-section mix-section' }, el('h3', { textContent: 'Your mixes' }), el('p', { class: 'music-empty', textContent: "Making today's mixes…" }));
+  }
+  return el('section', { class: 'music-artist-section mix-section' },
+    el('h3', { textContent: 'Your mixes' }),
+    el('ul', { class: 'mix-list' }, ...mixes.map((mix) => el('li', {}, el('button', {
+      type: 'button', class: `mix-card${radio?.mix && radio.start === mix.name && musicState?.radio ? ' is-on' : ''}`, title: `Play ${mix.name}`,
+      on: { click: () => playMix(mix) },
+    }, mixCover(mix), el('b', { textContent: mix.name }), el('small', { textContent: mixLine(mix) }))))));
+}
+/** Home: the Your mixes row. */
+function mixCards() {
+  const mixes = dailyMixes();
+  if (!mixes) { checkDailyMixes(); return []; }
+  return mixes.map((mix) => ({
+    key: `mix:${mix.lead}`, label: 'Your mixes', title: mix.name,
+    meta: mixLine(mix), cardMeta: mixLine(mix),
+    art: () => el('span', { class: 'title-card mix-home-card' }, mixCover(mix), el('span', { class: 'title-card-kind', textContent: 'Mix' }), el('span', { class: 'title-card-name', textContent: mix.name })),
+    playLabel: 'Play',
+    play: () => playMix(mix),
+  }));
 }
 
 /** Music → Charts: one card per Billboard station (charts.json, loaded when the tab opens). */
@@ -9717,6 +9846,8 @@ function beginMusic(group, album, tracks, index, at = 0) {
     musicPlayer.setMuted(muted);
   }
   if (musicPlayer) musicPlayer.onEnded = null;
+  // Daily mixes are named after the artist you play most.
+  notePlay(group.channel.name);
   if (!queue.length) {
     musicTracks.set(list, { loading: true });
     hydrateMusicTracks(list, musicPlayer);
@@ -10929,7 +11060,7 @@ function buildMusicMenu() {
     const tabs = el('div', { class: 'addp-pills music-tabs', role: 'tablist' }, tab('artists', 'Artists'), hasNew ? tab('new', `New releases · ${(nr.items?.length || 0) + newMusicVideos({ recent: true }).length}`) : null, tab('foryou', 'For you'), tab('charts', 'Charts'));
     body = !groups.length ? null
       : musicRootTab === 'new' ? el('div', {}, tabs, newVideosStrip(), newReleasesShelf())
-      : musicRootTab === 'foryou' ? el('div', {}, tabs, forYouShelf())
+      : musicRootTab === 'foryou' ? el('div', {}, tabs, radio?.mix ? radioSection() : null, mixesShelf(), forYouShelf())
       : musicRootTab === 'charts' ? el('div', {}, tabs, radio?.station ? radioSection() : null, stationsShelf())
       : el('div', {}, tabs, radioSection(), el('section', { class: 'music-artist-section' },
         null,
@@ -12249,7 +12380,7 @@ async function drawHome() {
   matchdayRow?.classList.add('is-matchday');
   md.drawnData = Boolean(md.data);
   // The owner's order and choice of rows (Edit home); Matchday leads until its post-match hold ends.
-  const rowItems = { continue: cont, newmusic: newReleaseCards(), newvideos: newVideoCards(), recent: recentGridItems(), teams, fresh, onnow: onNow, ten: tenTop, netflix: netflixTop, trending: trendingTop, trailers: trailerTop, ...pickRows };
+  const rowItems = { continue: cont, newmusic: newReleaseCards(), newvideos: newVideoCards(), mixes: mixCards(), recent: recentGridItems(), teams, fresh, onnow: onNow, ten: tenTop, netflix: netflixTop, trending: trendingTop, trailers: trailerTop, ...pickRows };
   const visibleRows = layout.rows.filter((row) => row.on);
   let previewRows = preview?.rows;
   if (preview?.id === 'morning' && weekend) previewRows = ['teams', 'fresh', 'continue', 'onnow', 'ten', 'netflix', 'trending', 'recent'];

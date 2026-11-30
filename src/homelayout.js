@@ -23,6 +23,8 @@ export const HOME_ROWS = [
   { id: 'newmusic', title: 'New releases' },
   // Your artists' newest official videos, the last 30 days marked New (notes/plans/music-videos.md).
   { id: 'newvideos', title: 'Latest music videos' },
+  // Your mixes: the day's mixes made from your artists (notes/plans/daily-mixes.md).
+  { id: 'mixes', title: 'Your mixes' },
   { id: 'recent', title: 'Recent grids' },
   { id: 'teams', title: 'Your teams' },
   { id: 'fresh', title: 'New today' },
@@ -41,22 +43,22 @@ export const HOME_ROWS = [
 export const DAYPARTS = [
   {
     id: 'morning', label: 'Morning edition', from: 5, to: 11,
-    rows: ['continue', 'newmusic', 'newvideos', 'teams', 'fresh', 'onnow', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'trailers', 'youtube', 'recent'],
+    rows: ['continue', 'newmusic', 'newvideos', 'mixes', 'teams', 'fresh', 'onnow', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'trailers', 'youtube', 'recent'],
     hero: ['teamsLive', 'continue', 'fresh', 'teamsPost', 'onnow', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'youtube'],
   },
   {
     id: 'afternoon', label: 'Afternoon edition', from: 11, to: 17,
-    rows: ['teams', 'onnow', 'continue', 'newmusic', 'newvideos', 'fresh', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'trailers', 'youtube', 'recent'],
+    rows: ['teams', 'onnow', 'continue', 'newmusic', 'newvideos', 'mixes', 'fresh', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'trailers', 'youtube', 'recent'],
     hero: ['teamsLive', 'onnow', 'continue', 'fresh', 'teamsPost', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'youtube'],
   },
   {
     id: 'prime', label: 'Prime time', from: 17, to: 23,
-    rows: ['teams', 'onnow', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'trailers', 'youtube', 'fresh', 'continue', 'newmusic', 'newvideos', 'recent'],
+    rows: ['teams', 'onnow', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'trailers', 'youtube', 'fresh', 'continue', 'newmusic', 'newvideos', 'mixes', 'recent'],
     hero: ['teamsLive', 'onnow', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'youtube', 'fresh', 'continue', 'teamsPost'],
   },
   {
     id: 'late', label: 'After hours', from: 23, to: 5,
-    rows: ['continue', 'newmusic', 'newvideos', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'trailers', 'youtube', 'fresh', 'onnow', 'teams', 'recent'],
+    rows: ['continue', 'newmusic', 'newvideos', 'mixes', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'trailers', 'youtube', 'fresh', 'onnow', 'teams', 'recent'],
     hero: ['continue', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'youtube', 'fresh', 'onnow', 'teamsLive', 'teamsPost'],
   },
 ];
@@ -117,6 +119,13 @@ export function homeLayout(saved) {
     // Latest music videos goes right under New releases.
     if (row.id === 'newvideos') {
       const after = order.indexOf('newmusic');
+      if (after >= 0) order.splice(after + 1, 0, row.id);
+      else order.push(row.id);
+      continue;
+    }
+    // Your mixes goes right under Latest music videos.
+    if (row.id === 'mixes') {
+      const after = order.indexOf('newvideos');
       if (after >= 0) order.splice(after + 1, 0, row.id);
       else order.push(row.id);
       continue;
