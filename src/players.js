@@ -283,6 +283,16 @@ function youtubePlayer(source, options) {
     showResumed(frame.parentElement, point, () => { api?.seekTo(0, true); forgetPlace(key); });
   };
 
+  // YouTube switches captions on by itself for a video that starts muted — and every tile starts muted so it can
+  // autoplay. Turn them off once per video; the player's own CC button still turns them on (owner, Nov 30).
+  const captionsDoneFor = new Set();
+  const captionsOff = () => {
+    const id = api?.getVideoData?.()?.video_id || '';
+    if (!api || captionsDoneFor.has(id)) return;
+    if (id) captionsDoneFor.add(id);
+    try { api.unloadModule?.('captions'); api.unloadModule?.('cc'); } catch { /* an older player */ }
+  };
+
   const self = {
     el: frame,
     canMute: true,
@@ -345,6 +355,7 @@ function youtubePlayer(source, options) {
           events: {
             onReady() {
               api = player;
+              captionsOff();
               api.setVolume(level);
               if (wanted) api.mute(); else api.unMute();
               showPlace();
@@ -354,6 +365,7 @@ function youtubePlayer(source, options) {
             },
             onStateChange(event) {
               showPlace();
+              if (event.data === 1) captionsOff();
               if (event.data === 1) onPlayState?.(false);
               if (event.data === 2) onPlayState?.(true);
               if (event.data === 1) maybeResume();
