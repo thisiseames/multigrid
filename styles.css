@@ -5316,3 +5316,5 @@ body.is-phone .reels-search-input { font-size: 16px; }
   .ticker.is-game .ticker-box { flex: 1; max-width: none; justify-content: flex-start; border-right: 0; font-size: 13px; }
   .ticker.is-game .ticker-score { overflow: visible; }
 }
+/* A live status from the last visit, until this visit's check answers (owner, Nov 30). */
+.live-badge.is-stale { opacity: .5; }

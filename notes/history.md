@@ -618,3 +618,5 @@ Outside dependencies that can break without notice: r.jina.ai (free, unkeyed ~20
 - Nov 30: Ticker: team logos beside each side of the live score; on the phone, Game mode with a game on gives the whole ticker to the score (headlines hidden while it is), with "1/2" when several games take turns (owner).
 
 - Nov 30: Ticker: removed the "1/5" game counter (owner); games still take turns every 6 s.
+
+- Nov 30: Live checks faster (owner: "why does it take so long to look up lives"): each answer shows as it arrives (not after all), YouTube checks run at the same time instead of after, starred TikToks first, and the last answers are kept (multigrid.livestatus.v1, 6 h) and shown lighter until this visit's check answers. 6 YouTube news channels: first answer 36 s → 4 s, all 36 s → 7 s; after reload the last results show at once. (A captions-off fix was proposed but not approved; nothing shipped for it.)

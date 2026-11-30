@@ -7119,6 +7119,18 @@ const sharedVerticalTile = (workspace) => {
 };
 
 const liveStatus = new Map();
+// The last answers are kept, so opening MULTIGRID shows what was live a few minutes ago at once (marked `stale`,
+// shown lighter) while the fresh checks come in (owner, Nov 30: "why does it take so long to look up lives").
+const LIVE_STATUS_KEY = 'multigrid.livestatus.v1';
+try {
+  const kept = JSON.parse(localStorage.getItem(LIVE_STATUS_KEY) || '{}') || {};
+  for (const [key, status] of Object.entries(kept)) {
+    if (status && Date.now() - (status.at || 0) < 6 * 60 * 60 * 1000) liveStatus.set(key, { ...status, stale: true });
+  }
+} catch { /* nothing kept */ }
+let liveSoonTimer = 0;
+/** Each answer shows as soon as it comes, not when every channel has answered. */
+const afterLiveStatusesSoon = () => { clearTimeout(liveSoonTimer); liveSoonTimer = setTimeout(() => afterLiveStatuses(), 250); };
 let liveSignature = '';
 let liveMenuSignature = '';
 let livePollBusy = false;
@@ -7169,7 +7181,10 @@ const liveStatusFor = (input) => {
 
 const liveStatusBadge = (status) => {
   if (!status) return el('span', { class: 'live-badge is-small is-offline', textContent: 'Checking' });
-  return status.live ? liveTag() : el('span', { class: 'live-badge is-small is-offline', textContent: 'Offline' });
+  const badge = status.live ? liveTag() : el('span', { class: 'live-badge is-small is-offline', textContent: 'Offline' });
+  // From the last visit, until this visit's check answers: shown lighter.
+  if (status.stale) { badge.classList.add('is-stale'); badge.title = 'Last check — updating'; }
+  return badge;
 };
 
 const liveArt = (status, className = 'fart', platform = 'tiktok') => {
@@ -7199,6 +7214,14 @@ function syncLiveButton() {
 /** Redraws the badge, cards and open menu only when a status, title or viewer count changed. */
 function afterLiveStatuses() {
   syncLiveButton();
+  try {
+    const keep = {};
+    for (const [key, status] of liveStatus) {
+      if (status?.stale) continue;
+      keep[key] = { live: Boolean(status?.live), title: status?.title || '', viewers: status?.viewers || 0, name: status?.name || '', username: status?.username || '', avatar: status?.avatar || status?.logo || '', at: status?.at || Date.now() };
+    }
+    if (Object.keys(keep).length) localStorage.setItem(LIVE_STATUS_KEY, JSON.stringify(keep));
+  } catch { /* not kept */ }
   const accounts = savedLiveAccounts();
   const cardSignature = JSON.stringify(accounts.map((account) => {
     const status = liveStatus.get(account.key);
@@ -7239,7 +7262,13 @@ async function refreshLiveStatuses() {
     const wanted = new Set(accounts.map((account) => account.key));
     for (const key of [...liveStatus.keys()]) if (!wanted.has(key)) liveStatus.delete(key);
     const sound = document.documentElement.dataset.multigridSound === '1';
-    const quick = accounts.filter((account) => account.platform !== 'youtube').slice(0, 20);
+    // YouTube is checked at the same time, not after (it reads two at a time through the reader).
+    refreshYouTubeStatuses(accounts.filter((account) => account.platform === 'youtube'));
+    // Starred TikTok accounts first.
+    const starred = new Set(readTikTokDock().map((name) => `tiktok:${name.toLocaleLowerCase()}`));
+    const quick = accounts.filter((account) => account.platform !== 'youtube')
+      .sort((a, b) => Number(starred.has(b.key)) - Number(starred.has(a.key)))
+      .slice(0, 20);
     await Promise.all(quick.map(async (account) => {
       let reply = null;
       if (account.platform === 'tiktok') {
@@ -7251,13 +7280,12 @@ async function refreshLiveStatuses() {
       } else if (account.platform === 'kick') {
         reply = await kickStatus(account.username);
       }
-      if (reply && !reply.error) liveStatus.set(account.key, reply);
+      if (reply && !reply.error) { liveStatus.set(account.key, { ...reply, at: Date.now() }); afterLiveStatusesSoon(); }
     }));
   } finally {
     livePollBusy = false;
   }
   afterLiveStatuses();
-  refreshYouTubeStatuses(accounts.filter((account) => account.platform === 'youtube'));
 }
 
 /** YouTube statuses are read two at a time by youtube-live.js and kept for five minutes. */
@@ -7267,7 +7295,7 @@ async function refreshYouTubeStatuses(accounts = savedLiveAccounts('youtube'), {
   try {
     await Promise.all(accounts.slice(0, 40).map(async (account) => {
       const reply = await youtubeLiveStatus(account.username, account.item.name, { force });
-      if (reply) liveStatus.set(account.key, reply);
+      if (reply) { liveStatus.set(account.key, { ...reply, at: Date.now() }); afterLiveStatusesSoon(); }
     }));
   } finally {
     youtubePollBusy = false;
