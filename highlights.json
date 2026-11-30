@@ -1,5 +1,5 @@
 {
- "updated": 1796004871538,
+ "updated": 1796006469296,
  "games": {
   "401873080": {
    "league": "NFL",
@@ -1223,6 +1223,11 @@
      "id": "XBuU8mBB8AQ",
      "title": "NUGGETS at RAPTORS | FULL GAME HIGHLIGHTS | November 29, 2026",
      "rank": 3.5
+    },
+    {
+     "id": "M67yuIDY8bw",
+     "title": "Toronto Raptors vs. Denver Nuggets | NBA Highlights",
+     "rank": 3
     }
    ]
   },
@@ -1231,7 +1236,23 @@
    "title": "Trail Blazers 112–109 Pelicans",
    "start": 1795993200000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "ehu6OJkKvLE",
+     "title": "PELICANS at TRAIL BLAZERS | FULL GAME HIGHLIGHTS | November 29, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "5vpOKy-FhE4",
+     "title": "Game Highlights: Portland Trail Blazers 112, New Orleans Pelicans 109| Nov. 29, 2026",
+     "rank": 2.5
+    },
+    {
+     "id": "Q9zpmYI3STU",
+     "title": "Ja Morant Highlights (24 Points, 10 Assists) Trail Blazers 112,  Pelicans 109| Nov. 29, 2026",
+     "rank": 1
+    }
+   ]
   }
  },
  "clubs": {
