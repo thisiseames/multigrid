@@ -7225,11 +7225,11 @@ function afterLiveStatuses() {
   const accounts = savedLiveAccounts();
   const cardSignature = JSON.stringify(accounts.map((account) => {
     const status = liveStatus.get(account.key);
-    return [account.key, Boolean(status?.live), status?.title || '', status?.username || ''];
+    return [account.key, Boolean(status?.live), status?.title || '', status?.username || '', Boolean(status?.stale)];
   }));
   const menuSignature = JSON.stringify(accounts.map((account) => {
     const status = liveStatus.get(account.key);
-    return [account.key, Boolean(status?.live), status?.title || '', status?.username || '', status?.name || '', status?.viewers || 0];
+    return [account.key, Boolean(status?.live), status?.title || '', status?.username || '', status?.name || '', status?.viewers || 0, Boolean(status?.stale)];
   }));
   const cardChanged = cardSignature !== liveSignature;
   if (cardChanged) {
