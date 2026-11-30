@@ -7264,11 +7264,8 @@ async function refreshLiveStatuses() {
     const sound = document.documentElement.dataset.multigridSound === '1';
     // YouTube is checked at the same time, not after (it reads two at a time through the reader).
     refreshYouTubeStatuses(accounts.filter((account) => account.platform === 'youtube'));
-    // Starred TikTok accounts first.
-    const starred = new Set(readTikTokDock().map((name) => `tiktok:${name.toLocaleLowerCase()}`));
-    const quick = accounts.filter((account) => account.platform !== 'youtube')
-      .sort((a, b) => Number(starred.has(b.key)) - Number(starred.has(a.key)))
-      .slice(0, 20);
+    // Only the Live folder decides what's checked: starred TikTok accounts are a different thing (owner, Nov 30).
+    const quick = accounts.filter((account) => account.platform !== 'youtube').slice(0, 20);
     await Promise.all(quick.map(async (account) => {
       let reply = null;
       if (account.platform === 'tiktok') {

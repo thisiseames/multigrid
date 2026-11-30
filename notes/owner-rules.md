@@ -218,3 +218,4 @@ Owner: "It's like building two bathrooms, and one bathroom has a nice sink, and 
 
 ## The owner's devices
 Nov 29, owner: "I don't have an iPad." His devices are an Intel MacBook (Chrome) and an iPhone. The iPad in history.md is Paige's (her own sync code). Never list an iPad as his device.
+- Starred TikTok accounts (the TikTok menu's favourites dock) and the accounts in the Live folder are two different groups (owner, Nov 29–30, said twice). Never use one to choose or rank the other — not for live checks, not for Following, not for anything.
