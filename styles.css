@@ -5014,6 +5014,11 @@ body.is-phone .today-calendar-button { width: 40px; height: 40px; }
 body.is-phone .popover.music-menu.is-sheet { max-height: none; }
 
 body.music-sheet .sheet-head { display: none; }
+/* Music has its own heading, so it starts right under the grab bar, not 64px down where the hidden one was (owner, Nov 30). */
+body.is-phone.music-sheet .popover.music-menu.is-sheet { top: calc(env(safe-area-inset-top) + 40px + 22px) !important; }
+@media (hover: none) and (max-height: 500px) {
+  body.is-phone.music-sheet .popover.music-menu.is-sheet { top: calc(env(safe-area-inset-top) + 10px + 22px) !important; }
+}
 .music-volume-wrap { position: relative; display: inline-flex; }
 .music-volume-pop { position: absolute; right: -4px; bottom: calc(100% + 6px); z-index: 12; display: flex; align-items: center; width: 174px; padding: 9px 10px; border: 1px solid var(--border-strong); border-radius: 10px; background: #0b0b0d; box-shadow: 0 12px 30px rgba(0, 0, 0, .55); }
 .music-volume-pop[hidden] { display: none; }
