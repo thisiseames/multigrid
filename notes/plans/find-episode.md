@@ -1,4 +1,4 @@
-# Find the episode — plan (waiting for the owner's go)
+# Find the episode — DONE (Dec 1; live)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Owner's devices: MacBook (Chrome) + iPhone (Chrome).
@@ -36,8 +36,16 @@ party") and get the episode; Play opens it on the series site, as X-Ray's Episod
 - The test machine's network blocks some *.fandom.com wikis; those checks run through the reader.
 
 ## Steps (tick + commit + push each)
-- [ ] 1. src/find-episode.js: wiki lookup + result matching, summary search + tests.
-- [ ] 2. X-Ray Episodes: Find a scene box and results with Play (laptop + phone).
-- [ ] 3. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
+- [x] 1. src/find-episode.js: wiki lookup + result matching, summary search + tests.
+- [x] 2. X-Ray Episodes: Find a scene box and results with Play (laptop + phone).
+- [x] 3. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
+- src/find-episode.js wikiSlugs ("The Bear" → thebear, the-bear, bear), wikiSearchUrl (+ reader copy), wikiTitles,
+  episodesFromWiki (page titles = TVmaze names; "(episode)"-style suffixes dropped; other pages ignored),
+  episodesFromSummaries (word overlap, stop words out), findResults. Tests: tests/find-episode.test.mjs.
+- app.js findSceneBox in episodesSection (now given the show's name); wikiEpisodes remembers the wiki per show (''
+  = none) and rejects a wiki whose pages aren't this show's episodes. The Fandom search API returns empty snippets,
+  so results show the episode summary, not the matching line (change from default 3). Test: scratchpad findep.mjs
+  (Friends + Succession on Atlantic, 1280 + 390). The "Failed to fetch" page errors in that test come from the
+  Atlantic iframe, not MULTIGRID.

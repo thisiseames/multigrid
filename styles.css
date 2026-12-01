@@ -5372,3 +5372,12 @@ body.is-phone .mix-list > li { width: 132px; }
 .mix-home-card .mix-cover { position: absolute; inset: 0; border-radius: 0; }
 .mix-home-card .mix-cover-name { display: none; }
 .mix-home-card .title-card-kind, .mix-home-card .title-card-name { position: relative; z-index: 1; }
+
+/* Find the episode (notes/plans/find-episode.md): the search box at the top of X-Ray's Episodes. */
+.xr-find { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.xr-find-field { display: flex; align-items: center; gap: 8px; padding: 0 12px; height: 38px; border-radius: 10px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.08); color: var(--text-2); }
+.xr-find-field:focus-within { border-color: rgba(245,245,247,.5); }
+.xr-find-input { flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; color: var(--text); font-size: 14px; outline: none; }
+.xr-find-note { color: var(--text-2); font-size: 12px; }
+.xr-find-note:empty { display: none; }
+.xr-find-results { max-height: none; border-bottom: 1px solid rgba(255,255,255,.08); padding-bottom: 8px; }

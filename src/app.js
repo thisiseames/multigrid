@@ -88,6 +88,7 @@ import {
 import { similarFor } from './similar.js';
 import { searchLiveSources } from './live-search.js';
 import { LRCLIB_HEADERS, bestMatch, cleanTitle, currentLine, getUrl, lyricsFor, retryDelay, searchUrl } from './lyrics.js';
+import { episodesFromSummaries, episodesFromWiki, findResults, wikiSearchReaderUrl, wikiSearchUrl, wikiSlugs, wikiTitles } from './find-episode.js';
 import { airText, episodeLink, episodesUrl, imdbByTmdbTvQuery, lookupImdbUrl, markOf, parseEpisodes, parseImdb, showByIdUrl } from './episode-list.js';
 import { episodeUrl as tunefindEpisodeUrl, filmSlugs, filmUrl as tunefindFilmUrl, isMissing as tunefindMissing, parseEpisodeSongs, parseSeason as parseTunefindSeason, pickSearchVideo, seasonUrl as tunefindSeasonUrl, showSlug, youtubeSearchUrl } from './episode-music.js';
 import { extrasSearchUrl, pickFilmExtras } from './film-extras.js';
@@ -4371,7 +4372,7 @@ async function xrayShow(tile, name, source) {
   // Episodes: every season and episode, tap to switch this tile (replaces This episode / Previously on).
   const seasons = episode && show && episodeLink(onNow || tile.input, 1, 1) ? parseEpisodes(await tvmaze(episodesUrl(show.id))) : [];
   if (seasons.length) {
-    parts.push(episodesSection(tile, seasons, episode, onNow || tile.input));
+    parts.push(episodesSection(tile, seasons, episode, onNow || tile.input, show.name));
     // Music in this episode fills in on its own (two reads of Tunefind), so X-Ray never waits for it.
     parts.push(episodeMusicSection(tile, show.name, episode));
   } else if (episode && show) {
@@ -4426,7 +4427,7 @@ async function exactShow(tmdb) {
 /* Episodes in X-Ray (hand-off notes: notes/plans/episodes.md): season tabs, every episode with its
    picture, name, date and summary; the one on screen is marked Watching, earlier ones ticked; tap one
    and this tile switches to it (same favorite, same place and sound). */
-function episodesSection(tile, seasons, current, address) {
+function episodesSection(tile, seasons, current, address, showName = '') {
   const shown = xr.epSeason && seasons.some((s) => s.season === xr.epSeason) ? xr.epSeason : (seasons.find((s) => s.season === current.season)?.season ?? seasons[0].season);
   const place = embedPlace(tile.input);
   const minutesIn = place && place.at > 60 && episodeOf(place.page || '')?.season === current.season && episodeOf(place.page || '')?.episode === current.episode ? Math.round(place.at / 60) : 0;
@@ -4456,7 +4457,84 @@ function episodesSection(tile, seasons, current, address) {
     const now = list.querySelector('.is-watching');
     if (now) list.scrollTop = Math.max(0, now.parentElement.offsetTop - 8);
   });
-  return xrSection('Episodes', tabs, list);
+  return xrSection('Episodes', findSceneBox(tile, seasons, address, showName), tabs, list);
+}
+
+/* Find the episode (hand-off notes: notes/plans/find-episode.md): describe a scene, get the episode. The show's
+   Fandom wiki search first (full write-ups, quotes; the wiki that answers is remembered per show), then TVmaze's
+   episode summaries. Play switches this tile to it, as the Episodes list does. */
+const EPISODE_WIKI_KEY = 'multigrid.episodewiki.v1';
+const episodeWikis = () => { try { return JSON.parse(localStorage.getItem(EPISODE_WIKI_KEY) || '{}') || {}; } catch { return {}; } };
+async function askEpisodeWiki(slug, query) {
+  const direct = await fetch(wikiSearchUrl(slug, query), { signal: AbortSignal.timeout?.(8000) }).then((answer) => (answer.ok ? answer.json() : null)).catch(() => null);
+  const titles = wikiTitles(direct);
+  if (titles) return titles;
+  // Some networks refuse a wiki directly; the reader asks for us.
+  const text = await fetch(wikiSearchReaderUrl(slug, query), { headers: { 'X-Return-Format': 'text' }, signal: AbortSignal.timeout?.(15000) }).then((answer) => (answer.ok ? answer.text() : '')).catch(() => '');
+  try { return wikiTitles(JSON.parse(text.replace(/^[^{]*/, ''))); } catch { return null; }
+}
+/** The show's wiki's episodes for what you typed ([] when it has no wiki), remembering which wiki answered. */
+async function wikiEpisodes(showName, query, seasons) {
+  const key = String(showName || '').toLowerCase();
+  const known = episodeWikis()[key];
+  if (known === '') return { episodes: [], wiki: false };
+  for (const slug of known ? [known] : wikiSlugs(showName)) {
+    const titles = await askEpisodeWiki(slug, query);
+    if (!titles) continue;
+    const episodes = episodesFromWiki(titles, seasons);
+    // A wiki whose pages aren't this show's episodes is the wrong wiki (another show of the same name).
+    if (!known && titles.length && !episodes.length && !episodesFromWiki(await askEpisodeWiki(slug, seasons[0]?.episodes?.[0]?.name || 'pilot') || [], seasons).length) continue;
+    try { localStorage.setItem(EPISODE_WIKI_KEY, JSON.stringify({ ...episodeWikis(), [key]: slug })); } catch { /* asked again next time */ }
+    return { episodes, wiki: true };
+  }
+  try { localStorage.setItem(EPISODE_WIKI_KEY, JSON.stringify({ ...episodeWikis(), [key]: '' })); } catch { /* asked again next time */ }
+  return { episodes: [], wiki: false };
+}
+function findSceneBox(tile, seasons, address, showName) {
+  const find = xr.find?.show === showName ? xr.find : (xr.find = { show: showName, query: '', results: null, note: '' });
+  const results = el('ol', { class: 'xr-eps xr-find-results' });
+  const note = el('small', { class: 'xr-find-note' });
+  const draw = () => {
+    note.textContent = find.note;
+    results.hidden = !find.results;
+    results.replaceChildren(...(find.results || []).map((ep) => el('li', {}, el('button', {
+      type: 'button', class: 'xr-ep-row is-plain',
+      aria: { label: `Play season ${ep.season} episode ${ep.number}: ${ep.name}` },
+      on: { click: () => switchEpisode(tile, address, ep) },
+    },
+    el('span', { class: 'xr-ep-art' }, ep.image ? el('img', { src: ep.image, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.remove(); } } }) : null),
+    el('span', { class: 'xr-ep-text' },
+      el('b', { textContent: `S${ep.season} · E${ep.number} ${ep.name}` }),
+      ep.summary ? el('span', { class: 'xr-ep-sum', textContent: ep.summary }) : null)))));
+  };
+  let timer = null;
+  let asked = 0;
+  const run = async (query) => {
+    const ask = ++asked;
+    if (!query.trim()) { find.results = null; find.note = ''; draw(); return; }
+    find.note = 'Searching…';
+    draw();
+    const wiki = await wikiEpisodes(showName, query, seasons);
+    if (ask !== asked) return;
+    find.results = findResults(wiki.episodes, episodesFromSummaries(query, seasons));
+    find.note = !find.results.length ? 'No episode found. Try other words: a name, a place, something that happens.'
+      : wiki.wiki ? '' : 'Searching episode summaries';
+    draw();
+  };
+  const input = el('input', {
+    type: 'search', class: 'xr-find-input', placeholder: 'Find a scene… ("the one where…")', value: find.query, autocomplete: 'off',
+    aria: { label: `Find an episode of ${showName} by what happens in it` },
+    on: {
+      input(event) {
+        find.query = event.currentTarget.value;
+        clearTimeout(timer);
+        timer = setTimeout(() => run(find.query), 400);
+      },
+      keydown(event) { if (event.key === 'Enter') { clearTimeout(timer); run(find.query); } },
+    },
+  });
+  draw();
+  return el('div', { class: 'xr-find' }, el('span', { class: 'xr-find-field' }, icon('search', 15), input), note, results);
 }
 
 /* Music in this episode (hand-off notes: notes/plans/episode-music.md): the songs Tunefind lists for
