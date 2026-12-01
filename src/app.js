@@ -11020,21 +11020,30 @@ async function checkFavUploads() {
   if (!due.length) return;
   fyLastRun = Date.now();
   fyChecking = true;
-  let changed = false;
+  let done = 0;
+  let drawn = false;
+  const redraw = () => { if (homeOpen || document.body.classList.contains('is-wall')) drawHome(); };
   try {
-    for (const item of due) {
-      const ref = favChannelRef(item);
-      const data = await loadYouTubeChannel(ref, { tab: 'videos' }).catch(() => null);
-      if (!data?.videos) continue; // asked again on the next run
-      const videos = data.videos.filter((video) => video?.id && !video.live).slice(0, 6)
-        .map(({ id, title, published, duration }) => ({ id, title, published: published || '', duration: duration || '' }));
-      const kept = fyStore();
-      kept[ref] = { at: Date.now(), videos };
-      try { localStorage.setItem(FY_KEY, JSON.stringify(kept)); } catch { /* kept for this visit */ }
-      changed = true;
-    }
+    // Four channels at a time, a slow one given up after 15 s (asked again next run); the row shows as soon as the
+    // first four are in, then once more when all are.
+    let next = 0;
+    const worker = async () => {
+      while (next < due.length) {
+        const ref = favChannelRef(due[next++]);
+        const data = await loadYouTubeChannel(ref, { tab: 'videos', signal: AbortSignal.timeout?.(15000) }).catch(() => null);
+        if (!data?.videos) continue;
+        const videos = data.videos.filter((video) => video?.id && !video.live).slice(0, 6)
+          .map(({ id, title, published, duration }) => ({ id, title, published: published || '', duration: duration || '' }));
+        const kept = fyStore();
+        kept[ref] = { at: Date.now(), videos };
+        try { localStorage.setItem(FY_KEY, JSON.stringify(kept)); } catch { /* kept for this visit */ }
+        done += 1;
+        if (!drawn && done >= Math.min(4, due.length)) { drawn = true; redraw(); }
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(4, due.length) }, worker));
   } finally { fyChecking = false; }
-  if (changed && (homeOpen || document.body.classList.contains('is-wall'))) drawHome();
+  if (done && (!drawn || done > Math.min(4, due.length))) redraw();
 }
 function favUploadCards() {
   checkFavUploads();
