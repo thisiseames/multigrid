@@ -19,11 +19,13 @@ import { parseXList } from './x-feed.js';
 import { episodeCode, episodeFor, isNewToday } from './episodes.js';
 import { createTicker, isTickerOn, setTickerOn, tickerScores } from './ticker.js';
 import { connect, controllerPairing, forgetController, forgetHost, hostPairing, pairLink, pairingFromText, qrSvg, saveController } from './remote.js';
+import { reelChoices } from './remote-reels.js';
 import { LEAGUES, loadLeague, withConference } from './standings.js';
 import { TABS as MATCH_TABS, crest, formationRows, isMine, loadDetails, loadTab, outcome, parseLineups, shortClock, todaysGames } from './matches.js';
 import { dangerMan, formOf, lastMeeting, lastResult } from './programme.js';
 import { isClosed, newCount, newThread, readThreads, threadFor, threadItems, writeThreads } from './follow-story.js';
 import { KEY_PREFIX, ago, hasKey, keyFromText, loadIndex, markAllRead, markRead, readIds, saveKey, sourceColor } from './reader.js';
+import { stopReaderSpeech } from './reader-listen.js';
 import { sourceTier, transferNews, windowState } from './transfers.js';
 import { availability, contractSummary, contractText, findSquadPlayer, teamNews, valueInPounds } from './team.js';
 import { chooseFiles, filesFromDrop, registerChosen, registerFiles } from './local-files.js';
@@ -123,6 +125,7 @@ import {
 import { canListen, dockPlace } from './audio-dock.js';
 import { agoText, episodeUrl, parseEpisode, parseShow, previousNumber, replayClips, scoringPlays, showSearchUrl, winChance } from './xray.js';
 import { atlanticLink, atlanticTitle, castQuery, directorWorksQuery, filmQuery, knownFor, parseCast, parseFilm, parseIntro, parsePerson, parseTitles, parsePersonId, parseSummary as parseWikiSummary, parseWikiImages, personByNameQuery, personInfoQuery, personWorksQuery, runtimeText, sparqlUrl, wikiImagesUrl, wikiIntroUrl, wikiSummaryUrl } from './films.js';
+import { parseRealStory, realStoryHeading, realStoryQuery, realStoryTimeline } from './real-story.js';
 import { PAIR_MINUTES, isSyncing, joinWithCode, lastSynced, offerCode, restartSync, setSyncsSocial, startSync, stopSync, syncsSocial } from './sync.js';
 import {
   closePopovers, coverage, el, fullscreen, hydrateIcons, icon, iconButton, layoutDiagram, openDialog, toast, togglePopover,
@@ -4389,6 +4392,10 @@ async function xrayShow(tile, name, source) {
   } else if (story) {
     parts.push(xrSection('The story', el('p', { class: 'xr-text', textContent: story })));
   }
+  if (show?.imdb && !listing) {
+    const real = realStorySection('', show.imdb);
+    if (real) parts.push(real);
+  }
   // Extras: trailers, promos and interviews. A dedicated recap card replaces the Recap row.
   if (show) {
     const extras = extrasSection(tile, extrasClips ?? [], null, { skipRecap: Boolean(recap?.clip) });
@@ -5132,6 +5139,63 @@ function triviaSection(wiki, imdb = '') {
     const facts = await filmsCached(`trivia:${page}`, () => wikiJson(wikiTextUrl(page)).then((answer) => (answer ? triviaFacts(extractOf(answer)) : null)));
     if (!facts || facts.length < 2) return;
     list.replaceChildren(...facts.map((fact) => el('li', {}, el('span', { class: 'xr-trivia-tag', textContent: fact.tag }), el('span', { textContent: fact.text }))));
+    section.style.display = '';
+  })().catch(() => {});
+  return section;
+}
+
+/** A short Wikipedia summary for a Real Story card; the rest stays on Wikipedia. */
+function realStoryText(text, max = 320) {
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max);
+  const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '));
+  return `${(end > 80 ? cut.slice(0, end + 1) : cut).trim()}…`;
+}
+
+function realStoryCard(entry) {
+  return el('div', { class: 'xr-real-card' },
+    entry.image ? el('img', { class: 'xr-real-art', src: entry.image, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.remove(); } } }) : null,
+    el('div', { class: 'xr-real-text' },
+      el('b', { textContent: entry.name }),
+      entry.description ? el('small', { textContent: entry.description }) : null,
+      entry.authors?.length ? el('small', { textContent: `By ${entry.authors.join(', ')}` }) : null,
+      entry.summary ? el('p', { class: 'xr-real-summary', textContent: entry.summary }) : null));
+}
+
+/** The source work and real people/events behind a title, filled in after X-Ray draws. */
+function realStorySection(item = '', imdb = '') {
+  if (!item && !imdb) return null;
+  const body = el('div', { class: 'xr-real-list' });
+  const section = xrSection('Based on', body);
+  section.style.display = 'none';
+  (async () => {
+    const story = await filmsCached(`realstory:${item || imdb}`, () => askWikidata(realStoryQuery({ item, imdb })).then((answer) => (answer ? parseRealStory(answer) || { sources: [], subjects: [] } : null)));
+    if (!story || (!story.sources.length && !story.subjects.length)) { section.remove(); return; }
+    const enrich = async (entry) => {
+      const summary = entry.wiki ? await filmSummary(entry.wiki) : null;
+      return { ...entry, summary: realStoryText(summary?.text || ''), image: entry.image || summary?.image || '' };
+    };
+    const [sources, subjects] = await Promise.all([
+      Promise.all(story.sources.map(enrich)),
+      Promise.all(story.subjects.map(enrich)),
+    ]);
+    const blocks = [];
+    if (sources.length) {
+      if (subjects.length) blocks.push(el('h4', { class: 'xr-subh', textContent: 'Based on' }));
+      blocks.push(el('div', { class: 'xr-real-list' }, ...sources.map(realStoryCard)));
+    }
+    if (subjects.length) {
+      if (sources.length) blocks.push(el('h4', { class: 'xr-subh', textContent: 'What really happened' }));
+      blocks.push(el('div', { class: 'xr-real-list' }, ...subjects.map(realStoryCard)));
+    }
+    const dates = realStoryTimeline(story);
+    if (dates.length >= 2) {
+      blocks.push(el('h4', { class: 'xr-subh', textContent: 'Key dates' }),
+        el('ul', { class: 'xr-real-dates' }, ...dates.map((fact) => el('li', {}, el('b', { textContent: String(fact.year) }), el('span', { textContent: fact.text })))));
+    }
+    section.querySelector('.xr-h').textContent = realStoryHeading(story);
+    body.replaceChildren(...blocks, el('p', { class: 'ly-credit', textContent: 'From Wikipedia and Wikidata' }));
     section.style.display = '';
   })().catch(() => {});
   return section;
@@ -6752,6 +6816,8 @@ async function xrayFilm(tile, name, ref, listing) {
     parts.push(xrSection('The story', el('p', { class: 'xr-text', textContent: story.trim() }),
       film.wiki ? el('a', { class: 'xr-more', href: `https://en.wikipedia.org/wiki/${film.wiki}`, target: '_blank', rel: 'noopener noreferrer', textContent: 'More on Wikipedia' }) : null));
   }
+  const real = realStorySection(film.id, film.imdb);
+  if (real) parts.push(real);
   // Extras: the trailer and the job's clips at once; behind the scenes and interviews for any film join
   // when one YouTube search (via r.jina.ai) answers, so X-Ray never waits for it.
   const trailer = film.trailer ? { id: film.trailer, title: `${film.name}: official trailer`, note: 'Trailer · YouTube' } : null;
@@ -14931,6 +14997,7 @@ function openItem(item) {
 
 /** Draws one story in the Desk's Reader panel, with a way back to the list. */
 async function openDeskReaderStory(item) {
+  stopReaderSpeech();
   const menu = $('reader-menu');
   const body = menu.querySelector('.matches-body');
   if (!body) return;
@@ -14953,6 +15020,7 @@ async function openDeskReaderStory(item) {
 }
 
 function closeDeskReaderStory() {
+  stopReaderSpeech();
   readerStoryAsked += 1;
   readerStoryOpen = false;
   const menu = $('reader-menu');
@@ -15162,6 +15230,7 @@ async function fillReader() {
 }
 
 function buildReader() {
+  stopReaderSpeech();
   const menu = $('reader-menu');
   readerStoryAsked += 1;
   readerStoryOpen = false;
@@ -15177,6 +15246,7 @@ function buildReader() {
     aria: { selected: String(name === readerTab) },
     on: {
       click(event) {
+        stopReaderSpeech();
         readerTab = name;
         readerThread = '';
         try { localStorage.setItem(READER_TAB_KEY, name); } catch {}
@@ -20688,6 +20758,26 @@ var remoteSyncTimer = null; // eslint-disable-line no-var
 var remoteVolumeTimer = null; // eslint-disable-line no-var
 var bigTileId = null; // eslint-disable-line no-var
 
+/** The Vertical Room's current feed and the Reels choices the phone can switch to. */
+function remoteReelsState() {
+  if (!liveWs) return null;
+  const shortChannels = uniqueYouTubeChannels(listFavorites());
+  const shortsSettings = readShortsSettings();
+  const shortsReady = shortsSettings.channels.length > 0 && selectedShortsChannels(shortsSettings, shortChannels).length > 0;
+  const choices = reelChoices({
+    following: tiktokFollowing().length > 0,
+    shorts: shortsReady,
+    saved: reelFavorites().map(({ input, name }) => ({ input, name })),
+  });
+  if (!choices.length) return null;
+  const main = liveWs.tiles.find((tile) => tile.primary && tile.input) || liveWs.tiles.find((tile) => tile.input);
+  return {
+    main: main?.input || '',
+    name: main ? labelOfLiveTile(main.id) : '',
+    choices,
+  };
+}
+
 /** Everything the remote needs to draw: the streams, the switches and the favorites. */
 function remoteState() {
   const favoriteList = listFavorites().filter((item) => !isPodcastShowInput(item.input)).sort(byName);
@@ -20721,6 +20811,8 @@ function remoteState() {
     }),
     // The Vertical Room (TikTok, Reels, lives) beside the wall (notes/plans/remote-vertical.md).
     vertical: remoteVertical(),
+    // The phone can switch the room's main Reels feed without touching the wall (notes/plans/remote-reels.md).
+    reels: remoteReelsState(),
     oneSound: isOneSound(),
     ticker: isTickerOn(),
     layout: ws.presetId,
@@ -20890,6 +20982,17 @@ function remoteCommand(cmd) {
       if (problem) toast(`Couldn't add favorites: ${problem}.`);
       else if (cmd.last && cmd.total) toast(`${cmd.total} favorite${cmd.total === 1 ? '' : 's'} added from your phone.`);
       remoteHost?.sendState({ ...remoteState(), notice: { id: String(cmd.batch ?? ''), added: Math.max(0, added), problem } });
+      break;
+    }
+    case 'reel': {
+      if (!validInput(cmd.input)) break;
+      const source = parseSource(cmd.input);
+      const reels = Boolean(cmd.reels);
+      if (!isVerticalRoomSource(source, { reels })) break;
+      const name = typeof cmd.name === 'string' ? cmd.name.trim().slice(0, 200) : '';
+      if (liveWs) replaceLiveInRoom(cmd.input, name, reels);
+      else openLiveRoom(cmd.input, name, reels);
+      remoteSync();
       break;
     }
     case 'layout': {
@@ -21332,6 +21435,33 @@ async function openRemoteGuide() {
   }
 }
 
+/** The Vertical Room's Reels: the current feed and one-tap switches. */
+function remoteReels(state) {
+  const reels = state?.reels;
+  if (!reels?.choices?.length) return null;
+  const row = el('div', { class: 'rm-reels' }, ...reels.choices.map((choice) => {
+    const on = choice.input === reels.main;
+    return el('button', {
+      type: 'button', class: `rm-reel${on ? ' is-current' : ''}`,
+      title: on ? `${choice.name} is playing` : `Switch the Vertical Room to ${choice.name}`,
+      aria: { pressed: String(on) },
+      on: {
+        click() {
+          if (on) return;
+          remoteSend({ type: 'reel', input: choice.input, name: choice.name, reels: Boolean(choice.reels) });
+          reels.main = choice.input;
+          reels.name = choice.name;
+          drawRemoteScreen();
+        },
+      },
+    }, choice.name);
+  }));
+  return el('section', { class: 'rm-section rm-reels-section' },
+    el('h3', { class: 'rm-label', textContent: 'Reels' }),
+    el('p', { class: 'rm-reels-now', textContent: `Now: ${reels.name || 'Reel'}` }),
+    row);
+}
+
 /** The screen's layouts as small pictures, swiped sideways; the current one is highlighted. */
 function remoteLayouts(state) {
   const current = state.layout;
@@ -21408,6 +21538,7 @@ function drawRemoteScreen() {
   const vertical = Array.isArray(state?.vertical) ? state.vertical : [];
   const body = connected && state ? [
     remoteTransport(state),
+    remoteReels(state),
     el('div', { class: 'rm-switches' },
       remoteSwitch('One sound', state.oneSound, () => remoteSend({ type: 'oneSound', value: !state.oneSound })),
       remoteSwitch('Ticker', state.ticker, () => remoteSend({ type: 'ticker', value: !state.ticker }))),
