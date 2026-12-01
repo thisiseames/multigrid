@@ -23,13 +23,14 @@ stack. Nothing new is added; everything already there moves into place.
 
 ## My defaults (each: change it?)
 1. **Hero (full width):** the season's key art as a wide, darkened backdrop (not a small poster beside text): show
-   title, "S4 · E7 Dead Weight", the progress bar with "41 of 177 · 23% · 142 h left", then one row of buttons —
-   **Continue** (the one white button), and quiet buttons **Recap** (the Previously summary + season recap, as
-   before, in a small panel) and **Find a scene** (opens the search). Spoiler switch top right, as now.
+   title, "S4 · E7 Dead Weight", the progress bar with "41 of 177 · 23% · 142 h left", then **Continue** (the one
+   white button) and a quiet **Find a scene** button (opens the search). Spoiler switch top right, as now.
 2. **Tabs under the hero:** **Overview · Episodes · Characters · Universe** (News when Show everything is on). Opens
    on Overview; the tab is remembered per show.
 3. **Overview:**
-   - **Up next** — one wide card: the S4 E7 still, name, summary, Continue.
+   - **Up next** and **Previously** side by side, same size: the S4 E7 still, name, summary · and the recap as you
+     have it now (S4 E6's summary; the season recap video at a season's start). The recap itself doesn't change
+     (owner: "leave the recap section as originally designed") — it just sits in the new card style.
    - **After S4 · E6 Live Bait** — one horizontal row of equal 16:9 cards: Behind the scenes · Talking Dead · the
      podcasts (each card: picture, kind label "BEHIND THE SCENES / AFTER-SHOW / PODCAST", title, one line).
    - **Did you know?** — a row of up to 5 fact cards (same height, swipe on the phone).
