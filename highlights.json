@@ -1,5 +1,5 @@
 {
- "updated": 1796103494175,
+ "updated": 1796105052795,
  "games": {
   "401873083": {
    "league": "NFL",
@@ -1394,7 +1394,13 @@
    "title": "Kings 105–113 Pelicans",
    "start": 1796094000000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "62pxrkvwH-I",
+     "title": "PELICANS at KINGS | FULL GAME HIGHLIGHTS | November 30, 2026",
+     "rank": 3.5
+    }
+   ]
   }
  },
  "clubs": {
