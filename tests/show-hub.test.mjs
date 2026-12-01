@@ -124,3 +124,13 @@ test('characters: one card per name', async () => {
   assert.equal(people.length, 1);
   assert.equal(people[0].episodes.length, 2);
 });
+
+test("a character whose name changes is one card, named as in the latest episode you've seen", async () => {
+  const { charactersUpTo } = await import('../src/show-hub.js');
+  const pages = [
+    { season: 2, number: 1, cast: [{ actor: 'Lauren Cohan', character: 'Maggie Greene', page: 'Maggie Rhee (TV Universe)' }] },
+    { season: 6, number: 1, cast: [{ actor: 'Lauren Cohan', character: 'Maggie Rhee', page: 'Maggie Rhee (TV Universe)' }] },
+  ];
+  assert.deepEqual(charactersUpTo(pages, { season: 3, episode: 1 }).map((p) => p.character), ['Maggie Greene']);
+  assert.deepEqual(charactersUpTo(pages, { season: 8, episode: 10 }).map((p) => [p.character, p.episodes.length]), [['Maggie Rhee', 2]]);
+});

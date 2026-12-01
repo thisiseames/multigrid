@@ -1,4 +1,4 @@
-# Show hub redesign — plan (waiting for the owner's go)
+# Show hub redesign — DONE (Dec 1; live)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Owner's devices: MacBook (Chrome) + iPhone (Chrome).
@@ -52,9 +52,21 @@ stack. Nothing new is added; everything already there moves into place.
 - Unit tests: the music filter (episode songs only, unmet names out), character de-duplication.
 
 ## Steps (tick + commit + push each)
-- [ ] 1. Music spoiler fix + character de-duplication + tests.
-- [ ] 2. Hero, tabs, Overview (Up next, After-you-watch row, Did you know? row, Music row), Recap + Find a scene buttons.
-- [ ] 3. Episodes (dropdown, ••• per episode), Characters grid, Universe.
-- [ ] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
+- [x] 1. Music spoiler fix + character de-duplication + tests.
+- [x] 2. Hero, tabs, Overview (Up next, After-you-watch row, Did you know? row, Music row), Recap + Find a scene buttons.
+- [x] 3. Episodes (dropdown, ••• per episode), Characters grid, Universe.
+- [x] 4. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
+- Step 1: episode-music.js episodeOnly (songs with a scene line; else no artist listed 4+ times; max 12) used by
+  songsForEpisode (hub and X-Ray); show-hub.js charactersUpTo merges by actor, named as in the latest episode seen.
+- Steps 2–3: app.js drawShowHub (hero, tabs remembered per show in multigrid.hubtab.v1), hubOverview (Up next +
+  Previously pair — the recap unchanged in the new card; After row with slots 0 video / 1 after-show / 2 podcasts;
+  Did you know? fact cards; Music row), hubEpisodes (Find a scene, season <select>, ••• menu per watched episode),
+  hubCharacters (grid, silhouette until a photo loads), hubUniverse (release ≤ your episode's air date unless Show
+  everything; your season's poster on the show's own card; other shows' first-season posters; the show's year from
+  its first episode). hubMediaCard + hubRow are the one card / one row. pickInside also reads the later "Behind the
+  Scenes Ep 810" titles (insideQueries tries both) and falls back to the episode's official "Talked About Scene".
+- Changes from the plan: the recap stayed as built (owner) — Up next and Previously side by side, no Recap button;
+  the universe also gained the release-date spoiler line and first-season posters. Test: scratchpad hubtabs.mjs
+  (TWD at S8 E10, 1280 + 390, every tab; later names Alpha/Beta/Lydia/Magna/Yumiko/Commonwealth/Whisperer absent).

@@ -91,7 +91,7 @@ import {
 import { similarFor } from './similar.js';
 import { searchLiveSources } from './live-search.js';
 import { LRCLIB_HEADERS, bestMatch, cleanTitle, currentLine, getUrl, lyricsFor, retryDelay, searchUrl } from './lyrics.js';
-import { afterShowEpisode, afterShowOf, atlanticAfterEpisode, episodeTrivia, parseTmdbSeason, allEpisodes, charactersUpTo, hubPlace, insideQuery, isAfter, parseEpisodePage, pickInside, pickPodcasts, podcastQuery, timeLeft as hubTimeLeft, visibleSeasons } from './show-hub.js';
+import { afterShowEpisode, afterShowOf, atlanticAfterEpisode, episodeTrivia, parseTmdbSeason, allEpisodes, charactersUpTo, hubPlace, insideQuery, insideQueries, isAfter, parseEpisodePage, pickInside, pickPodcasts, podcastQuery, timeLeft as hubTimeLeft, visibleSeasons } from './show-hub.js';
 import { episodesFromSummaries, episodesFromWiki, findResults, wikiSearchReaderUrl, wikiSearchUrl, wikiSlugs, wikiTitles } from './find-episode.js';
 import { airText, episodeLink, episodesUrl, imdbByTmdbTvQuery, lookupImdbUrl, markOf, parseEpisodes, parseImdb, showByIdUrl } from './episode-list.js';
 import { episodeOnly, episodeUrl as tunefindEpisodeUrl, filmSlugs, filmUrl as tunefindFilmUrl, isMissing as tunefindMissing, parseEpisodeSongs, parseSeason as parseTunefindSeason, pickSearchVideo, seasonUrl as tunefindSeasonUrl, showSlug, youtubeSearchUrl } from './episode-music.js';
@@ -4583,6 +4583,8 @@ async function openShowHub(input, page = '') {
   const box = hubElement();
   hub.open = true;
   hub.everything = false;
+  hub.tab = '';
+  hub.epSeason = null;
   const token = ++hub.token;
   box.hidden = false;
   document.body.classList.add('has-show-hub');
@@ -4617,6 +4619,11 @@ function hubElement() {
       iconButton('close', 'Close the hub', closeShowHub)),
     el('div', { class: 'hub-body' }));
   document.body.append(box);
+  // An episode's ••• menu closes when you click anywhere else.
+  box.addEventListener('click', (event) => {
+    if (event.target.closest('.hub-ep-more, .hub-ep-menu')) return;
+    for (const menu of box.querySelectorAll('.hub-ep-menu')) menu.hidden = true;
+  });
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && hub.open && !document.querySelector('dialog[open]')) closeShowHub(); });
   return box;
 }
@@ -4639,6 +4646,47 @@ function hubVideo(clip) {
 const hubEpName = (ep) => `S${ep.season} · E${ep.number} ${ep.name}`;
 const hubSection = (title, ...body) => el('section', { class: 'hub-section' }, el('h3', { class: 'hub-h', textContent: title }), ...body.filter(Boolean));
 
+const HUB_TAB_KEY = 'multigrid.hubtab.v1';
+const hubTabs = () => ['Overview', 'Episodes', 'Characters', 'Universe', ...(hub.everything ? ['News'] : [])];
+function hubTabOf(showName) {
+  try { return JSON.parse(localStorage.getItem(HUB_TAB_KEY) || '{}')[String(showName).toLowerCase()] || 'Overview'; } catch { return 'Overview'; }
+}
+function setHubTab(showName, tab) {
+  try { const all = JSON.parse(localStorage.getItem(HUB_TAB_KEY) || '{}'); all[String(showName).toLowerCase()] = tab; localStorage.setItem(HUB_TAB_KEY, JSON.stringify(all)); } catch { /* not kept */ }
+}
+
+/* The hub's one card: a 16:9 picture (or a picture on a dark field), a kind label, a title and one line. Every
+   row in the hub is made of these (notes/plans/hub-design.md). */
+function hubMediaCard({ image = '', square = false, kind = '', title = '', line = '', onClick, fallbackIcon = 'play' }) {
+  const thumb = el('span', { class: `hub-card-art${square ? ' is-square' : ''}` });
+  if (image) {
+    if (square) thumb.append(el('img', { class: 'hub-card-blur', src: image, alt: '', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.remove(); } } }));
+    thumb.append(el('img', { class: 'hub-card-img', src: image, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.replaceWith(icon(fallbackIcon, 22)); } } }));
+  } else thumb.append(icon(fallbackIcon, 22));
+  thumb.append(el('span', { class: 'hub-card-play' }, icon('play', 13)));
+  return el('li', { class: 'hub-card-item' }, el('button', { type: 'button', class: 'hub-card', on: { click: onClick } },
+    thumb,
+    el('span', { class: 'hub-card-text' },
+      kind ? el('small', { class: 'hub-card-kind', textContent: kind }) : null,
+      el('b', { class: 'hub-card-title', textContent: title }),
+      line ? el('small', { class: 'hub-card-line', textContent: line }) : null)));
+}
+/** A titled row of cards that fills in as its pieces arrive; it hides itself if nothing comes. */
+function hubRow(title, { cls = '' } = {}) {
+  const list = el('ul', { class: `hub-row-list${cls ? ` ${cls}` : ''}` });
+  const section = el('section', { class: 'hub-section', hidden: true }, el('h3', { class: 'hub-h', textContent: title }), list);
+  // Cards land in their slot (0, 1, 2…), whatever order they arrive in.
+  const add = (slot, ...items) => {
+    const kept = items.filter(Boolean);
+    if (!kept.length) return;
+    for (const item of kept) item.dataset.slot = String(slot);
+    const before = [...list.children].find((child) => Number(child.dataset.slot) > slot);
+    for (const item of kept) list.insertBefore(item, before || null);
+    section.hidden = false;
+  };
+  return { section, add: (...items) => add(0, ...items), addAt: add };
+}
+
 function drawShowHub() {
   const series = hub.series;
   const box = hubElement();
@@ -4648,102 +4696,202 @@ function drawShowHub() {
   const place = hubPlace(seasons, current);
   const ep = place.current;
   const posterArt = hub.everything ? show.image : series.poster;
-  const hero = el('div', { class: 'hub-hero' },
-    posterArt ? el('img', { class: 'hub-poster', src: posterArt, alt: '', referrerPolicy: 'no-referrer' }) : el('span', { class: 'hub-poster' }),
-    el('div', { class: 'hub-hero-text' },
-      el('b', { class: 'hub-name', textContent: show.name }),
-      ep ? el('span', { class: 'hub-on', textContent: `You're on ${hubEpName(ep)}` }) : null,
-      el('span', { class: 'hub-bar' }, el('span', { style: `width:${Math.max(1, place.percent)}%` })),
-      el('small', { class: 'hub-progress', textContent: `${place.done} of ${place.total} episodes · ${place.percent}% · ${hubTimeLeft(place.minutesLeft)}` }),
-      ep ? el('button', { type: 'button', class: 'hub-continue', on: { click: () => hubPlay(ep) } }, icon('play', 16), el('span', { textContent: place.done ? 'Continue' : 'Start watching' })) : null));
-  const parts = [hero];
-  // Before you press play: the episode before's summary, and the season recap when a season starts.
+  const tabs = hubTabs();
+  if (!hub.tab || !tabs.includes(hub.tab)) hub.tab = tabs.includes(hubTabOf(show.name)) ? hubTabOf(show.name) : 'Overview';
+  // The top: the season's art as a wide, darkened backdrop; the title, where you are, progress, Continue.
+  const hero = el('header', { class: 'hub-hero' },
+    posterArt ? el('img', { class: 'hub-hero-bg', src: posterArt, alt: '', referrerPolicy: 'no-referrer' }) : null,
+    el('div', { class: 'hub-hero-in' },
+      posterArt ? el('img', { class: 'hub-poster', src: posterArt, alt: '', referrerPolicy: 'no-referrer' }) : null,
+      el('div', { class: 'hub-hero-text' },
+        el('small', { class: 'hub-kicker', textContent: ep ? `${show.network || 'Series'} · Season ${ep.season}` : show.network || 'Series' }),
+        el('h2', { class: 'hub-name', textContent: show.name }),
+        ep ? el('span', { class: 'hub-on', textContent: `${place.done ? "You're on" : 'Start with'} ${hubEpName(ep)}` }) : null,
+        el('span', { class: 'hub-progress-line' },
+          el('span', { class: 'hub-bar' }, el('span', { style: `width:${Math.max(1, place.percent)}%` })),
+          el('small', { class: 'hub-progress', textContent: `${place.done} of ${place.total} · ${place.percent}% · ${hubTimeLeft(place.minutesLeft)}` })),
+        el('div', { class: 'hub-actions' },
+          ep ? el('button', { type: 'button', class: 'hub-continue', on: { click: () => hubPlay(ep) } }, icon('play', 16), el('span', { textContent: place.done ? 'Continue' : 'Start watching' })) : null,
+          el('button', { type: 'button', class: 'hub-quiet', on: { click() { hub.tab = 'Episodes'; hub.focusFind = true; setHubTab(show.name, 'Episodes'); drawShowHub(); } } }, icon('search', 15), el('span', { textContent: 'Find a scene' }))))));
+  const tabBar = el('nav', { class: 'hub-tabs', role: 'tablist' }, ...tabs.map((name) => el('button', {
+    type: 'button', role: 'tab', class: `hub-tab${name === hub.tab ? ' is-on' : ''}`, aria: { selected: String(name === hub.tab) }, textContent: name,
+    on: { click() { hub.tab = name; setHubTab(show.name, name); drawShowHub(); } },
+  })));
+  let content;
+  if (hub.tab === 'Episodes') content = hubEpisodes(series, current);
+  else if (hub.tab === 'Characters') content = hubCharacters(series, current);
+  else if (hub.tab === 'Universe') content = hubUniverse(series);
+  else if (hub.tab === 'News') content = hubNews(show.name);
+  else content = hubOverview(series, place);
+  // Characters fill in in the background either way (Did you know? leaves out people you haven't met).
+  if (!hubCastReady.has(show.name)) hubCastReady.set(show.name, hubCast(series, current));
+  const body = box.querySelector('.hub-body');
+  body.replaceChildren(hero, el('div', { class: 'hub-wrap' }, tabBar, content));
+  if (hub.focusFind) { hub.focusFind = false; body.querySelector('.xr-find-input')?.focus(); }
+}
+
+/** Overview: Up next and Previously, then the episode you just watched — videos and podcasts, facts, its music. */
+function hubOverview(series, place) {
+  const { show } = series;
+  const ep = place.current;
+  const parts = [];
+  const still = (item) => (item?.image ? el('img', { src: item.image, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' }) : el('span', { class: 'hub-still-blank' }, icon('play', 20)));
   if (ep) {
-    const before = [];
-    if (place.previous) before.push(el('div', { class: 'hub-card' }, el('small', { textContent: 'Previously' }), el('b', { textContent: hubEpName(place.previous) }), place.previous.summary ? el('p', { textContent: place.previous.summary }) : null));
-    const recapHolder = el('div', { class: 'hub-recap', hidden: true });
+    const upNext = el('button', { type: 'button', class: 'hub-pair-card', on: { click: () => hubPlay(ep) } },
+      el('span', { class: 'hub-pair-art' }, still(ep), el('span', { class: 'hub-card-play' }, icon('play', 13))),
+      el('span', { class: 'hub-pair-text' },
+        el('small', { class: 'hub-card-kind', textContent: 'Up next' }),
+        el('b', { textContent: hubEpName(ep) }),
+        ep.summary ? el('span', { class: 'hub-pair-sum', textContent: ep.summary }) : null));
+    // Previously: as built (owner: keep the recap as it is), in the same card style.
+    const recapHolder = el('span', { class: 'hub-pair-extra' });
+    const previously = place.previous ? el('div', { class: 'hub-pair-card is-static' },
+      el('span', { class: 'hub-pair-art' }, still(place.previous)),
+      el('span', { class: 'hub-pair-text' },
+        el('small', { class: 'hub-card-kind', textContent: 'Previously' }),
+        el('b', { textContent: hubEpName(place.previous) }),
+        place.previous.summary ? el('span', { class: 'hub-pair-sum', textContent: place.previous.summary }) : null,
+        recapHolder)) : null;
     if (ep.number === 1 && ep.season > 1) {
       recapsFor(show.name).then((recap) => {
         if (!recap?.clip?.id || !recapHolder.isConnected) return;
-        recapHolder.hidden = false;
-        recapHolder.replaceChildren(el('button', { type: 'button', class: 'hub-video', on: { click: () => hubVideo(recap.clip) } },
-          el('span', { class: 'hub-thumb' }, el('img', { src: `https://i.ytimg.com/vi/${recap.clip.id}/mqdefault.jpg`, alt: '', referrerPolicy: 'no-referrer' }), el('span', { class: 'xr-clip-play' }, icon('play', 14))),
-          el('span', {}, el('small', { textContent: 'Season recap' }), el('b', { textContent: recap.clip.title }))));
+        recapHolder.replaceChildren(el('button', { type: 'button', class: 'hub-quiet is-small', on: { click: () => hubVideo(recap.clip) } }, icon('play', 13), el('span', { textContent: `Season ${ep.season - 1} recap` })));
       });
     }
-    before.push(recapHolder);
-    if (place.previous || ep.number === 1) parts.push(hubSection('Before you press play', ...before));
+    parts.push(el('section', { class: 'hub-section hub-pair' }, upNext, previously));
   }
-  // After you watch: the episode you just finished.
-  if (place.previous) parts.push(hubAfter(series, place.previous));
-  parts.push(hubCharacters(series, current));
-  parts.push(hubEpisodes(series, current));
-  // The universe: This saga's list without after-shows ("Talking Dead"), which aren't part of the story. A show with
-  // no franchise has no section at all.
-  const universe = hubSection('The universe', el('p', { class: 'xr-loading', textContent: 'Finding the universe…' }));
-  franchiseForShow(show, series.atlantic).catch(() => null).then((franchise) => {
-    const built = franchise ? franchiseSection({ ...franchise, entries: franchise.entries.filter((entry) => !/^talking\b/i.test(entry.title || entry.name || '')) }, series.poster || '') : null;
-    if (!universe.isConnected) return;
-    if (built) universe.querySelector('.xr-loading')?.replaceWith(built);
-    else universe.remove();
-  });
-  parts.push(universe);
-  if (hub.everything) parts.push(hubNews(show.name));
-  const body = box.querySelector('.hub-body');
-  const scroll = body.scrollTop;
-  body.replaceChildren(...parts);
-  body.scrollTop = scroll;
+  const done = place.previous;
+  if (done) {
+    const watch = hubRow(`After ${hubEpName(done)}`);
+    parts.push(watch.section);
+    // The episode's behind-the-scenes video (or its official scene), the after-show, podcasts on it.
+    hubInside(show.name, done).then((found) => {
+      if (found) watch.addAt(0, hubMediaCard({ image: `https://i.ytimg.com/vi/${found.id}/mqdefault.jpg`, kind: found.kind === 'scene' ? 'Scene' : 'Behind the scenes', title: found.title.replace(/\s*\|\s*[^|]+$/, ''), line: 'Video', onClick: () => hubVideo({ id: found.id, title: found.title }) }));
+    });
+    hubAfterShowLink(show.name, done).then((found) => {
+      if (found) watch.addAt(1, hubMediaCard({ image: found.episode.image || '', kind: 'After-show', title: `${found.name} · ${found.episode.name}`, line: 'Aired the same night', fallbackIcon: 'tiles', onClick: () => hubOpenLink(found.link, `${found.name} · ${found.episode.name}`) }));
+    });
+    searchEpisodes(podcastQuery(show.name, done.season, done.number, done.name)).catch(() => [])
+      .then((episodes) => {
+        const picks = pickPodcasts(episodes, { show: show.name, season: done.season, number: done.number, name: done.name, airdate: done.airdate });
+        watch.addAt(2, ...picks.map((pod) => hubMediaCard({
+          image: pod.image, square: true, fallbackIcon: 'headphones', kind: `Podcast${pod.length ? ` · ${Math.round(pod.length / 60)} min` : ''}`, title: pod.title,
+          line: `${pod.source} · ${pod.rewatch ? 'Rewatch, may mention later episodes' : 'From when it aired'}`,
+          onClick() { openPodcast(audioInput(`${pod.source}: ${pod.title}`, pod.audio), { title: pod.title, image: pod.image, from: pod.source }); },
+        })));
+      });
+    // Did you know?: a row of fact cards.
+    const facts = hubRow('Did you know?', { cls: 'is-facts' });
+    parts.push(facts.section);
+    hubTrivia(series, done).then((lines) => facts.add(...lines.map((line) => el('li', { class: 'hub-fact' }, el('p', { textContent: line })))));
+    // Music: the songs heard in that episode (not the show's score).
+    const music = hubRow(`Music in ${done.name}`, { cls: 'is-music' });
+    parts.push(music.section);
+    songsForEpisode(show.name, done.season, done.number).then((songs) => music.add(...songs.map((song) => {
+      const note = el('small', { class: 'hub-card-line', textContent: song.artist });
+      const card = hubMediaCard({ square: true, fallbackIcon: 'music', kind: song.scene ? 'Song · in the episode' : 'Song', title: song.title, line: song.artist, onClick: () => playEpisodeSong(song, card.querySelector('button'), note) });
+      card.querySelector('.hub-card-line')?.replaceWith(note);
+      return card;
+    })));
+  }
+  return el('div', { class: 'hub-tab-body' }, ...parts);
 }
 
-/** After you watch: behind the scenes, podcasts on it, its music, and Find a scene. */
-function hubAfter(series, done) {
-  const { show } = series;
-  const video = el('div', { class: 'hub-row' });
-  const pods = el('ul', { class: 'hub-pods' });
-  const afterShow = el('div', { class: 'hub-row' });
-  const facts = el('div', { class: 'hub-facts', hidden: true });
-  const section = hubSection(`After you watch ${hubEpName(done)}`, video, afterShow, facts, pods,
-    songsSection('Music in this episode', songsForEpisode(show.name, done.season, done.number)),
-    el('div', { class: 'hub-find' }, findSceneBox(null, series.seasons, series.address, show.name, (ep) => hubPlay(ep))));
-  // The after-show on the same night (Talking Dead), played from Atlantic (notes/plans/hub-extras.md).
-  hubAfterShowLink(show.name, done).then((found) => {
-    if (!found || !afterShow.isConnected) return;
-    afterShow.replaceChildren(el('button', { type: 'button', class: 'hub-video hub-aftershow', on: { click: () => hubOpenLink(found.link, `${found.name} · ${found.episode.name}`) } },
-      el('span', { class: 'hub-thumb hub-thumb-text' }, el('b', { textContent: found.name }), el('span', { class: 'xr-clip-play' }, icon('play', 14))),
-      el('span', {}, el('small', { textContent: `${found.name} · the after-show, aired the same night` }), el('b', { textContent: found.episode.name }))));
+/** Characters: one grid, one card per character, most episodes first. */
+function hubCharacters(series, current) {
+  const list = el('ul', { class: 'hub-people' });
+  const note = el('p', { class: 'hub-note', textContent: 'Finding who you’ve met…' });
+  const section = el('section', { class: 'hub-section' }, el('h3', { class: 'hub-h', textContent: "Characters you've met" }), note, list);
+  const asked = hubCastReady.get(series.show.name) || hubCast(series, current);
+  hubCastReady.set(series.show.name, asked);
+  asked.then((people) => {
+    if (!section.isConnected) return;
+    if (!people?.length) { note.textContent = "This show's wiki doesn't list each episode's cast, so there's nothing to show here."; return; }
+    note.remove();
+    list.replaceChildren(...people.slice(0, 48).map((person) => {
+      const picture = el('span', { class: 'hub-face' }, icon('person', 30));
+      if (person.image) picture.append(el('img', { src: person.image, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.remove(); } } }));
+      const more = el('small', { class: 'hub-person-more', hidden: true, textContent: `Played by ${person.actor} · ${person.episodes.slice(0, 10).map((e) => `S${e.season}E${e.number}`).join(', ')}${person.episodes.length > 10 ? '…' : ''}` });
+      return el('li', {}, el('button', { type: 'button', class: 'hub-person', on: { click() { more.hidden = !more.hidden; } } },
+        picture, el('b', { textContent: person.character }), el('small', { textContent: `${person.episodes.length} episode${person.episodes.length === 1 ? '' : 's'}` }), more));
+    }));
   });
-  // Did you know?: the episode's wiki trivia, without spoilers.
-  hubTrivia(series, done).then((lines) => {
-    if (!lines.length || !facts.isConnected) return;
-    facts.hidden = false;
-    facts.replaceChildren(el('small', { textContent: 'Did you know?' }), el('ul', {}, ...lines.map((line) => el('li', { textContent: line }))));
+  return el('div', { class: 'hub-tab-body' }, section);
+}
+
+/** Episodes: Find a scene, a season picker, and the list — one ••• per watched episode for its extras. */
+function hubEpisodes(series, current) {
+  const shown = visibleSeasons(series.seasons, current, hub.everything);
+  const pick = hub.epSeason && shown.some((s) => s.season === hub.epSeason && s.episodes.length) ? hub.epSeason : current.season;
+  const picker = el('select', { class: 'hub-season-pick', aria: { label: 'Season' }, on: { change(event) { hub.epSeason = Number(event.currentTarget.value); drawShowHub(); } } },
+    ...shown.map((season) => el('option', { value: String(season.season), selected: season.season === pick, disabled: !season.episodes.length, textContent: season.episodes.length ? `Season ${season.season}` : `Season ${season.season} · ${season.total} episodes (after yours)` })));
+  const season = shown.find((s) => s.season === pick);
+  const after = afterShowOf(series.show.name);
+  const list = el('ol', { class: 'hub-eps' }, ...(season?.episodes || []).map((ep) => {
+    const mark = isAfter(ep, current) ? '' : ep.season === current.season && ep.number === current.episode ? 'watching' : 'watched';
+    const menu = el('div', { class: 'hub-ep-menu', hidden: true });
+    const extra = (label, find, play) => el('button', { type: 'button', on: { async click(event) {
+      const button = event.currentTarget;
+      button.disabled = true;
+      button.textContent = 'Finding…';
+      const found = await find();
+      if (found) play(found); else button.textContent = `No ${label.toLowerCase()} for this episode`;
+    } } }, label);
+    if (mark === 'watched') {
+      menu.append(
+        el('button', { type: 'button', on: { click: () => hubPlay(ep) } }, 'Play this episode'),
+        extra('Behind the scenes', () => hubInside(series.show.name, ep), (found) => hubVideo({ id: found.id, title: found.title })),
+        after && ep.season > 1 ? extra(after.name, () => hubAfterShowLink(series.show.name, ep), (found) => hubOpenLink(found.link, `${found.name} · ${found.episode.name}`)) : null);
+    }
+    const more = mark === 'watched' ? el('button', { type: 'button', class: 'hub-ep-more', aria: { label: `More for ${ep.name}` }, on: { click(event) {
+      event.stopPropagation();
+      for (const other of document.querySelectorAll('.hub-ep-menu')) if (other !== menu) other.hidden = true;
+      menu.hidden = !menu.hidden;
+    } } }, icon('more', 16)) : null;
+    return el('li', { class: `hub-ep is-${mark || 'plain'}` },
+      el('button', { type: 'button', class: 'hub-ep-main', on: { click: () => hubPlay(ep) } },
+        el('span', { class: 'hub-ep-art' }, ep.image ? el('img', { src: ep.image, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' }) : null, mark === 'watched' ? el('span', { class: 'xr-ep-tick' }, icon('check', 12)) : null),
+        el('span', { class: 'hub-ep-text' },
+          el('b', { textContent: `${ep.number}. ${ep.name}` }),
+          el('small', { textContent: mark === 'watching' ? "You're here" : [airText(ep.airdate), ep.runtime ? `${ep.runtime} min` : ''].filter(Boolean).join(' · ') }),
+          ep.summary ? el('span', { class: 'hub-ep-sum', textContent: ep.summary }) : null)),
+      more, menu);
+  }), season?.hidden ? el('li', { class: 'hub-hidden', textContent: `${season.hidden} more episode${season.hidden === 1 ? '' : 's'} after yours, hidden so nothing's spoiled` }) : null);
+  return el('div', { class: 'hub-tab-body' },
+    el('section', { class: 'hub-section hub-find' }, findSceneBox(null, series.seasons, series.address, series.show.name, (ep) => hubPlay(ep))),
+    el('section', { class: 'hub-section' }, el('div', { class: 'hub-h-row' }, el('h3', { class: 'hub-h', textContent: 'Episodes' }), picker), list));
+}
+
+/** Universe: the franchise in release order (after-shows left out); "Next" above the posters. */
+function hubUniverse(series) {
+  const holder = el('section', { class: 'hub-section hub-universe' }, el('h3', { class: 'hub-h', textContent: 'The universe' }), el('p', { class: 'hub-note', textContent: 'Finding the universe…' }));
+  franchiseForShow(series.show, series.atlantic).catch(() => null).then(async (franchise) => {
+    // Spoiler line: a spin-off that came out after your episode gives away who survives ("Daryl Dixon"), so only
+    // what had come out by your episode's air date shows, unless Show everything. The show's own card uses your
+    // season's poster (its newest poster shows who's still around).
+    const cutoff = Date.parse(hubPlace(series.seasons, series.current).current?.airdate || '') || 0;
+    const entries = (franchise?.entries || [])
+      .filter((entry) => !/^talking\b/i.test(entry.title || entry.name || ''))
+      .filter((entry) => hub.everything || entry.key === franchise.currentKey || !cutoff || (Date.parse(entry.release || '') || 0) <= cutoff)
+      .map((entry) => (entry.key === franchise.currentKey && series.poster && !hub.everything ? { ...entry, poster: series.poster } : entry));
+    // The show's own year from its first episode (Wikidata's can be a comic's: TWD "2003").
+    const firstAir = Number(String(series.seasons[0]?.episodes?.[0]?.airdate || '').slice(0, 4)) || 0;
+    for (const entry of entries) if (entry.key === franchise?.currentKey && firstAir) entry.year = firstAir;
+    // Other shows' posters: their first season's (a newest-season poster shows who ends up where).
+    if (!hub.everything) {
+      await Promise.all(entries.filter((entry) => entry.kind === 'show' && entry.key !== franchise.currentKey).map(async (entry) => {
+        const show = entry.imdb ? await tvmaze(lookupImdbUrl(entry.imdb)).catch(() => null) : (await franchiseTvmaze(entry))?.show;
+        const first = show?.id ? (await tvmaze(`https://api.tvmaze.com/shows/${show.id}/seasons`).catch(() => null))?.[0]?.image : null;
+        const art = String(first?.original || first?.medium || '').replace(/^http:/, 'https:');
+        if (art) entry.poster = art;
+      }));
+    }
+    const built = franchise && entries.length > 1 ? franchiseSection({ ...franchise, entries }, series.poster || '') : null;
+    if (!holder.isConnected) return;
+    if (built) holder.querySelector('.hub-note')?.replaceWith(built);
+    else holder.querySelector('.hub-note').textContent = franchise ? 'Nothing else in this universe had come out by your episode. Show everything (top right) lists it all.' : `${series.show.name} isn't part of a bigger universe.`;
   });
-  // AMC's "Inside Episode 407" and the like, from the show's channel.
-  fetch(`https://r.jina.ai/https://www.youtube.com/results?search_query=${encodeURIComponent(insideQuery(show.name, done.season, done.number))}`, { headers: { 'X-Return-Format': 'html', Accept: 'text/html' } })
-    .then((answer) => (answer.ok ? answer.text() : '')).catch(() => '')
-    .then((html) => {
-      const found = pickInside(readYouTubeSearch(html) || [], show.name, done.season, done.number);
-      if (!found || !video.isConnected) return;
-      video.replaceChildren(el('button', { type: 'button', class: 'hub-video', on: { click: () => hubVideo({ id: found.id, title: found.title }) } },
-        el('span', { class: 'hub-thumb' }, el('img', { src: `https://i.ytimg.com/vi/${found.id}/mqdefault.jpg`, alt: '', referrerPolicy: 'no-referrer' }), el('span', { class: 'xr-clip-play' }, icon('play', 14))),
-        el('span', {}, el('small', { textContent: 'Behind the scenes' }), el('b', { textContent: found.title }))));
-    });
-  // Podcasts on this episode: from when it aired first (no spoilers), rewatches marked.
-  searchEpisodes(podcastQuery(show.name, done.season, done.number, done.name)).catch(() => [])
-    .then((episodes) => {
-      const picks = pickPodcasts(episodes, { show: show.name, season: done.season, number: done.number, name: done.name, airdate: done.airdate });
-      if (!picks.length || !pods.isConnected) return;
-      pods.replaceChildren(...picks.map((pod) => el('li', {}, el('button', {
-        type: 'button', class: 'hub-pod', title: `Listen: ${pod.title}`,
-        on: { click() { openPodcast(audioInput(`${pod.source}: ${pod.title}`, pod.audio), { title: pod.title, image: pod.image, from: pod.source }); } },
-      },
-      pod.image ? el('img', { src: pod.image, alt: '', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.replaceWith(el('span', { class: 'hub-pod-art' }, icon('headphones', 16))); } } }) : el('span', { class: 'hub-pod-art' }, icon('headphones', 16)),
-      el('span', { class: 'hub-pod-text' },
-        el('b', { textContent: pod.title }),
-        el('small', { textContent: [pod.source, pod.length ? `${Math.round(pod.length / 60)} min` : '', pod.rewatch ? 'Rewatch · may mention later episodes' : 'From when it aired'].filter(Boolean).join(' · ') })),
-      icon('play', 14)))));
-    });
-  return section;
+  return el('div', { class: 'hub-tab-body' }, holder);
 }
 
 /** The after-show's episode for a show's episode, with Atlantic's link ({ name, episode, link }), or null. */
@@ -4790,33 +4938,19 @@ const hubInsideAsks = new Map();
 function hubInside(showName, ep) {
   const key = `${showName}|${ep.season}|${ep.number}`;
   if (!hubInsideAsks.has(key)) {
-    hubInsideAsks.set(key, fetch(`https://r.jina.ai/https://www.youtube.com/results?search_query=${encodeURIComponent(insideQuery(showName, ep.season, ep.number))}`, { headers: { 'X-Return-Format': 'html', Accept: 'text/html' } })
-      .then((answer) => (answer.ok ? answer.text() : '')).catch(() => '')
-      .then((html) => pickInside(readYouTubeSearch(html) || [], showName, ep.season, ep.number)));
+    // Older seasons' "Inside Episode 407" first, then the later style ("… Behind the Scenes Ep 810").
+    hubInsideAsks.set(key, (async () => {
+      let scene = null;
+      for (const query of insideQueries(showName, ep.season, ep.number)) {
+        const html = await fetch(`https://r.jina.ai/https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`, { headers: { 'X-Return-Format': 'html', Accept: 'text/html' } }).then((answer) => (answer.ok ? answer.text() : '')).catch(() => '');
+        const found = pickInside(readYouTubeSearch(html) || [], showName, ep.season, ep.number);
+        if (found?.kind === 'bts') return found;
+        scene = scene || found;
+      }
+      return scene;
+    })().catch(() => null));
   }
   return hubInsideAsks.get(key);
-}
-
-/** Characters you've met: the cast of the episodes up to yours, from the show's wiki (50 pages per ask). */
-function hubCharacters(series, current) {
-  const list = el('ul', { class: 'hub-people' });
-  const note = el('p', { class: 'xr-loading', textContent: 'Finding who you’ve met…' });
-  const section = hubSection("Characters you've met", note, list);
-  const asked = hubCast(series, current);
-  hubCastReady.set(series.show.name, asked);
-  asked.then((people) => {
-    if (!section.isConnected) return;
-    if (!people?.length) { section.remove(); return; }
-    note.remove();
-    list.replaceChildren(...people.slice(0, 40).map((person) => {
-      const picture = el('span', { class: 'hub-face' }, el('b', { textContent: person.character.slice(0, 1) }));
-      if (person.image) picture.append(el('img', { src: person.image, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.remove(); } } }));
-      const more = el('small', { class: 'hub-person-more', hidden: true, textContent: `Played by ${person.actor} · seen in ${person.episodes.length} episode${person.episodes.length === 1 ? '' : 's'}: ${person.episodes.slice(0, 12).map((e) => `S${e.season}E${e.number}`).join(', ')}${person.episodes.length > 12 ? '…' : ''}` });
-      return el('li', {}, el('button', { type: 'button', class: 'hub-person', on: { click() { more.hidden = !more.hidden; } } },
-        picture, el('b', { textContent: person.character }), el('small', { textContent: `${person.episodes.length} ep` }), more));
-    }));
-  });
-  return section;
 }
 
 async function hubWikiSlug(showName, seasons) {
@@ -4885,44 +5019,6 @@ async function hubCast(series, current) {
     for (const person of top.slice(at, at + 50)) person.image = byTitle.get(person.page) || '';
   }
   return people;
-}
-
-/** Episodes: every season you've reached with ticks; later ones only as counts (unless Show everything). */
-function hubEpisodes(series, current) {
-  const shown = visibleSeasons(series.seasons, current, hub.everything);
-  const pick = hub.epSeason && shown.some((s) => s.season === hub.epSeason && s.episodes.length) ? hub.epSeason : current.season;
-  const chips = el('div', { class: 'xr-seasons' }, ...shown.map((season) => el('button', {
-    type: 'button', class: `xr-season${season.season === pick ? ' is-on' : ''}`, disabled: !season.episodes.length,
-    title: season.episodes.length ? '' : `Season ${season.season} · ${season.total} episodes`,
-    textContent: season.episodes.length ? `Season ${season.season}` : `Season ${season.season} · ${season.total}`,
-    on: { click() { hub.epSeason = season.season; drawShowHub(); } },
-  })));
-  const season = shown.find((s) => s.season === pick);
-  const list = el('ol', { class: 'xr-eps hub-eps' }, ...(season?.episodes || []).map((ep) => {
-    const mark = isAfter(ep, current) ? '' : ep.season === current.season && ep.number === current.episode ? 'watching' : 'watched';
-    // Watched episodes: Behind the scenes (looked up on tap) and the after-show (notes/plans/hub-extras.md).
-    const extras = mark === 'watched' ? el('div', { class: 'hub-ep-extras' },
-      el('button', { type: 'button', class: 'hub-ep-chip', on: { async click(event) {
-        const button = event.currentTarget;
-        button.disabled = true;
-        button.replaceChildren(el('span', { textContent: 'Finding…' }));
-        const found = await hubInside(series.show.name, ep);
-        if (found) hubVideo({ id: found.id, title: found.title });
-        else { button.textContent = 'No behind-the-scenes video'; }
-      } } }, icon('play', 12), el('span', { textContent: 'Behind the scenes' })),
-      afterShowOf(series.show.name) && ep.season > 1 ? el('button', { type: 'button', class: 'hub-ep-chip', on: { async click(event) {
-        const button = event.currentTarget;
-        button.disabled = true;
-        button.replaceChildren(el('span', { textContent: 'Finding…' }));
-        const found = await hubAfterShowLink(series.show.name, ep);
-        if (found) hubOpenLink(found.link, `${found.name} · ${found.episode.name}`);
-        else button.textContent = `No ${afterShowOf(series.show.name).name}`;
-      } } }, icon('play', 12), el('span', { textContent: afterShowOf(series.show.name).name })) : null) : null;
-    return el('li', {}, el('button', { type: 'button', class: `xr-ep-row is-${mark || 'plain'}`, on: { click: () => hubPlay(ep) } },
-      el('span', { class: 'xr-ep-art' }, ep.image ? el('img', { src: ep.image, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' }) : null, mark === 'watched' ? el('span', { class: 'xr-ep-tick' }, icon('check', 12)) : null),
-      el('span', { class: 'xr-ep-text' }, el('b', { textContent: `E${ep.number} · ${ep.name}` }), mark === 'watching' ? el('small', { textContent: "You're here" }) : null, ep.summary ? el('span', { class: 'xr-ep-sum', textContent: ep.summary }) : null)), extras);
-  }), season?.hidden ? el('li', { class: 'hub-hidden', textContent: `${season.hidden} more episode${season.hidden === 1 ? '' : 's'} after yours — hidden so nothing's spoiled` }) : null);
-  return hubSection('Episodes', chips, list);
 }
 
 /** News and clips (Show everything only): Reader stories naming the show, and a Shorts feed about it. */

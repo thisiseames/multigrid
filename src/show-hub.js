@@ -89,9 +89,13 @@ export function charactersUpTo(pages, current) {
   for (const page of pages || []) {
     if (!page?.season || isAfter({ season: page.season, number: page.number }, current)) continue;
     for (const person of page.cast || []) {
-      // One card per character name: the wiki can link the same person through two pages ("Philip Blake" ×2).
-      const key = squash(person.character) || person.page;
-      const known = people.get(key) || { ...person, episodes: [] };
+      // One card per character: the wiki can link the same person through two pages ("Philip Blake" ×2), and a
+      // character's name can change ("Maggie Greene" → "Maggie Rhee") — so one card per actor, named as in the
+      // latest episode you've seen.
+      const key = squash(person.actor) || squash(person.character) || person.page;
+      const known = people.get(key) || { ...person, episodes: [], latest: 0 };
+      const at = page.season * 1000 + page.number;
+      if (at >= known.latest) { known.latest = at; known.character = person.character; known.page = person.page; }
       if (!known.episodes.some((e) => e.season === page.season && e.number === page.number)) known.episodes.push({ season: page.season, number: page.number });
       people.set(key, known);
     }
@@ -115,19 +119,29 @@ export function episodeCodes(season, number) {
 const mentions = (title, season, number, name) => episodeCodes(season, number).some((code) => code.test(title))
   || (name && squash(name).length > 5 && squash(title).includes(squash(name)));
 
-/** The search for an episode's behind-the-scenes video: "Inside The Walking Dead season 4 episode 7". */
+/** The searches for an episode's behind-the-scenes video, in order: "Inside The Walking Dead season 4 episode 7",
+ * then the later style ("The Walking Dead ep 810 behind the scenes"). */
 export const insideQuery = (show, season, number) => `inside ${show} season ${season} episode ${number}`;
+export const insideQueries = (show, season, number) => [insideQuery(show, season, number), `${show} ep ${season}${pad(number)} behind the scenes`];
 
 /**
- * The episode's behind-the-scenes video from a YouTube search ([{ id, title, channel }]): "Inside Episode 407 …",
- * "Making of Episode 407", "Inside of Ep 907 BTS" — from the show's own channel (or the network's).
+ * The episode's behind-the-scenes video from a YouTube search ([{ id, title, channel }]), from the show's own channel
+ * (or the network's): "Inside Episode 407 …", "Making of Episode 407", "'Shredding Walkers' Behind the Scenes Ep 810",
+ * "Making of Ep 911 BTS". When there's none, the episode's official "Talked About Scene Ep 809" clip, as kind 'scene'.
+ * Returns { id, title, kind: 'bts' | 'scene' } or null. Sneak peeks (of the next episode) are never used.
  */
 export function pickInside(results, show, season, number) {
   const official = (video) => squash(video.channel).includes(squash(show).replace(/^the/, '')) || /^(amc|hbo|netflix|fx|showtime|starz|max)/.test(squash(video.channel));
-  const code = new RegExp(`\\b(?:inside|making|behind)\\b[^|]{0,40}\\bep(?:isode)?\\.?\\s*${season}${pad(number)}\\b`, 'i');
+  const code = `${season}${pad(number)}`;
+  const bts = new RegExp(`\\b(?:inside|making|behind|bts)\\b[^|]{0,40}\\bep(?:isode)?\\.?\\s*${code}\\b|\\bep(?:isode)?\\.?\\s*${code}\\b[^|]{0,20}\\b(?:bts|behind the scenes)\\b`, 'i');
+  const scene = new RegExp(`\\btalked about scene\\b[^|]{0,10}\\bep(?:isode)?\\.?\\s*${code}\\b`, 'i');
   const words = /\b(inside|making of|behind the scenes|bts)\b/i;
-  const fit = (results || []).filter((video) => video?.id && official(video) && (code.test(video.title) || (words.test(video.title) && mentions(video.title, season, number, ''))));
-  return (fit.find((video) => /^inside/i.test(video.title)) || fit[0] || null);
+  const mine = (results || []).filter((video) => video?.id && official(video) && !/sneak peek|first look|preview|trailer/i.test(video.title));
+  const fit = mine.filter((video) => bts.test(video.title) || (words.test(video.title) && mentions(video.title, season, number, '')));
+  const best = fit.find((video) => /^inside/i.test(video.title)) || fit[0];
+  if (best) return { id: best.id, title: best.title, kind: 'bts' };
+  const clip = mine.find((video) => scene.test(video.title));
+  return clip ? { id: clip.id, title: clip.title, kind: 'scene' } : null;
 }
 
 /** Apple Podcasts episode search for an episode: "The Walking Dead S4E7 Dead Weight". */
@@ -212,7 +226,7 @@ export function episodeTrivia(wikitext, { season, number, met = null, max = 5 } 
   for (const raw of section.split('\n')) {
     if (!/^\*[^*]/.test(raw)) continue; // top-level points only
     const text = plain(raw.replace(/^\*\s*/, ''));
-    if (text.length < 25 || text.length > 320 || /:$/.test(text) || /\bexact runtime\b/i.test(text)) continue;
+    if (text.length < 25 || text.length > 320 || /:$/.test(text) || /\bexact runtime\b|\bminutes long\b|\bruntime\b/i.test(text)) continue;
     if (/\b(last|final|only) appearance\b|\b(dies|died|death|deaths|killed|kills|murdered|zombified|reanimat\w*|fate)\b/i.test(text)) continue;
     // Anything pointing past this episode: "Season 5", "episode 12", "later in the series", "will".
     const later = [...text.matchAll(/\bseason\s+(\d+)/gi)].some((m) => Number(m[1]) > season)
