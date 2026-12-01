@@ -10989,6 +10989,77 @@ function newVideoCards() {
     play: () => mvPlay(group, list, list.indexOf(video)),
   }));
 }
+/* Latest from your YouTube favorites (owner, Dec 1): the newest uploads of the YouTube channels in your favorites
+   (Music artists have their own row), newest first. One channel at a time in the background, each kept 3 hours. */
+const FY_KEY = 'multigrid.favuploads.v1';
+const FY_KEEP = 3 * 60 * 60 * 1000;
+let fyChecking = false;
+let fyLastRun = 0;
+const fyStore = () => { try { return JSON.parse(localStorage.getItem(FY_KEY) || '{}') || {}; } catch { return {}; } };
+/** The channel a favorite points at: UC… id or @handle ('' for anything that isn't a YouTube channel). */
+function favChannelRef(item) {
+  const input = String(item?.input || '');
+  return input.match(/(?:\/channel\/|^youtubechannel:)(UC[\w-]{22})/)?.[1]
+    || input.match(/youtube\.com\/(@[\w.-]{2,})(?:[/?#]|$)/)?.[1] || '';
+}
+function youtubeFavChannels() {
+  const seen = new Set();
+  return listFavorites().filter((item) => {
+    if (String(item.group || '').toLocaleLowerCase() === 'music') return false;
+    const ref = favChannelRef(item);
+    if (!ref || seen.has(ref)) return false;
+    seen.add(ref);
+    return true;
+  });
+}
+async function checkFavUploads() {
+  if (fyChecking || Date.now() - fyLastRun < 10 * 60 * 1000) return;
+  const channels = youtubeFavChannels();
+  const store = fyStore();
+  const due = channels.filter((item) => !(Date.now() - (store[favChannelRef(item)]?.at || 0) < FY_KEEP));
+  if (!due.length) return;
+  fyLastRun = Date.now();
+  fyChecking = true;
+  let changed = false;
+  try {
+    for (const item of due) {
+      const ref = favChannelRef(item);
+      const data = await loadYouTubeChannel(ref, { tab: 'videos' }).catch(() => null);
+      if (!data?.videos) continue; // asked again on the next run
+      const videos = data.videos.filter((video) => video?.id && !video.live).slice(0, 6)
+        .map(({ id, title, published, duration }) => ({ id, title, published: published || '', duration: duration || '' }));
+      const kept = fyStore();
+      kept[ref] = { at: Date.now(), videos };
+      try { localStorage.setItem(FY_KEY, JSON.stringify(kept)); } catch { /* kept for this visit */ }
+      changed = true;
+    }
+  } finally { fyChecking = false; }
+  if (changed && (homeOpen || document.body.classList.contains('is-wall'))) drawHome();
+}
+function favUploadCards() {
+  checkFavUploads();
+  const store = fyStore();
+  const out = [];
+  for (const item of youtubeFavChannels()) {
+    (store[favChannelRef(item)]?.videos || []).forEach((video, at) => out.push({ video, item, at }));
+  }
+  // Each channel's newest first (newest first among them), then the rest by date: a channel that posts
+  // ten times a day can't fill the row on its own.
+  const byAge = (a, b) => videoAge(a.video.published) - videoAge(b.video.published);
+  const ordered = [...out.filter((entry) => entry.at === 0).sort(byAge), ...out.filter((entry) => entry.at > 0).sort(byAge)];
+  return ordered.slice(0, 20).map(({ video, item }) => {
+    const base = `https://i.ytimg.com/vi/${encodeURIComponent(video.id)}`;
+    const meta = [item.name, video.published].filter(Boolean).join(' · ');
+    return {
+      key: `fy:${video.id}`, label: 'From your favorites', title: video.title, meta, cardMeta: meta,
+      backdrop: `${base}/maxresdefault.jpg`,
+      backdropFallbacks: [`${base}/sddefault.jpg`, `${base}/hqdefault.jpg`, `${base}/mqdefault.jpg`],
+      art: () => el('span', { class: 'title-card mv-home-card' }, el('img', { src: `${base}/mqdefault.jpg`, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' }), el('span', { class: 'title-card-kind', textContent: videoAge(video.published) <= 1 ? 'New' : 'Video' }), el('span', { class: 'title-card-name', textContent: video.title })),
+      playLabel: 'Play',
+      play: () => playFromHome(`https://www.youtube.com/watch?v=${video.id}`),
+    };
+  });
+}
 /** The Music → New releases tab's strip of them. */
 function newVideosStrip() {
   const items = newMusicVideos({ recent: true });
@@ -13161,7 +13232,7 @@ async function drawHome() {
   matchdayRow?.classList.add('is-matchday');
   md.drawnData = Boolean(md.data);
   // The owner's order and choice of rows (Edit home); Matchday leads until its post-match hold ends.
-  const rowItems = { continue: cont, newmusic: newReleaseCards(), newvideos: newVideoCards(), mixes: mixCards(), recent: recentGridItems(), teams, fresh, onnow: onNow, ten: tenTop, netflix: netflixTop, trending: trendingTop, trailers: trailerTop, ...pickRows };
+  const rowItems = { continue: cont, newmusic: newReleaseCards(), newvideos: newVideoCards(), mixes: mixCards(), recent: recentGridItems(), teams, fresh, onnow: onNow, ten: tenTop, netflix: netflixTop, trending: trendingTop, trailers: trailerTop, favuploads: favUploadCards(), ...pickRows };
   const visibleRows = layout.rows.filter((row) => row.on);
   let previewRows = preview?.rows;
   if (preview?.id === 'morning' && weekend) previewRows = ['teams', 'fresh', 'continue', 'onnow', 'ten', 'netflix', 'trending', 'recent'];
