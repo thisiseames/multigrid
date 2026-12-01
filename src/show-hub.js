@@ -153,3 +153,75 @@ export function pickPodcasts(episodes, { show, season, number, name, airdate, ma
   }
   return out;
 }
+
+/* Hub extras (notes/plans/hub-extras.md): the after-show, Did you know?, behind the scenes per episode. */
+
+/** After-shows MULTIGRID knows: the show (normalised name) → its after-show on TVmaze and on TMDB (Atlantic). */
+export const AFTER_SHOWS = {
+  thewalkingdead: { name: 'Talking Dead', tvmaze: 272, tmdb: 42021 },
+  fearthewalkingdead: { name: 'Talking Dead', tvmaze: 272, tmdb: 42021 },
+};
+export const afterShowOf = (show) => AFTER_SHOWS[squash(show)] || null;
+
+/**
+ * The after-show episode about a show's episode: it aired the same night (and is usually named after it). `after` =
+ * the after-show's episodes (flat, TVmaze: { season, number, name, airdate }).
+ */
+export function afterShowEpisode(ep, after) {
+  if (!ep?.airdate) return null;
+  const same = (after || []).filter((item) => item.airdate === ep.airdate);
+  return same.find((item) => squash(item.name) === squash(ep.name)) || same[0] || null;
+}
+
+const MONTHS = { january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12 };
+/**
+ * A TMDB season page (HTML) → [{ season, number, date: 'YYYY-MM-DD' }]: TMDB's numbering, which Atlantic uses.
+ */
+export function parseTmdbSeason(html) {
+  const text = String(html || '');
+  const numbers = [];
+  for (const match of text.matchAll(/data-episode-number="(\d+)" data-season-number="(\d+)"/g)) {
+    const key = `${match[2]}|${match[1]}`;
+    if (!numbers.some((item) => item.key === key)) numbers.push({ key, season: Number(match[2]), number: Number(match[1]) });
+  }
+  const dates = [...text.matchAll(/<span class="date">\s*([A-Za-z]+)\s+(\d{1,2}),\s+(\d{4})\s*<\/span>/g)]
+    .map(([, month, day, year]) => (MONTHS[month.toLowerCase()] ? `${year}-${pad(MONTHS[month.toLowerCase()])}-${pad(day)}` : ''));
+  return numbers.map((item, at) => ({ season: item.season, number: item.number, date: dates[at] || '' }));
+}
+
+/** Atlantic's episode of the after-show: TMDB's episode with the same air date, else TVmaze's own numbers. */
+export function atlanticAfterEpisode(afterEp, tmdbEpisodes) {
+  const byDate = (tmdbEpisodes || []).find((item) => item.date && item.date === afterEp?.airdate);
+  return byDate ? { season: byDate.season, number: byDate.number } : afterEp ? { season: afterEp.season, number: afterEp.number } : null;
+}
+
+/**
+ * Did you know?: an episode page's ==Trivia== lines as plain text, without spoilers — no "last/final appearance",
+ * deaths, later seasons/episodes, and no "first appearance" of anyone you haven't met (`met` = character page names).
+ */
+export function episodeTrivia(wikitext, { season, number, met = null, max = 5 } = {}) {
+  const section = String(wikitext || '').match(/==\s*Trivia\s*==([\s\S]*?)(?:\n==[^=]|$)/i)?.[1] || '';
+  const plain = (line) => line
+    .replace(/\[\[(?:[^\]|]*\|)?([^\]]+)\]\]/g, '$1')
+    .replace(/\[https?:\/\/\S+\s+([^\]]+)\]/g, '$1').replace(/\[https?:\/\/[^\]]+\]/g, '')
+    .replace(/\{\{[^}]*\}\}/g, '').replace(/<ref[\s\S]*?<\/ref>|<[^>]+>/g, '')
+    .replace(/'''?/g, '').replace(/\s+/g, ' ').trim();
+  const out = [];
+  for (const raw of section.split('\n')) {
+    if (!/^\*[^*]/.test(raw)) continue; // top-level points only
+    const text = plain(raw.replace(/^\*\s*/, ''));
+    if (text.length < 25 || text.length > 320 || /:$/.test(text)) continue;
+    if (/\b(last|final|only) appearance\b|\b(dies|died|death|deaths|killed|kills|murdered|zombified|reanimat\w*|fate)\b/i.test(text)) continue;
+    // Anything pointing past this episode: "Season 5", "episode 12", "later in the series", "will".
+    const later = [...text.matchAll(/\bseason\s+(\d+)/gi)].some((m) => Number(m[1]) > season)
+      || [...text.matchAll(/\b(?:S|Season\s*)(\d+)\s*(?:E|,?\s*Episode\s*)(\d+)/gi)].some((m) => Number(m[1]) > season || (Number(m[1]) === season && Number(m[2]) > number));
+    if (later || /\b(later in the series|later episodes?|in a later|foreshadow\w*|will (?:later|eventually))\b/i.test(text)) continue;
+    if (/^first appearance of\b/i.test(text) && met) {
+      const who = [...raw.matchAll(/\[\[([^\]|]+)/g)].map((m) => m[1].trim());
+      if (who.length && !who.every((page) => met.has(page))) continue;
+    }
+    out.push(text);
+    if (out.length >= max) break;
+  }
+  return out;
+}

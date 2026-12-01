@@ -71,3 +71,37 @@ test('podcasts on the episode: from when it aired first, rewatches marked, no sp
   const picks = pickPodcasts(pods, { show: 'The Walking Dead', season: 4, number: 7, name: 'Dead Weight', airdate: '2013-11-24' });
   assert.deepEqual(picks.map((p) => [p.audio, p.rewatch]), [['b', false], ['d', true]]);
 });
+
+test('the after-show episode: same night, named after it; Atlantic numbering from TMDB by air date', async () => {
+  const { afterShowOf, afterShowEpisode, parseTmdbSeason, atlanticAfterEpisode } = await import('../src/show-hub.js');
+  assert.equal(afterShowOf('The Walking Dead').tmdb, 42021);
+  assert.equal(afterShowOf('Succession'), null);
+  const after = [{ season: 3, number: 6, airdate: '2013-11-17', name: 'Live Bait' }, { season: 3, number: 7, airdate: '2013-11-24', name: 'Dead Weight' }];
+  assert.equal(afterShowEpisode({ airdate: '2013-11-24', name: 'Dead Weight' }, after).number, 7);
+  assert.equal(afterShowEpisode({ airdate: '2010-10-31', name: 'Days Gone Bye' }, after), null);
+  const html = ['data-episode-number="6" data-season-number="3" href="x"', 'data-episode-number="6" data-season-number="3"', '<span class="date">November 17, 2013</span>', 'data-episode-number="8" data-season-number="3"', '<span class="date">November  24, 2013</span>'].join('\n');
+  const tmdb = parseTmdbSeason(html);
+  assert.deepEqual(tmdb, [{ season: 3, number: 6, date: '2013-11-17' }, { season: 3, number: 8, date: '2013-11-24' }]);
+  assert.deepEqual(atlanticAfterEpisode(after[1], tmdb), { season: 3, number: 8 });
+  assert.deepEqual(atlanticAfterEpisode(after[1], []), { season: 3, number: 7 });
+});
+
+test('Did you know?: plain facts, no spoilers', async () => {
+  const { episodeTrivia } = await import('../src/show-hub.js');
+  const page = `==Trivia==
+*First appearance of [[Mitch Dolgen (TV Series)|Mitch Dolgen]].
+*First appearance of [[Alisha (TV Series)|Alisha]].
+*Last appearance of [[Caesar Martinez (TV Series)|Caesar Martinez]]. ''(Flashback)''
+*The title of the episode, '''"Dead Weight"''', refers to Pete's corpse down at the bottom of the lake.
+**A sub-point that should not show up on its own line at all.
+*This episode marks the moment the group will later return to in Season 6.
+*Filming took place at the same farm used for [[Hershel Greene|Hershel]]'s house in earlier seasons.
+==Goofs==
+*Not trivia.`;
+  const facts = episodeTrivia(page, { season: 4, number: 7, met: new Set(['Alisha (TV Series)']) });
+  assert.deepEqual(facts, [
+    'First appearance of Alisha.',
+    'The title of the episode, "Dead Weight", refers to Pete\'s corpse down at the bottom of the lake.',
+    "Filming took place at the same farm used for Hershel's house in earlier seasons.",
+  ]);
+});
