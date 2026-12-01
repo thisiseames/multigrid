@@ -61,7 +61,7 @@ export function readerListen(page, { summary = false } = {}) {
   const stop = el('button', { type: 'button', class: 'reader-listen-button', title: 'Stop', aria: { label: 'Stop' } }, icon('close', 14));
   const now = el('span', { class: 'reader-listen-now' });
   const tag = summary ? el('span', { class: 'reader-listen-tag', textContent: 'Summary' }) : null;
-  const player = el('div', { class: 'reader-listen-player', hidden: true }, play, prev, next, speed, tag, now, stop);
+  const player = el('div', { class: 'reader-listen-player', hidden: true }, play, prev, next, speed, tag, stop, now);
   const wrap = el('div', { class: 'reader-listen' }, start, player);
 
   const speeds = [1, 1.25, 1.5, 2];
