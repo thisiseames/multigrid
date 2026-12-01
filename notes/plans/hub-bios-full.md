@@ -1,6 +1,6 @@
 # Character bios: full episode write-ups
 
-Status: IN PROGRESS (owner go, Dec 1)
+Status: DONE (Dec 1; checked live at 1280 and 390)
 
 ## Why
 Owner: "The one line thing you're doing doesn't make any sense, for the damned in season 8, it says Rick fades into
