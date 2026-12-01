@@ -1,0 +1,71 @@
+# Show hub (The Walking Dead first) — plan (waiting for the owner's go)
+
+Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
+(push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Owner's devices: MacBook (Chrome) + iPhone (Chrome).
+
+## What it is
+Owner (Dec 1): "Currently watching The Walking Dead. Come back with a plan on how to [make] a Walking Dead hub on MG."
+A **hub** is one page for a show you're watching: where you are, everything around the episode you're on, the
+whole universe in order — all **spoiler-safe** (nothing past the episode you're on). Built for any series in your
+SERIES folder (parity rule); The Walking Dead is the first one it's checked on.
+
+## Running cost: $0 a month (TVmaze, the show's Fandom wiki, YouTube search and Apple Podcasts search — all free,
+no key; the Reader; existing X-Ray pieces)
+
+## Researched (Dec 1)
+- TVmaze: The Walking Dead (id 73) — 177 episodes, 11 seasons. Already used by X-Ray Episodes.
+- Wikidata franchise (X-Ray "This saga", src/franchise.js): the TWD universe — Fear the Walking Dead, World Beyond,
+  Tales, Dead City, Daryl Dixon, The Ones Who Live — with release / story order.
+- walkingdead.fandom.com: full episode write-ups and character pages; its search answers (used by Find the episode).
+  The MediaWiki API can read up to 50 pages in one ask (cast lists of the episodes you've watched).
+- YouTube: AMC's **Inside The Walking Dead** (one behind-the-scenes video per episode) — found by a search per
+  episode ("Inside The Walking Dead season 4 episode 7").
+- Apple Podcasts: **The Ones Who Watch — a chronological rewatch** of the TWD universe (episode-by-episode).
+- Already in MULTIGRID: Season recaps, Episodes + Find the episode, Music in this episode, Extras, This saga,
+  Follow a story (Reader), Shorts topic feeds, Continue watching (your place per episode).
+
+## My defaults (each: change it?)
+1. **Opening it:** a **Hub** button at the top of the show's X-Ray, on its SERIES favourite's card, and a "The
+   Walking Dead hub" card in Continue watching on Home. Laptop: a full page in Home's place (the wall keeps playing
+   behind, like Home; **Watch** returns to it). Phone: a full-screen sheet.
+2. **Spoiler line:** the hub knows the episode you're on (the tile / Continue watching). Nothing after it is shown:
+   no later episode names or pictures, no characters you haven't met, no "dies"/"returns". A **Show everything**
+   switch (off) lifts the line.
+3. **Top:** big show art, "You're on S4 · E7 *Dead Weight*", **Continue** (opens it where you left off), and your
+   progress through the whole show: "46 of 177 · 34% · about 99 hours left".
+4. **Before you press play:** a 1-minute *Previously on* (the episode before's summary) and the season recap video
+   if you're starting a season.
+5. **After you watch:** for the episode you just finished: **Inside The Walking Dead** (AMC's behind-the-scenes for
+   that episode), the **rewatch podcast's episode** on it (The Ones Who Watch, plays in the podcast dock), **Music
+   in this episode**, and **Find a scene**.
+6. **Characters you've met:** photos and names of the characters who've appeared up to your episode (from the
+   wiki's episode cast lists), most appearances first; tap → the wiki's short bio *as of* the seasons you've seen is
+   not reliable, so tap shows their actor and the episodes they're in that you've watched. No status (alive/dead).
+7. **The universe:** every TWD show and film in **story order** (with the release-order switch from This saga),
+   where they branch off ("Fear the Walking Dead starts during TWD S1"), your progress on each, Play.
+8. **Episodes:** every season you've reached, with your watched ticks (later seasons show as "Season 5 · 16
+   episodes", no names).
+9. **News and clips (spoilers likely):** Reader articles on the show (Follow a story's matching on "Walking Dead")
+   and a Shorts feed of it — both behind the spoiler switch, off by default, because they're mostly about the
+   newest spin-offs.
+10. **Any show:** every SERIES favourite gets the same hub; sections a show has no source for simply don't show
+    (no rewatch podcast, no Inside-the-episode videos, no wiki → no characters).
+
+## How I'll verify
+- Unit tests: the spoiler line (what's after your episode is hidden in every section), progress maths, the
+  universe's story order with your place, characters from wiki cast lists up to an episode, matching an
+  Inside-the-episode video and a podcast episode to S/E.
+- Real Chrome at 1280 and 390, locally and on multigrid.club: The Walking Dead at S4 E7 — no S4 E8+ names or
+  characters anywhere, Continue opens S4 E7 at your place, Inside The Walking Dead and the podcast episode for S4 E6
+  play, the universe shows Fear TWD branching from S1, Show everything reveals the rest. A second show (Succession)
+  for the parity check. YouTube can't play on the test machine (stand-in): checked by video ids.
+
+## Steps (tick + commit + push each)
+- [ ] 1. src/show-hub.js: spoiler line, progress, characters from cast lists, video/podcast matching + tests.
+- [ ] 2. The hub page (laptop full page, phone sheet): top, before/after, episodes, universe.
+- [ ] 3. Characters you've met (wiki cast lists, 50 pages per ask, cached a week).
+- [ ] 4. Inside-the-episode videos and the rewatch podcast episode; News and clips behind the spoiler switch.
+- [ ] 5. Ways in (X-Ray Hub button, SERIES card, Home's Continue watching card).
+- [ ] 6. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
+
+## Gotchas found while building
