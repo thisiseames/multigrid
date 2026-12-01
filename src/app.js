@@ -80,7 +80,7 @@ import {
   forgetRecentGrid, listRecentGrids, noteRecentGrid, openRecentGrid,
 } from './storage.js';
 import { linkLabel, nextName, tidyIssues } from './tidy.js';
-import { BANNER_PARTS, PICK_ROW_IDS, bannerShows, daypartFor, daypartOrder, homeLayout, homeRowOrder, hasOwnOrder, loadHomeLayout, moveRow as moveHomeRow, saveHomeLayout, savedHomeLayout, takeSyncedHomeLayout, setBanner, setRow } from './homelayout.js';
+import { BANNER_PARTS, PICK_ROW_IDS, bannerShows, daypartFor, homeLayout, homeRowOrder, loadHomeLayout, moveRow as moveHomeRow, saveHomeLayout, savedHomeLayout, takeSyncedHomeLayout, setBanner, setRow } from './homelayout.js';
 import { atlanticTarget, topCharts, topLine } from './top10.js';
 import { basisText, catalogFresh, rankForYou, tasteOf, titleKey } from './for-you.js';
 import { ROUNDS as PICK_ROUNDS, emptyTaste, genreWeights, mergeTaste, nextPair, picksFor, poolOf, randomOf } from './pick-one.js';
@@ -12954,7 +12954,6 @@ async function drawHome() {
   const now = Date.now();
   const previewAt = previewClock();
   const preview = daypartPreview ? daypartFor(previewAt) : null;
-  const weekend = [0, 6].includes(previewAt.getDay());
   const weather = preview?.id === 'morning' ? loadWeather(() => { if (daypartPreview) drawHome(); }) : null;
   homeEdition = preview
     ? `${preview.label} · ${previewAt.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })}`
@@ -13243,11 +13242,9 @@ async function drawHome() {
   // The owner's order and choice of rows (Edit home); Matchday leads until its post-match hold ends.
   const rowItems = { continue: cont, newmusic: newReleaseCards(), newvideos: newVideoCards(), mixes: mixCards(), recent: recentGridItems(), teams, fresh, onnow: onNow, ten: tenTop, netflix: netflixTop, trending: trendingTop, trailers: trailerTop, favuploads: favUploadCards(), ...pickRows };
   const visibleRows = layout.rows.filter((row) => row.on);
-  let previewRows = preview?.rows;
-  if (preview?.id === 'morning' && weekend) previewRows = ['teams', 'fresh', 'continue', 'onnow', 'ten', 'netflix', 'trending', 'recent'];
-  if (preview?.id === 'prime' && fresh.length) previewRows = ['teams', 'onnow', 'fresh', 'ten', 'netflix', 'trending', 'continue', 'recent'];
-  // An edition keeps your own order once you've set one (owner: "changing rows order on mobile … reverted").
-  const orderedRows = preview && !hasOwnOrder() ? daypartOrder({ ...preview, rows: previewRows }, visibleRows) : visibleRows;
+  // Rows always follow your order (Edit home), on every device and in every edition (owner: "new releases and on
+  // now and your teams keep jumping up" — an edition used to lift them by time of day).
+  const orderedRows = visibleRows;
   const rowElements = new Map(orderedRows.map((row) => [
     row.id,
     row.id === 'ten' ? withPickOne(homeRow(row.title, tenTop, tenNote))
