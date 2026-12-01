@@ -1,5 +1,5 @@
 {
- "updated": 1796094072487,
+ "updated": 1796095646804,
  "games": {
   "401873083": {
    "league": "NFL",
@@ -1265,6 +1265,11 @@
      "rank": 3.5
     },
     {
+     "id": "WrspdWWLjD4",
+     "title": "Game Highlights | Hornets Defeat Wizards 115-103 | 11/30/2026",
+     "rank": 2.5
+    },
+    {
      "id": "EsOKaV17pY4",
      "title": "Highlights: Washington Wizards at Charlotte Hornets",
      "rank": 1.5
@@ -1293,6 +1298,32 @@
    "league": "NBA",
    "title": "Nets 101–109 Thunder",
    "start": 1796085000000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "I2z9s3ptGtg",
+     "title": "THUNDER at NETS | FULL GAME HIGHLIGHTS | November 30, 2026",
+     "rank": 3.5
+    }
+   ]
+  },
+  "401910064": {
+   "league": "NBA",
+   "title": "Rockets 110–105 Lakers",
+   "start": 1796085000000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "eTZyU0ErSjI",
+     "title": "LAKERS at ROCKETS | FULL GAME HIGHLIGHTS | November 30, 2026",
+     "rank": 3.5
+    }
+   ]
+  },
+  "401910066": {
+   "league": "NBA",
+   "title": "Bucks 132–125 Spurs",
+   "start": 1796086800000,
    "sources": "feeds",
    "videos": []
   }
