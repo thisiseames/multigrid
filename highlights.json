@@ -1,5 +1,5 @@
 {
- "updated": 1796130071761,
+ "updated": 1796131639339,
  "games": {
   "401873083": {
    "league": "NFL",
@@ -1592,6 +1592,18 @@
  "club": {
   "360": [
    {
+    "id": "J7J1KitvMKE",
+    "title": "Jason Wilcox Leaves Manchester United",
+    "published": 1796130614000,
+    "source": "MinaFootball"
+   },
+   {
+    "id": "rINv5hpQJvM",
+    "title": "Jason Wilcox has left his role as Manchester United's director of football",
+    "published": 1796129952000,
+    "source": "Sky Sports News"
+   },
+   {
     "id": "sO4vCOy4TcA",
     "title": "We Need To Talk About Arsenal....",
     "published": 1796113810000,
@@ -1854,12 +1866,6 @@
     "title": "THE GROUPCHAT IS OUT OF CONTROL! 😂 Fury vs AJ, Boxing Debates & Denzel Bentley",
     "published": 1795889652000,
     "source": "DR Sports"
-   },
-   {
-    "id": "LOZETO1lWDA",
-    "title": "“Mind-blowing” | Man Utd relegation crisis dissected after 4-0 defeat to Brentford as Leeds win",
-    "published": 1795889040000,
-    "source": "Sky Sports News"
    },
    {
     "id": "M5Ll8lOPJKc",
