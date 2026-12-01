@@ -79,6 +79,8 @@ One story at a time. Closing the story, switching stories or hiding the Reader s
 - Keep the summary label visible so a short read is not mistaken for the whole story.
 - `getVoices()` can be empty until the browser fires `voiceschanged`; use the default and do not block.
 - On pause, `speechSynthesis.paused` can be true after the page is hidden; reset the controls when stopping.
+- Starting the next sentence while paused needs `resume()` after `cancel()`, or Chrome can reject the new utterance
+  and the player closes itself.
 - The pure sentence splitter lives in `reader-speech.js` so Node tests do not import the browser UI module.
 - The Desk bar is already sticky; the player must sit below it without covering Back / Open page.
 - No queue and no automatic next story.

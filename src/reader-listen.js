@@ -120,7 +120,7 @@ export function readerListen(page, { summary = false } = {}) {
     highlight(item.block);
     now.textContent = item.text;
     showPlaying(true);
-    try { synth.cancel(); } catch { /* the next speak still works */ }
+    try { synth.cancel(); synth.resume?.(); } catch { /* the next speak still works */ }
     const utterance = new window.SpeechSynthesisUtterance(item.text);
     utterance.lang = lang;
     utterance.rate = rate;
