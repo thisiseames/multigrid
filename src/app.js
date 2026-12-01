@@ -4905,6 +4905,7 @@ function hubEpisodes(series, current) {
       el('button', { type: 'button', class: 'hub-ep-chip', on: { async click(event) {
         const button = event.currentTarget;
         button.disabled = true;
+        button.replaceChildren(el('span', { textContent: 'Finding…' }));
         const found = await hubInside(series.show.name, ep);
         if (found) hubVideo({ id: found.id, title: found.title });
         else { button.textContent = 'No behind-the-scenes video'; }
@@ -4912,6 +4913,7 @@ function hubEpisodes(series, current) {
       afterShowOf(series.show.name) && ep.season > 1 ? el('button', { type: 'button', class: 'hub-ep-chip', on: { async click(event) {
         const button = event.currentTarget;
         button.disabled = true;
+        button.replaceChildren(el('span', { textContent: 'Finding…' }));
         const found = await hubAfterShowLink(series.show.name, ep);
         if (found) hubOpenLink(found.link, `${found.name} · ${found.episode.name}`);
         else button.textContent = `No ${afterShowOf(series.show.name).name}`;
