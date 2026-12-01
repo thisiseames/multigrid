@@ -4821,7 +4821,7 @@ function hubCharacters(series, current) {
 
 /* Character bios (notes/plans/hub-bios.md): tap a character → their story up to the episode you're on, from the
    wiki's season-by-season page sections (the overview, status, victims and spin-offs never, unless Show everything). */
-const HUB_BIO_KEY = 'multigrid.hubbio.v1';
+const HUB_BIO_KEY = 'multigrid.hubbio.v2'; // v2: whole episode write-ups (v1 kept one line)
 const hubBioAsks = new Map();
 function hubBioFor(series, current, person) {
   const key = `${person.page}|${current.season}|${current.episode}|${hub.everything ? 1 : 0}`;
@@ -4893,9 +4893,14 @@ function hubBioPanel(series, current, person) {
       const lastPart = season.parts[season.parts.length - 1];
       parts.push(el('details', { class: 'hub-bio-season', open: season.season === newest },
         el('summary', {}, el('b', { textContent: `Season ${season.season}` }), el('small', { textContent: season.season === current.season ? `up to ${lastPart?.episode || ''}` : `${season.parts.length} episode${season.parts.length === 1 ? '' : 's'}` })),
-        el('ul', {}, ...season.parts.map((part) => el('li', {}, el('b', { textContent: part.episode }), el('span', { textContent: ` ${part.text}` }))))));
+        el('ol', { class: 'hub-bio-eps' }, ...season.parts.map((part) => el('li', {}, el('details', {
+          class: 'hub-bio-ep', open: season.season === newest && part === lastPart,
+        },
+        el('summary', {}, el('span', { textContent: part.episode }), icon('chevron', 14)),
+        ...(part.paragraphs?.length ? part.paragraphs : [part.text]).map((text) => el('p', { textContent: text }))))))));
     }
-    if (bio.before) parts.push(el('section', {}, el('h4', { textContent: 'Before it all' }), el('p', { textContent: bio.before })));
+    const before = bio.beforeAll?.length ? bio.beforeAll : bio.before ? [bio.before] : [];
+    if (before.length) parts.push(el('section', {}, el('h4', { textContent: 'Before it all' }), ...before.map((text) => el('p', { textContent: text }))));
     if (!hub.everything) parts.push(el('p', { class: 'hub-note', textContent: "Only what you've watched: nothing from the episode you're on or after." }));
     body.replaceChildren(...parts);
   });

@@ -162,3 +162,12 @@ test('bios: per-episode parts, the season you are on only up to what you watched
   assert.deepEqual(bio.seasons.map((s) => [s.season, s.parts.map((p) => `${p.episode}: ${p.text}`)]), [[7, ['The Day Will Come: Daryl is held captive.']], [8, ['Mercy: Daryl leads an attack.', 'Honor: Daryl fights at Alexandria.']]]);
   assert.deepEqual(plainWiki('[[File:A.png|thumb|[[Rick]] smiles]]\nText [[Rick Grimes (TV Universe)|Rick]] says.'), ['Text Rick says.']);
 });
+
+test('bios: each episode keeps the wiki\'s whole write-up, every paragraph', async () => {
+  const { buildBio } = await import('../src/show-hub.js');
+  const wikitext = `;"[[The Damned (TV Series)|The Damned]]"\nRick fades into the screen.\n\nRick leads [[Alexandria]] in an attack on the [[Sanctuary]].{{Cite|x}}\n\nHe finds a photo of [[Gracie]].\n;"[[Monsters]]"\nRick is attacked.\n`;
+  const bio = buildBio({ before: 'Rick was a deputy.\n\nHe married Lori.', seasons: [{ season: 8, wikitext }], current: { season: 8, episode: 10 }, watched: new Set(['The Damned', 'Monsters']) });
+  const damned = bio.seasons[0].parts.find((p) => p.episode === 'The Damned');
+  assert.deepEqual(damned.paragraphs, ['Rick fades into the screen.', 'Rick leads Alexandria in an attack on the Sanctuary.', 'He finds a photo of Gracie.']);
+  assert.deepEqual(bio.beforeAll, ['Rick was a deputy.', 'He married Lori.']);
+});

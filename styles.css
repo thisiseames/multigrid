@@ -5597,3 +5597,13 @@ body.is-phone .hub-bio { width: 100%; border-left: 0; }
 .rm-search { flex: none; margin: 6px 14px 2px; }
 .rm-search input { height: 40px; font-size: 16px; }
 .rm-empty { grid-column: 1 / -1; padding: 12px 2px; color: var(--text-2); font-size: 14px; list-style: none; }
+
+/* Bios: each episode opens to the wiki's whole write-up (notes/plans/hub-bios-full.md). */
+.hub-bio-eps { list-style: none; margin: 0; padding: 0 8px 10px; display: grid; gap: 2px; }
+.hub-bio-ep summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 0 8px; border-radius: 8px; cursor: pointer; list-style: none; font-size: 14px; font-weight: 600; }
+.hub-bio-ep summary::-webkit-details-marker { display: none; }
+.hub-bio-ep summary:hover { background: rgba(255,255,255,.05); }
+.hub-bio-ep summary > span:last-child { flex: none; color: var(--text-2); transition: transform .15s; }
+.hub-bio-ep[open] summary > span:last-child { transform: rotate(180deg); }
+.hub-bio-ep p { margin: 0 8px 10px; font-size: 14px; line-height: 1.6; color: rgba(245,245,247,.86); }
+.hub-bio-ep p:last-child { margin-bottom: 14px; }

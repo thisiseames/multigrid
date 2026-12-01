@@ -308,24 +308,29 @@ export function seasonParts(wikitext) {
     if (head) { current = { episode: (head[2] || head[1]).replace(/\s*\([^)]*\)\s*$/, '').trim(), lines: [] }; parts.push(current); continue; }
     if (current) current.lines.push(line);
   }
-  return parts.map((part) => ({ episode: part.episode, text: plainWiki(part.lines.join('\n'))[0] || '' })).filter((part) => part.text);
+  // Every paragraph of the episode's write-up (owner: one line "doesn't make any sense").
+  return parts.map((part) => {
+    const paragraphs = plainWiki(part.lines.join('\n'));
+    return { episode: part.episode, text: paragraphs[0] || '', paragraphs };
+  }).filter((part) => part.text);
 }
 
 /**
- * The bio: the backstory's first paragraph, and per season the first sentence of each episode they're in — for the
- * season you're on, only episodes you've watched (`watched` = names of its episodes before yours).
+ * The bio: the backstory, and per season each episode they're in with the wiki's whole write-up (`paragraphs`; `text`
+ * is its first sentence) — for the season you're on, only episodes you've watched (`watched` = its episodes before yours).
  */
 export function buildBio({ before = '', seasons = [], current, watched = null } = {}) {
   const squashName = (name) => squash(name);
   const seen = watched ? new Set([...watched].map(squashName)) : null;
   return {
     before: firstSentences(plainWiki(before)[0] || '', 3, 520),
+    beforeAll: plainWiki(before),
     seasons: seasons
       .map(({ season, wikitext }) => ({
         season,
         parts: seasonParts(wikitext)
           .filter((part) => season < current.season || (seen && seen.has(squashName(part.episode))))
-          .map((part) => ({ episode: part.episode, text: firstSentences(part.text, 1) })),
+          .map((part) => ({ episode: part.episode, text: firstSentences(part.text, 1), paragraphs: part.paragraphs })),
       }))
       .filter((entry) => entry.parts.length),
   };
