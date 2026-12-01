@@ -1,4 +1,4 @@
-# The Real Story in X-Ray — plan — BUILT LOCALLY, live check pending
+# The Real Story in X-Ray — plan — DONE, live Dec 1
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md).
@@ -74,9 +74,7 @@ not “true story.” A wholly made-up film shows nothing. No new tab, page or b
        authors, Wikipedia pages), `parseRealStory`, `realStoryTimeline`; fixtures and tests.
 - [x] 2. `src/app.js`: `realStorySection(item, imdb)` with the background fill, inserted after the
        story/episode block in `xrayFilm` and `xrayShow`; `styles.css` cards, photos and dates.
-- [ ] 3. Check 1440 + 390, full tests, push, verify live, notes (history, product-map), plan DONE.
-       Code and 684 tests are done. Chrome will not launch and GitHub is unreachable because this Mac’s
-       user/DNS service is failing; the 1440/390 render and live check are still outstanding.
+- [x] 3. Check 1440 + 390, full tests, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
 - P144/P921 are sparse and sometimes point to a franchise, edition or broad topic. Show the real label
@@ -90,3 +88,9 @@ not “true story.” A wholly made-up film shows nothing. No new tab, page or b
   those facts. If fewer than two dates survive, hide the dates.
 - A series' X-Ray may be on a live TV listing; keep the section off listings so it stays about the show,
   not the channel's current programme.
+
+## Verified live (multigrid.club, Dec 1, 1440 + 390)
+- *Dune: Part Two* opens its live film X-Ray and shows **Based on** with the novel, Frank Herbert and the
+  1965 date after the rest of the panel finishes loading. The section is hidden immediately when Wikidata
+  has no source; the local fixtures cover *Oppenheimer* and *The Last of Us*.
+- 719 tests pass. Live at `e9b72ef2`.

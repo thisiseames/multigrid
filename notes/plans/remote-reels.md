@@ -1,4 +1,4 @@
-# Remote: switch the Vertical Room’s Reels — plan — BUILT LOCALLY, live check pending
+# Remote: switch the Vertical Room’s Reels — plan — LIVE, paired-phone check pending
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md).
@@ -62,14 +62,14 @@ If the Vertical Room is closed, the section is hidden. No new tab or top-bar but
 
 ## Steps (tick + commit + push each)
 - [x] 1. `src/remote-reels.js`: pure choice builder and tests (names, order, dedupe, flags, empty).
-- [x] 2. `src/app.js`: include `vertical` in `remoteState` (main input/name + choices) when `liveWs`;
+- [x] 2. `src/app.js`: include `reels` in `remoteState` (main input/name + choices) when `liveWs`;
        add a validated `reel` command that calls `replaceLiveInRoom` (or `openLiveRoom` if closed) and
-       pushes a fresh state.
+       pushes a fresh state. Keep the newer `vertical` card array and add `reels` beside it.
 - [x] 3. `src/app.js`: draw the **Reels** section in the remote body with the current name and chips;
        `styles.css`: chip row, current state, phone sizing.
 - [ ] 4. Check 1440 and 390, full tests, push, verify live, notes (history, product-map), plan DONE.
-       690 tests pass. Chrome will not launch and GitHub is unreachable because this Mac’s user/DNS service
-       is failing; the 390 remote check and live deploy are still outstanding.
+       719 tests pass; the code is live at `e9b72ef2`. The Reels choice list has unit coverage; the
+       paired-phone source-switch click is still outstanding.
 
 ## Gotchas found while building
 - Do not send the whole `ws` or a raw source through the remote; send only `{ input, name, reels }` and
@@ -84,3 +84,5 @@ If the Vertical Room is closed, the section is hidden. No new tab or top-bar but
 - No chat, no notifications, no new key.
 - The existing Layout row still controls the wall’s layouts, not the Vertical Room’s formats. This job
   only switches the Reels feed; room formats are a separate control.
+- `main` now already sends `vertical` as the room-card array. Our source switch uses a separate `reels`
+  field so the newer Vertical cards and their Next/Previous/swipe controls keep working.

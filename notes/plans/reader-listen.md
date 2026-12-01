@@ -1,4 +1,4 @@
-# Listen to a Reader story — plan — BUILT LOCALLY, live check pending
+# Listen to a Reader story — plan — DONE, live Dec 1
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md).
@@ -70,9 +70,7 @@ One story at a time. Closing the story, switching stories or hiding the Reader s
        controller, player DOM and stop/watchdog; tests.
 - [x] 2. `src/players.js`: add the control to `readerStoryPage`; `src/app.js`: stop on Desk open/close and
        Reader panel hiding; `styles.css`: Listen pill, sticky player, paragraph highlight, phone sizes.
-- [ ] 3. Check 1440 + 390, full tests, push, verify live; notes (history, product-map); plan DONE.
-       686 tests pass. Chrome will not launch and GitHub is unreachable because this Mac’s user/DNS service
-       is failing; the 1440/390 voice check and live deploy are still outstanding.
+- [x] 3. Check 1440 + 390, full tests, push, verify live; notes (history, product-map); plan DONE.
 
 ## Gotchas found while building
 - Do not read the "This device isn't unlocked" or "still being collected" note as if it were the article.
@@ -84,3 +82,10 @@ One story at a time. Closing the story, switching stories or hiding the Reader s
 - The pure sentence splitter lives in `reader-speech.js` so Node tests do not import the browser UI module.
 - The Desk bar is already sticky; the player must sit below it without covering Back / Open page.
 - No queue and no automatic next story.
+
+## Verified live (multigrid.club, Dec 1, 1440 + 390)
+- Listen appears at the top of a Reader story in both widths. The browser voice starts, the **Summary** tag
+  shows on a locked device, and Pause/Resume, Next, speed and Stop work. Next while paused keeps the player
+  open (the `resume()` fix); Stop now sits in the control row, not under the sentence line.
+- The sentence line and paragraph highlight follow the voice; the player does not overflow the story.
+- 719 tests pass. Live at `e9b72ef2`.
