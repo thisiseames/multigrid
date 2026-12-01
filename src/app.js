@@ -22,6 +22,7 @@ import { connect, controllerPairing, forgetController, forgetHost, hostPairing, 
 import { LEAGUES, loadLeague, withConference } from './standings.js';
 import { TABS as MATCH_TABS, crest, formationRows, isMine, loadDetails, loadTab, outcome, parseLineups, shortClock, todaysGames } from './matches.js';
 import { dangerMan, formOf, lastMeeting, lastResult } from './programme.js';
+import { isClosed, newCount, newThread, readThreads, threadFor, threadItems, writeThreads } from './follow-story.js';
 import { KEY_PREFIX, ago, hasKey, keyFromText, loadIndex, markAllRead, markRead, readIds, saveKey, sourceColor } from './reader.js';
 import { sourceTier, transferNews, windowState } from './transfers.js';
 import { availability, contractSummary, contractText, findSquadPlayer, teamNews, valueInPounds } from './team.js';
@@ -14595,6 +14596,9 @@ document.addEventListener('multigrid:addstream', (event) => { if (event.detail?.
 
 const READER_TAB_KEY = 'multigrid.readertab.v1';
 const READER_GROUPS = ['All', 'News', 'Sport', 'Man United', 'Entertainment', 'Tech', 'Travel', 'Podcasts & Video'];
+// Follow a story (notes/plans/follow-story.md): a Following tab leads the tabs while you follow anything.
+const readerGroups = () => (readThreads().length ? ['Following', ...READER_GROUPS] : READER_GROUPS);
+let readerThread = ''; // the thread open in the Following tab ('' = the list of threads)
 let readerTab = (() => { try { return localStorage.getItem(READER_TAB_KEY) || 'All'; } catch { return 'All'; } })();
 let readerTimer = null;
 let readerAsked = 0;
@@ -14649,6 +14653,74 @@ function closeDeskReaderStory() {
 }
 
 const inTab = (item, tab) => tab === 'All' || item.group === tab;
+
+/** Follow / unfollow the story (from its page's Follow button). */
+window.addEventListener('multigrid:followstory', async (event) => {
+  const id = event.detail?.id;
+  const data = await loadIndex();
+  const item = data?.items.find((entry) => entry.id === id);
+  if (!item) return;
+  const threads = readThreads();
+  const known = threadFor(id, threads);
+  if (known) {
+    writeThreads(threads.filter((thread) => thread !== known));
+    toast('No longer following this story.');
+  } else {
+    const thread = newThread(item);
+    if (!thread.words.length) { toast("This story names no one to follow. Try another story on it."); return; }
+    writeThreads([thread, ...threads]);
+    const count = threadItems(thread, data.items).length;
+    toast(`Following "${thread.name}"${count > 1 ? ` · ${count} stories so far` : ''}. It's in the Reader's Following tab.`);
+  }
+  if (!$('reader-menu').hidden && !readerStoryOpen) buildReader();
+});
+
+/** Threads whose newest article is more recent than they knew get their "last" updated; ones quiet 14 days close. */
+function tidyThreads(items) {
+  const threads = readThreads();
+  let changed = false;
+  const kept = [];
+  for (const thread of threads) {
+    const newest = Math.max(0, ...threadItems(thread, items).map((item) => item.time || 0));
+    const known = { ...thread };
+    if (newest > (known.last || 0)) { known.last = newest; changed = true; }
+    if (isClosed({ ...known, at: Math.max(known.at || 0, known.last || 0) }, [], Date.now())) { changed = true; continue; }
+    kept.push(known);
+  }
+  if (changed) writeThreads(kept);
+  return kept;
+}
+
+/** Following: each thread with its new count; tap opens it. */
+function followingList(data, read) {
+  const threads = tidyThreads(data.items);
+  if (!threads.length) return [el('p', { class: 'match-quiet is-empty', textContent: 'Follow a story from its page and new articles on it gather here.' })];
+  return [el('ul', { class: 'rlist rthreads' }, ...threads.map((thread) => {
+    const items = threadItems(thread, data.items);
+    const fresh = items.filter((item) => !read.has(item.id)).length;
+    return el('li', { class: 'rrow rthread' }, el('button', { type: 'button', class: 'rrow-main', on: { click() { readerThread = thread.id; fillReader(); } } },
+      el('span', { class: 'rrow-text' },
+        el('span', { class: 'rthread-meta' }, fresh ? el('b', { class: 'rthread-new', textContent: `${fresh} new` }) : null, el('span', { textContent: items[0] ? `Latest ${ago(items[0].time)}` : 'Nothing new yet' })),
+        el('span', { class: 'rrow-title', textContent: thread.name }),
+        el('span', { class: 'rrow-summary', textContent: thread.words.join(' · ') })),
+      items.find((item) => item.image) ? el('span', { class: 'rrow-thumb' }, readerPicture(items.find((item) => item.image), 'rrow-img')) : null));
+  }))];
+}
+
+/** One thread: its names (× to drop one), Unfollow, then its articles newest first. */
+function followingThread(thread, data, read) {
+  const items = threadItems(thread, data.items);
+  const save = (next) => { writeThreads(readThreads().map((other) => (other.id === thread.id ? next : other))); fillReader(); };
+  return [
+    el('div', { class: 'rthread-head' },
+      el('button', { type: 'button', class: 'reader-desk-back', on: { click() { readerThread = ''; fillReader(); } } }, icon('back'), el('span', { textContent: 'Following' })),
+      el('b', { class: 'rthread-name', textContent: thread.name }),
+      el('div', { class: 'rthread-words' }, ...thread.words.map((word) => el('span', { class: 'rthread-word' }, el('span', { textContent: word }),
+        thread.words.length > 1 ? el('button', { type: 'button', class: 'rthread-x', aria: { label: `Stop matching ${word}` }, on: { click: () => save({ ...thread, words: thread.words.filter((other) => other !== word) }) } }, icon('close', 12)) : null))),
+      el('button', { type: 'button', class: 'rmark rthread-unfollow', textContent: 'Unfollow', on: { click() { writeThreads(readThreads().filter((other) => other.id !== thread.id)); readerThread = ''; toast('No longer following this story.'); buildReader(); } } })),
+    items.length ? el('ul', { class: 'rlist' }, ...items.map((item) => readerRow(item, read.has(item.id)))) : el('p', { class: 'match-quiet is-empty', textContent: 'Nothing on this story right now.' }),
+  ];
+}
 
 function readerPicture(item, cls) {
   if (!item.image) return null;
@@ -14713,7 +14785,9 @@ function readerTabs(data) {
   const read = readIds();
   const tabs = $('reader-menu').querySelector('.matches-tabs');
   for (const button of tabs.children) {
-    const unread = data ? data.items.filter((item) => inTab(item, button.dataset.tab) && !read.has(item.id)).length : 0;
+    const unread = !data ? 0 : button.dataset.tab === 'Following'
+      ? readThreads().reduce((sum, thread) => sum + newCount(thread, data.items, read), 0)
+      : data.items.filter((item) => inTab(item, button.dataset.tab) && !read.has(item.id)).length;
     button.querySelector('.rcount').textContent = unread ? String(unread) : '';
   }
 }
@@ -14732,6 +14806,14 @@ async function fillReader() {
   }
   readerTabs(data);
   const read = readIds();
+  if (readerTab === 'Following') {
+    const thread = readerThread && readThreads().find((other) => other.id === readerThread);
+    if (!thread) readerThread = '';
+    const scroll = body.scrollTop;
+    body.replaceChildren(...(thread ? followingThread(thread, data, read) : followingList(data, read)));
+    body.scrollTop = thread ? 0 : scroll;
+    return;
+  }
   const items = data.items.filter((item) => inTab(item, readerTab)).sort((a, b) => b.time - a.time).slice(0, 300);
   const unread = items.filter((item) => !read.has(item.id));
   const top = items.find((item) => item.image && !read.has(item.id)) || items.find((item) => item.image) || null;
@@ -14774,8 +14856,10 @@ function buildReader() {
   readerStoryOpen = false;
   readerListScroll = 0;
   menu.classList.remove('is-reader-story');
-  if (!READER_GROUPS.includes(readerTab)) readerTab = 'All';
-  const tabs = el('div', { class: 'matches-tabs', role: 'tablist' }, ...READER_GROUPS.map((name) => el('button', {
+  const groups = readerGroups();
+  if (!groups.includes(readerTab)) readerTab = 'All';
+  readerThread = '';
+  const tabs = el('div', { class: 'matches-tabs', role: 'tablist' }, ...groups.map((name) => el('button', {
     type: 'button',
     role: 'tab',
     class: `matches-tab${name === readerTab ? ' is-on' : ''}`,
@@ -14783,6 +14867,7 @@ function buildReader() {
     on: {
       click(event) {
         readerTab = name;
+        readerThread = '';
         try { localStorage.setItem(READER_TAB_KEY, name); } catch {}
         for (const other of tabs.children) {
           const on = other === event.currentTarget;
@@ -14800,7 +14885,7 @@ function buildReader() {
       },
     },
   }, el('span', { textContent: name }), el('span', { class: 'rcount' }))));
-  for (const [index, button] of [...tabs.children].entries()) button.dataset.tab = READER_GROUPS[index];
+  for (const [index, button] of [...tabs.children].entries()) button.dataset.tab = groups[index];
   menu.replaceChildren(tabs, el('div', { class: 'matches-body' }), el('p', { class: 'matches-updated', textContent: '' }));
   requestAnimationFrame(() => tabs.querySelector('.is-on')?.scrollIntoView({ block: 'nearest', inline: 'center' }));
   fillReader();
@@ -17769,13 +17854,14 @@ $('today-button').addEventListener('click', () => {
 
 // Paired devices keep favorites and saved layouts the same. See sync.js.
 const syncStore = {
-  read: () => ({ ...syncedLists(), places: allPlaces(), taste: pickTaste(), tiktokDock: tiktokDockForSync(), dock: dockShared(loadDock()), artistTaste: artistTaste(), tiktokSeen: tiktokSeenMap(), shortsSeen: shortsSeenMap() }),
+  read: () => ({ ...syncedLists(), places: allPlaces(), taste: pickTaste(), tiktokDock: tiktokDockForSync(), dock: dockShared(loadDock()), artistTaste: artistTaste(), tiktokSeen: tiktokSeenMap(), shortsSeen: shortsSeenMap(), followStories: readThreads() }),
   write: (lists) => {
     replaceSynced(lists); replacePlaces(lists.places);
     if (lists.taste) replacePickTaste(lists.taste);
     if (lists.artistTaste) replaceArtistTaste(lists.artistTaste);
     if (lists.tiktokSeen) writeTikTokSeen(mergeTikTokSeen(tiktokSeenMap(), lists.tiktokSeen));
     if (lists.shortsSeen) writeShortsSeen(mergeShortsSeen(shortsSeenMap(), lists.shortsSeen));
+    if (Array.isArray(lists.followStories) && JSON.stringify(lists.followStories) !== JSON.stringify(readThreads())) writeThreads(lists.followStories);
     if (Array.isArray(lists.tiktokDock)) writeTikTokDock(lists.tiktokDock);
     if (lists.dock) { saveDock(withSharedDock(loadDock(), lists.dock), { quiet: true }); drawDock(); }
   },
@@ -17788,6 +17874,7 @@ const syncStore = {
     window.addEventListener('multigrid:pickartists', () => watch('list'));
     window.addEventListener('multigrid:tiktokseen', () => watch('list'));
     window.addEventListener('multigrid:shortsseen', () => watch('list'));
+    window.addEventListener('multigrid:followstories', () => watch('list'));
     onPlacesChange((now) => watch(now ? 'pause' : 'place'));
   },
 };

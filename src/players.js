@@ -25,6 +25,7 @@ import { listFavorites } from './storage.js';
 import { parseXProfile, parseXProfileHtml, parseXVideoPage, xPostedAt } from './x-feed.js';
 import { el, icon, iconButton, toast } from './ui.js';
 import { ago, hasKey, itemById, loadIndex, openStory, safeFragment, sourceColor } from './reader.js';
+import { readThreads, threadFor } from './follow-story.js';
 import { runBoxScore } from './boxscore.js';
 import { DONE_AT, forgetPlace, isPlayed, notePlace, placeOf, rememberMedia, resumePoint, showResumed } from './resume.js';
 
@@ -3277,10 +3278,22 @@ export async function readerStoryPage(readerId, fallbackTitle = 'Story') {
   }
   const link = story?.link || item?.page || item?.link || '';
   const title = story?.title || item?.title || fallbackTitle;
+  // Follow a story (notes/plans/follow-story.md): this story becomes a thread in the Reader's Following tab.
+  const follow = item ? el('button', { type: 'button', class: 'reader-follow', on: { click: () => globalThis.dispatchEvent(new CustomEvent('multigrid:followstory', { detail: { id: item.id } })) } }) : null;
+  const paintFollow = () => {
+    if (!follow?.isConnected && follow?.dataset.drawn) { globalThis.removeEventListener('multigrid:followstories', paintFollow); return; }
+    if (!follow) return;
+    follow.dataset.drawn = '1';
+    const on = Boolean(threadFor(item.id, readThreads()));
+    follow.classList.toggle('is-on', on);
+    follow.replaceChildren(icon(on ? 'check' : 'plus', 14), el('span', { textContent: on ? 'Following' : 'Follow this story' }));
+  };
+  if (follow) { paintFollow(); globalThis.addEventListener('multigrid:followstories', paintFollow); }
   const parts = [
     el('p', { class: 'reader-meta' },
       item?.source ? el('span', { class: 'reader-src', style: `color:${sourceColor(item.source)}`, textContent: item.source }) : null,
-      el('span', { textContent: [item ? ago(item.time) : '', story?.byline].filter(Boolean).join(' · ') })),
+      el('span', { textContent: [item ? ago(item.time) : '', story?.byline].filter(Boolean).join(' · ') }),
+      follow),
     el('h1', { textContent: title }),
   ];
   const picture = item?.image || story?.image;

@@ -45,7 +45,7 @@ export function setSyncsSocial(on) {
 }
 
 /** Every favorite, saved layout and Continue watching place as keyed items. Local items stay here. */
-export function itemsOf({ favorites, layouts, places = {}, taste = null, tiktokDock = null, dock = null, artistTaste = null, tiktokSeen = null, shortsSeen = null }, { social = true } = {}) {
+export function itemsOf({ favorites, layouts, places = {}, taste = null, tiktokDock = null, dock = null, artistTaste = null, tiktokSeen = null, shortsSeen = null, followStories = null }, { social = true } = {}) {
   const items = {};
   for (const { input, name, group, logo, poster, sources } of favorites) {
     if (isLocalFavorite({ input, group }, social)) continue;
@@ -76,6 +76,8 @@ export function itemsOf({ favorites, layouts, places = {}, taste = null, tiktokD
   for (const [id, at] of Object.entries(tiktokSeen || {}).sort((a, b) => b[1] - a[1]).slice(0, 300)) items[`tw:${id}`] = at;
   // Watched Shorts, the same way (notes/plans/shorts-watched.md).
   for (const [id, at] of Object.entries(shortsSeen || {}).sort((a, b) => b[1] - a[1]).slice(0, 300)) items[`sw:${id}`] = at;
+  // Followed Reader stories (notes/plans/follow-story.md): each thread, so following/unfollowing travels.
+  for (const thread of Array.isArray(followStories) ? followStories : []) if (thread?.id) items[`fs:${thread.id}`] = { name: thread.name, words: thread.words, from: thread.from, at: thread.at, ...(thread.last ? { last: thread.last } : {}) };
   if (dock && typeof dock === 'object') items['dock'] = { pins: dock.pins || [], added: dock.added || [], hidden: dock.hidden || [] };
   return items;
 }
@@ -136,8 +138,9 @@ export function listsOf(doc, { favorites, layouts }, { social = true } = {}) {
   };
   const dock = doc.tkdock?.v?.list;
   const shared = doc.dock?.v;
+  const followStories = live('fs:').map(([key, entry]) => ({ id: key.slice(3), ...entry.v })).filter((thread) => Array.isArray(thread.words)).sort((x, y) => (y.at || 0) - (x.at || 0));
   return {
-    favorites: [...added, ...kept], layouts: lays, places, taste, artistTaste, tiktokSeen, shortsSeen,
+    favorites: [...added, ...kept], layouts: lays, places, taste, artistTaste, tiktokSeen, shortsSeen, followStories,
     ...(social && Array.isArray(dock) ? { tiktokDock: dock } : {}),
     ...(shared && typeof shared === 'object' ? { dock: shared } : {}),
   };

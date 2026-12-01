@@ -1,4 +1,4 @@
-# Follow a story — plan (waiting for the owner's go)
+# Follow a story — DONE (Dec 1; live)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Owner's devices: MacBook (Chrome) + iPhone (Chrome).
@@ -35,8 +35,17 @@ story join it; a **Following** tab shows each thread with "3 new".
   browsers.
 
 ## Steps (tick + commit + push each)
-- [ ] 1. src/follow-story.js: key words, matching, threads (new counts, closing) + tests.
-- [ ] 2. Reader: Follow button, Following tab, thread view, Unfollow, chips; sync.
-- [ ] 3. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
+- [x] 1. src/follow-story.js: key words, matching, threads (new counts, closing) + tests.
+- [x] 2. Reader: Follow button, Following tab, thread view, Unfollow, chips; sync.
+- [x] 3. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
+- src/follow-story.js: keyWords (capitals mid-sentence; a sentence's first word only inside a longer name; Title Case
+  headlines: words the summary also capitalises + the words before the first headline verb; months/days and common
+  words out; up to 6), inThread (2 names, or the lead name when it's 2+ words), newThread, threadItems (from 3 days
+  before following), newCount, isClosed (14 days), read/writeThreads (multigrid.followstories.v1, event
+  multigrid:followstories). Tests: tests/follow-story.test.mjs (incl. sync round trip).
+- The Follow pill lives in players.js readerStoryPage (so the Reader tile and the Desk story both have it) and sends
+  multigrid:followstory; app.js toggles. tidyThreads keeps each thread's `last` match time (the index only holds ~3
+  days) and closes quiet ones. Change from the plan: what you've read stays per device (the Reader's read state
+  never synced); threads sync. Test: scratchpad follow.mjs (1280 + 390 with the live reader index).
