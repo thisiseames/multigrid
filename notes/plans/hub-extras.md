@@ -1,4 +1,4 @@
-# Show hub extras: Talking Dead, Did you know?, behind the scenes everywhere, recap as an option — plan (waiting for the owner's go)
+# Show hub extras: Talking Dead, Did you know?, behind the scenes everywhere — plan (waiting for the owner's go)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Owner's devices: MacBook (Chrome) + iPhone (Chrome).
@@ -32,20 +32,19 @@ are good but should be optional, not a 'before you press play'."
    haven't met. Each line plain text, wiki links removed.
 3. **Behind the scenes everywhere:** every watched episode in the Episodes list gets a small ▶ "Behind the scenes"
    (looked up when you tap it, not for all at once); hidden if that episode has none.
-4. **Recap as an option:** the Previously card and the season recap leave the page's top. Instead, next to
-   **Continue**, a **Recap** button: tap → the previous episode's summary and (at a season start) the season recap
-   video, in a small panel. Nothing shows unless you ask.
+4. **Recap:** stays as built (owner, Dec 1: "leave the recap section as originally designed, if I don't like it we
+   can change later") — the Before you press play card (written summary; the season recap video only when tapped).
 
 ## How I'll verify
 - Unit tests: TWD episode → Talking Dead episode (airdate + name), Atlantic numbering from a TMDB season page; trivia
   lines kept/dropped (spoiler words, later seasons, unmet characters).
 - Real Chrome at 1280 and 390, locally and on multigrid.club: TWD at S4 E7 → Talking Dead "Live Bait" card plays
   /watch/42021/… for the right episode; Did you know? shows S4 E6 facts with no "last appearance"; ▶ Behind the
-  scenes on S4 E1 plays "Inside Episode 401"; Recap button opens the panel; nothing about S4 E8+ anywhere.
+  scenes on S4 E1 plays "Inside Episode 401"; nothing about S4 E8+ anywhere.
 
 ## Steps (tick + commit + push each)
 - [ ] 1. src/show-hub.js: Talking Dead matching + Atlantic numbering, trivia filtering + tests.
-- [ ] 2. Hub: Talking Dead card + marks, Did you know?, Behind the scenes per episode, Recap button/panel.
+- [ ] 2. Hub: Talking Dead card + marks, Did you know?, Behind the scenes per episode.
 - [ ] 3. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
