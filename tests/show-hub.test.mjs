@@ -105,3 +105,22 @@ test('Did you know?: plain facts, no spoilers', async () => {
     "Filming took place at the same farm used for Hershel's house in earlier seasons.",
   ]);
 });
+
+test("music in the episode: the episode's songs, not the show's score", async () => {
+  const { episodeOnly } = await import('../src/episode-music.js');
+  const score = Array.from({ length: 30 }, (_, i) => ({ title: i === 3 ? 'Negan' : `Cue ${i}`, artist: 'Bear McCreary', scene: '' }));
+  const songs = [{ title: 'The Last Pale Light In the West', artist: 'Ben Nichols', scene: 'Beginning of the episode' }, { title: 'Une Larme', artist: 'Jeno Jando', scene: 'Brian plays with Megan' }, { title: 'This Old Death', artist: 'Ben Nichols', scene: '' }, ...score];
+  assert.deepEqual(episodeOnly(songs).map((s) => s.title), ['The Last Pale Light In the West', 'Une Larme']);
+  assert.deepEqual(episodeOnly([{ title: 'A', artist: 'X', scene: '' }, ...score]).map((s) => s.title), ['A']);
+});
+
+test('characters: one card per name', async () => {
+  const { charactersUpTo } = await import('../src/show-hub.js');
+  const pages = [
+    { season: 3, number: 1, cast: [{ actor: 'David Morrissey', character: 'Philip Blake', page: 'Philip Blake (TV Series)' }] },
+    { season: 4, number: 6, cast: [{ actor: 'David Morrissey', character: 'Philip Blake', page: 'Philip Blake' }] },
+  ];
+  const people = charactersUpTo(pages, { season: 4, episode: 7 });
+  assert.equal(people.length, 1);
+  assert.equal(people[0].episodes.length, 2);
+});

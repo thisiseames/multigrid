@@ -94,7 +94,7 @@ import { LRCLIB_HEADERS, bestMatch, cleanTitle, currentLine, getUrl, lyricsFor, 
 import { afterShowEpisode, afterShowOf, atlanticAfterEpisode, episodeTrivia, parseTmdbSeason, allEpisodes, charactersUpTo, hubPlace, insideQuery, isAfter, parseEpisodePage, pickInside, pickPodcasts, podcastQuery, timeLeft as hubTimeLeft, visibleSeasons } from './show-hub.js';
 import { episodesFromSummaries, episodesFromWiki, findResults, wikiSearchReaderUrl, wikiSearchUrl, wikiSlugs, wikiTitles } from './find-episode.js';
 import { airText, episodeLink, episodesUrl, imdbByTmdbTvQuery, lookupImdbUrl, markOf, parseEpisodes, parseImdb, showByIdUrl } from './episode-list.js';
-import { episodeUrl as tunefindEpisodeUrl, filmSlugs, filmUrl as tunefindFilmUrl, isMissing as tunefindMissing, parseEpisodeSongs, parseSeason as parseTunefindSeason, pickSearchVideo, seasonUrl as tunefindSeasonUrl, showSlug, youtubeSearchUrl } from './episode-music.js';
+import { episodeOnly, episodeUrl as tunefindEpisodeUrl, filmSlugs, filmUrl as tunefindFilmUrl, isMissing as tunefindMissing, parseEpisodeSongs, parseSeason as parseTunefindSeason, pickSearchVideo, seasonUrl as tunefindSeasonUrl, showSlug, youtubeSearchUrl } from './episode-music.js';
 import { extrasSearchUrl, pickFilmExtras } from './film-extras.js';
 import { MB_GAP, albumYear, creditsOf, enwikiOf, enwikiUrl, isAlbumSummary, isSongSummary, linksUrl, mbPage, playableOf, rankRecordings, recordingUrl, sampledByOf, samplesOf, searchUrl as mbSearchUrl, wikidataIdOf, workIdOf, workUrl } from './song-xray.js';
 import {
@@ -4954,7 +4954,8 @@ function songsForEpisode(showName, season, number) {
       if (!seasonPage || tunefindMissing(seasonPage)) return [];
       const ep = parseTunefindSeason(seasonPage, slug, season).find((item) => item.number === number);
       if (!ep || !ep.tracks) return [];
-      return parseEpisodeSongs(await read(tunefindEpisodeUrl(ep.page))).slice(0, 30);
+      // Only the songs heard in this episode (the page also lists the show's score: notes/plans/hub-design.md).
+      return episodeOnly(parseEpisodeSongs(await read(tunefindEpisodeUrl(ep.page))));
     })();
     episodeSongs.set(key, job);
     job.then((songs) => { if (!songs.length) setTimeout(() => episodeSongs.delete(key), 10 * 60 * 1000); });

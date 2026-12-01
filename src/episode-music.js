@@ -97,3 +97,17 @@ export function pickSearchVideo(text, song) {
   }
   return (fits.find((fit) => fit.official) || fits[0])?.id || '';
 }
+
+/**
+ * Only the songs heard in the episode: a Tunefind episode page also lists the show's score and popular songs from
+ * other episodes (TWD's lists ~40 Bear McCreary tracks, incl. one named after a later character). Songs with a scene
+ * line are the episode's; with none at all, songs by any artist listed 4+ times (the composer) are left out. Max 12.
+ */
+export function episodeOnly(songs, max = 12) {
+  const list = Array.isArray(songs) ? songs : [];
+  const placed = list.filter((song) => song?.scene);
+  if (placed.length) return placed.slice(0, max);
+  const counts = new Map();
+  for (const song of list) counts.set(song.artist, (counts.get(song.artist) || 0) + 1);
+  return list.filter((song) => (counts.get(song.artist) || 0) < 4).slice(0, max);
+}

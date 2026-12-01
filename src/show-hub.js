@@ -89,9 +89,11 @@ export function charactersUpTo(pages, current) {
   for (const page of pages || []) {
     if (!page?.season || isAfter({ season: page.season, number: page.number }, current)) continue;
     for (const person of page.cast || []) {
-      const known = people.get(person.page) || { ...person, episodes: [] };
-      known.episodes.push({ season: page.season, number: page.number });
-      people.set(person.page, known);
+      // One card per character name: the wiki can link the same person through two pages ("Philip Blake" ×2).
+      const key = squash(person.character) || person.page;
+      const known = people.get(key) || { ...person, episodes: [] };
+      if (!known.episodes.some((e) => e.season === page.season && e.number === page.number)) known.episodes.push({ season: page.season, number: page.number });
+      people.set(key, known);
     }
   }
   return [...people.values()]
