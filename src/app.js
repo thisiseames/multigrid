@@ -19,6 +19,7 @@ import { parseXList } from './x-feed.js';
 import { episodeCode, episodeFor, isNewToday } from './episodes.js';
 import { createTicker, isTickerOn, setTickerOn, tickerScores } from './ticker.js';
 import { connect, controllerPairing, forgetController, forgetHost, hostPairing, pairLink, pairingFromText, qrSvg, saveController } from './remote.js';
+import { reelChoices } from './remote-reels.js';
 import { LEAGUES, loadLeague, withConference } from './standings.js';
 import { TABS as MATCH_TABS, crest, formationRows, isMine, loadDetails, loadTab, outcome, parseLineups, shortClock, todaysGames } from './matches.js';
 import { dangerMan, formOf, lastMeeting, lastResult } from './programme.js';
@@ -20446,6 +20447,26 @@ var remoteSyncTimer = null; // eslint-disable-line no-var
 var remoteVolumeTimer = null; // eslint-disable-line no-var
 var bigTileId = null; // eslint-disable-line no-var
 
+/** The Vertical Room's current feed and the Reels choices the phone can switch to. */
+function remoteReelsState() {
+  if (!liveWs) return null;
+  const shortChannels = uniqueYouTubeChannels(listFavorites());
+  const shortsSettings = readShortsSettings();
+  const shortsReady = shortsSettings.channels.length > 0 && selectedShortsChannels(shortsSettings, shortChannels).length > 0;
+  const choices = reelChoices({
+    following: tiktokFollowing().length > 0,
+    shorts: shortsReady,
+    saved: reelFavorites().map(({ input, name }) => ({ input, name })),
+  });
+  if (!choices.length) return null;
+  const main = liveWs.tiles.find((tile) => tile.primary && tile.input) || liveWs.tiles.find((tile) => tile.input);
+  return {
+    main: main?.input || '',
+    name: main ? labelOfLiveTile(main.id) : '',
+    choices,
+  };
+}
+
 /** Everything the remote needs to draw: the streams, the switches and the favorites. */
 function remoteState() {
   const favoriteList = listFavorites().filter((item) => !isPodcastShowInput(item.input)).sort(byName);
@@ -20479,6 +20500,8 @@ function remoteState() {
     }),
     // The Vertical Room (TikTok, Reels, lives) beside the wall (notes/plans/remote-vertical.md).
     vertical: remoteVertical(),
+    // The phone can switch the room's main Reels feed without touching the wall (notes/plans/remote-reels.md).
+    reels: remoteReelsState(),
     oneSound: isOneSound(),
     ticker: isTickerOn(),
     layout: ws.presetId,
@@ -20648,6 +20671,17 @@ function remoteCommand(cmd) {
       if (problem) toast(`Couldn't add favorites: ${problem}.`);
       else if (cmd.last && cmd.total) toast(`${cmd.total} favorite${cmd.total === 1 ? '' : 's'} added from your phone.`);
       remoteHost?.sendState({ ...remoteState(), notice: { id: String(cmd.batch ?? ''), added: Math.max(0, added), problem } });
+      break;
+    }
+    case 'reel': {
+      if (!validInput(cmd.input)) break;
+      const source = parseSource(cmd.input);
+      const reels = Boolean(cmd.reels);
+      if (!isVerticalRoomSource(source, { reels })) break;
+      const name = typeof cmd.name === 'string' ? cmd.name.trim().slice(0, 200) : '';
+      if (liveWs) replaceLiveInRoom(cmd.input, name, reels);
+      else openLiveRoom(cmd.input, name, reels);
+      remoteSync();
       break;
     }
     case 'layout': {
@@ -21090,6 +21124,33 @@ async function openRemoteGuide() {
   }
 }
 
+/** The Vertical Room's Reels: the current feed and one-tap switches. */
+function remoteReels(state) {
+  const reels = state?.reels;
+  if (!reels?.choices?.length) return null;
+  const row = el('div', { class: 'rm-reels' }, ...reels.choices.map((choice) => {
+    const on = choice.input === reels.main;
+    return el('button', {
+      type: 'button', class: `rm-reel${on ? ' is-current' : ''}`,
+      title: on ? `${choice.name} is playing` : `Switch the Vertical Room to ${choice.name}`,
+      aria: { pressed: String(on) },
+      on: {
+        click() {
+          if (on) return;
+          remoteSend({ type: 'reel', input: choice.input, name: choice.name, reels: Boolean(choice.reels) });
+          reels.main = choice.input;
+          reels.name = choice.name;
+          drawRemoteScreen();
+        },
+      },
+    }, choice.name);
+  }));
+  return el('section', { class: 'rm-section rm-reels-section' },
+    el('h3', { class: 'rm-label', textContent: 'Reels' }),
+    el('p', { class: 'rm-reels-now', textContent: `Now: ${reels.name || 'Reel'}` }),
+    row);
+}
+
 /** The screen's layouts as small pictures, swiped sideways; the current one is highlighted. */
 function remoteLayouts(state) {
   const current = state.layout;
@@ -21166,6 +21227,7 @@ function drawRemoteScreen() {
   const vertical = Array.isArray(state?.vertical) ? state.vertical : [];
   const body = connected && state ? [
     remoteTransport(state),
+    remoteReels(state),
     el('div', { class: 'rm-switches' },
       remoteSwitch('One sound', state.oneSound, () => remoteSend({ type: 'oneSound', value: !state.oneSound })),
       remoteSwitch('Ticker', state.ticker, () => remoteSend({ type: 'ticker', value: !state.ticker }))),
