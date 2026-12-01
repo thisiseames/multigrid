@@ -5592,3 +5592,8 @@ body.is-phone .hub-spoilers span { font-size: 12px; }
 .hub-bio-season li span { color: rgba(245,245,247,.82); }
 body.is-phone .hub-bio { width: 100%; border-left: 0; }
 .hub-bio { top: 46px; } body.is-phone .hub-bio { top: 0; }
+
+/* Remote Add stream: Search favorites (16px so iPhone does not zoom in). */
+.rm-search { flex: none; margin: 6px 14px 2px; }
+.rm-search input { height: 40px; font-size: 16px; }
+.rm-empty { grid-column: 1 / -1; padding: 12px 2px; color: var(--text-2); font-size: 14px; list-style: none; }

@@ -21945,13 +21945,24 @@ function openRemoteSheet(target) {
   });
   let folder = '';
   const list = el('ul', { class: 'addp-grid' });
+  // Search favorites, as on the laptop's Add stream.
+  const search = el('input', {
+    type: 'search', placeholder: 'Search favorites', autocomplete: 'off', autocapitalize: 'off', spellcheck: false, enterKeyHint: 'search', aria: { label: 'Search favorites' },
+  });
+  const clear = iconButton('close', 'Clear search', () => { search.value = ''; fill(); search.focus(); });
+  search.addEventListener('input', () => fill());
+  search.addEventListener('keydown', (event) => { if (event.key === 'Enter') { event.preventDefault(); search.blur(); } });
   const folders = [...new Set(state.favorites.map((item) => item.group).filter(Boolean))].sort((a, b) => a.localeCompare(b));
   const pills = folders.length ? el('div', { class: 'matches-tabs addp-pills' }) : null;
   const fill = () => {
     pills?.replaceChildren(...['', ...folders].map((name) => el('button', {
       type: 'button', class: `matches-tab${folder === name ? ' is-on' : ''}`, textContent: name || 'All', on: { click() { folder = name; fill(); } },
     })));
-    const items = state.favorites.filter((item) => !folder || item.group === folder).sort(byName);
+    const query = search.value.trim().toLocaleLowerCase();
+    clear.hidden = !query;
+    const matches = (text) => String(text || '').toLocaleLowerCase().includes(query);
+    const items = state.favorites.filter((item) => (!folder || item.group === folder) && (!query || matches(item.name) || matches(item.group))).sort(byName);
+    if (query && !items.length) { list.replaceChildren(el('li', { class: 'rm-empty', textContent: `No favorites match “${search.value.trim()}”.` })); return; }
     list.replaceChildren(...items.map((item) => el('li', { class: 'fcard' }, el('button', { type: 'button', class: 'fcard-main', on: { click: () => choose(item.input) } },
       favoriteArt(item, parseSource(item.input)),
       el('span', { class: 'fcard-text' }, el('b', { textContent: item.name }))))));
@@ -21987,6 +21998,7 @@ function openRemoteSheet(target) {
     remoteContinueSection(state, choose, { sheet: true }),
     copy,
     state.favorites.length ? el('h4', { class: 'match-day', textContent: 'Favorites' }) : null,
+    state.favorites.length ? el('div', { class: 'favorites-search rm-search' }, icon('search', 14), search, clear) : null,
     pills,
     el('div', { class: 'rm-sheet-list' }, list));
   drawRemoteScreen();
