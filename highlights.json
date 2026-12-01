@@ -1,19 +1,6 @@
 {
- "updated": 1796155105217,
+ "updated": 1796156674225,
  "games": {
-  "401873083": {
-   "league": "NFL",
-   "title": "Steelers 27–5 Broncos",
-   "start": 1795809600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "MafaSaRZiBg",
-     "title": "Denver Broncos vs. Pittsburgh Steelers Game Highlights | NFL 2026 Season Week 12",
-     "rank": 3.5
-    }
-   ]
-  },
   "401873084": {
    "league": "NFL",
    "title": "Vikings 28–14 Falcons",
@@ -350,29 +337,6 @@
     }
    ]
   },
-  "401879225": {
-   "league": "Premier League",
-   "title": "Nottm Forest 3–2 Chelsea",
-   "start": 1795809600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "Pd07_PcdukQ",
-     "title": "Nottingham Forest vs. Chelsea FC | PREMIER LEAGUE HIGHLIGHTS | Week 12 | Fubo Canada",
-     "rank": 3.5
-    },
-    {
-     "id": "500ohy7vj38",
-     "title": "Nottingham Forest 3-2 Chelsea | Premier League | Highlights 🎬",
-     "rank": 2.5
-    },
-    {
-     "id": "cPUBveTIYZI",
-     "title": "Nottingham Forest 3-2 Chelsea | Premier League | Extended Highlights 📺",
-     "rank": 2.5
-    }
-   ]
-  },
   "401879226": {
    "league": "Premier League",
    "title": "Man Utd 0–4 Brentford",
@@ -560,19 +524,6 @@
      "id": "WS-a4izs6kY",
      "title": "Highlights | Málaga CF 3-4 Athletic Club | LaLiga 2026/27 J14",
      "rank": 2
-    }
-   ]
-  },
-  "401882791": {
-   "league": "LaLiga",
-   "title": "Levante 1–3 Racing",
-   "start": 1795809600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "bpCtUyLXPuc",
-     "title": "LEVANTE UD 1 - 3 R. RACING CLUB | RESUMEN LALIGA EA SPORTS",
-     "rank": 3.5
     }
    ]
   },
@@ -1571,6 +1522,12 @@
  },
  "club": {
   "360": [
+   {
+    "id": "tKxq3vUx_EY",
+    "title": "David Ornstein: Jason Wilcox out at Man United amidst ‘traumatic period’ at club | Premier League",
+    "published": 1796155737000,
+    "source": "NBC Sports"
+   },
    {
     "id": "BXOhRneK6Y8",
     "title": "Soccer Special debate Jason Wilcox the impact Wilcox leaving will have on Manchester United",
