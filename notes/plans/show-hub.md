@@ -1,4 +1,4 @@
-# Show hub (The Walking Dead first) — plan (waiting for the owner's go)
+# Show hub (The Walking Dead first) — DONE (Dec 1; live)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Owner's devices: MacBook (Chrome) + iPhone (Chrome).
@@ -61,11 +61,26 @@ no key; the Reader; existing X-Ray pieces)
   for the parity check. YouTube can't play on the test machine (stand-in): checked by video ids.
 
 ## Steps (tick + commit + push each)
-- [ ] 1. src/show-hub.js: spoiler line, progress, characters from cast lists, video/podcast matching + tests.
-- [ ] 2. The hub page (laptop full page, phone sheet): top, before/after, episodes, universe.
-- [ ] 3. Characters you've met (wiki cast lists, 50 pages per ask, cached a week).
-- [ ] 4. Inside-the-episode videos and the rewatch podcast episode; News and clips behind the spoiler switch.
-- [ ] 5. Ways in (X-Ray Hub button, SERIES card, Home's Continue watching card).
-- [ ] 6. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
+- [x] 1. src/show-hub.js: spoiler line, progress, characters from cast lists, video/podcast matching + tests.
+- [x] 2. The hub page (laptop full page, phone sheet): top, before/after, episodes, universe.
+- [x] 3. Characters you've met (wiki cast lists, 50 pages per ask, cached a week).
+- [x] 4. Inside-the-episode videos and the rewatch podcast episode; News and clips behind the spoiler switch.
+- [x] 5. Ways in (X-Ray Hub button, SERIES card, Home's Continue watching card).
+- [x] 6. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
+- src/show-hub.js: hubPlace, visibleSeasons/isAfter (the spoiler line), timeLeft, parseEpisodePage (Fandom {{Episode}}
+  infobox season/number + "[[Actor]] as [[Page|Name]]" in cast / Starring sections; co-stars and uncredited out),
+  charactersUpTo, episodeCodes (S4E7, S04E07, 4x07, 4.07, Season 4 Episode 7, S:4…E:7, 407), pickInside, pickPodcasts.
+  Tests: tests/show-hub.test.mjs.
+- Changes from the plan: (5) the podcast is any show's coverage from Apple's episode search, not The Ones Who Watch
+  (only 6 episodes); (7) release order only and no "branches off" points (no free source for those; a story order
+  needs a hand-checked list) and after-shows left out; the hero poster is the season you're on (TVmaze's show
+  picture is the newest season's and shows later characters). Characters show only where the wiki has cast lists
+  (TWD yes; Succession no — the section hides). franchise.js now also reads P8345 ("part of the media franchise"),
+  which is how TWD is linked.
+- app.js findSceneBox takes an onPlay (the hub plays through hubPlay). The hub reuses exactShow / tvmaze / episodeLink
+  / switchEpisode / songsSection / franchiseSection / recapsFor / searchEpisodes / readYouTubeSearch.
+- Test: scratchpad hubtest.mjs (TWD at S4 E7 and Succession at S3 E8, 1280 + 390; Wikidata routed through Node — the
+  test browser can't reach it). On the test machine requests to *.fandom.com hang before the reader fallback, so
+  podcasts/characters can take ~30–60 s there; on the owner's network the direct asks answer.

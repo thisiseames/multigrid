@@ -5394,3 +5394,55 @@ body.is-phone .mix-list > li { width: 132px; }
 .rthread-word { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 6px 0 10px; border-radius: 999px; background: rgba(255,255,255,.08); font-size: 12px; font-weight: 600; }
 .rthread-x { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border: 0; border-radius: 50%; background: transparent; color: var(--text-2); cursor: pointer; }
 .rthread-x:hover { color: var(--text); background: rgba(255,255,255,.1); }
+
+/* Show hub (notes/plans/show-hub.md): a full page over the wall (it keeps playing behind), a sheet on the phone. */
+.show-hub { position: fixed; left: 0; right: 0; bottom: 0; top: calc(var(--bar) + env(safe-area-inset-top)); z-index: 25; display: flex; flex-direction: column; background: #0b0b0d; color: var(--text); }
+.show-hub[hidden] { display: none; }
+body.is-phone .show-hub { top: 0; z-index: 60; padding-top: env(safe-area-inset-top); }
+.hub-top { display: flex; align-items: center; gap: 14px; padding: 10px max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left)); border-bottom: 1px solid rgba(255,255,255,.08); }
+.hub-kicker { font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--text-2); }
+.hub-spoilers { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); cursor: pointer; }
+.hub-spoilers input { width: 16px; height: 16px; margin: 0; accent-color: #f5f5f7; }
+.hub-body { flex: 1; overflow-y: auto; padding: 22px max(16px, env(safe-area-inset-right)) 60px max(16px, env(safe-area-inset-left)); }
+.hub-body > * { max-width: 1060px; margin-left: auto; margin-right: auto; }
+.hub-hero { display: flex; gap: 22px; align-items: flex-end; margin-bottom: 26px; }
+.hub-poster { width: 150px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 12px; flex: none; background: #1a1a1e; }
+.hub-hero-text { display: flex; flex-direction: column; gap: 8px; min-width: 0; flex: 1; }
+.hub-name { font-size: 34px; font-weight: 800; line-height: 1.1; }
+.hub-on { font-size: 16px; font-weight: 600; }
+.hub-bar { display: block; height: 4px; max-width: 420px; border-radius: 2px; background: rgba(255,255,255,.14); overflow: hidden; }
+.hub-bar > span { display: block; height: 100%; background: #f5f5f7; }
+.hub-progress { color: var(--text-2); font-size: 13px; }
+.hub-continue { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 20px; margin-top: 6px; border: 0; border-radius: 999px; background: #f5f5f7; color: #0b0b0d; font-size: 15px; font-weight: 700; cursor: pointer; }
+.hub-section { margin-top: 26px; }
+.hub-h { margin: 0 0 12px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--text-2); }
+.hub-card { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 12px; background: var(--surface); border: 1px solid rgba(255,255,255,.05); }
+.hub-card small, .hub-video small { color: var(--text-2); font-size: 12px; }
+.hub-card p { margin: 4px 0 0; color: var(--text-2); font-size: 13.5px; line-height: 1.45; }
+.hub-recap, .hub-row { margin-top: 10px; }
+.hub-video { display: flex; align-items: center; gap: 12px; width: 100%; max-width: 560px; padding: 8px; border-radius: 12px; border: 1px solid rgba(255,255,255,.05); background: var(--surface); color: inherit; text-align: left; cursor: pointer; }
+.hub-video > span:last-child { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.hub-thumb { position: relative; flex: none; width: 160px; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #1a1a1e; }
+.hub-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.hub-pods { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; max-width: 760px; }
+.hub-pod { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 12px 8px 8px; border-radius: 10px; border: 1px solid rgba(255,255,255,.05); background: var(--surface); color: inherit; text-align: left; cursor: pointer; }
+.hub-pod img, .hub-pod-art { width: 48px; height: 48px; border-radius: 8px; flex: none; object-fit: cover; display: grid; place-items: center; background: #1a1a1e; }
+.hub-pod-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.hub-pod-text b { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hub-pod-text small { font-size: 12px; color: var(--text-2); }
+.hub-find { margin-top: 12px; max-width: 760px; }
+.hub-people { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 12px; }
+.hub-person { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 6px 4px; border: 0; background: none; color: inherit; text-align: center; cursor: pointer; }
+.hub-face { position: relative; width: 84px; height: 84px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: #1e1e23; font-size: 26px; color: var(--text-2); }
+.hub-face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+.hub-person b { font-size: 13px; line-height: 1.2; }
+.hub-person small { font-size: 11.5px; color: var(--text-2); }
+.hub-person .hub-person-more { text-align: left; line-height: 1.35; }
+.hub-eps { max-height: none; }
+.hub-hidden { list-style: none; padding: 12px 4px; color: var(--text-2); font-size: 13px; }
+.xr-hub { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; height: 30px; margin-top: 6px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22); background: transparent; color: var(--text); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+body.is-phone .hub-hero { flex-direction: column; align-items: flex-start; }
+body.is-phone .hub-poster { width: 110px; }
+body.is-phone .hub-name { font-size: 26px; }
+body.is-phone .hub-people { grid-template-columns: repeat(3, 1fr); }
+body.is-phone .hub-spoilers span { font-size: 12px; }

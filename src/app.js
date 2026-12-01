@@ -89,6 +89,7 @@ import {
 import { similarFor } from './similar.js';
 import { searchLiveSources } from './live-search.js';
 import { LRCLIB_HEADERS, bestMatch, cleanTitle, currentLine, getUrl, lyricsFor, retryDelay, searchUrl } from './lyrics.js';
+import { allEpisodes, charactersUpTo, hubPlace, insideQuery, isAfter, parseEpisodePage, pickInside, pickPodcasts, podcastQuery, timeLeft as hubTimeLeft, visibleSeasons } from './show-hub.js';
 import { episodesFromSummaries, episodesFromWiki, findResults, wikiSearchReaderUrl, wikiSearchUrl, wikiSlugs, wikiTitles } from './find-episode.js';
 import { airText, episodeLink, episodesUrl, imdbByTmdbTvQuery, lookupImdbUrl, markOf, parseEpisodes, parseImdb, showByIdUrl } from './episode-list.js';
 import { episodeUrl as tunefindEpisodeUrl, filmSlugs, filmUrl as tunefindFilmUrl, isMissing as tunefindMissing, parseEpisodeSongs, parseSeason as parseTunefindSeason, pickSearchVideo, seasonUrl as tunefindSeasonUrl, showSlug, youtubeSearchUrl } from './episode-music.js';
@@ -4356,7 +4357,9 @@ async function xrayShow(tile, name, source) {
     el('div', { class: 'xr-hero-text' },
       el('span', { class: 'xr-kicker', textContent: listing?.current ? `On ${name} now` : show?.network || name }),
       el('b', { class: 'xr-name', textContent: title }),
-      listing?.current ? el('small', { textContent: `Until ${clock(listing.current.end)} · ${leftText((listing.current.end - Date.now()) / 1000)}` }) : null)));
+      listing?.current ? el('small', { textContent: `Until ${clock(listing.current.end)} · ${leftText((listing.current.end - Date.now()) / 1000)}` }) : null,
+      // The Show hub (notes/plans/show-hub.md) for a series playing an episode.
+      show && episode && !listing ? el('button', { type: 'button', class: 'xr-hub', on: { click: () => { if (onPhoneScreen()) closeXRay(); openShowHub(tile.input, onNow); } } }, icon('tiles', 14), el('span', { textContent: 'Show hub' })) : null)));
   // Scores: IMDb (from scores/) with its vote count, and Rotten Tomatoes when the Top 10 has it.
   const scores = xrayScores(title, await imdbScore(title, { kind: listing && !show ? '' : 'show' }).catch(() => null));
   if (scores) parts.push(scores);
@@ -4491,7 +4494,7 @@ async function wikiEpisodes(showName, query, seasons) {
   try { localStorage.setItem(EPISODE_WIKI_KEY, JSON.stringify({ ...episodeWikis(), [key]: '' })); } catch { /* asked again next time */ }
   return { episodes: [], wiki: false };
 }
-function findSceneBox(tile, seasons, address, showName) {
+function findSceneBox(tile, seasons, address, showName, onPlay = (ep) => switchEpisode(tile, address, ep)) {
   const find = xr.find?.show === showName ? xr.find : (xr.find = { show: showName, query: '', results: null, note: '' });
   const results = el('ol', { class: 'xr-eps xr-find-results' });
   const note = el('small', { class: 'xr-find-note' });
@@ -4501,7 +4504,7 @@ function findSceneBox(tile, seasons, address, showName) {
     results.replaceChildren(...(find.results || []).map((ep) => el('li', {}, el('button', {
       type: 'button', class: 'xr-ep-row is-plain',
       aria: { label: `Play season ${ep.season} episode ${ep.number}: ${ep.name}` },
-      on: { click: () => switchEpisode(tile, address, ep) },
+      on: { click: () => onPlay(ep) },
     },
     el('span', { class: 'xr-ep-art' }, ep.image ? el('img', { src: ep.image, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.remove(); } } }) : null),
     el('span', { class: 'xr-ep-text' },
@@ -4536,6 +4539,310 @@ function findSceneBox(tile, seasons, address, showName) {
   });
   draw();
   return el('div', { class: 'xr-find' }, el('span', { class: 'xr-find-field' }, icon('search', 15), input), note, results);
+}
+
+/* Show hub (hand-off notes: notes/plans/show-hub.md): one page for the series you're watching — where you are,
+   before / after the episode, characters you've met, episodes, the universe — never past the episode you're on
+   unless Show everything is on. Laptop: a full page over the wall (it keeps playing); phone: a full-screen sheet. */
+const HUB_CAST_KEY = 'multigrid.hubcast.v1';
+const hub = { open: false, everything: false, token: 0 };
+const hubCastMemory = new Map(); // `${slug}|${season}|${number}` → cast
+function hubCastKept() { try { return JSON.parse(localStorage.getItem(HUB_CAST_KEY) || '{}') || {}; } catch { return {}; } }
+
+/** The series behind a favourite / tile / Continue watching place: TVmaze show, seasons, the episode you're on. */
+async function hubSeries(input, page = '') {
+  const atlantic = atlanticTitle(input);
+  const favorite = listFavorites().find((item) => item.input === input);
+  const name = favorite?.name || '';
+  const show = (atlantic?.kind === 'show' ? await exactShow(atlantic.tmdb).catch(() => null) : null)
+    || parseShow(await tvmaze(showSearchUrl(capsToTitle(name) || name)));
+  if (!show) return null;
+  const tile = ws.tiles.find((item) => item.input === input) || null;
+  const onNow = episodePage(input, page)
+    || (tile ? episodePage(input, tile.page?.for === input ? tile.page.href : '') : '')
+    || episodePage(input, embedPlace(input)?.page) || input;
+  const current = episodeOf(onNow) || { season: 1, episode: 1 };
+  const [episodeList, seasonList] = await Promise.all([tvmaze(episodesUrl(show.id)), tvmaze(`https://api.tvmaze.com/shows/${show.id}/seasons`).catch(() => null)]);
+  const seasons = parseEpisodes(episodeList);
+  if (!seasons.length) return null;
+  // The poster of the season you're on: the show's own picture is its newest season's, which can show who's to come.
+  const art = (Array.isArray(seasonList) ? seasonList : []).find((season) => season?.number === current.season)?.image;
+  const poster = String(art?.original || art?.medium || '').replace(/^http:/, 'https:');
+  return { input, address: onNow, show, atlantic, seasons, current, tile, poster };
+}
+
+async function openShowHub(input, page = '') {
+  const box = hubElement();
+  hub.open = true;
+  hub.everything = false;
+  const token = ++hub.token;
+  box.hidden = false;
+  document.body.classList.add('has-show-hub');
+  box.querySelector('.hub-body').replaceChildren(el('div', { class: 'matches-loading' }, ...Array.from({ length: 4 }, () => el('span', { class: 'skeleton' }))));
+  const series = await hubSeries(input, page).catch(() => null);
+  if (token !== hub.token || !hub.open) return;
+  if (!series) {
+    box.querySelector('.hub-body').replaceChildren(el('p', { class: 'match-quiet is-empty', textContent: "Couldn't find this series' episodes. Try again in a minute." }));
+    return;
+  }
+  hub.series = series;
+  drawShowHub();
+}
+
+function closeShowHub() {
+  hub.open = false;
+  hub.token += 1;
+  const box = document.getElementById('show-hub');
+  if (box) box.hidden = true;
+  document.body.classList.remove('has-show-hub');
+}
+
+function hubElement() {
+  let box = document.getElementById('show-hub');
+  if (box) return box;
+  box = el('section', { id: 'show-hub', class: 'show-hub', hidden: true, aria: { label: 'Show hub' } },
+    el('div', { class: 'hub-top' },
+      el('span', { class: 'hub-kicker', textContent: 'Show hub' }),
+      el('label', { class: 'hub-spoilers' },
+        el('input', { type: 'checkbox', on: { change(event) { hub.everything = event.currentTarget.checked; drawShowHub(); } } }),
+        el('span', { textContent: 'Show everything (spoilers)' })),
+      iconButton('close', 'Close the hub', closeShowHub)),
+    el('div', { class: 'hub-body' }));
+  document.body.append(box);
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && hub.open && !document.querySelector('dialog[open]')) closeShowHub(); });
+  return box;
+}
+
+/** Plays an episode of the hub's series: switches its tile, or opens it on the wall. */
+function hubPlay(ep) {
+  const series = hub.series;
+  if (!series) return;
+  const link = episodeLink(series.address, ep.season, ep.number);
+  closeShowHub();
+  const tile = ws.tiles.find((item) => item.input === series.input);
+  if (tile && link) { switchEpisode(tile, series.address, ep); return; }
+  addStream(series.input, {}, '', link || '');
+}
+function hubVideo(clip) {
+  closeShowHub();
+  if (onPhoneScreen()) addStream(`https://www.youtube.com/watch?v=${clip.id}`, { mode: 'add' }, clip.title);
+  else playExtra(clip);
+}
+const hubEpName = (ep) => `S${ep.season} · E${ep.number} ${ep.name}`;
+const hubSection = (title, ...body) => el('section', { class: 'hub-section' }, el('h3', { class: 'hub-h', textContent: title }), ...body.filter(Boolean));
+
+function drawShowHub() {
+  const series = hub.series;
+  const box = hubElement();
+  if (!series || !hub.open) return;
+  box.querySelector('.hub-spoilers input').checked = hub.everything;
+  const { show, seasons, current } = series;
+  const place = hubPlace(seasons, current);
+  const ep = place.current;
+  const posterArt = hub.everything ? show.image : series.poster;
+  const hero = el('div', { class: 'hub-hero' },
+    posterArt ? el('img', { class: 'hub-poster', src: posterArt, alt: '', referrerPolicy: 'no-referrer' }) : el('span', { class: 'hub-poster' }),
+    el('div', { class: 'hub-hero-text' },
+      el('b', { class: 'hub-name', textContent: show.name }),
+      ep ? el('span', { class: 'hub-on', textContent: `You're on ${hubEpName(ep)}` }) : null,
+      el('span', { class: 'hub-bar' }, el('span', { style: `width:${Math.max(1, place.percent)}%` })),
+      el('small', { class: 'hub-progress', textContent: `${place.done} of ${place.total} episodes · ${place.percent}% · ${hubTimeLeft(place.minutesLeft)}` }),
+      ep ? el('button', { type: 'button', class: 'hub-continue', on: { click: () => hubPlay(ep) } }, icon('play', 16), el('span', { textContent: place.done ? 'Continue' : 'Start watching' })) : null));
+  const parts = [hero];
+  // Before you press play: the episode before's summary, and the season recap when a season starts.
+  if (ep) {
+    const before = [];
+    if (place.previous) before.push(el('div', { class: 'hub-card' }, el('small', { textContent: 'Previously' }), el('b', { textContent: hubEpName(place.previous) }), place.previous.summary ? el('p', { textContent: place.previous.summary }) : null));
+    const recapHolder = el('div', { class: 'hub-recap', hidden: true });
+    if (ep.number === 1 && ep.season > 1) {
+      recapsFor(show.name).then((recap) => {
+        if (!recap?.clip?.id || !recapHolder.isConnected) return;
+        recapHolder.hidden = false;
+        recapHolder.replaceChildren(el('button', { type: 'button', class: 'hub-video', on: { click: () => hubVideo(recap.clip) } },
+          el('span', { class: 'hub-thumb' }, el('img', { src: `https://i.ytimg.com/vi/${recap.clip.id}/mqdefault.jpg`, alt: '', referrerPolicy: 'no-referrer' }), el('span', { class: 'xr-clip-play' }, icon('play', 14))),
+          el('span', {}, el('small', { textContent: 'Season recap' }), el('b', { textContent: recap.clip.title }))));
+      });
+    }
+    before.push(recapHolder);
+    if (place.previous || ep.number === 1) parts.push(hubSection('Before you press play', ...before));
+  }
+  // After you watch: the episode you just finished.
+  if (place.previous) parts.push(hubAfter(series, place.previous));
+  parts.push(hubCharacters(series, current));
+  parts.push(hubEpisodes(series, current));
+  // The universe: This saga's list without after-shows ("Talking Dead"), which aren't part of the story. A show with
+  // no franchise has no section at all.
+  const universe = hubSection('The universe', el('p', { class: 'xr-loading', textContent: 'Finding the universe…' }));
+  franchiseForShow(show, series.atlantic).catch(() => null).then((franchise) => {
+    const built = franchise ? franchiseSection({ ...franchise, entries: franchise.entries.filter((entry) => !/^talking\b/i.test(entry.title || entry.name || '')) }, series.poster || '') : null;
+    if (!universe.isConnected) return;
+    if (built) universe.querySelector('.xr-loading')?.replaceWith(built);
+    else universe.remove();
+  });
+  parts.push(universe);
+  if (hub.everything) parts.push(hubNews(show.name));
+  const body = box.querySelector('.hub-body');
+  const scroll = body.scrollTop;
+  body.replaceChildren(...parts);
+  body.scrollTop = scroll;
+}
+
+/** After you watch: behind the scenes, podcasts on it, its music, and Find a scene. */
+function hubAfter(series, done) {
+  const { show } = series;
+  const video = el('div', { class: 'hub-row' });
+  const pods = el('ul', { class: 'hub-pods' });
+  const section = hubSection(`After you watch ${hubEpName(done)}`, video, pods,
+    songsSection('Music in this episode', songsForEpisode(show.name, done.season, done.number)),
+    el('div', { class: 'hub-find' }, findSceneBox(null, series.seasons, series.address, show.name, (ep) => hubPlay(ep))));
+  // AMC's "Inside Episode 407" and the like, from the show's channel.
+  fetch(`https://r.jina.ai/https://www.youtube.com/results?search_query=${encodeURIComponent(insideQuery(show.name, done.season, done.number))}`, { headers: { 'X-Return-Format': 'html', Accept: 'text/html' } })
+    .then((answer) => (answer.ok ? answer.text() : '')).catch(() => '')
+    .then((html) => {
+      const found = pickInside(readYouTubeSearch(html) || [], show.name, done.season, done.number);
+      if (!found || !video.isConnected) return;
+      video.replaceChildren(el('button', { type: 'button', class: 'hub-video', on: { click: () => hubVideo({ id: found.id, title: found.title }) } },
+        el('span', { class: 'hub-thumb' }, el('img', { src: `https://i.ytimg.com/vi/${found.id}/mqdefault.jpg`, alt: '', referrerPolicy: 'no-referrer' }), el('span', { class: 'xr-clip-play' }, icon('play', 14))),
+        el('span', {}, el('small', { textContent: 'Behind the scenes' }), el('b', { textContent: found.title }))));
+    });
+  // Podcasts on this episode: from when it aired first (no spoilers), rewatches marked.
+  searchEpisodes(podcastQuery(show.name, done.season, done.number, done.name)).catch(() => [])
+    .then((episodes) => {
+      const picks = pickPodcasts(episodes, { show: show.name, season: done.season, number: done.number, name: done.name, airdate: done.airdate });
+      if (!picks.length || !pods.isConnected) return;
+      pods.replaceChildren(...picks.map((pod) => el('li', {}, el('button', {
+        type: 'button', class: 'hub-pod', title: `Listen: ${pod.title}`,
+        on: { click() { openPodcast(audioInput(`${pod.source}: ${pod.title}`, pod.audio), { title: pod.title, image: pod.image, from: pod.source }); } },
+      },
+      pod.image ? el('img', { src: pod.image, alt: '', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.replaceWith(el('span', { class: 'hub-pod-art' }, icon('headphones', 16))); } } }) : el('span', { class: 'hub-pod-art' }, icon('headphones', 16)),
+      el('span', { class: 'hub-pod-text' },
+        el('b', { textContent: pod.title }),
+        el('small', { textContent: [pod.source, pod.length ? `${Math.round(pod.length / 60)} min` : '', pod.rewatch ? 'Rewatch · may mention later episodes' : 'From when it aired'].filter(Boolean).join(' · ') })),
+      icon('play', 14)))));
+    });
+  return section;
+}
+
+/** Characters you've met: the cast of the episodes up to yours, from the show's wiki (50 pages per ask). */
+function hubCharacters(series, current) {
+  const list = el('ul', { class: 'hub-people' });
+  const note = el('p', { class: 'xr-loading', textContent: 'Finding who you’ve met…' });
+  const section = hubSection("Characters you've met", note, list);
+  hubCast(series, current).then((people) => {
+    if (!section.isConnected) return;
+    if (!people?.length) { section.remove(); return; }
+    note.remove();
+    list.replaceChildren(...people.slice(0, 40).map((person) => {
+      const picture = el('span', { class: 'hub-face' }, el('b', { textContent: person.character.slice(0, 1) }));
+      if (person.image) picture.append(el('img', { src: person.image, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.remove(); } } }));
+      const more = el('small', { class: 'hub-person-more', hidden: true, textContent: `Played by ${person.actor} · seen in ${person.episodes.length} episode${person.episodes.length === 1 ? '' : 's'}: ${person.episodes.slice(0, 12).map((e) => `S${e.season}E${e.number}`).join(', ')}${person.episodes.length > 12 ? '…' : ''}` });
+      return el('li', {}, el('button', { type: 'button', class: 'hub-person', on: { click() { more.hidden = !more.hidden; } } },
+        picture, el('b', { textContent: person.character }), el('small', { textContent: `${person.episodes.length} ep` }), more));
+    }));
+  });
+  return section;
+}
+
+async function hubWikiSlug(showName, seasons) {
+  const key = String(showName || '').toLowerCase();
+  const known = episodeWikis()[key];
+  if (known !== undefined) return known;
+  await wikiEpisodes(showName, seasons[0]?.episodes?.[0]?.name || 'pilot', seasons).catch(() => null);
+  return episodeWikis()[key] || '';
+}
+async function askWikiApi(slug, params) {
+  const url = `https://${slug}.fandom.com/api.php?${new URLSearchParams({ format: 'json', origin: '*', ...params })}`;
+  const direct = await fetch(url, { signal: AbortSignal.timeout?.(12000) }).then((answer) => (answer.ok ? answer.json() : null)).catch(() => null);
+  if (direct) return direct;
+  const text = await fetch(`https://r.jina.ai/${url}`, { headers: { 'X-Return-Format': 'text' }, signal: AbortSignal.timeout?.(25000) }).then((answer) => (answer.ok ? answer.text() : '')).catch(() => '');
+  try { return JSON.parse(text.replace(/^[^{]*/, '')); } catch { return null; }
+}
+async function hubCast(series, current) {
+  const slug = await hubWikiSlug(series.show.name, series.seasons);
+  if (!slug) return [];
+  const kept = hubCastKept()[slug] || {};
+  const upTo = allEpisodes(series.seasons).filter((ep) => !isAfter(ep, current));
+  const pages = [];
+  const missing = [];
+  for (const ep of upTo) {
+    const key = `${ep.season}|${ep.number}`;
+    const cast = hubCastMemory.get(`${slug}|${key}`) || kept[key];
+    if (cast) pages.push({ season: ep.season, number: ep.number, cast: cast.map(([actor, character, page]) => ({ actor, character, page })) });
+    else missing.push(ep);
+  }
+  // Episode pages by title (some wikis add " (TV Series)" when a name is taken), 50 per ask, checked by season/number.
+  const read = async (eps, suffix) => {
+    const found = [];
+    for (let at = 0; at < eps.length; at += 50) {
+      const batch = eps.slice(at, at + 50);
+      const answer = await askWikiApi(slug, { action: 'query', prop: 'revisions', rvprop: 'content', rvslots: 'main', redirects: '1', titles: batch.map((ep) => `${ep.name}${suffix}`).join('|') });
+      for (const wikiPage of Object.values(answer?.query?.pages || {})) {
+        const text = wikiPage?.revisions?.[0]?.slots?.main?.['*'] || wikiPage?.revisions?.[0]?.['*'] || '';
+        const parsed = parseEpisodePage(text);
+        if (parsed.season && parsed.number && parsed.cast.length) found.push(parsed);
+      }
+    }
+    return found;
+  };
+  if (missing.length) {
+    let found = await read(missing, '');
+    const have = new Set(found.map((page) => `${page.season}|${page.number}`));
+    const again = missing.filter((ep) => !have.has(`${ep.season}|${ep.number}`));
+    if (again.length) found = [...found, ...await read(again, ' (TV Series)')];
+    const store = hubCastKept();
+    store[slug] = store[slug] || {};
+    for (const page of found) {
+      const compact = page.cast.map((person) => [person.actor, person.character, person.page]);
+      hubCastMemory.set(`${slug}|${page.season}|${page.number}`, compact);
+      store[slug][`${page.season}|${page.number}`] = compact;
+    }
+    try { localStorage.setItem(HUB_CAST_KEY, JSON.stringify({ [slug]: store[slug] })); } catch { /* kept for this visit */ }
+    pages.push(...found);
+  }
+  const people = charactersUpTo(pages, current);
+  // Their pictures: the wiki's page image for each character (50 per ask).
+  const top = people.slice(0, 40);
+  for (let at = 0; at < top.length; at += 50) {
+    const answer = await askWikiApi(slug, { action: 'query', prop: 'pageimages', piprop: 'thumbnail', pithumbsize: '160', redirects: '1', titles: top.slice(at, at + 50).map((person) => person.page).join('|') });
+    const byTitle = new Map(Object.values(answer?.query?.pages || {}).map((wikiPage) => [wikiPage.title, wikiPage.thumbnail?.source || '']));
+    for (const redirect of answer?.query?.redirects || []) if (byTitle.has(redirect.to)) byTitle.set(redirect.from, byTitle.get(redirect.to));
+    for (const person of top.slice(at, at + 50)) person.image = byTitle.get(person.page) || '';
+  }
+  return people;
+}
+
+/** Episodes: every season you've reached with ticks; later ones only as counts (unless Show everything). */
+function hubEpisodes(series, current) {
+  const shown = visibleSeasons(series.seasons, current, hub.everything);
+  const pick = hub.epSeason && shown.some((s) => s.season === hub.epSeason && s.episodes.length) ? hub.epSeason : current.season;
+  const chips = el('div', { class: 'xr-seasons' }, ...shown.map((season) => el('button', {
+    type: 'button', class: `xr-season${season.season === pick ? ' is-on' : ''}`, disabled: !season.episodes.length,
+    title: season.episodes.length ? '' : `Season ${season.season} · ${season.total} episodes`,
+    textContent: season.episodes.length ? `Season ${season.season}` : `Season ${season.season} · ${season.total}`,
+    on: { click() { hub.epSeason = season.season; drawShowHub(); } },
+  })));
+  const season = shown.find((s) => s.season === pick);
+  const list = el('ol', { class: 'xr-eps hub-eps' }, ...(season?.episodes || []).map((ep) => {
+    const mark = isAfter(ep, current) ? '' : ep.season === current.season && ep.number === current.episode ? 'watching' : 'watched';
+    return el('li', {}, el('button', { type: 'button', class: `xr-ep-row is-${mark || 'plain'}`, on: { click: () => hubPlay(ep) } },
+      el('span', { class: 'xr-ep-art' }, ep.image ? el('img', { src: ep.image, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' }) : null, mark === 'watched' ? el('span', { class: 'xr-ep-tick' }, icon('check', 12)) : null),
+      el('span', { class: 'xr-ep-text' }, el('b', { textContent: `E${ep.number} · ${ep.name}` }), mark === 'watching' ? el('small', { textContent: "You're here" }) : null, ep.summary ? el('span', { class: 'xr-ep-sum', textContent: ep.summary }) : null)));
+  }), season?.hidden ? el('li', { class: 'hub-hidden', textContent: `${season.hidden} more episode${season.hidden === 1 ? '' : 's'} after yours — hidden so nothing's spoiled` }) : null);
+  return hubSection('Episodes', chips, list);
+}
+
+/** News and clips (Show everything only): Reader stories naming the show, and a Shorts feed about it. */
+function hubNews(name) {
+  const list = el('ul', { class: 'rlist' });
+  const section = hubSection('News and clips', el('button', { type: 'button', class: 'rmark', on: { click() { closeShowHub(); addStream(`shortsearch:${name}`); } } }, icon('play', 14), el('span', { textContent: `Shorts about ${name}` })), list);
+  loadIndex().then((data) => {
+    const key = ` ${name.toLowerCase().replace(/^the /, '')} `;
+    const items = (data?.items || []).filter((item) => ` ${`${item.title} ${item.summary || ''}`.toLowerCase()} `.includes(key)).sort((a, b) => b.time - a.time).slice(0, 8);
+    const read = readIds();
+    if (!items.length) list.replaceChildren(el('li', { class: 'match-quiet', textContent: 'No Reader stories on it right now.' }));
+    else list.replaceChildren(...items.map((item) => readerRow(item, read.has(item.id))));
+  });
+  return section;
 }
 
 /* Music in this episode (hand-off notes: notes/plans/episode-music.md): the songs Tunefind lists for
@@ -12050,6 +12357,8 @@ function showHero(item, { hold = false, refresh = false } = {}) {
     primaryLabel ? el('button', { type: 'button', class: 'hero-play', on: { click: () => item.play() } }, icon(primaryIcon, 16), el('span', { textContent: primaryLabel })) : null,
     item.link ? el('button', { type: 'button', class: 'hero-more', on: { click: () => openLink(item.link.url) } }, icon('open', 16), el('span', { textContent: item.link.label })) : null,
     item.add ? el('button', { type: 'button', class: 'hero-more', on: { click: () => item.add.run() } }, icon(item.add.label.startsWith('Open') ? 'open' : 'plus', 16), el('span', { textContent: item.add.label })) : null,
+    // A series in Continue watching opens its Show hub (notes/plans/show-hub.md).
+    item.hub ? el('button', { type: 'button', class: 'hero-more', on: { click: () => item.hub() } }, icon('tiles', 16), el('span', { textContent: 'Show hub' })) : null,
   ].filter(Boolean);
   info.replaceChildren(...[
     edition,
@@ -12207,6 +12516,7 @@ async function drawHome() {
       playLabel: 'Resume',
       forget: () => forgetPlace(place.key),
       play: () => (source.kind === 'audio' ? openPodcast(place.input, { title: place.name, from: place.from }) : playFromHome(place.input, place.page)),
+      hub: episodeOf(episodePage(place.input, place.page) || '') && (favorite?.group || '').toLowerCase() === 'series' ? () => openShowHub(place.input, place.page) : null,
     };
     if (source.kind === 'audio') {
       item.art = () => el('span', { class: 'title-card' }, el('span', { class: 'title-card-kind', textContent: place.from || 'Podcast' }), el('span', { class: 'title-card-name', textContent: name }));
@@ -12832,6 +13142,7 @@ function favoriteCard(item, holder, { plain = false } = {}) {
     const normal = () => box.replaceChildren(...[
       el('span', { class: 'fcard-ask', textContent: item.name }),
       action('pencil', `Edit ${item.name}`, '', () => { closeMenu(); editFavorite(item.input, item.name, card); }),
+      (item.group || '').toLowerCase() === 'series' ? action('tiles', `Show hub for ${item.name}`, '', () => { closeMenu(); if ($('source-dialog').open) $('source-dialog').close(); openShowHub(item.input); }) : null,
       onPhoneScreen() ? null : action('saved', pinned ? `Unpin ${item.name} from the Dock` : `Pin ${item.name} to the Dock`, pinned ? 'is-on' : '', () => { closeMenu(); setDockPin(item); }),
       action('trash', `Remove ${item.name}`, 'is-danger', confirm),
       action('close', 'Cancel', 'is-quiet', closeMenu),

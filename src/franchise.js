@@ -93,7 +93,8 @@ export function franchiseCandidatesQuery({ q = '', imdb = '', tmdb = '', kind = 
   if (!item) return '';
   return `SELECT ?franchise ?franchiseLabel WHERE {
   ${item}
-  ?franchise wdt:P31 wd:Q196600; wdt:P527+ ?current.
+  # The franchise lists it as a part, or it names the franchise it belongs to (P8345, e.g. The Walking Dead).
+  { ?franchise wdt:P31 wd:Q196600; wdt:P527+ ?current. } UNION { ?current wdt:P8345 ?franchise. }
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul". }
 } LIMIT 10`;
 }
@@ -103,7 +104,7 @@ export function franchisePartsQuery(franchise) {
   const id = /^Q\d+$/.test(String(franchise || '')) ? franchise : '';
   if (!id) return '';
   return `SELECT ?part ?partLabel ?movie ?tv ?imdb ?release ?start WHERE {
-  wd:${id} wdt:P527+ ?part.
+  { wd:${id} wdt:P527+ ?part. } UNION { ?part wdt:P8345 wd:${id}. }
   { ?part wdt:P4947 ?movie. } UNION { ?part wdt:P4983 ?tv. }
   OPTIONAL { ?part wdt:P577 ?release. }
   OPTIONAL { ?part wdt:P580 ?start. }
