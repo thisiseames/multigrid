@@ -37,7 +37,9 @@ test("characters you've met: up to your episode, most episodes first", () => {
     parseEpisodePage(page(1, 2, '[[Andrew Lincoln]] as [[Rick Grimes (TV Universe)|Rick Grimes]]<br>[[Steven Yeun]] as [[Glenn Rhee (TV Universe)|Glenn Rhee]]')),
     parseEpisodePage(page(2, 1, '[[Lauren Cohan]] as [[Maggie Rhee (TV Universe)|Maggie Greene]]')),
   ];
-  assert.deepEqual(charactersUpTo(pages, { season: 1, episode: 2 }).map((c) => `${c.character}:${c.episodes.length}`), ['Rick Grimes:2', 'Glenn Rhee:1']);
+  assert.deepEqual(charactersUpTo(pages, { season: 2, episode: 1 }).map((c) => `${c.character}:${c.episodes.length}`), ['Rick Grimes:2', 'Glenn Rhee:1']);
+  // The episode you're on doesn't count yet: Glenn first appears in S1 E2.
+  assert.deepEqual(charactersUpTo(pages, { season: 1, episode: 2 }).map((c) => c.character), ['Rick Grimes']);
 });
 
 test('episode codes as people write them', () => {
@@ -133,4 +135,30 @@ test("a character whose name changes is one card, named as in the latest episode
   ];
   assert.deepEqual(charactersUpTo(pages, { season: 3, episode: 1 }).map((p) => p.character), ['Maggie Greene']);
   assert.deepEqual(charactersUpTo(pages, { season: 8, episode: 10 }).map((p) => [p.character, p.episodes.length]), [['Maggie Rhee', 2]]);
+});
+
+test('bios: backstory + the main show seasons up to yours; spin-offs and the overview left out', async () => {
+  const { bioPlan } = await import('../src/show-hub.js');
+  const sections = [
+    [2, 1, 'Overview'], [2, 2, 'Pre-Apocalypse'], [3, 3, 'Northern Georgia'], [2, 4, 'Post-Apocalypse'], [3, 5, 'Survival Instinct'],
+    [3, 10, 'TV Series'], [4, 11, 'Season 1'], [4, 12, 'Season 2'], [4, 18, 'Season 8'], [4, 19, 'Onslaught'], [4, 20, 'Season 9'],
+    [3, 30, 'Fear the Walking Dead'], [4, 31, 'Season 8'], [2, 40, 'Killed Victims'],
+  ].map(([level, index, line]) => ({ level: String(level), index: String(index), line }));
+  const plan = bioPlan(sections, { season: 8 });
+  assert.deepEqual([plan.before, plan.overview, plan.seasons.map((s) => `${s.season}@${s.index}`)], ['2', null, ['1@11', '2@12', '8@18']]);
+  assert.equal(bioPlan(sections, { season: 8, everything: true }).overview, '1');
+});
+
+test('bios: per-episode parts, the season you are on only up to what you watched', async () => {
+  const { buildBio, plainWiki } = await import('../src/show-hub.js');
+  const season = (eps) => `{{SeasonCollapsed\n|content=\n${eps.map(([name, text]) => `;"[[${name} (TV Series)|${name}]]"\n${text} Second sentence here.\n`).join('\n')}}}`;
+  const bio = buildBio({
+    before: "Daryl grew up in [[Georgia]] with his brother {{Cite|x}}. He was a hunter.<ref>x</ref>\n\nMore.",
+    seasons: [{ season: 7, wikitext: season([['The Day Will Come', 'Daryl is held captive.']]) }, { season: 8, wikitext: season([['Mercy', 'Daryl leads an attack.'], ['Honor', 'Daryl fights at Alexandria.'], ['The Lost and the Plunderers', 'Daryl talks with Rick.']]) }],
+    current: { season: 8, episode: 10 },
+    watched: new Set(['Mercy', 'Honor']),
+  });
+  assert.equal(bio.before, 'Daryl grew up in Georgia with his brother. He was a hunter.');
+  assert.deepEqual(bio.seasons.map((s) => [s.season, s.parts.map((p) => `${p.episode}: ${p.text}`)]), [[7, ['The Day Will Come: Daryl is held captive.']], [8, ['Mercy: Daryl leads an attack.', 'Honor: Daryl fights at Alexandria.']]]);
+  assert.deepEqual(plainWiki('[[File:A.png|thumb|[[Rick]] smiles]]\nText [[Rick Grimes (TV Universe)|Rick]] says.'), ['Text Rick says.']);
 });

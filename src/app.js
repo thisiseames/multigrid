@@ -91,7 +91,7 @@ import {
 import { similarFor } from './similar.js';
 import { searchLiveSources } from './live-search.js';
 import { LRCLIB_HEADERS, bestMatch, cleanTitle, currentLine, getUrl, lyricsFor, retryDelay, searchUrl } from './lyrics.js';
-import { afterShowEpisode, afterShowOf, atlanticAfterEpisode, episodeTrivia, parseTmdbSeason, allEpisodes, charactersUpTo, hubPlace, insideQuery, insideQueries, isAfter, parseEpisodePage, pickInside, pickPodcasts, podcastQuery, timeLeft as hubTimeLeft, visibleSeasons } from './show-hub.js';
+import { bioPlan, buildBio, firstSentences, plainWiki, afterShowEpisode, afterShowOf, atlanticAfterEpisode, episodeTrivia, parseTmdbSeason, allEpisodes, charactersUpTo, hubPlace, insideQuery, insideQueries, isAfter, parseEpisodePage, pickInside, pickPodcasts, podcastQuery, timeLeft as hubTimeLeft, visibleSeasons } from './show-hub.js';
 import { episodesFromSummaries, episodesFromWiki, findResults, wikiSearchReaderUrl, wikiSearchUrl, wikiSlugs, wikiTitles } from './find-episode.js';
 import { airText, episodeLink, episodesUrl, imdbByTmdbTvQuery, lookupImdbUrl, markOf, parseEpisodes, parseImdb, showByIdUrl } from './episode-list.js';
 import { episodeOnly, episodeUrl as tunefindEpisodeUrl, filmSlugs, filmUrl as tunefindFilmUrl, isMissing as tunefindMissing, parseEpisodeSongs, parseSeason as parseTunefindSeason, pickSearchVideo, seasonUrl as tunefindSeasonUrl, showSlug, youtubeSearchUrl } from './episode-music.js';
@@ -4600,6 +4600,7 @@ async function openShowHub(input, page = '') {
 }
 
 function closeShowHub() {
+  document.querySelector('#show-hub .hub-bio')?.remove();
   hub.open = false;
   hub.token += 1;
   const box = document.getElementById('show-hub');
@@ -4811,12 +4812,93 @@ function hubCharacters(series, current) {
     list.replaceChildren(...people.slice(0, 48).map((person) => {
       const picture = el('span', { class: 'hub-face' }, icon('person', 30));
       if (person.image) picture.append(el('img', { src: person.image, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.remove(); } } }));
-      const more = el('small', { class: 'hub-person-more', hidden: true, textContent: `Played by ${person.actor} · ${person.episodes.slice(0, 10).map((e) => `S${e.season}E${e.number}`).join(', ')}${person.episodes.length > 10 ? '…' : ''}` });
-      return el('li', {}, el('button', { type: 'button', class: 'hub-person', on: { click() { more.hidden = !more.hidden; } } },
-        picture, el('b', { textContent: person.character }), el('small', { textContent: `${person.episodes.length} episode${person.episodes.length === 1 ? '' : 's'}` }), more));
+      return el('li', {}, el('button', { type: 'button', class: 'hub-person', on: { click: () => hubBioPanel(series, current, person) } },
+        picture, el('b', { textContent: person.character }), el('small', { textContent: `${person.episodes.length} episode${person.episodes.length === 1 ? '' : 's'}` })));
     }));
   });
   return el('div', { class: 'hub-tab-body' }, section);
+}
+
+/* Character bios (notes/plans/hub-bios.md): tap a character → their story up to the episode you're on, from the
+   wiki's season-by-season page sections (the overview, status, victims and spin-offs never, unless Show everything). */
+const HUB_BIO_KEY = 'multigrid.hubbio.v1';
+const hubBioAsks = new Map();
+function hubBioFor(series, current, person) {
+  const key = `${person.page}|${current.season}|${current.episode}|${hub.everything ? 1 : 0}`;
+  try {
+    const kept = JSON.parse(localStorage.getItem(HUB_BIO_KEY) || '{}')[key];
+    if (kept && Date.now() - kept.at < 7 * 86400000) return Promise.resolve(kept.bio);
+  } catch { /* ask */ }
+  if (!hubBioAsks.has(key)) {
+    hubBioAsks.set(key, (async () => {
+      const slug = await hubWikiSlug(series.show.name, series.seasons);
+      if (!slug) return null;
+      const list = await askWikiApi(slug, { action: 'parse', page: person.page, prop: 'sections', redirects: '1' });
+      const plan = bioPlan(list?.parse?.sections || [], { season: current.season, everything: hub.everything });
+      const section = async (index) => {
+        if (!index) return '';
+        const answer = await askWikiApi(slug, { action: 'query', prop: 'revisions', rvprop: 'content', rvslots: 'main', rvsection: index, titles: list?.parse?.title || person.page, redirects: '1' });
+        const wikiPage = Object.values(answer?.query?.pages || {})[0];
+        return wikiPage?.revisions?.[0]?.slots?.main?.['*'] || wikiPage?.revisions?.[0]?.['*'] || '';
+      };
+      const [before, overview, seasons] = await Promise.all([
+        section(plan.before),
+        section(plan.overview),
+        Promise.all(plan.seasons.map(async (entry) => ({ season: entry.season, wikitext: await section(entry.index) }))),
+      ]);
+      const watched = new Set((series.seasons.find((season) => season.season === current.season)?.episodes || []).filter((ep) => ep.number < current.episode).map((ep) => ep.name));
+      const bio = buildBio({ before, seasons, current, watched });
+      bio.overview = overview ? firstSentences(plainWiki(overview)[0] || '', 3, 520) : '';
+      try {
+        const all = JSON.parse(localStorage.getItem(HUB_BIO_KEY) || '{}');
+        // A small store: the newest 40 bios.
+        const kept = Object.entries({ ...all, [key]: { at: Date.now(), bio } }).sort((a, b) => b[1].at - a[1].at).slice(0, 40);
+        localStorage.setItem(HUB_BIO_KEY, JSON.stringify(Object.fromEntries(kept)));
+      } catch { /* kept for this visit */ }
+      return bio;
+    })().catch(() => null));
+  }
+  return hubBioAsks.get(key);
+}
+
+function hubBioPanel(series, current, person) {
+  const box = hubElement();
+  box.querySelector('.hub-bio')?.remove();
+  const close = () => panel.remove();
+  const body = el('div', { class: 'hub-bio-body' }, el('p', { class: 'hub-note', textContent: 'Finding their story so far…' }));
+  const photo = el('span', { class: 'hub-bio-photo' }, icon('person', 44));
+  if (person.image) photo.append(el('img', { src: person.image.replace(/scale-to-width-down\/\d+/, 'scale-to-width-down/400'), alt: '', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.remove(); } } }));
+  const last = person.episodes[person.episodes.length - 1];
+  const panel = el('aside', { class: 'hub-bio', role: 'dialog', aria: { label: `${person.character}'s story so far` } },
+    el('div', { class: 'hub-bio-top' }, iconButton('close', 'Close', close)),
+    el('div', { class: 'hub-bio-head' }, photo,
+      el('div', {},
+        el('h3', { textContent: person.character }),
+        el('small', { textContent: `Played by ${person.actor}` }),
+        el('small', { textContent: `In ${person.episodes.length} episode${person.episodes.length === 1 ? '' : 's'} you've watched${last ? ` · last seen S${last.season} · E${last.number}` : ''}` }))),
+    body);
+  box.append(panel);
+  hubBioFor(series, current, person).then((bio) => {
+    if (!panel.isConnected) return;
+    if (!bio || (!bio.before && !bio.seasons.length && !bio.overview)) {
+      body.replaceChildren(el('p', { class: 'hub-note', textContent: "This show's wiki doesn't tell their story season by season, so there's no spoiler-free bio for them." }));
+      return;
+    }
+    const parts = [];
+    if (bio.overview) parts.push(el('section', {}, el('h4', { textContent: 'Overview (spoilers)' }), el('p', { textContent: bio.overview })));
+
+    const newest = bio.seasons[bio.seasons.length - 1]?.season;
+    // Newest season first (open): it's the one you're in the middle of.
+    for (const season of [...bio.seasons].reverse()) {
+      const lastPart = season.parts[season.parts.length - 1];
+      parts.push(el('details', { class: 'hub-bio-season', open: season.season === newest },
+        el('summary', {}, el('b', { textContent: `Season ${season.season}` }), el('small', { textContent: season.season === current.season ? `up to ${lastPart?.episode || ''}` : `${season.parts.length} episode${season.parts.length === 1 ? '' : 's'}` })),
+        el('ul', {}, ...season.parts.map((part) => el('li', {}, el('b', { textContent: part.episode }), el('span', { textContent: ` ${part.text}` }))))));
+    }
+    if (bio.before) parts.push(el('section', {}, el('h4', { textContent: 'Before it all' }), el('p', { textContent: bio.before })));
+    if (!hub.everything) parts.push(el('p', { class: 'hub-note', textContent: "Only what you've watched: nothing from the episode you're on or after." }));
+    body.replaceChildren(...parts);
+  });
 }
 
 /** Episodes: Find a scene, a season picker, and the list — one ••• per watched episode for its extras. */

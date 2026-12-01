@@ -87,7 +87,8 @@ export function parseEpisodePage(wikitext) {
 export function charactersUpTo(pages, current) {
   const people = new Map();
   for (const page of pages || []) {
-    if (!page?.season || isAfter({ season: page.season, number: page.number }, current)) continue;
+    // Only episodes before the one you're on (you may not have watched it yet).
+    if (!page?.season || isAfter({ season: page.season, number: page.number }, current) || (page.season === current.season && page.number === current.episode)) continue;
     for (const person of page.cast || []) {
       // One card per character: the wiki can link the same person through two pages ("Philip Blake" ×2), and a
       // character's name can change ("Maggie Greene" → "Maggie Rhee") — so one card per actor, named as in the
@@ -240,4 +241,92 @@ export function episodeTrivia(wikitext, { season, number, met = null, max = 5 } 
     if (out.length >= max) break;
   }
   return out;
+}
+
+/* Character bios (notes/plans/hub-bios.md): only the parts of a wiki character page you've watched. */
+
+/** Wiki text → plain text: templates, refs, files, tables and markup out; links become their words. */
+export function plainWiki(text) {
+  let out = String(text || '');
+  out = out.replace(/<ref[^>]*\/>|<ref[\s\S]*?<\/ref>/g, '').replace(/<!--[\s\S]*?-->/g, '');
+  // Templates can nest: peel the innermost ones until none are left.
+  for (let i = 0; i < 6 && /\{\{/.test(out); i += 1) out = out.replace(/\{\{(?:[^{}]|\{(?!\{)|\}(?!\}))*\}\}/g, '');
+  // Pictures ([[File:…|caption with [[links]]]]) can hold links: cut them by counting brackets.
+  for (let at = out.search(/\[\[(?:File|Image):/i); at >= 0; at = out.search(/\[\[(?:File|Image):/i)) {
+    let depth = 0;
+    let end = at;
+    for (; end < out.length; end += 1) {
+      if (out.startsWith('[[', end)) { depth += 1; end += 1; } else if (out.startsWith(']]', end)) { depth -= 1; end += 1; if (!depth) break; }
+    }
+    out = out.slice(0, at) + out.slice(end + 1);
+  }
+  out = out.replace(/\{\|[\s\S]*?\|\}/g, '')
+    .replace(/\[\[(?:[^\]|]*\|)?([^\]]+)\]\]/g, '$1')
+    .replace(/\[https?:\/\/\S+\s+([^\]]+)\]/g, '$1').replace(/\[https?:\/\/[^\]]+\]/g, '')
+    .replace(/'''?/g, '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ');
+  return out.split(/\n{2,}/).map((para) => para.replace(/\s+/g, ' ').replace(/\s+([.,;:!?])/g, '$1').trim()).filter((para) => para && !/^[=;:*#|]/.test(para));
+}
+
+/** The first `n` sentences of a paragraph. */
+export function firstSentences(text, n = 1, max = 260) {
+  const parts = String(text || '').match(/[^.!?]+[.!?]+(?:["')\]]+)?(?=\s|$)/g) || [String(text || '')];
+  let out = parts.slice(0, n).map((part) => part.trim()).join(' ').trim();
+  if (out.length > max) out = `${out.slice(0, max - 1).replace(/\s+\S*$/, '')}…`;
+  return out;
+}
+
+/**
+ * Which sections of a character page to read, from the wiki's section list ([{ level, index, line }]): the backstory
+ * ("Pre-Apocalypse" / "Early life" / "Background"), and the main show's "Season N" sections up to the one you're on
+ * (under a "TV Series" heading when there is one — spin-offs have their own "Season 1"). The overview only with
+ * Show everything.
+ */
+export function bioPlan(sections, { season, everything = false } = {}) {
+  const list = (sections || []).map((s) => ({ level: Number(s.level), index: String(s.index), line: String(s.line || '').replace(/<[^>]+>/g, '').trim() }));
+  const before = list.find((s) => s.level === 2 && /^(pre-apocalypse|early life|background|history|biography)$/i.test(s.line));
+  const overview = everything ? list.find((s) => s.level === 2 && /^overview$/i.test(s.line)) : null;
+  const tv = list.findIndex((s) => /^tv series$/i.test(s.line));
+  const from = tv >= 0 ? tv + 1 : list.findIndex((s) => /^season \d+$/i.test(s.line));
+  const seasons = [];
+  if (from >= 0) {
+    const level = tv >= 0 ? list[tv].level : list[from].level - 1;
+    for (const s of list.slice(from)) {
+      if (s.level <= level) break; // the next show / section
+      const n = Number(s.line.match(/^season (\d+)$/i)?.[1]);
+      if (n && n <= season) seasons.push({ season: n, index: s.index });
+    }
+  }
+  return { before: before?.index || null, overview: overview?.index || null, seasons };
+}
+
+/** A season section → its per-episode parts: [{ episode, text }] (";"[[Episode]]"" lines start each part). */
+export function seasonParts(wikitext) {
+  const parts = [];
+  let current = null;
+  for (const line of String(wikitext || '').split('\n')) {
+    const head = line.match(/^;\s*"?\[\[([^\]|]+)(?:\|([^\]]+))?\]\]"?\s*$/);
+    if (head) { current = { episode: (head[2] || head[1]).replace(/\s*\([^)]*\)\s*$/, '').trim(), lines: [] }; parts.push(current); continue; }
+    if (current) current.lines.push(line);
+  }
+  return parts.map((part) => ({ episode: part.episode, text: plainWiki(part.lines.join('\n'))[0] || '' })).filter((part) => part.text);
+}
+
+/**
+ * The bio: the backstory's first paragraph, and per season the first sentence of each episode they're in — for the
+ * season you're on, only episodes you've watched (`watched` = names of its episodes before yours).
+ */
+export function buildBio({ before = '', seasons = [], current, watched = null } = {}) {
+  const squashName = (name) => squash(name);
+  const seen = watched ? new Set([...watched].map(squashName)) : null;
+  return {
+    before: firstSentences(plainWiki(before)[0] || '', 3, 520),
+    seasons: seasons
+      .map(({ season, wikitext }) => ({
+        season,
+        parts: seasonParts(wikitext)
+          .filter((part) => season < current.season || (seen && seen.has(squashName(part.episode))))
+          .map((part) => ({ episode: part.episode, text: firstSentences(part.text, 1) })),
+      }))
+      .filter((entry) => entry.parts.length),
+  };
 }

@@ -1,4 +1,4 @@
-# Show hub: character bios — plan (waiting for the owner's go)
+# Show hub: character bios — DONE (Dec 1; live)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Owner's devices: MacBook (Chrome) + iPhone (Chrome).
@@ -39,8 +39,17 @@ so far, never past what you've watched.
   sections shows the plain panel.
 
 ## Steps (tick + commit + push each)
-- [ ] 1. src/show-hub.js: section picking + wiki text to paragraphs + tests.
-- [ ] 2. The character panel (laptop + phone), wiki asks, cache.
-- [ ] 3. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
+- [x] 1. src/show-hub.js: section picking + wiki text to paragraphs + tests.
+- [x] 2. The character panel (laptop + phone), wiki asks, cache.
+- [x] 3. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
+- show-hub.js plainWiki (templates/refs/files with nested links/tables out), firstSentences, bioPlan (backstory +
+  main-show "Season N" sections under "TV Series" up to your season; overview only with Show everything),
+  seasonParts (per-episode parts), buildBio (your season only up to the episodes before yours). Tests in
+  show-hub.test.mjs. app.js hubBioFor (section list + rvsection asks, cache multigrid.hubbio.v1), hubBioPanel (right
+  panel on the laptop, full sheet on the phone; newest season first and open; "Before it all" last).
+- Change from the plan: the season you're on is included up to the last episode you watched (the wiki writes it
+  episode by episode), instead of being left out. charactersUpTo no longer counts the episode you're on.
+- Checked at S8 E10 (1280 + 390, local + live): Daryl S1–S7 + S8 up to Honor; Negan S6–S8 up to Honor; Morgan; no
+  Season 9+, Fear, Whisperers/Commonwealth. Test: scratchpad biotest.mjs.
