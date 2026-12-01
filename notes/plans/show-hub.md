@@ -39,8 +39,8 @@ no key; the Reader; existing X-Ray pieces)
    that episode), the **rewatch podcast's episode** on it (The Ones Who Watch, plays in the podcast dock), **Music
    in this episode**, and **Find a scene**.
 6. **Characters you've met:** photos and names of the characters who've appeared up to your episode (from the
-   wiki's episode cast lists), most appearances first; tap → the wiki's short bio *as of* the seasons you've seen is
-   not reliable, so tap shows their actor and the episodes they're in that you've watched. No status (alive/dead).
+   wiki's episode cast lists), most appearances first. Tap one → their actor and the episodes you've watched them
+   in. No bios and no alive/dead (a wiki bio covers the whole show, so it would spoil).
 7. **The universe:** every TWD show and film in **story order** (with the release-order switch from This saga),
    where they branch off ("Fear the Walking Dead starts during TWD S1"), your progress on each, Play.
 8. **Episodes:** every season you've reached, with your watched ticks (later seasons show as "Season 5 · 16
