@@ -24,6 +24,7 @@ import { TABS as MATCH_TABS, crest, formationRows, isMine, loadDetails, loadTab,
 import { dangerMan, formOf, lastMeeting, lastResult } from './programme.js';
 import { isClosed, newCount, newThread, readThreads, threadFor, threadItems, writeThreads } from './follow-story.js';
 import { KEY_PREFIX, ago, hasKey, keyFromText, loadIndex, markAllRead, markRead, readIds, saveKey, sourceColor } from './reader.js';
+import { stopReaderSpeech } from './reader-listen.js';
 import { sourceTier, transferNews, windowState } from './transfers.js';
 import { availability, contractSummary, contractText, findSquadPlayer, teamNews, valueInPounds } from './team.js';
 import { chooseFiles, filesFromDrop, registerChosen, registerFiles } from './local-files.js';
@@ -14684,6 +14685,7 @@ function openItem(item) {
 
 /** Draws one story in the Desk's Reader panel, with a way back to the list. */
 async function openDeskReaderStory(item) {
+  stopReaderSpeech();
   const menu = $('reader-menu');
   const body = menu.querySelector('.matches-body');
   if (!body) return;
@@ -14706,6 +14708,7 @@ async function openDeskReaderStory(item) {
 }
 
 function closeDeskReaderStory() {
+  stopReaderSpeech();
   readerStoryAsked += 1;
   readerStoryOpen = false;
   const menu = $('reader-menu');
@@ -14915,6 +14918,7 @@ async function fillReader() {
 }
 
 function buildReader() {
+  stopReaderSpeech();
   const menu = $('reader-menu');
   readerStoryAsked += 1;
   readerStoryOpen = false;
@@ -14930,6 +14934,7 @@ function buildReader() {
     aria: { selected: String(name === readerTab) },
     on: {
       click(event) {
+        stopReaderSpeech();
         readerTab = name;
         readerThread = '';
         try { localStorage.setItem(READER_TAB_KEY, name); } catch {}

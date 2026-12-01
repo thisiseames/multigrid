@@ -26,6 +26,7 @@ import { parseXProfile, parseXProfileHtml, parseXVideoPage, xPostedAt } from './
 import { el, icon, iconButton, toast } from './ui.js';
 import { ago, hasKey, itemById, loadIndex, openStory, safeFragment, sourceColor } from './reader.js';
 import { readThreads, threadFor } from './follow-story.js';
+import { readerListen, stopReaderSpeech } from './reader-listen.js';
 import { runBoxScore } from './boxscore.js';
 import { DONE_AT, forgetPlace, isPlayed, notePlace, placeOf, rememberMedia, resumePoint, showResumed } from './resume.js';
 
@@ -3310,7 +3311,10 @@ export async function readerStoryPage(readerId, fallbackTitle = 'Story') {
       ? "This device isn't unlocked yet. Open your Reader unlock link on it once to read whole stories here."
       : item?.hasText === false || item?.textTried ? "This site doesn't let its stories be read outside its own page." : 'This story is still being collected. Try again in a few minutes.' }));
   }
-  return { page: el('div', { class: 'reader-page' }, ...parts), link };
+  const page = el('div', { class: 'reader-page' }, ...parts);
+  const listen = readerListen(page, { summary: !story?.html });
+  if (listen) page.prepend(listen);
+  return { page, link };
 }
 
 /* A Reader story, laid out to read. With the MULTIGRID Sound extension on a computer, the
@@ -3333,6 +3337,7 @@ function readerPlayer(source) {
     canVolume: false,
     silent: true,
     async start() {
+      stopReaderSpeech();
       box.replaceChildren(el('p', { class: 'reader-note', textContent: 'Loading…' }));
       const { page, link } = await readerStoryPage(source.readerId, source.label);
       if (destroyed) return;
@@ -3343,6 +3348,7 @@ function readerPlayer(source) {
     setVolume() {},
     destroy() {
       destroyed = true;
+      stopReaderSpeech();
       self.el.removeAttribute?.('src');
     },
   };
