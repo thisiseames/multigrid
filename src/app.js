@@ -6303,6 +6303,7 @@ async function startStation(chart) {
    as Song radio), played through the radio engine. Made once a day (6 am), kept on this device. */
 const MIXES_KEY = 'multigrid.dailymixes.v1';
 let dmBuilding = null;
+let dmFailedAt = 0;
 function dailyMixesKept() {
   try {
     const kept = JSON.parse(localStorage.getItem(MIXES_KEY) || 'null');
@@ -6315,11 +6316,17 @@ const dailyMixes = () => dailyMixesKept()?.mixes || null;
 function checkDailyMixes() {
   const kept = dailyMixesKept();
   const retry = kept?.short && Date.now() - (kept.at || 0) > 10 * 60000;
-  if ((kept && !retry) || dmBuilding || !musicLibrary().length) return dmBuilding;
-  dmBuilding = buildDailyMixes().catch(() => null).finally(() => {
+  // A build that made nothing (the reader was down) waits 10 minutes before trying again, so it can't loop.
+  if ((kept && !retry) || dmBuilding || !musicLibrary().length || Date.now() - dmFailedAt < 10 * 60000) return dmBuilding;
+  const before = JSON.stringify(kept?.mixes || null);
+  dmBuilding = buildDailyMixes().catch(() => null).then((mixes) => {
     dmBuilding = null;
+    if (!mixes) { dmFailedAt = Date.now(); return null; }
+    if (JSON.stringify(dailyMixes()) === before) return mixes;
+    // Redraw only when the mixes changed.
     if (!$('music-menu').hidden && musicMenuView.mode === 'root' && musicRootTab === 'foryou') buildMusicMenu();
     if (homeOpen || document.body.classList.contains('is-wall')) drawHome();
+    return mixes;
   });
   return dmBuilding;
 }
