@@ -1,0 +1,155 @@
+// Show hub: one page for the series you're watching — where you are, the episode before and after, characters
+// you've met, the universe — never past the episode you're on. Here without the page so it can be tested.
+// Plan and hand-off notes: notes/plans/show-hub.md.
+
+const squash = (text) => String(text || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '');
+const pad = (n) => String(n).padStart(2, '0');
+
+/** Every episode in order (from parseEpisodes' seasons). */
+export const allEpisodes = (seasons) => (seasons || []).flatMap((season) => season.episodes || []);
+
+/**
+ * Where you are in the show. `current` = { season, episode } (the episode on the tile / your saved place).
+ * done = episodes before it; minutesLeft = this one and everything after (TVmaze runtimes, 45 when unknown).
+ */
+export function hubPlace(seasons, current) {
+  const all = allEpisodes(seasons);
+  let index = all.findIndex((ep) => ep.season === current?.season && ep.number === current?.episode);
+  if (index < 0) index = 0;
+  const left = all.slice(index);
+  return {
+    all,
+    index,
+    current: all[index] || null,
+    previous: all[index - 1] || null,
+    next: all[index + 1] || null,
+    done: index,
+    total: all.length,
+    percent: all.length ? Math.round((index / all.length) * 100) : 0,
+    minutesLeft: left.reduce((sum, ep) => sum + (Number(ep.runtime) || 45), 0),
+  };
+}
+
+/** Whether an episode is past the spoiler line (after the one you're on). */
+export const isAfter = (ep, current) => ep.season > current.season || (ep.season === current.season && ep.number > current.episode);
+
+/**
+ * The seasons as the hub shows them: up to your episode in full; past it only counts ("Season 5 · 16 episodes"),
+ * unless `everything`.
+ */
+export function visibleSeasons(seasons, current, everything = false) {
+  return (seasons || []).map((season) => {
+    const shown = everything ? season.episodes : season.episodes.filter((ep) => !isAfter(ep, current));
+    return { season: season.season, episodes: shown, hidden: season.episodes.length - shown.length, total: season.episodes.length };
+  });
+}
+
+/** "about 99 hours left" / "about 40 minutes left". */
+export function timeLeft(minutes) {
+  if (minutes < 90) return `about ${Math.max(1, Math.round(minutes))} minutes left`;
+  return `about ${Math.round(minutes / 60)} hours left`;
+}
+
+/**
+ * An episode's wiki page (Fandom wikitext) → { season, number, cast: [{ actor, character, page }] }. Reads the
+ * infobox's season/number and the main cast (infobox `cast =`, and the Starring / Also Starring / Guest Starring
+ * lists); co-stars and uncredited parts are left out.
+ */
+export function parseEpisodePage(wikitext) {
+  const text = String(wikitext || '');
+  const season = Number(text.match(/\|\s*season\s*=\s*(\d+)/i)?.[1]) || 0;
+  const number = Number(text.match(/\|\s*number\s*=\s*(\d+)/i)?.[1]) || 0;
+  const cast = [];
+  const seen = new Set();
+  const read = (chunk) => {
+    for (const match of String(chunk).matchAll(/\[\[([^\]|]+)(?:\|[^\]]*)?\]\]\s+as\s+\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g)) {
+      const actor = match[1].trim();
+      const page = match[2].trim();
+      const character = (match[3] || page.replace(/\s*\([^)]*\)\s*$/, '')).trim();
+      if (!character || seen.has(page)) continue;
+      seen.add(page);
+      cast.push({ actor, character, page });
+    }
+  };
+  const infobox = text.match(/\|\s*cast\s*=([\s\S]*?)(?:\n\s*\||\n\}\})/i)?.[1];
+  if (infobox) read(infobox);
+  for (const heading of ['Starring', 'Also Starring', 'Guest Starring', 'Special Guest Starring']) {
+    const section = text.match(new RegExp(`===\\s*${heading}\\s*===([\\s\\S]*?)(?:\\n==|$)`, 'i'))?.[1];
+    if (section) read(section);
+  }
+  return { season, number, cast };
+}
+
+/**
+ * Characters you've met: everyone in the cast of the episodes up to yours (pages from parseEpisodePage), most
+ * episodes first, with the episodes you've seen them in.
+ */
+export function charactersUpTo(pages, current) {
+  const people = new Map();
+  for (const page of pages || []) {
+    if (!page?.season || isAfter({ season: page.season, number: page.number }, current)) continue;
+    for (const person of page.cast || []) {
+      const known = people.get(person.page) || { ...person, episodes: [] };
+      known.episodes.push({ season: page.season, number: page.number });
+      people.set(person.page, known);
+    }
+  }
+  return [...people.values()]
+    .map((person) => ({ ...person, episodes: person.episodes.sort((a, b) => a.season - b.season || a.number - b.number) }))
+    .sort((a, b) => b.episodes.length - a.episodes.length || a.character.localeCompare(b.character));
+}
+
+/** The episode's codes as people write them: S4E7, S04E07, 4x07, 4.07, Season 4 Episode 7, "S:4 … E:7", 407. */
+export function episodeCodes(season, number) {
+  return [
+    new RegExp(`\\bS0?${season}\\s*,?\\s*E(?:p(?:isode)?)?\\.?\\s*0?${number}\\b`, 'i'),
+    new RegExp(`\\b${season}x0?${number}\\b`, 'i'),
+    new RegExp(`\\b${season}\\.${pad(number)}\\b`),
+    new RegExp(`\\bSeason\\s+${season}\\s*,?\\s*(?:-\\s*)?Episode\\s+${number}\\b`, 'i'),
+    new RegExp(`\\bS:?\\s*${season}\\b[^\\d]{1,40}\\bE:?\\s*${number}\\b`, 'i'),
+    new RegExp(`\\b${season}${pad(number)}\\b`),
+  ];
+}
+const mentions = (title, season, number, name) => episodeCodes(season, number).some((code) => code.test(title))
+  || (name && squash(name).length > 5 && squash(title).includes(squash(name)));
+
+/** The search for an episode's behind-the-scenes video: "Inside The Walking Dead season 4 episode 7". */
+export const insideQuery = (show, season, number) => `inside ${show} season ${season} episode ${number}`;
+
+/**
+ * The episode's behind-the-scenes video from a YouTube search ([{ id, title, channel }]): "Inside Episode 407 …",
+ * "Making of Episode 407", "Inside of Ep 907 BTS" — from the show's own channel (or the network's).
+ */
+export function pickInside(results, show, season, number) {
+  const official = (video) => squash(video.channel).includes(squash(show).replace(/^the/, '')) || /^(amc|hbo|netflix|fx|showtime|starz|max)/.test(squash(video.channel));
+  const code = new RegExp(`\\b(?:inside|making|behind)\\b[^|]{0,40}\\bep(?:isode)?\\.?\\s*${season}${pad(number)}\\b`, 'i');
+  const words = /\b(inside|making of|behind the scenes|bts)\b/i;
+  const fit = (results || []).filter((video) => video?.id && official(video) && (code.test(video.title) || (words.test(video.title) && mentions(video.title, season, number, ''))));
+  return (fit.find((video) => /^inside/i.test(video.title)) || fit[0] || null);
+}
+
+/** Apple Podcasts episode search for an episode: "The Walking Dead S4E7 Dead Weight". */
+export const podcastQuery = (show, season, number, name) => `${show} S${season}E${number} ${name || ''}`.trim();
+
+/**
+ * Podcasts on this episode (normalizeEpisode results): the title names this episode (code or its name) and not a
+ * spin-off's ("FTWD:S4E7"). Ones from when it aired (within 60 days) first — they can't spoil later seasons — then
+ * rewatches, marked. Up to `max`, one per show.
+ */
+export function pickPodcasts(episodes, { show, season, number, name, airdate, max = 3 }) {
+  const aired = Date.parse(airdate || '') || 0;
+  const spinOff = /\b(FTWD|Fear|World Beyond|Dead City|Daryl Dixon|Tales|Ones Who Live)\b[^|]{0,6}S0?\d/i;
+  const showWords = squash(show).replace(/^the/, '').slice(0, 10);
+  const fits = (episodes || []).filter((ep) => ep?.title && ep.audio && mentions(ep.title, season, number, name)
+    && !spinOff.test(ep.title) && (squash(`${ep.source} ${ep.title}`).includes(showWords) || squash(ep.source).includes('twd')));
+  const out = [];
+  const shows = new Set();
+  const atAir = (ep) => aired && ep.time && ep.time >= aired && ep.time - aired < 60 * 86400000;
+  for (const ep of [...fits.filter(atAir), ...fits.filter((ep) => !atAir(ep))]) {
+    if (shows.has(ep.source)) continue;
+    shows.add(ep.source);
+    out.push({ ...ep, rewatch: !atAir(ep) });
+    if (out.length >= max) break;
+  }
+  return out;
+}
