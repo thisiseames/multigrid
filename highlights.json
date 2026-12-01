@@ -1,5 +1,5 @@
 {
- "updated": 1796092509592,
+ "updated": 1796094072487,
  "games": {
   "401873083": {
    "league": "NFL",
@@ -1258,12 +1258,41 @@
    "title": "Hornets 115–103 Wizards",
    "start": 1796083200000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "80ZKyBS4hfM",
+     "title": "WIZARDS at HORNETS | FULL GAME HIGHLIGHTS | November 30, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "EsOKaV17pY4",
+     "title": "Highlights: Washington Wizards at Charlotte Hornets",
+     "rank": 1.5
+    }
+   ]
   },
   "401910062": {
    "league": "NBA",
    "title": "Pistons 112–99 Nuggets",
    "start": 1796083200000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "NjPJPb1U5j4",
+     "title": "NUGGETS at PISTONS | FULL GAME HIGHLIGHTS | November 30, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "JgVha97AsEs",
+     "title": "Nikola Jokić 28 PTS And 18 REB | Game Highlights DEN vs. DET",
+     "rank": 0.5
+    }
+   ]
+  },
+  "401910063": {
+   "league": "NBA",
+   "title": "Nets 101–109 Thunder",
+   "start": 1796085000000,
    "sources": "feeds",
    "videos": []
   }
