@@ -1,5 +1,5 @@
 {
- "updated": 1796095646804,
+ "updated": 1796097229748,
  "games": {
   "401873083": {
    "league": "NFL",
@@ -1304,6 +1304,11 @@
      "id": "I2z9s3ptGtg",
      "title": "THUNDER at NETS | FULL GAME HIGHLIGHTS | November 30, 2026",
      "rank": 3.5
+    },
+    {
+     "id": "5wBqtneR2J0",
+     "title": "OKC Thunder at Brooklyn Nets | Game Highlights | November 30, 2026",
+     "rank": 2
     }
    ]
   },
@@ -1317,6 +1322,29 @@
      "id": "eTZyU0ErSjI",
      "title": "LAKERS at ROCKETS | FULL GAME HIGHLIGHTS | November 30, 2026",
      "rank": 3.5
+    },
+    {
+     "id": "NzGXJ7uU4iM",
+     "title": "Reed Sheppard (13 points) Highlights vs. Los Angeles Lakers",
+     "rank": 1
+    },
+    {
+     "id": "BCvbLME-ny0",
+     "title": "Amen Thompson (22 points) Highlights vs. Los Angeles Lakers",
+     "rank": 1
+    }
+   ]
+  },
+  "401910065": {
+   "league": "NBA",
+   "title": "Mavericks 101–125 Celtics",
+   "start": 1796086800000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "esiHKlt13Fg",
+     "title": "CELTICS at MAVERICKS | FULL GAME HIGHLIGHTS | November 30, 2026",
+     "rank": 3.5
     }
    ]
   },
@@ -1325,7 +1353,23 @@
    "title": "Bucks 132–125 Spurs",
    "start": 1796086800000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "9ENvOG2qOng",
+     "title": "SPURS at BUCKS | FULL GAME HIGHLIGHTS | November 30, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "c_BI9168HLs",
+     "title": "Highlights: Bucks 132 - Spurs 125 | 11.30.26",
+     "rank": 2
+    },
+    {
+     "id": "yj_FLftQb8E",
+     "title": "HIGHLIGHTS: San Antonio Spurs vs Milwaukee Bucks",
+     "rank": 1.5
+    }
+   ]
   }
  },
  "clubs": {
