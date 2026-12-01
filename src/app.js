@@ -6611,13 +6611,44 @@ function franchisePoster(entry) {
     if (entry.kind === 'film') {
       return parseMoviePoster(await franchiseReader(`https://www.themoviedb.org/movie/${entry.tmdb}`));
     }
-    if (!entry.imdb) return '';
-    const show = await tvmaze(lookupImdbUrl(entry.imdb));
+    // A show with no IMDb number (web series like The Oath): TVmaze by its exact title.
+    const show = entry.imdb ? await tvmaze(lookupImdbUrl(entry.imdb)) : (await franchiseTvmaze(entry))?.show;
     return show?.image?.original || show?.image?.medium || '';
   }).then((url) => {
     if (url) entry.poster = url;
     return url;
   });
+}
+
+/** TVmaze's entry for a franchise show with no IMDb number, matched by its exact title (null if none). */
+const franchiseTvmazeAsks = new Map();
+function franchiseTvmaze(entry) {
+  const key = normTitle(entry.title);
+  if (!franchiseTvmazeAsks.has(key)) {
+    franchiseTvmazeAsks.set(key, tvmaze(`https://api.tvmaze.com/singlesearch/shows?q=${encodeURIComponent(entry.title)}`)
+      .then((show) => (show?.name && normTitle(show.name) === key ? { show, rating: Number(show.rating?.average) || 0 } : null))
+      .catch(() => null));
+  }
+  return franchiseTvmazeAsks.get(key);
+}
+
+/** A show's TMDB number checked against TMDB (Wikidata's can be wrong): kept, or found by title, or '' if TMDB has no such show. */
+const franchiseTmdbChecks = new Map();
+function franchiseTmdbChecked(entry) {
+  if (entry.kind === 'film') return Promise.resolve(entry.tmdb);
+  if (!franchiseTmdbChecks.has(entry.key)) {
+    franchiseTmdbChecks.set(entry.key, filmsCached(`franchisetmdb:${entry.key}`, async () => {
+      const page = await franchiseReader(`https://www.themoviedb.org/tv/${entry.tmdb}`, true);
+      if (page && !/Page Not Found/i.test(page.slice(0, 4000))) return entry.tmdb;
+      const search = await franchiseReader(`https://www.themoviedb.org/search/tv?query=${encodeURIComponent(entry.title)}`, true);
+      const want = normTitle(entry.title);
+      for (const match of search.matchAll(/href="\/tv\/(\d+)[^"]*"[^>]*>\s*(?:<[^>]+>\s*)*([^<]{2,120})</g)) {
+        if (normTitle(match[2]) === want) return match[1];
+      }
+      return '';
+    }).catch(() => entry.tmdb));
+  }
+  return franchiseTmdbChecks.get(entry.key);
 }
 
 function franchiseAction(entry, refresh = null) {
@@ -6637,9 +6668,12 @@ function franchiseAction(entry, refresh = null) {
   return {
     label: entry.kind === 'film' ? 'Add to Movies' : 'Add to Series',
     disabled: false,
-    run: () => {
+    run: async () => {
+      // Wikidata's TMDB number can be wrong (The Oath's is): checked first, so the saved link plays.
+      const id = await franchiseTmdbChecked(entry);
+      if (!id) { toast(`${entry.title} isn't on TMDB, so it can't be added to play here.`); return; }
       const added = addTitleFavorite({
-        id: entry.tmdb, kind: entry.kind, title: entry.title, poster: entry.poster || '',
+        id, kind: entry.kind, title: entry.title, poster: entry.poster || '',
       }, { source: 'atlantic' });
       if (added) refresh?.();
     },
@@ -6660,8 +6694,15 @@ function franchiseCard(entry, currentKey, observer, refresh = null) {
     observer?.observe(art, entry);
   }
   const score = el('span', { class: 'xr-franchise-score' });
-  imdbScore(entry.title, { year: entry.year, kind: entry.kind }).then((found) => {
-    if (found?.rating && score.isConnected) score.replaceChildren(scoreChip({ imdb: found.rating }));
+  imdbScore(entry.title, { year: entry.year, kind: entry.kind }).then(async (byYear) => {
+    // Wikidata's year can be off (The Walking Dead's is the comic's 2003): with the IMDb number known, match on that.
+    const any = !byYear && entry.imdb ? await imdbScore(entry.title, { kind: entry.kind }).catch(() => null) : null;
+    const found = byYear || (any?.id === entry.imdb ? any : null);
+    if (found?.rating) { if (score.isConnected) score.replaceChildren(scoreChip({ imdb: found.rating })); return; }
+    // No IMDb rating (IMDb files The Oath and Red Machete under one "Webisodes" title): TVmaze's, labelled TVmaze.
+    if (entry.kind !== 'show' || entry.imdb) return;
+    const tv = await franchiseTvmaze(entry);
+    if (tv?.rating && score.isConnected) score.replaceChildren(el('span', { class: 'score score-tvmaze', title: `TVmaze ${tv.rating.toFixed(1)}/10` }, el('b', { textContent: 'TVmaze' }), el('span', { textContent: tv.rating.toFixed(1) })));
   }).catch(() => {});
   const state = franchiseState(entry, {
     currentKey,

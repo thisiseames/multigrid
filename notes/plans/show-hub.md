@@ -84,3 +84,8 @@ no key; the Reader; existing X-Ray pieces)
 - Test: scratchpad hubtest.mjs (TWD at S4 E7 and Succession at S3 E8, 1280 + 390; Wikidata routed through Node — the
   test browser can't reach it). On the test machine requests to *.fandom.com hang before the reader fallback, so
   podcasts/characters can take ~30–60 s there; on the owner's network the direct asks answer.
+- Follow-up (owner, Dec 1: The Oath / Red Machete had no posters or IMDb ratings): app.js franchiseTvmaze (exact-title
+  TVmaze match) → poster for shows without an IMDb number, and a TVmaze-labelled rating only when IMDb has none;
+  imdbScore retried without the year when the entry's IMDb number matches (Wikidata's TWD year is 2003);
+  franchiseTmdbChecked before Add to Series (The Oath isn't on TMDB → a message instead of a dead link). Same list in
+  X-Ray's This saga.
