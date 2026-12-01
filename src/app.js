@@ -80,7 +80,7 @@ import {
   forgetRecentGrid, listRecentGrids, noteRecentGrid, openRecentGrid,
 } from './storage.js';
 import { linkLabel, nextName, tidyIssues } from './tidy.js';
-import { BANNER_PARTS, PICK_ROW_IDS, bannerShows, daypartFor, daypartOrder, homeLayout, homeRowOrder, loadHomeLayout, moveRow as moveHomeRow, saveHomeLayout, setBanner, setRow } from './homelayout.js';
+import { BANNER_PARTS, PICK_ROW_IDS, bannerShows, daypartFor, daypartOrder, homeLayout, homeRowOrder, hasOwnOrder, loadHomeLayout, moveRow as moveHomeRow, saveHomeLayout, savedHomeLayout, takeSyncedHomeLayout, setBanner, setRow } from './homelayout.js';
 import { atlanticTarget, topCharts, topLine } from './top10.js';
 import { basisText, catalogFresh, rankForYou, tasteOf, titleKey } from './for-you.js';
 import { ROUNDS as PICK_ROUNDS, emptyTaste, genreWeights, mergeTaste, nextPair, picksFor, poolOf, randomOf } from './pick-one.js';
@@ -13246,7 +13246,8 @@ async function drawHome() {
   let previewRows = preview?.rows;
   if (preview?.id === 'morning' && weekend) previewRows = ['teams', 'fresh', 'continue', 'onnow', 'ten', 'netflix', 'trending', 'recent'];
   if (preview?.id === 'prime' && fresh.length) previewRows = ['teams', 'onnow', 'fresh', 'ten', 'netflix', 'trending', 'continue', 'recent'];
-  const orderedRows = preview ? daypartOrder({ ...preview, rows: previewRows }, visibleRows) : visibleRows;
+  // An edition keeps your own order once you've set one (owner: "changing rows order on mobile … reverted").
+  const orderedRows = preview && !hasOwnOrder() ? daypartOrder({ ...preview, rows: previewRows }, visibleRows) : visibleRows;
   const rowElements = new Map(orderedRows.map((row) => [
     row.id,
     row.id === 'ten' ? withPickOne(homeRow(row.title, tenTop, tenNote))
@@ -18629,7 +18630,7 @@ $('today-button').addEventListener('click', () => {
 
 // Paired devices keep favorites and saved layouts the same. See sync.js.
 const syncStore = {
-  read: () => ({ ...syncedLists(), places: allPlaces(), taste: pickTaste(), tiktokDock: tiktokDockForSync(), dock: dockShared(loadDock()), artistTaste: artistTaste(), tiktokSeen: tiktokSeenMap(), shortsSeen: shortsSeenMap(), followStories: readThreads() }),
+  read: () => ({ ...syncedLists(), places: allPlaces(), taste: pickTaste(), tiktokDock: tiktokDockForSync(), dock: dockShared(loadDock()), artistTaste: artistTaste(), tiktokSeen: tiktokSeenMap(), shortsSeen: shortsSeenMap(), followStories: readThreads(), homeLayout: savedHomeLayout() }),
   write: (lists) => {
     replaceSynced(lists); replacePlaces(lists.places);
     if (lists.taste) replacePickTaste(lists.taste);
@@ -18638,6 +18639,7 @@ const syncStore = {
     if (lists.shortsSeen) writeShortsSeen(mergeShortsSeen(shortsSeenMap(), lists.shortsSeen));
     if (Array.isArray(lists.followStories) && JSON.stringify(lists.followStories) !== JSON.stringify(readThreads())) writeThreads(lists.followStories);
     if (Array.isArray(lists.tiktokDock)) writeTikTokDock(lists.tiktokDock);
+    if (lists.homeLayout && takeSyncedHomeLayout(lists.homeLayout) && (homeOpen || document.body.classList.contains('is-wall'))) drawHome();
     if (lists.dock) { saveDock(withSharedDock(loadDock(), lists.dock), { quiet: true }); drawDock(); }
   },
   onChange: (watch) => {
@@ -18650,6 +18652,7 @@ const syncStore = {
     window.addEventListener('multigrid:tiktokseen', () => watch('list'));
     window.addEventListener('multigrid:shortsseen', () => watch('list'));
     window.addEventListener('multigrid:followstories', () => watch('list'));
+    window.addEventListener('multigrid:homelayout', () => watch('list'));
     onPlacesChange((now) => watch(now ? 'pause' : 'place'));
   },
 };

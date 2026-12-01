@@ -121,3 +121,25 @@ test('Charts is a row like the others: last by default, movable and hideable (ow
   assert.deepEqual(moved.rows.slice(-2).map((row) => row.id), ['charts', 'youtube']);
   assert.deepEqual(layoutData(setRow(standard, 'charts', false)).hidden, ['charts']);
 });
+
+test('Home order syncs: the later change wins, an edition keeps your own order', async () => {
+  const store = new Map();
+  globalThis.localStorage = { getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)), removeItem: (k) => store.delete(k) };
+  const { saveHomeLayout, savedHomeLayout, takeSyncedHomeLayout, hasOwnOrder } = await import('../src/homelayout.js');
+  const { itemsOf, listsOf } = await import('../src/sync.js');
+  assert.equal(savedHomeLayout(), null);
+  assert.equal(hasOwnOrder(), false);
+  assert.equal('home' in itemsOf({ favorites: [], layouts: [], homeLayout: savedHomeLayout() }), false);
+  const laptop = moveRow(homeLayout(null), 'trailers', -1);
+  saveHomeLayout(laptop, 2000);
+  assert.ok(hasOwnOrder());
+  const sent = itemsOf({ favorites: [], layouts: [], homeLayout: savedHomeLayout() }).home;
+  assert.equal(sent.savedAt, 2000);
+  const got = listsOf({ home: { t: 1, v: sent } }, { favorites: [], layouts: [] }).homeLayout;
+  assert.deepEqual(got.order, layoutData(laptop).order);
+  // An older change from another device doesn't undo a newer one here; a newer one replaces it.
+  assert.equal(takeSyncedHomeLayout({ ...layoutData(homeLayout(null)), savedAt: 1000 }), false);
+  assert.equal(takeSyncedHomeLayout({ ...layoutData(homeLayout(null)), savedAt: 3000 }), true);
+  assert.equal(hasOwnOrder(), false);
+  delete globalThis.localStorage;
+});

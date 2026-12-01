@@ -205,9 +205,35 @@ export function loadHomeLayout() {
   try { return homeLayout(JSON.parse(localStorage.getItem(KEY) || 'null')); } catch { return homeLayout(null); }
 }
 
-export function saveHomeLayout(layout) {
+/** Saves the layout with the time it was changed (that time decides which device's order wins when they sync). */
+export function saveHomeLayout(layout, savedAt = Date.now()) {
   try {
-    if (isStandard(layout)) localStorage.removeItem(KEY);
-    else localStorage.setItem(KEY, JSON.stringify(layoutData(layout)));
+    localStorage.setItem(KEY, JSON.stringify({ ...layoutData(layout), savedAt }));
   } catch { /* private window: the change lasts until reload */ }
+  try { window.dispatchEvent(new CustomEvent('multigrid:homelayout')); } catch { /* not in a page */ }
+}
+
+/** The saved layout as stored (for sync), or null when it was never changed on this device. */
+export function savedHomeLayout() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+    return saved && Array.isArray(saved.order) ? saved : null;
+  } catch { return null; }
+}
+
+/** Takes another device's layout when it was changed at the same time or later; true when it changed this one. */
+export function takeSyncedHomeLayout(incoming) {
+  if (!incoming || !Array.isArray(incoming.order)) return false;
+  const local = savedHomeLayout();
+  if (local && (local.savedAt || 0) > (incoming.savedAt || 0)) return false;
+  if (local && JSON.stringify(local) === JSON.stringify(incoming)) return false;
+  try { localStorage.setItem(KEY, JSON.stringify(incoming)); } catch { return false; }
+  return true;
+}
+
+/** True when the owner has set their own row order (a daypart edition then keeps it). */
+export function hasOwnOrder() {
+  const saved = savedHomeLayout();
+  if (!saved) return false;
+  return JSON.stringify(layoutData(homeLayout(saved)).order) !== JSON.stringify(layoutData(homeLayout(null)).order);
 }
