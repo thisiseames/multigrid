@@ -1,4 +1,4 @@
-# Show hub extras: Talking Dead, Did you know?, behind the scenes everywhere — plan (waiting for the owner's go)
+# Show hub extras: Talking Dead, Did you know?, behind the scenes everywhere — DONE (Dec 1; live)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Owner's devices: MacBook (Chrome) + iPhone (Chrome).
@@ -43,8 +43,13 @@ are good but should be optional, not a 'before you press play'."
   scenes on S4 E1 plays "Inside Episode 401"; nothing about S4 E8+ anywhere.
 
 ## Steps (tick + commit + push each)
-- [ ] 1. src/show-hub.js: Talking Dead matching + Atlantic numbering, trivia filtering + tests.
-- [ ] 2. Hub: Talking Dead card + marks, Did you know?, Behind the scenes per episode.
-- [ ] 3. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
+- [x] 1. src/show-hub.js: Talking Dead matching + Atlantic numbering, trivia filtering + tests.
+- [x] 2. Hub: Talking Dead card + marks, Did you know?, Behind the scenes per episode.
+- [x] 3. Check at 1280 + 390 locally, push, verify live, notes (history, product-map), plan DONE.
 
 ## Gotchas found while building
+- show-hub.js AFTER_SHOWS (TWD / Fear → Talking Dead: TVmaze 272, TMDB 42021), afterShowEpisode (same airdate, name
+  first), parseTmdbSeason (data-episode-number + "<span class=date>"), atlanticAfterEpisode, episodeTrivia. Tests in
+  tests/show-hub.test.mjs. app.js hubAfterShowLink (cached per episode), hubTrivia (the episode page; "met" = the
+  characters-you've-met ask), hubInside (per episode, on tap). Checked at S4 E7: Talking Dead "Live Bait" →
+  /watch/42021/3/6; S4 E1 Behind the scenes → "Inside Episode 401". Test: scratchpad hubtest2.mjs.

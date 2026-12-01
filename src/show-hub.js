@@ -210,7 +210,7 @@ export function episodeTrivia(wikitext, { season, number, met = null, max = 5 } 
   for (const raw of section.split('\n')) {
     if (!/^\*[^*]/.test(raw)) continue; // top-level points only
     const text = plain(raw.replace(/^\*\s*/, ''));
-    if (text.length < 25 || text.length > 320 || /:$/.test(text)) continue;
+    if (text.length < 25 || text.length > 320 || /:$/.test(text) || /\bexact runtime\b/i.test(text)) continue;
     if (/\b(last|final|only) appearance\b|\b(dies|died|death|deaths|killed|kills|murdered|zombified|reanimat\w*|fate)\b/i.test(text)) continue;
     // Anything pointing past this episode: "Season 5", "episode 12", "later in the series", "will".
     const later = [...text.matchAll(/\bseason\s+(\d+)/gi)].some((m) => Number(m[1]) > season)
