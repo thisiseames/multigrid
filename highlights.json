@@ -1,5 +1,5 @@
 {
- "updated": 1796153539599,
+ "updated": 1796155105217,
  "games": {
   "401873083": {
    "league": "NFL",
@@ -274,13 +274,6 @@
    "league": "Ligue 1",
    "title": "Le Havre AC 1–3 Strasbourg",
    "start": 1795895100000,
-   "sources": "feeds",
-   "videos": []
-  },
-  "401876392": {
-   "league": "Ligue 1",
-   "title": "Brest 1–0 Paris FC",
-   "start": 1795808700000,
    "sources": "feeds",
    "videos": []
   },
@@ -1578,6 +1571,18 @@
  },
  "club": {
   "360": [
+   {
+    "id": "BXOhRneK6Y8",
+    "title": "Soccer Special debate Jason Wilcox the impact Wilcox leaving will have on Manchester United",
+    "published": 1796154160000,
+    "source": "Sky Sports News"
+   },
+   {
+    "id": "IFYYFvhKZIY",
+    "title": "Midweek Predictions - Episode 13!",
+    "published": 1796153712000,
+    "source": "Adikastakes"
+   },
    {
     "id": "xpRCUGU16Jo",
     "title": "JASON WILCOX HAS LEFT MAN UNITED!",
