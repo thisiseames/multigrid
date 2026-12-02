@@ -1,5 +1,5 @@
 {
- "updated": 1796239742686,
+ "updated": 1796241310374,
  "games": {
   "401873084": {
    "league": "NFL",
@@ -217,26 +217,6 @@
     }
    ]
   },
-  "401876387": {
-   "league": "Ligue 1",
-   "title": "PSG 2–0 Lorient",
-   "start": 1795895100000,
-   "sources": "feeds",
-   "videos": []
-  },
-  "401876388": {
-   "league": "Ligue 1",
-   "title": "Nice 4–1 Troyes",
-   "start": 1795895100000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "j0J3P-VwmMA",
-     "title": "Résumé : OGC Nice 4-1 ESTAC Troyes I Ligue 1 McDonald's 26-27",
-     "rank": 2.5
-    }
-   ]
-  },
   "401876389": {
    "league": "Ligue 1",
    "title": "Lyon 1–3 Monaco",
@@ -249,20 +229,6 @@
      "rank": 2
     }
    ]
-  },
-  "401876390": {
-   "league": "Ligue 1",
-   "title": "Le Mans 2–1 Lille",
-   "start": 1795895100000,
-   "sources": "feeds",
-   "videos": []
-  },
-  "401876391": {
-   "league": "Ligue 1",
-   "title": "Le Havre AC 1–3 Strasbourg",
-   "start": 1795895100000,
-   "sources": "feeds",
-   "videos": []
   },
   "401876393": {
    "league": "Ligue 1",
@@ -396,6 +362,13 @@
      "rank": 2
     }
    ]
+  },
+  "401882698": {
+   "league": "LaLiga",
+   "title": "Real Sociedad 0–4 Real Madrid",
+   "start": 1796234400000,
+   "sources": "feeds",
+   "videos": []
   },
   "401882787": {
    "league": "LaLiga",
@@ -1631,12 +1604,6 @@
     "title": "I Can't Watch This Anymore | Manchester United 0-4 Brentford (REACTION)",
     "published": 1795896146000,
     "source": "MinaFootball"
-   },
-   {
-    "id": "0LmtArQuT7w",
-    "title": "\"I've NEVER Seen Us This Bad!\" | Jay Motty REACTS! | Manchester United 0-4 Brentford",
-    "published": 1795895112000,
-    "source": "Stretford Paddock"
    }
   ]
  }
