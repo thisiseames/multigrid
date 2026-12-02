@@ -1,5 +1,5 @@
 {
- "updated": 1796189567836,
+ "updated": 1796191123680,
  "games": {
   "401873084": {
    "league": "NFL",
@@ -1255,6 +1255,13 @@
      "rank": 2
     }
    ]
+  },
+  "401910075": {
+   "league": "NBA",
+   "title": "Warriors 110–114 Jazz",
+   "start": 1796180400000,
+   "sources": "feeds",
+   "videos": []
   }
  },
  "clubs": {
