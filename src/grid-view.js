@@ -1152,15 +1152,18 @@ export class GridView {
       return;
     }
     const box = this.stageEl.getBoundingClientRect();
+    const classes = document.body.classList;
+    // Fill wall is TV mode for the main wall only; the secondary Live Room keeps its normal fit.
+    const filled = classes.contains('is-tv') || (!this.secondary && classes.contains('is-wall-fill'));
     const screen = isScreenLives(this.ws.presetId)
-      ? screenLivesColumns(this.ws.presetId, box.width, box.height, document.body.classList.contains('is-tv') ? 0 : stripHeight())
+      ? screenLivesColumns(this.ws.presetId, box.width, box.height, filled ? 0 : stripHeight())
       : null;
     const screenColumns = screen
       ? `minmax(0, 1fr) ${Array.from({ length: screen.columns }, () => `${screen.liveWidth}px`).join(' ')}`
       : '';
-    // TV mode is a full wall, not a 16:9 grid with room for strips. Fill the stage;
+    // TV mode / Fill wall is a full wall, not a 16:9 grid with room for strips. Fill the stage;
     // the players are scaled to cover, so only the grid's 1px seams show.
-    if (document.body.classList.contains('is-tv')) {
+    if (filled) {
       this.gridEl.style.width = `${box.width}px`;
       this.gridEl.style.height = `${box.height}px`;
       this.gridEl.style.gridTemplateRows = template(this.ws.rows);
