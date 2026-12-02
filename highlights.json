@@ -1,5 +1,5 @@
 {
- "updated": 1796231857196,
+ "updated": 1796233423388,
  "games": {
   "401873084": {
    "league": "NFL",
@@ -271,29 +271,6 @@
    "sources": "feeds",
    "videos": []
   },
-  "401878752": {
-   "league": "Premier League",
-   "title": "Ipswich 2–2 Aston Villa",
-   "start": 1795887000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "XbDXt7yahf8",
-     "title": "Ipswich Town vs. Aston Villa | PREMIER LEAGUE HIGHLIGHTS | Week 12 | Fubo Canada",
-     "rank": 3.5
-    },
-    {
-     "id": "ftHGdZaoano",
-     "title": "Alysson & Gomes on the score sheet 🇧🇷 | Ipswich Town 2-2 Aston Villa | Premier League Highlights",
-     "rank": 2
-    },
-    {
-     "id": "zScIHGiBpIE",
-     "title": "HIGHLIGHTS | TOWN 2 VILLA 2",
-     "rank": 2
-    }
-   ]
-  },
   "401878753": {
    "league": "Premier League",
    "title": "Arsenal 2–2 Man City",
@@ -497,24 +474,6 @@
     }
    ]
   },
-  "401882793": {
-   "league": "LaLiga",
-   "title": "Elche 2–3 Atlético",
-   "start": 1795887000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "1IktJVxcz6M",
-     "title": "ELCHE CF 2 - 3 ATLÉTICO DE MADRID | RESUMEN LALIGA EA SPORTS",
-     "rank": 3.5
-    },
-    {
-     "id": "GUdidQCDq1A",
-     "title": "Elche 2-3 Atlético de Madrid | ⚽ Grimaldo, Kang In & Julián Alvarez | HIGHLIGHTS, 26/27 LaLiga-MD14",
-     "rank": 2
-    }
-   ]
-  },
   "401882794": {
    "league": "LaLiga",
    "title": "Deportivo 1–5 Barcelona",
@@ -568,24 +527,6 @@
     {
      "id": "DX4tBHeCMFM",
      "title": "The Augsburg Express Is Unstoppable! | HOFFENHEIM - FC AUGSBURG | Highlights | MD 11 – Bundesliga",
-     "rank": 3
-    }
-   ]
-  },
-  "401884726": {
-   "league": "Bundesliga",
-   "title": "Stuttgart 2–2 Frankfurt",
-   "start": 1795887000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "QOGRLUDveF4",
-     "title": "Two Quick Responses! | VFB STUTTGART - EINTRACHT FRANKFURT | Highlights | Matchday 11 – Bundesliga",
-     "rank": 3
-    },
-    {
-     "id": "LFoI6dq-n0Y",
-     "title": "Twice Pegged Back! | VFB STUTTGART - EINTRACHT FRANKFURT | Highlights | Matchday 11 – Bundesliga",
      "rank": 3
     }
    ]
@@ -1714,18 +1655,6 @@
     "title": "Manchester United Will Get Relegated.",
     "published": 1795887945000,
     "source": "Culture Cams"
-   },
-   {
-    "id": "-1-QAWHgBQ4",
-    "title": "We Are Going Down! United 0-4 Brentford Review ",
-    "published": 1795887188000,
-    "source": "Stephen Howson"
-   },
-   {
-    "id": "4Xqrnxs17zY",
-    "title": "Manchester United vs. Brentford FC | PREMIER LEAGUE HIGHLIGHTS | Week 12 | Fubo Canada",
-    "published": 1795886400000,
-    "source": "Fubo Canada"
    }
   ]
  }
