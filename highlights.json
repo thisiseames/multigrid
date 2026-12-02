@@ -1,5 +1,5 @@
 {
- "updated": 1796186442066,
+ "updated": 1796188006529,
  "games": {
   "401873084": {
    "league": "NFL",
@@ -1243,7 +1243,13 @@
    "title": "Suns 94–104 Clippers",
    "start": 1796176800000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "IzgxFRaXyvw",
+     "title": "CLIPPERS at SUNS | FULL GAME HIGHLIGHTS | December 1, 2026",
+     "rank": 3.5
+    }
+   ]
   }
  },
  "clubs": {
