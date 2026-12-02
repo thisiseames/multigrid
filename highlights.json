@@ -1,5 +1,5 @@
 {
- "updated": 1796175477960,
+ "updated": 1796177042058,
  "games": {
   "401873084": {
    "league": "NFL",
@@ -719,24 +719,6 @@
      "id": "H7124DPsEsI",
      "title": "What A Comeback! | BORUSSIA DORTMUND - BAYER 04 LEVERKUSEN | Highlights | Matchday 11 – Bundesliga",
      "rank": 3
-    }
-   ]
-  },
-  "401909332": {
-   "league": "NBA",
-   "title": "Suns 109–113 Mavericks",
-   "start": 1795831200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "8hq4Hkr-mIk",
-     "title": "MAVERICKS at SUNS | EMIRATES NBA CUP 🏆 | FULL GAME HIGHLIGHTS | November 27, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "lDlf2UdZEiY",
-     "title": "Devin Booker with 31 PTS, 5 AST, 5 REB vs Dallas Mavericks | Phoenix Suns Player Highlights",
-     "rank": 1
     }
    ]
   },
