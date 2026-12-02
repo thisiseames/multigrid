@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 const entry = (id, name, stats) => ({ team: { id, displayName: name, shortDisplayName: name.split(' ').pop() }, stats: Object.entries(stats).map(([k, v]) => ({ name: k, value: v, displayValue: String(v) })) });
 const answers = {
   'soccer/eng.1/standings': { children: [{ name: 'PL', standings: { entries: [entry(2, 'B Town', { rank: 2, points: 10 }), entry(1, 'A City', { rank: 1, points: 12 })] } }] },
+  'soccer/ita.1/standings': { children: [{ name: '2026-2027 Italian Serie A', standings: { entries: [entry(2, 'Roma', { rank: 2, points: 33 }), entry(1, 'Lazio', { rank: 1, points: 35 })] } }] },
   'football/nfl/standings': { children: [
     { name: 'American Football Conference', standings: { entries: [entry(9, 'Buffalo Bills', { playoffSeed: 1 })] } },
     { name: 'National Football Conference', standings: { entries: [entry(5, 'Detroit Lions', { playoffSeed: 2 }), entry(4, 'San Francisco 49ers', { playoffSeed: 1 })] } },
@@ -17,11 +18,16 @@ globalThis.fetch = async (url) => {
 const { LEAGUES, loadLeague, withConference } = await import('../src/standings.js');
 const league = (id) => LEAGUES.find((item) => item.id === id);
 
-test('standings include the Bundesliga and Ligue 1 tables', () => {
+test('standings include the Bundesliga, Ligue 1 and Serie A tables', () => {
   assert.deepEqual(
-    LEAGUES.filter((item) => item.id === 'bundesliga' || item.id === 'ligue1').map((item) => [item.name, item.path, item.kind]),
-    [['Bundesliga', 'soccer/ger.1', 'soccer'], ['Ligue 1', 'soccer/fra.1', 'soccer']],
+    LEAGUES.filter((item) => item.id === 'bundesliga' || item.id === 'ligue1' || item.id === 'seriea').map((item) => [item.name, item.path, item.kind]),
+    [['Bundesliga', 'soccer/ger.1', 'soccer'], ['Ligue 1', 'soccer/fra.1', 'soccer'], ['Serie A', 'soccer/ita.1', 'soccer']],
   );
+});
+
+test('the Serie A table comes back in league order', async () => {
+  const [group] = await loadLeague(league('seriea'));
+  assert.deepEqual(group.rows.map((row) => row.name), ['Lazio', 'Roma']);
 });
 
 test('soccer tables come back in league order', async () => {

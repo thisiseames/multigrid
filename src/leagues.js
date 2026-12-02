@@ -8,6 +8,7 @@ export const MY_LEAGUES = [
   { id: 'laliga', name: 'LaLiga', path: 'soccer/esp.1', odds: 780 },
   { id: 'bundesliga', name: 'Bundesliga', path: 'soccer/ger.1', odds: 1494 },
   { id: 'ligue1', name: 'Ligue 1', path: 'soccer/fra.1', odds: 102070 },
+  { id: 'seriea', name: 'Serie A', path: 'soccer/ita.1', odds: 100618 },
   { id: 'ucl', name: 'Champions League', path: 'soccer/uefa.champions', odds: 100977 },
   { id: 'unl', name: 'Nations League', path: 'soccer/uefa.nations', odds: 100816 },
   { id: 'nfl', name: 'NFL', path: 'football/nfl', odds: 450 },
