@@ -4,6 +4,7 @@
 
 export const FOLLOWING_INPUT = 'tiktokfeed:following';
 export const RECENT_DAYS = 14;
+export const FOLLOWING_VIDEOS = 5;
 const DAY = 86400;
 
 /** Seconds since 1970 from a TikTok video id (its top 32 bits), for ids saved without a time. */
@@ -104,3 +105,10 @@ export function markSeen(id, { storage = globalThis.localStorage, now = Date.now
 /** Another device's watched list joined with this one's. */
 export const mergeSeen = (mine, theirs) => trimSeen({ ...(theirs || {}), ...(mine || {}) });
 export const seenMap = (storage) => seenStore(storage);
+
+/** The accounts kept when restoring the selection before a Select all: the first `keep` local names. */
+export function restoreSelection(localNames = [], keep = 0) {
+  const names = (Array.isArray(localNames) ? localNames : []).map(String).filter(Boolean);
+  const count = Math.max(0, Math.min(names.length, Math.floor(Number(keep) || 0)));
+  return { kept: names.slice(0, count), dropped: names.slice(count) };
+}

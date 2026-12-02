@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { followingOrder, growFollowing, postedAt } from '../src/tiktok-following.js';
+import { followingOrder, growFollowing, postedAt, restoreSelection } from '../src/tiktok-following.js';
 
 const NOW = 1_800_000_000;
 const DAY = 86400;
@@ -69,4 +69,13 @@ test('the watched list travels with Sync', async () => {
   assert.equal(items['tw:7000000000000000001'], 5);
   const doc = Object.fromEntries(Object.entries(items).map(([key, val]) => [key, { t: 1, v: val }]));
   assert.deepEqual(listsOf(doc, { favorites: [], layouts: [] }).tiktokSeen, { '7000000000000000001': 5 });
+});
+
+test('restore selection keeps the first N saved accounts and drops the rest', () => {
+  const { kept, dropped } = restoreSelection(['a', 'b', 'c', 'd'], 2);
+  assert.deepEqual(kept, ['a', 'b']);
+  assert.deepEqual(dropped, ['c', 'd']);
+  assert.deepEqual(restoreSelection([], 190), { kept: [], dropped: [] });
+  assert.deepEqual(restoreSelection(['a', 'b'], 0).kept, []);
+  assert.deepEqual(restoreSelection(['a', 'b'], 99), { kept: ['a', 'b'], dropped: [] });
 });

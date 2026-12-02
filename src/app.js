@@ -9,7 +9,7 @@ import {
 import { openFavoriteBox } from './favorite-box.js';
 import { GridView } from './grid-view.js';
 import { clock, folderAfter, guideKey, guideUpdated, loadGuide, logoFor, nowAndNext, showsBetween } from './guide.js';
-import { addTikTokAccounts, createPlayer, loadTikTokFeeds, lookupTikTokLive, newestUpload, readerStoryPage, removeTikTokAccounts, saveTikTokFollowing, tiktokAccounts, tiktokFollowing } from './players.js';
+import { addTikTokAccounts, createPlayer, loadTikTokFeeds, localTikTokAccounts, lookupTikTokLive, newestUpload, readerStoryPage, removeTikTokAccounts, replaceLocalTikTokAccounts, saveTikTokFollowing, tiktokAccounts, tiktokFollowing } from './players.js';
 import { channelTitle, eventLabelFor, extraFeedFor } from './channels.js';
 import { COVERAGE_WINDOW, coverageGroups } from './coverage.js';
 import { otherLiveChannels, readChannelOverlay, writeChannelOverlay } from './channel-overlay.js';
@@ -110,7 +110,7 @@ import { loadYouTubeChannel, loadYouTubePlaylist, readYouTubeSearch } from './yo
 import { channelHandle, highlightGame, oembedUrl, storiesFor, trailerName } from './youtube-xray.js';
 import { articleOf, articleQuery, extractOf, triviaFacts, wikiTextUrl } from './trivia.js';
 import { topicInput, topicOf } from './topic-feeds.js';
-import { FOLLOWING_INPUT, mergeSeen as mergeTikTokSeen, seenMap as tiktokSeenMap, setFollowingAccounts, writeSeen as writeTikTokSeen } from './tiktok-following.js';
+import { FOLLOWING_INPUT, mergeSeen as mergeTikTokSeen, restoreSelection, seenMap as tiktokSeenMap, setFollowingAccounts, writeSeen as writeTikTokSeen } from './tiktok-following.js';
 import { dockForSync as tiktokDockForSync, isDocked as isTikTokDocked, moveDock as moveTikTokDock, readDock as readTikTokDock, toggleDock as toggleTikTokDock, writeDock as writeTikTokDock } from './tiktok-dock.js';
 import { ageDays as videoAge, musicVideos, recentVideos, videoSearchUrl, videoSongTitle } from './music-videos.js';
 import { QUICK_SKIP, chartLabel, creditLead, stationQueue, stationsOf, dropArtist, pickRadioVideo, songKey, markHeard, mixRadio, nextSeedArtist, radioNeedsMore, readHeard, refillRadio, removeFromRadio, roundRobin } from './song-radio.js';
@@ -2944,6 +2944,53 @@ function pickFollowingFile() {
   input.click();
 }
 
+const TIKTOK_RESTORE_KEY = 'multigrid.tiktok.restore.v1';
+
+function tiktokRestoreBackup() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(TIKTOK_RESTORE_KEY) || 'null');
+    return saved && saved.local && Array.isArray(saved.favorites) ? saved : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Put back the exact local accounts and favorites saved before a restore. */
+function undoTikTokRestore() {
+  const backup = tiktokRestoreBackup();
+  if (!backup) { toast('No restore backup found.'); return; }
+  replaceLocalTikTokAccounts(backup.local);
+  replaceFavorites(backup.favorites);
+  refreshFavorites();
+  if ($('following-box').open) $('following-box').close();
+  openFollowingPicker();
+  toast('Restored the full selection.');
+}
+
+/** Keep the first `keep` local accounts; remove the rest and their TikTok-folder favorites. */
+function restoreTikTokSelection(keep) {
+  const local = localTikTokAccounts();
+  const names = Object.keys(local);
+  const { kept, dropped } = restoreSelection(names, keep);
+  if (!dropped.length) { toast('There are no extra accounts to remove.'); return false; }
+  const backup = { local, favorites: listFavorites(), at: Date.now() };
+  try { localStorage.setItem(TIKTOK_RESTORE_KEY, JSON.stringify(backup)); } catch { toast("Couldn't save a restore backup. Free some browser storage first."); return false; }
+  const drop = new Set(dropped.map((name) => name.toLocaleLowerCase()));
+  const nextLocal = Object.fromEntries(kept.map((name) => [name, local[name]]));
+  const nextFavorites = listFavorites().filter((item) => {
+    const profile = parseSource(item.input).tiktok?.profile;
+    return !(profile && String(item.group).toLocaleLowerCase() === 'tiktok' && drop.has(profile.toLocaleLowerCase()));
+  });
+  if (!replaceLocalTikTokAccounts(nextLocal)) { toast("Couldn't save the smaller account list."); return false; }
+  if (!replaceFavorites(nextFavorites)) {
+    replaceLocalTikTokAccounts(local);
+    toast("Couldn't remove the extra favorites. Nothing was changed.");
+    return false;
+  }
+  refreshFavorites();
+  return true;
+}
+
 /** The full following list, so accounts can be ticked rather than remembered. */
 function openFollowingPicker() {
   const box = $('following-box');
@@ -2983,6 +3030,24 @@ function openFollowingPicker() {
   refresh();
 
   const reimport = el('button', { type: 'button', class: 'plain-button', on: { click() { box.close(); pickFollowingFile(); } } }, 'Import a newer file…');
+  const local = localTikTokAccounts();
+  const localNames = Object.keys(local);
+  const oldCount = Math.min(190, localNames.length);
+  const keep = el('input', { type: 'number', class: 'follow-restore-count', min: '1', max: String(localNames.length), value: String(oldCount), aria: { label: 'Accounts to keep' } });
+  const restore = el('button', {
+    type: 'button', class: 'text-button',
+    on: {
+      click() {
+        const wanted = Math.max(1, Math.min(localNames.length, Math.floor(Number(keep.value) || oldCount)));
+        if (!window.confirm(`Keep the first ${wanted} saved accounts and remove the other ${localNames.length - wanted}? Your imported list stays, so you can tick more later. A backup will be kept.`)) return;
+        if (!restoreTikTokSelection(wanted)) return;
+        box.close();
+        openFollowingPicker();
+        toast(`Restored ${wanted} accounts.`, { label: 'Undo', run: undoTikTokRestore });
+      },
+    },
+  }, 'Restore previous');
+  const undo = tiktokRestoreBackup() ? el('button', { type: 'button', class: 'text-button', on: { click: undoTikTokRestore } }, 'Undo last restore') : null;
   box.replaceChildren(el('form', {
     on: {
       submit(event) {
@@ -3014,6 +3079,9 @@ function openFollowingPicker() {
       el('button', { type: 'button', class: 'text-button', on: { click: () => select(true) } }, 'Select all'),
       el('button', { type: 'button', class: 'text-button', on: { click: () => select(false) } }, 'Select none')),
     reimport),
+  localNames.length > 1 ? el('div', { class: 'follow-restore' },
+    el('span', { textContent: 'Brought in by Select all? Keep the accounts that were here before:' }),
+    keep, restore, undo) : null,
   el('div', { class: 'dialog-actions' },
     el('button', { type: 'button', class: 'plain-button', on: { click: () => box.close() } }, 'Cancel'),
     submit)));
@@ -20095,6 +20163,9 @@ function tiktokMenuAccounts() {
     if (source.kind === 'tiktok' && source.tiktok?.profile) names.set(source.tiktok.profile.toLocaleLowerCase(), source.tiktok.profile);
   }
   for (const account of tiktokAccounts()) {
+    // Built-ins stay in the TikTok menu, but only join Following when they are also ticked
+    // (a local account) or saved as a TikTok favorite.
+    if (!account.local) continue;
     const name = String(account.name || '').replace(/^@/, '').trim();
     if (name && !names.has(name.toLocaleLowerCase())) names.set(name.toLocaleLowerCase(), name);
   }

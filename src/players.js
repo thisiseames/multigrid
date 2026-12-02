@@ -17,7 +17,7 @@ import { chooseAgain, findFile, reopen } from './local-files.js';
 import { buildEmbedUrl, isBlockedMixedContent, parseSource } from './sources.js';
 import { tiktokFeedCards } from './tiktok-feed.js';
 import { topicSearchUrl, topicShorts } from './topic-feeds.js';
-import { followingAccounts, followingOrder, growFollowing, markSeen, readSeen } from './tiktok-following.js';
+import { FOLLOWING_VIDEOS, followingAccounts, followingOrder, growFollowing, markSeen, readSeen } from './tiktok-following.js';
 import { loadTikTokAccount, loadTikTokProfile, loadTikTokVideoCaption, shortTikTokCount } from './tiktok-profile.js';
 import { loadYouTubeChannel, readYouTubeSearchShorts } from './youtube-channel.js';
 import { zliveEmbed } from './zlive.js';
@@ -1024,6 +1024,14 @@ export function saveTikTokFollowing(names) {
   } catch {
     return false;
   }
+}
+
+/** The saved local account entries, in the order they were added (the restore uses this order). */
+export const localTikTokAccounts = () => ({ ...localAccounts() });
+
+/** Puts the local account entries back exactly as a restore backup had them. */
+export function replaceLocalTikTokAccounts(list) {
+  return writeLocalAccounts(list && typeof list === 'object' ? list : {});
 }
 
 /** Adds accounts to the menu without fetching any videos yet. */
@@ -3032,8 +3040,8 @@ function tiktokFollowingPlayer(source, options) {
     for (const account of accounts) {
       const ids = (data?.tiktok?.[String(account.handle).toLowerCase()]?.videos || []).filter((id) => /^\d{15,25}$/.test(String(id)));
       if (!ids.length) continue;
-      known.set(account.handle, { handle: account.handle, starred: account.starred, videos: ids.slice(0, 10).map((id) => ({ id: String(id) })) });
-      jobIds.set(account.handle, ids.slice(0, 10).map(String));
+      known.set(account.handle, { handle: account.handle, starred: account.starred, videos: ids.slice(0, FOLLOWING_VIDEOS).map((id) => ({ id: String(id) })) });
+      jobIds.set(account.handle, ids.slice(0, FOLLOWING_VIDEOS).map(String));
     }
     if (known.size) redraw();
     const failed = [];
@@ -3046,10 +3054,17 @@ function tiktokFollowingPlayer(source, options) {
           if (stopped) return;
           if (!answer?.videos?.length) { if (list !== failed) failed.push(account); continue; }
           const handle = answer.user?.handle || account.handle;
+          const videos = answer.videos.slice(0, FOLLOWING_VIDEOS);
           const listed = new Set(answer.videos.map((video) => String(video.id)));
           for (const id of jobIds.get(account.handle) || []) if (!listed.has(id)) stale.add(id);
           known.delete(account.handle);
-          known.set(handle, { handle, starred: account.starred, videos: answer.videos });
+          known.set(handle, { handle, starred: account.starred, videos });
+          // Cache the account's newest videos so the next open starts with it instead of re-reading it.
+          saveAccount(account.handle, {
+            title: answer.user?.name || '',
+            videos: videos.map((video) => String(video.id)),
+            at: Date.now(),
+          });
           soon();
         }
       };

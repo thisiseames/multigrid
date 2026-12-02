@@ -1008,6 +1008,9 @@ body.is-resizing-x iframe, body.is-resizing-y iframe, body.is-resizing-x video, 
 .follow-select { display: flex; align-items: center; gap: 10px; }
 .follow-select .text-button { font-size: 12px; }
 .follow-foot .plain-button { font-size: 12px; }
+.follow-restore { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin: 1px 0 0; font-size: 11.5px; line-height: 1.35; color: var(--text-2); }
+.follow-restore-count { width: 62px; height: 28px; padding: 0 6px; border: 1px solid var(--border-strong); border-radius: 6px; background: #111114; color: var(--text); font-size: 12px; }
+.follow-restore .text-button { font-size: 12px; }
 body.is-phone .following-box { width: calc(100vw - 24px); }
 
 .hidden-menu { width: 280px; max-width: calc(100vw - 16px); padding: 6px; }
@@ -1184,6 +1187,7 @@ code { font: 12px ui-monospace, "SF Mono", Menlo, monospace; color: var(--text);
   .row-actions button { width: 32px; height: 32px; }
   .addp-folder-actions .text-button { min-height: 44px; padding: 0 10px; }
   .follow-select .text-button { min-height: 44px; padding: 0 8px; }
+  .follow-restore .text-button { min-height: 44px; padding: 0 8px; }
   .sync-social { min-height: 44px; }
   .sync-clear .text-button, .sync-clear .favorite-confirm-action { min-height: 44px; padding: 0 8px; }
   .sync-social input { width: 20px; height: 20px; }
