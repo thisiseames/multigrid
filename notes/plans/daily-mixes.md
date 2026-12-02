@@ -1,4 +1,4 @@
-# Daily mixes — DONE (Nov 30; live)
+# Daily mixes — REMOVED (Dec 2, owner: "seems kind of pointless"; built Nov 30)
 
 Any agent can pick this up: do the steps in order, tick each box, commit + push after each step
 (push loop: notes/history.md; rules: notes/owner-rules.md, AGENTS.md). Owner's devices: MacBook (Chrome) + iPhone (Chrome).
