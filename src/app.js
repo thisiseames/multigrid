@@ -231,7 +231,11 @@ var deskSport = 'games';
 var deskMoving = false;
 // TV mode: hide each tile's strip and hover card, not the app bar. Kept per device.
 var tvMode = (() => { try { return localStorage.getItem('multigrid.tv.v1') === 'on'; } catch { return false; } })();
+// Wall-only fill: TV-mode scaling for #grid only. The Vertical Room keeps its normal 9:16 fit.
+var wallFill = (() => { try { return localStorage.getItem('multigrid.wallfill.v1') === 'on'; } catch { return false; } })();
+if (tvMode) wallFill = false;
 document.body.classList.toggle('is-tv', tvMode);
+document.body.classList.toggle('is-wall-fill', wallFill);
 // The full-screen TV channel overlay (Guide tab and panel). On unless this device turned it off.
 var channelOverlayOn = readChannelOverlay();
 let sourceTarget = null; // { mode: 'add' | 'fill' | 'replace', id? }
@@ -259,7 +263,7 @@ const grid = new GridView($('grid'), $('stage'), env, {
   },
   onRemove: removeStream,
   onToggleMute: toggleMute,
-  onPlayerChanged: () => { renderSound(); fitTvTiles(); },
+  onPlayerChanged: () => { renderSound(); fitTvTiles(); if (wallFill) fitWallFillTiles(); },
   onFeedSwitched: (id, name) => toast(`Switched ${name} to another feed.`),
   onPopOutFailed: () => toast("Couldn't pop this stream out. Try clicking Pop out again."),
   onSendToPhone: (id) => sendToPhone(id),
@@ -19722,14 +19726,67 @@ function fitTvTiles() {
   }
 }
 
+/** Wall-only fill. Same cover scaling as TV mode, but only for #grid; #live-room is never touched. */
+function fitWallFillTiles() {
+  if (!wallFill || tvMode || document.body.classList.contains('is-phone')) return;
+  for (const frame of document.querySelectorAll('#grid .tile-body iframe, #grid .tile-body video')) {
+    if (frame.tagName === 'VIDEO') {
+      frame.style.transform = '';
+      frame.style.transformOrigin = '';
+      frame.style.objectFit = 'cover';
+      continue;
+    }
+    if (frame.matches('.frame-card, .frame-feed, .frame-post, .frame-daddy, .reader-real')) {
+      frame.style.transform = '';
+      frame.style.transformOrigin = '';
+      continue;
+    }
+    const box = frame.parentElement?.getBoundingClientRect();
+    if (!box?.width || !box.height) continue;
+    const cell = box.width / box.height;
+    const picture = 16 / 9;
+    const scale = Math.ceil((cell > picture ? cell / picture : picture / cell) * 1000) / 1000;
+    frame.style.transform = `scale(${scale})`;
+    frame.style.transformOrigin = 'center bottom';
+  }
+}
+
 function setTvMode(on) {
   tvMode = Boolean(on);
+  if (tvMode && wallFill) {
+    wallFill = false;
+    document.body.classList.remove('is-wall-fill');
+    try { localStorage.setItem('multigrid.wallfill.v1', 'off'); } catch { /* not remembered */ }
+  }
   document.body.classList.toggle('is-tv', tvMode);
   try { localStorage.setItem('multigrid.tv.v1', tvMode ? 'on' : 'off'); } catch { /* not remembered */ }
   toast(tvMode ? 'TV mode on: tile bars hidden.' : 'TV mode off.');
   requestAnimationFrame(() => { grid.fit(); fitTvTiles(); });
 }
 const toggleTvMode = () => setTvMode(!tvMode);
+
+/** Fill the wall only; the Vertical Room keeps its normal vertical fit. */
+function setWallFill(on) {
+  wallFill = Boolean(on);
+  if (wallFill && tvMode) {
+    tvMode = false;
+    document.body.classList.remove('is-tv');
+    try { localStorage.setItem('multigrid.tv.v1', 'off'); } catch { /* not remembered */ }
+  }
+  document.body.classList.toggle('is-wall-fill', wallFill);
+  try { localStorage.setItem('multigrid.wallfill.v1', wallFill ? 'on' : 'off'); } catch { /* not remembered */ }
+  toast(wallFill ? 'Fill wall on: the wall fills; the Vertical Room stays as it is.' : 'Fill wall off.');
+  requestAnimationFrame(() => {
+    grid.fit();
+    if (wallFill) {
+      fitTvTiles();
+      fitWallFillTiles();
+    } else {
+      fitTvTiles();
+    }
+  });
+}
+const toggleWallFill = () => setWallFill(!wallFill);
 
 /** The full-screen channel Guide tab and panel. Remembered per device. */
 function setChannelOverlayOn(on) {
@@ -19762,6 +19819,7 @@ function buildMoreMenu() {
     switchRow('Ticker', 'live', isTickerOn(), () => { toggleTicker(); buildMoreMenu(); }),
     switchRow('Game mode', 'live', isGameOn(), () => { toggleGameMode(); buildMoreMenu(); }),
     switchRow('TV mode', 'tiles', tvMode, () => { toggleTvMode(); buildMoreMenu(); }),
+    onPhoneScreen() ? null : switchRow('Fill wall', 'expand', wallFill, () => { toggleWallFill(); buildMoreMenu(); }),
     switchRow('Channel overlay', 'guide', isChannelOverlayOn(), () => { setChannelOverlayOn(!isChannelOverlayOn()); buildMoreMenu(); }),
     onPhoneScreen() ? null : switchRow('Daypart home', 'today', daypartPreview, () => setDaypartHome(!daypartPreview)),
     onPhoneScreen() ? null : switchRow('Desk', 'desk', deskOn, () => { setDesk(!deskOn); buildMoreMenu(); }),
@@ -20961,8 +21019,15 @@ render();
 if (liveWs) renderLivePanel();
 initDesk();
 if (daypartPreview) toast(`Daypart home: ${daypartFor(previewClock()).label}.`);
-if (typeof ResizeObserver === 'function') new ResizeObserver(() => { if (tvMode) requestAnimationFrame(fitTvTiles); }).observe($('stage'));
-if (typeof MutationObserver === 'function') new MutationObserver(() => { if (tvMode) requestAnimationFrame(fitTvTiles); }).observe($('grid'), { childList: true, subtree: true });
+if (typeof ResizeObserver === 'function') new ResizeObserver(() => {
+  if (tvMode) requestAnimationFrame(fitTvTiles);
+  if (wallFill) requestAnimationFrame(fitWallFillTiles);
+}).observe($('stage'));
+if (typeof MutationObserver === 'function') new MutationObserver(() => {
+  if (tvMode) requestAnimationFrame(fitTvTiles);
+  if (wallFill) requestAnimationFrame(fitWallFillTiles);
+}).observe($('grid'), { childList: true, subtree: true });
+if (wallFill) requestAnimationFrame(fitWallFillTiles);
 // RedZone stays on across a reload.
 if (isRedZoneOn()) startRedZone();
 // The Dock's opening edge, once the grid is drawn.

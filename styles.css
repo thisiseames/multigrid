@@ -576,6 +576,16 @@ body.is-tv:not(.is-phone) .tile { margin: 0; border-radius: 0; }
 body.is-tv:not(.is-phone) .grid.is-custom .tile { margin: 0; }
 body.is-tv:not(.is-phone) .grid.is-custom .tile-body { margin-bottom: 0; }
 body.is-tv:not(.is-phone) .tile-body video { object-fit: cover; }
+/* Fill wall: the same full-bleed look, scoped to #grid. The Vertical Room is untouched. */
+body.is-wall-fill:not(.is-phone) #grid { gap: 1px; }
+body.is-wall-fill:not(.is-phone) #grid .strip,
+body.is-wall-fill:not(.is-phone) #grid .tile-info,
+body.is-wall-fill:not(.is-phone) #grid .corner,
+body.is-wall-fill:not(.is-phone) #grid .divider,
+body.is-wall-fill:not(.is-phone) #grid .resize-preview { display: none !important; }
+body.is-wall-fill:not(.is-phone) #grid .tile { margin: 0; border-radius: 0; }
+body.is-wall-fill:not(.is-phone) #grid.is-custom .tile { margin: 0; }
+body.is-wall-fill:not(.is-phone) #grid.is-custom .tile-body { margin-bottom: 0; }
 .grid.stacked {
   display: flex;
   flex-direction: column;
