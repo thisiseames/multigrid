@@ -1,5 +1,5 @@
 {
- "updated": 1796177042058,
+ "updated": 1796178607434,
  "games": {
   "401873084": {
    "league": "NFL",
@@ -722,88 +722,6 @@
     }
    ]
   },
-  "401909333": {
-   "league": "NBA",
-   "title": "Spurs 99–96 Lakers",
-   "start": 1795833000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "L_lhywuFSXs",
-     "title": "LAKERS at SPURS | EMIRATES NBA CUP 🏆 | FULL GAME HIGHLIGHTS | November 27, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "Evj14o6Hslw",
-     "title": "EXTENDED: LAKERS at SPURS | EMIRATES NBA CUP 🏆 | FULL GAME HIGHLIGHTS | November 27, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "wC1DL9FeIvI",
-     "title": "HIGHLIGHTS: SPURS COMPLETE COMEBACK FOR NBA CUP WIN OVER LAKERS",
-     "rank": 2
-    }
-   ]
-  },
-  "401909334": {
-   "league": "NBA",
-   "title": "Jazz 107–120 Nuggets",
-   "start": 1795833000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "KVmlKZ_Tfs0",
-     "title": "NUGGETS at JAZZ | EMIRATES NBA CUP 🏆 | FULL GAME HIGHLIGHTS | November 27, 2026",
-     "rank": 3.5
-    }
-   ]
-  },
-  "401909335": {
-   "league": "NBA",
-   "title": "Clippers 104–105 Pelicans",
-   "start": 1795833000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "4tm1xEoj8wk",
-     "title": "PELICANS at CLIPPERS | EMIRATES NBA CUP 🏆 | FULL GAME HIGHLIGHTS | November 27, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "qrfHYdJUbNg",
-     "title": "Zion Williamson Highlights vs. LA Clippers 11/27/2026",
-     "rank": 0.5
-    },
-    {
-     "id": "UTyFV-eVRRk",
-     "title": "Trey Murphy III Highlights vs. LA Clippers 11/27/2026",
-     "rank": 0.5
-    }
-   ]
-  },
-  "401909336": {
-   "league": "NBA",
-   "title": "Trail Blazers 116–94 Warriors",
-   "start": 1795833000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "xstiIpuJ4Ks",
-     "title": "WARRIORS at TRAIL BLAZERS | EMIRATES NBA CUP 🏆 | FULL GAME HIGHLIGHTS | November 27, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "mJxRRUCGtJc",
-     "title": "Game Highlights: Portland Trail Blazers 116, Golden State Warriors 94 | Nov. 27, 2026",
-     "rank": 2.5
-    },
-    {
-     "id": "qZog-1Prm2I",
-     "title": "Scoot Henderson Highlights (18 Points, 7 Assists) | Trail Blazers 116, Warriors 94 | Nov. 27, 2026",
-     "rank": 1
-    }
-   ]
-  },
   "401910046": {
    "league": "NBA",
    "title": "Wizards 91–116 Magic",
@@ -1234,6 +1152,36 @@
      "rank": 0.5
     }
    ]
+  },
+  "401910068": {
+   "league": "NBA",
+   "title": "Cavaliers 107–124 Pacers",
+   "start": 1796169600000,
+   "sources": "feeds",
+   "videos": []
+  },
+  "401910069": {
+   "league": "NBA",
+   "title": "76ers 103–97 Grizzlies",
+   "start": 1796169600000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "rzQ3QWyT_BE",
+     "title": "Memphis Grizzlies Highlights vs Philadelphia 76ers",
+     "rank": 0.5
+    },
+    {
+     "id": "UKBFyVDlH90",
+     "title": "Cedric Coward Highlights vs Philadelphia 76ers",
+     "rank": 0.5
+    },
+    {
+     "id": "iuEKUKPmhqg",
+     "title": "Cam Spencer Highlights vs Philadelphia 76ers",
+     "rank": 0.5
+    }
+   ]
   }
  },
  "clubs": {
@@ -1434,7 +1382,7 @@
    },
    {
     "id": "BXOhRneK6Y8",
-    "title": "Soccer Special debate Jason Wilcox the impact Wilcox leaving will have on Manchester United",
+    "title": "Soccer Special debate the impact Wilcox leaving will have on Manchester United",
     "published": 1796154160000,
     "source": "Sky Sports News"
    },
