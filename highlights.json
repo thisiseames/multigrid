@@ -1,5 +1,5 @@
 {
- "updated": 1796224014172,
+ "updated": 1796225577145,
  "games": {
   "401873084": {
    "league": "NFL",
@@ -488,24 +488,6 @@
      "id": "QJ3Cj16Gl_U",
      "title": "HIGHLIGHTS | Real Madrid 1-2 Alavés | LaLiga",
      "rank": 2.5
-    }
-   ]
-  },
-  "401882790": {
-   "league": "LaLiga",
-   "title": "Málaga 3–4 Athletic",
-   "start": 1795878900000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "6lDY1Jrldt8",
-     "title": "MÁLAGA CF 3 - 4 ATHLETIC CLUB | RESUMEN LALIGA EA SPORTS",
-     "rank": 3.5
-    },
-    {
-     "id": "WS-a4izs6kY",
-     "title": "Highlights | Málaga CF 3-4 Athletic Club | LaLiga 2026/27 J14",
-     "rank": 2
     }
    ]
   },
