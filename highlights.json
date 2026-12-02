@@ -1,5 +1,5 @@
 {
- "updated": 1796191123680,
+ "updated": 1796192685383,
  "games": {
   "401873084": {
    "league": "NFL",
@@ -1253,6 +1253,11 @@
      "id": "e_RSmm_gfzc",
      "title": "Clippers Defeat Suns - GAME HIGHLIGHTS | LA Clippers",
      "rank": 2
+    },
+    {
+     "id": "od43ehaKT_k",
+     "title": "Darius Garland Drops 28 Points vs. Suns | Highlights | LA Clippers",
+     "rank": 0.5
     }
    ]
   },
@@ -1261,7 +1266,13 @@
    "title": "Warriors 110–114 Jazz",
    "start": 1796180400000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "d1-ZX420MVc",
+     "title": "JAZZ at WARRIORS | FULL GAME HIGHLIGHTS | December 1, 2026",
+     "rank": 3.5
+    }
+   ]
   }
  },
  "clubs": {
@@ -1453,12 +1464,6 @@
     "title": "Jason Wilcox Fired as Manchester United Director of Football",
     "published": 1796157510000,
     "source": "No Question About That"
-   },
-   {
-    "id": "tKxq3vUx_EY",
-    "title": "David Ornstein: Jason Wilcox out at Man United amidst ‘traumatic period’ at club | Premier League",
-    "published": 1796155737000,
-    "source": "NBC Sports"
    },
    {
     "id": "BXOhRneK6Y8",
