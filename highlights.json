@@ -1,5 +1,5 @@
 {
- "updated": 1796252345632,
+ "updated": 1796253921225,
  "games": {
   "401873084": {
    "league": "NFL",
@@ -643,24 +643,6 @@
      "id": "H7124DPsEsI",
      "title": "What A Comeback! | BORUSSIA DORTMUND - BAYER 04 LEVERKUSEN | Highlights | Matchday 11 – Bundesliga",
      "rank": 3
-    }
-   ]
-  },
-  "401910047": {
-   "league": "NBA",
-   "title": "Hornets 116–118 Nets",
-   "start": 1795906800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "u3Ga3WSnJeE",
-     "title": "NETS at HORNETS | FULL GAME HIGHLIGHTS | November 28, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "8igy7HM0aSE",
-     "title": "Game Highlights | Hornets vs Nets | 11/28/2026",
-     "rank": 2.5
     }
    ]
   },
@@ -1383,6 +1365,30 @@
  "club": {
   "360": [
    {
+    "id": "tMxxs8-3L0c",
+    "title": "Luke Shaw: Manchester United ‘not good enough’ against Newcastle | Premier League",
+    "published": 1796253475000,
+    "source": "NBC Sports"
+   },
+   {
+    "id": "1dLzsltveow",
+    "title": "Manchester United ‘got real problems’ after loss to Newcastle | Premier League",
+    "published": 1796253395000,
+    "source": "NBC Sports"
+   },
+   {
+    "id": "8_vx45gh-K8",
+    "title": "Jamie Carragher & Micah Richards damning assessment of Man Utd after Newcastle defeat",
+    "published": 1796253171000,
+    "source": "Sky Sports Premier League"
+   },
+   {
+    "id": "uXu7bXhzCGY",
+    "title": "Mauricio Pochettino on Man Utd's defensive issues, Jason Wilcox's departure and what needs to change",
+    "published": 1796252490000,
+    "source": "Sky Sports Premier League"
+   },
+   {
     "id": "GP8y5aRnENQ",
     "title": "Go Start A Family And Protect Your Mental Health. | Newcastle 2-1 Manchester United",
     "published": 1796252171000,
@@ -1729,12 +1735,6 @@
     "title": "This Is Why Manchester United Could ACTUALLY Go Down! | Paddock Analysis",
     "published": 1795944620000,
     "source": "Stretford Paddock"
-   },
-   {
-    "id": "Hy6iNSOtgm0",
-    "title": "Mourinho Is Ruining Real Madrid For Vinicius???!!",
-    "published": 1795907669000,
-    "source": "Adikastakes"
    }
   ]
  }
