@@ -1,5 +1,5 @@
 {
- "updated": 1796216201435,
+ "updated": 1796217763798,
  "games": {
   "401873084": {
    "league": "NFL",
@@ -594,24 +594,6 @@
      "id": "-BgzTN6d42Q",
      "title": "CELTA 1 - 2 VILLARREAL CF | RESUMEN LALIGA EA SPORTS",
      "rank": 3.5
-    }
-   ]
-  },
-  "401882796": {
-   "league": "LaLiga",
-   "title": "Betis 0–1 Rayo",
-   "start": 1795870800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "4U1IOIvERUE",
-     "title": "REAL BETIS 0 - 1 RAYO VALLECANO | RESUMEN LALIGA EA SPORTS",
-     "rank": 3.5
-    },
-    {
-     "id": "Zql1DFb8dh0",
-     "title": "Resumen del partido Real Betis - Rayo Vallecano | HIGHLIGHTS | Real BETIS Balompié",
-     "rank": 2.5
     }
    ]
   },
