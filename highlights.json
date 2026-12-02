@@ -1,5 +1,5 @@
 {
- "updated": 1796213056240,
+ "updated": 1796214618942,
  "games": {
   "401873084": {
    "league": "NFL",
@@ -1481,6 +1481,12 @@
  },
  "club": {
   "360": [
+   {
+    "id": "PlTlaBQMEFM",
+    "title": "It’s Going To Be Paul Mitchell…",
+    "published": 1796214271000,
+    "source": "Stephen Howson"
+   },
    {
     "id": "LKxrNJhfsDw",
     "title": "Who should replace Jason Wilcox at Manchester United?",
