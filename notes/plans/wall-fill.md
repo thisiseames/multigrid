@@ -1,4 +1,4 @@
-# Fill wall (wall-only TV fill) — plan — BUILT LOCALLY, live check pending
+# Fill wall (wall-only TV fill) — plan — DONE, live Dec 2
 
 Any agent can pick this up after the owner says go. Tick and commit each step; push loop and rules in
 notes/history.md / notes/owner-rules.md.
@@ -54,9 +54,9 @@ Atlantic player. Fill wall changes how the wall's picture fills that box.
 - [x] 1. `src/app.js`: add the remembered `wallFill` state/toggle; make it and TV mode mutually exclusive;
        add a `fitWallFillTiles()` that scales only `#grid` frames; run it on resize/mutation while on.
 - [x] 2. `styles.css`: scope the TV fill look to `#grid` when `body.is-wall-fill`; leave `#live-room` alone.
-- [ ] 3. More menu switch, 1440 check with Black Doves + TikTok, full tests, push, verify live, notes; plan DONE.
-       Local 1440 check: wall iframe scale 1.048 covers its tile, wall strip hidden; room iframe transform
-       empty and room strip visible; Fill wall / TV mode turn each other off. 719 tests.
+- [x] 3. More menu switch, 1440 check with Black Doves + TikTok, full tests, push, verify live, notes; plan DONE.
+       Live 1440: the wall iframe scale 1.461 covers the 993×816 stage, wall strip hidden; room iframe
+       transform empty and room strip visible; Fill wall / TV mode turn each other off. 729 tests.
 
 ## Gotchas found while building
 - Do not simply change `fitTvTiles` to skip the room: TV mode intentionally fills all pictures; Fill wall is
@@ -67,3 +67,10 @@ Atlantic player. Fill wall changes how the wall's picture fills that box.
   bars together, as TV mode already does.
 - The room strip and its TikTok overlay must stay visible; only wall strips hide.
 - Keep the app bar visible so the mode can be turned off.
+
+## Verified live (multigrid.club, Dec 2, 1440)
+- Black Doves + TikTok in the Vertical Room with **Fill wall** on: the wall grid fills the stage, the wall
+  iframe covers it and the wall strip is hidden. The TikTok room keeps its normal 9:16 picture, its strip
+  and its width; its transform stays empty.
+- Turning Fill wall on from TV mode, or TV mode on from Fill wall, switches the other off.
+- 729 tests pass. Live at `3fe46d78` plus the notes commit.
