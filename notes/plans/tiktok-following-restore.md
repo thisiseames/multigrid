@@ -1,4 +1,4 @@
-# TikTok Following: restore the pre-Select-all list — plan — BUILT LOCALLY, live check pending
+# TikTok Following: restore the pre-Select-all list — plan — DONE, live Dec 2
 
 Any agent can pick this up after the owner says go. Tick and commit each step; push loop and rules in
 notes/history.md / notes/owner-rules.md.
@@ -51,7 +51,9 @@ notes/history.md / notes/owner-rules.md.
 - [x] 2. `src/players.js`: local account snapshot/replace, cache successful reads, five videos per account.
 - [x] 3. `src/app.js` + `styles.css`: Following excludes built-in-only accounts; restore row with count,
        backup and Undo; picker remains for adding more.
-- [ ] 4. Check synthetic 800 → 190 and Undo, full tests, push, verify live, notes; plan DONE.
+- [x] 4. Check synthetic 800 → 190 and Undo, full tests, push, verify live, notes; plan DONE.
+       Live synthetic 1440 check: 800 local/favorites/imported; picker default 190; restore → 190 local,
+       190 TikTok favorites, 190 checked, import still 800; Undo → 800. 730 tests.
 
 ## Gotchas found while building
 - The old 190 is not a stored snapshot; it is the first 190 in local-account insertion order. The count
@@ -63,3 +65,9 @@ notes/history.md / notes/owner-rules.md.
 - Saving a cached account must not reorder local accounts; `saveAccount` replaces the existing key or
   appends a new one.
 - Following is capped at five videos per account; the watched list stays 1,000.
+
+## Verified live (multigrid.club, Dec 2, 1440)
+- Synthetic 800 local accounts, 800 TikTok favourites and an 800-name import: the Following picker showed
+  **190** by default; **Restore previous** left 190 local accounts, 190 TikTok favourites and 190 checked,
+  while the imported list stayed 800. **Undo last restore** returned all 800. 730 tests.
+- The owner's real list uses the same control; the count can be adjusted from 190 before restoring.
