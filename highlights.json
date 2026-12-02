@@ -1,5 +1,5 @@
 {
- "updated": 1796227135946,
+ "updated": 1796228698327,
  "games": {
   "401873084": {
    "league": "NFL",
@@ -268,13 +268,6 @@
    "league": "Ligue 1",
    "title": "Auxerre 0–2 Marseille",
    "start": 1795960800000,
-   "sources": "feeds",
-   "videos": []
-  },
-  "401876394": {
-   "league": "Ligue 1",
-   "title": "Angers 2–5 Lens",
-   "start": 1795882500000,
    "sources": "feeds",
    "videos": []
   },
