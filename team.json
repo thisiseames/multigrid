@@ -1,5 +1,5 @@
 {
- "updated": 1796242899084,
+ "updated": 1796247634375,
  "team": "Man Utd",
  "fx": 0.83385,
  "players": [
@@ -17,10 +17,10 @@
    "status": "a",
    "news": "",
    "chance": null,
-   "minutes": 1083,
+   "minutes": 1147,
    "goals": 0,
    "assists": 0,
-   "points": 24,
+   "points": 25,
    "recent": [
     {
      "round": 9,
@@ -70,7 +70,7 @@
      "round": 13,
      "opponent": "NEW",
      "home": false,
-     "minutes": 3,
+     "minutes": 55,
      "goals": 0,
      "assists": 0,
      "points": 1,
@@ -397,10 +397,10 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 540,
+   "minutes": 604,
    "goals": 0,
    "assists": 0,
-   "points": 9,
+   "points": 10,
    "recent": [
     {
      "round": 9,
@@ -450,11 +450,11 @@
      "round": 13,
      "opponent": "NEW",
      "home": false,
-     "minutes": 3,
+     "minutes": 45,
      "goals": 0,
      "assists": 0,
-     "points": 1,
-     "bonus": 0,
+     "points": 3,
+     "bonus": 2,
      "date": "2026-12-02"
     }
    ]
@@ -549,7 +549,7 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 93,
+   "minutes": 157,
    "goals": 0,
    "assists": 0,
    "points": 3,
@@ -602,7 +602,7 @@
      "round": 13,
      "opponent": "NEW",
      "home": false,
-     "minutes": 3,
+     "minutes": 67,
      "goals": 0,
      "assists": 0,
      "points": 1,
@@ -625,10 +625,10 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 720,
+   "minutes": 784,
    "goals": 0,
    "assists": 0,
-   "points": 9,
+   "points": 10,
    "recent": [
     {
      "round": 9,
@@ -678,7 +678,7 @@
      "round": 13,
      "opponent": "NEW",
      "home": false,
-     "minutes": 3,
+     "minutes": 45,
      "goals": 0,
      "assists": 0,
      "points": 1,
@@ -777,10 +777,10 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 473,
+   "minutes": 537,
    "goals": 0,
    "assists": 1,
-   "points": 13,
+   "points": 14,
    "recent": [
     {
      "round": 9,
@@ -830,10 +830,10 @@
      "round": 13,
      "opponent": "NEW",
      "home": false,
-     "minutes": 3,
+     "minutes": 65,
      "goals": 0,
      "assists": 0,
-     "points": 1,
+     "points": 2,
      "bonus": 0,
      "date": "2026-12-02"
     }
@@ -1157,10 +1157,10 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 745,
+   "minutes": 809,
    "goals": 0,
    "assists": 1,
-   "points": 37,
+   "points": 40,
    "recent": [
     {
      "round": 9,
@@ -1210,10 +1210,10 @@
      "round": 13,
      "opponent": "NEW",
      "home": false,
-     "minutes": 3,
+     "minutes": 65,
      "goals": 0,
      "assists": 0,
-     "points": 1,
+     "points": 4,
      "bonus": 0,
      "date": "2026-12-02"
     }
@@ -1537,10 +1537,10 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 802,
+   "minutes": 866,
    "goals": 1,
    "assists": 1,
-   "points": 38,
+   "points": 39,
    "recent": [
     {
      "round": 9,
@@ -1590,10 +1590,10 @@
      "round": 13,
      "opponent": "NEW",
      "home": false,
-     "minutes": 3,
+     "minutes": 63,
      "goals": 0,
      "assists": 0,
-     "points": 1,
+     "points": 2,
      "bonus": 0,
      "date": "2026-12-02"
     }
@@ -1613,7 +1613,7 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 993,
+   "minutes": 1057,
    "goals": 4,
    "assists": 2,
    "points": 52,
@@ -1666,7 +1666,7 @@
      "round": 13,
      "opponent": "NEW",
      "home": false,
-     "minutes": 5,
+     "minutes": 65,
      "goals": 0,
      "assists": 0,
      "points": 1,
@@ -1765,7 +1765,7 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 331,
+   "minutes": 373,
    "goals": 1,
    "assists": 2,
    "points": 26,
@@ -1818,7 +1818,7 @@
      "round": 13,
      "opponent": "NEW",
      "home": false,
-     "minutes": 3,
+     "minutes": 45,
      "goals": 0,
      "assists": 0,
      "points": 1,
@@ -1917,10 +1917,10 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 414,
+   "minutes": 471,
    "goals": 0,
    "assists": 0,
-   "points": 11,
+   "points": 12,
    "recent": [
     {
      "round": 9,
@@ -1970,10 +1970,10 @@
      "round": 13,
      "opponent": "NEW",
      "home": false,
-     "minutes": 3,
+     "minutes": 60,
      "goals": 0,
      "assists": 0,
-     "points": 1,
+     "points": 2,
      "bonus": 0,
      "date": "2026-12-02"
     }
@@ -1993,10 +1993,10 @@
    "status": "a",
    "news": "",
    "chance": null,
-   "minutes": 199,
+   "minutes": 263,
    "goals": 1,
    "assists": 0,
-   "points": 13,
+   "points": 14,
    "recent": [
     {
      "round": 9,
@@ -2046,10 +2046,10 @@
      "round": 13,
      "opponent": "NEW",
      "home": false,
-     "minutes": 3,
+     "minutes": 65,
      "goals": 0,
      "assists": 0,
-     "points": 1,
+     "points": 2,
      "bonus": 0,
      "date": "2026-12-02"
     }
@@ -2069,10 +2069,10 @@
    "status": "a",
    "news": "",
    "chance": null,
-   "minutes": 775,
+   "minutes": 781,
    "goals": 1,
    "assists": 4,
-   "points": 47,
+   "points": 48,
    "recent": [
     {
      "round": 9,
@@ -2122,10 +2122,10 @@
      "round": 13,
      "opponent": "NEW",
      "home": false,
-     "minutes": 0,
+     "minutes": 6,
      "goals": 0,
      "assists": 0,
-     "points": 0,
+     "points": 1,
      "bonus": 0,
      "date": "2026-12-02"
     }
@@ -2145,10 +2145,10 @@
    "status": "a",
    "news": "",
    "chance": null,
-   "minutes": 958,
+   "minutes": 980,
    "goals": 4,
    "assists": 1,
-   "points": 48,
+   "points": 49,
    "recent": [
     {
      "round": 9,
@@ -2198,10 +2198,10 @@
      "round": 13,
      "opponent": "NEW",
      "home": false,
-     "minutes": 0,
+     "minutes": 20,
      "goals": 0,
      "assists": 0,
-     "points": 0,
+     "points": 1,
      "bonus": 0,
      "date": "2026-12-02"
     }
