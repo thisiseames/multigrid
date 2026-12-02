@@ -12383,7 +12383,10 @@ const channelPictureFor = (name) => CHANNEL_PICTURES.find(([pattern]) => pattern
 
 // Services whose own mark is clearer than a favicon. "picture" fills the card; "logo" sits on a
 // dark or light tile, because a black wordmark would disappear on the dark one.
+const INSTAGRAM_REELS_ART = { url: 'assets/instagram-reels-logo.svg', fit: 'logo', tone: 'dark', domain: 'instagram.com' };
 const BRAND_PICTURES = [
+  // Instagram Reels saved as a website: its own gradient mark in the Reels list, favorite card and dock.
+  [/^(?:instagram(?:\s+reels?)?|ig\s+reels?)$/i, INSTAGRAM_REELS_ART],
   // Bluesky's app icon, so its dock tile reads at a glance.
   [/^bluesky(?:\s+app)?$/i, { url: 'assets/bluesky-logo.svg', fit: 'picture', domain: 'bsky.app' }],
   // Atlantic (atlantic.bz): its own "A" mark on its navy, made to fill the card. Exactly "Atlantic", so Sky Atlantic isn't caught.
@@ -12407,7 +12410,15 @@ const BRAND_PICTURES = [
   [/bein sports/i, { url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/BeIN_Sports_logo.svg/960px-BeIN_Sports_logo.svg.png', fit: 'logo', tone: 'dark', domain: 'beinsports.com' }],
   [/bar[cç]a tv/i, { url: 'https://upload.wikimedia.org/wikipedia/commons/1/15/Football_club_barcelona_television.png', fit: 'logo', tone: 'dark', domain: 'fcbarcelona.com' }],
 ];
-const brandPictureFor = (name) => BRAND_PICTURES.find(([pattern]) => pattern.test(plainChannelName(name)))?.[1] ?? null;
+const brandPictureFor = (name, source) => {
+  // A saved Instagram Reels page may be named just "Reels"; its address still identifies it.
+  for (const url of [source?.url, source?.openUrl]) {
+    try {
+      if (/(^|\.)instagram\.com$/i.test(new URL(url).hostname)) return INSTAGRAM_REELS_ART;
+    } catch { /* not a bare URL */ }
+  }
+  return BRAND_PICTURES.find(([pattern]) => pattern.test(plainChannelName(name)))?.[1] ?? null;
+};
 
 /** A series' pictures from TVmaze: its main wide picture and its poster, either may be ''. */
 function posterFor(name) {
@@ -12500,7 +12511,7 @@ function favoriteArt(item, source, highRes = false) {
     artPicture(art, logo.url, quiet);
     return art;
   }
-  const brand = brandPictureFor(item.name);
+  const brand = brandPictureFor(item.name, source);
   if (brand) {
     art.className = brand.fit === 'picture' ? 'fart is-picture' : `fart is-logo is-${brand.tone || 'dark'}`;
     // A broken or stand-in picture falls back to the site's own mark, then the kind icon.
@@ -20063,6 +20074,12 @@ function buildReelsMenu(focusInput = null) {
       },
     });
   };
+  const mark = (item) => {
+    const brand = brandPictureFor(item.name, parseSource(item.input));
+    return brand === INSTAGRAM_REELS_ART
+      ? el('span', { class: 'reels-icon reels-instagram' }, el('img', { src: brand.url, alt: '' }))
+      : el('span', { class: 'reels-icon' }, icon('phone', 18));
+  };
   const row = (item, index) => {
     const main = el('button', {
       type: 'button', class: 'reels-row', title: `Open ${item.name} as a reel`,
@@ -20073,7 +20090,7 @@ function buildReelsMenu(focusInput = null) {
         },
       },
     },
-    el('span', { class: 'reels-icon' }, icon('phone', 18)),
+    mark(item),
     el('span', { class: 'reels-text' }, el('b', { textContent: item.name }), el('small', { textContent: host(item.input) })));
     main.dataset.reelInput = item.input;
     return el('li', { class: 'saved-row reels-item' },
