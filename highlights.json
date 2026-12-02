@@ -1,5 +1,5 @@
 {
- "updated": 1796184882268,
+ "updated": 1796186442066,
  "games": {
   "401873084": {
    "league": "NFL",
@@ -1219,6 +1219,29 @@
    "league": "NBA",
    "title": "Rockets 119–114 Raptors",
    "start": 1796175000000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "5-uuyvhKT4c",
+     "title": "RAPTORS at ROCKETS | FULL GAME HIGHLIGHTS | December 1, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "mI3k9YIgywQ",
+     "title": "Toronto Raptors vs. Houston Rockets | NBA Highlights",
+     "rank": 3
+    },
+    {
+     "id": "Rfakqm7iJUQ",
+     "title": "Reed Sheppard (12 points) Highlights vs. Toronto Raptors",
+     "rank": 1
+    }
+   ]
+  },
+  "401910073": {
+   "league": "NBA",
+   "title": "Suns 94–104 Clippers",
+   "start": 1796176800000,
    "sources": "feeds",
    "videos": []
   }
