@@ -1,5 +1,5 @@
 {
- "updated": 1796269727505,
+ "updated": 1796271307675,
  "games": {
   "401873084": {
    "league": "NFL",
@@ -1221,6 +1221,11 @@
      "id": "0VA57xzWY50",
      "title": "POSTGAME HIGHLIGHTS: ORLANDO MAGIC VS. DALLAS MAVERICKS 12.02.26 PRESENTED BY PLANET FITNESS",
      "rank": 2
+    },
+    {
+     "id": "ZBJLGWGVxiE",
+     "title": "FULL GAME HIGHLIGHTS: ORLANDO MAGIC VS. DALLAS MAVERICKS 12.02.26",
+     "rank": 2
     }
    ]
   },
@@ -1234,6 +1239,16 @@
      "id": "EVOFXZFZudw",
      "title": "KNICKS at BUCKS | FULL GAME HIGHLIGHTS | December 2, 2026",
      "rank": 3.5
+    },
+    {
+     "id": "Irb7xclnF8s",
+     "title": "Highlights: Bucks 114 - Knicks 103 | 12.02.26",
+     "rank": 2
+    },
+    {
+     "id": "bYmJxXyc4mY",
+     "title": "Highlights: Kyle Kuzma Scores 23 Points vs. Knicks | 12.02.26",
+     "rank": 1
     }
    ]
   },
@@ -1242,28 +1257,57 @@
    "title": "Pelicans 123–129 Lakers",
    "start": 1796259600000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "TgjQp_F3B1w",
+     "title": "LAKERS at PELICANS | FULL GAME HIGHLIGHTS | December 2, 2026",
+     "rank": 3.5
+    }
+   ]
   },
   "401910082": {
    "league": "NBA",
    "title": "Thunder 111–119 Nets",
    "start": 1796259600000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "AFbPw9OpHpE",
+     "title": "NETS at THUNDER | FULL GAME HIGHLIGHTS | December 2, 2026",
+     "rank": 3.5
+    }
+   ]
   },
   "401910085": {
    "league": "NBA",
    "title": "Hawks 119–127 Pacers",
    "start": 1796259600000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "2HAbq06HCTU",
+     "title": "Indiana Pacers Take Down Atlanta Hawks with SEVEN in Double Figures | Full Game Highlights",
+     "rank": 2
+    }
+   ]
   },
   "401910088": {
    "league": "NBA",
    "title": "Spurs 120–109 Raptors",
    "start": 1796259600000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "A4ex8z--kx0",
+     "title": "RAPTORS at SPURS | FULL GAME HIGHLIGHTS | December 2, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "OpG1OQnymmg",
+     "title": "HIGHLIGHTS: SPURS SECURE WIN OVER RAPTORS IN MIDWEEK MATCH UP",
+     "rank": 2
+    }
+   ]
   }
  },
  "clubs": {

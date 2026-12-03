@@ -1,5 +1,5 @@
 {
- "updated": 1796266600598,
+ "updated": 1796271357504,
  "team": "Man Utd",
  "fx": 0.83385,
  "players": [
@@ -1160,7 +1160,7 @@
    "minutes": 832,
    "goals": 0,
    "assists": 1,
-   "points": 40,
+   "points": 41,
    "recent": [
     {
      "round": 9,
@@ -1213,8 +1213,8 @@
      "minutes": 90,
      "goals": 0,
      "assists": 0,
-     "points": 4,
-     "bonus": 0,
+     "points": 5,
+     "bonus": 1,
      "date": "2026-12-02"
     }
    ]
@@ -1540,7 +1540,7 @@
    "minutes": 873,
    "goals": 1,
    "assists": 1,
-   "points": 39,
+   "points": 40,
    "recent": [
     {
      "round": 9,
@@ -1593,8 +1593,8 @@
      "minutes": 74,
      "goals": 0,
      "assists": 0,
-     "points": 2,
-     "bonus": 0,
+     "points": 3,
+     "bonus": 1,
      "date": "2026-12-02"
     }
    ]
