@@ -35,6 +35,8 @@ export const HOME_ROWS = [
   // Your YouTube favorites' newest uploads, right under the trailers (owner, Dec 1).
   { id: 'favuploads', title: 'Latest from your YouTube' },
   { id: 'youtube', title: 'Trending on YouTube' },
+  // Shorts and TikTok belong with the YouTube/video rows, never near the top (owner, Dec 3).
+  { id: 'shortvideos', title: 'Shorts & TikTok' },
   // Charts (Billboard): last by default; movable and hideable like any row (owner, Nov 29).
   { id: 'charts', title: 'Charts' },
 ];
@@ -43,22 +45,22 @@ export const HOME_ROWS = [
 export const DAYPARTS = [
   {
     id: 'morning', label: 'Morning edition', from: 5, to: 11,
-    rows: ['continue', 'newmusic', 'newvideos', 'teams', 'fresh', 'onnow', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'trailers', 'favuploads', 'youtube', 'recent'],
+    rows: ['continue', 'newmusic', 'newvideos', 'teams', 'fresh', 'onnow', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'trailers', 'favuploads', 'youtube', 'shortvideos', 'recent'],
     hero: ['teamsLive', 'continue', 'fresh', 'teamsPost', 'onnow', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'youtube'],
   },
   {
     id: 'afternoon', label: 'Afternoon edition', from: 11, to: 17,
-    rows: ['teams', 'onnow', 'continue', 'newmusic', 'newvideos', 'fresh', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'trailers', 'favuploads', 'youtube', 'recent'],
+    rows: ['teams', 'onnow', 'continue', 'newmusic', 'newvideos', 'fresh', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'trailers', 'favuploads', 'youtube', 'shortvideos', 'recent'],
     hero: ['teamsLive', 'onnow', 'continue', 'fresh', 'teamsPost', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'youtube'],
   },
   {
     id: 'prime', label: 'Prime time', from: 17, to: 23,
-    rows: ['teams', 'onnow', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'trailers', 'favuploads', 'youtube', 'fresh', 'continue', 'newmusic', 'newvideos', 'recent'],
+    rows: ['teams', 'onnow', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'trailers', 'favuploads', 'youtube', 'shortvideos', 'fresh', 'continue', 'newmusic', 'newvideos', 'recent'],
     hero: ['teamsLive', 'onnow', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'youtube', 'fresh', 'continue', 'teamsPost'],
   },
   {
     id: 'late', label: 'After hours', from: 23, to: 5,
-    rows: ['continue', 'newmusic', 'newvideos', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'trailers', 'favuploads', 'youtube', 'fresh', 'onnow', 'teams', 'recent'],
+    rows: ['continue', 'newmusic', 'newvideos', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'trailers', 'favuploads', 'youtube', 'shortvideos', 'fresh', 'onnow', 'teams', 'recent'],
     hero: ['continue', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'youtube', 'fresh', 'onnow', 'teamsLive', 'teamsPost'],
   },
 ];
@@ -133,6 +135,13 @@ export function homeLayout(saved) {
     if (row.id === 'youtube') {
       const at = order.indexOf('favuploads');
       const after = at >= 0 ? at : order.indexOf('trailers');
+      if (after >= 0) order.splice(after + 1, 0, row.id);
+      else order.push(row.id);
+      continue;
+    }
+    // Shorts & TikTok stay with the YouTube/video rows, never at the top of an older layout.
+    if (row.id === 'shortvideos') {
+      const after = order.indexOf('youtube') >= 0 ? order.indexOf('youtube') : order.indexOf('trailers');
       if (after >= 0) order.splice(after + 1, 0, row.id);
       else order.push(row.id);
       continue;

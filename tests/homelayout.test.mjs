@@ -29,7 +29,7 @@ test('the standard layout: every row in order and on; Ten, Top 10 and Trending o
 
 test('a saved layout: its order, The Ten after On now, unknown and repeated ids dropped', () => {
   const layout = homeLayout({ order: ['trending', 'gone', 'continue', 'trending'], hidden: ['onnow', 'gone'], banner: { netflix: true, teams: 'yes' } });
-  assert.deepEqual(layout.rows.map((row) => row.id), ['trending', ...PICK_ROW_IDS, 'continue', 'newmusic', 'newvideos', 'recent', 'teams', 'fresh', 'onnow', 'ten', 'netflix', 'trailers', 'favuploads', 'youtube', 'charts']);
+  assert.deepEqual(layout.rows.map((row) => row.id), ['trending', ...PICK_ROW_IDS, 'continue', 'newmusic', 'newvideos', 'recent', 'teams', 'fresh', 'onnow', 'ten', 'netflix', 'trailers', 'favuploads', 'youtube', 'shortvideos', 'charts']);
   assert.equal(layout.rows.find((row) => row.id === 'onnow').on, false);
   assert.equal(layout.banner.netflix, true);
   assert.equal(layout.banner.teams, true);
@@ -37,10 +37,15 @@ test('a saved layout: its order, The Ten after On now, unknown and repeated ids 
   assert.deepEqual(homeLayout('nonsense').rows.length, HOME_ROWS.length);
 });
 
-test('YouTube is the last row and a banner option, off by default and tied to its row', () => {
+test('the YouTube rows stay together, with Shorts & TikTok after Trending and above Charts', () => {
   const rows = homeLayout(null).rows.map((row) => row.id);
   assert.equal(rows[rows.indexOf('trailers') + 1], 'favuploads');
   assert.equal(rows[rows.indexOf('favuploads') + 1], 'youtube');
+  assert.equal(rows[rows.indexOf('youtube') + 1], 'shortvideos');
+  assert.equal(rows[rows.indexOf('shortvideos') + 1], 'charts');
+  const oldIds = homeLayout({ order: ['youtube', 'continue'] }).rows.map((row) => row.id);
+  assert.equal(oldIds[oldIds.indexOf('youtube') + 1], 'shortvideos');
+  assert.equal(oldIds.at(-1), 'charts');
   assert.ok(BANNER_PARTS.some((part) => part.id === 'youtube'));
   assert.equal(homeLayout(null).banner.youtube, false);
   let on = setBanner(homeLayout(null), 'youtube', true);
@@ -100,10 +105,10 @@ test('a daypart orders only the rows that are switched on', () => {
   const layout = homeLayout({ order: ['ten', 'continue'], hidden: ['teams'] });
   const visible = layout.rows.filter((row) => row.on);
   const prime = daypartFor(new Date(2026, 10, 24, 20));
-  assert.deepEqual(daypartOrder(prime, visible).map((row) => row.id), ['onnow', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'trailers', 'favuploads', 'youtube', 'fresh', 'continue', 'newmusic', 'newvideos', 'recent', 'charts']);
+  assert.deepEqual(daypartOrder(prime, visible).map((row) => row.id), ['onnow', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'trailers', 'favuploads', 'youtube', 'shortvideos', 'fresh', 'continue', 'newmusic', 'newvideos', 'recent', 'charts']);
   const all = homeLayout(null).rows.filter((row) => row.on);
-  assert.deepEqual(daypartOrder(prime, all).map((row) => row.id), ['teams', 'onnow', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'trailers', 'favuploads', 'youtube', 'fresh', 'continue', 'newmusic', 'newvideos', 'recent', 'charts']);
-  assert.deepEqual(daypartOrder(daypartFor(new Date(2026, 10, 24, 8)), all).map((row) => row.id), ['continue', 'newmusic', 'newvideos', 'teams', 'fresh', 'onnow', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'trailers', 'favuploads', 'youtube', 'recent', 'charts']);
+  assert.deepEqual(daypartOrder(prime, all).map((row) => row.id), ['teams', 'onnow', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'trailers', 'favuploads', 'youtube', 'shortvideos', 'fresh', 'continue', 'newmusic', 'newvideos', 'recent', 'charts']);
+  assert.deepEqual(daypartOrder(daypartFor(new Date(2026, 10, 24, 8)), all).map((row) => row.id), ['continue', 'newmusic', 'newvideos', 'teams', 'fresh', 'onnow', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'trailers', 'favuploads', 'youtube', 'shortvideos', 'recent', 'charts']);
 });
 
 test('New from your artists sits under Continue watching, also in older saved layouts', () => {
@@ -118,7 +123,7 @@ test('Charts is a row like the others: last by default, movable and hideable (ow
   assert.equal(standard.rows.at(-1).id, 'charts');
   assert.equal(homeLayout({ order: ['youtube', 'continue'] }).rows.at(-1).id, 'charts', 'older saved layouts get it last');
   const moved = moveRow(standard, 'charts', -1);
-  assert.deepEqual(moved.rows.slice(-2).map((row) => row.id), ['charts', 'youtube']);
+  assert.deepEqual(moved.rows.slice(-2).map((row) => row.id), ['charts', 'shortvideos']);
   assert.deepEqual(layoutData(setRow(standard, 'charts', false)).hidden, ['charts']);
 });
 
