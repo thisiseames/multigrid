@@ -1,5 +1,5 @@
 {
- "updated": 1796271307675,
+ "updated": 1796272915923,
  "games": {
   "401873084": {
    "league": "NFL",
@@ -1218,6 +1218,11 @@
    "sources": "feeds",
    "videos": [
     {
+     "id": "AySYQC5rUdE",
+     "title": "MAGIC at MAVERICKS | FULL GAME HIGHLIGHTS | December 2, 2026",
+     "rank": 3.5
+    },
+    {
      "id": "0VA57xzWY50",
      "title": "POSTGAME HIGHLIGHTS: ORLANDO MAGIC VS. DALLAS MAVERICKS 12.02.26 PRESENTED BY PLANET FITNESS",
      "rank": 2
@@ -1262,6 +1267,16 @@
      "id": "TgjQp_F3B1w",
      "title": "LAKERS at PELICANS | FULL GAME HIGHLIGHTS | December 2, 2026",
      "rank": 3.5
+    },
+    {
+     "id": "hI7Ow3xAjEM",
+     "title": "Bryce McGowens Highlights vs. Los Angeles Lakers 12/2/26",
+     "rank": 1
+    },
+    {
+     "id": "ugwS1r0g6JU",
+     "title": "Trey Murphy III Highlights vs. Los Angeles Lakers 12/2/26",
+     "rank": 1
     }
    ]
   },
@@ -1278,12 +1293,24 @@
     }
    ]
   },
+  "401910083": {
+   "league": "NBA",
+   "title": "Suns 116–101 Kings",
+   "start": 1796263200000,
+   "sources": "feeds",
+   "videos": []
+  },
   "401910085": {
    "league": "NBA",
    "title": "Hawks 119–127 Pacers",
    "start": 1796259600000,
    "sources": "feeds",
    "videos": [
+    {
+     "id": "QcDOxHanvgQ",
+     "title": "PACERS at HAWKS | FULL GAME HIGHLIGHTS | December 2, 2026",
+     "rank": 3.5
+    },
     {
      "id": "2HAbq06HCTU",
      "title": "Indiana Pacers Take Down Atlanta Hawks with SEVEN in Double Figures | Full Game Highlights",
@@ -1301,6 +1328,11 @@
      "id": "A4ex8z--kx0",
      "title": "RAPTORS at SPURS | FULL GAME HIGHLIGHTS | December 2, 2026",
      "rank": 3.5
+    },
+    {
+     "id": "CmTYuCsnues",
+     "title": "Toronto Raptors vs. San Antonio Spurs | NBA Highlights",
+     "rank": 3
     },
     {
      "id": "OpG1OQnymmg",
