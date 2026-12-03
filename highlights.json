@@ -1,5 +1,5 @@
 {
- "updated": 1796298197479,
+ "updated": 1796299789738,
  "games": {
   "401873084": {
    "league": "NFL",
@@ -455,19 +455,6 @@
      "id": "P1nxwhpKYfc",
      "title": "Defeat at Craven Cottage | Fulham 1-2 Bournemouth | Extended Highlights",
      "rank": 2.5
-    }
-   ]
-  },
-  "401879229": {
-   "league": "Premier League",
-   "title": "Everton 1–1 Liverpool",
-   "start": 1795953600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "KrrDwx7ohD4",
-     "title": "Everton FC vs. Liverpool FC | PREMIER LEAGUE HIGHLIGHTS | Week 12 | Fubo Canada",
-     "rank": 3.5
     }
    ]
   },
