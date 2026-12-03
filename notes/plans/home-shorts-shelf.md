@@ -165,5 +165,6 @@ Stretford Paddock · 2.7K   Joe Budden · 43K
 ## Status
 
 LIVE Dec 3, 2026. The row, tabs, 9:16 cards, lazy reads, rotating TikTok batch, start-at-video
-sources and both players are live. Shorts now takes one card per channel first, so two channels
-cannot fill the row. 738 tests; checked live at 1440 and 390. Live at `17ead57d`.
+sources and both players are live. Shorts takes one card per channel first, so two channels
+cannot fill the row. The last ten cards are kept on the device; a live refresh measured 0.53 s
+versus 18.03 s cold, with all ten cards. 738 tests; checked live at 1440 and 390. Live at `e7b0b96f`.
