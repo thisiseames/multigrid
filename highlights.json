@@ -1,5 +1,5 @@
 {
- "updated": 1796331506522,
+ "updated": 1796333099910,
  "games": {
   "401873086": {
    "league": "NFL",
@@ -47,29 +47,6 @@
      "id": "ARgv6d60ExE",
      "title": "Washington Commanders vs Arizona Cardinals Game Highlights | 2026 NFL Season Week 12",
      "rank": 3.5
-    }
-   ]
-  },
-  "401873093": {
-   "league": "NFL",
-   "title": "Chargers 10–35 Patriots",
-   "start": 1795986300000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "4y8FKixkDjA",
-     "title": "New England Patriots vs Los Angeles Chargers Game Highlights | 2026 NFL Season Week 12",
-     "rank": 3.5
-    },
-    {
-     "id": "hlRRDoz0QA8",
-     "title": "Chargers vs. Patriots Full Game Highlights | 2026 Week 12",
-     "rank": 2.5
-    },
-    {
-     "id": "gSWdSNw_3UE",
-     "title": "New England Patriots vs. Los Angeles Chargers Game Highlights | 2026 NFL Season",
-     "rank": 2
     }
    ]
   },
@@ -299,52 +276,6 @@
      "id": "r7LqscBwV0Y",
      "title": "RCD ESPANYOL 0 - 0 GETAFE CF | RESUMEN LALIGA EA SPORTS",
      "rank": 3.5
-    }
-   ]
-  },
-  "401910051": {
-   "league": "NBA",
-   "title": "Grizzlies 95–103 Lakers",
-   "start": 1795986000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "jdUuaAwqGsU",
-     "title": "LAKERS at GRIZZLIES | FULL GAME HIGHLIGHTS | November 29, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "IKajfs8MEAk",
-     "title": "Memphis Grizzlies Highlights vs Los Angeles Lakers",
-     "rank": 1
-    },
-    {
-     "id": "-wVjawDtnAs",
-     "title": "Kris Murray Highlights vs  Los Angeles Lakers",
-     "rank": 1
-    }
-   ]
-  },
-  "401910052": {
-   "league": "NBA",
-   "title": "Spurs 126–105 Celtics",
-   "start": 1795986000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "jVzL9SO-Q7Q",
-     "title": "CELTICS at SPURS | FULL GAME HIGHLIGHTS | November 29, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "ywBsMrvW37s",
-     "title": "HIGHLIGHTS: SPURS MOVE TO 17-4 WITH HOME WIN VS. BOSTON",
-     "rank": 2.5
-    },
-    {
-     "id": "ONcHNR137To",
-     "title": "Celtics fall to San Antonio Spurs 126 - 105 | Extended Highlights",
-     "rank": 2
     }
    ]
   },
@@ -1176,6 +1107,12 @@
  },
  "club": {
   "360": [
+   {
+    "id": "zv5ogp1rBy8",
+    "title": "Chelsea's Form Is WORRYING! Matisse Isn't Confident At All! | Chelsea vs Liverpool Preview",
+    "published": 1796331609000,
+    "source": "DR Sports"
+   },
    {
     "id": "9SgxEmqR9z8",
     "title": "What's Actually Going On In The CHAOS At Man United?! | Inside United w/ Laurie Whitwell",
