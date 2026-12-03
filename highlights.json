@@ -1,5 +1,5 @@
 {
- "updated": 1796260242988,
+ "updated": 1796261823086,
  "games": {
   "401873084": {
    "league": "NFL",
@@ -682,29 +682,6 @@
     }
    ]
   },
-  "401910050": {
-   "league": "NBA",
-   "title": "Rockets 131–93 76ers",
-   "start": 1795915800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "vNVDzx2JXSA",
-     "title": "76ERS at ROCKETS | FULL GAME HIGHLIGHTS | November 28, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "MIK8gC-Yjwg",
-     "title": "EXTENDED: 76ERS at ROCKETS | FULL GAME HIGHLIGHTS | November 28, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "PvV4g75Z94g",
-     "title": "Amen Thompson (20 points) Highlights vs. Philadelphia 76ers",
-     "rank": 1
-    }
-   ]
-  },
   "401910051": {
    "league": "NBA",
    "title": "Grizzlies 95–103 Lakers",
@@ -1359,6 +1336,12 @@
  },
  "club": {
   "360": [
+   {
+    "id": "XGRCBsylZBA",
+    "title": "These Constant MISTAKES Will Get Manchester United Relegated! | Paddock Analysis",
+    "published": 1796260826000,
+    "source": "Stretford Paddock"
+   },
    {
     "id": "pp-j_B8iLw0",
     "title": "Can ANYONE In LaLiga Stop Barcelona?!",
