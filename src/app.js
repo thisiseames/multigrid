@@ -12916,17 +12916,20 @@ async function loadShortsShelf(onUpdate) {
   if (!selected.length) return { cards: [], empty: 'no-shorts' };
   const chosen = [];
   let lastDone = 0;
-  // Six channels normally make ten cards. A few more only if those were thin.
-  for (const channel of selected.slice(0, 6)) {
+  // One Short per channel first. Read up to ten channels (with two spare tries if some have
+  // none or fail), so two channels with long Shorts tabs cannot fill the whole row.
+  for (const channel of selected.slice(0, SHELF_CARDS + 2)) {
     const delay = lastDone ? lastDone + 3500 - Date.now() : 0;
     if (delay > 0) await shelfWait(delay);
     const began = Date.now();
     const data = await loadYouTubeChannel(channel.id, { tab: 'shorts' }).catch(() => null);
     lastDone = Date.now() - began < 200 ? 0 : Date.now();
-    if (data?.shorts?.length) chosen.push({ ...channel, shorts: data.shorts });
-    const cards = shelfShorts(chosen);
-    if (cards.length) onUpdate?.(cards);
-    if (cards.length >= SHELF_CARDS) break;
+    if (data?.shorts?.length) {
+      chosen.push({ ...channel, shorts: data.shorts });
+      const preview = chosen.map((item) => shelfShorts([item], { limit: 1 })[0]).filter(Boolean);
+      if (preview.length) onUpdate?.(preview);
+    }
+    if (chosen.length >= SHELF_CARDS) break;
   }
   const cards = shelfShorts(chosen);
   return { cards, empty: cards.length ? '' : 'no-shorts' };

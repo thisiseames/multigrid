@@ -32,9 +32,10 @@ A new Home row, **Shorts & TikTok**, with a **Shorts** tab and a **TikTok** tab.
 ## 3. Defaults
 
 1. **Cards:** 8 per tab.
-2. **Shorts source:** the ticked channels from Reels → SHORTS. On a cold shelf, read up to
-   6 channels, stop at 10 cards, and reuse the existing 10-minute channel cache. If those
-   channels have fewer than 8 Shorts, read the next selected channels until 8 or the list ends.
+2. **Shorts source:** the ticked channels from Reels → SHORTS. On a cold shelf, take **one Short
+   per channel first** and read up to 10 channels (12 attempts when some have none or fail), so
+   two channels with long Shorts tabs cannot fill the row. Reuse the existing 10-minute channel
+   cache. After ten channels, fill any remaining cards from later rounds.
 3. **TikTok source:** a rotating batch of 10 Following accounts per shelf refresh, one newest
    video each. Starred/dock accounts still lead. A saved cursor means the next refresh starts
    with different accounts instead of the same first ten.

@@ -17,6 +17,13 @@ test('the Shorts shelf mixes channels, keeps 10 and never repeats a Short', () =
   assert.deepEqual([cards[0].channelId, cards[0].channelName], ['a', 'Channel a']);
 });
 
+test('ten channels each get one card before any channel repeats', () => {
+  const channels = Array.from({ length: 10 }, (_, index) => channel(`c${index}`, [short(`c${index}-1`), short(`c${index}-2`)]));
+  const cards = shelfShorts(channels);
+  assert.deepEqual(cards.map((card) => card.channelId), channels.map((item) => item.id));
+  assert.equal(new Set(cards.map((card) => card.channelId)).size, 10);
+});
+
 test('the Shorts shelf skips channels with nothing and caps below 10', () => {
   const cards = shelfShorts([channel('a', []), channel('b', [short('b1')])], { limit: 3 });
   assert.deepEqual(cards.map((card) => card.id), ['b1']);
