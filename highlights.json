@@ -1,42 +1,6 @@
 {
- "updated": 1796320456784,
+ "updated": 1796322026301,
  "games": {
-  "401873084": {
-   "league": "NFL",
-   "title": "Vikings 28–14 Falcons",
-   "start": 1795975200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "PZbioPAkTXA",
-     "title": "Atlanta Falcons vs. Minnesota Vikings Game Highlights | NFL 2026 Season Week 12",
-     "rank": 3.5
-    },
-    {
-     "id": "xWoXQZh5blc",
-     "title": "Minnesota Vikings Game Highlights vs. Atlanta Falcons | 2026 Regular Season Week 12",
-     "rank": 2.5
-    }
-   ]
-  },
-  "401873085": {
-   "league": "NFL",
-   "title": "Texans 26–23 Ravens",
-   "start": 1795975200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "2UOGxHxrq1w",
-     "title": "Baltimore Ravens vs. Houston Texans Game Highlights | NFL 2026 Season Week 12",
-     "rank": 3.5
-    },
-    {
-     "id": "UL2a1Ay1FFs",
-     "title": "Jesse Minter Recaps Ravens' Overtime Loss to Texans | Baltimore Ravens",
-     "rank": 1.5
-    }
-   ]
-  },
   "401873086": {
    "league": "NFL",
    "title": "Browns 13–16 Raiders",
@@ -52,88 +16,6 @@
      "id": "jlQOBuTc0n8",
      "title": "Browns vs. Raiders Postgame Recap | Cleveland Browns",
      "rank": 2.5
-    }
-   ]
-  },
-  "401873087": {
-   "league": "NFL",
-   "title": "Bengals 19–9 Saints",
-   "start": 1795975200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "q_oHaSZLQ4Y",
-     "title": "New Orleans Saints vs. Cincinnati Bengals Game Highlights | NFL 2026 Season Week 12",
-     "rank": 3.5
-    },
-    {
-     "id": "s-8C58eNmU0",
-     "title": "Kellen Moore Recaps Saints' Loss to Cincinnati Bengals",
-     "rank": 1.5
-    },
-    {
-     "id": "3fmKTQ8IBfk",
-     "title": "Saints-Bengals Week 12 Recap, Look Ahead to Week 13 vs. Packers | Saints HQ",
-     "rank": 1.5
-    }
-   ]
-  },
-  "401873088": {
-   "league": "NFL",
-   "title": "Colts 30–34 Giants",
-   "start": 1795975200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "rNUTGdo8t0Q",
-     "title": "New York Giants vs. Indianapolis Colts Game Highlights | NFL 2026 Season Week 12",
-     "rank": 3.5
-    },
-    {
-     "id": "ouNQAU_ZN-k",
-     "title": "Highlights: Giants vs. Colts | 2026 Regular Season Week 12 | New York Giants",
-     "rank": 1.5
-    }
-   ]
-  },
-  "401873089": {
-   "league": "NFL",
-   "title": "Dolphins 12–23 Jets",
-   "start": 1795975200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "Y9Ne4bTAgPg",
-     "title": "New York Jets vs Miami Dolphins Game Highlights | 2026 NFL Season Week 12",
-     "rank": 3.5
-    },
-    {
-     "id": "KWEnOwEJ7zY",
-     "title": "GAME HIGHLIGHTS: Jets Defeat Dolphins in Miami",
-     "rank": 2
-    }
-   ]
-  },
-  "401873090": {
-   "league": "NFL",
-   "title": "Jaguars 37–20 Titans",
-   "start": 1795975200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "Avdf5AnKaFc",
-     "title": "Tennessee Titans vs Jacksonville Jaguars Game Highlights | 2026 NFL Season Week 12",
-     "rank": 3.5
-    },
-    {
-     "id": "z9PdMHc__4k",
-     "title": "Titans vs. Jaguars Week 12 Highlights | Jacksonville Jaguars",
-     "rank": 2
-    },
-    {
-     "id": "kcmLdvB7yMo",
-     "title": "Liam Coen Recaps Win Over the Titans in Week 12 | Jacksonville Jaguars",
-     "rank": 2
     }
    ]
   },
@@ -1361,6 +1243,12 @@
  },
  "club": {
   "360": [
+   {
+    "id": "UbROlnkZGY8",
+    "title": "ABBI BELIEVES! Spurs WILL RISE & SHOCK Arsenal...",
+    "published": 1796320828000,
+    "source": "DR Sports"
+   },
    {
     "id": "FELrA9AGeeE",
     "title": "What Could Happen If Manchester United DROPPED To The Championship?! | Off The Bar",
