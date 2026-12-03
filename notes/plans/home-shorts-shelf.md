@@ -31,7 +31,7 @@ A new Home row, **Shorts & TikTok**, with a **Shorts** tab and a **TikTok** tab.
 
 ## 3. Defaults
 
-1. **Cards:** 8 per tab.
+1. **Cards:** 10 per tab.
 2. **Shorts source:** the ticked channels from Reels → SHORTS. On a cold shelf, take **one Short
    per channel first** and read up to 10 channels (12 attempts when some have none or fail), so
    two channels with long Shorts tabs cannot fill the row. Reuse the existing 10-minute channel
@@ -42,8 +42,9 @@ A new Home row, **Shorts & TikTok**, with a **Shorts** tab and a **TikTok** tab.
 4. **Default tab:** Shorts. Switching tabs does not reset the other tab.
 5. **Placement:** after `youtube`, before `charts`. Existing saved Home layouts insert the new
    row in that same place, not at the bottom of their custom order.
-6. **First load:** covers fill in as the free reads answer. Cached cards show immediately.
-   No blank full-page spinner.
+6. **First load:** ten placeholder cards, then covers fill in as the free reads answer. The
+   last cards are kept on the device, so every later refresh paints them immediately. No blank
+   full-page spinner and no one-card-at-a-time refresh.
 
 ## 4. How it works
 
@@ -51,7 +52,7 @@ A new Home row, **Shorts & TikTok**, with a **Shorts** tab and a **TikTok** tab.
 - Uses `uniqueYouTubeChannels(listFavorites())` and `selectedShortsChannels`.
 - Reads the same channel tabs as the Shorts feed, using `loadYouTubeChannel(id, { tab: 'shorts' })`.
   One channel at a time, about 3.5 seconds apart, with the same 10-second cooldown after a 429.
-- Mixes the channels round-robin so one channel cannot fill the shelf.
+- Takes one card per channel first, then later rounds, so one channel cannot fill the shelf.
 - A card carries the Short id, title, cover, views and channel name.
 
 ### TikTok tab
@@ -75,12 +76,17 @@ A new Home row, **Shorts & TikTok**, with a **Shorts** tab and a **TikTok** tab.
 
 ## 5. Loading and caching
 
-- Start reading only when the shelf scrolls into view, not on every Home open.
+- Keep the last ten cards on the device in `multigrid.shelfcache.v1` (seven days). A refresh
+  paints them at once; there is no empty row and no one-card-at-a-time reload.
+- A cache newer than ten minutes needs no reads. An older cache shows at once and refreshes
+  silently; the completed set swaps in once, so cards do not pop in one by one.
+- A failed refresh keeps the cards already on screen instead of replacing them with an error.
+- A first visit shows ten skeleton cards and starts warming about two seconds after Home
+  settles, even before the row is scrolled into view.
+- Partial progress is saved: refreshing halfway through a first load keeps the cards already
+  found and continues in the background.
 - One shelf promise is shared: a Home redraw must not start another read.
-- Shorts channel tabs stay cached ten minutes (existing cache).
-- TikTok account embeds stay cached ten minutes (existing cache).
-- The first card can appear after a few seconds; the rest fill in place and never move a card
-  the owner is already looking at.
+- Shorts channel tabs and TikTok account embeds keep their existing ten-minute caches.
 - Switching tabs loads that tab's data only when it is first shown.
 
 ## 6. Empty and failure states

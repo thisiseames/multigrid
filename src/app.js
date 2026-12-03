@@ -12894,14 +12894,36 @@ function playFromHome(input, page = '') {
 
 /* ---------- Home: Shorts & TikTok shelf ---------- */
 
-// The row sits with the YouTube rows at the bottom. It reads nothing until it scrolls into
-// view; the channel/account caches keep a redraw from starting the reads again.
+// The row sits with the YouTube rows at the bottom. Its cards are kept on the device, so a
+// refresh paints the row at once and refreshes silently instead of filling one card at a time.
 const SHELF_TTL = 10 * 60 * 1000;
+const SHELF_KEEP = 7 * 24 * 60 * 60 * 1000;
+const SHELF_STORE = 'multigrid.shelfcache.v1';
 const SHELF_CURSOR_KEY = 'multigrid.shelfcursor.v1';
 let shelfTab = 'shorts';
-const shelfCache = { shorts: null, tiktok: null };
 const shelfAsks = new Map();
 const shelfWait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const cleanShelfCard = (card) => (card && typeof card.id === 'string' && card.id && typeof card.title === 'string' ? card : null);
+function readShelfCache() {
+  const empty = { shorts: null, tiktok: null };
+  try {
+    const saved = JSON.parse(localStorage.getItem(SHELF_STORE) || 'null');
+    for (const kind of ['shorts', 'tiktok']) {
+      const entry = saved?.[kind];
+      if (!entry || !Number.isFinite(entry.at) || Date.now() - entry.at > SHELF_KEEP || !Array.isArray(entry.cards)) continue;
+      const cards = entry.cards.map(cleanShelfCard).filter(Boolean).slice(0, SHELF_CARDS);
+      if (cards.length) empty[kind] = { at: entry.at, key: String(entry.key || ''), cards, empty: '', partial: Boolean(entry.partial) };
+    }
+  } catch { /* unreadable cache: start clean */ }
+  return empty;
+}
+const shelfCache = readShelfCache();
+const saveShelfCache = () => {
+  try {
+    localStorage.setItem(SHELF_STORE, JSON.stringify({ shorts: shelfCache.shorts, tiktok: shelfCache.tiktok }));
+  } catch { /* not remembered */ }
+};
 
 const shelfChannels = () => selectedShortsChannels(readShortsSettings(), uniqueYouTubeChannels(listFavorites()));
 const shelfCursor = () => {
@@ -12932,7 +12954,7 @@ async function loadShortsShelf(onUpdate) {
     if (chosen.length >= SHELF_CARDS) break;
   }
   const cards = shelfShorts(chosen);
-  return { cards, empty: cards.length ? '' : 'no-shorts' };
+  return { cards, empty: cards.length ? '' : (selected.length ? 'failed' : 'no-shorts') };
 }
 
 async function loadTikTokShelf(onUpdate) {
@@ -12959,7 +12981,7 @@ async function loadTikTokShelf(onUpdate) {
   };
   await Promise.all(Array.from({ length: 3 }, worker));
   const cards = shelfTikToks(loaded);
-  return { cards, empty: cards.length ? '' : 'no-tiktok' };
+  return { cards, empty: cards.length ? '' : 'failed' };
 }
 
 function shelfKey(kind) {
@@ -12970,13 +12992,24 @@ async function ensureShelf(kind, onUpdate) {
   if (kind === 'tiktok') await loadTikTokFeeds().catch(() => null);
   const key = kind === 'shorts' ? shelfKey('shorts') : tiktokMenuAccounts().map((account) => account.handle.toLocaleLowerCase()).join('|');
   const known = shelfCache[kind];
-  if (known && known.key === key && Date.now() - known.at < SHELF_TTL) return known;
+  if (known && known.key === key && !known.partial && Date.now() - known.at < SHELF_TTL) return known;
   const askKey = `${kind}:${key}`;
   if (shelfAsks.has(askKey)) return shelfAsks.get(askKey);
-  const ask = (kind === 'shorts' ? loadShortsShelf(onUpdate) : loadTikTokShelf(onUpdate))
+  // Keep partial progress too: refreshing halfway through a first load still shows the cards
+  // already found, then continues the read in the background.
+  const progress = onUpdate ? (cards) => {
+    if (!cards?.length) return;
+    shelfCache[kind] = { key, at: Date.now(), cards, empty: '', partial: true };
+    saveShelfCache();
+    onUpdate(cards);
+  } : null;
+  const ask = (kind === 'shorts' ? loadShortsShelf(progress) : loadTikTokShelf(progress))
     .then((result) => {
+      // A network miss must not wipe cards already on screen; the next Home draw tries again.
+      if (!result.cards.length && result.empty === 'failed' && shelfCache[kind]?.cards?.length) return shelfCache[kind];
       const value = { ...result, key, at: Date.now() };
       shelfCache[kind] = value;
+      saveShelfCache();
       return value;
     })
     .finally(() => shelfAsks.delete(askKey));
@@ -12985,7 +13018,7 @@ async function ensureShelf(kind, onUpdate) {
 }
 
 function shelfSkeleton(list) {
-  list.replaceChildren(...Array.from({ length: 4 }, () => el('li', { class: 'hcard shelf-card shelf-skeleton' },
+  list.replaceChildren(...Array.from({ length: SHELF_CARDS }, () => el('li', { class: 'hcard shelf-card shelf-skeleton' },
     el('span', { class: 'hcard-art shelf-art skeleton' }))));
 }
 
@@ -13031,16 +13064,19 @@ async function paintShelf(row) {
   const list = row.querySelector('.shelf-hrow');
   if (!list) return;
   const known = shelfCache[kind];
-  if (known?.cards?.length) {
-    list.replaceChildren(...known.cards.map((card) => shelfCard(card, kind)));
-  } else shelfSkeleton(list);
+  const cached = Boolean(known?.cards?.length);
+  if (cached) list.replaceChildren(...known.cards.map((card) => shelfCard(card, kind)));
+  else shelfSkeleton(list);
   const notes = {
     'no-shorts': 'Add YouTube channels in Reels → SHORTS.',
     'no-tiktok': 'Choose accounts in TikTok → Following.',
+    failed: "Couldn't load these right now. Try again in a minute.",
     none: 'No videos right now.',
   };
   try {
-    const result = await ensureShelf(kind, (cards) => {
+    // With cards already on screen, wait for the whole refresh and swap it in once. Without
+    // them, show each channel as it answers so the row is not empty for the whole read.
+    const result = await ensureShelf(kind, cached ? null : (cards) => {
       if (!row.isConnected || row.dataset.shelfTab !== kind) return;
       list.replaceChildren(...cards.map((card) => shelfCard(card, kind)));
     });
@@ -13048,7 +13084,9 @@ async function paintShelf(row) {
     if (result.cards.length) list.replaceChildren(...result.cards.map((card) => shelfCard(card, kind)));
     else shelfNote(list, notes[result.empty] || notes.none);
   } catch {
-    if (row.isConnected && row.dataset.shelfTab === kind) shelfNote(list, "Couldn't load these right now. Try again in a minute.");
+    if (row.isConnected && row.dataset.shelfTab === kind) {
+      if (!cached) shelfNote(list, notes.failed);
+    }
   }
 }
 
@@ -13073,6 +13111,11 @@ function shortShelfSection() {
     const known = shelfCache[shelfTab];
     if (known?.cards?.length) { paintShelf(row); return; }
     if (!('IntersectionObserver' in window)) { paintShelf(row); return; }
+    // Warm the row after the Home screen settles, even before it is scrolled into view, so a
+    // first visit is not still filling when the owner reaches the bottom. One shared ask.
+    setTimeout(() => {
+      if (row.isConnected && !$('home').hidden) paintShelf(row);
+    }, 2000);
     const seen = new IntersectionObserver((entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
       seen.disconnect();
