@@ -3679,6 +3679,16 @@ body.is-phone .grid.is-pip .tile.is-pip-inset.is-pip-upper2.is-pip-two-lives-bel
 .hcard-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 0 2px; }
 .hcard-text b { font-size: 14px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hcard-text small { font-size: 12.5px; color: rgba(255, 255, 255, .6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Shorts & TikTok: vertical cards in the Home video group. */
+.hcard.shelf-card { width: clamp(150px, 12vw, 190px); }
+.shelf-art { aspect-ratio: 9 / 16; }
+.shelf-art > img { object-fit: cover; opacity: 1; }
+.shelf-art .title-card { padding: 12px; }
+.shelf-skeleton .shelf-art { height: auto; aspect-ratio: 9 / 16; }
+.shelf-empty { flex: 1 0 100%; margin: 4px 0; padding: 0 2px; font-size: 12.5px; color: rgba(255, 255, 255, .55); }
+body.is-phone .hcard.shelf-card { width: min(38vw, 150px); }
+body.is-phone .shelf-art { border-radius: 8px; }
+body.is-phone .shelf-empty { padding: 0 2px; }
 
 /* Phone home: the same rows, sized for a phone and the bottom tabs. */
 body.is-phone .home-hero { height: min(33vh, 300px); min-height: 220px; }

@@ -71,6 +71,8 @@ import {
 } from './on-screen.js';
 import { onStageSearchUrl, pickLivePerformances } from './on-stage.js';
 import { readShortsSettings, selectedShortsChannels, uniqueYouTubeChannels, writeShortsSettings, mergeShortsSeen, shortsSeenMap, writeShortsSeen } from './shorts.js';
+import { SHELF_CARDS, nextShelfAccounts, shelfShorts, shelfTikToks } from './short-shelf.js';
+import { loadTikTokAccount } from './tiktok-profile.js';
 import { bestTmdbMatch, favoriteTitle, searchTmdbTitles, tmdbPosterUrl } from './series-search.js';
 import { collectionIdFromMovieHtml, franchiseCandidatesQuery, franchiseKey, franchisePartsQuery, franchiseState, hasStoryOrder, isFuture, nextEntry, orderFranchise, parseFranchiseCandidates, parseFranchiseParts, parseMoviePoster, parseTmdbCollection, shortDate } from './franchise.js';
 import {
@@ -12890,6 +12892,194 @@ function playFromHome(input, page = '') {
   addStream(input, { mode: 'add' }, '', page);
 }
 
+/* ---------- Home: Shorts & TikTok shelf ---------- */
+
+// The row sits with the YouTube rows at the bottom. It reads nothing until it scrolls into
+// view; the channel/account caches keep a redraw from starting the reads again.
+const SHELF_TTL = 10 * 60 * 1000;
+const SHELF_CURSOR_KEY = 'multigrid.shelfcursor.v1';
+let shelfTab = 'shorts';
+const shelfCache = { shorts: null, tiktok: null };
+const shelfAsks = new Map();
+const shelfWait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const shelfChannels = () => selectedShortsChannels(readShortsSettings(), uniqueYouTubeChannels(listFavorites()));
+const shelfCursor = () => {
+  try { return Math.max(0, Number(localStorage.getItem(SHELF_CURSOR_KEY)) || 0); } catch { return 0; }
+};
+const saveShelfCursor = (value) => {
+  try { localStorage.setItem(SHELF_CURSOR_KEY, String(value)); } catch { /* not remembered */ }
+};
+
+async function loadShortsShelf(onUpdate) {
+  const selected = shelfChannels();
+  if (!selected.length) return { cards: [], empty: 'no-shorts' };
+  const chosen = [];
+  let lastDone = 0;
+  // Four channels normally make eight cards. A few more only if those were thin.
+  for (const channel of selected.slice(0, 6)) {
+    const delay = lastDone ? lastDone + 3500 - Date.now() : 0;
+    if (delay > 0) await shelfWait(delay);
+    const began = Date.now();
+    const data = await loadYouTubeChannel(channel.id, { tab: 'shorts' }).catch(() => null);
+    lastDone = Date.now() - began < 200 ? 0 : Date.now();
+    if (data?.shorts?.length) chosen.push({ ...channel, shorts: data.shorts });
+    const cards = shelfShorts(chosen);
+    if (cards.length) onUpdate?.(cards);
+    if (cards.length >= SHELF_CARDS) break;
+  }
+  const cards = shelfShorts(chosen);
+  return { cards, empty: cards.length ? '' : 'no-shorts' };
+}
+
+async function loadTikTokShelf(onUpdate) {
+  await loadTikTokFeeds().catch(() => null);
+  const accounts = tiktokMenuAccounts();
+  if (!accounts.length) return { cards: [], empty: 'no-tiktok' };
+  const batch = nextShelfAccounts(accounts, shelfCursor(), { limit: SHELF_CARDS });
+  saveShelfCursor(batch.cursor);
+  const loaded = [];
+  let next = 0;
+  const worker = async () => {
+    while (next < batch.accounts.length) {
+      const account = batch.accounts[next++];
+      const data = await loadTikTokAccount(account.handle).catch(() => null);
+      if (!data?.videos?.length) continue;
+      loaded.push({
+        handle: data.user?.handle || account.handle,
+        name: data.user?.name || account.handle,
+        avatar: data.user?.avatar || '',
+        videos: data.videos,
+      });
+      onUpdate?.(shelfTikToks(loaded));
+    }
+  };
+  await Promise.all(Array.from({ length: 3 }, worker));
+  const cards = shelfTikToks(loaded);
+  return { cards, empty: cards.length ? '' : 'no-tiktok' };
+}
+
+function shelfKey(kind) {
+  return kind === 'shorts' ? shelfChannels().map((channel) => channel.id).join('|') : '';
+}
+
+async function ensureShelf(kind, onUpdate) {
+  if (kind === 'tiktok') await loadTikTokFeeds().catch(() => null);
+  const key = kind === 'shorts' ? shelfKey('shorts') : tiktokMenuAccounts().map((account) => account.handle.toLocaleLowerCase()).join('|');
+  const known = shelfCache[kind];
+  if (known && known.key === key && Date.now() - known.at < SHELF_TTL) return known;
+  const askKey = `${kind}:${key}`;
+  if (shelfAsks.has(askKey)) return shelfAsks.get(askKey);
+  const ask = (kind === 'shorts' ? loadShortsShelf(onUpdate) : loadTikTokShelf(onUpdate))
+    .then((result) => {
+      const value = { ...result, key, at: Date.now() };
+      shelfCache[kind] = value;
+      return value;
+    })
+    .finally(() => shelfAsks.delete(askKey));
+  shelfAsks.set(askKey, ask);
+  return ask;
+}
+
+function shelfSkeleton(list) {
+  list.replaceChildren(...Array.from({ length: 4 }, () => el('li', { class: 'hcard shelf-card shelf-skeleton' },
+    el('span', { class: 'hcard-art shelf-art skeleton' }))));
+}
+
+function shelfNote(list, text) {
+  list.replaceChildren(el('li', { class: 'shelf-empty', textContent: text }));
+}
+
+function shelfCard(card, kind) {
+  const title = card.title || 'Untitled';
+  const meta = kind === 'shorts'
+    ? [card.channelName, card.views].filter(Boolean).join(' · ')
+    : [`@${card.handle}`, card.views].filter(Boolean).join(' · ');
+  const art = el('span', { class: 'hcard-art shelf-art' });
+  const fallback = () => art.replaceChildren(el('span', { class: 'title-card' },
+    el('span', { class: 'title-card-kind', textContent: kind === 'shorts' ? 'Shorts' : 'TikTok' }),
+    el('span', { class: 'title-card-name', textContent: title })));
+  if (card.cover) {
+    const image = el('img', { src: card.cover, alt: '', loading: 'lazy', decoding: 'async', referrerPolicy: 'no-referrer' });
+    image.addEventListener('error', fallback, { once: true });
+    art.append(image);
+  } else fallback();
+  const input = kind === 'shorts'
+    ? (card.channelId ? `shorts:feed:${card.channelId}:${card.id}` : 'shorts:feed')
+    : (card.handle ? `tiktokfeed:following:${card.handle}:${card.id}` : FOLLOWING_INPUT);
+  const button = el('button', {
+    type: 'button', class: 'hcard-main', title,
+    on: { click: () => playFromHome(input) },
+  }, art, el('span', { class: 'hcard-text' },
+    el('b', { textContent: title }),
+    meta ? el('small', { textContent: meta }) : null));
+  button.dataset.shelfInput = input;
+  return el('li', { class: 'hcard shelf-card' }, button);
+}
+
+async function paintShelf(row) {
+  const kind = shelfTab;
+  row.dataset.shelfTab = kind;
+  for (const tab of row.querySelectorAll('.shelf-tab')) {
+    const on = tab.dataset.shelf === kind;
+    tab.classList.toggle('is-on', on);
+    tab.setAttribute('aria-selected', String(on));
+  }
+  const list = row.querySelector('.shelf-hrow');
+  if (!list) return;
+  const known = shelfCache[kind];
+  if (known?.cards?.length) {
+    list.replaceChildren(...known.cards.map((card) => shelfCard(card, kind)));
+  } else shelfSkeleton(list);
+  const notes = {
+    'no-shorts': 'Add YouTube channels in Reels → SHORTS.',
+    'no-tiktok': 'Choose accounts in TikTok → Following.',
+    none: 'No videos right now.',
+  };
+  try {
+    const result = await ensureShelf(kind, (cards) => {
+      if (!row.isConnected || row.dataset.shelfTab !== kind) return;
+      list.replaceChildren(...cards.map((card) => shelfCard(card, kind)));
+    });
+    if (!row.isConnected || row.dataset.shelfTab !== kind) return;
+    if (result.cards.length) list.replaceChildren(...result.cards.map((card) => shelfCard(card, kind)));
+    else shelfNote(list, notes[result.empty] || notes.none);
+  } catch {
+    if (row.isConnected && row.dataset.shelfTab === kind) shelfNote(list, "Couldn't load these right now. Try again in a minute.");
+  }
+}
+
+function shortShelfSection() {
+  const row = el('section', { class: 'home-row shelf-row' });
+  const tabs = el('div', { class: 'youtube-tabs shelf-tabs', role: 'tablist', aria: { label: 'Shorts & TikTok' } },
+    ...['shorts', 'tiktok'].map((kind) => {
+      const tab = el('button', {
+        type: 'button', role: 'tab', class: `youtube-tab shelf-tab${kind === shelfTab ? ' is-on' : ''}`,
+        aria: { selected: String(kind === shelfTab) },
+        textContent: kind === 'shorts' ? 'Shorts' : 'TikTok',
+        on: { click() { shelfTab = kind; paintShelf(row); } },
+      });
+      tab.dataset.shelf = kind;
+      return tab;
+    }));
+  const list = el('ul', { class: 'hrow shelf-hrow' });
+  row.append(el('h3', { class: 'home-title', textContent: 'Shorts & TikTok' }), tabs, list);
+  shelfSkeleton(list);
+  requestAnimationFrame(() => {
+    if (!row.isConnected) return;
+    const known = shelfCache[shelfTab];
+    if (known?.cards?.length) { paintShelf(row); return; }
+    if (!('IntersectionObserver' in window)) { paintShelf(row); return; }
+    const seen = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      seen.disconnect();
+      if (row.isConnected) paintShelf(row);
+    }, { root: row.closest('.home-rows'), rootMargin: '300px' });
+    seen.observe(row);
+  });
+  return row;
+}
+
 async function drawHome() {
   const home = $('home');
   const asked = ++homeAsked;
@@ -13169,6 +13359,7 @@ async function drawHome() {
     .filter((category) => category && typeof category.id === 'string' && typeof category.name === 'string'
       && Array.isArray(category.entries) && category.entries.length);
   const youtubeSection = youtubeCategories.length ? youtubeRow(youtubeCategories) : null;
+  const shelfSection = shortShelfSection();
   const youtubeTop = (youtubeCategories.find((category) => category.id === 'all')?.entries
     ?? youtubeCategories[0]?.entries ?? []).slice(0, 3).map(youtubeCard);
   const homeCharts = chartsView(chartsData);
@@ -13191,9 +13382,10 @@ async function drawHome() {
     row.id,
     row.id === 'ten' ? withPickOne(homeRow(row.title, tenTop, tenNote))
       : row.id === 'youtube' ? youtubeSection
-        // Daypart home leaves Charts out, as before it was a row.
-        : row.id === 'charts' ? (preview ? null : chartsSection)
-          : homeRow(row.title, rowItems[row.id] ?? []),
+        : row.id === 'shortvideos' ? shelfSection
+          // Daypart home leaves Charts out, as before it was a row.
+          : row.id === 'charts' ? (preview ? null : chartsSection)
+            : homeRow(row.title, rowItems[row.id] ?? []),
   ]));
   // Only rows with something to show count for the Matchday drop position. An empty/hidden
   // Trending row must not leave the Reaction row above the real bottom rows.
