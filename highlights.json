@@ -1,5 +1,5 @@
 {
- "updated": 1796310888414,
+ "updated": 1796312478335,
  "games": {
   "401873084": {
    "league": "NFL",
@@ -478,19 +478,6 @@
     {
      "id": "r7LqscBwV0Y",
      "title": "RCD ESPANYOL 0 - 0 GETAFE CF | RESUMEN LALIGA EA SPORTS",
-     "rank": 3.5
-    }
-   ]
-  },
-  "401882794": {
-   "league": "LaLiga",
-   "title": "Deportivo 1–5 Barcelona",
-   "start": 1795965300000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "vs2MdiqjJkM",
-     "title": "RC DEPORTIVO 1 - 5 FC BARCELONA | RESUMEN LALIGA EA SPORTS",
      "rank": 3.5
     }
    ]
@@ -1465,7 +1452,7 @@
    },
    {
     "id": "NVovLmNrwTM",
-    "title": "Pochettino's Men Beaten Again | Newcastle 2-0 Manchester United",
+    "title": "Pochettino's Men Beaten Again | Newcastle 2-1 Manchester United",
     "published": 1796284800000,
     "source": "No Question About That"
    },
@@ -1533,12 +1520,6 @@
     "id": "ykCy2pDw900",
     "title": "Mauricio Pochettino: Manchester United ‘need to be tough’ | Premier League",
     "published": 1796253968000,
-    "source": "NBC Sports"
-   },
-   {
-    "id": "tMxxs8-3L0c",
-    "title": "Luke Shaw: Manchester United ‘not good enough’ against Newcastle | Premier League",
-    "published": 1796253475000,
     "source": "NBC Sports"
    },
    {
@@ -1828,12 +1809,6 @@
     "title": "I've Never Felt Like This Before About Manchester United",
     "published": 1795978049000,
     "source": "MinaFootball"
-   },
-   {
-    "id": "VcfYStnLRZ8",
-    "title": "Frimpong Sabotages Liverpool Yet Again. SELL HIM NOW!!!",
-    "published": 1795965335000,
-    "source": "Adikastakes"
    }
   ]
  }
