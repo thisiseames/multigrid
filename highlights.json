@@ -1,5 +1,5 @@
 {
- "updated": 1796266565366,
+ "updated": 1796268149534,
  "games": {
   "401873084": {
    "league": "NFL",
@@ -1164,6 +1164,11 @@
    "sources": "feeds",
    "videos": [
     {
+     "id": "BxCERFHfj1k",
+     "title": "GRIZZLIES at PISTONS | FULL GAME HIGHLIGHTS | December 2, 2026",
+     "rank": 3.5
+    },
+    {
      "id": "PyAO2iL6LOY",
      "title": "Ty Jerome Highlights vs Detroit Pistons",
      "rank": 0.5
@@ -1171,11 +1176,6 @@
     {
      "id": "rWq8p-__-dA",
      "title": "Memphis Grizzlies Highlights vs Detroit Pistons",
-     "rank": 0.5
-    },
-    {
-     "id": "ByZtmfeuXwk",
-     "title": "Taylor Hendricks Highlights vs Detroit Pistons",
      "rank": 0.5
     }
    ]
@@ -1198,7 +1198,13 @@
    "title": "Celtics 105–99 Hornets",
    "start": 1796257800000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "gn-A0ujyycU",
+     "title": "HORNETS at CELTICS | FULL GAME HIGHLIGHTS | December 2, 2026",
+     "rank": 3.5
+    }
+   ]
   }
  },
  "clubs": {
@@ -1465,7 +1471,7 @@
    },
    {
     "id": "GP8y5aRnENQ",
-    "title": "Go Start A Family And Protect Your Mental Health. | Newcastle 2-1 Manchester United",
+    "title": "Just RELEGATE The Football Club NOW! | Newcastle 2-1 Manchester United",
     "published": 1796252171000,
     "source": "Culture Cams"
    },
