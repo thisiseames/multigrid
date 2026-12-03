@@ -1,5 +1,5 @@
 {
- "updated": 1796276061659,
+ "updated": 1796277635990,
  "games": {
   "401873084": {
    "league": "NFL",
@@ -1223,13 +1223,13 @@
      "rank": 3.5
     },
     {
-     "id": "0VA57xzWY50",
-     "title": "POSTGAME HIGHLIGHTS: ORLANDO MAGIC VS. DALLAS MAVERICKS 12.02.26 PRESENTED BY PLANET FITNESS",
-     "rank": 2
+     "id": "49q_S8kO7js",
+     "title": "EXTENDED: MAGIC at MAVERICKS | FULL GAME HIGHLIGHTS | December 2, 2026",
+     "rank": 3.5
     },
     {
-     "id": "ZBJLGWGVxiE",
-     "title": "FULL GAME HIGHLIGHTS: ORLANDO MAGIC VS. DALLAS MAVERICKS 12.02.26",
+     "id": "0VA57xzWY50",
+     "title": "POSTGAME HIGHLIGHTS: ORLANDO MAGIC VS. DALLAS MAVERICKS 12.02.26 PRESENTED BY PLANET FITNESS",
      "rank": 2
     }
    ]
@@ -1269,13 +1269,13 @@
      "rank": 3.5
     },
     {
-     "id": "hI7Ow3xAjEM",
-     "title": "Bryce McGowens Highlights vs. Los Angeles Lakers 12/2/26",
-     "rank": 1
+     "id": "aTNYdm-jDv0",
+     "title": "EXTENDED: LAKERS at PELICANS | FULL GAME HIGHLIGHTS | December 2, 2026",
+     "rank": 3.5
     },
     {
-     "id": "ugwS1r0g6JU",
-     "title": "Trey Murphy III Highlights vs. Los Angeles Lakers 12/2/26",
+     "id": "hI7Ow3xAjEM",
+     "title": "Bryce McGowens Highlights vs. Los Angeles Lakers 12/2/26",
      "rank": 1
     }
    ]
@@ -1303,6 +1303,16 @@
      "id": "QbX3NjG2auE",
      "title": "KINGS at SUNS | FULL GAME HIGHLIGHTS | December 2, 2026",
      "rank": 3.5
+    },
+    {
+     "id": "jBJ90WJbdWI",
+     "title": "Phoenix Suns beat Sacramento Kings 116-101 | Game Highlights 12-2-26",
+     "rank": 2.5
+    },
+    {
+     "id": "dSRo2aW_EEA",
+     "title": "Devin Booker with 31 PTS, 5 REB, 4 AST vs Sacramento Kings | Phoenix Suns Player Highlights",
+     "rank": 1
     }
    ]
   },
@@ -1336,14 +1346,14 @@
      "rank": 3.5
     },
     {
+     "id": "HQgApg5qld8",
+     "title": "EXTENDED: RAPTORS at SPURS | FULL GAME HIGHLIGHTS | December 2, 2026",
+     "rank": 3.5
+    },
+    {
      "id": "CmTYuCsnues",
      "title": "Toronto Raptors vs. San Antonio Spurs | NBA Highlights",
      "rank": 3
-    },
-    {
-     "id": "OpG1OQnymmg",
-     "title": "HIGHLIGHTS: SPURS SECURE WIN OVER RAPTORS IN MIDWEEK MATCH UP",
-     "rank": 2
     }
    ]
   }
