@@ -1,5 +1,5 @@
 {
- "updated": 1796264988625,
+ "updated": 1796266565366,
  "games": {
   "401873084": {
    "league": "NFL",
@@ -1157,10 +1157,46 @@
     }
    ]
   },
+  "401910076": {
+   "league": "NBA",
+   "title": "Pistons 97–89 Grizzlies",
+   "start": 1796256000000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "PyAO2iL6LOY",
+     "title": "Ty Jerome Highlights vs Detroit Pistons",
+     "rank": 0.5
+    },
+    {
+     "id": "rWq8p-__-dA",
+     "title": "Memphis Grizzlies Highlights vs Detroit Pistons",
+     "rank": 0.5
+    },
+    {
+     "id": "ByZtmfeuXwk",
+     "title": "Taylor Hendricks Highlights vs Detroit Pistons",
+     "rank": 0.5
+    }
+   ]
+  },
   "401910077": {
    "league": "NBA",
    "title": "76ers 119–103 Nuggets",
    "start": 1796256000000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "-6JmRL72m9w",
+     "title": "NUGGETS at 76ERS | FULL GAME HIGHLIGHTS | December 2, 2026",
+     "rank": 3.5
+    }
+   ]
+  },
+  "401910078": {
+   "league": "NBA",
+   "title": "Celtics 105–99 Hornets",
+   "start": 1796257800000,
    "sources": "feeds",
    "videos": []
   }
