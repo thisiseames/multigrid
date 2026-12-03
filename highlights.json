@@ -1,5 +1,5 @@
 {
- "updated": 1796268149534,
+ "updated": 1796269727505,
  "games": {
   "401873084": {
    "league": "NFL",
@@ -1203,8 +1203,67 @@
      "id": "gn-A0ujyycU",
      "title": "HORNETS at CELTICS | FULL GAME HIGHLIGHTS | December 2, 2026",
      "rank": 3.5
+    },
+    {
+     "id": "Rnanjum7UKw",
+     "title": "Game Highlights | Hornets Come Up Short Against Celtics | 12/2/2026",
+     "rank": 2
     }
    ]
+  },
+  "401910079": {
+   "league": "NBA",
+   "title": "Mavericks 96–104 Magic",
+   "start": 1796259600000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "0VA57xzWY50",
+     "title": "POSTGAME HIGHLIGHTS: ORLANDO MAGIC VS. DALLAS MAVERICKS 12.02.26 PRESENTED BY PLANET FITNESS",
+     "rank": 2
+    }
+   ]
+  },
+  "401910080": {
+   "league": "NBA",
+   "title": "Bucks 114–103 Knicks",
+   "start": 1796259600000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "EVOFXZFZudw",
+     "title": "KNICKS at BUCKS | FULL GAME HIGHLIGHTS | December 2, 2026",
+     "rank": 3.5
+    }
+   ]
+  },
+  "401910081": {
+   "league": "NBA",
+   "title": "Pelicans 123–129 Lakers",
+   "start": 1796259600000,
+   "sources": "feeds",
+   "videos": []
+  },
+  "401910082": {
+   "league": "NBA",
+   "title": "Thunder 111–119 Nets",
+   "start": 1796259600000,
+   "sources": "feeds",
+   "videos": []
+  },
+  "401910085": {
+   "league": "NBA",
+   "title": "Hawks 119–127 Pacers",
+   "start": 1796259600000,
+   "sources": "feeds",
+   "videos": []
+  },
+  "401910088": {
+   "league": "NBA",
+   "title": "Spurs 120–109 Raptors",
+   "start": 1796259600000,
+   "sources": "feeds",
+   "videos": []
   }
  },
  "clubs": {
