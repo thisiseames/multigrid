@@ -621,13 +621,15 @@ const TIKTOK_ERRORS = {
 /* One vertical TikTok video list: a scroll-snap stack of covers with one live TikTok player.
    Used by the account feed and by a profile video opened over the profile. */
 function makeTikTokScroller({
-  cards: initialCards = [], startIndex = 0, handle = '', avatar: initialAvatar = '',
+  cards: initialCards = [], startIndex = 0, startId: initialStartId = '', handle = '', avatar: initialAvatar = '',
   muted = true, volume = 100, env, wrap = false, withStrip = false, tile = false,
   status = 'Loading videos…', onCapability, onPlayState,
 } = {}) {
   const handleText = String(handle || '').replace(/^@/, '');
   let cards = Array.isArray(initialCards) ? [...initialCards] : [];
   let index = Math.max(0, Math.min(cards.length - 1, Number(startIndex) || 0));
+  // A Home shelf card can ask the feed to start on one video once it appears.
+  let startId = String(initialStartId || '');
   let avatarUrl = String(initialAvatar || '');
   let current = null;
   let currentId = '';
@@ -889,7 +891,9 @@ function makeTikTokScroller({
     }
     if (current) cleanup();
     currentId = '';
-    index = found >= 0 ? found : Math.max(0, Math.min(cards.length - 1, Number(startIndex) || 0));
+    const wanted = startId ? cards.findIndex((card) => card.id === startId) : -1;
+    if (wanted >= 0) startId = '';
+    index = found >= 0 ? found : wanted >= 0 ? wanted : Math.max(0, Math.min(cards.length - 1, Number(startIndex) || 0));
     for (const node of cardsEls.values()) node.remove();
     cardsEls.clear();
     renderWindow(index);
@@ -932,6 +936,20 @@ function makeTikTokScroller({
     stripButtons: withStrip ? [back, counter, next] : undefined,
     setStatus,
     setCards,
+    startAt(id) {
+      const wanted = String(id || '');
+      if (!wanted) return;
+      startId = wanted;
+      const at = cards.findIndex((card) => card.id === wanted);
+      if (at < 0) return;
+      startId = '';
+      index = at;
+      if (started) show(at);
+      else {
+        fill(cards[at]);
+        renderWindow(at);
+      }
+    },
     position: () => index,
     info: () => {
       const card = cards[index];
@@ -1963,9 +1981,17 @@ function shortsFeedPlayer(source, options) {
   const { muted, volume, env, onCapability, onPlayState } = options;
   const settings = readShortsSettings();
   const topic = source.shorts?.topic || '';
+  const target = source.shorts?.start || '';
+  const targetChannel = source.shorts?.channel || '';
   // A topic feed has no channels to read: its search fills one "channel" with the Shorts found.
   const channels = topic ? [] : selectedShortsChannels(settings, uniqueYouTubeChannels(listFavorites()))
     .map((channel) => ({ ...channel, shorts: [] }));
+  // The shelf's tapped card opens on that channel first, so the chosen Short arrives soon.
+  if (targetChannel) {
+    const at = channels.findIndex((channel) => channel.id === targetChannel);
+    if (at > 0) channels.unshift(channels.splice(at, 1)[0]);
+  }
+  let targetStarted = !target;
   let flat = [];
   // Watched Shorts go after the ones you haven't seen (as of opening; nothing reshuffles while you watch).
   const watchedAtOpen = readShortsSeen();
@@ -2229,6 +2255,14 @@ function shortsFeedPlayer(source, options) {
     flat = mergeShortsAfter(flat, roundRobinShorts(channels, { seen: watchedAtOpen }), index);
     const added = flat.length - before;
     counter.textContent = flat.length ? `${index + 1}/${flat.length}` : '';
+    if (!targetStarted && target) {
+      const at = flat.findIndex((item) => item.id === target && (!targetChannel || item.channel?.id === targetChannel));
+      if (at >= 0) {
+        targetStarted = true;
+        index = at;
+        if (started) show(at);
+      }
+    }
     if (!added) {
       if (!current && flat.length) show(index);
       return;
@@ -2277,7 +2311,10 @@ function shortsFeedPlayer(source, options) {
     loading = false;
     more.hidden = true;
     if (!flat.length) setStatus('SHORTS', 'No Shorts from these channels right now.');
-    else if (pendingNext) {
+    else if (!targetStarted) {
+      targetStarted = true;
+      show(0);
+    } else if (pendingNext) {
       pendingNext = false;
       go(1);
     }
@@ -2961,8 +2998,10 @@ function tiktokProfilePlayer(source, options) {
  * you're on. */
 function tiktokFollowingPlayer(source, options) {
   const { muted, volume, env, onCapability, onPlayState, onError } = options;
+  const targetHandle = String(source.tiktok?.handle || '').replace(/^@/, '').trim();
+  const targetId = String(source.tiktok?.start || '').trim();
   const base = makeTikTokScroller({
-    cards: [], startIndex: 0, handle: '', muted, volume, env,
+    cards: [], startIndex: 0, startId: targetId, handle: '', muted, volume, env,
     wrap: false, withStrip: true, tile: true, status: 'Loading your feed…',
     onCapability, onPlayState,
   });
@@ -3034,7 +3073,13 @@ function tiktokFollowingPlayer(source, options) {
     // The built-in accounts come from feeds.json: wait for it before asking for the account list.
     const data = await loadFeeds().catch(() => null);
     if (stopped) return;
-    const accounts = followingAccounts();
+    const accounts = followingAccounts().slice();
+    // The shelf card reads that account first, so its chosen video can start at once.
+    if (targetHandle) {
+      const at = accounts.findIndex((account) => String(account.handle || '').replace(/^@/, '').toLocaleLowerCase() === targetHandle.toLocaleLowerCase());
+      if (at > 0) accounts.unshift(accounts.splice(at, 1)[0]);
+      else if (at < 0) accounts.unshift({ handle: targetHandle });
+    }
     if (!accounts.length) { base.setStatus('TikTok', 'Follow a few TikTok accounts first.'); return; }
     // The job's saved lists for the built-in accounts start the feed at once (no covers yet).
     for (const account of accounts) {

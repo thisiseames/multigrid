@@ -414,6 +414,16 @@ export function parseSource(raw) {
       shorts: { feed: true },
     };
   }
+  // A Home shelf card: open the Shorts feed on this channel, starting at this Short.
+  const shortStart = input.match(/^(?:shorts|youtubeshorts):feed:(UC[\w-]{22}):([\w-]{11})$/i);
+  if (shortStart) {
+    return {
+      ok: true, input, kind: 'youtubeshorts',
+      label: 'SHORTS',
+      openUrl: `https://www.youtube.com/shorts/${shortStart[2]}`,
+      shorts: { feed: true, channel: shortStart[1], start: shortStart[2] },
+    };
+  }
   if (input.startsWith('playlist:')) return parsePlaylist(input);
   if (/^tiktoklive:/i.test(input)) {
     const name = input.slice('tiktoklive:'.length).trim().replace(/^@/, '');
@@ -429,6 +439,15 @@ export function parseSource(raw) {
   // TikTok Following: one feed of all your accounts' newest videos (notes/plans/tiktok-following.md).
   if (/^tiktokfeed:following$/i.test(input)) {
     return { ok: true, input, kind: 'tiktok', label: 'TikTok · Following', openUrl: 'https://www.tiktok.com/following', tiktok: { following: true } };
+  }
+  // A Home shelf card: open Following on this account, starting at this video.
+  const tiktokStart = input.match(/^tiktokfeed:following:([\w.]{2,24}):(\d{15,25})$/i);
+  if (tiktokStart) {
+    return {
+      ok: true, input, kind: 'tiktok', label: 'TikTok · Following',
+      openUrl: `https://www.tiktok.com/@${tiktokStart[1]}/video/${tiktokStart[2]}`,
+      tiktok: { following: true, handle: tiktokStart[1], start: tiktokStart[2] },
+    };
   }
   if (/^tiktokprofile:/i.test(input)) {
     const name = input.slice('tiktokprofile:'.length).trim().replace(/^@/, '');

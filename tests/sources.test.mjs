@@ -193,7 +193,23 @@ test('YouTube Shorts opens a native vertical feed', () => {
     assert.equal(source.kind, 'youtubeshorts', input);
     assert.equal(source.shorts.feed, true, input);
   }
+  const started = parseSource(`shorts:feed:UC${'a'.repeat(22)}:dQw4w9WgXcQ`);
+  assert.equal(started.ok, true);
+  assert.equal(started.kind, 'youtubeshorts');
+  assert.equal(started.shorts.channel, `UC${'a'.repeat(22)}`);
+  assert.equal(started.shorts.start, 'dQw4w9WgXcQ');
   assert.equal(parseSource('shorts:something-else').ok, false);
+  assert.equal(parseSource(`shorts:feed:not-a-channel:dQw4w9WgXcQ`).ok, false);
+});
+
+test('TikTok Following can open on a chosen account and video', () => {
+  const started = parseSource('tiktokfeed:following:example.name:7314531310154825774');
+  assert.equal(started.ok, true);
+  assert.equal(started.kind, 'tiktok');
+  assert.equal(started.tiktok.following, true);
+  assert.equal(started.tiktok.handle, 'example.name');
+  assert.equal(started.tiktok.start, '7314531310154825774');
+  assert.equal(parseSource('tiktokfeed:following:bad:1').ok, false);
 });
 
 test('a TikTok feed player can stop at the end instead of looping', () => {
