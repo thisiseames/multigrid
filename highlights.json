@@ -1,5 +1,5 @@
 {
- "updated": 1796318848275,
+ "updated": 1796320456784,
  "games": {
   "401873084": {
    "league": "NFL",
@@ -452,19 +452,6 @@
     {
      "id": "r7LqscBwV0Y",
      "title": "RCD ESPANYOL 0 - 0 GETAFE CF | RESUMEN LALIGA EA SPORTS",
-     "rank": 3.5
-    }
-   ]
-  },
-  "401882795": {
-   "league": "LaLiga",
-   "title": "Celta Vigo 1–2 Villarreal",
-   "start": 1795973400000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "-BgzTN6d42Q",
-     "title": "CELTA 1 - 2 VILLARREAL CF | RESUMEN LALIGA EA SPORTS",
      "rank": 3.5
     }
    ]
