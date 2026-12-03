@@ -158,4 +158,4 @@ Stretford Paddock · 2.7K   Joe Budden · 43K
 ## Status
 
 LIVE Dec 3, 2026. The row, tabs, 9:16 cards, lazy reads, rotating TikTok batch, start-at-video
-sources and both players are live. 737 tests; checked live at 1440 and 390. Live at `ffa2b9d2`.
+sources and both players are live. 737 tests; checked live at 1440 and 390. Live at `776b67e9`.
