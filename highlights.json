@@ -1,5 +1,5 @@
 {
- "updated": 1796255493371,
+ "updated": 1796257073742,
  "games": {
   "401873084": {
    "league": "NFL",
@@ -247,6 +247,11 @@
      "id": "DSLaX44bcFM",
      "title": "Brentford FC vs. Arsenal FC | PREMIER LEAGUE HIGHLIGHTS | Week 13 | Fubo Canada",
      "rank": 3.5
+    },
+    {
+     "id": "tWxsBjjSBqg",
+     "title": "LATE DRAMA AT THE GTECH! 🐝 Brentford 1-1 Arsenal | Dango Ouattara's HUGE Equaliser! | Highlights",
+     "rank": 2.5
     }
    ]
   },
@@ -255,7 +260,13 @@
    "title": "Aston Villa 2–1 Everton",
    "start": 1796242500000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "WPz5uBx1exk",
+     "title": "BRIAN MADJO WITH THE WINNER | Aston Villa 2-1 Everton | Premier League Highlights",
+     "rank": 2.5
+    }
+   ]
   },
   "401878753": {
    "league": "Premier League",
@@ -303,6 +314,11 @@
      "id": "x82Od2KhLBQ",
      "title": "Newcastle United vs. Manchester United | PREMIER LEAGUE HIGHLIGHTS | Week 13 | Fubo Canada",
      "rank": 3.5
+    },
+    {
+     "id": "JlrQXI2ra9k",
+     "title": "Manchester City 2-0 Leeds United | Premier League highlights",
+     "rank": 2
     }
    ]
   },
@@ -316,6 +332,11 @@
      "id": "XSB5s2x5FG0",
      "title": "Liverpool FC vs. Sunderland AFC | PREMIER LEAGUE HIGHLIGHTS | Week 13 | Fubo Canada",
      "rank": 3.5
+    },
+    {
+     "id": "gE41D9YN3iw",
+     "title": "Liverpool 2-1 Sunderland AFC | Premier League Highlights",
+     "rank": 2
     }
    ]
   },
@@ -360,6 +381,11 @@
      "id": "BTUs7gy3yFk",
      "title": "Chelsea FC vs. Crystal Palace | PREMIER LEAGUE HIGHLIGHTS | Week 13 | Fubo Canada",
      "rank": 3.5
+    },
+    {
+     "id": "4n0TIK2XJ3Q",
+     "title": "Chelsea 2-1 Crystal Palace | HIGHLIGHTS | Premier League 2026/27",
+     "rank": 2.5
     },
     {
      "id": "KmX0NQvHY4E",
@@ -1370,6 +1396,12 @@
  "club": {
   "360": [
    {
+    "id": "VFeCC1Dg2KY",
+    "title": "Theatre of Nightmares: Mauricio Pochettino's winless start at Man United | Premier League Highlights",
+    "published": 1796255802000,
+    "source": "NBC Sports"
+   },
+   {
     "id": "i1Ajd-esyi0",
     "title": "\"It's a DESPERATE situation\" | Gary Neville reacts to a THIRD straight defeat for Poch's Man Utd",
     "published": 1796254593000,
@@ -1458,12 +1490,6 @@
     "title": "Losing Is Normal Now | Newcastle 2-1 Manchester United (REACTION)",
     "published": 1796250940000,
     "source": "MinaFootball"
-   },
-   {
-    "id": "ogDRWpTGtLk",
-    "title": "Harvey Barnes buries his second to make it 2-0 against Manchester United | Premier League",
-    "published": 1796250327000,
-    "source": "NBC Sports"
    },
    {
     "id": "IvT1UjMMMYc",
