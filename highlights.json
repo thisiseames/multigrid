@@ -1,5 +1,5 @@
 {
- "updated": 1796333099910,
+ "updated": 1796334682276,
  "games": {
   "401873086": {
    "league": "NFL",
@@ -16,37 +16,6 @@
      "id": "jlQOBuTc0n8",
      "title": "Browns vs. Raiders Postgame Recap | Cleveland Browns",
      "rank": 2.5
-    }
-   ]
-  },
-  "401873091": {
-   "league": "NFL",
-   "title": "49ers 20–17 Seahawks",
-   "start": 1795987500000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "aVuLEYcBGtQ",
-     "title": "Seattle Seahawks vs. San Francisco 49ers Game Highlights | NFL 2026 Season Week 12",
-     "rank": 3.5
-    },
-    {
-     "id": "zMxnYAoaH4w",
-     "title": "San Francisco 49ers Highlights vs. Seattle Seahawks | Week 12",
-     "rank": 2
-    }
-   ]
-  },
-  "401873092": {
-   "league": "NFL",
-   "title": "Cardinals 17–27 Commanders",
-   "start": 1795987500000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "ARgv6d60ExE",
-     "title": "Washington Commanders vs Arizona Cardinals Game Highlights | 2026 NFL Season Week 12",
-     "rank": 3.5
     }
    ]
   },
@@ -1214,12 +1183,6 @@
     "title": "Barcelona Does Not Deserve Yamal, I Am Jealous 💔",
     "published": 1796281575000,
     "source": "Adikastakes"
-   },
-   {
-    "id": "0Ya42M_85u8",
-    "title": "Manchester United's problems manifest in loss to Magpies | Premier League Update",
-    "published": 1796262274000,
-    "source": "NBC Sports"
    },
    {
     "id": "XGRCBsylZBA",
