@@ -1,5 +1,5 @@
 {
- "updated": 1796306128951,
+ "updated": 1796307712403,
  "games": {
   "401873084": {
    "league": "NFL",
@@ -230,13 +230,6 @@
     }
    ]
   },
-  "401876393": {
-   "league": "Ligue 1",
-   "title": "Auxerre 0–2 Marseille",
-   "start": 1795960800000,
-   "sources": "feeds",
-   "videos": []
-  },
   "401878750": {
    "league": "Premier League",
    "title": "Brentford 1–1 Arsenal",
@@ -409,88 +402,6 @@
      "id": "4foS_AUQQFw",
      "title": "AFC Bournemouth vs. Brighton | PREMIER LEAGUE HIGHLIGHTS | Week 13 | Fubo Canada",
      "rank": 3.5
-    }
-   ]
-  },
-  "401879224": {
-   "league": "Premier League",
-   "title": "Sunderland 0–2 Spurs",
-   "start": 1795961100000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "WU1dOaqfaaQ",
-     "title": "Sunderland AFC vs. Tottenham Hotspur | PREMIER LEAGUE HIGHLIGHTS | Week 12 | Fubo Canada",
-     "rank": 3.5
-    },
-    {
-     "id": "YMK5co0siMU",
-     "title": "Sunderland AFC 0-2 Tottenham Hotspur | Premier League Highlights",
-     "rank": 2.5
-    },
-    {
-     "id": "-maE2V49pIU",
-     "title": "Maddison OLIMPICO! 🚨 | Sunderland 0-2 Tottenham | Premier League Highlights",
-     "rank": 2
-    }
-   ]
-  },
-  "401879228": {
-   "league": "Premier League",
-   "title": "Fulham 1–2 Bournemouth",
-   "start": 1795961100000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "7g9f-sEsYxE",
-     "title": "Fulham FC vs. AFC Bournemouth | PREMIER LEAGUE HIGHLIGHTS | Week 12 | Fubo Canada",
-     "rank": 3.5
-    },
-    {
-     "id": "d6R2f9Qq8QM",
-     "title": "Muniz penalty, Kluivert winner | Fulham 1-2 Bournemouth | Premier League Highlights",
-     "rank": 2.5
-    },
-    {
-     "id": "P1nxwhpKYfc",
-     "title": "Defeat at Craven Cottage | Fulham 1-2 Bournemouth | Extended Highlights",
-     "rank": 2.5
-    }
-   ]
-  },
-  "401879230": {
-   "league": "Premier League",
-   "title": "C Palace 2–3 Hull",
-   "start": 1795961100000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "CLw5R_qMuSk",
-     "title": "Crystal Palace vs. Hull City | PREMIER LEAGUE HIGHLIGHTS | Week 12 | Fubo Canada",
-     "rank": 3.5
-    },
-    {
-     "id": "uYREYdM1grI",
-     "title": "Match Highlights | Crystal Palace 2-3 Hull City | Premier League",
-     "rank": 2.5
-    }
-   ]
-  },
-  "401879231": {
-   "league": "Premier League",
-   "title": "Brighton 0–1 Newcastle",
-   "start": 1795961100000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "HcxeEDrv3x8",
-     "title": "Brighton vs  Newcastle United | PREMIER LEAGUE HIGHLIGHTS | Week 12 | Fubo Canada",
-     "rank": 3.5
-    },
-    {
-     "id": "oBdLuqbnzqs",
-     "title": "Brighton & Hove Albion 0 Newcastle United 1 | Premier League Highlights",
-     "rank": 2
     }
    ]
   },
@@ -1529,6 +1440,12 @@
  "club": {
   "360": [
    {
+    "id": "O-mMvJ-hwFU",
+    "title": "What would relegation mean for Manchester United's finances?",
+    "published": 1796306402000,
+    "source": "Sky Sports News"
+   },
+   {
     "id": "qL43REEb0-I",
     "title": "Mbeumo & Cunha Benched Again... WHY? 5 Things We Learned... Newcastle 2-1 Man United",
     "published": 1796305176000,
@@ -1542,7 +1459,7 @@
    },
    {
     "id": "DxKJtt2gqc8",
-    "title": "\"Biggest shock ever\" | Paul Merson dissects Man Utd's relegation crisis after defeat to Newcastle",
+    "title": "Man Utd relegation crisis dissected after third straight PL loss under Mauricio Pochettino",
     "published": 1796297410000,
     "source": "Sky Sports News"
    },
@@ -1877,12 +1794,6 @@
     "source": "DR Sports"
    },
    {
-    "id": "DwyurLFXjkY",
-    "title": "Man Utd make emergency funds available for Poch in January! | Transfer Talk",
-    "published": 1796063430000,
-    "source": "Sky Sports News"
-   },
-   {
     "id": "-kVTATnJzHI",
     "title": "Pochettino must Adapt Quickly! Man Utd Need Survival Over Style",
     "published": 1796058035000,
@@ -1959,12 +1870,6 @@
     "title": "Frimpong Sabotages Liverpool Yet Again. SELL HIM NOW!!!",
     "published": 1795965335000,
     "source": "Adikastakes"
-   },
-   {
-    "id": "_TTSeSZl4fk",
-    "title": "Pochettino: Man United Players Feeling PRESSURE Of Relegation From Premier League! | Paper Talk",
-    "published": 1795960824000,
-    "source": "Stretford Paddock"
    }
   ]
  }
