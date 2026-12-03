@@ -33,7 +33,7 @@ A new Home row, **Shorts & TikTok**, with a **Shorts** tab and a **TikTok** tab.
 
 1. **Cards:** 8 per tab.
 2. **Shorts source:** the ticked channels from Reels → SHORTS. On a cold shelf, read up to
-   4 channels, stop at 8 cards, and reuse the existing 10-minute channel cache. If those
+   6 channels, stop at 8 cards, and reuse the existing 10-minute channel cache. If those
    channels have fewer than 8 Shorts, read the next selected channels until 8 or the list ends.
 3. **TikTok source:** a rotating batch of 8 Following accounts per shelf refresh, one newest
    video each. Starred/dock accounts still lead. A saved cursor means the next refresh starts
@@ -154,3 +154,8 @@ Stretford Paddock · 2.7K   Joe Budden · 43K
 - Do not autoplay several vertical videos on Home; covers only.
 - Do not reorder or move a visible card when later reads arrive.
 - Do not add a second Shorts/TikTok player; open the existing feeds at the tapped video.
+
+## Status
+
+LIVE Dec 3, 2026. The row, tabs, 9:16 cards, lazy reads, rotating TikTok batch, start-at-video
+sources and both players are live. 737 tests; checked live at 1440 and 390. Live at `ffa2b9d2`.
