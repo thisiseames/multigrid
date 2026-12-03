@@ -1,5 +1,5 @@
 {
- "updated": 1796337843442,
+ "updated": 1796339424830,
  "games": {
   "401873086": {
    "league": "NFL",
@@ -258,83 +258,6 @@
      "id": "r7LqscBwV0Y",
      "title": "RCD ESPANYOL 0 - 0 GETAFE CF | RESUMEN LALIGA EA SPORTS",
      "rank": 3.5
-    }
-   ]
-  },
-  "401910055": {
-   "league": "NBA",
-   "title": "Pistons 101–108 Magic",
-   "start": 1795993200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "R190_fOnVXM",
-     "title": "MAGIC at PISTONS | FULL GAME HIGHLIGHTS | November 29, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "hF4QtT549E8",
-     "title": "POSTGAME HIGHLIGHTS: ORLANDO MAGIC VS. DETROIT PISTONS 11.29.26 PRESENTED BY PLANET FITNESS",
-     "rank": 2
-    },
-    {
-     "id": "iFkZhgzDUdg",
-     "title": "FULL GAME HIGHLIGHTS: ORLANDO MAGIC VS. DETROIT PISTONS 11.29.26",
-     "rank": 2
-    }
-   ]
-  },
-  "401910056": {
-   "league": "NBA",
-   "title": "Knicks 108–132 Hawks",
-   "start": 1795993200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "3gSk5QGYK-8",
-     "title": "HAWKS at KNICKS | FULL GAME HIGHLIGHTS | November 29, 2026",
-     "rank": 3.5
-    }
-   ]
-  },
-  "401910057": {
-   "league": "NBA",
-   "title": "Raptors 118–105 Nuggets",
-   "start": 1795993200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "XBuU8mBB8AQ",
-     "title": "NUGGETS at RAPTORS | FULL GAME HIGHLIGHTS | November 29, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "M67yuIDY8bw",
-     "title": "Toronto Raptors vs. Denver Nuggets | NBA Highlights",
-     "rank": 3
-    }
-   ]
-  },
-  "401910058": {
-   "league": "NBA",
-   "title": "Trail Blazers 112–109 Pelicans",
-   "start": 1795993200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "ehu6OJkKvLE",
-     "title": "PELICANS at TRAIL BLAZERS | FULL GAME HIGHLIGHTS | November 29, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "5vpOKy-FhE4",
-     "title": "Game Highlights: Portland Trail Blazers 112, New Orleans Pelicans 109 | Nov. 29, 2026",
-     "rank": 2.5
-    },
-    {
-     "id": "Q9zpmYI3STU",
-     "title": "Ja Morant Highlights (24 Points, 10 Assists) | Trail Blazers 112,  Pelicans 109 | Nov. 29, 2026",
-     "rank": 1
     }
    ]
   },
