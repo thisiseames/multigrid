@@ -1,5 +1,5 @@
 {
- "updated": 1796328347752,
+ "updated": 1796329935154,
  "games": {
   "401873086": {
    "league": "NFL",
@@ -357,19 +357,6 @@
     {
      "id": "kmcktbfXiCc",
      "title": "SUNS at JAZZ | FULL GAME HIGHLIGHTS | November 29, 2026",
-     "rank": 3.5
-    }
-   ]
-  },
-  "401910054": {
-   "league": "NBA",
-   "title": "Cavaliers 119–124 Heat",
-   "start": 1795984200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "7zlyFX_dCow",
-     "title": "HEAT at CAVALIERS | FULL GAME HIGHLIGHTS | November 29, 2026",
      "rank": 3.5
     }
    ]
@@ -1602,12 +1589,6 @@
     "title": "Arsenal Get AWAY WITH IT Again?! | Abbi Summers REACTS Arsenal 2-2 Man City",
     "published": 1795984656000,
     "source": "DR Sports"
-   },
-   {
-    "id": "n9VLhfcObMQ",
-    "title": "THE PREMIER LEAGUE HAS LOST ITS INTEGRITY! SCRAP VAR NOW!",
-    "published": 1795983217000,
-    "source": "Adikastakes"
    }
   ]
  }
