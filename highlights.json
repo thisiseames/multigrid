@@ -1,5 +1,5 @@
 {
- "updated": 1796272915923,
+ "updated": 1796274484951,
  "games": {
   "401873084": {
    "league": "NFL",
@@ -1298,7 +1298,13 @@
    "title": "Suns 116–101 Kings",
    "start": 1796263200000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "QbX3NjG2auE",
+     "title": "KINGS at SUNS | FULL GAME HIGHLIGHTS | December 2, 2026",
+     "rank": 3.5
+    }
+   ]
   },
   "401910085": {
    "league": "NBA",
