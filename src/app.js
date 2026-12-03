@@ -12916,7 +12916,7 @@ async function loadShortsShelf(onUpdate) {
   if (!selected.length) return { cards: [], empty: 'no-shorts' };
   const chosen = [];
   let lastDone = 0;
-  // Four channels normally make eight cards. A few more only if those were thin.
+  // Six channels normally make ten cards. A few more only if those were thin.
   for (const channel of selected.slice(0, 6)) {
     const delay = lastDone ? lastDone + 3500 - Date.now() : 0;
     if (delay > 0) await shelfWait(delay);

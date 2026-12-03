@@ -5,27 +5,28 @@ import { SHELF_CARDS, nextShelfAccounts, shelfShorts, shelfTikToks } from '../sr
 const short = (id, title = id) => ({ id, title, cover: `cover-${id}`, views: '1.2K', url: `https://youtube.com/shorts/${id}` });
 const channel = (id, shorts) => ({ id, name: `Channel ${id}`, avatar: `avatar-${id}`, shorts });
 
-test('the Shorts shelf mixes channels, keeps 8 and never repeats a Short', () => {
+test('the Shorts shelf mixes channels, keeps 10 and never repeats a Short', () => {
   const cards = shelfShorts([
     channel('a', [short('a1'), short('a2'), short('a3'), short('a4'), short('a5')]),
     channel('b', [short('b1'), short('b2'), short('b3')]),
     channel('c', [short('c1'), short('c2')]),
   ]);
+  assert.equal(SHELF_CARDS, 10);
   assert.equal(cards.length, SHELF_CARDS);
-  assert.deepEqual(cards.map((card) => card.id), ['a1', 'b1', 'c1', 'a2', 'b2', 'c2', 'a3', 'b3']);
+  assert.deepEqual(cards.map((card) => card.id), ['a1', 'b1', 'c1', 'a2', 'b2', 'c2', 'a3', 'b3', 'a4', 'a5']);
   assert.deepEqual([cards[0].channelId, cards[0].channelName], ['a', 'Channel a']);
 });
 
-test('the Shorts shelf skips channels with nothing and caps below 8', () => {
+test('the Shorts shelf skips channels with nothing and caps below 10', () => {
   const cards = shelfShorts([channel('a', []), channel('b', [short('b1')])], { limit: 3 });
   assert.deepEqual(cards.map((card) => card.id), ['b1']);
 });
 
 test('TikTok accounts rotate and keep two starred accounts first', () => {
-  const accounts = Array.from({ length: 10 }, (_, index) => ({ handle: `u${index}`, starred: index < 2 }));
+  const accounts = Array.from({ length: 14 }, (_, index) => ({ handle: `u${index}`, starred: index < 2 }));
   const first = nextShelfAccounts(accounts, 0);
   const second = nextShelfAccounts(accounts, first.cursor);
-  assert.equal(first.accounts.length, 8);
+  assert.equal(first.accounts.length, SHELF_CARDS);
   assert.deepEqual(first.accounts.slice(0, 2).map((account) => account.handle), ['u0', 'u1']);
   assert.notDeepEqual(second.accounts.map((account) => account.handle), first.accounts.map((account) => account.handle));
   assert.deepEqual(second.accounts.slice(0, 2).map((account) => account.handle), ['u0', 'u1']);

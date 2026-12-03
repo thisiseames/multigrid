@@ -1,9 +1,9 @@
-// Home's Shorts & TikTok shelf: which 8 cards to show. Pure helpers; the page supplies the
+// Home's Shorts & TikTok shelf: which 10 cards to show. Pure helpers; the page supplies the
 // already-loaded channel/account data and the player.
 
 import { roundRobinShorts } from './shorts.js';
 
-export const SHELF_CARDS = 8;
+export const SHELF_CARDS = 10;
 export const SHELF_STARRED = 2;
 
 const clean = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
@@ -26,7 +26,7 @@ export function shelfShorts(channels, { limit = SHELF_CARDS } = {}) {
 
 /**
  * The TikTok tab: keep two starred/dock accounts first, then take the next accounts from a
- * rotating cursor so a later Home visit does not show the same first eight. Returns the chosen
+ * rotating cursor so a later Home visit does not show the same first ten. Returns the chosen
  * accounts and the cursor for next time.
  */
 export function nextShelfAccounts(accounts, cursor = 0, { limit = SHELF_CARDS, starred = SHELF_STARRED } = {}) {

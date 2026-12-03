@@ -33,11 +33,11 @@ A new Home row, **Shorts & TikTok**, with a **Shorts** tab and a **TikTok** tab.
 
 1. **Cards:** 8 per tab.
 2. **Shorts source:** the ticked channels from Reels → SHORTS. On a cold shelf, read up to
-   6 channels, stop at 8 cards, and reuse the existing 10-minute channel cache. If those
+   6 channels, stop at 10 cards, and reuse the existing 10-minute channel cache. If those
    channels have fewer than 8 Shorts, read the next selected channels until 8 or the list ends.
-3. **TikTok source:** a rotating batch of 8 Following accounts per shelf refresh, one newest
+3. **TikTok source:** a rotating batch of 10 Following accounts per shelf refresh, one newest
    video each. Starred/dock accounts still lead. A saved cursor means the next refresh starts
-   with different accounts instead of the same first eight.
+   with different accounts instead of the same first ten.
 4. **Default tab:** Shorts. Switching tabs does not reset the other tab.
 5. **Placement:** after `youtube`, before `charts`. Existing saved Home layouts insert the new
    row in that same place, not at the bottom of their custom order.
@@ -134,7 +134,7 @@ Stretford Paddock · 2.7K   Joe Budden · 43K
 - Unit: rotation starts at a different account next time; 8-card cap; no duplicate video id;
   round-robin Shorts; missing channels/accounts are skipped; saved layout inserts the row after
   YouTube.
-- Real Chrome 1440: Shorts tab fills 8 cards; TikTok tab shows a different batch on the next
+- Real Chrome 1440: Shorts tab fills 10 cards; TikTok tab shows a different batch on the next
   visit; tapping the third card opens the feed on that exact video; the row is below Trending
   on YouTube and above Charts; hovering/opening Home does not start reads until the row is seen.
 - Phone 390: same row, tabs and vertical cards; tap opens the phone vertical sheet at the exact
@@ -146,7 +146,7 @@ Stretford Paddock · 2.7K   Joe Budden · 43K
 
 - Do not use YouTube's homepage order as the reason for placement. This row belongs with the
   existing YouTube/video group at the bottom.
-- Do not read all 224 TikTok accounts for the shelf. Eight rotating accounts per refresh.
+- Do not read all 224 TikTok accounts for the shelf. Ten rotating accounts per refresh.
 - The pending TikTok Following variety plan is separate; this shelf does not wait for it. It
   uses its own small cursor so the shelf still changes between visits.
 - Do not start Shorts channel reads until the row is visible; the bottom row should cost nothing
