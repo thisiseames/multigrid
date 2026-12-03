@@ -1,5 +1,5 @@
 {
- "updated": 1796307712403,
+ "updated": 1796309299794,
  "games": {
   "401873084": {
    "league": "NFL",
@@ -505,24 +505,6 @@
      "id": "-BgzTN6d42Q",
      "title": "CELTA 1 - 2 VILLARREAL CF | RESUMEN LALIGA EA SPORTS",
      "rank": 3.5
-    }
-   ]
-  },
-  "401884724": {
-   "league": "Bundesliga",
-   "title": "Freiburg 2–2 RB Leipzig",
-   "start": 1795962600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "8nyJeEVu42g",
-     "title": "LAST-MINUTE EQUALIZER! | SC FREIBURG - RB LEIPZIG | Highlights | Matchday 11 – Bundesliga 2026/27",
-     "rank": 3
-    },
-    {
-     "id": "qjh9ed1f5ns",
-     "title": "RB Strikes Back LATE! | SC FREIBURG - RB LEIPZIG | Highlights | Matchday 11 – Bundesliga 2026/27",
-     "rank": 3
     }
    ]
   },
