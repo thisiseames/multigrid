@@ -1,5 +1,5 @@
 {
- "updated": 1796349086056,
+ "updated": 1796350659713,
  "games": {
   "401873094": {
    "league": "NFL",
@@ -249,19 +249,6 @@
     {
      "id": "r7LqscBwV0Y",
      "title": "RCD ESPANYOL 0 - 0 GETAFE CF | RESUMEN LALIGA EA SPORTS",
-     "rank": 3.5
-    }
-   ]
-  },
-  "401910060": {
-   "league": "NBA",
-   "title": "Kings 98–116 Timberwolves",
-   "start": 1796004000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "Kwlsgm6qUMo",
-     "title": "TIMBERWOLVES at KINGS | FULL GAME HIGHLIGHTS | November 29, 2026",
      "rank": 3.5
     }
    ]
