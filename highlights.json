@@ -1,5 +1,5 @@
 {
- "updated": 1796347508480,
+ "updated": 1796349086056,
  "games": {
   "401873094": {
    "league": "NFL",
@@ -249,24 +249,6 @@
     {
      "id": "r7LqscBwV0Y",
      "title": "RCD ESPANYOL 0 - 0 GETAFE CF | RESUMEN LALIGA EA SPORTS",
-     "rank": 3.5
-    }
-   ]
-  },
-  "401910059": {
-   "league": "NBA",
-   "title": "Warriors 105–103 Clippers",
-   "start": 1796002200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "DmLUdzB2l5c",
-     "title": "CLIPPERS at WARRIORS | FULL GAME HIGHLIGHTS | November 29, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "xWR4FFnxr2U",
-     "title": "EXTENDED: CLIPPERS at WARRIORS | FULL GAME HIGHLIGHTS | November 29, 2026",
      "rank": 3.5
     }
    ]
