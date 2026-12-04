@@ -1,5 +1,5 @@
 {
- "updated": 1796383499618,
+ "updated": 1796385059644,
  "games": {
   "401873094": {
    "league": "NFL",
@@ -1053,6 +1053,12 @@
  "club": {
   "360": [
    {
+    "id": "gy_1gsoXY4Y",
+    "title": "Not My Usual Starting XI Video For Manchester United vs Coventry City",
+    "published": 1796383805000,
+    "source": "MinaFootball"
+   },
+   {
     "id": "udB_ucurEQQ",
     "title": "City’s Appeal 👀",
     "published": 1796376786000,
@@ -1075,12 +1081,6 @@
     "title": "What's Actually Going On In The CHAOS At Man United?! | Inside United w/ Laurie Whitwell",
     "published": 1796328005000,
     "source": "Stretford Paddock"
-   },
-   {
-    "id": "TNl8N79BWJc",
-    "title": "Flex on Man Utd relegation fight and Poch selection choices | \"No manager is exempt from criticism\"",
-    "published": 1796325335000,
-    "source": "Sky Sports News"
    },
    {
     "id": "UbROlnkZGY8",
@@ -1375,6 +1375,12 @@
     "title": "Jason Wilcox Leaves Manchester United",
     "published": 1796130614000,
     "source": "MinaFootball"
+   },
+   {
+    "id": "rINv5hpQJvM",
+    "title": "Jason Wilcox has left his role as Manchester United's director of football",
+    "published": 1796129952000,
+    "source": "Sky Sports News"
    },
    {
     "id": "sO4vCOy4TcA",
