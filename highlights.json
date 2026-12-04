@@ -1,24 +1,6 @@
 {
- "updated": 1796345904689,
+ "updated": 1796347508480,
  "games": {
-  "401873086": {
-   "league": "NFL",
-   "title": "Browns 13–16 Raiders",
-   "start": 1796001600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "zjQTltMC81E",
-     "title": "Las Vegas Raiders vs Cleveland Browns Game Highlights | 2026 NFL Season Week 12",
-     "rank": 3.5
-    },
-    {
-     "id": "jlQOBuTc0n8",
-     "title": "Browns vs. Raiders Postgame Recap | Cleveland Browns",
-     "rank": 2.5
-    }
-   ]
-  },
   "401873094": {
    "league": "NFL",
    "title": "Buccaneers 20–38 Panthers",
