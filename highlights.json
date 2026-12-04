@@ -1,5 +1,5 @@
 {
- "updated": 1796355375497,
+ "updated": 1796356950461,
  "games": {
   "401873094": {
    "league": "NFL",
@@ -768,6 +768,11 @@
      "id": "cRisdLtVM0k",
      "title": "WIZARDS at HEAT | FULL GAME HIGHLIGHTS | December 3, 2026",
      "rank": 3.5
+    },
+    {
+     "id": "eHo7GKN4niQ",
+     "title": "Highlights: Washington Wizards at Miami Heat",
+     "rank": 1.5
     }
    ]
   },
@@ -776,7 +781,13 @@
    "title": "Bulls 104–116 Cavaliers",
    "start": 1796346000000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "buvwyeLqkQw",
+     "title": "CAVALIERS at BULLS | FULL GAME HIGHLIGHTS | December 3, 2026",
+     "rank": 3.5
+    }
+   ]
   },
   "401910088": {
    "league": "NBA",
