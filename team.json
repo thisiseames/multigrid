@@ -1,7 +1,7 @@
 {
- "updated": 1796386635188,
+ "updated": 1796397590542,
  "team": "Man Utd",
- "fx": 0.834,
+ "fx": 0.83413,
  "players": [
   {
    "name": "Lammens",
@@ -699,8 +699,8 @@
    "value": "€18.00M",
    "photo": "https://resources.premierleague.com/premierleague/photos/players/110x140/p230001.png",
    "status": "d",
-   "news": "Illness - 50% chance of playing",
-   "chance": 50,
+   "news": "Illness - 75% chance of playing",
+   "chance": 75,
    "minutes": 257,
    "goals": 0,
    "assists": 1,
