@@ -4,6 +4,7 @@
 import { MY_LEAGUES } from './leagues.js';
 
 const FEED = 'https://site.api.espn.com/apis/v2/sports';
+const STATS_FEED = 'https://site.api.espn.com/apis/site/v2/sports';
 
 // How each league's table is drawn. Which leagues there are comes from leagues.js.
 const TABLES = {
@@ -149,4 +150,31 @@ export async function loadLeague(league) {
     }
   }
   return result;
+}
+
+const leaderPerson = (entry) => {
+  const athlete = entry?.athlete ?? {};
+  const team = athlete.team ?? {};
+  return {
+    id: String(athlete.id ?? ''),
+    name: athlete.displayName || athlete.shortName || '',
+    team: team.displayName || team.name || '',
+    abbr: team.abbreviation || '',
+    logo: team.logos?.[0]?.href || '',
+    value: Number(entry?.value) || 0,
+  };
+};
+
+/** League top scorers and assist makers. Soccer only; other sports have no such table. */
+export async function loadLeaders(league) {
+  if (league?.kind !== 'soccer') return { goals: [], assists: [] };
+  const data = await getJSON(`${STATS_FEED}/${league.path}/statistics`);
+  const list = (name) => {
+    const category = Array.isArray(data?.stats) ? data.stats.find((item) => item?.name === name) : null;
+    return (Array.isArray(category?.leaders) ? category.leaders : [])
+      .map(leaderPerson)
+      .filter((person) => person.name)
+      .slice(0, 5);
+  };
+  return { goals: list('goalsLeaders'), assists: list('assistsLeaders') };
 }

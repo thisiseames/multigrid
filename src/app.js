@@ -20,7 +20,7 @@ import { episodeCode, episodeFor, isNewToday } from './episodes.js';
 import { createTicker, isTickerOn, setTickerOn, tickerScores } from './ticker.js';
 import { connect, controllerPairing, forgetController, forgetHost, hostPairing, pairLink, pairingFromText, qrSvg, saveController } from './remote.js';
 import { reelChoices } from './remote-reels.js';
-import { LEAGUES, loadLeague, withConference } from './standings.js';
+import { LEAGUES, loadLeague, loadLeaders, withConference } from './standings.js';
 import { TABS as MATCH_TABS, crest, formationRows, isMine, loadDetails, loadTab, outcome, parseLineups, shortClock, todaysGames } from './matches.js';
 import { dangerMan, formOf, lastMeeting, lastResult } from './programme.js';
 import { isClosed, newCount, newThread, readThreads, threadFor, threadItems, writeThreads } from './follow-story.js';
@@ -15003,12 +15003,40 @@ function standingsKey(league, groups) {
   return chips.length ? el('div', { class: 'stand-key' }, ...chips) : null;
 }
 
+/** The league's top five scorers and assist makers, under its table. */
+function standingsLeaders(league, leaders) {
+  if (!leaders || (!leaders.goals.length && !leaders.assists.length)) return null;
+  const personRow = (title, person, index) => el('li', {
+    class: 'stand-leader',
+    title: `${person.name} · ${person.team} · ${person.value} ${title.toLowerCase()}`,
+  },
+  el('span', { class: 'stand-leader-rank', textContent: String(index + 1) }),
+  crestOf({ name: person.team, abbr: person.abbr, logo: person.logo }, 20),
+  el('span', { class: 'stand-leader-name' },
+    el('b', { textContent: person.name }),
+    el('small', { textContent: person.team })),
+  el('span', { class: 'stand-leader-value', textContent: String(person.value) }));
+  const list = (title, people) => {
+    if (!people.length) return null;
+    return el('section', { class: 'stand-leaders-col' },
+      el('h4', { class: 'stand-leaders-title', textContent: title }),
+      el('ol', { class: 'stand-leaders-list' }, ...people.map((person, index) => personRow(title, person, index))));
+  };
+  const columns = [list('Goals', leaders.goals), list('Assists', leaders.assists)].filter(Boolean);
+  return columns.length ? el('section', { class: 'stand-leaders' },
+    el('div', { class: 'stand-leaders-head' },
+      el('h4', { class: 'stand-leaders-heading', textContent: 'Goals & Assists' }),
+      el('small', { textContent: league.name })),
+    el('div', { class: 'stand-leaders-grid' }, ...columns)) : null;
+}
+
 async function fillStandings() {
   const menu = $('standings-menu');
   const league = withConference(standingsLeague, standingsConference);
   const asked = ++standingsAsked;
   const body = menu.querySelector('.matches-body');
   if (!body.firstChild) body.replaceChildren(el('div', { class: 'matches-loading' }, ...Array.from({ length: 6 }, () => el('span', { class: 'skeleton is-thin' }))));
+  const leadersAsk = league.kind === 'soccer' ? loadLeaders(league).catch(() => null) : Promise.resolve(null);
   try {
     const groups = await loadLeague(league);
     if (asked !== standingsAsked || menu.hidden) return;
@@ -15037,6 +15065,14 @@ async function fillStandings() {
     body.replaceChildren(...parts);
     body.scrollTop = scroll;
     menu.querySelector('.matches-updated').textContent = `Updated ${clock(Date.now())} · ESPN`;
+    const leaders = await leadersAsk;
+    if (asked !== standingsAsked || menu.hidden) return;
+    const leadersSection = standingsLeaders(league, leaders);
+    if (leadersSection) {
+      const more = body.querySelector('.stand-more');
+      if (more) body.insertBefore(leadersSection, more);
+      else body.append(leadersSection);
+    }
   } catch {
     if (asked !== standingsAsked || menu.hidden) return;
     body.replaceChildren(el('p', { class: 'match-quiet is-empty', textContent: "Standings couldn't load. ESPN didn't answer, so try again in a minute." }));
