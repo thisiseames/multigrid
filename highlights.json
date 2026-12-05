@@ -1,19 +1,6 @@
 {
- "updated": 1796431985214,
+ "updated": 1796433559506,
  "games": {
-  "401873094": {
-   "league": "NFL",
-   "title": "Buccaneers 20–38 Panthers",
-   "start": 1796087700000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "xKogXztzgqM",
-     "title": "Carolina Panthers vs Tampa Bay Buccaneers Game Highlights | 2026 NFL Season Week 12",
-     "rank": 3.5
-    }
-   ]
-  },
   "401873096": {
    "league": "NFL",
    "title": "Rams 10–17 Chiefs",
@@ -300,42 +287,6 @@
      "id": "rW5-5y7SI6w",
      "title": "Goalie Saves The Day! | FC BAYERN - SC PADERBORN | Highlights | Matchday 12 – Bundesliga 2026/27",
      "rank": 3
-    }
-   ]
-  },
-  "401910065": {
-   "league": "NBA",
-   "title": "Mavericks 101–125 Celtics",
-   "start": 1796086800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "esiHKlt13Fg",
-     "title": "CELTICS at MAVERICKS | FULL GAME HIGHLIGHTS | November 30, 2026",
-     "rank": 3.5
-    }
-   ]
-  },
-  "401910066": {
-   "league": "NBA",
-   "title": "Bucks 132–125 Spurs",
-   "start": 1796086800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "9ENvOG2qOng",
-     "title": "SPURS at BUCKS | FULL GAME HIGHLIGHTS | November 30, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "c_BI9168HLs",
-     "title": "Highlights: Bucks 132 - Spurs 125 | 11.30.26",
-     "rank": 2
-    },
-    {
-     "id": "yj_FLftQb8E",
-     "title": "HIGHLIGHTS: San Antonio Spurs vs Milwaukee Bucks",
-     "rank": 1.5
     }
    ]
   },
