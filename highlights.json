@@ -1,5 +1,5 @@
 {
- "updated": 1796456957929,
+ "updated": 1796458515713,
  "games": {
   "401873096": {
    "league": "NFL",
@@ -314,6 +314,16 @@
    "start": 1796437800000,
    "sources": "feeds",
    "videos": [
+    {
+     "id": "rfpn30Gjlas",
+     "title": "SPURS at MAVERICKS | EMIRATES NBA CUP 🏆 | FULL GAME HIGHLIGHTS | December 4, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "3yzuH9mJBuw",
+     "title": "EXTENDED: SPURS at MAVERICKS | EMIRATES NBA CUP 🏆 | FULL GAME HIGHLIGHTS | December 4, 2026",
+     "rank": 3.5
+    },
     {
      "id": "85AKZAXbyYI",
      "title": "HIGHLIGHTS: SPURS ADVANCE TO NBA CUP SEMIFINALS WITH WIN VS. DALLAS",
@@ -1236,12 +1246,6 @@
     "source": "MinaFootball"
    },
    {
-    "id": "IvT1UjMMMYc",
-    "title": "Full-time scenes & reaction as Man Utd lose 2-1 to Newcastle",
-    "published": 1796250049000,
-    "source": "Sky Sports Premier League"
-   },
-   {
     "id": "x82Od2KhLBQ",
     "title": "Newcastle United vs. Manchester United | PREMIER LEAGUE HIGHLIGHTS | Week 13 | Fubo Canada",
     "published": 1796249801000,
@@ -1342,12 +1346,6 @@
     "title": "We Need To Talk About Arsenal....",
     "published": 1796113810000,
     "source": "Culture Cams"
-   },
-   {
-    "id": "S0RqCcORpsM",
-    "title": "The Tactics Show: Can Pochettino Fix United's Problems?",
-    "published": 1796112018000,
-    "source": "No Question About That"
    }
   ]
  }
