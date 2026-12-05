@@ -32,7 +32,7 @@ test('the squad page gives position, age, contract and value', () => {
 
 test('FPL availability and form merge with the contract rows by name', () => {
   const players = mergeSquad([
-    element('Carlos', 'Baleba', 'Baleba', 3, { id: 42, squad_number: 18, code: 535301, status: 'i', news: 'Hamstring injury - Unknown return date', minutes: 232, total_points: 8 }),
+    element('Carlos', 'Baleba', 'Baleba', 3, { id: 42, squad_number: 18, code: 535301, status: 'i', news: 'Hamstring injury - Unknown return date', minutes: 232, goals_scored: 2, assists: 3, total_points: 8 }),
     element('Andrey', 'Nascimento dos Santos', 'Andrey Santos', 3),
     element('Kobbie', 'Mainoo', 'Mainoo', 3),
     element('Senne', 'Lammens', 'Lammens', 1),
@@ -44,6 +44,8 @@ test('FPL availability and form merge with the contract rows by name', () => {
   assert.equal(baleba.age, 22);
   assert.equal(baleba.contract, '2031-06-30');
   assert.equal(baleba.minutes, 232);
+  assert.equal(baleba.goals, 2);
+  assert.equal(baleba.assists, 3);
   assert.equal(baleba.id, 42);
   assert.equal(baleba.shirt, 20);
   assert.ok(baleba.photo.endsWith('/p535301.png'));

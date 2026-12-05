@@ -15363,23 +15363,28 @@ function teamGroupTable(players, body, desk) {
   const rows = players.filter((player) => player.group === teamGroup);
   return el('div', { class: 'tdesk-table' },
     el('div', { class: 'tdesk-thead' },
-      el('span', { textContent: 'Player' }), el('span', { textContent: 'Value' }), el('span', { textContent: 'Contract' }), el('span', { textContent: 'Min' }), el('span', { textContent: 'Pts' }), el('span', { textContent: 'Status' })),
-    ...rows.map((player) => el('button', {
-      type: 'button',
-      class: 'tdesk-row',
-      title: `Open player card for ${player.full || player.name}`,
-      on: { click() { openPlayerCard(player, { desk, from: 'team' }); } },
-    },
-    el('span', { class: 'tdesk-player' },
-      teamAvatar(player, 'is-row'),
-      el('span', { class: 'tdesk-player-info' },
-        el('b', { textContent: player.name }),
-        el('span', { textContent: `${player.position || player.group} · ${player.age || '—'}` }))),
-    el('span', { class: 'tdesk-value', textContent: valueInPounds(player.value, desk.fx) || player.value || '—', title: player.value || '' }),
-    el('span', { class: 'tdesk-cell', textContent: contractText(player.contract) || '—' }),
-    el('span', { class: 'tdesk-cell', textContent: String(player.minutes) }),
-    el('span', { class: 'tdesk-cell', textContent: String(player.points) }),
-    teamStatus(player, true))));
+      el('span', { textContent: 'Player' }), el('span', { textContent: 'Value' }), el('span', { textContent: 'Contract' }), el('span', { textContent: 'Min' }), el('span', { class: 'tdesk-ga', textContent: 'G/A' }), el('span', { textContent: 'Pts' }), el('span', { textContent: 'Status' })),
+    ...rows.map((player) => {
+      const goals = Number(player.goals) || 0;
+      const assists = Number(player.assists) || 0;
+      return el('button', {
+        type: 'button',
+        class: 'tdesk-row',
+        title: `Open player card for ${player.full || player.name}`,
+        on: { click() { openPlayerCard(player, { desk, from: 'team' }); } },
+      },
+      el('span', { class: 'tdesk-player' },
+        teamAvatar(player, 'is-row'),
+        el('span', { class: 'tdesk-player-info' },
+          el('b', { textContent: player.name }),
+          el('span', { textContent: `${player.position || player.group} · ${player.age || '—'}` }))),
+      el('span', { class: 'tdesk-value', textContent: valueInPounds(player.value, desk.fx) || player.value || '—', title: player.value || '' }),
+      el('span', { class: 'tdesk-cell', textContent: contractText(player.contract) || '—' }),
+      el('span', { class: 'tdesk-cell', textContent: String(player.minutes) }),
+      el('span', { class: 'tdesk-cell tdesk-ga', textContent: `${goals}/${assists}`, title: `${goals} goal${goals === 1 ? '' : 's'} · ${assists} assist${assists === 1 ? '' : 's'}` }),
+      el('span', { class: 'tdesk-cell', textContent: String(player.points) }),
+      teamStatus(player, true));
+    }));
 }
 
 function openTeamNews(news, desk) {
