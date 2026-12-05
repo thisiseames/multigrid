@@ -1,5 +1,5 @@
 {
- "updated": 1796427293474,
+ "updated": 1796428857199,
  "games": {
   "401873094": {
    "league": "NFL",
@@ -300,47 +300,6 @@
      "id": "rW5-5y7SI6w",
      "title": "Goalie Saves The Day! | FC BAYERN - SC PADERBORN | Highlights | Matchday 12 – Bundesliga 2026/27",
      "rank": 3
-    }
-   ]
-  },
-  "401910061": {
-   "league": "NBA",
-   "title": "Hornets 115–103 Wizards",
-   "start": 1796083200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "80ZKyBS4hfM",
-     "title": "WIZARDS at HORNETS | FULL GAME HIGHLIGHTS | November 30, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "WrspdWWLjD4",
-     "title": "Game Highlights | Hornets Defeat Wizards 115-103 | 11/30/2026",
-     "rank": 2.5
-    },
-    {
-     "id": "EsOKaV17pY4",
-     "title": "Highlights: Washington Wizards at Charlotte Hornets",
-     "rank": 1.5
-    }
-   ]
-  },
-  "401910062": {
-   "league": "NBA",
-   "title": "Pistons 112–99 Nuggets",
-   "start": 1796083200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "NjPJPb1U5j4",
-     "title": "NUGGETS at PISTONS | FULL GAME HIGHLIGHTS | November 30, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "JgVha97AsEs",
-     "title": "Nikola Jokić 28 PTS And 18 REB | Game Highlights DEN vs. DET",
-     "rank": 0.5
     }
    ]
   },
