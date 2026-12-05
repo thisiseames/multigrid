@@ -1,5 +1,5 @@
 {
- "updated": 1796439828044,
+ "updated": 1796441390532,
  "games": {
   "401873096": {
    "league": "NFL",
@@ -295,7 +295,13 @@
    "title": "Hawks 107–98 76ers",
    "start": 1796428800000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "5uLQZjNOxnw",
+     "title": "76ERS at HAWKS | EMIRATES NBA CUP 🏆 | FULL GAME HIGHLIGHTS | December 4, 2026",
+     "rank": 3.5
+    }
+   ]
   },
   "401910068": {
    "league": "NBA",
