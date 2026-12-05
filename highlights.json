@@ -1,5 +1,5 @@
 {
- "updated": 1796508508187,
+ "updated": 1796510076756,
  "games": {
   "401873096": {
    "league": "NFL",
@@ -101,6 +101,11 @@
    "sources": "feeds",
    "videos": [
     {
+     "id": "_hLYUpTk7pQ",
+     "title": "Nottingham Forest vs. Brighton | PREMIER LEAGUE HIGHLIGHTS | Week 14 | Fubo Canada",
+     "rank": 3.5
+    },
+    {
      "id": "-fgymc3Egkw",
      "title": "Nottingham Forest 0-0 Brighton & Hove Albion | Premier League | Highlights 📺",
      "rank": 2.5
@@ -166,7 +171,18 @@
    "title": "Man Utd 3–1 Coventry",
    "start": 1796488500000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "4jH0jxuBJHE",
+     "title": "Manchester United vs. Coventry City | PREMIER LEAGUE HIGHLIGHTS | Week 14 | Fubo Canada",
+     "rank": 3.5
+    },
+    {
+     "id": "mD8vx64eqfw",
+     "title": "Brentford FC vs. Manchester City | PREMIER LEAGUE HIGHLIGHTS | Week 14 | Fubo Canada",
+     "rank": 3.5
+    }
+   ]
   },
   "401879211": {
    "league": "Premier League",
@@ -209,7 +225,13 @@
    "title": "Brentford 1–1 Man City",
    "start": 1796500800000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "mD8vx64eqfw",
+     "title": "Brentford FC vs. Manchester City | PREMIER LEAGUE HIGHLIGHTS | Week 14 | Fubo Canada",
+     "rank": 3.5
+    }
+   ]
   },
   "401879215": {
    "league": "Premier League",
@@ -445,7 +467,13 @@
    "title": "Barcelona 4–1 Celta Vigo",
    "start": 1796500800000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "xNidC3u8yLw",
+     "title": "FC BARCELONA 4 - 1 CELTA | RESUMEN LALIGA EA SPORTS",
+     "rank": 3.5
+    }
+   ]
   },
   "401882786": {
    "league": "LaLiga",
@@ -1206,6 +1234,12 @@
  },
  "club": {
   "360": [
+   {
+    "id": "4jH0jxuBJHE",
+    "title": "Manchester United vs. Coventry City | PREMIER LEAGUE HIGHLIGHTS | Week 14 | Fubo Canada",
+    "published": 1796509237000,
+    "source": "Fubo Canada"
+   },
    {
     "id": "ZgpTdlPyZsM",
     "title": "SUPPORTING MAN UNITED IS AN EXTREME SPORT",
