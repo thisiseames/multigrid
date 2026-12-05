@@ -1,5 +1,5 @@
 {
- "updated": 1796438268723,
+ "updated": 1796439828044,
  "games": {
   "401873096": {
    "league": "NFL",
@@ -290,28 +290,12 @@
     }
    ]
   },
-  "401910067": {
+  "401909450": {
    "league": "NBA",
-   "title": "Kings 105–113 Pelicans",
-   "start": 1796094000000,
+   "title": "Hawks 107–98 76ers",
+   "start": 1796428800000,
    "sources": "feeds",
-   "videos": [
-    {
-     "id": "62pxrkvwH-I",
-     "title": "PELICANS at KINGS | FULL GAME HIGHLIGHTS | November 30, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "DSZgeizMrWQ",
-     "title": "Jeremiah Fears Highlights vs. Sacramento Kings 11/30/26",
-     "rank": 0.5
-    },
-    {
-     "id": "YaDhXj4PrWM",
-     "title": "Bryce McGowens Highlights vs. Sacramento Kings 11/30/26",
-     "rank": 0.5
-    }
-   ]
+   "videos": []
   },
   "401910068": {
    "league": "NBA",
