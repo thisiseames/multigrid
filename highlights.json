@@ -1,5 +1,5 @@
 {
- "updated": 1796455400173,
+ "updated": 1796456957929,
  "games": {
   "401873096": {
    "league": "NFL",
@@ -313,7 +313,13 @@
    "title": "Mavericks 122–129 Spurs",
    "start": 1796437800000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "85AKZAXbyYI",
+     "title": "HIGHLIGHTS: SPURS ADVANCE TO NBA CUP SEMIFINALS WITH WIN VS. DALLAS",
+     "rank": 1.5
+    }
+   ]
   },
   "401910068": {
    "league": "NBA",
