@@ -1,5 +1,5 @@
 {
- "updated": 1796502234133,
+ "updated": 1796503799138,
  "games": {
   "401873096": {
    "league": "NFL",
@@ -1130,6 +1130,30 @@
  "club": {
   "360": [
    {
+    "id": "07c3i88ozJY",
+    "title": "Mauricio Pochettino Post-Coventry City l Press Conference",
+    "published": 1796503468000,
+    "source": "Man Utd"
+   },
+   {
+    "id": "YEe13xQnOIE",
+    "title": "Pochettino addresses Carrington protest after United end winless run",
+    "published": 1796502618000,
+    "source": "Sky Sports News"
+   },
+   {
+    "id": "Jnd1E6ogyfs",
+    "title": "Jamie Redknapp reflects on Man Utd's 'monumental' 3-1 win vs Coventry & what next after fan protests",
+    "published": 1796502615000,
+    "source": "Sky Sports Premier League"
+   },
+   {
+    "id": "g6hjithHaLw",
+    "title": "Mauricio Pochettino handled Man United fan protest, win over Coventry ‘brilliantly’ | Premier League",
+    "published": 1796502453000,
+    "source": "NBC Sports"
+   },
+   {
     "id": "SKVmJFL_Dkk",
     "title": "Mauricio Pochettino & Matheus Cunha Post-Coventry City",
     "published": 1796502027000,
@@ -1211,12 +1235,6 @@
     "id": "a72gWHgczTg",
     "title": "Bruno Fernandes powers Manchester United 3-0 up over Coventry City | Premier League",
     "published": 1796491940000,
-    "source": "NBC Sports"
-   },
-   {
-    "id": "h7w9-5_QS_Q",
-    "title": "Matheus Cunha’s brace makes it 2-0 for Manchester United against Coventry | Premier League",
-    "published": 1796491247000,
     "source": "NBC Sports"
    },
    {
@@ -1542,12 +1560,6 @@
     "title": "Ratcliffe Is The PROBLEM! 🤬",
     "published": 1796201999000,
     "source": "Stephen Howson"
-   },
-   {
-    "id": "CxCUMxpCoNc",
-    "title": "Jason Wilcox Fired as Manchester United Director of Football",
-    "published": 1796157510000,
-    "source": "No Question About That"
    }
   ]
  }
