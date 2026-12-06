@@ -1,5 +1,5 @@
 {
- "updated": 1796517939220,
+ "updated": 1796519521240,
  "games": {
   "401873096": {
    "league": "NFL",
@@ -603,24 +603,6 @@
      "id": "85AKZAXbyYI",
      "title": "HIGHLIGHTS: SPURS ADVANCE TO NBA CUP SEMIFINALS WITH WIN VS. DALLAS",
      "rank": 1.5
-    }
-   ]
-  },
-  "401910071": {
-   "league": "NBA",
-   "title": "Bulls 123–117 Knicks",
-   "start": 1796173200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "X8zDVlSpFbE",
-     "title": "KNICKS at BULLS | FULL GAME HIGHLIGHTS | December 1, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "ynF6lEkTwXo",
-     "title": "EXTENDED: KNICKS at BULLS | FULL GAME HIGHLIGHTS | December 1, 2026",
-     "rank": 3.5
     }
    ]
   },
