@@ -1,5 +1,5 @@
 {
- "updated": 1796598392745,
+ "updated": 1796599983762,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -101,6 +101,11 @@
      "id": "JeCHKnM9n0k",
      "title": "Jacksonville Jaguars vs Chicago Bears Game Highlights | 2026 NFL Season Week 13",
      "rank": 3.5
+    },
+    {
+     "id": "GEvpqNO_oHI",
+     "title": "Liam Coen & Trevor Lawrence Recap Loss to Bears in Week 13 | Jacksonville Jaguars",
+     "rank": 1.5
     },
     {
      "id": "bf27HK4bSjQ",
@@ -263,14 +268,26 @@
    "title": "Monaco 2–1 Angers",
    "start": 1796499900000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "muyt8pHkOyw",
+     "title": "HIGHLIGHTS - AS Monaco 2-1 SCO Angers (Abline x2)",
+     "rank": 2.5
+    }
+   ]
   },
   "401876383": {
    "league": "Ligue 1",
    "title": "Marseille 1–0 Nice",
    "start": 1796586300000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "dFrpi7LhS3E",
+     "title": "Résumé : O.Marseille 1-0 OGC Nice I Ligue 1 McDonald's 26-27",
+     "rank": 2
+    }
+   ]
   },
   "401876384": {
    "league": "Ligue 1",
@@ -1128,7 +1145,23 @@
    "title": "Rockets 121–110 Suns",
    "start": 1796589000000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "WME-bzzg6S4",
+     "title": "SUNS at ROCKETS | FULL GAME HIGHLIGHTS | December 6, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "nyCGNi9m4ck",
+     "title": "Reed Sheppard (18 points) Highlights vs. Phoenix Suns",
+     "rank": 1
+    },
+    {
+     "id": "caafQEccK0s",
+     "title": "Alperen Sengun (35 points) Highlights vs. Phoenix Suns",
+     "rank": 1
+    }
+   ]
   }
  },
  "clubs": {
