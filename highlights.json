@@ -1,5 +1,5 @@
 {
- "updated": 1796514798700,
+ "updated": 1796516379688,
  "games": {
   "401873096": {
    "league": "NFL",
@@ -235,6 +235,11 @@
      "id": "mD8vx64eqfw",
      "title": "Brentford FC vs. Manchester City | PREMIER LEAGUE HIGHLIGHTS | Week 14 | Fubo Canada",
      "rank": 3.5
+    },
+    {
+     "id": "1lHinQHAZAw",
+     "title": "Brentford 1-1 Manchester City | Igor Thiago cancels out Haaland strike 🤩 | Premier League Highlights",
+     "rank": 2.5
     }
    ]
   },
@@ -598,42 +603,6 @@
      "id": "85AKZAXbyYI",
      "title": "HIGHLIGHTS: SPURS ADVANCE TO NBA CUP SEMIFINALS WITH WIN VS. DALLAS",
      "rank": 1.5
-    }
-   ]
-  },
-  "401910068": {
-   "league": "NBA",
-   "title": "Cavaliers 107–124 Pacers",
-   "start": 1796169600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "N2wlTLvjpUk",
-     "title": "PACERS at CAVALIERS | FULL GAME HIGHLIGHTS | December 1, 2026",
-     "rank": 3.5
-    }
-   ]
-  },
-  "401910069": {
-   "league": "NBA",
-   "title": "76ers 103–97 Grizzlies",
-   "start": 1796169600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "sTB7e_D5V48",
-     "title": "GRIZZLIES at 76ERS | FULL GAME HIGHLIGHTS | December 1, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "rzQ3QWyT_BE",
-     "title": "Memphis Grizzlies Highlights vs Philadelphia 76ers",
-     "rank": 0.5
-    },
-    {
-     "id": "UKBFyVDlH90",
-     "title": "Cedric Coward Highlights vs Philadelphia 76ers",
-     "rank": 0.5
     }
    ]
   },
