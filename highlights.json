@@ -1,5 +1,5 @@
 {
- "updated": 1796584102003,
+ "updated": 1796585693525,
  "games": {
   "401873096": {
    "league": "NFL",
@@ -224,7 +224,13 @@
    "title": "Spurs 1–1 Arsenal",
    "start": 1796574600000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "eUbbKeUxIBI",
+     "title": "Tottenham Hotspur vs. Arsenal FC | PREMIER LEAGUE HIGHLIGHTS | Week 14 | Fubo Canada",
+     "rank": 3.5
+    }
+   ]
   },
   "401879210": {
    "league": "Premier League",
@@ -370,88 +376,6 @@
     }
    ]
   },
-  "401879218": {
-   "league": "Premier League",
-   "title": "Man City 2–0 Leeds",
-   "start": 1796239800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "yD-lRqhvIaI",
-     "title": "Manchester City vs. Leeds United | PREMIER LEAGUE HIGHLIGHTS | Week 13 | Fubo Canada",
-     "rank": 3.5
-    },
-    {
-     "id": "x82Od2KhLBQ",
-     "title": "Newcastle United vs. Manchester United | PREMIER LEAGUE HIGHLIGHTS | Week 13 | Fubo Canada",
-     "rank": 3.5
-    },
-    {
-     "id": "JlrQXI2ra9k",
-     "title": "Manchester City 2-0 Leeds United | Premier League highlights",
-     "rank": 2
-    }
-   ]
-  },
-  "401879219": {
-   "league": "Premier League",
-   "title": "Liverpool 2–1 Sunderland",
-   "start": 1796239800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "XSB5s2x5FG0",
-     "title": "Liverpool FC vs. Sunderland AFC | PREMIER LEAGUE HIGHLIGHTS | Week 13 | Fubo Canada",
-     "rank": 3.5
-    },
-    {
-     "id": "e0OCuntUIPo",
-     "title": "Extended Highlights: Liverpool 2-1 Sunderland | Wirtz & Barcola deliver Anfield win!",
-     "rank": 2.5
-    },
-    {
-     "id": "gE41D9YN3iw",
-     "title": "Liverpool 2-1 Sunderland AFC | Premier League Highlights",
-     "rank": 2
-    }
-   ]
-  },
-  "401879220": {
-   "league": "Premier League",
-   "title": "Hull 1–1 Nottm Forest",
-   "start": 1796239800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "99FjAXIWeKc",
-     "title": "Hull City vs. Nottingham Forest | PREMIER LEAGUE HIGHLIGHTS | Week 13 | Fubo Canada",
-     "rank": 3.5
-    }
-   ]
-  },
-  "401879222": {
-   "league": "Premier League",
-   "title": "Chelsea 2–1 C Palace",
-   "start": 1796239800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "BTUs7gy3yFk",
-     "title": "Chelsea FC vs. Crystal Palace | PREMIER LEAGUE HIGHLIGHTS | Week 13 | Fubo Canada",
-     "rank": 3.5
-    },
-    {
-     "id": "4n0TIK2XJ3Q",
-     "title": "Chelsea 2-1 Crystal Palace | HIGHLIGHTS | Premier League 2026/27",
-     "rank": 2.5
-    },
-    {
-     "id": "KiKsF7pZyp0",
-     "title": "Chelsea 2-1 Crystal Palace | HIGHLIGHTS - Extended | Premier League 2026/27",
-     "rank": 2.5
-    }
-   ]
-  },
   "401879223": {
    "league": "Premier League",
    "title": "Bournemouth 0–0 Brighton",
@@ -539,6 +463,13 @@
      "rank": 3.5
     }
    ]
+  },
+  "401882782": {
+   "league": "LaLiga",
+   "title": "Getafe 0–3 Valencia",
+   "start": 1796578200000,
+   "sources": "feeds",
+   "videos": []
   },
   "401882783": {
    "league": "LaLiga",
@@ -1255,16 +1186,22 @@
  "club": {
   "360": [
    {
+    "id": "fL_PVuwsnAs",
+    "title": "We're Not Acting Like The champions Of England” Melissa REACTS To Tottenham 1-1 Arsenal",
+    "published": 1796585447000,
+    "source": "DR Sports"
+   },
+   {
+    "id": "CpwPBZp5iPs",
+    "title": "Abbi Summers REACTS To Tottenham 1-1 Arsenal!",
+    "published": 1796584862000,
+    "source": "DR Sports"
+   },
+   {
     "id": "xMM5z7ECuO4",
     "title": "We Need To Talk About Martin Odegaard...",
     "published": 1796583939000,
     "source": "Culture Cams"
-   },
-   {
-    "id": "sBPaU3hzBFE",
-    "title": "Bruno vs Santos: Who Was Man Of The Match? Player Ratings vs Coventry",
-    "published": 1796581837000,
-    "source": "Stephen Howson"
    },
    {
     "id": "DhKJcx0IQbs",
