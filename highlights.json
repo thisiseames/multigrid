@@ -1,5 +1,5 @@
 {
- "updated": 1796587295259,
+ "updated": 1796588879018,
  "games": {
   "401873096": {
    "league": "NFL",
@@ -50,7 +50,13 @@
    "title": "Juventus 4–0 Udinese",
    "start": 1796576400000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "WZVTk7Jj3jU",
+     "title": "WOLTEMADE, ALAJBEGOVIC & BOGA ON FIRE! 🔥 | Juventus 4-0 Udinese | Highlights Serie A",
+     "rank": 2.5
+    }
+   ]
   },
   "401875017": {
    "league": "Serie A",
@@ -185,42 +191,6 @@
     {
      "id": "OCzxxniQ1Zw",
      "title": "Tottenham 1-1 Fulham | Premier League Highlights",
-     "rank": 2.5
-    }
-   ]
-  },
-  "401878750": {
-   "league": "Premier League",
-   "title": "Brentford 1–1 Arsenal",
-   "start": 1796242500000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "DSLaX44bcFM",
-     "title": "Brentford FC vs. Arsenal FC | PREMIER LEAGUE HIGHLIGHTS | Week 13 | Fubo Canada",
-     "rank": 3.5
-    },
-    {
-     "id": "tWxsBjjSBqg",
-     "title": "LATE DRAMA AT THE GTECH! 🐝 Brentford 1-1 Arsenal | Dango Ouattara's HUGE Equaliser! | Highlights",
-     "rank": 2.5
-    }
-   ]
-  },
-  "401878751": {
-   "league": "Premier League",
-   "title": "Aston Villa 2–1 Everton",
-   "start": 1796242500000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "klgM_leVDRA",
-     "title": "Aston Villa vs. Everton FC | PREMIER LEAGUE HIGHLIGHTS | Week 13 | Fubo Canada",
-     "rank": 3.5
-    },
-    {
-     "id": "WPz5uBx1exk",
-     "title": "BRIAN MADJO WITH THE WINNER | Aston Villa 2-1 Everton | Premier League Highlights",
      "rank": 2.5
     }
    ]
@@ -360,37 +330,6 @@
     {
      "id": "iL_upgkD9d4",
      "title": "AFC Bournemouth vs. Hull City | PREMIER LEAGUE HIGHLIGHTS | Week 14 | Fubo Canada",
-     "rank": 3.5
-    }
-   ]
-  },
-  "401879217": {
-   "league": "Premier League",
-   "title": "Newcastle 2–1 Man Utd",
-   "start": 1796242500000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "yD-lRqhvIaI",
-     "title": "Manchester City vs. Leeds United | PREMIER LEAGUE HIGHLIGHTS | Week 13 | Fubo Canada",
-     "rank": 3.5
-    },
-    {
-     "id": "x82Od2KhLBQ",
-     "title": "Newcastle United vs. Manchester United | PREMIER LEAGUE HIGHLIGHTS | Week 13 | Fubo Canada",
-     "rank": 3.5
-    }
-   ]
-  },
-  "401879223": {
-   "league": "Premier League",
-   "title": "Bournemouth 0–0 Brighton",
-   "start": 1796242500000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "4foS_AUQQFw",
-     "title": "AFC Bournemouth vs. Brighton | PREMIER LEAGUE HIGHLIGHTS | Week 13 | Fubo Canada",
      "rank": 3.5
     }
    ]
