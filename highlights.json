@@ -1,5 +1,5 @@
 {
- "updated": 1796595219909,
+ "updated": 1796596801196,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -11,6 +11,11 @@
      "id": "q3QIHoo82js",
      "title": "San Francisco 49ers vs. New York Giants Game Highlights | NFL 2026 Season Week 13",
      "rank": 3.5
+    },
+    {
+     "id": "8hWd6lhNtWk",
+     "title": "San Francisco 49ers vs. New York Giants Highlights | Week 13",
+     "rank": 0.5
     }
    ]
   },
@@ -47,6 +52,11 @@
      "id": "M6LbjW0tMg4",
      "title": "Cincinatti Bengals vs. Cleveland Browns Game Highlights | NFL 2026 Season Week 13",
      "rank": 3.5
+    },
+    {
+     "id": "tfHvFRsTkTM",
+     "title": "Browns vs. Bengals Postgame Recap | Cleveland Browns",
+     "rank": 2.5
     }
    ]
   },
@@ -91,6 +101,11 @@
      "id": "JeCHKnM9n0k",
      "title": "Jacksonville Jaguars vs Chicago Bears Game Highlights | 2026 NFL Season Week 13",
      "rank": 3.5
+    },
+    {
+     "id": "bf27HK4bSjQ",
+     "title": "Chicago Bears Highlights vs. Jacksonville Jaguars | 2026 Regular Season Week 13",
+     "rank": 1
     }
    ]
   },
@@ -100,6 +115,11 @@
    "start": 1796580000000,
    "sources": "feeds",
    "videos": [
+    {
+     "id": "iwsSGNovgRc",
+     "title": "Chargers vs. Bucs Full Game Highlights | Tampa Bay Wins 20-12",
+     "rank": 2.5
+    },
     {
      "id": "lGe23MskN8Y",
      "title": "Los Angeles Chargers vs Tampa Bay Buccaneers Highlights | 2026 NFL Season Week 13",
@@ -168,6 +188,11 @@
      "id": "WZVTk7Jj3jU",
      "title": "WOLTEMADE, ALAJBEGOVIC & BOGA ON FIRE! 🔥 | Juventus 4-0 Udinese | Highlights Serie A",
      "rank": 2.5
+    },
+    {
+     "id": "XgdOmlozSgQ",
+     "title": "Juventus 4-0 Udinese | Highlights | Serie A 2026/27",
+     "rank": 2
     }
    ]
   },
@@ -547,7 +572,18 @@
    "title": "Atlético 5–6 Betis",
    "start": 1796587200000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "z1Uoo9P8qxE",
+     "title": "ATLÉTICO DE MADRID 5 - 6 REAL BETIS | RESUMEN LALIGA EA SPORTS",
+     "rank": 3.5
+    },
+    {
+     "id": "ytgVIVLoN9c",
+     "title": "Atlético de Madrid 5-6 Betis | ⚽ Pubill, Giuliano, Baena, J. David & Grimaldo | HIGHLIGHTS",
+     "rank": 2.5
+    }
+   ]
   },
   "401882785": {
    "league": "LaLiga",
@@ -564,6 +600,11 @@
      "id": "myrOPKgmtU4",
      "title": "Highlights | Athletic Club 1-1 Real Madrid | LaLiga 2026/27 J15",
      "rank": 2.5
+    },
+    {
+     "id": "rqLj1KiuwM8",
+     "title": "HIGHLIGHTS | Athletic Club 1-1 Real Madrid | LaLiga",
+     "rank": 2
     }
    ]
   },
@@ -1300,12 +1341,6 @@
     "source": "Stephen Howson"
    },
    {
-    "id": "fL_PVuwsnAs",
-    "title": "We're Not Acting Like The champions Of England” Melissa REACTS To Tottenham 1-1 Arsenal",
-    "published": 1796585447000,
-    "source": "DR Sports"
-   },
-   {
     "id": "CpwPBZp5iPs",
     "title": "Abbi Summers REACTS To Tottenham 1-1 Arsenal!",
     "published": 1796584862000,
@@ -1694,24 +1729,6 @@
     "title": "Just RELEGATE The Football Club NOW! | Newcastle 2-1 Manchester United",
     "published": 1796252171000,
     "source": "Culture Cams"
-   },
-   {
-    "id": "0KzYRkM0kCs",
-    "title": "Nobody Can Fix THIS Newcastle 2-1 Man Utd Review",
-    "published": 1796251188000,
-    "source": "Stephen Howson"
-   },
-   {
-    "id": "qm9pyzzJd70",
-    "title": "Losing Is Manchester Uniteds Normal Now",
-    "published": 1796250940000,
-    "source": "MinaFootball"
-   },
-   {
-    "id": "x82Od2KhLBQ",
-    "title": "Newcastle United vs. Manchester United | PREMIER LEAGUE HIGHLIGHTS | Week 13 | Fubo Canada",
-    "published": 1796249801000,
-    "source": "Fubo Canada"
    }
   ]
  }
