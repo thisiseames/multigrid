@@ -1,5 +1,5 @@
 {
- "updated": 1796588879018,
+ "updated": 1796590467831,
  "games": {
   "401873096": {
    "league": "NFL",
@@ -331,24 +331,6 @@
      "id": "iL_upgkD9d4",
      "title": "AFC Bournemouth vs. Hull City | PREMIER LEAGUE HIGHLIGHTS | Week 14 | Fubo Canada",
      "rank": 3.5
-    }
-   ]
-  },
-  "401882700": {
-   "league": "LaLiga",
-   "title": "Barcelona 2–1 Atlético",
-   "start": 1796243400000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "PdN0apYhzys",
-     "title": "FC BARCELONA 2 - 1 ATLÉTICO DE MADRID | RESUMEN LALIGA EA SPORTS",
-     "rank": 3.5
-    },
-    {
-     "id": "Y95EIe-hl-4",
-     "title": "FC Barcelona 2-1 Atlético de Madrid | ⚽ J. David | HIGHLIGHTS, 26/27 LaLiga-MD23",
-     "rank": 2
     }
    ]
   },
@@ -1137,6 +1119,18 @@
  "club": {
   "360": [
    {
+    "id": "jr_Pi-eIf4g",
+    "title": "Arsenal Underwhelm, Spurs Impress! (Arsenal 1-1 Tottenham)",
+    "published": 1796590412000,
+    "source": "Lyes"
+   },
+   {
+    "id": "IeX7_K_qxuU",
+    "title": "Arsenal Draw AGAIN! They Are In Big Trouble!",
+    "published": 1796589293000,
+    "source": "Adikastakes"
+   },
+   {
     "id": "MGXpL08cPWw",
     "title": "We Need To Talk About The Manchester United Protestors",
     "published": 1796587033000,
@@ -1297,12 +1291,6 @@
     "title": "Bruno, Santos + fans 🫱🏻‍🫲🏼 United 3-1 Coventry Review ",
     "published": 1796497096000,
     "source": "Stephen Howson"
-   },
-   {
-    "id": "N4p68Xh-vIg",
-    "title": "Full-time scenes & reaction as Man Utd win first Premier League game since August!",
-    "published": 1796496988000,
-    "source": "Sky Sports Premier League"
    },
    {
     "id": "rkAEwUmvXZU",
