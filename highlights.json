@@ -1,5 +1,5 @@
 {
- "updated": 1796574612713,
+ "updated": 1796576210818,
  "games": {
   "401873096": {
    "league": "NFL",
@@ -568,7 +568,13 @@
    "title": "Schalke 0–1 Dortmund",
    "start": 1796567400000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "_jrb7N98y_M",
+     "title": "Guirassy Decides REVIERDERBY-MADNESS! | SCHALKE 04 - BORUSSIA DORTMUND | Highlights | Bundesliga",
+     "rank": 3
+    }
+   ]
   },
   "401884712": {
    "league": "Bundesliga",
