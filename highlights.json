@@ -1,5 +1,5 @@
 {
- "updated": 1796533655708,
+ "updated": 1796535225140,
  "games": {
   "401873096": {
    "league": "NFL",
@@ -618,9 +618,37 @@
      "rank": 3.5
     },
     {
+     "id": "SX6K9DxiW2M",
+     "title": "EXTENDED: CELTICS at PISTONS | EMIRATES NBA CUP 🏆 | FULL GAME HIGHLIGHTS | December 5, 2026",
+     "rank": 3.5
+    },
+    {
      "id": "opIULGwodKw",
      "title": "Celtics Beat the Pistons to Advance to the NBA Cup Semifinals 117 - 103 | Extended Highlights",
      "rank": 2
+    }
+   ]
+  },
+  "401909453": {
+   "league": "NBA",
+   "title": "Trail Blazers 88–102 Grizzlies",
+   "start": 1796526000000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "m5RhTOQqTBE",
+     "title": "Cam Spencer Highlights vs Portland Trail Blazers",
+     "rank": 0.5
+    },
+    {
+     "id": "ktPCT8Ie8SU",
+     "title": "Ty Jerome Highlights vs. Portland Trail Blazers",
+     "rank": 0.5
+    },
+    {
+     "id": "uztiSq887sM",
+     "title": "Memphis Grizzlies Highlights vs Portland Trail Blazers",
+     "rank": 0.5
     }
    ]
   },
