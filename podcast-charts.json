@@ -1,5 +1,5 @@
 {
-  "updated": 1796608330000,
+  "updated": 1796643202000,
   "country": "ca",
   "shows": [
     {
@@ -40,6 +40,15 @@
     },
     {
       "rank": 5,
+      "id": "1537788786",
+      "name": "The Rest Is History",
+      "author": "Goalhanger",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/12/e4/4e/12e44e6e-f250-0621-75c4-668fda6c48a3/mza_9347628783012573828.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-rest-is-history/id1537788786",
+      "genre": "History"
+    },
+    {
+      "rank": 6,
       "id": "965818306",
       "name": "48 Hours",
       "author": "48 Hours",
@@ -48,22 +57,13 @@
       "genre": "True Crime"
     },
     {
-      "rank": 6,
+      "rank": 7,
       "id": "987967575",
       "name": "20/20",
       "author": "ABC News",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/81/6c/5d/816c5d57-7c3f-3df9-1557-08e17469dfe4/mza_1433648970787567135.jpg/600x600bb.jpg",
       "appleUrl": "https://podcasts.apple.com/ca/podcast/20-20/id987967575",
       "genre": "True Crime"
-    },
-    {
-      "rank": 7,
-      "id": "1646101002",
-      "name": "The Mel Robbins Podcast",
-      "author": "Mel Robbins",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ab/66/a5/ab66a5f5-b52b-c70a-227b-0721bd9dc660/mza_13546984924981879479.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-mel-robbins-podcast/id1646101002",
-      "genre": "Education"
     },
     {
       "rank": 8,
@@ -76,21 +76,21 @@
     },
     {
       "rank": 9,
-      "id": "1521578868",
-      "name": "SmartLess",
-      "author": "Jason Bateman, Sean Hayes, Will Arnett",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b1/93/5f/b1935f9f-35be-9144-e813-626bd8dabfb4/mza_4132654708551836825.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/smartless/id1521578868",
-      "genre": "Comedy"
+      "id": "201671138",
+      "name": "This American Life",
+      "author": "This American Life",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/fa/16/7d/fa167dfc-d04d-5676-fc83-ea4c2bc00e23/mza_16461113657293104053.png/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/this-american-life/id201671138",
+      "genre": "Society & Culture"
     },
     {
       "rank": 10,
-      "id": "1537788786",
-      "name": "The Rest Is History",
-      "author": "Goalhanger",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/12/e4/4e/12e44e6e-f250-0621-75c4-668fda6c48a3/mza_9347628783012573828.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-rest-is-history/id1537788786",
-      "genre": "History"
+      "id": "1646101002",
+      "name": "The Mel Robbins Podcast",
+      "author": "Mel Robbins",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ab/66/a5/ab66a5f5-b52b-c70a-227b-0721bd9dc660/mza_13546984924981879479.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-mel-robbins-podcast/id1646101002",
+      "genre": "Education"
     },
     {
       "rank": 11,
@@ -103,6 +103,15 @@
     },
     {
       "rank": 12,
+      "id": "1521578868",
+      "name": "SmartLess",
+      "author": "Jason Bateman, Sean Hayes, Will Arnett",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b1/93/5f/b1935f9f-35be-9144-e813-626bd8dabfb4/mza_4132654708551836825.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/smartless/id1521578868",
+      "genre": "Comedy"
+    },
+    {
+      "rank": 13,
       "id": "998568017",
       "name": "Casefile True Crime",
       "author": "Casefile Presents",
@@ -111,7 +120,7 @@
       "genre": "True Crime"
     },
     {
-      "rank": 13,
+      "rank": 14,
       "id": "1345682353",
       "name": "Armchair Expert with Dax Shepard",
       "author": "Armchair Umbrella",
@@ -120,7 +129,7 @@
       "genre": "Comedy"
     },
     {
-      "rank": 14,
+      "rank": 15,
       "id": "1510240831",
       "name": "The MeidasTouch Podcast",
       "author": "MeidasTouch Network",
@@ -129,7 +138,7 @@
       "genre": "News"
     },
     {
-      "rank": 15,
+      "rank": 16,
       "id": "1536352412",
       "name": "Giggly Squad",
       "author": "Hannah Berner & Paige DeSorbo",
@@ -138,22 +147,13 @@
       "genre": "Comedy"
     },
     {
-      "rank": 16,
-      "id": "278657031",
-      "name": "World Report",
-      "author": "CBC",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/82/1b/b4/821bb4d2-2ec3-e731-9ab0-40a79f69dc43/mza_5470566313026055939.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/world-report/id278657031",
-      "genre": "News"
-    },
-    {
       "rank": 17,
-      "id": "679367618",
-      "name": "OverDrive",
-      "author": "TSN 1050 Radio",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/9d/ee/00/9dee00a4-00c7-fa37-67a1-df5f58449bba/mza_11985909601847748510.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/overdrive/id679367618",
-      "genre": "Sports"
+      "id": "1378040733",
+      "name": "Nothing much happens: bedtime stories to help you sleep",
+      "author": "Wellness Loud",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/87/f2/26/87f226c9-77ac-d4fe-6b98-4da2345de5c0/mza_5833691041544808336.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/nothing-much-happens-bedtime-stories-to-help-you-sleep/id1378040733",
+      "genre": "Health & Fitness"
     },
     {
       "rank": 18,
@@ -166,51 +166,6 @@
     },
     {
       "rank": 19,
-      "id": "1192761536",
-      "name": "Pod Save America",
-      "author": "Pod Save America",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/44/dc/61/44dc6141-25e9-5bb3-e19e-a2337233d19e/mza_5506771870755587769.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/pod-save-america/id1192761536",
-      "genre": "News"
-    },
-    {
-      "rank": 20,
-      "id": "135067274",
-      "name": "Global News Podcast",
-      "author": "BBC World Service",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/f1/4f/d1/f14fd1cf-7b5c-0bb7-683d-325c83bb089e/mza_17540730169954302156.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/global-news-podcast/id135067274",
-      "genre": "News"
-    },
-    {
-      "rank": 21,
-      "id": "1379959217",
-      "name": "Morbid",
-      "author": "Ash Kelley & Alaina Urquhart",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/78/e9/0e/78e90ee0-567d-1ad8-17a0-17d7c988c4bd/mza_8425901783365617933.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/morbid/id1379959217",
-      "genre": "True Crime"
-    },
-    {
-      "rank": 22,
-      "id": "1795483480",
-      "name": "Good Hang with Amy Poehler",
-      "author": "The Ringer",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/2b/94/bb/2b94bb6e-44f1-9d57-7748-b7456072806d/mza_1064202164981856225.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/good-hang-with-amy-poehler/id1795483480",
-      "genre": "Comedy"
-    },
-    {
-      "rank": 23,
-      "id": "1439621628",
-      "name": "Front Burner",
-      "author": "CBC",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b5/46/ed/b546edf2-9cd4-8464-850d-92af5b75e371/mza_1251446280715167527.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/front-burner/id1439621628",
-      "genre": "News"
-    },
-    {
-      "rank": 24,
       "id": "1145089790",
       "name": "Snapped: Women Who Murder",
       "author": "Oxygen",
@@ -219,13 +174,58 @@
       "genre": "True Crime"
     },
     {
-      "rank": 25,
-      "id": "1608813794",
-      "name": "MrBallen Podcast: Strange, Dark & Mysterious Stories",
-      "author": "Ballen Studios",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/a5/9c/8a/a59c8a0a-0cb2-9862-e0d6-7b5ee4e9e157/mza_12554888833857337425.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/mrballen-podcast-strange-dark-mysterious-stories/id1608813794",
+      "rank": 20,
+      "id": "1192761536",
+      "name": "Pod Save America",
+      "author": "Pod Save America",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/44/dc/61/44dc6141-25e9-5bb3-e19e-a2337233d19e/mza_5506771870755587769.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/pod-save-america/id1192761536",
+      "genre": "News"
+    },
+    {
+      "rank": 21,
+      "id": "135067274",
+      "name": "Global News Podcast",
+      "author": "BBC World Service",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/f1/4f/d1/f14fd1cf-7b5c-0bb7-683d-325c83bb089e/mza_17540730169954302156.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/global-news-podcast/id135067274",
+      "genre": "News"
+    },
+    {
+      "rank": 22,
+      "id": "1379959217",
+      "name": "Morbid",
+      "author": "Ash Kelley & Alaina Urquhart",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/78/e9/0e/78e90ee0-567d-1ad8-17a0-17d7c988c4bd/mza_8425901783365617933.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/morbid/id1379959217",
       "genre": "True Crime"
+    },
+    {
+      "rank": 23,
+      "id": "1579040306",
+      "name": "Short History Of...",
+      "author": "NOISER",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/57/9e/e8/579ee81e-be15-4b29-1d13-26abd9296e88/mza_9274260941010613844.jpeg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/short-history-of/id1579040306",
+      "genre": "History"
+    },
+    {
+      "rank": 24,
+      "id": "1795483480",
+      "name": "Good Hang with Amy Poehler",
+      "author": "The Ringer",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/2b/94/bb/2b94bb6e-44f1-9d57-7748-b7456072806d/mza_1064202164981856225.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/good-hang-with-amy-poehler/id1795483480",
+      "genre": "Comedy"
+    },
+    {
+      "rank": 25,
+      "id": "679367618",
+      "name": "OverDrive",
+      "author": "TSN 1050 Radio",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/9d/ee/00/9dee00a4-00c7-fa37-67a1-df5f58449bba/mza_11985909601847748510.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/overdrive/id679367618",
+      "genre": "Sports"
     }
   ],
   "episodes": [
@@ -253,17 +253,28 @@
     },
     {
       "rank": 3,
-      "id": "1000805994805",
-      "title": "Sunday's top stories in 10 minutes",
-      "source": "World Report",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/82/1b/b4/821bb4d2-2ec3-e731-9ab0-40a79f69dc43/mza_5470566313026055939.jpg/600x600bb.jpg",
-      "audio": "https://mgln.ai/e/12/cbc.mc.tritondigital.com/CBC_WR_P/media/wr/wr-Wz1XyU8I-20261206.mp3",
-      "length": 608,
-      "time": 1796577000000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/sundays-top-stories-in-10-minutes/id278657031?i=1000805994805&uo=4"
+      "id": "1000806082622",
+      "title": "Hitler’s Yacht",
+      "source": "This American Life",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/16/b1/c7/16b1c723-fbc2-64f2-2625-8a455d77ff64/mza_4798314846768866500.jpg/600x600bb.jpg",
+      "audio": "https://pfx.vpixl.com/6qj4J/dts.podtrac.com/redirect.mp/pdst.fm/e/prefix.up.audio/s/npr.simplecastaudio.com/d3081dd9-fcaf-445a-977c-4f56c28f5a6e/episodes/90a73264-f87f-4924-b878-a0619f04cfad/audio/128/default.mp3?awCollectionId=d3081dd9-fcaf-445a-977c-4f56c28f5a6e&awEpisodeId=90a73264-f87f-4924-b878-a0619f04cfad&nocache",
+      "length": 3661,
+      "time": 1796605200000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/hitlers-yacht/id201671138?i=1000806082622&uo=4"
     },
     {
       "rank": 4,
+      "id": "1000805459537",
+      "title": "Watergate: The Rise of Richard Nixon (Part 1)",
+      "source": "The Rest Is History",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/61/f8/16/61f8164d-932a-5022-cc37-19cc83ed72f1/mza_5509467636650356539.jpg/600x600bb.jpg",
+      "audio": "https://pdst.fm/e/traffic.megaphone.fm/GLT7011518707.mp3",
+      "length": 6429,
+      "time": 1796601900000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/watergate-the-rise-of-richard-nixon-part-1/id1537788786?i=1000805459537&uo=4"
+    },
+    {
+      "rank": 5,
       "id": "1000805745347",
       "title": "#2592 - Taylor McMahon",
       "source": "The Joe Rogan Experience",
@@ -274,7 +285,7 @@
       "appleUrl": "https://podcasts.apple.com/ca/podcast/2592-taylor-mcmahon/id360084272?i=1000805745347&uo=4"
     },
     {
-      "rank": 5,
+      "rank": 6,
       "id": "1000804513757",
       "title": "Case 359: Helen Bailey",
       "source": "Casefile True Crime",
@@ -283,17 +294,6 @@
       "length": 5921,
       "time": 1796461915000,
       "appleUrl": "https://podcasts.apple.com/ca/podcast/case-359-helen-bailey/id998568017?i=1000804513757&uo=4"
-    },
-    {
-      "rank": 6,
-      "id": "1000805794249",
-      "title": "Jensen Grilled, Nvidia Under Fire, Encryption Panic, Warren Buffett's Legacy",
-      "source": "All-In with Chamath, Jason, Sacks & Friedberg",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/0c/5c/f2/0c5cf232-f261-54a7-7f54-8a685a680d23/mza_14324716439530962006.png/600x600bb.jpg",
-      "audio": "https://dts.podtrac.com/redirect.mp3/traffic.libsyn.com/secure/allinchamathjason/ALLIN-E299_Ch.mp3?dest-id=1928300",
-      "length": 5200,
-      "time": 1796430240000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/jensen-grilled-nvidia-under-fire-encryption-panic-warren/id1502871393?i=1000805794249&uo=4"
     },
     {
       "rank": 7,
@@ -308,28 +308,17 @@
     },
     {
       "rank": 8,
-      "id": "1000805751108",
-      "title": "Giggling about house arrest, hot moms, and art basel",
-      "source": "Giggly Squad",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/4d/d8/74/4dd874c9-0e7e-571e-90e6-6fe01aafea0e/mza_7418777863192265619.jpg/600x600bb.jpg",
-      "audio": "https://mgln.ai/e/2/dts.podtrac.com/redirect.mp3/stitcher.simplecastaudio.com/b46f75bd-4f1c-40c4-b4e8-38059bb77e29/episodes/e2646b10-c5e9-430c-bc7b-c4d52afe1638/audio/128/default.mp3?aid=rss_feed&awCollectionId=b46f75bd-4f1c-40c4-b4e8-38059bb77e29&awEpisodeId=e2646b10-c5e9-430c-bc7b-c4d52afe1638&feed=6J0Ivoq9",
-      "length": 3283,
-      "time": 1796410182000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/giggling-about-house-arrest-hot-moms-and-art-basel/id1536352412?i=1000805751108&uo=4"
+      "id": "1000806028220",
+      "title": "The Chip Challenge, Estonia’s Russia Problem, Spain Swings Right",
+      "source": "Fareed Zakaria GPS",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/7b/6d/ec/7b6deca2-e1ef-bd33-6f8b-f9af9fbfe439/mza_3617658654711387260.jpeg/600x600bb.jpg",
+      "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY3324455278.mp3",
+      "length": 2612,
+      "time": 1796577000000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-chip-challenge-estonias-russia-problem-spain/id377785090?i=1000806028220&uo=4"
     },
     {
       "rank": 9,
-      "id": "1000805732904",
-      "title": "The Narcissism Doctor: 5 Signs You’re Dealing With a Narcissist & How to Find Peace",
-      "source": "The Mel Robbins Podcast",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ab/66/a5/ab66a5f5-b52b-c70a-227b-0721bd9dc660/mza_13546984924981879479.jpg/600x600bb.jpg",
-      "audio": "https://dts.podtrac.com/redirect.mp3/pdst.fm/e/pdrl.fm/123755/stitcher.simplecastaudio.com/b9de9f5f-6dab-4833-b4c2-05f1d28dd998/episodes/53496bec-6caa-4408-8dba-d753c51ff0a9/audio/128/default.mp3?aid=rss_feed&awCollectionId=b9de9f5f-6dab-4833-b4c2-05f1d28dd998&awEpisodeId=53496bec-6caa-4408-8dba-d753c51ff0a9&feed=UCwaTX1J",
-      "length": 3844,
-      "time": 1796447100000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-narcissism-doctor-5-signs-youre-dealing/id1646101002?i=1000805732904&uo=4"
-    },
-    {
-      "rank": 10,
       "id": "1000805955625",
       "title": "Denise Gay",
       "source": "Snapped: Women Who Murder",
@@ -338,6 +327,17 @@
       "length": 2524,
       "time": 1796533200000,
       "appleUrl": "https://podcasts.apple.com/ca/podcast/denise-gay/id1145089790?i=1000805955625&uo=4"
+    },
+    {
+      "rank": 10,
+      "id": "1000797287862",
+      "title": "The Great Escape",
+      "source": "Short History Of...",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/57/9e/e8/579ee81e-be15-4b29-1d13-26abd9296e88/mza_9274260941010613844.jpeg/600x600bb.jpg",
+      "audio": "https://pdst.fm/e/pscrb.fm/rss/p/traffic.megaphone.fm/NSR3723481558.mp3",
+      "length": 3167,
+      "time": 1796601600000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-great-escape/id1579040306?i=1000797287862&uo=4"
     }
   ]
 }
