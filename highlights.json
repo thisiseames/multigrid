@@ -1,5 +1,5 @@
 {
- "updated": 1796603197563,
+ "updated": 1796604794606,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -62,6 +62,11 @@
      "id": "tfHvFRsTkTM",
      "title": "Browns vs. Bengals Postgame Recap | Cleveland Browns",
      "rank": 2.5
+    },
+    {
+     "id": "Q81p8PUqIeY",
+     "title": "Cleveland Browns Highlights vs. Cincinnati Bengals | 2026 Regular Season Week 13",
+     "rank": 1
     }
    ]
   },
@@ -182,6 +187,32 @@
     {
      "id": "ZI_ud5eIe1c",
      "title": "Philadelphia Eagles vs Arizona Cardinals Game Highlights | 2026 NFL Season Week 13",
+     "rank": 3.5
+    }
+   ]
+  },
+  "401873105": {
+   "league": "NFL",
+   "title": "Patriots 26–24 Bills",
+   "start": 1796592300000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "4jqe1G_iWNQ",
+     "title": "New England Patriots vs. Buffalo Bills Game Highlights | 2026 NFL Season",
+     "rank": 2.5
+    }
+   ]
+  },
+  "401873106": {
+   "league": "NFL",
+   "title": "Vikings 30–17 Panthers",
+   "start": 1796592300000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "1ptu5AHC09w",
+     "title": "Carolina Panthers vs Minnesota Vikings Game Highlights | 2026 NFL Season Week 13",
      "rank": 3.5
     }
    ]
@@ -874,29 +905,6 @@
     }
    ]
   },
-  "401910078": {
-   "league": "NBA",
-   "title": "Celtics 105–99 Hornets",
-   "start": 1796257800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "gn-A0ujyycU",
-     "title": "HORNETS at CELTICS | FULL GAME HIGHLIGHTS | December 2, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "kx55i7f5ZSU",
-     "title": "Celtics take home win over Hornets 105-99 | Extended Highlights",
-     "rank": 2.5
-    },
-    {
-     "id": "Rnanjum7UKw",
-     "title": "Game Highlights | Hornets Come Up Short Against Celtics | 12/2/2026",
-     "rank": 2
-    }
-   ]
-  },
   "401910079": {
    "league": "NBA",
    "title": "Mavericks 96–104 Magic",
@@ -1168,7 +1176,13 @@
    "title": "Jazz 136–109 Bucks",
    "start": 1796594400000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "pAtz27R4r2A",
+     "title": "Highlights: Bucks 109 - Jazz 136 | 12.06.26",
+     "rank": 1.5
+    }
+   ]
   }
  },
  "clubs": {
@@ -1778,12 +1792,6 @@
     "title": "NOBODY Could Save Us! | Stephen Howson REACTS! | Newcastle United 2-1 Manchester United",
     "published": 1796259294000,
     "source": "Stretford Paddock"
-   },
-   {
-    "id": "_6HpUuA8pdk",
-    "title": "WHAT JUST HAPPENED?! Arsenal Drop Points, Liverpool, City & Chelsea Win, Man United Lose Again!",
-    "published": 1796258441000,
-    "source": "Adikastakes"
    }
   ]
  }
