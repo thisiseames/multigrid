@@ -1,5 +1,5 @@
 {
- "updated": 1796604794606,
+ "updated": 1796606405326,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -905,98 +905,6 @@
     }
    ]
   },
-  "401910079": {
-   "league": "NBA",
-   "title": "Mavericks 96–104 Magic",
-   "start": 1796259600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "AySYQC5rUdE",
-     "title": "MAGIC at MAVERICKS | FULL GAME HIGHLIGHTS | December 2, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "49q_S8kO7js",
-     "title": "EXTENDED: MAGIC at MAVERICKS | FULL GAME HIGHLIGHTS | December 2, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "0VA57xzWY50",
-     "title": "POSTGAME HIGHLIGHTS: ORLANDO MAGIC VS. DALLAS MAVERICKS 12.02.26 PRESENTED BY PLANET FITNESS",
-     "rank": 2
-    }
-   ]
-  },
-  "401910080": {
-   "league": "NBA",
-   "title": "Bucks 114–103 Knicks",
-   "start": 1796259600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "EVOFXZFZudw",
-     "title": "KNICKS at BUCKS | FULL GAME HIGHLIGHTS | December 2, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "Irb7xclnF8s",
-     "title": "Highlights: Bucks 114 - Knicks 103 | 12.02.26",
-     "rank": 2
-    },
-    {
-     "id": "bYmJxXyc4mY",
-     "title": "Highlights: Kyle Kuzma Scores 23 Points vs. Knicks | 12.02.26",
-     "rank": 1
-    }
-   ]
-  },
-  "401910081": {
-   "league": "NBA",
-   "title": "Pelicans 123–129 Lakers",
-   "start": 1796259600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "TgjQp_F3B1w",
-     "title": "LAKERS at PELICANS | FULL GAME HIGHLIGHTS | December 2, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "aTNYdm-jDv0",
-     "title": "EXTENDED: LAKERS at PELICANS | FULL GAME HIGHLIGHTS | December 2, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "hI7Ow3xAjEM",
-     "title": "Bryce McGowens Highlights vs. Los Angeles Lakers 12/2/26",
-     "rank": 1
-    }
-   ]
-  },
-  "401910082": {
-   "league": "NBA",
-   "title": "Thunder 111–119 Nets",
-   "start": 1796259600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "AFbPw9OpHpE",
-     "title": "NETS at THUNDER | FULL GAME HIGHLIGHTS | December 2, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "53alVR3WXoI",
-     "title": "HIGHLIGHTS: MPJ Goes OFF for 35! Mikel Brown Jr. Sets Career High with 24 in Win vs. Thunder 🔥",
-     "rank": 0.5
-    },
-    {
-     "id": "EAIhja4ejc0",
-     "title": "HIGHLIGHTS: Mikel Brown Jr. Sets NEW CAREER-HIGH with 24 PTS vs Thunder 🔥🎯",
-     "rank": 0.5
-    }
-   ]
-  },
   "401910083": {
    "league": "NBA",
    "title": "Suns 116–101 Kings",
@@ -1035,24 +943,6 @@
      "id": "U6x1v3wA8xU",
      "title": "29 Points | Keaton Wagler’s Career High vs. Timberwolves | Highlights | LA Clippers",
      "rank": 1
-    }
-   ]
-  },
-  "401910085": {
-   "league": "NBA",
-   "title": "Hawks 119–127 Pacers",
-   "start": 1796259600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "QcDOxHanvgQ",
-     "title": "PACERS at HAWKS | FULL GAME HIGHLIGHTS | December 2, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "2HAbq06HCTU",
-     "title": "Indiana Pacers Take Down Atlanta Hawks with SEVEN in Double Figures | Full Game Highlights",
-     "rank": 2
     }
    ]
   },
@@ -1099,29 +989,6 @@
      "id": "P9DU56b0rEs",
      "title": "Cavs at Bulls | Donovan Mitchell & Jarrett Allen Highlights | 12.03.2026",
      "rank": 0.5
-    }
-   ]
-  },
-  "401910088": {
-   "league": "NBA",
-   "title": "Spurs 120–109 Raptors",
-   "start": 1796259600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "A4ex8z--kx0",
-     "title": "RAPTORS at SPURS | FULL GAME HIGHLIGHTS | December 2, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "HQgApg5qld8",
-     "title": "EXTENDED: RAPTORS at SPURS | FULL GAME HIGHLIGHTS | December 2, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "CmTYuCsnues",
-     "title": "Toronto Raptors vs. San Antonio Spurs | NBA Highlights",
-     "rank": 3
     }
    ]
   },
@@ -1779,18 +1646,6 @@
     "id": "XGRCBsylZBA",
     "title": "These Constant MISTAKES Will Get Manchester United Relegated! | Paddock Analysis",
     "published": 1796260826000,
-    "source": "Stretford Paddock"
-   },
-   {
-    "id": "pp-j_B8iLw0",
-    "title": "Can ANYONE In LaLiga Stop Barcelona?!",
-    "published": 1796259303000,
-    "source": "Lyes"
-   },
-   {
-    "id": "l8BItWIKxBw",
-    "title": "NOBODY Could Save Us! | Stephen Howson REACTS! | Newcastle United 2-1 Manchester United",
-    "published": 1796259294000,
     "source": "Stretford Paddock"
    }
   ]
