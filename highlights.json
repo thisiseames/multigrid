@@ -1,5 +1,5 @@
 {
- "updated": 1796606405326,
+ "updated": 1796608026700,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -214,6 +214,11 @@
      "id": "1ptu5AHC09w",
      "title": "Carolina Panthers vs Minnesota Vikings Game Highlights | 2026 NFL Season Week 13",
      "rank": 3.5
+    },
+    {
+     "id": "I7uEK4x4sX8",
+     "title": "Minnesota Vikings Game Highlights vs. Carolina Panthers | 2026 Regular Season Week 13",
+     "rank": 2.5
     }
    ]
   },
@@ -243,7 +248,13 @@
    "title": "Milan 1–0 Parma",
    "start": 1796586300000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "QAxwXBku7Xg",
+     "title": "Jashari IN ROVESCIATA per la vittoria! | Milan 1-0 Parma | Highlights Serie A",
+     "rank": 2.5
+    }
+   ]
   },
   "401875006": {
    "league": "Serie A",
@@ -1050,6 +1061,26 @@
      "rank": 1.5
     }
    ]
+  },
+  "401937098": {
+   "league": "NBA",
+   "title": "Cavaliers 105–118 Magic",
+   "start": 1796598000000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "XCPFPM1DFAE",
+     "title": "POSTGAME HIGHLIGHTS: ORLANDO MAGIC VS. CLEVELAND CAVALIERS 12.06.26 PRESENTED BY PLANET FITNESS",
+     "rank": 2
+    }
+   ]
+  },
+  "401937099": {
+   "league": "NBA",
+   "title": "Knicks 112–115 Wizards",
+   "start": 1796598000000,
+   "sources": "feeds",
+   "videos": []
   }
  },
  "clubs": {
@@ -1641,12 +1672,6 @@
     "title": "Barcelona Does Not Deserve Yamal, I Am Jealous 💔",
     "published": 1796281575000,
     "source": "Adikastakes"
-   },
-   {
-    "id": "XGRCBsylZBA",
-    "title": "These Constant MISTAKES Will Get Manchester United Relegated! | Paddock Analysis",
-    "published": 1796260826000,
-    "source": "Stretford Paddock"
    }
   ]
  }
