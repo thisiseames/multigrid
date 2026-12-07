@@ -1,5 +1,5 @@
 {
- "updated": 1796611234126,
+ "updated": 1796612843748,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -1105,14 +1105,26 @@
    "title": "Timberwolves 105–104 Clippers",
    "start": 1796601600000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "tLZRkWccOa4",
+     "title": "CLIPPERS at TIMBERWOLVES | FULL GAME HIGHLIGHTS | December 6, 2026",
+     "rank": 3.5
+    }
+   ]
   },
   "401937101": {
    "league": "NBA",
    "title": "Thunder 113–117 Lakers",
    "start": 1796601600000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "wSxeehGIQNQ",
+     "title": "LAKERS at THUNDER | FULL GAME HIGHLIGHTS | December 6, 2026",
+     "rank": 3.5
+    }
+   ]
   }
  },
  "clubs": {
