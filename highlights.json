@@ -1,5 +1,5 @@
 {
- "updated": 1796601575416,
+ "updated": 1796603197563,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -11,6 +11,11 @@
      "id": "q3QIHoo82js",
      "title": "San Francisco 49ers vs. New York Giants Game Highlights | NFL 2026 Season Week 13",
      "rank": 3.5
+    },
+    {
+     "id": "umouwbsFsPA",
+     "title": "Postgame Recap & Analysis: Giants vs. 49ers | Week 13 | New York Giants",
+     "rank": 2.5
     },
     {
      "id": "8hWd6lhNtWk",
@@ -152,6 +157,32 @@
      "id": "eRInBi90h00",
      "title": "Titans WIN! Carnell Tate's 83-Yard TD on the First Play Sparks a 27-20 Victory | Titans Highlights",
      "rank": 2.5
+    }
+   ]
+  },
+  "401873103": {
+   "league": "NFL",
+   "title": "Broncos 41–10 Dolphins",
+   "start": 1796591100000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "OSeIPtGmx6o",
+     "title": "Miami Dolphins vs. Denver Broncos Game Highlights | NFL 2026 Season Week 13",
+     "rank": 3.5
+    }
+   ]
+  },
+  "401873104": {
+   "league": "NFL",
+   "title": "Cardinals 39–38 Eagles",
+   "start": 1796591100000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "ZI_ud5eIe1c",
+     "title": "Philadelphia Eagles vs Arizona Cardinals Game Highlights | 2026 NFL Season Week 13",
+     "rank": 3.5
     }
    ]
   },
@@ -843,42 +874,6 @@
     }
    ]
   },
-  "401910076": {
-   "league": "NBA",
-   "title": "Pistons 97–89 Grizzlies",
-   "start": 1796256000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "BxCERFHfj1k",
-     "title": "GRIZZLIES at PISTONS | FULL GAME HIGHLIGHTS | December 2, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "PyAO2iL6LOY",
-     "title": "Ty Jerome Highlights vs Detroit Pistons",
-     "rank": 0.5
-    },
-    {
-     "id": "rWq8p-__-dA",
-     "title": "Memphis Grizzlies Highlights vs Detroit Pistons",
-     "rank": 0.5
-    }
-   ]
-  },
-  "401910077": {
-   "league": "NBA",
-   "title": "76ers 119–103 Nuggets",
-   "start": 1796256000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "-6JmRL72m9w",
-     "title": "NUGGETS at 76ERS | FULL GAME HIGHLIGHTS | December 2, 2026",
-     "rank": 3.5
-    }
-   ]
-  },
   "401910078": {
    "league": "NBA",
    "title": "Celtics 105–99 Hornets",
@@ -1167,6 +1162,13 @@
      "rank": 1
     }
    ]
+  },
+  "401937097": {
+   "league": "NBA",
+   "title": "Jazz 136–109 Bucks",
+   "start": 1796594400000,
+   "sources": "feeds",
+   "videos": []
   }
  },
  "clubs": {
@@ -1782,12 +1784,6 @@
     "title": "WHAT JUST HAPPENED?! Arsenal Drop Points, Liverpool, City & Chelsea Win, Man United Lose Again!",
     "published": 1796258441000,
     "source": "Adikastakes"
-   },
-   {
-    "id": "aFJcDfoteOI",
-    "title": "Manchester United's SCARY Reality..",
-    "published": 1796257531000,
-    "source": "Lyes"
    }
   ]
  }
