@@ -1,5 +1,5 @@
 {
- "updated": 1796612843748,
+ "updated": 1796614455079,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -178,8 +178,8 @@
     },
     {
      "id": "2qbzLqSfmvs",
-     "title": "Denver Broncos Highlights vs. Miami Dolphins | 2026 Regular Season Week 13",
-     "rank": 1
+     "title": "Full-game highlights: Broncos 41, Dolphins 10 | Week 13",
+     "rank": 2.5
     }
    ]
   },
@@ -923,24 +923,6 @@
      "id": "hnyyu4lyMYQ",
      "title": "Game Highlights: Portland Trail Blazers 88, Memphis Grizzlies 102 | Dec. 5, 2026",
      "rank": 2.5
-    }
-   ]
-  },
-  "401910084": {
-   "league": "NBA",
-   "title": "Clippers 122–124 Timberwolves",
-   "start": 1796268600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "3C1q0M6AMNs",
-     "title": "TIMBERWOLVES at CLIPPERS | FULL GAME HIGHLIGHTS | December 2, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "U6x1v3wA8xU",
-     "title": "29 Points | Keaton Wagler’s Career High vs. Timberwolves | Highlights | LA Clippers",
-     "rank": 1
     }
    ]
   },
