@@ -1,5 +1,5 @@
 {
- "updated": 1796672314882,
+ "updated": 1796673917322,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -459,24 +459,6 @@
      "id": "2GB_zbDeDew",
      "title": "DERBY DAY DELIGHT! 🔥 | Newcastle United 0-1 Sunderland AFC | Premier League Highlights",
      "rank": 2
-    }
-   ]
-  },
-  "401878749": {
-   "league": "Premier League",
-   "title": "Spurs 1–1 Fulham",
-   "start": 1796328000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "EVYSYRm_13E",
-     "title": "Tottenham Hotspur vs. Fulham FC | PREMIER LEAGUE HIGHLIGHTS | Week 13 | Fubo Canada",
-     "rank": 3.5
-    },
-    {
-     "id": "OCzxxniQ1Zw",
-     "title": "Tottenham 1-1 Fulham | Premier League Highlights",
-     "rank": 2.5
     }
    ]
   },
@@ -1679,12 +1661,6 @@
     "source": "DR Sports"
    },
    {
-    "id": "HwKW7B5lkbY",
-    "title": "Protesters block Manchester United team bus at Carrington departing for Coventry game",
-    "published": 1796479089000,
-    "source": "Sky Sports News"
-   },
-   {
     "id": "IA49p3asBtc",
     "title": "Fans Are Starting To Fear Liverpool!",
     "published": 1796420238000,
@@ -1767,12 +1743,6 @@
     "title": "Chelsea's Form Is WORRYING! Matisse Isn't Confident At All! | Chelsea vs Liverpool Preview",
     "published": 1796331609000,
     "source": "DR Sports"
-   },
-   {
-    "id": "9SgxEmqR9z8",
-    "title": "What's Actually Going On In The CHAOS At Man United?! | Inside United w/ Laurie Whitwell",
-    "published": 1796328005000,
-    "source": "Stretford Paddock"
    }
   ]
  }
