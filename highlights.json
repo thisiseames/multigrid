@@ -1,5 +1,5 @@
 {
- "updated": 1796616064906,
+ "updated": 1796617663280,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -229,6 +229,19 @@
      "id": "I7uEK4x4sX8",
      "title": "Minnesota Vikings Game Highlights vs. Carolina Panthers | 2026 Regular Season Week 13",
      "rank": 2.5
+    }
+   ]
+  },
+  "401873107": {
+   "league": "NFL",
+   "title": "Steelers 13–10 Texans",
+   "start": 1796606400000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "RwSes5_Izy8",
+     "title": "Houston Texans vs Pittsburgh Steelers Game Highlights | 2026 NFL Season Week 13",
+     "rank": 3.5
     }
    ]
   },
@@ -1107,6 +1120,13 @@
      "rank": 3.5
     }
    ]
+  },
+  "401937102": {
+   "league": "NBA",
+   "title": "Nuggets 115–102 Kings",
+   "start": 1796608800000,
+   "sources": "feeds",
+   "videos": []
   }
  },
  "clubs": {
