@@ -1,5 +1,5 @@
 {
- "updated": 1796617663280,
+ "updated": 1796619267495,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -1126,7 +1126,18 @@
    "title": "Nuggets 115–102 Kings",
    "start": 1796608800000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "1cYzpBJIACA",
+     "title": "KINGS at NUGGETS | FULL GAME HIGHLIGHTS | December 6, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "rmk-pVPUEo0",
+     "title": "Denver Nuggets vs. Sacramento Kings Full Game Highlights 📺",
+     "rank": 2.5
+    }
+   ]
   }
  },
  "clubs": {
