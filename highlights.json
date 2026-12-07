@@ -1,5 +1,5 @@
 {
- "updated": 1796608026700,
+ "updated": 1796609637709,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -197,6 +197,11 @@
    "start": 1796592300000,
    "sources": "feeds",
    "videos": [
+    {
+     "id": "i4tYnf3BbyY",
+     "title": "Buffalo Bills vs New England Patriots Game Highlights | 2026 NFL Season Week 13",
+     "rank": 3.5
+    },
     {
      "id": "4jqe1G_iWNQ",
      "title": "New England Patriots vs. Buffalo Bills Game Highlights | 2026 NFL Season",
@@ -916,29 +921,6 @@
     }
    ]
   },
-  "401910083": {
-   "league": "NBA",
-   "title": "Suns 116–101 Kings",
-   "start": 1796263200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "QbX3NjG2auE",
-     "title": "KINGS at SUNS | FULL GAME HIGHLIGHTS | December 2, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "jBJ90WJbdWI",
-     "title": "Phoenix Suns beat Sacramento Kings 116-101 | Game Highlights 12-2-26",
-     "rank": 2.5
-    },
-    {
-     "id": "dSRo2aW_EEA",
-     "title": "Devin Booker with 31 PTS, 5 REB, 4 AST vs Sacramento Kings | Phoenix Suns Player Highlights",
-     "rank": 1
-    }
-   ]
-  },
   "401910084": {
    "league": "NBA",
    "title": "Clippers 122–124 Timberwolves",
@@ -1056,6 +1038,11 @@
    "sources": "feeds",
    "videos": [
     {
+     "id": "wD-rWbh9NO8",
+     "title": "BUCKS at JAZZ | FULL GAME HIGHLIGHTS | December 6, 2026",
+     "rank": 3.5
+    },
+    {
      "id": "pAtz27R4r2A",
      "title": "Highlights: Bucks 109 - Jazz 136 | 12.06.26",
      "rank": 1.5
@@ -1069,8 +1056,18 @@
    "sources": "feeds",
    "videos": [
     {
+     "id": "Ap_XjK9DX3A",
+     "title": "MAGIC at CAVALIERS | FULL GAME HIGHLIGHTS | December 6, 2026",
+     "rank": 3.5
+    },
+    {
      "id": "XCPFPM1DFAE",
      "title": "POSTGAME HIGHLIGHTS: ORLANDO MAGIC VS. CLEVELAND CAVALIERS 12.06.26 PRESENTED BY PLANET FITNESS",
+     "rank": 2
+    },
+    {
+     "id": "t23fHGd1Aag",
+     "title": "FULL GAME HIGHLIGHTS: ORLANDO MAGIC VS. CLEVELAND CAVALIERS 12.06.26",
      "rank": 2
     }
    ]
@@ -1080,7 +1077,13 @@
    "title": "Knicks 112–115 Wizards",
    "start": 1796598000000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "QstK_4blFbs",
+     "title": "WIZARDS at KNICKS | FULL GAME HIGHLIGHTS | December 6, 2026",
+     "rank": 3.5
+    }
+   ]
   }
  },
  "clubs": {
