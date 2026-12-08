@@ -42,8 +42,9 @@ $0. No new service, key, account or paid API.
 - Simulated a new Champions League goal in a PiP layout: the inset switched to the Paramount+
   feed, showed `GOAL · 64' BAR 1–0 MNC`, and returned to the previous note after 35 s.
 - More switch toggles on/off; no console errors from the feature.
-- Full suite passes (743 tests). Checked live at 1440: the same simulated goal switched the
-  inset, showed the slim goal line, and returned after 35 s. Live at `509462d7`.
+- Full suite passes (743 tests). Checked live at 1440 after the overlay fix: the simulated goal
+  appeared over the small box, the previous stream stayed underneath, and the overlay went
+  after 35 s. Live at `7654a920`.
 
 ## Limits
 
