@@ -1,5 +1,5 @@
 {
- "updated": 1796704005291,
+ "updated": 1796705565531,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -247,7 +247,13 @@
    "title": "Seahawks 36–10 Cowboys",
    "start": 1796692500000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "Oic-NnPrJcU",
+     "title": "Dallas Cowboys vs Seattle Seahawks Game Highlights | 2026 NFL Season Week 13",
+     "rank": 3.5
+    }
+   ]
   },
   "401874788": {
    "league": "Serie A",
@@ -1154,6 +1160,11 @@
      "rank": 3.5
     },
     {
+     "id": "zqWD1nV9_2U",
+     "title": "Toronto Raptors vs. Charlotte Hornets | NBA Highlights",
+     "rank": 3
+    },
+    {
      "id": "X7Zg1cyENJo",
      "title": "Game Highlights | Hornets at Raptors | 12/7/2026",
      "rank": 2
@@ -1183,6 +1194,16 @@
      "id": "oLHYtRWG6XM",
      "title": "WARRIORS at PELICANS | FULL GAME HIGHLIGHTS | December 7, 2026",
      "rank": 3.5
+    },
+    {
+     "id": "_hZmisN04tc",
+     "title": "Zion Williamson Highlights vs. Golden State Warriors 12/7/26",
+     "rank": 1
+    },
+    {
+     "id": "M-YeVXBmrE0",
+     "title": "Jalen Green Highlights vs. Golden State Warriors 12/7/26",
+     "rank": 1
     }
    ]
   }
