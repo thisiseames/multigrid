@@ -1,5 +1,5 @@
 {
- "updated": 1796691441768,
+ "updated": 1796693015952,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -21,29 +21,6 @@
      "id": "8hWd6lhNtWk",
      "title": "San Francisco 49ers vs. New York Giants Highlights | Week 13",
      "rank": 0.5
-    }
-   ]
-  },
-  "401873096": {
-   "league": "NFL",
-   "title": "Rams 10–17 Chiefs",
-   "start": 1796346900000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "Aqp5ymHFC0o",
-     "title": "Kansas City Chiefs vs Los Angeles Rams Game Highlights | 2026 NFL Season Week 13",
-     "rank": 3.5
-    },
-    {
-     "id": "J7fUdDobCfg",
-     "title": "Kansas City Chiefs vs. Los Angeles Rams Game Highlights | NFL 2026 Season - Week 13",
-     "rank": 2
-    },
-    {
-     "id": "-5nRLgTJDIc",
-     "title": "Nate Landman, Blake Corum, Kobie Turner, Max Klare & Myles Garrett Recap Week 13 Loss to the Chiefs",
-     "rank": 2
     }
    ]
   },
@@ -986,29 +963,6 @@
      "id": "hnyyu4lyMYQ",
      "title": "Game Highlights: Portland Trail Blazers 88, Memphis Grizzlies 102 | Dec. 5, 2026",
      "rank": 2.5
-    }
-   ]
-  },
-  "401910087": {
-   "league": "NBA",
-   "title": "Bulls 104–116 Cavaliers",
-   "start": 1796346000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "buvwyeLqkQw",
-     "title": "CAVALIERS at BULLS | FULL GAME HIGHLIGHTS | December 3, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "ZFdnusknu7E",
-     "title": "Cavs at Bulls | Game Highlights | 12.03.2026",
-     "rank": 2
-    },
-    {
-     "id": "P9DU56b0rEs",
-     "title": "Cavs at Bulls | Donovan Mitchell & Jarrett Allen Highlights | 12.03.2026",
-     "rank": 0.5
     }
    ]
   },
