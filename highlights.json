@@ -1,5 +1,5 @@
 {
- "updated": 1796697724774,
+ "updated": 1796699304312,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -971,29 +971,6 @@
     }
    ]
   },
-  "401910089": {
-   "league": "NBA",
-   "title": "Trail Blazers 118–109 Jazz",
-   "start": 1796353200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "KDT-_WL_TK8",
-     "title": "JAZZ at TRAIL BLAZERS | FULL GAME HIGHLIGHTS | December 3, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "BmGWq1gDvRI",
-     "title": "Game Highlights: Portland Trail Blazers 118, Utah Jazz 109 | Dec. 3, 2026",
-     "rank": 2.5
-    },
-    {
-     "id": "5TkXbwbKhkc",
-     "title": "Scoot Henderson Highlights (26 Points, 9-15 FG) | Trail Blazers 118, Jazz 109 | Dec. 3, 2026",
-     "rank": 1
-    }
-   ]
-  },
   "401937096": {
    "league": "NBA",
    "title": "Rockets 121–110 Suns",
@@ -1145,7 +1122,18 @@
    "title": "Pacers 138–110 Heat",
    "start": 1796688000000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "oguARreBiiw",
+     "title": "HEAT at PACERS | FULL GAME HIGHLIGHTS | December 7, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "dvJVIBW3SG0",
+     "title": "Tyrese Haliburton DROPS 33 POINTS to Lead Pacers to BIG WIN Over Heat | Full Game Highlights",
+     "rank": 1
+    }
+   ]
   }
  },
  "clubs": {
