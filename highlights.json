@@ -1,5 +1,5 @@
 {
- "updated": 1796757229135,
+ "updated": 1796758800403,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -894,19 +894,6 @@
    "sources": "feeds",
    "videos": []
   },
-  "401884718": {
-   "league": "Bundesliga",
-   "title": "Bayern 1–0 Paderborn",
-   "start": 1796412600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "rW5-5y7SI6w",
-     "title": "Goalie Saves The Day! | FC BAYERN - SC PADERBORN | Highlights | Matchday 12 – Bundesliga 2026/27",
-     "rank": 3
-    }
-   ]
-  },
   "401909450": {
    "league": "NBA",
    "title": "Hawks 107–98 76ers",
@@ -1751,12 +1738,6 @@
     "title": "Weekend Predictions - Episode 14",
     "published": 1796416604000,
     "source": "Adikastakes"
-   },
-   {
-    "id": "7NP-W3BjpJI",
-    "title": "“I DON’T FEAR ARSENAL!” Expressions Clashes With Robbie | Best of Enemies",
-    "published": 1796412620000,
-    "source": "DR Sports"
    }
   ]
  }
