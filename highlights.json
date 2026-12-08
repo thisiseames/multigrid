@@ -1,5 +1,5 @@
 {
- "updated": 1796688284519,
+ "updated": 1796689860388,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -252,6 +252,11 @@
      "id": "gjozXTNj8pY",
      "title": "Texans vs. Steelers Week 13 SNF Recap | NFL Daily",
      "rank": 3
+    },
+    {
+     "id": "x0tzkBz4sxo",
+     "title": "Recapping The 13-10 Victory Against The Texans | SNR Drive (Dec.7) | Pittsburgh Steelers",
+     "rank": 2.5
     }
    ]
   },
@@ -981,29 +986,6 @@
      "id": "hnyyu4lyMYQ",
      "title": "Game Highlights: Portland Trail Blazers 88, Memphis Grizzlies 102 | Dec. 5, 2026",
      "rank": 2.5
-    }
-   ]
-  },
-  "401910086": {
-   "league": "NBA",
-   "title": "Heat 125–121 Wizards",
-   "start": 1796344200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "cRisdLtVM0k",
-     "title": "WIZARDS at HEAT | FULL GAME HIGHLIGHTS | December 3, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "9IcE1hjTQhA",
-     "title": "EXTENDED: WIZARDS at HEAT | FULL GAME HIGHLIGHTS | December 3, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "eHo7GKN4niQ",
-     "title": "Highlights: Washington Wizards at Miami Heat",
-     "rank": 1.5
     }
    ]
   },
