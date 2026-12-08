@@ -1,5 +1,5 @@
 {
- "updated": 1796702436497,
+ "updated": 1796704005291,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -241,6 +241,13 @@
      "rank": 2.5
     }
    ]
+  },
+  "401873108": {
+   "league": "NFL",
+   "title": "Seahawks 36–10 Cowboys",
+   "start": 1796692500000,
+   "sources": "feeds",
+   "videos": []
   },
   "401874788": {
    "league": "Serie A",
@@ -1171,7 +1178,13 @@
    "title": "Pelicans 119–120 Warriors",
    "start": 1796691600000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "oLHYtRWG6XM",
+     "title": "WARRIORS at PELICANS | FULL GAME HIGHLIGHTS | December 7, 2026",
+     "rank": 3.5
+    }
+   ]
   }
  },
  "clubs": {
