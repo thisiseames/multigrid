@@ -104,6 +104,7 @@ import {
   gamesOnNow, mergeGames, resolveGameSources, sameGame, sourceIdentity, sourcesForChannel,
 } from './game-links.js';
 import { leftText, tileCard, xrayAvailable } from './tileinfo.js';
+import { GOAL_HOLD_MS, goalDetail, goalLine, liveSoccerGoalEvents, newGoalEvents } from './goal-zone.js';
 import { PAUSE_MS, liveGame, momentOf, noteChance, pickBig } from './redzone.js';
 import { findScore, normTitle, scoreLine, shardKey, votesText } from './scores.js';
 import { musicAlbumTitle, musicArtistGroups, musicCountText } from './music.js';
@@ -1660,7 +1661,7 @@ function addSource(source, target = { mode: 'add' }, game = null) {
     id = addPPV(source.event, target, event);
   } else if (source.kind === 'daddy') {
     const links = source.event?.channels ?? [];
-    if (links.length > 1) { chooseDaddyLink(source.event, target, event); return null; }
+    if (links.length > 1 && !target.auto) { chooseDaddyLink(source.event, target, event); return null; }
     if (!links.length) { toast('No link for this event.'); return null; }
     id = addDaddyLive(source.event, links[0], target, event);
   } else {
@@ -3153,6 +3154,7 @@ function commit() {
   render();
   trackRecentGrid();
   placeDockEdge();
+  refreshGoalZoneTile();
 }
 
 /* Recent grids: a grid that stays on screen for 10 minutes is remembered (the last ten, this
@@ -7812,6 +7814,200 @@ function syncGameMode() {
     drawGamebar();
     refreshGames();
   }
+}
+
+/* Goal Zone: watch live soccer scores and put the scoring game in the small PiP screen for
+   a short time. The main match, the layout and the player never move. */
+const GOAL_ZONE_KEY = 'multigrid.goalzone.v1';
+var goalZoneTimer = null;
+var goalZoneReturn = null;
+var goalZoneSeen = new Set();
+var goalZoneQueue = [];
+var goalZoneShowing = null;
+var goalZonePrimed = false;
+
+function goalZoneOn() { try { return localStorage.getItem(GOAL_ZONE_KEY) === 'on'; } catch { return false; } }
+
+/** The small PiP screen, but never while full screen or on a phone. */
+function goalZoneInset() {
+  if (onPhoneScreen() || document.body.classList.contains('is-fullscreen') || document.fullscreenElement) return null;
+  if (!isPipPreset(ws.presetId)) return null;
+  return ws.tiles.find((tile) => tile.input && grid.viewFor(tile.id)?.root.classList.contains('is-pip-inset')) || null;
+}
+
+function goalZoneVisible(goal) {
+  return ws.tiles.find((tile) => tile.input && tile.event && sameGame(tile.event, goal.game)) || null;
+}
+
+function goalZoneFields(tile) {
+  const fields = {};
+  for (const key of ['input', 'title', 'page', 'favorite', 'event', 'sources', 'reels']) {
+    fields[key] = key === 'sources' && Array.isArray(tile[key]) ? tile[key].map((item) => ({ ...item })) : tile[key];
+  }
+  return fields;
+}
+
+function clearGoalZoneTag() {
+  document.querySelectorAll('.goal-zone-tag').forEach((tag) => tag.remove());
+}
+
+/** A slim line on the small box itself; the normal PiP strip is hidden. */
+function refreshGoalZoneTile() {
+  if (!goalZoneShowing) {
+    clearGoalZoneTag();
+    return;
+  }
+  const tile = tileById(goalZoneShowing.tileId);
+  if (!tile || (goalZoneShowing.input && tile.input !== goalZoneShowing.input)) { goalZoneShowing = null; clearGoalZoneTag(); return; }
+  const view = grid.viewFor(tile.id);
+  if (!view) return;
+  const line = goalLine(goalZoneShowing.goal);
+  let tag = view.root.querySelector('.goal-zone-tag');
+  if (!tag) {
+    tag = el('div', { class: 'goal-zone-tag', on: { click: keepGoalZone } });
+    view.root.append(tag);
+  }
+  tag.textContent = line;
+  tag.title = `${goalDetail(goalZoneShowing.goal)} — click to keep`;
+}
+
+function keepGoalZone() {
+  if (!goalZoneShowing) return;
+  clearTimeout(goalZoneReturn);
+  goalZoneReturn = null;
+  goalZoneShowing = null;
+  clearGoalZoneTag();
+  toast('Goal Zone: staying on this game.');
+}
+
+function restoreGoalZone() {
+  if (!goalZoneShowing) return;
+  clearTimeout(goalZoneReturn);
+  goalZoneReturn = null;
+  const { tileId, input, before } = goalZoneShowing;
+  goalZoneShowing = null;
+  const tile = tileById(tileId);
+  if (!tile || tile.input !== input) {
+    showNextGoal();
+    return;
+  }
+  for (const [key, value] of Object.entries(before)) {
+    if (value === undefined) delete tile[key];
+    else tile[key] = value;
+  }
+  clearGoalZoneTag();
+  commit();
+  setTimeout(showNextGoal, 500);
+}
+
+async function goalZoneSource(goal) {
+  const data = await loadGameData().catch(() => null);
+  const game = data?.games?.find((item) => sameGame(item, goal.game)) || null;
+  if (!game) return null;
+  const resolved = resolveGameSources(game, { favorites: listFavorites(), catalog: data.catalog, zlive: data.zlive });
+  const sources = [...resolved.channels.flatMap((channel) => channel.sources), ...resolved.providers]
+    .filter((source) => source && (source.input || source.kind === 'daddy' || source.kind === 'ppv' || source.kind === 'matchora'));
+  return sources.length ? { source: sources[0], game } : null;
+}
+
+async function showNextGoal() {
+  if (!goalZoneOn() || goalZoneShowing || !goalZoneQueue.length) return;
+  const goal = goalZoneQueue.shift();
+  const inset = goalZoneInset();
+  if (!inset) {
+    toast(goalDetail(goal));
+    setTimeout(showNextGoal, 300);
+    return;
+  }
+  if (goalZoneVisible(goal)) {
+    toast(goalDetail(goal));
+    setTimeout(showNextGoal, 300);
+    return;
+  }
+  const found = await goalZoneSource(goal);
+  if (!found?.source) {
+    toast(goalDetail(goal));
+    setTimeout(showNextGoal, 300);
+    return;
+  }
+  if (!goalZoneOn() || goalZoneShowing) return;
+  const before = goalZoneFields(inset);
+  goalZoneShowing = { goal, tileId: inset.id, before, input: '' };
+  const switched = addSource(found.source, { mode: 'replace', id: inset.id, auto: true }, found.game);
+  const tile = tileById(inset.id);
+  if (!switched || !tile) {
+    goalZoneShowing = null;
+    clearGoalZoneTag();
+    toast(goalDetail(goal));
+    setTimeout(showNextGoal, 300);
+    return;
+  }
+  goalZoneShowing.input = tile.input;
+  tile.title = goalLine(goal);
+  saveCurrent(ws);
+  refreshGoalZoneTile();
+  toast(goalDetail(goal), { label: 'Keep', run: keepGoalZone });
+  clearTimeout(goalZoneReturn);
+  goalZoneReturn = setTimeout(restoreGoalZone, GOAL_HOLD_MS);
+}
+
+function enqueueGoal(goal) {
+  if (goalZoneQueue.some((item) => item.key === goal.key) || goalZoneShowing?.goal?.key === goal.key) return;
+  goalZoneQueue.push(goal);
+  if (goalZoneQueue.length > 6) goalZoneQueue.shift();
+  showNextGoal();
+}
+
+async function pollGoalZone() {
+  clearTimeout(goalZoneTimer);
+  goalZoneTimer = null;
+  if (!goalZoneOn() || onPhoneScreen()) return;
+  try {
+    const groups = await todaysGames(Date.now(), { force: true });
+    if (!goalZoneOn()) return;
+    const games = (groups ?? []).flatMap((group) => group.games ?? []);
+    if (!goalZonePrimed) {
+      for (const goal of liveSoccerGoalEvents(games)) goalZoneSeen.add(goal.key);
+      goalZonePrimed = true;
+    } else {
+      for (const goal of newGoalEvents(games, goalZoneSeen)) {
+        goalZoneSeen.add(goal.key);
+        enqueueGoal(goal);
+      }
+    }
+  } catch { /* try again next round */ }
+  if (goalZoneOn()) goalZoneTimer = setTimeout(pollGoalZone, 20000);
+}
+
+function startGoalZone() {
+  clearTimeout(goalZoneTimer);
+  clearTimeout(goalZoneReturn);
+  goalZoneTimer = null;
+  goalZoneReturn = null;
+  goalZoneQueue = [];
+  goalZoneSeen = new Set();
+  goalZonePrimed = false;
+  pollGoalZone();
+}
+
+function stopGoalZone() {
+  clearTimeout(goalZoneTimer);
+  clearTimeout(goalZoneReturn);
+  goalZoneTimer = null;
+  goalZoneReturn = null;
+  goalZoneQueue = [];
+  goalZoneSeen = new Set();
+  goalZonePrimed = false;
+  if (goalZoneShowing) restoreGoalZone();
+}
+
+function toggleGoalZone() {
+  const on = !goalZoneOn();
+  try { localStorage.setItem(GOAL_ZONE_KEY, on ? 'on' : 'off'); } catch { /* not remembered */ }
+  if (on) startGoalZone(); else stopGoalZone();
+  toast(on
+    ? (isPipPreset(ws.presetId) ? 'Goal Zone on: goals switch the small screen.' : 'Goal Zone on: alerts only until picture-in-picture.')
+    : 'Goal Zone off.');
 }
 
 /* The ticker: shown while it's switched on (or Game mode is on, on a phone) and something is in the grid. */
@@ -20176,6 +20372,7 @@ function buildMoreMenu() {
     switchRow('One sound', 'sound', isOneSound(), () => { toggleOneSound(); buildMoreMenu(); }),
     switchRow('Ticker', 'live', isTickerOn(), () => { toggleTicker(); buildMoreMenu(); }),
     switchRow('Game mode', 'live', isGameOn(), () => { toggleGameMode(); buildMoreMenu(); }),
+    onPhoneScreen() ? null : switchRow('Goal Zone', 'live', goalZoneOn(), () => { toggleGoalZone(); buildMoreMenu(); }),
     switchRow('TV mode', 'tiles', tvMode, () => { toggleTvMode(); buildMoreMenu(); }),
     onPhoneScreen() ? null : switchRow('Fill wall', 'expand', wallFill, () => { toggleWallFill(); buildMoreMenu(); }),
     switchRow('Channel overlay', 'guide', isChannelOverlayOn(), () => { setChannelOverlayOn(!isChannelOverlayOn()); buildMoreMenu(); }),
@@ -22414,3 +22611,5 @@ window.addEventListener('hashchange', () => receiveRemotePairing());
 receiveRemotePairing();
 // A paired phone stays linked while MULTIGRID is open, so streams sent from the laptop arrive.
 if (controllerPairing()) ensureRemoteLink();
+// Goal Zone remembers its switch across reloads; prime the current scores before alerting.
+if (goalZoneOn() && !onPhoneScreen()) setTimeout(startGoalZone, 2500);

@@ -386,9 +386,9 @@ let gamesCacheDay = '';
 let gamesCacheAt = 0;
 let gamesPending = null;
 
-export async function todaysGames(now = Date.now()) {
+export async function todaysGames(now = Date.now(), { force = false } = {}) {
   const day = dayParam(now);
-  if (gamesCache && gamesCacheDay === day && Date.now() - gamesCacheAt < 60_000) return gamesCache;
+  if (!force && gamesCache && gamesCacheDay === day && Date.now() - gamesCacheAt < 60_000) return gamesCache;
   if (gamesPending && gamesCacheDay === day) return gamesPending;
   gamesCacheDay = day;
   gamesPending = Promise.all(GAME_LEAGUES.map(({ name, path }) => getJSON(`${SITE}/${path}/scoreboard?dates=${day}`)
