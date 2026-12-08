@@ -1,0 +1,96 @@
+{
+  "show": "The Walking Dead",
+  "version": 1,
+  "questions": [
+    {
+      "id": "s1e1-hospital",
+      "season": 1,
+      "episode": 1,
+      "question": "Where does Rick wake up after being shot?",
+      "choices": ["In a hospital", "At the quarry camp", "At the CDC", "On Hershel's farm"],
+      "answer": 0,
+      "why": "Rick wakes from a coma in an abandoned hospital after the outbreak."
+    },
+    {
+      "id": "s1e1-morgan",
+      "season": 1,
+      "episode": 1,
+      "question": "Who finds Rick in the house and explains what the walkers are?",
+      "choices": ["Morgan", "Glenn", "Shane", "Daryl"],
+      "answer": 0,
+      "why": "Morgan and his son Duane take Rick in and teach him how the walkers behave."
+    },
+    {
+      "id": "s1e1-walkie",
+      "season": 1,
+      "episode": 1,
+      "question": "What does Rick leave Morgan so they can stay in contact?",
+      "choices": ["A walkie-talkie", "A map to Atlanta", "A police radio", "A box of ammunition"],
+      "answer": 0,
+      "why": "Rick gives Morgan a walkie-talkie and promises to check in every morning."
+    },
+    {
+      "id": "s1e2-glenn",
+      "season": 1,
+      "episode": 2,
+      "question": "Who guides Rick out of the tank in Atlanta?",
+      "choices": ["Glenn", "Morgan", "Andrea", "T-Dog"],
+      "answer": 0,
+      "why": "Glenn hears Rick on the radio and talks him through escaping the tank."
+    },
+    {
+      "id": "s1e2-guts",
+      "season": 1,
+      "episode": 2,
+      "question": "How do Rick and Glenn get through the walker herd in Atlanta?",
+      "choices": ["They cover themselves in walker guts", "They drive a fire truck through it", "They use the sewers", "They climb across the rooftops"],
+      "answer": 0,
+      "why": "They smear themselves with walker guts so the herd mistakes them for walkers."
+    },
+    {
+      "id": "s1e2-merle",
+      "season": 1,
+      "episode": 2,
+      "question": "Who is handcuffed to the rooftop and left behind?",
+      "choices": ["Merle", "Daryl", "T-Dog", "Glenn"],
+      "answer": 0,
+      "why": "Merle is handcuffed to a pipe after the group escapes the department store."
+    },
+    {
+      "id": "s1e3-daryl",
+      "season": 1,
+      "episode": 3,
+      "question": "Who is Merle's brother?",
+      "choices": ["Daryl", "Shane", "Rick", "Glenn"],
+      "answer": 0,
+      "why": "Daryl is Merle's younger brother and joins the search for him."
+    },
+    {
+      "id": "s1e4-vatos",
+      "season": 1,
+      "episode": 4,
+      "question": "Who leads the Vatos group at the nursing home?",
+      "choices": ["Guillermo", "Morgan", "Jenner", "Hershel"],
+      "answer": 0,
+      "why": "Guillermo leads the group protecting the elderly residents."
+    },
+    {
+      "id": "s1e4-amy",
+      "season": 1,
+      "episode": 4,
+      "question": "What happens to Amy during the attack on the quarry camp?",
+      "choices": ["She is bitten by a walker", "She is shot by Shane", "She leaves with Morgan", "She is lost in Atlanta"],
+      "answer": 0,
+      "why": "Amy is bitten in the walker attack, and Andrea is with her when she dies."
+    },
+    {
+      "id": "s1e6-cdc",
+      "season": 1,
+      "episode": 6,
+      "question": "What happens to the CDC at the end of Season 1?",
+      "choices": ["It explodes", "It becomes the group's new home", "It is overrun by walkers", "It is abandoned quietly"],
+      "answer": 0,
+      "why": "The CDC self-destructs, and the group barely escapes."
+    }
+  ]
+}
