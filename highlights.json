@@ -1,5 +1,5 @@
 {
- "updated": 1796769796209,
+ "updated": 1796771367174,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -959,7 +959,13 @@
    "title": "Bayern 3–5 Slavia Prague",
    "start": 1796760000000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "KVFKkuiFewQ",
+     "title": "Defeat at the Allianz Arena | FC Bayern vs. Slavia Praha 3-5 | Champions League Match Recap",
+     "rank": 2.5
+    }
+   ]
   },
   "401915285": {
    "league": "Champions League",
@@ -1008,7 +1014,13 @@
    "title": "Man Utd 1–1 RB Leipzig",
    "start": 1796760000000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "rv4N2To-nnA",
+     "title": "Nail-biter at Old Trafford! | Manchester United - RB Leipzig | Highlights | UEFA Champions League",
+     "rank": 1.5
+    }
+   ]
   },
   "401915372": {
    "league": "Champions League",
@@ -1440,6 +1452,30 @@
  "club": {
   "360": [
    {
+    "id": "900JWpzJ8Oc",
+    "title": "TAKE THE POINT AND RUN! (Man United 1-1 RB Leipzig)",
+    "published": 1796771035000,
+    "source": "Lyes"
+   },
+   {
+    "id": "6jnNf5EWiB0",
+    "title": "What We Learned From Barcelona vs Man City... | Man United 1-1 Leipzig",
+    "published": 1796770426000,
+    "source": "Culture Cams"
+   },
+   {
+    "id": "awBWPcBRNNo",
+    "title": "Champions League reaction as Man Utd and Aston Villa draw & Man City lose to Barcelona",
+    "published": 1796769971000,
+    "source": "Sky Sports News"
+   },
+   {
+    "id": "SOsS-6gnDKo",
+    "title": "Pochettino, Nusa & Mount REACT after Man United's draw to RB Leipzig",
+    "published": 1796769829000,
+    "source": "TNT Sports"
+   },
+   {
     "id": "m5srNN8uOTM",
     "title": "We Got Away With It! United 1-1 RB Leipzig",
     "published": 1796769213000,
@@ -1453,7 +1489,7 @@
    },
    {
     "id": "n-NTrN7hK6c",
-    "title": "United Earn Tough Draw At Home! 💪 | Man United 1-1 RB Leipzig | UEFA Champions League Highlights",
+    "title": "United Survive 28 Shot Onslaught! 😮‍💨 | Man United 1-1 RB Leipzig | UEFA Champions League Highlights",
     "published": 1796767808000,
     "source": "TNT Sports"
    },
