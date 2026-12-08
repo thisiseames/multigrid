@@ -7825,6 +7825,7 @@ var goalZoneSeen = new Set();
 var goalZoneQueue = [];
 var goalZoneShowing = null;
 var goalZonePrimed = false;
+var goalZonePinned = false;
 
 function goalZoneOn() { try { return localStorage.getItem(GOAL_ZONE_KEY) === 'on'; } catch { return false; } }
 
@@ -7839,65 +7840,54 @@ function goalZoneVisible(goal) {
   return ws.tiles.find((tile) => tile.input && tile.event && sameGame(tile.event, goal.game)) || null;
 }
 
-function goalZoneFields(tile) {
-  const fields = {};
-  for (const key of ['input', 'title', 'page', 'favorite', 'event', 'sources', 'reels']) {
-    fields[key] = key === 'sources' && Array.isArray(tile[key]) ? tile[key].map((item) => ({ ...item })) : tile[key];
+function closeGoalZoneOverlay() {
+  const showed = goalZoneShowing;
+  clearTimeout(goalZoneReturn);
+  goalZoneReturn = null;
+  goalZonePinned = false;
+  goalZoneShowing = null;
+  if (showed) {
+    try { showed.player?.destroy?.(); } catch { /* already gone */ }
+    showed.layer?.remove();
   }
-  return fields;
-}
-
-function clearGoalZoneTag() {
-  document.querySelectorAll('.goal-zone-tag').forEach((tag) => tag.remove());
+  document.querySelectorAll('.goal-zone-player').forEach((layer) => layer.remove());
 }
 
 /** A slim line on the small box itself; the normal PiP strip is hidden. */
 function refreshGoalZoneTile() {
-  if (!goalZoneShowing) {
-    clearGoalZoneTag();
-    return;
-  }
-  const tile = tileById(goalZoneShowing.tileId);
-  if (!tile || (goalZoneShowing.input && tile.input !== goalZoneShowing.input)) { goalZoneShowing = null; clearGoalZoneTag(); return; }
-  const view = grid.viewFor(tile.id);
-  if (!view) return;
-  const line = goalLine(goalZoneShowing.goal);
-  let tag = view.root.querySelector('.goal-zone-tag');
+  if (!goalZoneShowing) return;
+  const view = grid.viewFor(goalZoneShowing.tileId);
+  if (!view || !goalZoneShowing.layer) return;
+  if (!view.root.contains(goalZoneShowing.layer)) view.root.append(goalZoneShowing.layer);
+  let tag = goalZoneShowing.layer.querySelector('.goal-zone-tag');
   if (!tag) {
     tag = el('div', { class: 'goal-zone-tag', on: { click: keepGoalZone } });
-    view.root.append(tag);
+    goalZoneShowing.layer.append(tag);
   }
-  tag.textContent = line;
-  tag.title = `${goalDetail(goalZoneShowing.goal)} — click to keep`;
+  const line = goalLine(goalZoneShowing.goal);
+  tag.classList.toggle('is-pinned', goalZonePinned);
+  tag.textContent = goalZonePinned ? `PINNED · ${line}` : line;
+  tag.title = `${goalDetail(goalZoneShowing.goal)} — click to ${goalZonePinned ? 'release' : 'keep'}`;
 }
 
 function keepGoalZone() {
   if (!goalZoneShowing) return;
+  goalZonePinned = !goalZonePinned;
   clearTimeout(goalZoneReturn);
   goalZoneReturn = null;
-  goalZoneShowing = null;
-  clearGoalZoneTag();
-  toast('Goal Zone: staying on this game.');
+  if (goalZonePinned) {
+    toast('Goal Zone: pinned. Click the goal line again to release.');
+  } else {
+    goalZoneReturn = setTimeout(restoreGoalZone, 8000);
+    toast('Goal Zone: returning in 8 seconds.');
+  }
+  refreshGoalZoneTile();
 }
 
 function restoreGoalZone() {
   if (!goalZoneShowing) return;
-  clearTimeout(goalZoneReturn);
-  goalZoneReturn = null;
-  const { tileId, input, before } = goalZoneShowing;
-  goalZoneShowing = null;
-  const tile = tileById(tileId);
-  if (!tile || tile.input !== input) {
-    showNextGoal();
-    return;
-  }
-  for (const [key, value] of Object.entries(before)) {
-    if (value === undefined) delete tile[key];
-    else tile[key] = value;
-  }
-  clearGoalZoneTag();
-  commit();
-  setTimeout(showNextGoal, 500);
+  closeGoalZoneOverlay();
+  setTimeout(showNextGoal, 300);
 }
 
 async function goalZoneSource(goal) {
@@ -7906,7 +7896,7 @@ async function goalZoneSource(goal) {
   if (!game) return null;
   const resolved = resolveGameSources(game, { favorites: listFavorites(), catalog: data.catalog, zlive: data.zlive });
   const sources = [...resolved.channels.flatMap((channel) => channel.sources), ...resolved.providers]
-    .filter((source) => source && (source.input || source.kind === 'daddy' || source.kind === 'ppv' || source.kind === 'matchora'));
+    .filter((source) => source && typeof source.input === 'string' && source.input);
   return sources.length ? { source: sources[0], game } : null;
 }
 
@@ -7925,30 +7915,64 @@ async function showNextGoal() {
     return;
   }
   const found = await goalZoneSource(goal);
-  if (!found?.source) {
+  if (!found?.source || !goalZoneOn() || goalZoneShowing) {
+    if (!found?.source) {
+      toast(goalDetail(goal));
+      setTimeout(showNextGoal, 300);
+    }
+    return;
+  }
+  const parsed = parseSource(found.source.input);
+  if (!parsed.ok) {
     toast(goalDetail(goal));
     setTimeout(showNextGoal, 300);
     return;
   }
-  if (!goalZoneOn() || goalZoneShowing) return;
-  const before = goalZoneFields(inset);
-  goalZoneShowing = { goal, tileId: inset.id, before, input: '' };
-  const switched = addSource(found.source, { mode: 'replace', id: inset.id, auto: true }, found.game);
-  const tile = tileById(inset.id);
-  if (!switched || !tile) {
-    goalZoneShowing = null;
-    clearGoalZoneTag();
-    toast(goalDetail(goal));
+  const view = grid.viewFor(inset.id);
+  if (!view) return;
+  const layer = el('div', { class: 'goal-zone-player' });
+  const tag = el('div', { class: 'goal-zone-tag', on: { click: keepGoalZone } });
+  layer.append(tag);
+  view.root.append(layer);
+  goalZoneShowing = { goal, tileId: inset.id, layer, player: null, ready: false };
+  goalZonePinned = false;
+  let player = null;
+  let loadTimer = null;
+  const fail = (message) => {
+    if (!goalZoneShowing || goalZoneShowing.layer !== layer) return;
+    clearTimeout(loadTimer);
+    closeGoalZoneOverlay();
+    toast(message || "Goal Zone: that feed didn't start.");
     setTimeout(showNextGoal, 300);
+  };
+  const ready = () => {
+    if (!goalZoneShowing || goalZoneShowing.layer !== layer || goalZoneShowing.ready) return;
+    clearTimeout(loadTimer);
+    goalZoneShowing.ready = true;
+    layer.classList.add('is-on');
+    refreshGoalZoneTile();
+    clearTimeout(goalZoneReturn);
+    goalZoneReturn = setTimeout(restoreGoalZone, GOAL_HOLD_MS);
+    toast(goalDetail(goal), { label: 'Keep', run: keepGoalZone });
+  };
+  loadTimer = setTimeout(() => fail("Goal Zone: that feed didn't start in time."), 8000);
+  player = createPlayer(parsed, {
+    muted: true, volume: 100, autoplay: true, env,
+    onError: () => fail("Goal Zone: that feed didn't start."),
+    onCapability: () => {},
+    onPlayState: (paused) => { if (!paused) ready(); },
+  });
+  if (!player) {
+    fail("Goal Zone: that feed didn't start.");
     return;
   }
-  goalZoneShowing.input = tile.input;
-  tile.title = goalLine(goal);
-  saveCurrent(ws);
-  refreshGoalZoneTile();
-  toast(goalDetail(goal), { label: 'Keep', run: keepGoalZone });
-  clearTimeout(goalZoneReturn);
-  goalZoneReturn = setTimeout(restoreGoalZone, GOAL_HOLD_MS);
+  goalZoneShowing.player = player;
+  layer.append(player.el);
+  if (parsed.kind === 'iframe') {
+    const frame = player.el.matches?.('iframe') ? player.el : player.el.querySelector?.('iframe');
+    if (frame) frame.addEventListener('load', () => setTimeout(ready, 300), { once: true });
+  }
+  player.start();
 }
 
 function enqueueGoal(goal) {

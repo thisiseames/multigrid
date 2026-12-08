@@ -3428,9 +3428,14 @@ body.is-phone .desk { display: none !important; }
 /* Picture in picture: the second stream sits small in the bottom-right corner of the first, like a TV. */
 /* The small screen is just the picture, no top bar. */
 .grid.is-pip .tile.is-pip-inset .strip { display: none; }
+/* Goal Zone's temporary player over the small picture; the previous stream stays underneath. */
+.goal-zone-player { position: absolute; inset: 0; z-index: 4; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #000; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+.goal-zone-player.is-on { opacity: 1; pointer-events: auto; }
+.goal-zone-player iframe, .goal-zone-player video { width: 100%; height: 100%; border: 0; display: block; }
 /* Goal Zone's slim line on the small picture. */
 .goal-zone-tag { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; padding: 5px 8px 6px; background: linear-gradient(transparent, rgba(0, 0, 0, .9)); color: #fff; font-size: 10.5px; font-weight: 750; letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
 .goal-zone-tag:hover { background: linear-gradient(transparent, rgba(0, 0, 0, .98)); }
+.goal-zone-tag.is-pinned { color: #ffd166; }
 .grid.is-pip .tile.is-pip-inset { z-index: 3; width: 21%; height: auto; align-self: end; justify-self: end; margin: 0 14px 14px 0; border-radius: 10px; overflow: hidden; box-shadow: 0 12px 36px rgba(0, 0, 0, .6), 0 0 0 1px var(--border-strong); }
 .grid.is-pip .tile.is-pip-inset .tile-body { flex: none; aspect-ratio: 16 / 9; }
 /* With Twitch or YouTube as the big one, nothing may sit on top of it: the small one goes beside. */

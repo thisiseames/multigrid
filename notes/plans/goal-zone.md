@@ -25,9 +25,12 @@ is confirmed in a game with a playable feed, switches the **small PiP screen** t
 - Poll about every 20 seconds while Goal Zone is on.
 - A goal is deduped by game, side, minute, scorer, note and order.
 - Feed matching uses the existing `resolveGameSources` game graph: favorites first, then
-  providers. Daddy Live's multi-link picker auto-selects the first link for Goal Zone.
-- The previous small tile's input, title, page, favorite, event and source history are restored
-  after the hold.
+  providers. Only sources with a direct input are overlaid; provider-only games fall back to the
+  compact toast.
+- The goal is a temporary player **over** the small tile. The previous small stream never
+  stops or reloads underneath and is revealed again when the overlay goes.
+- The overlay stays hidden until the goal feed answers (iframe load, or a video play event). If
+  it doesn't start within 8 seconds, it is removed and the goal falls back to the toast.
 
 ## Cost
 
