@@ -1,5 +1,5 @@
 {
- "updated": 1796829065892,
+ "updated": 1796830629896,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -564,19 +564,6 @@
      "id": "PldoJDlblSk",
      "title": "Sevilla FC - Málaga CF (6-1) LALIGA | Resumen",
      "rank": 2.5
-    }
-   ]
-  },
-  "401882779": {
-   "league": "LaLiga",
-   "title": "Rayo 2–1 Levante",
-   "start": 1796483700000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "nVIz5gIplm0",
-     "title": "RAYO VALLECANO 2 - 1 LEVANTE UD | RESUMEN LALIGA EA SPORTS",
-     "rank": 3.5
     }
    ]
   },
