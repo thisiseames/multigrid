@@ -1,5 +1,5 @@
 {
- "updated": 1796835337282,
+ "updated": 1796836900340,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -319,13 +319,6 @@
    "league": "Serie A",
    "title": "Genoa 2–2 Torino",
    "start": 1796556600000,
-   "sources": "feeds",
-   "videos": []
-  },
-  "401875023": {
-   "league": "Serie A",
-   "title": "Frosinone 4–4 Inter Milan",
-   "start": 1796490000000,
    "sources": "feeds",
    "videos": []
   },
