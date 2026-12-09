@@ -1,5 +1,5 @@
 {
- "updated": 1796844722805,
+ "updated": 1796846283688,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -255,13 +255,6 @@
     }
    ]
   },
-  "401874788": {
-   "league": "Serie A",
-   "title": "Napoli 0–1 Lecce",
-   "start": 1796499900000,
-   "sources": "feeds",
-   "videos": []
-  },
   "401874995": {
    "league": "Serie A",
    "title": "Milan 1–0 Parma",
@@ -365,39 +358,12 @@
    "sources": "feeds",
    "videos": []
   },
-  "401876379": {
-   "league": "Ligue 1",
-   "title": "Strasbourg 0–2 Lorient",
-   "start": 1796499900000,
-   "sources": "feeds",
-   "videos": []
-  },
   "401876380": {
    "league": "Ligue 1",
    "title": "Rennes 4–3 Brest",
    "start": 1796573700000,
    "sources": "feeds",
    "videos": []
-  },
-  "401876381": {
-   "league": "Ligue 1",
-   "title": "Paris FC 0–0 Le Mans",
-   "start": 1796499900000,
-   "sources": "feeds",
-   "videos": []
-  },
-  "401876382": {
-   "league": "Ligue 1",
-   "title": "Monaco 2–1 Angers",
-   "start": 1796499900000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "muyt8pHkOyw",
-     "title": "HIGHLIGHTS - AS Monaco 2-1 SCO Angers (Abline x2)",
-     "rank": 2.5
-    }
-   ]
   },
   "401876383": {
    "league": "Ligue 1",
@@ -411,13 +377,6 @@
      "rank": 2
     }
    ]
-  },
-  "401876385": {
-   "league": "Ligue 1",
-   "title": "Lens 0–1 Le Havre AC",
-   "start": 1796499900000,
-   "sources": "feeds",
-   "videos": []
   },
   "401878748": {
    "league": "Premier League",
@@ -682,6 +641,20 @@
      "rank": 2.5
     }
    ]
+  },
+  "401915282": {
+   "league": "Champions League",
+   "title": "S Bratislava 0–3 Shakhtar",
+   "start": 1796838300000,
+   "sources": "feeds",
+   "videos": []
+  },
+  "401915283": {
+   "league": "Champions League",
+   "title": "Betis 0–0 Como",
+   "start": 1796838300000,
+   "sources": "feeds",
+   "videos": []
   },
   "401915284": {
    "league": "Champions League",
