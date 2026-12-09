@@ -1,5 +1,5 @@
 {
- "updated": 1796857248849,
+ "updated": 1796858830517,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -1257,8 +1257,14 @@
  "club": {
   "360": [
    {
+    "id": "uCrCPiAGVBQ",
+    "title": "Iraola Has Made Anfield a JOKE This Season",
+    "published": 1796857759000,
+    "source": "Adikastakes"
+   },
+   {
     "id": "Gp_V3C3xEF0",
-    "title": "OMG! What We Learned From Arsenal Vs Real Madrid..",
+    "title": "INSANE.. What We Learned From Arsenal Vs Real Madrid..",
     "published": 1796857056000,
     "source": "Culture Cams"
    },
@@ -1584,12 +1590,6 @@
     "id": "YOcgrPqZ0bQ",
     "title": "Arsenal Has No Competition For The League, Man City is AVERAGE!",
     "published": 1796514344000,
-    "source": "Adikastakes"
-   },
-   {
-    "id": "FAFprqPJohE",
-    "title": "Barcelona NEEDS to Sack Hansi Flick Tonight! He's a FRAUD!",
-    "published": 1796512886000,
     "source": "Adikastakes"
    }
   ]
