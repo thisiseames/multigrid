@@ -1,5 +1,5 @@
 {
- "updated": 1796782334823,
+ "updated": 1796783887569,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -867,29 +867,6 @@
    "sources": "feeds",
    "videos": []
   },
-  "401909451": {
-   "league": "NBA",
-   "title": "Mavericks 122–129 Spurs",
-   "start": 1796437800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "rfpn30Gjlas",
-     "title": "SPURS at MAVERICKS | EMIRATES NBA CUP 🏆 | FULL GAME HIGHLIGHTS | December 4, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "3yzuH9mJBuw",
-     "title": "EXTENDED: SPURS at MAVERICKS | EMIRATES NBA CUP 🏆 | FULL GAME HIGHLIGHTS | December 4, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "85AKZAXbyYI",
-     "title": "HIGHLIGHTS: SPURS ADVANCE TO NBA CUP SEMIFINALS WITH WIN VS. DALLAS",
-     "rank": 1.5
-    }
-   ]
-  },
   "401909452": {
    "league": "NBA",
    "title": "Pistons 103–117 Celtics",
@@ -1008,6 +985,13 @@
    "league": "Champions League",
    "title": "Villarreal 4–2 Sabah",
    "start": 1796751900000,
+   "sources": "feeds",
+   "videos": []
+  },
+  "401937079": {
+   "league": "NBA",
+   "title": "Hawks 97–111 Celtics",
+   "start": 1796774400000,
    "sources": "feeds",
    "videos": []
   },
