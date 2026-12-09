@@ -1,5 +1,5 @@
 {
- "updated": 1796847836566,
+ "updated": 1796849400376,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -524,7 +524,7 @@
   },
   "401882849": {
    "league": "LaLiga",
-   "title": "Rayo 0–0 Athletic",
+   "title": "Rayo 0–5 Athletic",
    "start": 1796842800000,
    "sources": "feeds",
    "videos": []
@@ -1532,12 +1532,6 @@
     "title": "SUPPORTING MAN UNITED IS AN EXTREME SPORT",
     "published": 1796504657000,
     "source": "Lyes"
-   },
-   {
-    "id": "07c3i88ozJY",
-    "title": "Mauricio Pochettino Post-Coventry City l Press Conference",
-    "published": 1796503468000,
-    "source": "Man Utd"
    }
   ]
  }
