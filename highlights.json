@@ -1,5 +1,5 @@
 {
- "updated": 1796783887569,
+ "updated": 1796785441277,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -993,7 +993,13 @@
    "title": "Hawks 97–111 Celtics",
    "start": 1796774400000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "QxaZorP2dpg",
+     "title": "CELTICS at HAWKS | EMIRATES NBA CUP 🏆  | FULL GAME HIGHLIGHTS | December 8, 2026",
+     "rank": 3.5
+    }
+   ]
   },
   "401937096": {
    "league": "NBA",
