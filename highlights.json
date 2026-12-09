@@ -1,5 +1,5 @@
 {
- "updated": 1796772935832,
+ "updated": 1796774505288,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -867,24 +867,6 @@
    "sources": "feeds",
    "videos": []
   },
-  "401909450": {
-   "league": "NBA",
-   "title": "Hawks 107–98 76ers",
-   "start": 1796428800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "5uLQZjNOxnw",
-     "title": "76ERS at HAWKS | EMIRATES NBA CUP 🏆 | FULL GAME HIGHLIGHTS | December 4, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "ZETZA0JPqFg",
-     "title": "EXTENDED: 76ERS at HAWKS | EMIRATES NBA CUP 🏆 | FULL GAME HIGHLIGHTS | December 4, 2026",
-     "rank": 3.5
-    }
-   ]
-  },
   "401909451": {
    "league": "NBA",
    "title": "Mavericks 122–129 Spurs",
@@ -1451,6 +1433,12 @@
  },
  "club": {
   "360": [
+   {
+    "id": "5zUtqCSxyJ8",
+    "title": "Manchester United Fans Need To Protest Against These Players!",
+    "published": 1796773865000,
+    "source": "Adikastakes"
+   },
    {
     "id": "_jeBgA-myZk",
     "title": "Barcelona Totally Dominated Man City Without Yamal or Pedri? SCARY!!!",
