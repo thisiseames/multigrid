@@ -1,5 +1,5 @@
 {
- "updated": 1796825943243,
+ "updated": 1796827506913,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -770,20 +770,6 @@
     }
    ]
   },
-  "401884712": {
-   "league": "Bundesliga",
-   "title": "Union Berlin 1–2 Hamburg",
-   "start": 1796481000000,
-   "sources": "feeds",
-   "videos": []
-  },
-  "401884713": {
-   "league": "Bundesliga",
-   "title": "Augsburg 2–0 Cologne",
-   "start": 1796481000000,
-   "sources": "feeds",
-   "videos": []
-  },
   "401884714": {
    "league": "Bundesliga",
    "title": "Frankfurt 2–1 Bremen",
@@ -801,33 +787,6 @@
      "rank": 3
     }
    ]
-  },
-  "401884715": {
-   "league": "Bundesliga",
-   "title": "Freiburg 1–1 Hoffenheim",
-   "start": 1796481000000,
-   "sources": "feeds",
-   "videos": []
-  },
-  "401884716": {
-   "league": "Bundesliga",
-   "title": "Leverkusen 3–1 Gladbach",
-   "start": 1796481000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "rWlWhgSneTs",
-     "title": "HAT-TRICK SCHICK! | BAYER LEVERKUSEN -  M'GLADBACH | Highlights | MD 12 – Bundesliga",
-     "rank": 3
-    }
-   ]
-  },
-  "401884717": {
-   "league": "Bundesliga",
-   "title": "RB Leipzig 1–3 Mainz",
-   "start": 1796481000000,
-   "sources": "feeds",
-   "videos": []
   },
   "401909452": {
    "league": "NBA",
@@ -1813,12 +1772,6 @@
     "title": "MANCHESTER UNITED FANS HAVE FINALLY HAD ENOUGH... HUGE PROTEST!",
     "published": 1796483430000,
     "source": "Culture Cams"
-   },
-   {
-    "id": "_NUXTTyo6Oo",
-    "title": "Spurs Fan Wants to Put Eze in His PLACE! | Tottenham vs Arsenal",
-    "published": 1796481027000,
-    "source": "DR Sports"
    }
   ]
  }
