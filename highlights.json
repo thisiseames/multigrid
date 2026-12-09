@@ -1,5 +1,5 @@
 {
- "updated": 1796819686522,
+ "updated": 1796821250468,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -642,19 +642,6 @@
     {
      "id": "nVIz5gIplm0",
      "title": "RAYO VALLECANO 2 - 1 LEVANTE UD | RESUMEN LALIGA EA SPORTS",
-     "rank": 3.5
-    }
-   ]
-  },
-  "401882780": {
-   "league": "LaLiga",
-   "title": "Racing 1–2 Deportivo",
-   "start": 1796475600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "Mih4pstpJcw",
-     "title": "R. RACING CLUB 1 - 2 RC DEPORTIVO | RESUMEN LALIGA EA SPORTS",
      "rank": 3.5
     }
    ]
