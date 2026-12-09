@@ -1,5 +1,5 @@
 {
- "updated": 1796846283688,
+ "updated": 1796847836566,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -422,24 +422,6 @@
     }
    ]
   },
-  "401879214": {
-   "league": "Premier League",
-   "title": "Brentford 1–1 Man City",
-   "start": 1796500800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "mD8vx64eqfw",
-     "title": "Brentford FC vs. Manchester City | PREMIER LEAGUE HIGHLIGHTS | Week 14 | Fubo Canada",
-     "rank": 3.5
-    },
-    {
-     "id": "1lHinQHAZAw",
-     "title": "Brentford 1-1 Manchester City | Igor Thiago cancels out Haaland strike 🤩 | Premier League Highlights",
-     "rank": 2.5
-    }
-   ]
-  },
   "401882778": {
    "league": "LaLiga",
    "title": "Sevilla 6–1 Málaga",
@@ -491,19 +473,6 @@
      "id": "vH4nxpIg49Y",
      "title": "RESUMEN| GETAFE CF - VALENCIA CF (0-3)",
      "rank": 2
-    }
-   ]
-  },
-  "401882783": {
-   "league": "LaLiga",
-   "title": "Barcelona 4–1 Celta Vigo",
-   "start": 1796500800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "xNidC3u8yLw",
-     "title": "FC BARCELONA 4 - 1 CELTA | RESUMEN LALIGA EA SPORTS",
-     "rank": 3.5
     }
    ]
   },
@@ -1211,6 +1180,12 @@
  "club": {
   "360": [
    {
+    "id": "pGeZZA4ePLw",
+    "title": "City's ownership story was always nonsense, but it's the basis of their appeal",
+    "published": 1796847258000,
+    "source": "No Question About That"
+   },
+   {
     "id": "K5l1GjSQLeA",
     "title": "What impact has the interest from Saudi Arabia had on Manchester United?",
     "published": 1796839506000,
@@ -1563,18 +1538,6 @@
     "title": "Mauricio Pochettino Post-Coventry City l Press Conference",
     "published": 1796503468000,
     "source": "Man Utd"
-   },
-   {
-    "id": "SKVmJFL_Dkk",
-    "title": "Mauricio Pochettino & Matheus Cunha Post-Coventry City",
-    "published": 1796502027000,
-    "source": "Man Utd"
-   },
-   {
-    "id": "Ah802HOe-7o",
-    "title": "What Protest Cannot Do, Does Not Exist! | Man United Destroy Coventry At Old Trafford.",
-    "published": 1796501464000,
-    "source": "Adikastakes"
    }
   ]
  }
