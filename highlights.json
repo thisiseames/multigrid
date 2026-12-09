@@ -1,5 +1,5 @@
 {
- "updated": 1796818125405,
+ "updated": 1796819686522,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -540,24 +540,6 @@
      "id": "mjk0wkjg6hc",
      "title": "Everton FC vs. Fulham FC | PREMIER LEAGUE HIGHLIGHTS | Week 14 | Fubo Canada",
      "rank": 3.5
-    }
-   ]
-  },
-  "401879213": {
-   "league": "Premier League",
-   "title": "Chelsea 3–0 Liverpool",
-   "start": 1796473800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "5pURUo79BDo",
-     "title": "Chelsea FC vs. Liverpool FC | PREMIER LEAGUE HIGHLIGHTS | Week 14 | Fubo Canada",
-     "rank": 3.5
-    },
-    {
-     "id": "rnMOttMTmdw",
-     "title": "Chelsea 3-0 Liverpool | HIGHLIGHTS | Premier League 2026/27",
-     "rank": 2.5
     }
    ]
   },
