@@ -1,5 +1,5 @@
 {
- "updated": 1796797899884,
+ "updated": 1796799442078,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -1013,6 +1013,11 @@
    "sources": "feeds",
    "videos": [
     {
+     "id": "HBWn3zu58jo",
+     "title": "SPURS at GRIZZLIES | EMIRATES NBA CUP :trophy: | FULL GAME HIGHLIGHTS | December 8, 2026",
+     "rank": 3.5
+    },
+    {
      "id": "PkzC-B2HKA4",
      "title": "Cam Spencer Highlights vs San Antonio Spurs",
      "rank": 1
@@ -1020,11 +1025,6 @@
     {
      "id": "oXAX1lkkW5w",
      "title": "Scotty Pippen Jr Highlights vs San Antonio Spurs",
-     "rank": 1
-    },
-    {
-     "id": "su4_E6csL2c",
-     "title": "Cedric Coward Highlights vs San Antonio Spurs",
      "rank": 1
     }
    ]
