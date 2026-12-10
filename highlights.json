@@ -1,5 +1,5 @@
 {
- "updated": 1796910436605,
+ "updated": 1796911996718,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -308,19 +308,6 @@
    "sources": "feeds",
    "videos": []
   },
-  "401875029": {
-   "league": "Serie A",
-   "title": "Lazio 2–2 Atalanta",
-   "start": 1796565600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "Mjlxp9w1Zkc",
-     "title": "Pareggio all'Olimpico | Lazio-Atalanta 2-2 | Highlights 14ª Serie A 2026/27",
-     "rank": 2
-    }
-   ]
-  },
   "401875107": {
    "league": "Serie A",
    "title": "Fiorentina 3–1 Cagliari",
@@ -344,13 +331,6 @@
     }
    ]
   },
-  "401876377": {
-   "league": "Ligue 1",
-   "title": "Troyes 1–2 Lyon",
-   "start": 1796565600000,
-   "sources": "feeds",
-   "videos": []
-  },
   "401876380": {
    "league": "Ligue 1",
    "title": "Rennes 4–3 Brest",
@@ -371,24 +351,6 @@
     }
    ]
   },
-  "401878748": {
-   "league": "Premier League",
-   "title": "Newcastle 0–1 Sunderland",
-   "start": 1796565600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "Pru9xJlAAmA",
-     "title": "Newcastle United vs. Sunderland AFC | PREMIER LEAGUE HIGHLIGHTS | Week 14 | Fubo Canada",
-     "rank": 3.5
-    },
-    {
-     "id": "2GB_zbDeDew",
-     "title": "DERBY DAY DELIGHT! 🔥 | Newcastle United 0-1 Sunderland AFC | Premier League Highlights",
-     "rank": 2
-    }
-   ]
-  },
   "401879209": {
    "league": "Premier League",
    "title": "Spurs 1–1 Arsenal",
@@ -398,19 +360,6 @@
     {
      "id": "eUbbKeUxIBI",
      "title": "Tottenham Hotspur vs. Arsenal FC | PREMIER LEAGUE HIGHLIGHTS | Week 14 | Fubo Canada",
-     "rank": 3.5
-    }
-   ]
-  },
-  "401879212": {
-   "league": "Premier League",
-   "title": "Everton 2–2 Fulham",
-   "start": 1796565600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "mjk0wkjg6hc",
-     "title": "Everton FC vs. Fulham FC | PREMIER LEAGUE HIGHLIGHTS | Week 14 | Fubo Canada",
      "rank": 3.5
     }
    ]
