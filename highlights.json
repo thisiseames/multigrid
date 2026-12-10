@@ -1,5 +1,5 @@
 {
- "updated": 1796930774254,
+ "updated": 1796932340229,
  "games": {
   "401873103": {
    "league": "NFL",
@@ -109,29 +109,6 @@
     }
    ]
   },
-  "401874995": {
-   "league": "Serie A",
-   "title": "Milan 1–0 Parma",
-   "start": 1796586300000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "QAxwXBku7Xg",
-     "title": "Jashari IN ROVESCIATA per la vittoria! | Milan 1-0 Parma | Highlights Serie A",
-     "rank": 2.5
-    },
-    {
-     "id": "8coKo292iWU",
-     "title": "ULTIMI MINUTI: MILAN-PARMA | JASHARI la chiude in rovesciata 🤩 | Highlights | Serie A",
-     "rank": 2
-    },
-    {
-     "id": "wBZeRQZlGAQ",
-     "title": "Highlights | Milan-Parma | Serie A Enilive 2026/27",
-     "rank": 1.5
-    }
-   ]
-  },
   "401875011": {
    "league": "Serie A",
    "title": "Venezia 2–1 Sassuolo",
@@ -158,19 +135,6 @@
     {
      "id": "bBhvOs2_tl4",
      "title": "UNDER 20 | Highlights | Fiorentina-Cagliari 3-1 | PRIMAVERA 1",
-     "rank": 2
-    }
-   ]
-  },
-  "401876383": {
-   "league": "Ligue 1",
-   "title": "Marseille 1–0 Nice",
-   "start": 1796586300000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "dFrpi7LhS3E",
-     "title": "Résumé : O.Marseille 1-0 OGC Nice I Ligue 1 McDonald's 26-27",
      "rank": 2
     }
    ]
@@ -1208,12 +1172,6 @@
     "title": "Arsenal Draw AGAIN! They Are In Big Trouble!",
     "published": 1796589293000,
     "source": "Adikastakes"
-   },
-   {
-    "id": "c4FtCyS5g_A",
-    "title": "Bruno vs Santos: Who Was Man Of The Match? Player Ratings vs Coventry",
-    "published": 1796586303000,
-    "source": "Stephen Howson"
    }
   ]
  }
