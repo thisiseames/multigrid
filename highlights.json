@@ -1,5 +1,5 @@
 {
- "updated": 1796933901525,
+ "updated": 1796935462168,
  "games": {
   "401873103": {
    "league": "NFL",
@@ -400,29 +400,6 @@
     {
      "id": "PkzC-B2HKA4",
      "title": "Cam Spencer Highlights vs San Antonio Spurs",
-     "rank": 1
-    }
-   ]
-  },
-  "401937096": {
-   "league": "NBA",
-   "title": "Rockets 121–110 Suns",
-   "start": 1796589000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "WME-bzzg6S4",
-     "title": "SUNS at ROCKETS | FULL GAME HIGHLIGHTS | December 6, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "nyCGNi9m4ck",
-     "title": "Reed Sheppard (18 points) Highlights vs. Phoenix Suns",
-     "rank": 1
-    },
-    {
-     "id": "caafQEccK0s",
-     "title": "Alperen Sengun (35 points) Highlights vs. Phoenix Suns",
      "rank": 1
     }
    ]
@@ -1143,12 +1120,6 @@
     "title": "Arsenal Underwhelm, Spurs Impress! (Arsenal 1-1 Tottenham)",
     "published": 1796590412000,
     "source": "Lyes"
-   },
-   {
-    "id": "IeX7_K_qxuU",
-    "title": "Arsenal Draw AGAIN! They Are In Big Trouble!",
-    "published": 1796589293000,
-    "source": "Adikastakes"
    }
   ]
  }
