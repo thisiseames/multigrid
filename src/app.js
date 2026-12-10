@@ -51,7 +51,9 @@ import { allPlaces, embedPlace, forgetPlace, placeOf as savedPlace, replacePlace
 import { bringBack as bringBackPopOut, canPopOutGrid, isGridPoppedOut, isPoppedOut, popOutGrid } from './popout.js';
 import { pickPredictions } from './predictions.js';
 import { TREND_REGIONS, categoryOf, categoryTrends, isVague, parseTrends, trendKey, trendLeaders } from './trends.js';
-import { twitchProfile, twitchStatus, viewerCount } from './twitch.js';
+import { agoTime, lengthSeconds, rundownStories, showsLine } from './rundown.js';
+import { storyWords } from './story-video.js';
+import { REWIND_CHANNEL, broadcastInfo, broadcastName, hasanBroadcasts, rememberBroadcast, streamClock, twitchProfile, twitchStatus, viewerCount, vodInput } from './twitch.js';
 import { kickClips, kickStatus } from './kick.js';
 import { liveAccountOf as liveAccountFor, parseLiveInput } from './live-accounts.js';
 import { resolveYouTubeChannel, youtubeLiveStatus } from './youtube-live.js';
@@ -4298,7 +4300,10 @@ async function drawXRay() {
   const body = el('div', { class: 'xr-body' }, el('p', { class: 'xr-loading', textContent: 'Loading…' }));
   if (!holder.querySelector('.xr-body')) holder.replaceChildren(head, body);
   const streamer = (source.kind === 'twitch' && source.twitch?.type === 'channel') || source.kind === 'kick';
-  const channelSource = xr.channelBack?.id === id ? xr.channelBack.source : streamer ? source : null;
+  // A broadcast opened from Stream Rewind shows Hasan's channel card and Last stream, marked where it is.
+  const hasanVod = source.kind === 'twitch' && source.twitch?.type === 'video' && broadcastInfo(source.twitch.id)
+    ? { kind: 'twitch', twitch: { type: 'channel', id: REWIND_CHANNEL }, vod: String(source.twitch.id).replace(/^v/, '') } : null;
+  const channelSource = xr.channelBack?.id === id ? xr.channelBack.source : streamer ? source : hasanVod;
   const parts = await (person ? xrayPerson(tile, person) : tile.event ? xrayGame(tile, name)
     : channelSource ? xrayChannel(tile, channelSource)
       : source.kind === 'youtube' && (source.youtube?.id || source.youtube?.list) ? xrayYouTube(tile, name, source) : xrayShow(tile, name, source)).catch(() => []);
@@ -4353,9 +4358,13 @@ async function xrayChannel(tile, source) {
     parts.push(xrSection(live ? 'Live now' : 'Channel', live
       ? el('p', { class: 'xr-text', textContent: [status.title, status.game, status.viewers ? `${viewerCount(status.viewers)} watching` : '', status.startedAt ? `Started ${clock(status.startedAt)}` : ''].filter(Boolean).join(' · ') || 'Live' })
       : el('p', { class: 'xr-text', textContent: 'Offline right now.' })));
-    if (!live && status.lastStream?.title) {
+    if (!live && status.lastStream?.title && channel.toLocaleLowerCase() !== REWIND_CHANNEL) {
       parts.push(xrSection('Last stream', el('p', { class: 'xr-text', textContent: [status.lastStream.title, dateText(status.lastStream.startedAt)].filter(Boolean).join(' · ') })));
     }
+  }
+  if (twitch && channel.toLocaleLowerCase() === REWIND_CHANNEL) {
+    const rewind = await rewindSection(tile, source.vod || '');
+    if (rewind) parts.push(rewind);
   }
   if (allClips.length) {
     parts.push(xrSection('Recent clips', el('ul', { class: 'xr-clips' }, ...allClips.map((clip) => el('li', {},
@@ -4402,6 +4411,87 @@ function backToChannel() {
   xr.channelBack = null;
   xrayHolder().querySelector('.xr-head [aria-label="Back to live"]')?.remove();
   restoreChannel(back);
+}
+
+/* Stream Rewind (Dec 10, Hasan only): his last broadcast as its most-clipped moments. A tap plays the whole
+   broadcast from that second; the place is kept for Continue watching. Plan: notes/plans/stream-rewind.md. */
+let rewindPick = 0;
+/** The tile already playing this broadcast, if any. */
+const broadcastTile = (vodId) => ws.tiles.find((tile) => {
+  const source = isStream(tile) ? parseSource(tile.input) : null;
+  return source?.kind === 'twitch' && source.twitch?.type === 'video' && String(source.twitch.id).replace(/^v/, '') === String(vodId);
+});
+function playBroadcast(broadcast, at = 0) {
+  if (!broadcast?.id) return;
+  rememberBroadcast(broadcast);
+  const input = vodInput(broadcast.id, at);
+  const name = broadcastName(broadcast);
+  const open = broadcastTile(broadcast.id);
+  // The same broadcast already on the wall moves to the moment in place; anything else opens beside it.
+  const id = open ? addStream(input, { mode: 'replace', id: open.id }, name, input)
+    : addStream(input, { mode: 'add' }, name, input);
+  if (!id) return;
+  if (onPhoneScreen()) closeXRay();
+  else if (xr.id && !tileById(xr.id)) closeXRay();
+  else if (xr.id) setTimeout(() => { if (xr.id) openXRay(id); }, 400);
+}
+/** The second a broadcast tile is at (0 when it isn't on the wall or hasn't started). */
+function broadcastAt(vodId) {
+  const open = broadcastTile(vodId);
+  if (!open) return -1;
+  try { return grid.viewFor(open.id)?.player?.place?.()?.at ?? 0; } catch { return 0; }
+}
+async function rewindSection(tile, vodId = '') {
+  const list = await hasanBroadcasts();
+  if (!list) return null;
+  if (!list.length) return xrSection('Last stream', el('p', { class: 'xr-text', textContent: 'No public broadcast in the last 3 days.' }));
+  const shownIndex = vodId ? Math.max(0, list.findIndex((item) => item.id === vodId)) : Math.min(rewindPick, list.length - 1);
+  const section = el('section', { class: 'xr-section rewind' });
+  const draw = (index) => {
+    const broadcast = list[index];
+    const now = vodId === broadcast.id ? broadcastAt(broadcast.id) : -1;
+    const saved = resumePoint(`twitchvod:${broadcast.id}`);
+    const day = new Date(broadcast.startedAt).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+    const length = broadcast.seconds || 1;
+    const nav = el('span', { class: 'rewind-nav' },
+      index < list.length - 1 ? el('button', { type: 'button', class: 'rewind-step', on: { click() { rewindPick = index + 1; draw(index + 1); } } }, '‹ Previous stream') : null,
+      index > 0 ? el('button', { type: 'button', class: 'rewind-step', on: { click() { rewindPick = index - 1; draw(index - 1); } } }, 'Next stream ›') : null);
+    const action = now >= 0 ? null : saved > 60
+      ? el('button', { type: 'button', class: 'xr-hub', on: { click: () => playBroadcast(broadcast, saved) } }, icon('play', 14), el('span', { textContent: `Continue · ${durationText(Math.floor(saved / 60))} in` }))
+      : el('button', { type: 'button', class: 'xr-hub', on: { click: () => playBroadcast(broadcast, 0) } }, icon('play', 14), el('span', { textContent: 'Play from the start' }));
+    const bar = el('div', { class: 'rewind-bar', aria: { label: 'Moments in this broadcast' } },
+      saved > 0 || now > 0 ? el('span', { class: 'rewind-done', style: `width:${Math.min(100, ((now > 0 ? now : saved) / length) * 100).toFixed(2)}%` }) : null,
+      ...broadcast.moments.map((moment) => el('button', {
+        type: 'button', class: `rewind-mark${now >= moment.at ? ' is-past' : ''}`, style: `left:${Math.min(100, (moment.at / length) * 100).toFixed(2)}%`,
+        title: `${streamClock(moment.at)} · ${moment.title}`, aria: { label: `Play from ${streamClock(moment.at)}: ${moment.title}` },
+        on: { click: () => playBroadcast(broadcast, moment.at) },
+      })));
+    const moments = broadcast.moments.length ? el('ul', { class: 'xr-clips rewind-moments' }, ...broadcast.moments.map((moment) => el('li', { class: now >= moment.at ? 'is-past' : '' },
+      el('button', { type: 'button', class: 'xr-clip', title: `Play from ${streamClock(moment.at)}`, on: { click: () => playBroadcast(broadcast, moment.at) } },
+        el('span', { class: 'xr-clip-art' }, moment.thumb ? el('img', { src: moment.thumb, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.remove(); } } }) : null, el('span', { class: 'xr-clip-play' }, icon('play', 14))),
+        el('span', { class: 'xr-clip-text' }, el('b', { textContent: moment.title }),
+          el('small', { textContent: [streamClock(moment.at), moment.views ? `${viewerCount(moment.views)} views` : ''].filter(Boolean).join(' · ') })))))) : el('p', { class: 'xr-text', textContent: 'No clips from this broadcast yet.' });
+    section.replaceChildren(
+      el('h3', { class: 'xr-h', textContent: 'Last stream' }),
+      el('div', { class: 'rewind-head' },
+        el('b', { class: 'rewind-title', textContent: broadcast.topics.length ? broadcast.topics.join(' · ') : broadcast.title || 'Broadcast' }),
+        el('small', { textContent: [day, durationText(Math.round(broadcast.seconds / 60))].join(' · ') }),
+        action),
+      bar, moments, nav.children.length ? nav : null);
+  };
+  draw(shownIndex);
+  return section;
+}
+
+/** The Live menu's Rewind: Hasan's newest broadcast, from where you stopped. */
+async function rewindLatest() {
+  closePopovers();
+  const list = await hasanBroadcasts();
+  if (!list?.length) { toast(list ? 'No public broadcast in the last 3 days.' : "Twitch didn't answer. Try again in a minute."); return; }
+  const broadcast = list[0];
+  playBroadcast(broadcast, resumePoint(`twitchvod:${broadcast.id}`));
+  const open = broadcastTile(broadcast.id);
+  if (open && !onPhoneScreen()) setTimeout(() => openXRay(open.id), 400);
 }
 
 /** A show: its picture and story, this episode, previously on, cast, next episode; TV listings too. */
@@ -11552,8 +11642,9 @@ async function checkFavUploads() {
         const ref = favChannelRef(due[next++]);
         const data = await loadYouTubeChannel(ref, { tab: 'videos', signal: AbortSignal.timeout?.(15000) }).catch(() => null);
         if (!data?.videos) continue;
-        const videos = data.videos.filter((video) => video?.id && !video.live).slice(0, 6)
-          .map(({ id, title, published, duration }) => ({ id, title, published: published || '', duration: duration || '' }));
+        // 15 a channel (The Rundown reads 36 hours of them; Home's row still shows 6), each with when it went up.
+        const videos = data.videos.filter((video) => video?.id && !video.live).slice(0, 15)
+          .map(({ id, title, published, duration }) => ({ id, title, published: published || '', duration: duration || '', at: agoTime(published) || 0 }));
         const kept = fyStore();
         kept[ref] = { at: Date.now(), videos };
         try { localStorage.setItem(FY_KEY, JSON.stringify(kept)); } catch { /* kept for this visit */ }
@@ -11564,13 +11655,14 @@ async function checkFavUploads() {
     await Promise.all(Array.from({ length: Math.min(4, due.length) }, worker));
   } finally { fyChecking = false; }
   if (done && (!drawn || done > Math.min(4, due.length))) redraw();
+  if (done && readerTab === 'Rundown' && !$('reader-menu').hidden && !readerStoryOpen) fillReader();
 }
 function favUploadCards() {
   checkFavUploads();
   const store = fyStore();
   const out = [];
   for (const item of youtubeFavChannels()) {
-    (store[favChannelRef(item)]?.videos || []).forEach((video, at) => out.push({ video, item, at }));
+    (store[favChannelRef(item)]?.videos || []).slice(0, 6).forEach((video, at) => out.push({ video, item, at }));
   }
   // Each channel's newest first (newest first among them), then the rest by date: a channel that posts
   // ten times a day can't fill the row on its own.
@@ -13747,6 +13839,16 @@ async function drawHome() {
     if (source.kind === 'audio') {
       item.art = () => el('span', { class: 'title-card' }, el('span', { class: 'title-card-kind', textContent: place.from || 'Podcast' }), el('span', { class: 'title-card-name', textContent: name }));
       item.desc = place.from ? `An episode of ${place.from}` : '';
+    }
+    const vod = source.kind === 'twitch' && source.twitch?.type === 'video' ? broadcastInfo(source.twitch.id) : null;
+    if (vod) {
+      item.title = vod.name;
+      item.desc = 'Twitch broadcast';
+      if (vod.thumb) {
+        item.backdrop = vod.thumb;
+        item.art = () => el('img', { src: vod.thumb, alt: '', referrerPolicy: 'no-referrer' });
+      }
+      return item;
     }
     if (source.kind === 'youtube' && source.youtube?.id) {
       item.backdrop = `https://i.ytimg.com/vi/${encodeURIComponent(source.youtube.id)}/maxresdefault.jpg`;
@@ -16228,7 +16330,10 @@ document.addEventListener('multigrid:addstream', (event) => { if (event.detail?.
 const READER_TAB_KEY = 'multigrid.readertab.v1';
 const READER_GROUPS = ['All', 'News', 'Sport', 'Man United', 'Entertainment', 'Tech', 'Travel', 'Podcasts & Video'];
 // Follow a story (notes/plans/follow-story.md): a Following tab leads the tabs while you follow anything.
-const readerGroups = () => (readThreads().length ? ['Following', ...READER_GROUPS] : READER_GROUPS);
+// The Rundown (notes/plans/rundown.md) leads them all, and the Reader opens on it.
+const readerGroups = () => ['Rundown', ...(readThreads().length ? ['Following'] : []), ...READER_GROUPS];
+let readerRundown = ''; // the story open in the Rundown tab ('' = the list)
+let readerLand = true; // the next build is the Reader opening
 let readerThread = ''; // the thread open in the Following tab ('' = the list of threads)
 let readerTab = (() => { try { return localStorage.getItem(READER_TAB_KEY) || 'All'; } catch { return 'All'; } })();
 let readerTimer = null;
@@ -16355,6 +16460,163 @@ function followingThread(thread, data, read) {
   ];
 }
 
+/* ---------- The Rundown (Dec 10): today's stories, each with every take your own shows posted on it. ---------- */
+let rundownScrollKeep = false;
+/** Your YouTube shows' uploads (Home's "Latest from your YouTube" reads them), as takes. */
+function rundownTakes() {
+  const store = fyStore();
+  const out = [];
+  for (const item of youtubeFavChannels()) {
+    const kept = store[favChannelRef(item)];
+    for (const video of kept?.videos || []) {
+      // Saved before Dec 10 without a time: work it out from "3 hours ago" and when it was read.
+      const at = video.at || agoTime(video.published, kept.at || Date.now());
+      if (!Number.isFinite(at) || !at) continue;
+      out.push({ id: video.id, title: video.title, channel: capsToTitle(item.name), at, seconds: lengthSeconds(video.duration) });
+    }
+  }
+  return out;
+}
+const rundownNow = (data) => rundownStories(rundownTakes(), (data?.items || []).filter((item) => item.kind !== 'podcast'));
+const takeKey = (take) => `yt:${take.id}`;
+const takeWatched = (take) => isPlayed(takeKey(take));
+const storyWatched = (story) => story.takes.length > 0 && story.takes.every(takeWatched);
+
+function playTake(id) {
+  const input = `https://www.youtube.com/watch?v=${id}`;
+  if (deskOn) { addStream(input); rundownScrollKeep = true; fillReader(); return; }
+  closePopovers();
+  addStream(input);
+}
+
+/** The list: one card per story, its newest take's picture, who covered it and how many you've watched. */
+function rundownList(stories) {
+  const day = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+  const parts = [el('div', { class: 'rtools' }, el('span', { textContent: `${day} · ${stories.length} ${stories.length === 1 ? 'story' : 'stories'}` }))];
+  if (!stories.length) {
+    const newest = rundownTakes().sort((a, b) => b.at - a.at).slice(0, 5);
+    parts.push(el('p', { class: 'match-quiet is-empty', textContent: newest.length ? "Your shows haven't posted on the same story yet today. Their newest:" : 'Your YouTube shows are loading. Their stories gather here.' }));
+    if (newest.length) parts.push(el('ul', { class: 'rlist rtakes' }, ...newest.map((take) => takeRow(take))));
+    return parts;
+  }
+  parts.push(el('ul', { class: 'rlist rrundown' }, ...stories.map((story) => {
+    const watched = story.takes.filter(takeWatched).length;
+    const picture = story.takes[0]?.id ? `https://i.ytimg.com/vi/${story.takes[0].id}/mqdefault.jpg` : '';
+    return el('li', { class: `rrow rstory${storyWatched(story) ? ' is-read' : ''}` }, el('button', { type: 'button', class: 'rrow-main', on: { click() { readerRundown = story.key; fillReader(); } } },
+      el('span', { class: 'rrow-text' },
+        el('span', { class: 'rthread-meta' },
+          el('b', { class: 'rthread-new', textContent: `${story.shows.length} ${story.shows.length === 1 ? 'show' : 'shows'}` }),
+          el('span', { textContent: story.takes.length ? `${watched} of ${story.takes.length} watched` : '' })),
+        el('span', { class: 'rrow-title', textContent: story.title }),
+        el('span', { class: 'rrow-summary', textContent: showsLine(story.shows) })),
+      picture ? el('span', { class: 'rrow-thumb' }, el('img', { class: 'rrow-img', src: picture, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.remove(); } } }), el('span', { class: 'rkind is-video' }, icon('play'), String(story.takes.length))) : null));
+  })));
+  return parts;
+}
+
+/** One take: picture, show, title, length · when; a tick once watched, "4 min in" part-way. */
+function takeRow(take, label = '') {
+  const place = savedPlace(takeKey(take));
+  const done = takeWatched(take);
+  const state = done ? 'Watched' : place?.at ? `${Math.max(1, Math.round(place.at / 60))} min in` : '';
+  const length = take.seconds ? (take.seconds >= 3600 ? `${Math.floor(take.seconds / 3600)}:${String(Math.floor((take.seconds % 3600) / 60)).padStart(2, '0')}:${String(take.seconds % 60).padStart(2, '0')}` : `${Math.floor(take.seconds / 60)}:${String(take.seconds % 60).padStart(2, '0')}`) : '';
+  return el('li', { class: `rrow rtake${done ? ' is-read' : ''}` }, el('button', { type: 'button', class: 'rrow-main', title: `Play ${take.title}`, on: { click: () => playTake(take.id) } },
+    el('span', { class: 'rrow-thumb is-take' },
+      el('img', { class: 'rrow-img', src: `https://i.ytimg.com/vi/${take.id}/mqdefault.jpg`, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.remove(); } } }),
+      done ? el('span', { class: 'rtake-done' }, icon('check', 12)) : null,
+      length ? el('span', { class: 'rtake-length', textContent: length }) : null),
+    el('span', { class: 'rrow-text' },
+      el('span', { class: 'rsource' }, el('span', { class: 'rsource-name rtake-show', textContent: label || take.channel }), el('span', { class: 'rsource-time', textContent: take.at ? ago(take.at) : '' })),
+      el('span', { class: 'rrow-title', textContent: take.title }),
+      state ? el('span', { class: 'rtake-state', textContent: state }) : null)));
+}
+
+/** A story: the article and its official clip, your shows' takes, podcasts on it, Hasan's stream on it, Follow. */
+function rundownStory(story, read) {
+  const article = story.articles[0] || null;
+  const parts = [el('div', { class: 'rthread-head' },
+    el('button', { type: 'button', class: 'reader-desk-back', on: { click() { readerRundown = ''; fillReader(); } } }, icon('back'), el('span', { textContent: 'Rundown' })),
+    el('b', { class: 'rthread-name', textContent: story.title }),
+    el('small', { class: 'rstory-shows', textContent: `${showsLine(story.shows, 6)}${story.articles.length ? ` · ${story.articles.length} ${story.articles.length === 1 ? 'article' : 'articles'}` : ''}` }),
+    article ? el('button', {
+      type: 'button', class: 'rmark rstory-follow',
+      textContent: threadFor(article.id) ? 'Following' : 'Follow this story',
+      on: { click(event) { window.dispatchEvent(new CustomEvent('multigrid:followstory', { detail: { id: article.id } })); event.currentTarget.textContent = threadFor(article.id) ? 'Follow this story' : 'Following'; } },
+    }) : null)];
+  if (story.articles.length) {
+    parts.push(el('h4', { class: 'match-day', textContent: 'The story' }), el('ul', { class: 'rlist' }, ...story.articles.slice(0, 3).map((item) => readerRow(item, read.has(item.id)))));
+  }
+  // Watch the story's official clip leads the takes.
+  const clip = story.articles.find((item) => item.watch?.video)?.watch;
+  const takes = [
+    ...(clip && !story.takes.some((take) => take.id === clip.video) ? [takeRow({ id: clip.video, title: clip.title || article?.title || '', channel: clip.channel || 'News', at: article?.time || 0, seconds: 0 }, clip.channel || 'News')] : []),
+    ...story.takes.map((take) => takeRow(take)),
+  ];
+  if (takes.length) parts.push(el('h4', { class: 'match-day', textContent: 'Your shows' }), el('ul', { class: 'rlist rtakes' }, ...takes));
+  const pods = el('div', { class: 'rstory-extra', hidden: true });
+  const stream = el('div', { class: 'rstory-extra', hidden: true });
+  parts.push(stream, pods);
+  rundownPodcasts(story, pods);
+  rundownStream(story, stream);
+  return parts;
+}
+
+/** The names a story goes by, as its shows wrote them ("AOC", "Leipzig"). */
+function storyQuery(story) {
+  const written = (word) => {
+    for (const text of [...story.takes.map((take) => take.title), ...story.articles.map((item) => item.title)]) {
+      const token = String(text).split(/\s+/).find((part) => storyWords(part).has(word));
+      if (token) return token.replace(/^['"‘“(]+|['"’”),.:!?]+$/g, '').replace(/['’]s$/i, '');
+    }
+    return word;
+  };
+  return story.words.slice(0, 2).map(written).join(' ');
+}
+
+/** On the podcasts: up to 3 episodes about it from Apple's search, out since the story broke. */
+async function rundownPodcasts(story, holder) {
+  const since = Math.min(...story.takes.map((take) => take.at), ...story.articles.map((item) => item.time)) - 86400000;
+  const episodes = await searchEpisodes(storyQuery(story)).catch(() => []);
+  const fits = (episodes || []).filter((pod) => pod.audio && (!pod.time || pod.time >= since) && story.words.some((word) => storyWords(`${pod.title} ${pod.description || ''}`).has(word)))
+    .filter((pod, index, list) => list.findIndex((other) => other.title === pod.title) === index).slice(0, 3);
+  if (!fits.length || !holder.isConnected) return;
+  holder.hidden = false;
+  holder.replaceChildren(el('h4', { class: 'match-day', textContent: 'On the podcasts' }), el('ul', { class: 'rlist' }, ...fits.map((pod) => el('li', { class: 'rrow' }, el('button', {
+    type: 'button', class: 'rrow-main',
+    on: { click() { openPodcast(audioInput(`${pod.source}: ${pod.title}`, pod.audio), { title: pod.title, image: pod.image, from: pod.source }); } },
+  },
+  el('span', { class: 'rrow-text' },
+    el('span', { class: 'rsource' }, el('span', { class: 'rsource-name rtake-show', textContent: pod.source }), el('span', { class: 'rsource-time', textContent: [pod.time ? ago(pod.time) : '', pod.length ? `${Math.round(pod.length / 60)} min` : ''].filter(Boolean).join(' · ') })),
+    el('span', { class: 'rrow-title', textContent: pod.title })),
+  pod.image ? el('span', { class: 'rrow-thumb is-square' }, el('img', { class: 'rrow-img', src: pod.image, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' }), el('span', { class: 'rkind is-podcast' }, icon('sound'), 'Listen')) : null)))));
+}
+
+/** On the stream: Hasan's moments on it from his last broadcasts (Stream Rewind), or a broadcast whose topics name it. */
+async function rundownStream(story, holder) {
+  const list = await hasanBroadcasts().catch(() => null);
+  if (!list?.length || !holder.isConnected) return;
+  const about = (text) => story.words.some((word) => storyWords(text).has(word));
+  const rows = [];
+  for (const broadcast of list) {
+    const day = new Date(broadcast.startedAt).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+    const moments = broadcast.moments.filter((moment) => about(moment.title));
+    for (const moment of moments) rows.push({ broadcast, at: moment.at, title: moment.title, line: `${streamClock(moment.at)} into ${day}'s stream`, thumb: moment.thumb });
+    const topic = broadcast.topics.find(about);
+    if (!moments.length && topic) rows.push({ broadcast, at: 0, title: topic, line: `A topic of ${day}'s stream · from the start`, thumb: broadcast.thumb });
+  }
+  if (!rows.length) return;
+  holder.hidden = false;
+  holder.replaceChildren(el('h4', { class: 'match-day', textContent: 'On the stream' }), el('ul', { class: 'rlist rtakes' }, ...rows.slice(0, 4).map((row) => el('li', { class: 'rrow rtake' }, el('button', {
+    type: 'button', class: 'rrow-main',
+    on: { click() { if (!deskOn) closePopovers(); playBroadcast(row.broadcast, row.at); } },
+  },
+  el('span', { class: 'rrow-thumb is-take' }, row.thumb ? el('img', { class: 'rrow-img', src: row.thumb, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' }) : null),
+  el('span', { class: 'rrow-text' },
+    el('span', { class: 'rsource' }, el('span', { class: 'rsource-name rtake-show', textContent: 'Hasan · Twitch' })),
+    el('span', { class: 'rrow-title', textContent: row.title }),
+    el('span', { class: 'rtake-state', textContent: row.line })))))));
+}
+
 function readerPicture(item, cls) {
   if (!item.image) return null;
   return el('img', {
@@ -16418,7 +16680,9 @@ function readerTabs(data) {
   const read = readIds();
   const tabs = $('reader-menu').querySelector('.matches-tabs');
   for (const button of tabs.children) {
-    const unread = !data ? 0 : button.dataset.tab === 'Following'
+    const unread = !data ? 0 : button.dataset.tab === 'Rundown'
+      ? rundownNow(data).filter((story) => !storyWatched(story)).length
+      : button.dataset.tab === 'Following'
       ? readThreads().reduce((sum, thread) => sum + newCount(thread, data.items, read), 0)
       : data.items.filter((item) => inTab(item, button.dataset.tab) && !read.has(item.id)).length;
     button.querySelector('.rcount').textContent = unread ? String(unread) : '';
@@ -16439,6 +16703,17 @@ async function fillReader() {
   }
   readerTabs(data);
   const read = readIds();
+  if (readerTab === 'Rundown') {
+    const stories = rundownNow(data);
+    const story = readerRundown && stories.find((other) => other.key === readerRundown);
+    if (!story) readerRundown = '';
+    const scroll = body.scrollTop;
+    body.replaceChildren(...(story ? rundownStory(story, read) : rundownList(stories)));
+    body.scrollTop = story ? (rundownScrollKeep ? scroll : 0) : scroll;
+    rundownScrollKeep = false;
+    checkFavUploads();
+    return;
+  }
   if (readerTab === 'Following') {
     const thread = readerThread && readThreads().find((other) => other.id === readerThread);
     if (!thread) readerThread = '';
@@ -16491,7 +16766,9 @@ function buildReader() {
   readerListScroll = 0;
   menu.classList.remove('is-reader-story');
   const groups = readerGroups();
-  if (!groups.includes(readerTab)) readerTab = 'All';
+  // Opening the Reader lands on the Rundown; a rebuild while it's open (after Follow) keeps your place.
+  if (readerLand || !groups.includes(readerTab)) { readerTab = 'Rundown'; readerRundown = ''; }
+  readerLand = false;
   readerThread = '';
   const tabs = el('div', { class: 'matches-tabs', role: 'tablist' }, ...groups.map((name) => el('button', {
     type: 'button',
@@ -16503,6 +16780,7 @@ function buildReader() {
         stopReaderSpeech();
         readerTab = name;
         readerThread = '';
+        readerRundown = '';
         try { localStorage.setItem(READER_TAB_KEY, name); } catch {}
         for (const other of tabs.children) {
           const on = other === event.currentTarget;
@@ -16532,6 +16810,7 @@ function buildReader() {
 }
 
 $('reader-button').addEventListener('click', () => {
+  if ($('reader-menu').hidden) readerLand = true;
   if (deskOn) showDeskPanel('reader');
   else togglePopover($('reader-button'), $('reader-menu'), buildReader);
 });
@@ -21515,6 +21794,8 @@ function buildLiveMenu() {
     return el('li', { class: 'saved-row live-menu-item' },
       main,
       el('span', { class: 'row-actions live-row-actions' },
+        platform === 'twitch' && String(account.handle).toLocaleLowerCase() === REWIND_CHANNEL && status && !status.live
+          ? iconButton('back10', `Rewind ${display}'s last stream`, rewindLatest) : null,
         iconButton('plus', plusTitle, () => openLiveAccount(account, true)),
         iconButton('trash', `Delete ${display}`, () => removeLive(account))));
   };

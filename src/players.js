@@ -21,6 +21,7 @@ import { FOLLOWING_VIDEOS, followingAccounts, followingOrder, growFollowing, mar
 import { loadTikTokAccount, loadTikTokProfile, loadTikTokVideoCaption, shortTikTokCount } from './tiktok-profile.js';
 import { loadYouTubeChannel, readYouTubeSearchShorts } from './youtube-channel.js';
 import { zliveEmbed } from './zlive.js';
+import { broadcastInfo, vodInput } from './twitch.js';
 import { listFavorites } from './storage.js';
 import { parseXProfile, parseXProfileHtml, parseXVideoPage, xPostedAt } from './x-feed.js';
 import { el, icon, iconButton, toast } from './ui.js';
@@ -446,6 +447,19 @@ function twitchPlayer(source, options) {
   let level = volume;
   let destroyed = false;
   let wasPlaying = false;
+  // A past broadcast remembers where you are (Stream Rewind, Dec 10): saved every 15 s while it plays, and
+  // opened again from there when the link names no second.
+  const vodKey = type === 'video' ? `twitchvod:${String(id).replace(/^v/, '')}` : '';
+  let placeTimer = 0;
+  const keepVodPlace = () => {
+    if (!vodKey || !api?.getCurrentTime || api.isPaused?.()) return;
+    const info = broadcastInfo(id);
+    const length = api.getDuration?.() || info?.seconds || 0;
+    notePlace(vodKey, api.getCurrentTime(), length, {
+      input: vodInput(id), name: info?.name || options.describe?.()?.name || 'Twitch broadcast', from: 'Twitch',
+    });
+  };
+  const startAt = time || (vodKey ? resumePoint(vodKey) : 0);
   return {
     el: holder,
     canMute: true,
@@ -454,6 +468,10 @@ function twitchPlayer(source, options) {
     setPaused(next) {
       if (!api) return;
       if (next) api.pause(); else api.play();
+    },
+    place() {
+      if (!vodKey || !api?.getCurrentTime) return null;
+      return { key: vodKey, at: Math.floor(api.getCurrentTime() || 0), length: Math.round(api.getDuration?.() || 0), input: vodInput(id), name: broadcastInfo(id)?.name || 'Twitch broadcast' };
     },
     // A live channel only plays at the live edge; past broadcasts can be moved through.
     canSeek: type === 'video',
@@ -484,8 +502,9 @@ function twitchPlayer(source, options) {
           parent: [env.hostname],
           autoplay,
           muted,
-          time: time ? `${time}s` : undefined,
+          time: startAt ? `${Math.floor(startAt)}s` : undefined,
         });
+        if (vodKey) placeTimer = setInterval(keepVodPlace, 15000);
         player.addEventListener(window.Twitch.Player.READY, () => {
           api = player;
           if (wanted !== muted) api.setMuted(wanted);
@@ -512,6 +531,8 @@ function twitchPlayer(source, options) {
       else fallback?.setVolume(next);
     },
     destroy() {
+      keepVodPlace();
+      clearInterval(placeTimer);
       destroyed = true;
       holder.replaceChildren();
     },
