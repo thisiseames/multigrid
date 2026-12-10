@@ -1,5 +1,5 @@
 {
- "updated": 1796915126405,
+ "updated": 1796916704649,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -419,29 +419,6 @@
     {
      "id": "m424g-sw7aE",
      "title": "Resumen del partido Atlético de Madrid - Real Betis | HIGHLIGHTS | Real BETIS Balompié",
-     "rank": 2
-    }
-   ]
-  },
-  "401882785": {
-   "league": "LaLiga",
-   "title": "Athletic 1–1 Real Madrid",
-   "start": 1796570100000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "4g9wAIiR9yk",
-     "title": "ATHLETIC CLUB 1 - 1 REAL MADRID | RESUMEN LALIGA EA SPORTS",
-     "rank": 3.5
-    },
-    {
-     "id": "myrOPKgmtU4",
-     "title": "Highlights | Athletic Club 1-1 Real Madrid | LaLiga 2026/27 J15",
-     "rank": 2.5
-    },
-    {
-     "id": "rqLj1KiuwM8",
-     "title": "HIGHLIGHTS | Athletic Club 1-1 Real Madrid | LaLiga",
      "rank": 2
     }
    ]
