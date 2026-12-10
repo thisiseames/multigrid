@@ -59,6 +59,11 @@ test('small helpers', () => {
   const now = Date.parse('2026-12-10T12:00:00Z');
   assert.equal(agoTime('3 hours ago', now), now - 3 * 3600000);
   assert.equal(agoTime('Streamed 2 days ago', now), now - 2 * 86400000);
+  // What YouTube's channel page actually says now (Dec 11: every take was dropped because of this).
+  assert.equal(agoTime('1h ago', now), now - 3600000);
+  assert.equal(agoTime('2d ago', now), now - 2 * 86400000);
+  assert.equal(agoTime('Streamed 5h ago', now), now - 5 * 3600000);
+  assert.equal(agoTime('1mo ago', now), now - 2592e6);
   assert.ok(Number.isNaN(agoTime('', now)));
   assert.equal(lengthSeconds('1:02:03'), 3723);
   assert.equal(lengthSeconds('12:45'), 765);

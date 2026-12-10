@@ -19,11 +19,18 @@ const GENERIC = new Set(('trump trumps donald maga gop democrats democrat dems d
   + 'tell tells told see sees saw look looks finally officially reportedly allegedly here there this that them him she her your '
   + 'man woman men women guy guys kid kids baby family wife husband mom dad son daughter friend friends').split(' '));
 
-/** "3 hours ago" / "Streamed 2 days ago" → the time it went up (NaN when it doesn't say). */
+/** "3 hours ago" / "3h ago" / "Streamed 2 days ago" / "2d ago" → the time it went up (NaN when it doesn't say). */
 export function agoTime(text, now = Date.now()) {
-  const match = String(text || '').match(/(\d+)\s*(second|minute|hour|day|week|month)s?\s+ago/i);
+  const match = String(text || '').match(/(\d+)\s*(seconds?|secs?|s|minutes?|mins?|m|hours?|hrs?|h|days?|d|weeks?|wks?|w|months?|mos?|years?|yrs?|y)\s+ago/i);
   if (!match) return NaN;
-  const unit = { second: 1e3, minute: 6e4, hour: 36e5, day: 864e5, week: 6048e5, month: 2592e6 }[match[2].toLowerCase()];
+  const word = match[2].toLowerCase();
+  const unit = word.startsWith('mo') ? 2592e6
+    : word.startsWith('s') ? 1e3
+      : word.startsWith('m') ? 6e4
+        : word.startsWith('h') ? 36e5
+          : word.startsWith('d') ? 864e5
+            : word.startsWith('w') ? 6048e5
+              : 31536e6;
   return now - Number(match[1]) * unit;
 }
 
