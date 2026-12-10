@@ -1,42 +1,6 @@
 {
- "updated": 1796937039988,
+ "updated": 1796938618369,
  "games": {
-  "401873105": {
-   "league": "NFL",
-   "title": "Patriots 26–24 Bills",
-   "start": 1796592300000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "i4tYnf3BbyY",
-     "title": "Buffalo Bills vs New England Patriots Game Highlights | 2026 NFL Season Week 13",
-     "rank": 3.5
-    },
-    {
-     "id": "4jqe1G_iWNQ",
-     "title": "New England Patriots vs. Buffalo Bills Game Highlights | 2026 NFL Season",
-     "rank": 2.5
-    }
-   ]
-  },
-  "401873106": {
-   "league": "NFL",
-   "title": "Vikings 30–17 Panthers",
-   "start": 1796592300000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "1ptu5AHC09w",
-     "title": "Carolina Panthers vs Minnesota Vikings Game Highlights | 2026 NFL Season Week 13",
-     "rank": 3.5
-    },
-    {
-     "id": "I7uEK4x4sX8",
-     "title": "Minnesota Vikings Game Highlights vs. Carolina Panthers | 2026 Regular Season Week 13",
-     "rank": 2.5
-    }
-   ]
-  },
   "401873107": {
    "league": "NFL",
    "title": "Steelers 13–10 Texans",
