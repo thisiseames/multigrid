@@ -1,5 +1,5 @@
 {
- "updated": 1796919854107,
+ "updated": 1796921410534,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -344,19 +344,6 @@
     }
    ]
   },
-  "401879209": {
-   "league": "Premier League",
-   "title": "Spurs 1–1 Arsenal",
-   "start": 1796574600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "eUbbKeUxIBI",
-     "title": "Tottenham Hotspur vs. Arsenal FC | PREMIER LEAGUE HIGHLIGHTS | Week 14 | Fubo Canada",
-     "rank": 3.5
-    }
-   ]
-  },
   "401882778": {
    "league": "LaLiga",
    "title": "Sevilla 6–1 Málaga",
@@ -436,19 +423,6 @@
      "id": "oE1Luuptl5g",
      "title": "Highlights | Rayo Vallecano 0-5 Athletic Club | LaLiga 2026/27 J8",
      "rank": 2
-    }
-   ]
-  },
-  "401884710": {
-   "league": "Bundesliga",
-   "title": "Elversberg 5–2 Stuttgart",
-   "start": 1796574600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "6uzznwsFAYw",
-     "title": "Absolute MADNESS! | SV ELVERSBERG - VFB STUTTGART | Highlights | Matchday 12 – Bundesliga 2026/27",
-     "rank": 3
     }
    ]
   },
