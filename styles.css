@@ -3436,6 +3436,11 @@ body.is-phone .desk { display: none !important; }
 .goal-zone-tag { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; padding: 5px 8px 6px; background: linear-gradient(transparent, rgba(0, 0, 0, .9)); color: #fff; font-size: 10.5px; font-weight: 750; letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
 .goal-zone-tag:hover { background: linear-gradient(transparent, rgba(0, 0, 0, .98)); }
 .goal-zone-tag.is-pinned { color: #ffd166; }
+/* Provider goals need one click; this is the entire prompt. */
+.goal-zone-prompt { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; display: flex; align-items: center; gap: 8px; padding: 5px 6px 6px 8px; background: linear-gradient(transparent, rgba(0, 0, 0, .92)); color: #fff; font-size: 10.5px; font-weight: 750; }
+.goal-zone-prompt-text { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.goal-zone-watch { flex: none; height: 24px; padding: 0 9px; border: 0; border-radius: 999px; background: #f5f5f7; color: #0b0b0d; font-size: 10.5px; font-weight: 800; cursor: pointer; }
+.goal-zone-watch:hover { background: #fff; }
 .grid.is-pip .tile.is-pip-inset { z-index: 3; width: 21%; height: auto; align-self: end; justify-self: end; margin: 0 14px 14px 0; border-radius: 10px; overflow: hidden; box-shadow: 0 12px 36px rgba(0, 0, 0, .6), 0 0 0 1px var(--border-strong); }
 .grid.is-pip .tile.is-pip-inset .tile-body { flex: none; aspect-ratio: 16 / 9; }
 /* With Twitch or YouTube as the big one, nothing may sit on top of it: the small one goes beside. */
