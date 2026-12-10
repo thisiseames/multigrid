@@ -1,5 +1,5 @@
 {
- "updated": 1796861965050,
+ "updated": 1796863531581,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -577,29 +577,6 @@
     {
      "id": "GWcJLlpBHO0",
      "title": "HIGHLIGHTS OF THE DERBY VICTORY! | Schalke 04 0-1 BVB",
-     "rank": 2
-    }
-   ]
-  },
-  "401909452": {
-   "league": "NBA",
-   "title": "Pistons 103–117 Celtics",
-   "start": 1796517000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "0oJF7C4bUPQ",
-     "title": "CELTICS at PISTONS | EMIRATES NBA CUP 🏆 | FULL GAME HIGHLIGHTS | December 5, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "SX6K9DxiW2M",
-     "title": "EXTENDED: CELTICS at PISTONS | EMIRATES NBA CUP 🏆 | FULL GAME HIGHLIGHTS | December 5, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "opIULGwodKw",
-     "title": "Celtics Beat the Pistons to Advance to the NBA Cup Semifinals 117 - 103 | Extended Highlights",
      "rank": 2
     }
    ]
@@ -1262,6 +1239,12 @@
  },
  "club": {
   "360": [
+   {
+    "id": "mP1N_DiCkII",
+    "title": "REAL MADRID JUST EXPOSED ARSENAL!",
+    "published": 1796863271000,
+    "source": "Lyes"
+   },
    {
     "id": "uCrCPiAGVBQ",
     "title": "Iraola Has Made Anfield a JOKE This Season",
