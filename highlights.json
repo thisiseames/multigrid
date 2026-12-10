@@ -1,5 +1,5 @@
 {
- "updated": 1796907305544,
+ "updated": 1796908873443,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -429,24 +429,6 @@
     {
      "id": "PldoJDlblSk",
      "title": "Sevilla FC - Málaga CF (6-1) LALIGA | Resumen",
-     "rank": 2.5
-    }
-   ]
-  },
-  "401882781": {
-   "league": "LaLiga",
-   "title": "Osasuna 2–0 Elche",
-   "start": 1796562000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "tcI4UI7dmR8",
-     "title": "CA OSASUNA 2 - 0 ELCHE CF | RESUMEN LALIGA EA SPORTS",
-     "rank": 3.5
-    },
-    {
-     "id": "02euUhWX3kI",
-     "title": "Osasuna 2-0 Elche | Resumen | Club Atlético Osasuna",
      "rank": 2.5
     }
    ]
