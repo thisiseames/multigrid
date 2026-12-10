@@ -1,5 +1,5 @@
 {
- "updated": 1796921410534,
+ "updated": 1796922965249,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -275,29 +275,6 @@
      "id": "wBZeRQZlGAQ",
      "title": "Highlights | Milan-Parma | Serie A Enilive 2026/27",
      "rank": 1.5
-    }
-   ]
-  },
-  "401875006": {
-   "league": "Serie A",
-   "title": "Juventus 4–0 Udinese",
-   "start": 1796576400000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "WZVTk7Jj3jU",
-     "title": "WOLTEMADE, ALAJBEGOVIC & BOGA ON FIRE! 🔥 | Juventus 4-0 Udinese | Highlights Serie A",
-     "rank": 2.5
-    },
-    {
-     "id": "UYe8IRcwibk",
-     "title": "Juventus 4-0 Udinese | EXTENDED HIGHLIGHTS | Serie A",
-     "rank": 2.5
-    },
-    {
-     "id": "XgdOmlozSgQ",
-     "title": "Juventus 4-0 Udinese | Highlights | Serie A 2026/27",
-     "rank": 2
     }
    ]
   },
@@ -1067,6 +1044,12 @@
  },
  "club": {
   "360": [
+   {
+    "id": "Wofe5_8tVL0",
+    "title": "The Truth About Man Utd’s Survival: Can Pochettino Save The Season?",
+    "published": 1796922017000,
+    "source": "Stretford Paddock"
+   },
    {
     "id": "1nW1VkZpLTc",
     "title": "I Hate Pochettino",
