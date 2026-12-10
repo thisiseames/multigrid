@@ -1,5 +1,5 @@
 {
- "updated": 1796918274616,
+ "updated": 1796919854107,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -330,13 +330,6 @@
      "rank": 2
     }
    ]
-  },
-  "401876380": {
-   "league": "Ligue 1",
-   "title": "Rennes 4–3 Brest",
-   "start": 1796573700000,
-   "sources": "feeds",
-   "videos": []
   },
   "401876383": {
    "league": "Ligue 1",
@@ -1417,18 +1410,6 @@
     "title": "We Need To Talk About Martin Odegaard...",
     "published": 1796583939000,
     "source": "Culture Cams"
-   },
-   {
-    "id": "DhKJcx0IQbs",
-    "title": "ERIC CANTONA: Playing For Sir Alex Ferguson, His Retirement & Changing English Football...",
-    "published": 1796572833000,
-    "source": "Stretford Paddock"
-   },
-   {
-    "id": "KqYO2CSKOBI",
-    "title": "Santos NEEDS To Start! Injury Crisis for Leipzig! 5 Things We Learned... Man United 3-1 Coventry",
-    "published": 1796572823000,
-    "source": "Stephen Howson"
    }
   ]
  }
