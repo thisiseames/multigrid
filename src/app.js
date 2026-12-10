@@ -7824,6 +7824,8 @@ var goalZoneReturn = null;
 var goalZoneSeen = new Set();
 var goalZoneQueue = [];
 var goalZoneShowing = null;
+var goalZonePrompt = null;
+var goalZonePromptTimer = null;
 var goalZonePrimed = false;
 var goalZonePinned = false;
 
@@ -7853,8 +7855,23 @@ function closeGoalZoneOverlay() {
   document.querySelectorAll('.goal-zone-player').forEach((layer) => layer.remove());
 }
 
+function closeGoalPrompt() {
+  clearTimeout(goalZonePromptTimer);
+  goalZonePromptTimer = null;
+  goalZonePrompt?.layer?.remove();
+  goalZonePrompt = null;
+}
+
+function refreshGoalPrompt() {
+  if (!goalZonePrompt) return;
+  const view = grid.viewFor(goalZonePrompt.tileId);
+  if (!view) return;
+  if (!view.root.contains(goalZonePrompt.layer)) view.root.append(goalZonePrompt.layer);
+}
+
 /** A slim line on the small box itself; the normal PiP strip is hidden. */
 function refreshGoalZoneTile() {
+  refreshGoalPrompt();
   if (!goalZoneShowing) return;
   const view = grid.viewFor(goalZoneShowing.tileId);
   if (!view || !goalZoneShowing.layer) return;
@@ -7868,6 +7885,29 @@ function refreshGoalZoneTile() {
   tag.classList.toggle('is-pinned', goalZonePinned);
   tag.textContent = goalZonePinned ? `PINNED · ${line}` : line;
   tag.title = `${goalDetail(goalZoneShowing.goal)} — click to ${goalZonePinned ? 'release' : 'keep'}`;
+}
+
+/** PPV/Daddy/Matchora players need the click that manual Add stream gives them. */
+function showGoalPrompt(goal, source) {
+  const inset = goalZoneInset();
+  if (!inset) {
+    toast(goalDetail(goal));
+    setTimeout(showNextGoal, 300);
+    return;
+  }
+  closeGoalPrompt();
+  const view = grid.viewFor(inset.id);
+  if (!view) return;
+  const line = goalLine(goal);
+  const layer = el('div', { class: 'goal-zone-prompt', title: `${goalDetail(goal)} — click Watch` },
+    el('span', { class: 'goal-zone-prompt-text', textContent: line }),
+    el('button', {
+      type: 'button', class: 'goal-zone-watch', textContent: 'Watch',
+      on: { click(event) { event.stopPropagation(); const watch = goalZonePrompt; closeGoalPrompt(); if (watch) chooseGoalSources(watch.goal); } },
+    }));
+  view.root.append(layer);
+  goalZonePrompt = { goal, source, layer, tileId: inset.id };
+  goalZonePromptTimer = setTimeout(() => { closeGoalPrompt(); showNextGoal(); }, 20000);
 }
 
 function keepGoalZone() {
@@ -7890,40 +7930,87 @@ function restoreGoalZone() {
   setTimeout(showNextGoal, 300);
 }
 
-async function goalZoneSource(goal) {
+async function goalZoneSources(goal) {
   const data = await loadGameData().catch(() => null);
   const game = data?.games?.find((item) => sameGame(item, goal.game)) || null;
-  if (!game) return null;
+  if (!game) return { game: null, sources: [] };
   const resolved = resolveGameSources(game, { favorites: listFavorites(), catalog: data.catalog, zlive: data.zlive });
-  const sources = [...resolved.channels.flatMap((channel) => channel.sources), ...resolved.providers]
-    .filter((source) => source && typeof source.input === 'string' && source.input);
-  return sources.length ? { source: sources[0], game } : null;
+  const daddy = [];
+  const providers = [];
+  for (const source of resolved.providers ?? []) {
+    if (source?.kind === 'daddy') {
+      for (const channel of source.event?.channels ?? []) {
+        if (channel?.url) daddy.push({ ...source, input: channel.url, name: channel.name });
+      }
+    } else if (source?.input) providers.push(source);
+  }
+  const direct = (resolved.channels ?? []).flatMap((channel) => channel.sources).filter((source) => source?.input);
+  const seen = new Set();
+  const sources = [...providers, ...daddy, ...direct].filter((source) => {
+    const key = sourceIdentity(source);
+    if (!key || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  }).slice(0, 10);
+  return { game, sources };
 }
 
-async function showNextGoal() {
-  if (!goalZoneOn() || goalZoneShowing || !goalZoneQueue.length) return;
-  const goal = goalZoneQueue.shift();
+/** Provider iframes need the click that manual Add stream gives them. */
+function goalSourceNeedsClick(source) {
+  if (!source) return true;
+  if (source.kind === 'ppv' || source.kind === 'daddy' || source.kind === 'matchora') return true;
+  return parseSource(source.input).kind === 'iframe';
+}
+
+async function chooseGoalSources(goal) {
+  const found = await goalZoneSources(goal);
+  if (!goalZoneOn()) return;
+  if (!found.sources.length) {
+    toast(goalDetail(goal));
+    setTimeout(showNextGoal, 300);
+    return;
+  }
+  if (found.sources.length === 1) {
+    openGoalOverlay(goal, found.sources[0]);
+    return;
+  }
+  const box = el('dialog', { class: 'dialog dl-links', aria: { label: `Sources for ${goal.game.home.name} v ${goal.game.away.name}` } });
+  const label = (source) => source.kind === 'ppv' ? 'PPV.st' : source.kind === 'daddy' ? 'Daddy Live' : source.kind === 'matchora' ? 'Matchora' : source.label || 'Source';
+  const detail = (source) => {
+    const name = source.kind === 'daddy'
+      ? [source.event?.name || goal.game.home.name, source.name].filter(Boolean).join(' · ')
+      : source.name || source.label || '';
+    return [name, source.category, source.region, source.quality].filter(Boolean).join(' · ');
+  };
+  const rows = found.sources.map((source) => el('button', {
+    type: 'button', class: 'dl-link',
+    on: { click() { box.close(); openGoalOverlay(goal, source); } },
+  }, el('b', { textContent: label(source) }), el('small', { textContent: detail(source) })));
+  box.append(
+    el('div', { class: 'ch-head' },
+      el('h2', { textContent: 'Choose a source' }),
+      iconButton('close', 'Close', () => box.close())),
+    el('p', { class: 'dl-event', textContent: goalLine(goal, { full: true }) }),
+    el('div', { class: 'dl-link-list' }, ...rows),
+    el('p', { class: 'ch-note', textContent: 'Choose the feed you normally use. It opens over the small screen.' }));
+  box.addEventListener('close', () => { box.remove(); setTimeout(showNextGoal, 300); }, { once: true });
+  document.body.append(box);
+  openDialog(box);
+  box.tabIndex = -1;
+  box.focus({ preventScroll: true });
+}
+
+function openGoalOverlay(goal, source) {
+  if (!goalZoneOn() || goalZoneShowing) return;
+  closeGoalPrompt();
+  const parsed = parseSource(source?.input);
+  if (!parsed.ok) {
+    toast(goalDetail(goal));
+    setTimeout(showNextGoal, 300);
+    return;
+  }
   const inset = goalZoneInset();
   if (!inset) {
-    toast(goalDetail(goal));
-    setTimeout(showNextGoal, 300);
-    return;
-  }
-  if (goalZoneVisible(goal)) {
-    toast(goalDetail(goal));
-    setTimeout(showNextGoal, 300);
-    return;
-  }
-  const found = await goalZoneSource(goal);
-  if (!found?.source || !goalZoneOn() || goalZoneShowing) {
-    if (!found?.source) {
-      toast(goalDetail(goal));
-      setTimeout(showNextGoal, 300);
-    }
-    return;
-  }
-  const parsed = parseSource(found.source.input);
-  if (!parsed.ok) {
     toast(goalDetail(goal));
     setTimeout(showNextGoal, 300);
     return;
@@ -7975,8 +8062,38 @@ async function showNextGoal() {
   player.start();
 }
 
+async function showNextGoal() {
+  if (!goalZoneOn() || goalZoneShowing || goalZonePrompt || !goalZoneQueue.length) return;
+  const goal = goalZoneQueue.shift();
+  const inset = goalZoneInset();
+  if (!inset) {
+    toast(goalDetail(goal));
+    setTimeout(showNextGoal, 300);
+    return;
+  }
+  if (goalZoneVisible(goal)) {
+    toast(goalDetail(goal));
+    setTimeout(showNextGoal, 300);
+    return;
+  }
+  const found = await goalZoneSources(goal);
+  if (!found.sources.length || !goalZoneOn() || goalZoneShowing || goalZonePrompt) {
+    if (!found.sources.length) {
+      toast(goalDetail(goal));
+      setTimeout(showNextGoal, 300);
+    }
+    return;
+  }
+  const best = found.sources[0];
+  if (goalSourceNeedsClick(best)) {
+    showGoalPrompt(goal, best);
+    return;
+  }
+  openGoalOverlay(goal, best);
+}
+
 function enqueueGoal(goal) {
-  if (goalZoneQueue.some((item) => item.key === goal.key) || goalZoneShowing?.goal?.key === goal.key) return;
+  if (goalZoneQueue.some((item) => item.key === goal.key) || goalZoneShowing?.goal?.key === goal.key || goalZonePrompt?.goal?.key === goal.key) return;
   goalZoneQueue.push(goal);
   if (goalZoneQueue.length > 6) goalZoneQueue.shift();
   showNextGoal();
@@ -8022,6 +8139,7 @@ function stopGoalZone() {
   goalZoneQueue = [];
   goalZoneSeen = new Set();
   goalZonePrimed = false;
+  closeGoalPrompt();
   if (goalZoneShowing) restoreGoalZone();
 }
 

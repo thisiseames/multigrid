@@ -24,13 +24,16 @@ is confirmed in a game with a playable feed, switches the **small PiP screen** t
   only later goals alert.
 - Poll about every 20 seconds while Goal Zone is on.
 - A goal is deduped by game, side, minute, scorer, note and order.
-- Feed matching uses the existing `resolveGameSources` game graph: favorites first, then
-  providers. Only sources with a direct input are overlaid; provider-only games fall back to the
-  compact toast.
+- Feed matching uses the existing `resolveGameSources` game graph. PPV/Daddy/Matchora and other
+  iframe players open on their own play screen, so they are never auto-loaded. A goal on one of
+  those shows a slim **GOAL · … [Watch]** pill.
+- **Watch** opens the normal source list for that game: PPV.st, Daddy Live links, Matchora,
+  favorites, then channels. Choosing one creates the overlay from that click. If only one source
+  exists, Watch opens it directly.
 - The goal is a temporary player **over** the small tile. The previous small stream never
   stops or reloads underneath and is revealed again when the overlay goes.
-- The overlay stays hidden until the goal feed answers (iframe load, or a video play event). If
-  it doesn't start within 8 seconds, it is removed and the goal falls back to the toast.
+- The overlay stays hidden until the chosen feed answers (iframe load, or a video play event).
+  If it doesn't start within 8 seconds, it is removed and the goal falls back to the toast.
 
 ## Cost
 
