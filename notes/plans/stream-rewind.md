@@ -1,17 +1,17 @@
 # Stream Rewind — plan (waiting for go)
 
-Each Twitch streamer you follow: their last full broadcast, laid out as its most-clipped moments, playable from any second, with your place saved. Owner picked it Dec 10 ("Finally some good ideas. Plan for both"); planned together with The Rundown (notes/plans/rundown.md).
+Hasan's (twitch.tv/hasanabi) last full broadcast, laid out as its most-clipped moments, playable from any second, with your place saved. Owner picked it Dec 10 ("Finally some good ideas. Plan for both"); planned together with The Rundown (notes/plans/rundown.md).
 
 ## Cost and defaults
 - **Running cost: $0 a month.** It uses Twitch's public web data (gql.twitch.tv, the same one the channel card's clips already use, no login) and Twitch's normal player. No key, no account.
 - I decided these defaults (change any):
-  1. **Which streamers: every Twitch favourite** (the Twitch and Live folders and any Twitch channel card). Hasan first.
+  1. **Only Hasan** (owner, Dec 10: "For Twitch, only Hasan"). Other Twitch channels get nothing new: no Last stream, no Rewind button, no Continue watching for their broadcasts.
   2. **Which broadcast: the most recent past broadcast** from the last 3 days. Older ones are reachable with ‹ Previous stream.
   3. **Moments: the 12 most-viewed clips from that broadcast**, placed at their minute in the broadcast and shown in broadcast order. A clip only counts if Twitch says which broadcast and second it came from.
   4. **Where it lives:**
-     - **Last stream** in a Twitch channel's X-Ray (laptop column, phone sheet). The column sits beside the player, never over it.
-     - A **Rewind** button on each offline row in the Live menu's Twitch tab.
-     - Part-watched broadcasts in **Continue watching** (Home and favourites).
+     - **Last stream** in the X-Ray of a Hasan tile (laptop column, phone sheet). The column sits beside the player, never over it.
+     - A **Rewind** button on Hasan's row in the Live menu's Twitch tab, when he's offline.
+     - His part-watched broadcasts in **Continue watching** (Home and favourites).
   5. **Playing starts at the moment's second** in a normal Twitch tile, muted until you click, like every tile.
 
 ## Researched (Dec 10)
@@ -28,7 +28,7 @@ Each Twitch streamer you follow: their last full broadcast, laid out as its most
 - **Step 1 of the build is that check.** Allowing those hosts for this cloud environment needs your approval at a prompt. If you say no, I'll do the check in the page through r.jina.ai instead. **If Hasan's broadcasts are subscriber-only, I stop and tell you before building anything.**
 
 ## The experience
-**First frame (X-Ray on a Twitch tile).** Under the channel card, a **Last stream** section shows:
+**First frame (X-Ray on a Hasan tile).** Under the channel card, a **Last stream** section shows:
 - The broadcast's title and date ("Tue, Dec 9 · 8 h 12 min").
 - A timeline bar with a white mark at each moment.
 - The moments as rows: the minute ("2:14:05"), the clip's title ("AOC isn't running for president"), its views ("48K") and a small thumbnail.
@@ -59,7 +59,7 @@ Each Twitch streamer you follow: their last full broadcast, laid out as its most
 
 ## Build
 - `src/twitch.js`:
-  - `lastBroadcasts(login)`: past broadcasts plus the clips for each, in one GraphQL request.
+  - `REWIND_CHANNEL = 'hasanabi'`. `lastBroadcasts(login)` (called only for that login): past broadcasts plus the clips for each, in one GraphQL request.
   - `readMoments(answer)`: pure and tested. Keeps clips whose `video.id` matches, sorts by views, takes the top 12, then orders them by second.
   - `vodInput(id, seconds)` builds `https://www.twitch.tv/videos/<id>?t=2h14m5s`.
 - `players.js`: a Twitch broadcast input starts at `t`, and its place is saved under `twitchvod:<id>` (the same `notePlace` as YouTube), so Continue watching and resume work.
@@ -73,7 +73,7 @@ Each Twitch streamer you follow: their last full broadcast, laid out as its most
 ## Verification
 - Step 1 (public broadcasts and offsets) first.
 - Then unit tests, local and live at 1280 and 390:
-  - Hasan's last broadcast shows its moments.
+  - Hasan's last broadcast shows its moments, and another Twitch channel's X-Ray and Live row are unchanged.
   - A tap starts the player at that second (checked against the player's own time).
   - Continue watching appears and resumes.
   - The live tile is untouched, and nothing overlaps a Twitch player.
