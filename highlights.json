@@ -1,5 +1,5 @@
 {
- "updated": 1796922965249,
+ "updated": 1796924540879,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -336,24 +336,6 @@
      "id": "PldoJDlblSk",
      "title": "Sevilla FC - Málaga CF (6-1) LALIGA | Resumen",
      "rank": 2.5
-    }
-   ]
-  },
-  "401882782": {
-   "league": "LaLiga",
-   "title": "Getafe 0–3 Valencia",
-   "start": 1796578200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "46oGugXahrY",
-     "title": "GETAFE CF 0 - 3 VALENCIA CF | RESUMEN LALIGA EA SPORTS",
-     "rank": 3.5
-    },
-    {
-     "id": "vH4nxpIg49Y",
-     "title": "RESUMEN| GETAFE CF - VALENCIA CF (0-3)",
-     "rank": 2
     }
    ]
   },
