@@ -1,5 +1,5 @@
 {
- "updated": 1796879212371,
+ "updated": 1796916704649,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -308,26 +308,6 @@
    "sources": "feeds",
    "videos": []
   },
-  "401875017": {
-   "league": "Serie A",
-   "title": "Genoa 2–2 Torino",
-   "start": 1796556600000,
-   "sources": "feeds",
-   "videos": []
-  },
-  "401875029": {
-   "league": "Serie A",
-   "title": "Lazio 2–2 Atalanta",
-   "start": 1796565600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "Mjlxp9w1Zkc",
-     "title": "Pareggio all'Olimpico | Lazio-Atalanta 2-2 | Highlights 14ª Serie A 2026/27",
-     "rank": 2
-    }
-   ]
-  },
   "401875107": {
    "league": "Serie A",
    "title": "Fiorentina 3–1 Cagliari",
@@ -351,13 +331,6 @@
     }
    ]
   },
-  "401876377": {
-   "league": "Ligue 1",
-   "title": "Troyes 1–2 Lyon",
-   "start": 1796565600000,
-   "sources": "feeds",
-   "videos": []
-  },
   "401876380": {
    "league": "Ligue 1",
    "title": "Rennes 4–3 Brest",
@@ -378,24 +351,6 @@
     }
    ]
   },
-  "401878748": {
-   "league": "Premier League",
-   "title": "Newcastle 0–1 Sunderland",
-   "start": 1796565600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "Pru9xJlAAmA",
-     "title": "Newcastle United vs. Sunderland AFC | PREMIER LEAGUE HIGHLIGHTS | Week 14 | Fubo Canada",
-     "rank": 3.5
-    },
-    {
-     "id": "2GB_zbDeDew",
-     "title": "DERBY DAY DELIGHT! 🔥 | Newcastle United 0-1 Sunderland AFC | Premier League Highlights",
-     "rank": 2
-    }
-   ]
-  },
   "401879209": {
    "league": "Premier League",
    "title": "Spurs 1–1 Arsenal",
@@ -405,19 +360,6 @@
     {
      "id": "eUbbKeUxIBI",
      "title": "Tottenham Hotspur vs. Arsenal FC | PREMIER LEAGUE HIGHLIGHTS | Week 14 | Fubo Canada",
-     "rank": 3.5
-    }
-   ]
-  },
-  "401879212": {
-   "league": "Premier League",
-   "title": "Everton 2–2 Fulham",
-   "start": 1796565600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "mjk0wkjg6hc",
-     "title": "Everton FC vs. Fulham FC | PREMIER LEAGUE HIGHLIGHTS | Week 14 | Fubo Canada",
      "rank": 3.5
     }
    ]
@@ -436,24 +378,6 @@
     {
      "id": "PldoJDlblSk",
      "title": "Sevilla FC - Málaga CF (6-1) LALIGA | Resumen",
-     "rank": 2.5
-    }
-   ]
-  },
-  "401882781": {
-   "league": "LaLiga",
-   "title": "Osasuna 2–0 Elche",
-   "start": 1796562000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "tcI4UI7dmR8",
-     "title": "CA OSASUNA 2 - 0 ELCHE CF | RESUMEN LALIGA EA SPORTS",
-     "rank": 3.5
-    },
-    {
-     "id": "02euUhWX3kI",
-     "title": "Osasuna 2-0 Elche | Resumen | Club Atlético Osasuna",
      "rank": 2.5
     }
    ]
@@ -499,29 +423,6 @@
     }
    ]
   },
-  "401882785": {
-   "league": "LaLiga",
-   "title": "Athletic 1–1 Real Madrid",
-   "start": 1796570100000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "4g9wAIiR9yk",
-     "title": "ATHLETIC CLUB 1 - 1 REAL MADRID | RESUMEN LALIGA EA SPORTS",
-     "rank": 3.5
-    },
-    {
-     "id": "myrOPKgmtU4",
-     "title": "Highlights | Athletic Club 1-1 Real Madrid | LaLiga 2026/27 J15",
-     "rank": 2.5
-    },
-    {
-     "id": "rqLj1KiuwM8",
-     "title": "HIGHLIGHTS | Athletic Club 1-1 Real Madrid | LaLiga",
-     "rank": 2
-    }
-   ]
-  },
   "401882849": {
    "league": "LaLiga",
    "title": "Rayo 0–5 Athletic",
@@ -558,29 +459,6 @@
     }
    ]
   },
-  "401884711": {
-   "league": "Bundesliga",
-   "title": "Schalke 0–1 Dortmund",
-   "start": 1796567400000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "_jrb7N98y_M",
-     "title": "Guirassy Goal Wins The REVIERDERBY! | SCHALKE 04 - BORUSSIA DORTMUND | Highlights | Bundesliga",
-     "rank": 3
-    },
-    {
-     "id": "QGu3rjVsVjM",
-     "title": "THE REVIERDERBY IS BACK! | SCHALKE 04 - BORUSSIA DORTMUND | Highlights | Bundesliga",
-     "rank": 3
-    },
-    {
-     "id": "GWcJLlpBHO0",
-     "title": "HIGHLIGHTS OF THE DERBY VICTORY! | Schalke 04 0-1 BVB",
-     "rank": 2
-    }
-   ]
-  },
   "401915281": {
    "league": "Champions League",
    "title": "LASK Linz 2–2 Fenerbahce",
@@ -600,7 +478,13 @@
    "title": "Betis 0–0 Como",
    "start": 1796838300000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "sJ41u383Ofs",
+     "title": "Resumen del partido Real Betis Juvenil DH - Como 1907 (4-1) | CANTERA",
+     "rank": 2.5
+    }
+   ]
   },
   "401915284": {
    "league": "Champions League",
@@ -1217,6 +1101,30 @@
  "club": {
   "360": [
    {
+    "id": "1nW1VkZpLTc",
+    "title": "I Hate Pochettino",
+    "published": 1796912292000,
+    "source": "Stephen Howson"
+   },
+   {
+    "id": "vGvIdtyYUtE",
+    "title": "Radamel Falcao: How Van Gaal “Killed” Me + Di Maria at Man United! | What I taught Mbappe",
+    "published": 1796904009000,
+    "source": "Rio Ferdinand Presents"
+   },
+   {
+    "id": "H5nD0zEoJ3k",
+    "title": "958 Pages About City's Cheating: Nobody Expected to Be Punished",
+    "published": 1796889628000,
+    "source": "No Question About That"
+   },
+   {
+    "id": "24FFYCOly7E",
+    "title": "Mateta. January. 👀",
+    "published": 1796886070000,
+    "source": "Stephen Howson"
+   },
+   {
     "id": "JU70gXK-aKI",
     "title": "Real Madrid Destroy Arsenal At The Emirates, That Was Scary!",
     "published": 1796863960000,
@@ -1263,12 +1171,6 @@
     "title": "Champions Leauge Point Gained, Same Defensive Problems | Manchester United 1-1 RB Leipzig",
     "published": 1796837870000,
     "source": "No Question About That"
-   },
-   {
-    "id": "vGvIdtyYUtE",
-    "title": "Radamel Falcao: How Van Gaal “Killed” Me + Di Maria at Man United! | What I taught Mbappe",
-    "published": 1796826757000,
-    "source": "Rio Ferdinand Presents"
    },
    {
     "id": "QcZ9ygk9EA8",
@@ -1527,36 +1429,6 @@
     "title": "Santos NEEDS To Start! Injury Crisis for Leipzig! 5 Things We Learned... Man United 3-1 Coventry",
     "published": 1796572823000,
     "source": "Stephen Howson"
-   },
-   {
-    "id": "R_UkbRXGvfo",
-    "title": "They LIED! For NINE Years... City Report Published In Full",
-    "published": 1796567793000,
-    "source": "Stephen Howson"
-   },
-   {
-    "id": "kSIQ2sT-8Cs",
-    "title": "First PL Win Since August | Manchester United 3-1 Coventry",
-    "published": 1796554830000,
-    "source": "No Question About That"
-   },
-   {
-    "id": "aPA2o03rHgk",
-    "title": "The BIGGEST Change Mauricio Pochettino Has Brought To Manchester United!",
-    "published": 1796547619000,
-    "source": "Stretford Paddock"
-   },
-   {
-    "id": "nuzxAYC8kiU",
-    "title": "He NEEDS To Shut Up! 🤬",
-    "published": 1796547324000,
-    "source": "Stephen Howson"
-   },
-   {
-    "id": "aEYQYn0x0So",
-    "title": "Fans Try to Get Another Manchester United Game Called Off",
-    "published": 1796544007000,
-    "source": "No Question About That"
    }
   ]
  }
