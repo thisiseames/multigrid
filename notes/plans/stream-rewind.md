@@ -1,4 +1,4 @@
-# Stream Rewind — plan (waiting for go)
+# Stream Rewind — plan (DONE, shipped Dec 10)
 
 Hasan's (twitch.tv/hasanabi) last full broadcast, laid out as its most-clipped moments, playable from any second, with your place saved. Owner picked it Dec 10 ("Finally some good ideas. Plan for both"); planned together with The Rundown (notes/plans/rundown.md).
 

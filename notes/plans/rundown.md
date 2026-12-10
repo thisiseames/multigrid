@@ -1,4 +1,4 @@
-# The Rundown — plan (waiting for go)
+# The Rundown — plan (DONE, shipped Dec 10)
 
 Today's biggest news stories, each with every take your own shows posted on it. Owner picked it Dec 10 ("Finally some good ideas. Plan for both"); planned together with Stream Rewind (notes/plans/stream-rewind.md).
 
