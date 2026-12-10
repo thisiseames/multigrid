@@ -1,5 +1,5 @@
 {
- "updated": 1796932340229,
+ "updated": 1796933901525,
  "games": {
   "401873103": {
    "league": "NFL",
@@ -154,29 +154,6 @@
      "id": "PldoJDlblSk",
      "title": "Sevilla FC - Málaga CF (6-1) LALIGA | Resumen",
      "rank": 2.5
-    }
-   ]
-  },
-  "401882784": {
-   "league": "LaLiga",
-   "title": "Atlético 5–6 Betis",
-   "start": 1796587200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "z1Uoo9P8qxE",
-     "title": "ATLÉTICO DE MADRID 5 - 6 REAL BETIS | RESUMEN LALIGA EA SPORTS",
-     "rank": 3.5
-    },
-    {
-     "id": "ytgVIVLoN9c",
-     "title": "Atlético de Madrid 5-6 Betis | ⚽ Pubill, Giuliano, Baena, J. David & Grimaldo | HIGHLIGHTS",
-     "rank": 2.5
-    },
-    {
-     "id": "m424g-sw7aE",
-     "title": "Resumen del partido Atlético de Madrid - Real Betis | HIGHLIGHTS | Real BETIS Balompié",
-     "rank": 2
     }
    ]
   },
