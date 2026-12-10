@@ -98,6 +98,7 @@ import { episodesFromSummaries, episodesFromWiki, findResults, wikiSearchReaderU
 import { airText, episodeLink, episodesUrl, imdbByTmdbTvQuery, lookupImdbUrl, markOf, parseEpisodes, parseImdb, showByIdUrl } from './episode-list.js';
 import { episodeOnly, episodeUrl as tunefindEpisodeUrl, filmSlugs, filmUrl as tunefindFilmUrl, isMissing as tunefindMissing, parseEpisodeSongs, parseSeason as parseTunefindSeason, pickSearchVideo, seasonUrl as tunefindSeasonUrl, showSlug, youtubeSearchUrl } from './episode-music.js';
 import { extrasSearchUrl, pickFilmExtras } from './film-extras.js';
+import { endingQuery, filmPodcastQuery, filmWatchState, isMarkedWatched, markWatched, nextFilm, partwayText, pickEndings, pickFilmPodcasts, pickRecap, previousFilm, recapQuery, setupText } from './film-hub.js';
 import { MB_GAP, albumYear, creditsOf, enwikiOf, enwikiUrl, isAlbumSummary, isSongSummary, linksUrl, mbPage, playableOf, rankRecordings, recordingUrl, sampledByOf, samplesOf, searchUrl as mbSearchUrl, wikidataIdOf, workIdOf, workUrl } from './song-xray.js';
 import {
   channelFamily, channelKey, channelName, channelFromInput, gameForName, gameForTile, gameLink,
@@ -4655,6 +4656,7 @@ async function hubSeries(input, page = '') {
 }
 
 async function openShowHub(input, page = '') {
+  closeFilmHub();
   const box = hubElement();
   hub.open = true;
   hub.everything = false;
@@ -4675,6 +4677,7 @@ async function openShowHub(input, page = '') {
 }
 
 function closeShowHub() {
+  closeFilmHub();
   document.querySelector('#show-hub .hub-bio')?.remove();
   hub.open = false;
   hub.token += 1;
@@ -4700,7 +4703,7 @@ function hubElement() {
     if (event.target.closest('.hub-ep-more, .hub-ep-menu')) return;
     for (const menu of box.querySelectorAll('.hub-ep-menu')) menu.hidden = true;
   });
-  document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && hub.open && !document.querySelector('dialog[open]')) closeShowHub(); });
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && (hub.open || filmHub.open) && !document.querySelector('dialog[open]')) closeShowHub(); });
   return box;
 }
 
@@ -6573,7 +6576,12 @@ function filmsCached(key, make) {
     return value ?? null;
   }).catch(() => null);
 }
-const askWikidata = (query) => fetch(sparqlUrl(query)).then((answer) => (answer.ok ? answer.json() : null));
+/** Wikidata's query service answers "too many requests" when busy: one retry after the pause it asks for (up to 12 s). */
+const askWikidata = (query) => fetch(sparqlUrl(query))
+  .then((answer) => (answer.status === 429
+    ? new Promise((done) => setTimeout(done, Math.min(12, Number(answer.headers.get('retry-after')) || 3) * 1000)).then(() => fetch(sparqlUrl(query)))
+    : answer))
+  .then((answer) => (answer.ok ? answer.json() : null));
 /** Wikipedia's API answers "too many requests" now and then: one retry after a pause. */
 const wikiJson = (url) => fetch(url).then((answer) => (answer.status === 429 ? new Promise((done) => setTimeout(done, 1500)).then(() => fetch(url)) : answer)).then((answer) => (answer.ok ? answer.json() : null)).catch(() => null);
 const filmSummary = (page) => (page ? filmsCached(`wiki:${page}`, () => fetch(wikiSummaryUrl(page)).then((answer) => (answer.ok ? answer.json() : null)).then((answer) => (answer ? parseWikiSummary(answer) : null))) : Promise.resolve(null));
@@ -6710,6 +6718,245 @@ function filmMoreSection(tile, film, lead) {
     reveal(...shelves);
   })().catch(() => {});
   return section;
+}
+
+/* ---------- Film hub (notes/plans/film-hub.md) ----------
+   The Show hub for a film: before you press play (no spoilers), after you watch (ending explained, behind the
+   scenes, podcasts, music), cast and its universe. Uses the Show hub's page (#show-hub) and look. */
+const filmHub = { open: false, token: 0, tab: 'Overview', reveal: false, data: null };
+
+const filmHubWatch = (data) => filmWatchState({
+  place: savedPlace(`embed:${data.input}`),
+  played: isPlayed(`embed:${data.input}`) || watchedTitles().some((title) => normTitle(title) === normTitle(data.film.name)),
+  marked: isMarkedWatched(data.key),
+});
+
+async function openFilmHub(input, ref = null) {
+  const info = ref || filmForInput(input);
+  if (!info?.tmdb && !info?.imdb) return;
+  // The Show hub and the Film hub share one page.
+  closeShowHub();
+  // Opened from another film's card: play the one this hub is about, by its Atlantic page.
+  if (!input) input = atlanticLink({ kind: 'film', tmdb: String(info.tmdb || '') }) || '';
+  const box = hubElement();
+  filmHub.open = true;
+  filmHub.reveal = false;
+  filmHub.tab = 'Overview';
+  const token = ++filmHub.token;
+  box.hidden = false;
+  box.classList.add('is-film');
+  document.body.classList.add('has-show-hub');
+  box.querySelector('.hub-kicker').textContent = 'Film hub';
+  box.querySelector('.hub-body').replaceChildren(el('div', { class: 'matches-loading' }, ...Array.from({ length: 4 }, () => el('span', { class: 'skeleton' }))));
+  const ask = info.tmdb ? { tmdb: info.tmdb } : { imdb: info.imdb };
+  const film = await filmsCached(`film:${ask.tmdb || ask.imdb}`, () => askWikidata(filmQuery(ask)).then(parseFilm)).catch(() => null);
+  if (token !== filmHub.token || !filmHub.open) return;
+  if (!film?.id || !film.name) {
+    box.querySelector('.hub-body').replaceChildren(el('p', { class: 'match-quiet is-empty', textContent: "Couldn't find this film. Try again in a minute." }));
+    return;
+  }
+  const [summary, cast, imdb] = await Promise.all([
+    filmSummary(film.wiki).catch(() => null),
+    filmsCached(`cast:${film.id}`, () => askWikidata(castQuery(film.id)).then((answer) => (answer ? parseCast(answer) : null))),
+    imdbScore(film.name, { year: film.year, kind: 'film' }).catch(() => null),
+  ]);
+  if (token !== filmHub.token || !filmHub.open) return;
+  // Billing order: people named in the film's summary first (its lead), then the rest by fame.
+  const story = summary?.text || '';
+  const billed = (cast || []).map((person, index) => ({ person, at: story.indexOf(person.name), index }))
+    .sort((a, b) => ((a.at < 0) - (b.at < 0)) || (a.at >= 0 && b.at >= 0 ? a.at - b.at : a.index - b.index)).map((entry) => entry.person);
+  filmHub.data = {
+    input, film, summary, cast: billed, imdb,
+    key: franchiseKey('film', film.tmdb || info.tmdb || film.imdb),
+    franchise: film.tmdb ? franchiseForFilm(film).catch(() => null) : Promise.resolve(null),
+  };
+  drawFilmHub();
+}
+
+function closeFilmHub() {
+  if (!filmHub.open) return;
+  filmHub.open = false;
+  filmHub.token += 1;
+  const box = document.getElementById('show-hub');
+  if (box) { box.hidden = true; box.classList.remove('is-film'); box.querySelector('.hub-kicker').textContent = 'Show hub'; }
+  document.body.classList.remove('has-show-hub');
+}
+
+function filmHubPlay() {
+  const data = filmHub.data;
+  if (!data) return;
+  closeFilmHub();
+  const tile = ws.tiles.find((item) => item.input === data.input);
+  if (tile) return;
+  addStream(data.input, { mode: 'add' }, data.film.name);
+}
+function filmHubVideo(clip) {
+  closeFilmHub();
+  if (onPhoneScreen()) addStream(`https://www.youtube.com/watch?v=${clip.id}`, { mode: 'add' }, clip.title);
+  else playExtra(clip);
+}
+
+function drawFilmHub() {
+  const data = filmHub.data;
+  const box = hubElement();
+  if (!data || !filmHub.open) return;
+  const { film, summary } = data;
+  const watch = filmHubWatch(data);
+  const poster = summary?.image || '';
+  const tabs = ['Overview', 'Cast', ...(data.hasUniverse ? ['Universe'] : [])];
+  if (!tabs.includes(filmHub.tab)) filmHub.tab = 'Overview';
+  const where = watch.state === 'watched' ? 'Watched' : watch.state === 'partway' ? partwayText(watch.at, watch.length) : 'Not started';
+  const scores = topScoresFor(film.name);
+  const chip = (data.imdb || Number.isFinite(scores.rt)) ? scoreChip({ imdb: scores.imdb ?? data.imdb?.rating ?? null, rt: scores.rt ?? null, fresh: scores.fresh }) : null;
+  const hero = el('header', { class: 'hub-hero' },
+    poster ? el('img', { class: 'hub-hero-bg', src: poster, alt: '', referrerPolicy: 'no-referrer' }) : null,
+    el('div', { class: 'hub-hero-in' },
+      poster ? el('img', { class: 'hub-poster', src: poster, alt: '', referrerPolicy: 'no-referrer' }) : null,
+      el('div', { class: 'hub-hero-text' },
+        el('small', { class: 'hub-kicker', textContent: ['Film', film.year || '', runtimeText(film.minutes)].filter(Boolean).join(' · ') }),
+        el('h2', { class: 'hub-name', textContent: film.name }),
+        film.directors.length ? el('span', { class: 'hub-on', textContent: `Directed by ${film.directors.join(', ')}` }) : null,
+        el('span', { class: 'hub-progress-line' },
+          watch.state === 'partway' ? el('span', { class: 'hub-bar' }, el('span', { style: `width:${Math.max(1, Math.round((watch.at / watch.length) * 100))}%` })) : null,
+          el('small', { class: 'hub-progress', textContent: where }),
+          chip),
+        el('div', { class: 'hub-actions' },
+          el('button', { type: 'button', class: 'hub-continue', on: { click: filmHubPlay } }, icon('play', 16), el('span', { textContent: watch.state === 'partway' ? 'Continue' : watch.state === 'watched' ? 'Watch again' : 'Play' })),
+          isMarkedWatched(data.key) || watch.state !== 'watched'
+            ? el('button', { type: 'button', class: 'hub-quiet', on: { click() { markWatched(data.key, !isMarkedWatched(data.key)); drawFilmHub(); } } },
+              icon(isMarkedWatched(data.key) ? 'check' : 'plus', 15), el('span', { textContent: isMarkedWatched(data.key) ? 'Watched' : 'Mark as watched' }))
+            : null))));
+  const tabBar = el('nav', { class: 'hub-tabs', role: 'tablist' }, ...tabs.map((name) => el('button', {
+    type: 'button', role: 'tab', class: `hub-tab${name === filmHub.tab ? ' is-on' : ''}`, aria: { selected: String(name === filmHub.tab) }, textContent: name,
+    on: { click() { filmHub.tab = name; drawFilmHub(); } },
+  })));
+  let content;
+  if (filmHub.tab === 'Cast') content = filmHubCast(data);
+  else if (filmHub.tab === 'Universe') content = filmHubUniverse(data, poster);
+  else content = filmHubOverview(data, watch);
+  const body = box.querySelector('.hub-body');
+  body.replaceChildren(hero, el('div', { class: 'hub-wrap' }, tabBar, content));
+  // The Universe tab appears once the franchise answers (a standalone film has none).
+  if (data.hasUniverse === undefined) {
+    data.franchise.then((franchise) => {
+      data.hasUniverse = Boolean(franchise?.entries?.filter((entry) => entry.kind === 'film').length > 1);
+      if (data.hasUniverse && filmHub.open && filmHub.data === data) drawFilmHub();
+    });
+  }
+}
+
+const filmHubAsks = new Map();
+function filmHubSearch(query) {
+  if (!filmHubAsks.has(query)) {
+    filmHubAsks.set(query, fetch(`https://r.jina.ai/https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`, { headers: { 'X-Return-Format': 'html', Accept: 'text/html' } })
+      .then((answer) => (answer.ok ? answer.text() : '')).then((html) => readYouTubeSearch(html) || []).catch(() => []));
+  }
+  return filmHubAsks.get(query);
+}
+const ytCard = (video, kind) => hubMediaCard({
+  image: `https://i.ytimg.com/vi/${video.id}/mqdefault.jpg`, kind, title: video.title,
+  line: [video.channel, video.duration].filter(Boolean).join(' · '), onClick: () => filmHubVideo({ id: video.id, title: video.title }),
+});
+
+function filmHubOverview(data, watch) {
+  const { film, summary } = data;
+  const parts = [];
+  const after = watch.state === 'watched' || filmHub.reveal;
+  // Before you press play: the set-up (no plot), a recap of the film before it, the trailer.
+  if (watch.state !== 'watched') {
+    const before = hubRow('Before you press play');
+    const setup = setupText(summary?.text || '');
+    parts.push(setup ? el('section', { class: 'hub-section' }, el('h3', { class: 'hub-h', textContent: 'The set-up' }), el('p', { class: 'hub-setup', textContent: setup })) : null, before.section);
+    if (film.trailer) before.addAt(1, ytCard({ id: film.trailer, title: `${film.name}: official trailer`, channel: 'Trailer' }, 'Trailer'));
+    data.franchise.then(async (franchise) => {
+      const prev = franchise ? previousFilm(franchise.entries, franchise.currentKey) : null;
+      if (!prev) return;
+      const others = franchise.entries.map((entry) => entry.title);
+      const recap = pickRecap(await filmHubSearch(recapQuery(prev.title, prev.year)), prev, others);
+      const seen = watchedTitles().some((title) => normTitle(title) === normTitle(prev.title)) || isMarkedWatched(prev.key);
+      if (recap) before.addAt(0, hubMediaCard({ image: `https://i.ytimg.com/vi/${recap.id}/mqdefault.jpg`, kind: `Catch up on ${prev.title}`, title: recap.title, line: [recap.channel, recap.duration, seen ? 'You watched it' : ''].filter(Boolean).join(' · '), onClick: () => filmHubVideo({ id: recap.id, title: recap.title }) }));
+    });
+  }
+  if (!after) {
+    parts.push(el('section', { class: 'hub-section hub-locked' },
+      el('h3', { class: 'hub-h', textContent: 'After you watch' }),
+      el('p', { class: 'hub-note', textContent: 'Ending explained, podcasts, behind the scenes and the music unlock when you finish.' }),
+      el('button', { type: 'button', class: 'hub-quiet is-small', on: { click() { filmHub.reveal = true; drawFilmHub(); } } }, icon('eye', 13), el('span', { textContent: 'Show now (spoilers)' }))));
+    return el('div', { class: 'hub-tab-body' }, ...parts.filter(Boolean));
+  }
+  // After you watch: ending explained, behind the scenes, podcasts.
+  const afterRow = hubRow('After you watch');
+  parts.push(afterRow.section);
+  data.franchise.then(async (franchise) => {
+    const others = (franchise?.entries || []).map((entry) => entry.title);
+    pickEndings(await filmHubSearch(endingQuery(film.name, film.year)), film, others)
+      .forEach((video, index) => afterRow.addAt(index, ytCard(video, 'Ending explained')));
+    const release = franchise?.entries?.find((entry) => entry.key === franchise.currentKey)?.release || '';
+    const episodes = await searchEpisodes(filmPodcastQuery(film.name, film.year)).catch(() => []);
+    afterRow.addAt(20, ...pickFilmPodcasts(episodes, film, { release, others }).map((pod) => hubMediaCard({
+      image: pod.image, square: true, fallbackIcon: 'headphones', kind: `Podcast${pod.length ? ` · ${Math.round(pod.length / 60)} min` : ''}`, title: pod.title, line: pod.source,
+      onClick() { closeFilmHub(); openPodcast(audioInput(`${pod.source}: ${pod.title}`, pod.audio), { title: pod.title, image: pod.image, from: pod.source }); },
+    })));
+  });
+  Promise.all([extrasFor(film.name), filmExtras(film)]).then(([known, more]) => {
+    const seen = new Set();
+    const clips = [...(known || []), ...(more || [])].filter((clip) => clip?.id && clip.id !== film.trailer && !seen.has(clip.id) && seen.add(clip.id)).slice(0, 4);
+    afterRow.addAt(10, ...clips.map((clip) => ytCard({ id: clip.id, title: clip.title, channel: clip.note || '' }, 'Behind the scenes')));
+  });
+  // Music in this film.
+  const music = hubRow('Music in this film', { cls: 'is-music' });
+  parts.push(music.section);
+  songsForFilm(film.name, film.year).then((songs) => music.add(...(songs || []).map((song) => {
+    const note = el('small', { class: 'hub-card-line', textContent: song.artist });
+    const card = hubMediaCard({ square: true, fallbackIcon: 'music', kind: 'Song', title: song.title, line: song.artist, onClick: () => playEpisodeSong(song, card.querySelector('button'), note) });
+    card.querySelector('.hub-card-line')?.replaceWith(note);
+    return card;
+  })));
+  // Did you know?: the film's trivia as fact cards.
+  const facts = hubRow('Did you know?', { cls: 'is-facts' });
+  parts.push(facts.section);
+  if (film.wiki) {
+    filmsCached(`trivia:${film.wiki}`, () => wikiJson(wikiTextUrl(film.wiki)).then((answer) => (answer ? triviaFacts(extractOf(answer)) : null)))
+      .then((list) => facts.add(...(list || []).slice(0, 6).map((fact) => el('li', { class: 'hub-fact' }, el('p', { textContent: fact.text })))));
+  }
+  // What's next: the next film in the franchise, then More like this.
+  const next = hubRow("What's next");
+  parts.push(next.section);
+  data.franchise.then((franchise) => {
+    const coming = franchise ? nextFilm(franchise.entries, franchise.currentKey) : null;
+    if (!coming) return;
+    const future = isFuture(coming);
+    next.add(hubMediaCard({
+      image: coming.poster || '', fallbackIcon: 'film', kind: future ? `Coming ${shortDate(coming.release)}` : 'Next in the series', title: coming.title,
+      line: coming.year ? String(coming.year) : '', onClick: () => { if (!future && coming.tmdb) openFilmHub('', { tmdb: coming.tmdb }); },
+    }));
+  });
+  const lead = data.cast[0];
+  parts.push(filmMoreSection({ id: xr.id }, film, lead));
+  return el('div', { class: 'hub-tab-body' }, ...parts.filter(Boolean));
+}
+
+function filmHubCast(data) {
+  if (!data.cast.length) return el('div', { class: 'hub-tab-body' }, el('p', { class: 'hub-note', textContent: 'No cast is listed for this film.' }));
+  return el('div', { class: 'hub-tab-body' }, el('section', { class: 'hub-section' },
+    el('h3', { class: 'hub-h', textContent: 'Cast' }),
+    el('ul', { class: 'hub-people' }, ...data.cast.map((person) => {
+      const picture = el('span', { class: 'hub-face' }, icon('person', 30));
+      if (person.photo) picture.append(el('img', { src: person.photo, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.remove(); } } }));
+      return el('li', {}, el('button', { type: 'button', class: 'hub-person', on: { click: () => openPersonProfile({ name: person.name, photo: person.photo, department: 'Acting' }) } },
+        picture, el('b', { textContent: person.name }), person.character ? el('small', { textContent: person.character }) : null));
+    }))));
+}
+
+function filmHubUniverse(data, poster) {
+  const holder = el('section', { class: 'hub-section hub-universe' }, el('p', { class: 'hub-note', textContent: 'Finding the universe…' }));
+  data.franchise.then((franchise) => {
+    if (!holder.isConnected) return;
+    const built = franchise ? franchiseSection(franchise, poster) : null;
+    if (built) holder.replaceChildren(built);
+    else holder.querySelector('.hub-note').textContent = `${data.film.name} isn't part of a bigger series.`;
+  });
+  return el('div', { class: 'hub-tab-body' }, holder);
 }
 
 /* ---------- Franchises in X-Ray ---------- */
@@ -7056,7 +7303,9 @@ async function xrayFilm(tile, name, ref, listing) {
       el('b', { class: 'xr-name', textContent: film.name }),
       el('small', { textContent: [film.year || '', runtimeText(film.minutes), ...film.genres.slice(0, 2).map((genre) => genre.replace(/ film$/, '').replace(/^./, (letter) => letter.toUpperCase()))].filter(Boolean).join(' · ') }),
       film.directors.length ? el('small', { textContent: `Directed by ${film.directors.join(', ')}` }) : null,
-      listing?.current ? el('small', { textContent: `Until ${clock(listing.current.end)} · ${leftText((listing.current.end - Date.now()) / 1000)}` }) : null))];
+      listing?.current ? el('small', { textContent: `Until ${clock(listing.current.end)} · ${leftText((listing.current.end - Date.now()) / 1000)}` }) : null,
+      // The Film hub (notes/plans/film-hub.md), like Show hub for a series.
+      !listing && (film.tmdb || ref.tmdb) ? el('button', { type: 'button', class: 'xr-hub', on: { click: () => { if (onPhoneScreen()) closeXRay(); openFilmHub(filmForInput(tile.input) ? tile.input : '', { tmdb: film.tmdb || ref.tmdb }); } } }, icon('tiles', 14), el('span', { textContent: 'Film hub' })) : null))];
   const scores = xrayScores(film.name, imdb);
   if (scores) parts.push(scores);
   if (summary?.text) {
@@ -13100,7 +13349,7 @@ function showHero(item, { hold = false, refresh = false } = {}) {
     item.link ? el('button', { type: 'button', class: 'hero-more', on: { click: () => openLink(item.link.url) } }, icon('open', 16), el('span', { textContent: item.link.label })) : null,
     item.add ? el('button', { type: 'button', class: 'hero-more', on: { click: () => item.add.run() } }, icon(item.add.label.startsWith('Open') ? 'open' : 'plus', 16), el('span', { textContent: item.add.label })) : null,
     // A series in Continue watching opens its Show hub (notes/plans/show-hub.md).
-    item.hub ? el('button', { type: 'button', class: 'hero-more', on: { click: () => item.hub() } }, icon('tiles', 16), el('span', { textContent: 'Show hub' })) : null,
+    item.hub ? el('button', { type: 'button', class: 'hero-more', on: { click: () => item.hub() } }, icon('tiles', 16), el('span', { textContent: item.hubLabel || 'Show hub' })) : null,
   ].filter(Boolean);
   info.replaceChildren(...[
     edition,
@@ -13491,7 +13740,9 @@ async function drawHome() {
       playLabel: 'Resume',
       forget: () => forgetPlace(place.key),
       play: () => (source.kind === 'audio' ? openPodcast(place.input, { title: place.name, from: place.from }) : playFromHome(place.input, place.page)),
-      hub: episodeOf(episodePage(place.input, place.page) || '') && (favorite?.group || '').toLowerCase() === 'series' ? () => openShowHub(place.input, place.page) : null,
+      hub: filmForInput(place.input) ? () => openFilmHub(place.input)
+        : episodeOf(episodePage(place.input, place.page) || '') && (favorite?.group || '').toLowerCase() === 'series' ? () => openShowHub(place.input, place.page) : null,
+      hubLabel: filmForInput(place.input) ? 'Film hub' : 'Show hub',
     };
     if (source.kind === 'audio') {
       item.art = () => el('span', { class: 'title-card' }, el('span', { class: 'title-card-kind', textContent: place.from || 'Podcast' }), el('span', { class: 'title-card-name', textContent: name }));
@@ -14119,6 +14370,7 @@ function favoriteCard(item, holder, { plain = false } = {}) {
       el('span', { class: 'fcard-ask', textContent: item.name }),
       action('pencil', `Edit ${item.name}`, '', () => { closeMenu(); editFavorite(item.input, item.name, card); }),
       (item.group || '').toLowerCase() === 'series' ? action('tiles', `Show hub for ${item.name}`, '', () => { closeMenu(); if ($('source-dialog').open) $('source-dialog').close(); openShowHub(item.input); }) : null,
+      filmForInput(item.input) ? action('tiles', `Film hub for ${item.name}`, '', () => { closeMenu(); if ($('source-dialog').open) $('source-dialog').close(); openFilmHub(item.input); }) : null,
       onPhoneScreen() ? null : action('saved', pinned ? `Unpin ${item.name} from the Dock` : `Pin ${item.name} to the Dock`, pinned ? 'is-on' : '', () => { closeMenu(); setDockPin(item); }),
       action('trash', `Remove ${item.name}`, 'is-danger', confirm),
       action('close', 'Cancel', 'is-quiet', closeMenu),

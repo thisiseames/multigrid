@@ -38,6 +38,12 @@ export function filmQuery({ tmdb = '', imdb = '' } = {}) {
 }
 
 /** A film from filmQuery's answer, or null. */
+/** Wikidata's duration: minutes for most films, seconds for some (Oppenheimer 10809). No film runs 10 hours. */
+export function filmMinutes(raw) {
+  const n = Number(raw) || 0;
+  return Math.round(n > 600 ? n / 60 : n);
+}
+
 export function parseFilm(answer) {
   const rows = answer?.results?.bindings ?? [];
   if (!rows.length) return null;
@@ -49,7 +55,7 @@ export function parseFilm(answer) {
     id: itemId(value(first, 'film')),
     name: realName(value(first, 'filmLabel')) || (article ? decodeURIComponent(article.split('/wiki/')[1] || '').replace(/_/g, ' ') : ''),
     year: years.length ? Math.min(...years) : 0,
-    minutes: Math.round(Number(rows.map((row) => value(row, 'dur')).find(Boolean) || 0)),
+    minutes: filmMinutes(rows.map((row) => value(row, 'dur')).find(Boolean)),
     trailer: rows.map((row) => value(row, 'yt')).find((id) => /^[\w-]{11}$/.test(id)) || '',
     tmdb: rows.map((row) => value(row, 'tmdb')).find(Boolean) || '',
     imdb: rows.map((row) => value(row, 'imdb')).find((id) => /^tt\d+$/.test(id)) || '',

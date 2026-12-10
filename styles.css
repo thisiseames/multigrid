@@ -5653,3 +5653,9 @@ body.is-phone .hub-bio { width: 100%; border-left: 0; }
 .hub-bio-ep[open] summary > span:last-child { transform: rotate(180deg); }
 .hub-bio-ep p { margin: 0 8px 10px; font-size: 14px; line-height: 1.6; color: rgba(245,245,247,.86); }
 .hub-bio-ep p:last-child { margin-bottom: 14px; }
+
+/* Film hub (notes/plans/film-hub.md): the Show hub's page for a film. */
+.show-hub.is-film .hub-spoilers { display: none; }
+.hub-setup { margin: 0; max-width: 720px; font-size: 14.5px; line-height: 1.55; color: var(--text); }
+.hub-locked .hub-note { margin: 0 0 10px; }
+.hub-progress-line .score { margin-left: 8px; }

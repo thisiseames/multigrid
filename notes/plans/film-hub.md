@@ -1,4 +1,4 @@
-# Film hub — plan — WAITING FOR GO
+# Film hub — plan — DONE, live Dec 10
 
 Owner picked **Film hub** from the Dec 10 brainstorm ("1."). "You know them from…" was not picked.
 Parity with the Show hub (notes/plans/show-hub.md, hub-design.md): one page per film, spoiler-safe
@@ -7,7 +7,7 @@ until you've watched it. No code until the owner says go.
 ## 1. Ways in
 
 - **Film hub** button in the film X-Ray hero (same spot as Show hub for series).
-- The ••• menu on a film card (MOVIES favorites, library films, Top 10 / Ten / Movies this week films).
+- The ••• menu on a film favorite card (built). Top 10 / Ten / Movies this week cards have no ••• menu; they reach it through the film's X-Ray.
 - The Home banner for a film in Continue watching (second button, like series).
 - Laptop: a full page under the top bar over the wall, which keeps playing. Phone: full screen. × or Esc closes.
 
@@ -69,9 +69,17 @@ watched, and the one you're on marked. Uses the existing franchise data.
 
 ## 5. Steps
 
-- [ ] 1. `src/film-hub.js`: watched state, previous/next in franchise, recap and ending-explained picks,
+- [x] 1. `src/film-hub.js`: watched state, previous/next in franchise, recap and ending-explained picks,
       podcast picks with the release-date rule; tests.
-- [ ] 2. The page shell (reuse Show hub styles), top area, Play/Continue, tabs; ways in.
-- [ ] 3. Overview before/after, Cast, Universe; lock and Show now.
-- [ ] 4. Check on 3 films live at 1280 and 390: a sequel not started (e.g. Dune: Part Two), a
+- [x] 2. The page shell (reuse Show hub styles), top area, Play/Continue, tabs; ways in.
+- [x] 3. Overview before/after, Cast, Universe; lock and Show now.
+- [x] 4. Check on 3 films live at 1280 and 390: a sequel not started (e.g. Dune: Part Two), a
       film you're partway through, a finished standalone film. Full tests, notes, push; plan DONE.
+
+## Status
+
+LIVE Dec 10. Checked at 1280 and 390: Dune: Part Two (not started: set-up, "Catch up on Dune" recap, trailer,
+After you watch locked; Universe tab), Oppenheimer (42 min in · 2 h 18 min left, Continue), The Social Network
+(marked watched: ending explained, 4 behind the scenes, 3 podcasts, 9 songs, Did you know?, What's next = The Social
+Reckoning 2026, More like this). Also fixed: Wikidata durations in seconds (Oppenheimer showed "180 hr 9 min", in
+X-Ray too) and one retry when Wikidata answers 429. 753 tests.
