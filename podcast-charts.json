@@ -1,5 +1,5 @@
 {
-  "updated": 1796820415000,
+  "updated": 1796875750000,
   "country": "ca",
   "shows": [
     {
@@ -49,42 +49,6 @@
     },
     {
       "rank": 6,
-      "id": "1322200189",
-      "name": "Crime Junkie",
-      "author": "Audiochuck",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/8c/35/04/8c350430-2fbf-98d0-0a25-00b76550ffeb/mza_13445204151221888086.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/crime-junkie/id1322200189",
-      "genre": "True Crime"
-    },
-    {
-      "rank": 7,
-      "id": "679367618",
-      "name": "OverDrive",
-      "author": "TSN 1050 Radio",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/9d/ee/00/9dee00a4-00c7-fa37-67a1-df5f58449bba/mza_11985909601847748510.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/overdrive/id679367618",
-      "genre": "Sports"
-    },
-    {
-      "rank": 8,
-      "id": "1521578868",
-      "name": "SmartLess",
-      "author": "Jason Bateman, Sean Hayes, Will Arnett",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b1/93/5f/b1935f9f-35be-9144-e813-626bd8dabfb4/mza_4132654708551836825.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/smartless/id1521578868",
-      "genre": "Comedy"
-    },
-    {
-      "rank": 9,
-      "id": "1537788786",
-      "name": "The Rest Is History",
-      "author": "Goalhanger",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/12/e4/4e/12e44e6e-f250-0621-75c4-668fda6c48a3/mza_9347628783012573828.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-rest-is-history/id1537788786",
-      "genre": "History"
-    },
-    {
-      "rank": 10,
       "id": "965818306",
       "name": "48 Hours",
       "author": "48 Hours",
@@ -93,13 +57,49 @@
       "genre": "True Crime"
     },
     {
-      "rank": 11,
+      "rank": 7,
+      "id": "1322200189",
+      "name": "Crime Junkie",
+      "author": "Audiochuck",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/8c/35/04/8c350430-2fbf-98d0-0a25-00b76550ffeb/mza_13445204151221888086.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/crime-junkie/id1322200189",
+      "genre": "True Crime"
+    },
+    {
+      "rank": 8,
+      "id": "679367618",
+      "name": "OverDrive",
+      "author": "TSN 1050 Radio",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/9d/ee/00/9dee00a4-00c7-fa37-67a1-df5f58449bba/mza_11985909601847748510.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/overdrive/id679367618",
+      "genre": "Sports"
+    },
+    {
+      "rank": 9,
       "id": "1439621628",
       "name": "Front Burner",
       "author": "CBC",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b5/46/ed/b546edf2-9cd4-8464-850d-92af5b75e371/mza_1251446280715167527.jpg/600x600bb.jpg",
       "appleUrl": "https://podcasts.apple.com/ca/podcast/front-burner/id1439621628",
       "genre": "News"
+    },
+    {
+      "rank": 10,
+      "id": "1537788786",
+      "name": "The Rest Is History",
+      "author": "Goalhanger",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/12/e4/4e/12e44e6e-f250-0621-75c4-668fda6c48a3/mza_9347628783012573828.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-rest-is-history/id1537788786",
+      "genre": "History"
+    },
+    {
+      "rank": 11,
+      "id": "1521578868",
+      "name": "SmartLess",
+      "author": "Jason Bateman, Sean Hayes, Will Arnett",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b1/93/5f/b1935f9f-35be-9144-e813-626bd8dabfb4/mza_4132654708551836825.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/smartless/id1521578868",
+      "genre": "Comedy"
     },
     {
       "rank": 12,
@@ -121,15 +121,6 @@
     },
     {
       "rank": 14,
-      "id": "1478036186",
-      "name": "The Bridge with Peter Mansbridge",
-      "author": "Manscorp Media Services",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/54/3b/35/543b3570-4e5e-4faa-d860-cb5ee3ed05d0/mza_15972333512142077354.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-bridge-with-peter-mansbridge/id1478036186",
-      "genre": "News"
-    },
-    {
-      "rank": 15,
       "id": "1345682353",
       "name": "Armchair Expert with Dax Shepard",
       "author": "Armchair Umbrella",
@@ -138,16 +129,7 @@
       "genre": "Comedy"
     },
     {
-      "rank": 16,
-      "id": "278981407",
-      "name": "Stuff You Should Know",
-      "author": "iHeartPodcasts",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/aa/82/91/aa82912f-23ee-6f6a-583c-a4e993164d0e/mza_12111158076643383507.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/stuff-you-should-know/id278981407",
-      "genre": "Society & Culture"
-    },
-    {
-      "rank": 17,
+      "rank": 15,
       "id": "1646101002",
       "name": "The Mel Robbins Podcast",
       "author": "Mel Robbins",
@@ -156,61 +138,7 @@
       "genre": "Education"
     },
     {
-      "rank": 18,
-      "id": "1332150124",
-      "name": "32 Thoughts: The Podcast",
-      "author": "Sportsnet",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/5d/c2/f4/5dc2f429-ec92-9d5b-fd79-4914a7ec8b13/mza_2796253123363471907.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/32-thoughts-the-podcast/id1332150124",
-      "genre": "Sports"
-    },
-    {
-      "rank": 19,
-      "id": "1043699613",
-      "name": "The Bill Simmons Podcast",
-      "author": "The Ringer",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/cc/80/7a/cc807ada-eefc-d962-fb19-514a729249ce/mza_4622982796810028676.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-bill-simmons-podcast/id1043699613",
-      "genre": "Sports"
-    },
-    {
-      "rank": 20,
-      "id": "1379959217",
-      "name": "Morbid",
-      "author": "Ash Kelley & Alaina Urquhart",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/78/e9/0e/78e90ee0-567d-1ad8-17a0-17d7c988c4bd/mza_8425901783365617933.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/morbid/id1379959217",
-      "genre": "True Crime"
-    },
-    {
-      "rank": 21,
-      "id": "1291423644",
-      "name": "The Diary Of A CEO with Steven Bartlett",
-      "author": "DOAC",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/69/af/0d/69af0ddd-1e0f-7ae3-c84b-88f18e31ad0c/mza_14445920128472365296.png/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-diary-of-a-ceo-with-steven-bartlett/id1291423644",
-      "genre": "Business"
-    },
-    {
-      "rank": 22,
-      "id": "1192761536",
-      "name": "Pod Save America",
-      "author": "Pod Save America",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/44/dc/61/44dc6141-25e9-5bb3-e19e-a2337233d19e/mza_5506771870755587769.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/pod-save-america/id1192761536",
-      "genre": "News"
-    },
-    {
-      "rank": 23,
-      "id": "1073226719",
-      "name": "Pivot",
-      "author": "New York Magazine",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/13/22/39/1322397a-976e-3c8f-7764-91cc38d0dd70/mza_12130189257448841692.jpeg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/pivot/id1073226719",
-      "genre": "News"
-    },
-    {
-      "rank": 24,
+      "rank": 16,
       "id": "278657031",
       "name": "World Report",
       "author": "CBC",
@@ -219,26 +147,98 @@
       "genre": "News"
     },
     {
+      "rank": 17,
+      "id": "1089022756",
+      "name": "Pardon My Take",
+      "author": "Barstool Sports",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/35/74/6a/35746a0c-7687-7dde-ff04-338d93e78303/mza_10377078556009223546.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/pardon-my-take/id1089022756",
+      "genre": "Sports"
+    },
+    {
+      "rank": 18,
+      "id": "1291423644",
+      "name": "The Diary Of A CEO with Steven Bartlett",
+      "author": "DOAC",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/69/af/0d/69af0ddd-1e0f-7ae3-c84b-88f18e31ad0c/mza_14445920128472365296.png/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-diary-of-a-ceo-with-steven-bartlett/id1291423644",
+      "genre": "Business"
+    },
+    {
+      "rank": 19,
+      "id": "278981407",
+      "name": "Stuff You Should Know",
+      "author": "iHeartPodcasts",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/aa/82/91/aa82912f-23ee-6f6a-583c-a4e993164d0e/mza_12111158076643383507.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/stuff-you-should-know/id278981407",
+      "genre": "Society & Culture"
+    },
+    {
+      "rank": 20,
+      "id": "1043699613",
+      "name": "The Bill Simmons Podcast",
+      "author": "The Ringer",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/cc/80/7a/cc807ada-eefc-d962-fb19-514a729249ce/mza_4622982796810028676.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-bill-simmons-podcast/id1043699613",
+      "genre": "Sports"
+    },
+    {
+      "rank": 21,
+      "id": "1478036186",
+      "name": "The Bridge with Peter Mansbridge",
+      "author": "Manscorp Media Services",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/54/3b/35/543b3570-4e5e-4faa-d860-cb5ee3ed05d0/mza_15972333512142077354.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-bridge-with-peter-mansbridge/id1478036186",
+      "genre": "News"
+    },
+    {
+      "rank": 22,
+      "id": "1379959217",
+      "name": "Morbid",
+      "author": "Ash Kelley & Alaina Urquhart",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/78/e9/0e/78e90ee0-567d-1ad8-17a0-17d7c988c4bd/mza_8425901783365617933.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/morbid/id1379959217",
+      "genre": "True Crime"
+    },
+    {
+      "rank": 23,
+      "id": "1332150124",
+      "name": "32 Thoughts: The Podcast",
+      "author": "Sportsnet",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/5d/c2/f4/5dc2f429-ec92-9d5b-fd79-4914a7ec8b13/mza_2796253123363471907.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/32-thoughts-the-podcast/id1332150124",
+      "genre": "Sports"
+    },
+    {
+      "rank": 24,
+      "id": "135067274",
+      "name": "Global News Podcast",
+      "author": "BBC World Service",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/f1/4f/d1/f14fd1cf-7b5c-0bb7-683d-325c83bb089e/mza_17540730169954302156.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/global-news-podcast/id135067274",
+      "genre": "News"
+    },
+    {
       "rank": 25,
-      "id": "1438054347",
-      "name": "Conan O’Brien Needs A Friend",
-      "author": "Team Coco & Earwolf",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c6/02/8a/c6028ab7-bffd-db83-53e4-34a4ea9bef21/mza_16944101310108746053.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/conan-obrien-needs-a-friend/id1438054347",
-      "genre": "Comedy"
+      "id": "1608813794",
+      "name": "MrBallen Podcast: Strange, Dark & Mysterious Stories",
+      "author": "Ballen Studios",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/a5/9c/8a/a59c8a0a-0cb2-9862-e0d6-7b5ee4e9e157/mza_12554888833857337425.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/mrballen-podcast-strange-dark-mysterious-stories/id1608813794",
+      "genre": "True Crime"
     }
   ],
   "episodes": [
     {
       "rank": 1,
-      "id": "1000806363999",
-      "title": "Jimmy Kimmel",
-      "source": "Good Hang with Amy Poehler",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/2b/94/bb/2b94bb6e-44f1-9d57-7748-b7456072806d/mza_1064202164981856225.jpg/600x600bb.jpg",
-      "audio": "https://traffic.megaphone.fm/GLT4124467300.mp3",
-      "length": 4831,
-      "time": 1796727600000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/jimmy-kimmel/id1795483480?i=1000806363999&uo=4"
+      "id": "1000806544811",
+      "title": "Inside the Freakout Over Encryption",
+      "source": "The Daily",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/e4/fb/37/e4fb37b7-2021-383a-aa95-fe9ad98f3508/mza_2669480210837469784.jpg/600x600bb.jpg",
+      "audio": "https://dts.podtrac.com/redirect.mp3/pdst.fm/e/pfx.vpixl.com/6qj4J/pscrb.fm/rss/p/tracking.swap.fm/track/4jdbJYYRKqK96EGqOzQb/nyt.simplecastaudio.com/03d8b493-87fc-4bd1-931f-8a8e9b945d8a/episodes/106e2b6a-83b2-4bcd-9c23-bc3dfa1b0690/audio/128/default.mp3?aid=rss_feed&awCollectionId=03d8b493-87fc-4bd1-931f-8a8e9b945d8a&awEpisodeId=106e2b6a-83b2-4bcd-9c23-bc3dfa1b0690&feed=Sl5CSM3S",
+      "length": 1455,
+      "time": 1796813100000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/inside-the-freakout-over-encryption/id1200361736?i=1000806544811&uo=4"
     },
     {
       "rank": 2,
@@ -253,61 +253,39 @@
     },
     {
       "rank": 3,
-      "id": "1000806361452",
-      "title": "The Secret Money Behind Trump’s D.C. Makeover",
-      "source": "The Daily",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/62/ef/a9/62efa96c-6d23-c708-f337-2cd74ea13dcf/mza_7005836359155441739.jpg/600x600bb.jpg",
-      "audio": "https://dts.podtrac.com/redirect.mp3/pdst.fm/e/pfx.vpixl.com/6qj4J/pscrb.fm/rss/p/tracking.swap.fm/track/4jdbJYYRKqK96EGqOzQb/nyt.simplecastaudio.com/03d8b493-87fc-4bd1-931f-8a8e9b945d8a/episodes/b94d6a8e-cc04-4b96-8482-22193ba5b6dd/audio/128/default.mp3?aid=rss_feed&awCollectionId=03d8b493-87fc-4bd1-931f-8a8e9b945d8a&awEpisodeId=b94d6a8e-cc04-4b96-8482-22193ba5b6dd&feed=Sl5CSM3S",
-      "length": 1502,
-      "time": 1796726774000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-secret-money-behind-trumps-d-c-makeover/id1200361736?i=1000806361452&uo=4"
+      "id": "1000806542508",
+      "title": "Wednesday's top stories in 10 minutes",
+      "source": "World Report",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/82/1b/b4/821bb4d2-2ec3-e731-9ab0-40a79f69dc43/mza_5470566313026055939.jpg/600x600bb.jpg",
+      "audio": "https://mgln.ai/e/12/cbc.mc.tritondigital.com/CBC_WR_P/media/wr/wr-TmgX2Cvs-20261209.mp3",
+      "length": 726,
+      "time": 1796829000000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/wednesdays-top-stories-in-10-minutes/id278657031?i=1000806542508&uo=4"
     },
     {
       "rank": 4,
-      "id": "1000806242324",
-      "title": "Heart of Darkness",
-      "source": "Dateline NBC",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/8c/00/7a/8c007a42-e550-0214-d4cb-b59cd7edf194/mza_5305664083935674472.jpeg/600x600bb.jpg",
-      "audio": "https://dts.podtrac.com/redirect.mp3/pdst.fm/e/tracking.swap.fm/track/WyZndMW35x3t79tHlknd/nbcnews.simplecastaudio.com/ae183fe2-c634-458a-93dd-5770f0676f77/episodes/e511b8e2-2866-45fb-ae17-9175a227df73/audio/128/default.mp3?aid=rss_feed&awCollectionId=ae183fe2-c634-458a-93dd-5770f0676f77&awEpisodeId=e511b8e2-2866-45fb-ae17-9175a227df73&feed=HL4TzgYC",
-      "length": 1740,
-      "time": 1796724000000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/heart-of-darkness/id1464919521?i=1000806242324&uo=4"
+      "id": "1000806363999",
+      "title": "Jimmy Kimmel",
+      "source": "Good Hang with Amy Poehler",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/2b/94/bb/2b94bb6e-44f1-9d57-7748-b7456072806d/mza_1064202164981856225.jpg/600x600bb.jpg",
+      "audio": "https://traffic.megaphone.fm/GLT4124467300.mp3",
+      "length": 4831,
+      "time": 1796727600000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/jimmy-kimmel/id1795483480?i=1000806363999&uo=4"
     },
     {
       "rank": 5,
-      "id": "1000806404899",
-      "title": "Giggling about c**k blocks, millennial music, and tree skirts",
-      "source": "Giggly Squad",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/ce/7d/a8/ce7da834-0000-9d86-edaa-e821af935b1e/mza_5845594141414514401.jpg/600x600bb.jpg",
-      "audio": "https://mgln.ai/e/2/dts.podtrac.com/redirect.mp3/stitcher.simplecastaudio.com/b46f75bd-4f1c-40c4-b4e8-38059bb77e29/episodes/1592eda6-e863-45bf-88be-ac0a4939d8f3/audio/128/default.mp3?aid=rss_feed&awCollectionId=b46f75bd-4f1c-40c4-b4e8-38059bb77e29&awEpisodeId=1592eda6-e863-45bf-88be-ac0a4939d8f3&feed=6J0Ivoq9",
-      "length": 3472,
-      "time": 1796746746000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/giggling-about-c-k-blocks-millennial-music-and-tree-skirts/id1536352412?i=1000806404899&uo=4"
+      "id": "1000806485462",
+      "title": "CFB Playoffs With Joel Klatt, The Cowboys Are A Joke, Hot Seat/Cool Throne + FAQ’s",
+      "source": "Pardon My Take",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/f1/9f/b6/f19fb65f-6cee-c244-c1fa-1d2d71796736/mza_8506056233550014901.jpg/600x600bb.jpg",
+      "audio": "https://dts.podtrac.com/redirect.mp3/landmark-dynamic.barstoolsports.com/stream/v2/IiF0DqUbyManRVtziam04CIB/audio.mp3?v=2&etag=eccbc87e",
+      "length": 7891,
+      "time": 1796786454000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/cfb-playoffs-with-joel-klatt-the-cowboys-are-a-joke/id1089022756?i=1000806485462&uo=4"
     },
     {
       "rank": 6,
-      "id": "1000806313143",
-      "title": "Which Way, AOC?",
-      "source": "Pod Save America",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/04/a6/ec/04a6ec9c-6124-a48a-60e8-0ad628429e5b/mza_12839057389085058632.jpg/600x600bb.jpg",
-      "audio": "https://clrtpod.com/m/pscrb.fm/rss/p/mgln.ai/e/284/arttrk.com/p/CRMDA/dts.podtrac.com/redirect.mp3/audioboom.com/posts/8989966.mp3?modified=1796707600&sid=5166624&source=rss",
-      "length": 5112,
-      "time": 1796727300000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/which-way-aoc/id1192761536?i=1000806313143&uo=4"
-    },
-    {
-      "rank": 7,
-      "id": "1000806411564",
-      "title": "Moore-Butts: Have We Reached Peak Carney?",
-      "source": "The Bridge with Peter Mansbridge",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/54/3b/35/543b3570-4e5e-4faa-d860-cb5ee3ed05d0/mza_15972333512142077354.jpg/600x600bb.jpg",
-      "audio": "https://dts.podtrac.com/redirect.mp3/sxm.simplecastaudio.com/8320b314-54be-4799-89db-a305caaaff89/episodes/fb3f5bbf-bc66-40ec-9f85-5f403052f55f/audio/128/default.mp3?aid=rss_feed&awCollectionId=8320b314-54be-4799-89db-a305caaaff89&awEpisodeId=fb3f5bbf-bc66-40ec-9f85-5f403052f55f&feed=imTmqqal",
-      "length": 2649,
-      "time": 1796749200000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/moore-butts-have-we-reached-peak-carney/id1478036186?i=1000806411564&uo=4"
-    },
-    {
-      "rank": 8,
       "id": "1000806456347",
       "title": "An NBA Power Poll, Wemby’s Shadow and Kings vs. Pelicans for the Dysfunction Title With Zach Lowe",
       "source": "The Bill Simmons Podcast",
@@ -318,26 +296,48 @@
       "appleUrl": "https://podcasts.apple.com/ca/podcast/an-nba-power-poll-wembys-shadow-and-kings-vs/id1043699613?i=1000806456347&uo=4"
     },
     {
+      "rank": 7,
+      "id": "1000806534924",
+      "title": "Barack Obama’s Advice to the Incoming Democrats",
+      "source": "The Ezra Klein Show",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/9d/ca/35/9dca35d8-e7d2-7e4f-63b5-c2ff4973a3f5/mza_16891544429738729361.jpg/600x600bb.jpg",
+      "audio": "https://dts.podtrac.com/redirect.mp3/pdst.fm/e/pfx.vpixl.com/6qj4J/pscrb.fm/rss/p/tracking.swap.fm/track/4jdbJYYRKqK96EGqOzQb/nyt.simplecastaudio.com/3026b665-46df-4d18-98e9-d1ce16bbb1df/episodes/4ce29bcc-8cba-45e3-9d28-3149bbcf9de0/audio/128/default.mp3?aid=rss_feed&awCollectionId=3026b665-46df-4d18-98e9-d1ce16bbb1df&awEpisodeId=4ce29bcc-8cba-45e3-9d28-3149bbcf9de0&feed=kEKXbjuJ",
+      "length": 5036,
+      "time": 1796810400000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/barack-obamas-advice-to-the-incoming-democrats/id1548604447?i=1000806534924&uo=4"
+    },
+    {
+      "rank": 8,
+      "id": "1000806404899",
+      "title": "Giggling about c**k blocks, millennial music, and tree skirts",
+      "source": "Giggly Squad",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/ce/7d/a8/ce7da834-0000-9d86-edaa-e821af935b1e/mza_5845594141414514401.jpg/600x600bb.jpg",
+      "audio": "https://mgln.ai/e/2/dts.podtrac.com/redirect.mp3/stitcher.simplecastaudio.com/b46f75bd-4f1c-40c4-b4e8-38059bb77e29/episodes/1592eda6-e863-45bf-88be-ac0a4939d8f3/audio/128/default.mp3?aid=rss_feed&awCollectionId=b46f75bd-4f1c-40c4-b4e8-38059bb77e29&awEpisodeId=1592eda6-e863-45bf-88be-ac0a4939d8f3&feed=6J0Ivoq9",
+      "length": 3472,
+      "time": 1796746746000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/giggling-about-c-k-blocks-millennial-music-and-tree-skirts/id1536352412?i=1000806404899&uo=4"
+    },
+    {
       "rank": 9,
-      "id": "1000801004549",
-      "title": "True Crime Vault: Red Handed",
-      "source": "20/20",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/94/af/a6/94afa6a6-d3ad-0bc2-9ba4-c89e3a82cd57/mza_10130951289476999306.png/600x600bb.jpg",
-      "audio": "https://www.podtrac.com/pts/redirect.mp3/pscrb.fm/rss/p/prfx.byspotify.com/e/traffic.megaphone.fm/ESP9521169281.mp3",
-      "length": 4961,
-      "time": 1796716800000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/true-crime-vault-red-handed/id987967575?i=1000801004549&uo=4"
+      "id": "1000806528258",
+      "title": "Is your friend's watch spying on you?",
+      "source": "Front Burner",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/09/d5/d6/09d5d657-d71f-0b35-fc3c-a8e628b1d6a3/mza_6178442691010878811.jpg/600x600bb.jpg",
+      "audio": "https://mgln.ai/e/12/cbc.mc.tritondigital.com/CBC_FRONTBURNER_P/media/frontburner/frontburner-00Rr7D4d-20261209.mp3",
+      "length": 1785,
+      "time": 1796807400000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/is-your-friends-watch-spying-on-you/id1439621628?i=1000806528258&uo=4"
     },
     {
       "rank": 10,
-      "id": "1000806363329",
-      "title": "Tesla and SpaceX Call It Off, Schumer Eyes Retirement, and Trump’s TikTok Money",
-      "source": "Pivot",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/13/22/39/1322397a-976e-3c8f-7764-91cc38d0dd70/mza_12130189257448841692.jpeg/600x600bb.jpg",
-      "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/257/traffic.megaphone.fm/VMP7247674894.mp3",
-      "length": 3428,
-      "time": 1796727600000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/tesla-and-spacex-call-it-off-schumer-eyes-retirement/id1073226719?i=1000806363329&uo=4"
+      "id": "1000806546348",
+      "title": "The Missing Epstein Files, and a New Era of Space Warfare",
+      "source": "The Headlines",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/fc/8a/52/fc8a527d-8979-adf2-977b-06304a816969/mza_684749869280596722.jpg/600x600bb.jpg",
+      "audio": "https://dts.podtrac.com/redirect.mp3/pdst.fm/e/pfx.vpixl.com/6qj4J/pscrb.fm/rss/p/tracking.swap.fm/track/4jdbJYYRKqK96EGqOzQb/nyt.simplecastaudio.com/6be9f004-3e81-4fb7-9ff7-a70c01563962/episodes/11c47f54-5204-4143-8ca9-e03e51fed408/audio/128/default.mp3?aid=rss_feed&awCollectionId=6be9f004-3e81-4fb7-9ff7-a70c01563962&awEpisodeId=11c47f54-5204-4143-8ca9-e03e51fed408&feed=ydACIPHO",
+      "length": 555,
+      "time": 1796813891000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-missing-epstein-files-and-a-new-era-of-space-warfare/id1758855019?i=1000806546348&uo=4"
     }
   ]
 }
