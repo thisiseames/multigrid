@@ -20,7 +20,7 @@ import { episodeCode, episodeFor, isNewToday } from './episodes.js';
 import { createTicker, isTickerOn, setTickerOn, tickerScores } from './ticker.js';
 import { connect, controllerPairing, forgetController, forgetHost, hostPairing, pairLink, pairingFromText, qrSvg, saveController } from './remote.js';
 import { reelChoices } from './remote-reels.js';
-import { LEAGUES, loadLeague, loadLeaders, withConference } from './standings.js';
+import { LEAGUES, loadLeague, loadLeaders, loadTopFiveGA, withConference } from './standings.js';
 import { TABS as MATCH_TABS, crest, formationRows, isMine, loadDetails, loadTab, outcome, parseLineups, shortClock, todaysGames } from './matches.js';
 import { dangerMan, formOf, lastMeeting, lastResult } from './programme.js';
 import { isClosed, newCount, newThread, readThreads, threadFor, threadItems, writeThreads } from './follow-story.js';
@@ -15341,31 +15341,81 @@ function standingsKey(league, groups) {
   return chips.length ? el('div', { class: 'stand-key' }, ...chips) : null;
 }
 
-/** The league's top five scorers and assist makers, under its table. */
+/** The league's top 20 scorers, assist makers and G+A, under its table. */
+const gaSplit = (person) => `${person.goals}G ${person.assists}A`;
 function standingsLeaders(league, leaders) {
-  if (!leaders || (!leaders.goals.length && !leaders.assists.length)) return null;
-  const personRow = (title, person, index) => el('li', {
+  if (!leaders || (!leaders.goals.length && !leaders.assists.length && !leaders.ga?.length)) return null;
+  const personRow = (title, person, index, ga) => el('li', {
     class: 'stand-leader',
-    title: `${person.name} · ${person.team} · ${person.value} ${title.toLowerCase()}`,
+    title: ga ? `${person.name} · ${person.team} · ${person.goals} goals + ${person.assists} assists = ${person.value}` : `${person.name} · ${person.team} · ${person.value} ${title.toLowerCase()}`,
   },
   el('span', { class: 'stand-leader-rank', textContent: String(index + 1) }),
   crestOf({ name: person.team, abbr: person.abbr, logo: person.logo }, 20),
   el('span', { class: 'stand-leader-name' },
     el('b', { textContent: person.name }),
-    el('small', { textContent: person.team })),
+    el('small', { textContent: ga ? `${person.team} · ${gaSplit(person)}` : person.team })),
   el('span', { class: 'stand-leader-value', textContent: String(person.value) }));
-  const list = (title, people) => {
-    if (!people.length) return null;
+  const list = (title, people, ga = false) => {
+    if (!people?.length) return null;
     return el('section', { class: 'stand-leaders-col' },
       el('h4', { class: 'stand-leaders-title', textContent: title }),
-      el('ol', { class: 'stand-leaders-list' }, ...people.map((person, index) => personRow(title, person, index))));
+      el('ol', { class: 'stand-leaders-list' }, ...people.map((person, index) => personRow(title, person, index, ga))));
   };
-  const columns = [list('Goals', leaders.goals), list('Assists', leaders.assists)].filter(Boolean);
+  const columns = [list('Goals', leaders.goals), list('Assists', leaders.assists), list('G+A', leaders.ga, true)].filter(Boolean);
   return columns.length ? el('section', { class: 'stand-leaders' },
     el('div', { class: 'stand-leaders-head' },
       el('h4', { class: 'stand-leaders-heading', textContent: 'Goals & Assists' }),
       el('small', { textContent: league.name })),
-    el('div', { class: 'stand-leaders-grid' }, ...columns)) : null;
+    el('div', { class: `stand-leaders-grid is-${columns.length}` }, ...columns)) : null;
+}
+
+/** The Top 5 G+A tab: one table across the Premier League, LaLiga, Bundesliga, Serie A and Ligue 1. */
+const TOP_FIVE_GA = { id: 'top5ga', name: 'Top 5 G+A', kind: 'ga' };
+const LEAGUE_SHORT = { pl: 'PL', laliga: 'LaLiga', bundesliga: 'BUN', seriea: 'SA', ligue1: 'L1' };
+function topFiveTable(rows) {
+  const cols = [['#', 'pos'], ['Player', 'team'], ['Lg', 'lg'], ['G', ''], ['A', ''], ['G+A', 'pts']];
+  return el('table', { class: 'stand-table is-ga' },
+    el('thead', {}, el('tr', {}, ...cols.map(([text, cls]) => el('th', { class: cls, textContent: text })))),
+    el('tbody', {}, ...rows.map((person, index) => el('tr', {},
+      el('td', { class: 'pos' }, el('span', { textContent: String(index + 1) })),
+      el('td', { class: 'team', title: `${person.name} · ${person.team} · ${person.league}` },
+        el('span', { class: 'team-cell' }, crestOf({ name: person.team, abbr: person.abbr, logo: person.logo }, 20),
+          el('span', { class: 'ga-who' },
+            el('span', { class: 'team-name', textContent: person.name }),
+            el('small', { textContent: person.team })))),
+      el('td', { class: 'lg', title: person.league, textContent: LEAGUE_SHORT[person.leagueId] ?? person.league }),
+      el('td', { textContent: String(person.goals) }),
+      el('td', { textContent: String(person.assists) }),
+      el('td', { class: 'pts', textContent: String(person.value) })))));
+}
+
+/** League tabs with Top 5 G+A right after the last soccer league. */
+function standingsTabList() {
+  const list = [...LEAGUES];
+  const lastSoccer = list.map((league) => league.kind).lastIndexOf('soccer');
+  list.splice(lastSoccer + 1, 0, TOP_FIVE_GA);
+  return list;
+}
+
+async function fillTopFive(menu, body, asked) {
+  try {
+    const { rows, missing } = await loadTopFiveGA();
+    if (asked !== standingsAsked || menu.hidden) return;
+    const parts = [
+      el('div', { class: 'stand-leaders-head' },
+        el('h4', { class: 'stand-leaders-heading', textContent: 'Goals + Assists' }),
+        el('small', { textContent: 'Premier League · LaLiga · Bundesliga · Serie A · Ligue 1' })),
+      el('div', { class: 'stand-wrap' }, topFiveTable(rows)),
+    ];
+    if (missing.length) parts.push(el('p', { class: 'match-quiet', textContent: `${missing.join(' and ')} didn't load, so ${missing.length > 1 ? 'their' : 'its'} players are missing. Try again in a minute.` }));
+    const scroll = body.scrollTop;
+    body.replaceChildren(...parts);
+    body.scrollTop = scroll;
+    menu.querySelector('.matches-updated').textContent = `Updated ${clock(Date.now())} · ESPN`;
+  } catch {
+    if (asked !== standingsAsked || menu.hidden) return;
+    body.replaceChildren(el('p', { class: 'match-quiet is-empty', textContent: "The G+A table couldn't load. ESPN didn't answer, so try again in a minute." }));
+  }
 }
 
 async function fillStandings() {
@@ -15374,6 +15424,7 @@ async function fillStandings() {
   const asked = ++standingsAsked;
   const body = menu.querySelector('.matches-body');
   if (!body.firstChild) body.replaceChildren(el('div', { class: 'matches-loading' }, ...Array.from({ length: 6 }, () => el('span', { class: 'skeleton is-thin' }))));
+  if (league === TOP_FIVE_GA) return fillTopFive(menu, body, asked);
   const leadersAsk = league.kind === 'soccer' ? loadLeaders(league).catch(() => null) : Promise.resolve(null);
   try {
     const groups = await loadLeague(league);
@@ -15448,7 +15499,7 @@ function buildStandings() {
   standingsConference = 0;
   standingsAllGroups = false;
   const conferences = el('div', { class: 'stand-conf', hidden: true });
-  const tabs = el('div', { class: 'matches-tabs', role: 'tablist' }, ...LEAGUES.map((league) => el('button', {
+  const tabs = el('div', { class: 'matches-tabs', role: 'tablist' }, ...standingsTabList().map((league) => el('button', {
     type: 'button',
     role: 'tab',
     class: `matches-tab${league === standingsLeague ? ' is-on' : ''}`,

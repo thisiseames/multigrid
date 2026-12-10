@@ -152,6 +152,16 @@ export async function loadLeague(league) {
   return result;
 }
 
+/** "M: 14, G: 12: A: 0" → both numbers. ESPN puts them on every leader entry. */
+const splitOf = (entry) => {
+  const text = String(entry?.shortDisplayValue ?? '');
+  const pick = (letter) => {
+    const found = text.match(new RegExp(`\\b${letter}:\\s*(\\d+)`));
+    return found ? Number(found[1]) : null;
+  };
+  return { matches: pick('M'), goals: pick('G'), assists: pick('A') };
+};
+
 const leaderPerson = (entry) => {
   const athlete = entry?.athlete ?? {};
   const team = athlete.team ?? {};
@@ -162,19 +172,82 @@ const leaderPerson = (entry) => {
     abbr: team.abbreviation || '',
     logo: team.logos?.[0]?.href || '',
     value: Number(entry?.value) || 0,
+    ...splitOf(entry),
   };
 };
 
-/** League top scorers and assist makers. Soccer only; other sports have no such table. */
+export const LEADERS_SHOWN = 20;
+const STATS_KEEP = 10 * 60 * 1000;
+const statsCache = new Map();
+
+/** One league's statistics answer, kept 10 minutes (the Top 5 table and the league page share it). */
+function leagueStats(path) {
+  const kept = statsCache.get(path);
+  if (kept && Date.now() - kept.at < STATS_KEEP) return kept.ask;
+  const ask = getJSON(`${STATS_FEED}/${path}/statistics`);
+  statsCache.set(path, { at: Date.now(), ask });
+  ask.catch(() => statsCache.delete(path));
+  return ask;
+}
+
+const categoryOf = (data, name) => {
+  const category = Array.isArray(data?.stats) ? data.stats.find((item) => item?.name === name) : null;
+  return (Array.isArray(category?.leaders) ? category.leaders : []).map(leaderPerson).filter((person) => person.name);
+};
+
+/**
+ * Goals + assists, from the scorers and assisters lists joined by player. A player in neither
+ * list has fewer goals than the last scorer and fewer assists than the last assister, so only
+ * totals above that line are certain; `line` is it, and `rows` holds only certain players.
+ */
+export function gaRanking(data) {
+  const goals = categoryOf(data, 'goalsLeaders');
+  const assists = categoryOf(data, 'assistsLeaders');
+  const people = new Map();
+  for (const person of [...goals, ...assists]) {
+    if (person.goals == null || person.assists == null) continue;
+    const key = person.id || person.name;
+    if (!people.has(key)) people.set(key, { ...person, value: person.goals + person.assists });
+  }
+  const line = (goals.at(-1)?.value ?? 0) + (assists.at(-1)?.value ?? 0);
+  const rows = [...people.values()].filter((person) => person.value > line).sort(gaOrder);
+  return { rows, line };
+}
+
+/** More G+A first; then more goals; then fewer matches. */
+export const gaOrder = (a, b) => (b.value - a.value) || (b.goals - a.goals) || ((a.matches ?? 99) - (b.matches ?? 99)) || a.name.localeCompare(b.name);
+
+/** League top 20 scorers, assist makers and G+A. Soccer only; other sports have no such table. */
 export async function loadLeaders(league) {
-  if (league?.kind !== 'soccer') return { goals: [], assists: [] };
-  const data = await getJSON(`${STATS_FEED}/${league.path}/statistics`);
-  const list = (name) => {
-    const category = Array.isArray(data?.stats) ? data.stats.find((item) => item?.name === name) : null;
-    return (Array.isArray(category?.leaders) ? category.leaders : [])
-      .map(leaderPerson)
-      .filter((person) => person.name)
-      .slice(0, 5);
+  if (league?.kind !== 'soccer') return { goals: [], assists: [], ga: [] };
+  const data = await leagueStats(league.path);
+  return {
+    goals: categoryOf(data, 'goalsLeaders').slice(0, LEADERS_SHOWN),
+    assists: categoryOf(data, 'assistsLeaders').slice(0, LEADERS_SHOWN),
+    ga: gaRanking(data).rows.slice(0, LEADERS_SHOWN),
   };
-  return { goals: list('goalsLeaders'), assists: list('assistsLeaders') };
+}
+
+export const TOP_FIVE = ['pl', 'laliga', 'bundesliga', 'seriea', 'ligue1'];
+
+/**
+ * The top 20 G+A across the Premier League, LaLiga, Bundesliga, Serie A and Ligue 1. A row is
+ * kept only above the highest of the five leagues' certainty lines. A league that fails to load
+ * is named in `missing` instead of quietly dropping its players.
+ */
+export async function loadTopFiveGA() {
+  const leagues = TOP_FIVE.map((id) => LEAGUES.find((league) => league.id === id)).filter(Boolean);
+  const answers = await Promise.allSettled(leagues.map((league) => leagueStats(league.path)));
+  const rows = [];
+  const missing = [];
+  let line = 0;
+  answers.forEach((answer, index) => {
+    const league = leagues[index];
+    if (answer.status !== 'fulfilled') { missing.push(league.name); return; }
+    const ranking = gaRanking(answer.value);
+    line = Math.max(line, ranking.line);
+    for (const person of ranking.rows) rows.push({ ...person, league: league.name, leagueId: league.id });
+  });
+  if (missing.length === leagues.length) throw new Error('ESPN did not answer');
+  return { rows: rows.filter((person) => person.value > line).sort(gaOrder).slice(0, LEADERS_SHOWN), missing };
 }

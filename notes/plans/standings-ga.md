@@ -1,4 +1,4 @@
-# Standings: G+A leaders and a Top 5 leagues G+A table — plan — WAITING FOR GO
+# Standings: G+A leaders and a Top 5 leagues G+A table — plan — DONE, live Dec 10
 
 Owner: "a third one … the combined GA … for each of the leagues. Then … a different table that is a
 GA table of the top 5 leagues put together."
@@ -8,11 +8,11 @@ GA table of the top 5 leagues put together."
 - Every soccer Standings page's **Goals & Assists** panel gets a third list, **G+A**, next to Goals
   and Assists. **All three lists show the top 20** (owner: "Make each list top 20"; was five), with rank, crest, player, club and the total. Each row shows the split
   underneath, e.g. `9 · 5G 4A`.
-- Desktop: three columns. Phone: stacked, same as now.
+- Desktop: Goals and Assists side by side, G+A full width under them (three columns were too cramped in the 520 px panel). Phone: stacked.
 
 ## 2. Top 5 leagues G+A table
 
-- A new **Top 5 G+A** tab at the end of the Standings league tabs (after the soccer leagues).
+- A new **Top 5 G+A** tab right after the last soccer league (Nations League), before NFL and NBA.
 - It shows one table with the top **20** players across the Premier League, LaLiga, Bundesliga,
   Serie A and Ligue 1, ranked by G+A, with columns: rank, player, club crest, league, G, A and G+A.
   On the phone the columns are G, A and G+A only (no league name), so nothing scrolls sideways.
@@ -38,7 +38,11 @@ $0. No new service, key, account or job.
 
 ## Steps
 
-- [ ] 1. `src/standings.js`: keep both numbers per entry; `gaLeaders(data)` (join, rank, tie
+- [x] 1. `src/standings.js`: keep both numbers per entry; `gaLeaders(data)` (join, rank, tie
       rule, safety check); `loadTopFiveGA()`; tests.
-- [ ] 2. G+A list in the league panel; Top 5 G+A tab and table; CSS.
-- [ ] 3. Check 1440 and 390 live with real data, full tests, notes, push; plan DONE.
+- [x] 2. G+A list in the league panel; Top 5 G+A tab and table; CSS.
+- [x] 3. Check 1440 and 390 live with real data, full tests, notes, push; plan DONE.
+
+## Status
+
+LIVE Dec 10. Checked at 1280 and 390 with real ESPN data: each league's three lists show 20; PL G+A has Haaland 12, Evanilson 11, Bruno 9 (5G 4A); Top 5 G+A has Raphinha 24, Lamine Yamal 23, Mbappé 17. No sideways scroll on the phone. 746 tests.

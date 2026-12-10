@@ -1964,10 +1964,15 @@ body.is-phone .bsky-hide-menu button { min-height: 44px; font-size: 13.5px; }
 .stand-more { display: block; margin: 12px auto 2px; height: 32px; padding: 0 14px; border-radius: 999px; background: rgba(255,255,255,.07); color: var(--text); font-size: 13px; font-weight: 500; }
 .stand-more:hover { background: rgba(255,255,255,.11); }
 .stand-leaders { margin-top: 18px; }
-.stand-leaders-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 0 4px 8px; }
+.stand-leaders-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; padding: 0 4px 8px; }
 .stand-leaders-heading { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .stand-leaders-head small { color: var(--text-2); font-size: 11px; }
 .stand-leaders-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.stand-leaders-grid.is-3 > :nth-child(3) { grid-column: 1 / -1; }
+.stand-table.is-ga .ga-who { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.stand-table.is-ga .ga-who small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 10.5px; color: var(--text-2); }
+.stand-table.is-ga .lg { color: var(--text-2); font-size: 11.5px; }
+@media (max-width: 480px) { .stand-table.is-ga .lg { display: none; } }
 .stand-leaders-col { min-width: 0; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); overflow: hidden; }
 .stand-leaders-title { margin: 0; padding: 8px 11px 7px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); border-bottom: 1px solid var(--border); }
 .stand-leaders-list { list-style: none; margin: 0; padding: 2px 0; }
