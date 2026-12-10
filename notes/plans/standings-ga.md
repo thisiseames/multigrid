@@ -6,7 +6,7 @@ GA table of the top 5 leagues put together."
 ## 1. G+A column in each league
 
 - Every soccer Standings page's **Goals & Assists** panel gets a third list, **G+A**, next to Goals
-  and Assists. Top five, with rank, crest, player, club and the total. Each row shows the split
+  and Assists. **All three lists show the top 20** (owner: "Make each list top 20"; was five), with rank, crest, player, club and the total. Each row shows the split
   underneath, e.g. `9 · 5G 4A`.
 - Desktop: three columns. Phone: stacked, same as now.
 
@@ -26,7 +26,9 @@ scorers and top 50 assisters. Every entry carries **both** numbers (e.g. Bruno F
 
 A player missing from both lists has fewer goals than the 50th scorer *and* fewer assists than the
 50th assister, so he cannot reach the top. The code checks this and only shows rows it can prove
-(today in the Premier League the safety line is about 5 G+A; the top five sit at 9+).
+Checked Dec 10 for top 20: every league's 20th G+A is above its safety line (PL 6 vs 5, LaLiga 8 vs 5,
+Bundesliga 6 vs 4, Serie A 6 vs 5, Ligue 1 6 vs 4), so all 20 rows are exact. If a list ever can't
+prove 20, it shows fewer rather than a wrong rank.
 
 Same five reads for the combined table (one per league, fetched in parallel and cached 10 minutes).
 
