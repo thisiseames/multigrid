@@ -1,5 +1,5 @@
 {
- "updated": 1796943308805,
+ "updated": 1796944871315,
  "games": {
   "401873107": {
    "league": "NFL",
@@ -329,52 +329,6 @@
      "id": "PkzC-B2HKA4",
      "title": "Cam Spencer Highlights vs San Antonio Spurs",
      "rank": 1
-    }
-   ]
-  },
-  "401937098": {
-   "league": "NBA",
-   "title": "Cavaliers 105–118 Magic",
-   "start": 1796598000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "Ap_XjK9DX3A",
-     "title": "MAGIC at CAVALIERS | FULL GAME HIGHLIGHTS | December 6, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "XCPFPM1DFAE",
-     "title": "POSTGAME HIGHLIGHTS: ORLANDO MAGIC VS. CLEVELAND CAVALIERS 12.06.26 PRESENTED BY PLANET FITNESS",
-     "rank": 2
-    },
-    {
-     "id": "t23fHGd1Aag",
-     "title": "FULL GAME HIGHLIGHTS: ORLANDO MAGIC VS. CLEVELAND CAVALIERS 12.06.26",
-     "rank": 2
-    }
-   ]
-  },
-  "401937099": {
-   "league": "NBA",
-   "title": "Knicks 112–115 Wizards",
-   "start": 1796598000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "QstK_4blFbs",
-     "title": "WIZARDS at KNICKS | FULL GAME HIGHLIGHTS | December 6, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "aWjjIVMpCSU",
-     "title": "Highlights: Washington Wizards win at New York Knicks",
-     "rank": 1.5
-    },
-    {
-     "id": "dawHZlOf_gI",
-     "title": "Highlights: Anthony Davis drops a 37-point double-double in win against the New York Knicks.",
-     "rank": 1.5
     }
    ]
   },
