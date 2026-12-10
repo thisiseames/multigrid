@@ -1,4 +1,8 @@
-# MULTIGRID iPhone app — plan — WAITING FOR GO (and the owner's yes to the $99 Apple fee)
+# MULTIGRID iPhone app — DROPPED (Dec 10)
+
+Not picked: the owner's "4." was about how badly idea 4 missed, not a pick. Paid ($99/yr) ideas are never pitched. Do not build or re-pitch.
+
+(Original plan below, kept for the record.)
 
 Owner picked **4. A real MULTIGRID iPhone app** from the Dec 10 big-bets brainstorm.
 No code, no sign-up and no payment until the owner says Go **and** explicitly says yes to the cost.
