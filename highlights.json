@@ -1,5 +1,5 @@
 {
- "updated": 1796938618369,
+ "updated": 1796940175052,
  "games": {
   "401873107": {
    "league": "NFL",
@@ -329,24 +329,6 @@
      "id": "PkzC-B2HKA4",
      "title": "Cam Spencer Highlights vs San Antonio Spurs",
      "rank": 1
-    }
-   ]
-  },
-  "401937097": {
-   "league": "NBA",
-   "title": "Jazz 136–109 Bucks",
-   "start": 1796594400000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "wD-rWbh9NO8",
-     "title": "BUCKS at JAZZ | FULL GAME HIGHLIGHTS | December 6, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "pAtz27R4r2A",
-     "title": "Highlights: Bucks 109 - Jazz 136 | 12.06.26",
-     "rank": 1.5
     }
    ]
   },
@@ -1036,12 +1018,6 @@
     "title": "\"We're Not Acting Like The Champions Of England” Melissa REACTS To Tottenham 1-1 Arsenal",
     "published": 1796597127000,
     "source": "DR Sports"
-   },
-   {
-    "id": "bRVhQTL9Lgs",
-    "title": "Florentino Pérez Is Considering Sacking Mourinho! IT'S OVER!!!",
-    "published": 1796594475000,
-    "source": "Adikastakes"
    }
   ]
  }
