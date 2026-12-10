@@ -1,5 +1,5 @@
 {
- "updated": 1796911996718,
+ "updated": 1796913561583,
  "games": {
   "401873095": {
    "league": "NFL",
@@ -479,29 +479,6 @@
      "id": "6uzznwsFAYw",
      "title": "Absolute MADNESS! | SV ELVERSBERG - VFB STUTTGART | Highlights | Matchday 12 – Bundesliga 2026/27",
      "rank": 3
-    }
-   ]
-  },
-  "401884711": {
-   "league": "Bundesliga",
-   "title": "Schalke 0–1 Dortmund",
-   "start": 1796567400000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "_jrb7N98y_M",
-     "title": "Guirassy Goal Wins The REVIERDERBY! | SCHALKE 04 - BORUSSIA DORTMUND | Highlights | Bundesliga",
-     "rank": 3
-    },
-    {
-     "id": "QGu3rjVsVjM",
-     "title": "THE REVIERDERBY IS BACK! | SCHALKE 04 - BORUSSIA DORTMUND | Highlights | Bundesliga",
-     "rank": 3
-    },
-    {
-     "id": "GWcJLlpBHO0",
-     "title": "HIGHLIGHTS OF THE DERBY VICTORY! | Schalke 04 0-1 BVB",
-     "rank": 2
     }
    ]
   },
@@ -1147,6 +1124,12 @@
  "club": {
   "360": [
    {
+    "id": "1nW1VkZpLTc",
+    "title": "I Hate Pochettino",
+    "published": 1796912292000,
+    "source": "Stephen Howson"
+   },
+   {
     "id": "vGvIdtyYUtE",
     "title": "Radamel Falcao: How Van Gaal “Killed” Me + Di Maria at Man United! | What I taught Mbappe",
     "published": 1796904009000,
@@ -1468,12 +1451,6 @@
     "id": "KqYO2CSKOBI",
     "title": "Santos NEEDS To Start! Injury Crisis for Leipzig! 5 Things We Learned... Man United 3-1 Coventry",
     "published": 1796572823000,
-    "source": "Stephen Howson"
-   },
-   {
-    "id": "R_UkbRXGvfo",
-    "title": "They LIED! For NINE Years... City Report Published In Full",
-    "published": 1796567793000,
     "source": "Stephen Howson"
    }
   ]
