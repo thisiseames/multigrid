@@ -1,5 +1,5 @@
 {
- "updated": 1796957351063,
+ "updated": 1796958899231,
  "games": {
   "401873108": {
    "league": "NFL",
@@ -391,7 +391,18 @@
    "title": "Hornets 103–114 Knicks",
    "start": 1796947200000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "QtWh3yGr3sE",
+     "title": "KNICKS at HORNETS | FULL GAME HIGHLIGHTS | December 10, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "2Bl9lcIuoMo",
+     "title": "Game Highlights | Hornets vs Knicks | 12/10/2026",
+     "rank": 2.5
+    }
+   ]
   },
   "401937108": {
    "league": "NBA",
@@ -399,6 +410,11 @@
    "start": 1796947200000,
    "sources": "feeds",
    "videos": [
+    {
+     "id": "jheOYGIMez4",
+     "title": "BULLS at MAGIC | FULL GAME HIGHLIGHTS | December 10, 2026",
+     "rank": 3.5
+    },
     {
      "id": "mdIO1mKPqbQ",
      "title": "POSTGAME HIGHLIGHTS: CHICAGO BULLS VS. ORLANDO MAGIC 12.10.26 PRESENTED BY PLANET FITNESS",
@@ -416,7 +432,38 @@
    "title": "Wizards 106–105 Pacers",
    "start": 1796947200000,
    "sources": "feeds",
+   "videos": [
+    {
+     "id": "VEvyScgpPmw",
+     "title": "PACERS at WIZARDS | FULL GAME HIGHLIGHTS | December 10, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "N1xVDjtKoQY",
+     "title": "Pascal Siakam Leads Indiana Pacers with 20 Points Against the Wizards | Full Game Highlights",
+     "rank": 0.5
+    }
+   ]
+  },
+  "401937110": {
+   "league": "NBA",
+   "title": "Nets 121–116 Pelicans",
+   "start": 1796949000000,
+   "sources": "feeds",
    "videos": []
+  },
+  "401937111": {
+   "league": "NBA",
+   "title": "Heat 139–89 Cavaliers",
+   "start": 1796949000000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "w-ahUKaLZW0",
+     "title": "CAVALIERS at HEAT | FULL GAME HIGHLIGHTS | December 10, 2026",
+     "rank": 3.5
+    }
+   ]
   },
   "401938680": {
    "league": "NBA",
