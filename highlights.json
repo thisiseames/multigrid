@@ -1,5 +1,5 @@
 {
- "updated": 1797018598888,
+ "updated": 1797020161259,
  "games": {
   "401873108": {
    "league": "NFL",
@@ -34,24 +34,6 @@
      "id": "1h7tYm5VN4k",
      "title": "Minnesota Vikings Game Highlights vs. New England Patriots | Week 14",
      "rank": 2
-    }
-   ]
-  },
-  "401882778": {
-   "league": "LaLiga",
-   "title": "Sevilla 6–1 Málaga",
-   "start": 1796673600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "c4ziVOyzkeU",
-     "title": "SEVILLA FC 6 - 1 MÁLAGA CF | RESUMEN LALIGA EA SPORTS",
-     "rank": 3.5
-    },
-    {
-     "id": "PldoJDlblSk",
-     "title": "Sevilla FC - Málaga CF (6-1) LALIGA | Resumen",
-     "rank": 2.5
     }
    ]
   },
