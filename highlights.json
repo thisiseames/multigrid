@@ -1,5 +1,5 @@
 {
- "updated": 1796968267168,
+ "updated": 1796969838641,
  "games": {
   "401873108": {
    "league": "NFL",
@@ -568,12 +568,31 @@
    "title": "Lakers 119–120 Jazz",
    "start": 1796958000000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "SieaDZD8-LM",
+     "title": "JAZZ at LAKERS | FULL GAME HIGHLIGHTS | December 10, 2026",
+     "rank": 3.5
+    }
+   ]
   },
   "401937116": {
    "league": "NBA",
    "title": "Kings 109–106 Timberwolves",
    "start": 1796958000000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "jhrTh9xRZ_g",
+     "title": "TIMBERWOLVES at KINGS | FULL GAME HIGHLIGHTS | December 10, 2026",
+     "rank": 3.5
+    }
+   ]
+  },
+  "401937117": {
+   "league": "NBA",
+   "title": "Clippers 113–127 Rockets",
+   "start": 1796959800000,
    "sources": "feeds",
    "videos": []
   },
