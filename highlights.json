@@ -1,5 +1,5 @@
 {
- "updated": 1796958899231,
+ "updated": 1796960455884,
  "games": {
   "401873108": {
    "league": "NFL",
@@ -439,9 +439,14 @@
      "rank": 3.5
     },
     {
-     "id": "N1xVDjtKoQY",
-     "title": "Pascal Siakam Leads Indiana Pacers with 20 Points Against the Wizards | Full Game Highlights",
-     "rank": 0.5
+     "id": "g4VBWnnGrcY",
+     "title": "Highlights: Washington Wizards vs Indiana Pacers",
+     "rank": 2
+    },
+    {
+     "id": "vRwuQHWFrFQ",
+     "title": "Highlights: AJ Dybantsa records a double-double in win vs Indiana Pacers.",
+     "rank": 2
     }
    ]
   },
@@ -450,7 +455,18 @@
    "title": "Nets 121–116 Pelicans",
    "start": 1796949000000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "3p1QhexahT0",
+     "title": "Zion Williamson Highlights vs. Brooklyn Nets 12/10/2026",
+     "rank": 0.5
+    },
+    {
+     "id": "0VlZk6gZwcI",
+     "title": "Trey Murphy III Highlights vs. Brooklyn Nets 12/10/2026",
+     "rank": 0.5
+    }
+   ]
   },
   "401937111": {
    "league": "NBA",
@@ -465,6 +481,13 @@
     }
    ]
   },
+  "401937112": {
+   "league": "NBA",
+   "title": "Bucks 119–130 Raptors",
+   "start": 1796950800000,
+   "sources": "feeds",
+   "videos": []
+  },
   "401938680": {
    "league": "NBA",
    "title": "76ers 93–110 Pistons",
@@ -477,6 +500,13 @@
      "rank": 3.5
     }
    ]
+  },
+  "401938765": {
+   "league": "NBA",
+   "title": "Mavericks 129–95 Trail Blazers",
+   "start": 1796950800000,
+   "sources": "feeds",
+   "videos": []
   }
  },
  "clubs": {
