@@ -1,5 +1,5 @@
 {
- "updated": 1796960455884,
+ "updated": 1796962021148,
  "games": {
   "401873108": {
    "league": "NFL",
@@ -457,6 +457,11 @@
    "sources": "feeds",
    "videos": [
     {
+     "id": "sUgk0WL2Xe8",
+     "title": "PELICANS at NETS | FULL GAME HIGHLIGHTS | December 10, 2026",
+     "rank": 3.5
+    },
+    {
      "id": "3p1QhexahT0",
      "title": "Zion Williamson Highlights vs. Brooklyn Nets 12/10/2026",
      "rank": 0.5
@@ -486,7 +491,13 @@
    "title": "Bucks 119–130 Raptors",
    "start": 1796950800000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "ZPnoLuaKMKU",
+     "title": "RAPTORS at BUCKS | FULL GAME HIGHLIGHTS | December 10, 2026",
+     "rank": 3.5
+    }
+   ]
   },
   "401938680": {
    "league": "NBA",
@@ -506,7 +517,18 @@
    "title": "Mavericks 129–95 Trail Blazers",
    "start": 1796950800000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "x9aN7xeQvCE",
+     "title": "TRAIL BLAZERS at MAVERICKS | FULL GAME HIGHLIGHTS | December 10, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "G3-ldxpQp0k",
+     "title": "Game Highlights: Portland Trail Blazers 95, Dallas Mavericks 129 | Dec. 10, 2026",
+     "rank": 2
+    }
+   ]
   }
  },
  "clubs": {
