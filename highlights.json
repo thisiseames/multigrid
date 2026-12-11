@@ -1,5 +1,5 @@
 {
- "updated": 1796946430484,
+ "updated": 1796947988331,
  "games": {
   "401873107": {
    "league": "NFL",
@@ -329,42 +329,6 @@
      "id": "PkzC-B2HKA4",
      "title": "Cam Spencer Highlights vs San Antonio Spurs",
      "rank": 1
-    }
-   ]
-  },
-  "401937100": {
-   "league": "NBA",
-   "title": "Timberwolves 105–104 Clippers",
-   "start": 1796601600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "tLZRkWccOa4",
-     "title": "CLIPPERS at TIMBERWOLVES | FULL GAME HIGHLIGHTS | December 6, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "jJ6zvOJEK_w",
-     "title": "Season High 35 Points | Brandon Ingram vs. Timberwolves | Highlights | LA Clippers",
-     "rank": 0.5
-    }
-   ]
-  },
-  "401937101": {
-   "league": "NBA",
-   "title": "Thunder 113–117 Lakers",
-   "start": 1796601600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "wSxeehGIQNQ",
-     "title": "LAKERS at THUNDER | FULL GAME HIGHLIGHTS | December 6, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "YFMe6D7IuKY",
-     "title": "EXTENDED: LAKERS at THUNDER | FULL GAME HIGHLIGHTS | December 6, 2026",
-     "rank": 3.5
     }
    ]
   },
