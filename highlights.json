@@ -1,5 +1,5 @@
 {
- "updated": 1796966713587,
+ "updated": 1796968267168,
  "games": {
   "401873108": {
    "league": "NFL",
@@ -549,6 +549,33 @@
      "rank": 1
     }
    ]
+  },
+  "401937114": {
+   "league": "NBA",
+   "title": "Warriors 142–117 Nuggets",
+   "start": 1796958000000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "x2OmIEz5u3E",
+     "title": "NUGGETS at WARRIORS | FULL GAME HIGHLIGHTS | December 10, 2026",
+     "rank": 3.5
+    }
+   ]
+  },
+  "401937115": {
+   "league": "NBA",
+   "title": "Lakers 119–120 Jazz",
+   "start": 1796958000000,
+   "sources": "feeds",
+   "videos": []
+  },
+  "401937116": {
+   "league": "NBA",
+   "title": "Kings 109–106 Timberwolves",
+   "start": 1796958000000,
+   "sources": "feeds",
+   "videos": []
   },
   "401938680": {
    "league": "NBA",
