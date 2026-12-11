@@ -1,5 +1,5 @@
 {
- "updated": 1796963587829,
+ "updated": 1796965152666,
  "games": {
   "401873108": {
    "league": "NFL",
@@ -19,7 +19,18 @@
    "title": "Patriots 9–10 Vikings",
    "start": 1796951700000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "79_H9Smw_rM",
+     "title": "Minnesota Vikings vs New England Patriots Game Highlights | 2026 NFL Season Week 14",
+     "rank": 3.5
+    },
+    {
+     "id": "jQHj3GJuVxE",
+     "title": "New England Patriots vs. Minnesota Vikings Game Highlights | 2026 NFL Season",
+     "rank": 2.5
+    }
+   ]
   },
   "401875011": {
    "league": "Serie A",
@@ -521,7 +532,18 @@
    "title": "Suns 104–123 Thunder",
    "start": 1796954400000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "NxZgjTQ3YFQ",
+     "title": "THUNDER at SUNS | FULL GAME HIGHLIGHTS | December 10, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "ltxsOtYXPvA",
+     "title": "Dillon Brooks 30+ PTS IN BACK-TO-BACK GAMES | Player Highlights vs Oklahoma City Thunder",
+     "rank": 1
+    }
+   ]
   },
   "401938680": {
    "league": "NBA",
