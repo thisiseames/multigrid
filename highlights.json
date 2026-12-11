@@ -1,29 +1,6 @@
 {
- "updated": 1796951094580,
+ "updated": 1796952655834,
  "games": {
-  "401873107": {
-   "league": "NFL",
-   "title": "Steelers 13–10 Texans",
-   "start": 1796606400000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "RwSes5_Izy8",
-     "title": "Houston Texans vs Pittsburgh Steelers Game Highlights | 2026 NFL Season Week 13",
-     "rank": 3.5
-    },
-    {
-     "id": "gjozXTNj8pY",
-     "title": "Texans vs. Steelers Week 13 SNF Recap | NFL Daily",
-     "rank": 3
-    },
-    {
-     "id": "x0tzkBz4sxo",
-     "title": "Recapping The 13-10 Victory Against The Texans | SNR Drive (Dec.7) | Pittsburgh Steelers",
-     "rank": 2.5
-    }
-   ]
-  },
   "401873108": {
    "league": "NFL",
    "title": "Seahawks 36–10 Cowboys",
