@@ -55,7 +55,7 @@ import { agoTime, lengthSeconds, rundownStories, showsLine } from './rundown.js'
 import { storyWords } from './story-video.js';
 import { REWIND_CHANNEL, broadcastInfo, broadcastName, hasanBroadcasts, rememberBroadcast, streamClock, twitchProfile, twitchStatus, viewerCount, vodInput } from './twitch.js';
 import { kickClips, kickStatus } from './kick.js';
-import { liveAccountOf as liveAccountFor, parseLiveInput } from './live-accounts.js';
+import { liveAccountOf as liveAccountFor, parseLiveInput, playableLive } from './live-accounts.js';
 import { resolveYouTubeChannel, youtubeLiveStatus } from './youtube-live.js';
 import { daysBetween, hourText, loadWeather, weatherIcon, weatherWords } from './weather.js';
 import { loadMarkets, showMarkets } from './markets.js';
@@ -9035,6 +9035,13 @@ const liveStatusFor = (input) => {
 
 const liveStatusBadge = (status) => {
   if (!status) return el('span', { class: 'live-badge is-small is-offline', textContent: 'Checking' });
+  if (status.unknown) {
+    return el('span', {
+      class: 'live-badge is-small is-offline',
+      textContent: 'Unknown',
+      title: status.error || 'The last check failed',
+    });
+  }
   const badge = status.live ? liveTag() : el('span', { class: 'live-badge is-small is-offline', textContent: 'Offline' });
   // From the last visit, until this visit's check answers: shown lighter.
   if (status.stale) { badge.classList.add('is-stale'); badge.title = 'Last check — updating'; }
@@ -9073,18 +9080,18 @@ function afterLiveStatuses() {
     // Every account's last answer is kept until its own fresh check replaces it, so a refresh never turns a LIVE back
     // into "Checking…" (a kept one keeps its original time).
     for (const [key, status] of liveStatus) {
-      keep[key] = { live: Boolean(status?.live), title: status?.title || '', viewers: status?.viewers || 0, name: status?.name || '', username: status?.username || '', avatar: status?.avatar || status?.logo || '', at: status?.at || Date.now() };
+      keep[key] = { live: Boolean(status?.live), unknown: Boolean(status?.unknown), error: status?.error || '', title: status?.title || '', viewers: status?.viewers || 0, name: status?.name || '', username: status?.username || '', avatar: status?.avatar || status?.logo || '', at: status?.at || Date.now() };
     }
     if (Object.keys(keep).length) localStorage.setItem(LIVE_STATUS_KEY, JSON.stringify(keep));
   } catch { /* not kept */ }
   const accounts = savedLiveAccounts();
   const cardSignature = JSON.stringify(accounts.map((account) => {
     const status = liveStatus.get(account.key);
-    return [account.key, Boolean(status?.live), status?.title || '', status?.username || '', Boolean(status?.stale)];
+    return [account.key, Boolean(status?.live), Boolean(status?.unknown), status?.error || '', status?.title || '', status?.username || '', Boolean(status?.stale)];
   }));
   const menuSignature = JSON.stringify(accounts.map((account) => {
     const status = liveStatus.get(account.key);
-    return [account.key, Boolean(status?.live), status?.title || '', status?.username || '', status?.name || '', status?.viewers || 0, Boolean(status?.stale)];
+    return [account.key, Boolean(status?.live), Boolean(status?.unknown), status?.error || '', status?.title || '', status?.username || '', status?.name || '', status?.viewers || 0, Boolean(status?.stale)];
   }));
   const cardChanged = cardSignature !== liveSignature;
   if (cardChanged) {
@@ -9127,7 +9134,15 @@ async function refreshLiveStatuses() {
     const checkOne = async (account) => {
       let reply = null;
       if (account.platform === 'tiktok') {
-        if (!sound) return;
+        if (!sound) {
+          // No extension means no TikTok live can open, so none should glow red.
+          const current = liveStatus.get(account.key);
+          if (current?.live) {
+            liveStatus.set(account.key, { ...current, live: false, unknown: true, error: 'TikTok LIVE needs the MULTIGRID Sound extension.' });
+            afterLiveStatusesSoon();
+          }
+          return;
+        }
         reply = await lookupTikTokLive(account.username);
       } else if (account.platform === 'twitch') {
         reply = await twitchStatus(account.username);
@@ -9135,7 +9150,33 @@ async function refreshLiveStatuses() {
       } else if (account.platform === 'kick') {
         reply = await kickStatus(account.username);
       }
-      if (reply && !reply.error) { liveStatus.set(account.key, { ...reply, at: Date.now() }); afterLiveStatusesSoon(); }
+      const current = liveStatus.get(account.key);
+      if (reply?.error) {
+        // A failed check is not a live. Keep the avatar, but never keep the red badge.
+        liveStatus.set(account.key, {
+          ...(current || {}),
+          live: false,
+          unknown: true,
+          error: reply.error,
+          at: Date.now(),
+        });
+        afterLiveStatusesSoon();
+        return;
+      }
+      if (!reply) return;
+      const unplayable = account.platform === 'tiktok' && reply.live && !playableLive(reply);
+      const status = unplayable
+        ? { ...reply, live: false, unknown: true, error: 'TikTok did not return a playable stream.' }
+        : reply;
+      liveStatus.set(account.key, {
+        ...status,
+        avatar: status.avatar || current?.avatar || '',
+        nickname: status.nickname || current?.nickname || '',
+        unknown: Boolean(status.unknown),
+        error: status.error || '',
+        at: Date.now(),
+      });
+      afterLiveStatusesSoon();
     };
     const worker = async () => { while (nextAccount < quick.length) await checkOne(quick[nextAccount++]).catch(() => {}); };
     await Promise.all(Array.from({ length: 6 }, worker));
@@ -21766,7 +21807,7 @@ function buildLiveMenu() {
     const handle = platform === 'tiktok' ? `@${account.username}` : platform === 'youtube' ? 'YouTube' : account.username;
     const sub = status?.live
       ? [handle, status.viewers ? `${viewerCount(status.viewers)} watching` : ''].filter(Boolean).join(' · ')
-      : `${handle} · ${status ? 'Offline' : 'Checking…'}`;
+      : `${handle} · ${status ? (status.unknown ? 'Check failed' : 'Offline') : 'Checking…'}`;
     const display = (platform === 'twitch' || platform === 'kick') && status?.name
       && status.name.toLocaleLowerCase() === String(account.handle).toLocaleLowerCase()
       ? status.name : account.item.name;

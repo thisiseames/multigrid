@@ -11,6 +11,7 @@
 // Problems are reported through onError(message). Only a parsed source's address is ever
 // used: nothing pasted by the user reaches the page as HTML.
 
+import { readTikTokLiveInfo, tiktokLiveInfoUrl } from '../extension/live.js';
 import { isPetVideo, loadBlueskyVideos } from './bluesky.js';
 import { mergeShortsAfter, readShortsSettings, roundRobinShorts, selectedShortsChannels, uniqueYouTubeChannels, markShortSeen, readShortsSeen } from './shorts.js';
 import { chooseAgain, findFile, reopen } from './local-files.js';
@@ -1204,15 +1205,43 @@ function tiktokFeedPlayer(source, options) {
 /* ---------- TikTok LIVE ---------- */
 
 let liveLookupId = 0;
+const readerLiveCache = new Map();
+const readerLiveInflight = new Map();
 
-/** Asks the MULTIGRID Sound extension to look up a TikTok live room. */
-export function lookupTikTokLive(username) {
+/** A one-at-a-time reader lookup, used only when the extension cannot answer (for example the old 403 path). */
+function readerTikTokLive(username) {
+  const name = String(username || '').replace(/^@/, '').trim().toLocaleLowerCase();
+  if (!name) return Promise.resolve({ error: 'That isn’t a TikTok username.' });
+  const cached = readerLiveCache.get(name);
+  if (cached && Date.now() - cached.at < 20000) return Promise.resolve(cached.value);
+  const running = readerLiveInflight.get(name);
+  if (running) return running;
+  const task = (async () => {
+    const response = await fetch(`https://r.jina.ai/${tiktokLiveInfoUrl(name)}`, {
+      headers: { 'X-Return-Format': 'text', Accept: 'text/plain' },
+      signal: AbortSignal.timeout?.(25000),
+    });
+    if (!response.ok) throw new Error(`TikTok reader answered ${response.status}.`);
+    const value = readTikTokLiveInfo(JSON.parse(await response.text()), name);
+    readerLiveCache.set(name, { at: Date.now(), value });
+    return value;
+  })().catch((error) => ({ error: error.message || 'TikTok LIVE did not answer.' }));
+  readerLiveInflight.set(name, task);
+  return task.finally(() => readerLiveInflight.delete(name));
+}
+
+/**
+ * Asks the MULTIGRID Sound extension to look up a TikTok live room. When `fallback` is set,
+ * a failed extension lookup is retried through the free reader, so opening a live can still
+ * work before the extension has been reloaded.
+ */
+export function lookupTikTokLive(username, { fallback = false } = {}) {
   if (!hasSoundExtension()) {
     return Promise.resolve({
       error: 'TikTok LIVE needs the MULTIGRID Sound extension. Enable it in Chrome, then reload this tile.',
     });
   }
-  return new Promise((resolve) => {
+  const asked = new Promise((resolve) => {
     const id = `live-${++liveLookupId}`;
     let done = false;
     let timer = null;
@@ -1233,6 +1262,11 @@ export function lookupTikTokLive(username) {
       error: 'The MULTIGRID Sound extension did not answer. Reload it in chrome://extensions, then reload this tile.',
     }), 12000);
     window.postMessage({ multigridLive: { id, username } }, '*');
+  });
+  if (!fallback) return asked;
+  return asked.then((reply) => {
+    if (!reply?.error) return reply;
+    return readerTikTokLive(username).then((retry) => (retry?.error ? reply : retry));
   });
 }
 
@@ -1387,7 +1421,7 @@ function tiktokLivePlayer(source, options) {
 
   const poll = async () => {
     if (stopped) return;
-    const reply = await lookupTikTokLive(username);
+    const reply = await lookupTikTokLive(username, { fallback: true });
     if (stopped) return;
     if (reply?.error) {
       pollTimer = setTimeout(poll, 30000);
@@ -1408,7 +1442,7 @@ function tiktokLivePlayer(source, options) {
     failing = false;
     fallbackTried = false;
     setStatus(`@${username}`, 'Looking for this live…');
-    const reply = await lookupTikTokLive(username);
+    const reply = await lookupTikTokLive(username, { fallback: true });
     if (stopped) return;
     if (reply?.error) {
       setStatus('TikTok LIVE', reply.error, true);

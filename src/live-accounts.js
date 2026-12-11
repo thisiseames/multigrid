@@ -7,6 +7,11 @@ import { parseYouTubeLiveInput, youtubeChannelIdOf } from './youtube-live.js';
 
 export const LIVE_PLATFORMS = ['tiktok', 'twitch', 'kick', 'youtube'];
 
+/** A TikTok answer only counts as LIVE when it also carries a stream the player can open. */
+export const playableLive = (reply) => Boolean(reply?.live && !reply?.error
+  && Array.isArray(reply.streams)
+  && reply.streams.some((stream) => stream?.flv || stream?.hls));
+
 const TWITCH_NAME = /^\w{2,25}$/;
 const KICK_NAME = /^[A-Za-z0-9_.-]{2,30}$/;
 const LINK = /^(?:(?:https?:)?\/\/|[\w-]+(?:\.[\w-]+)+[/:?#]|[\w-]+(?:\.[\w-]+)+$)/i;
