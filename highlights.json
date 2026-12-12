@@ -1,5 +1,5 @@
 {
- "updated": 1797097113317,
+ "updated": 1797098689312,
  "games": {
   "401873109": {
    "league": "NFL",
@@ -199,7 +199,7 @@
    "videos": [
     {
      "id": "IO8AQt8GMF0",
-     "title": "INSANE First Halftime! | BORUSSIA DORTMUND - FC AUGSBURG | Highlights | Matchday 13 – Bundesliga",
+     "title": "INSANE First Half! | BORUSSIA DORTMUND - FC AUGSBURG | Highlights | Matchday 13 – Bundesliga",
      "rank": 3
     }
    ]
@@ -325,13 +325,6 @@
    "sources": "feeds",
    "videos": []
   },
-  "401915290": {
-   "league": "Champions League",
-   "title": "Viking FK 3–2 Feyenoord",
-   "start": 1796751900000,
-   "sources": "feeds",
-   "videos": []
-  },
   "401915365": {
    "league": "Champions League",
    "title": "Stuttgart 0–1 Lille",
@@ -402,13 +395,6 @@
      "rank": 1.5
     }
    ]
-  },
-  "401915372": {
-   "league": "Champions League",
-   "title": "Villarreal 4–2 Sabah",
-   "start": 1796751900000,
-   "sources": "feeds",
-   "videos": []
   },
   "401937079": {
    "league": "NBA",
