@@ -1,5 +1,5 @@
 {
- "updated": 1797034517953,
+ "updated": 1797039331878,
  "window": {
   "name": "Summer 2026",
   "playlist": "4658365"
@@ -283,6 +283,14 @@
  ],
  "league": [
   {
+   "club": "Coventry City",
+   "player": "Raphael",
+   "direction": "out",
+   "kind": "Loan out",
+   "date": 1788307620000,
+   "link": "https://www.ccfc.co.uk/news/2026/september/01/raphael-joins-burton-albion-on-loan/"
+  },
+  {
    "club": "Crystal Palace",
    "player": "Quinten Timber",
    "direction": "in",
@@ -299,36 +307,36 @@
    "link": "https://www.mancity.com/news/mens/enzo-fernandez-signs-for-city-63923893"
   },
   {
-   "club": "Ipswich",
-   "player": "Chiedozie Ogbene",
-   "direction": "out",
-   "kind": "Loan out",
-   "date": 1788298320000,
-   "link": "https://www.itfc.co.uk/news/2026/september/01/chieo-moves-to-lincoln/"
-  },
-  {
-   "club": "Hull City",
-   "player": "Brooke Norton-Cuffy",
+   "club": "Leeds United",
+   "player": "Melvin Bard",
    "direction": "in",
-   "kind": "Signed",
-   "date": 1788298140000,
-   "link": "https://www.wearehullcity.co.uk/news/2026/september/01/norton-cuffy-joins-hull-city-as-drameh-departs/"
+   "kind": "Loan in",
+   "date": 1788299280000,
+   "link": "https://www.leedsunited.com/en/news/melvin-bard-signs-for-leeds-united"
   },
   {
-   "club": "Arsenal",
-   "player": "Ethan Nwaneri",
+   "club": "Nottingham Forest",
+   "player": "Zach Abbott",
    "direction": "out",
    "kind": "Loan out",
-   "date": 1788286560000,
-   "link": "https://www.arsenal.com/news/ethan-nwaneri-joins-borussia-dortmund-on-loan-aQN7v3e8JvAT"
+   "date": 1788287100000,
+   "link": "https://www.nottinghamforest.co.uk/news/2026/september/01/abbott-signs-new-contract--joins-southampton-on-loan/"
   },
   {
-   "club": "Brighton & Hove Albion",
-   "player": "Carlos Baleba",
+   "club": "Newcastle",
+   "player": "Nick Woltemade",
+   "direction": "out",
+   "kind": "Loan out",
+   "date": 1788284760000,
+   "link": "https://www.newcastleunited.com/en/news/nick-woltemade-completes-juventus-loan-switch"
+  },
+  {
+   "club": "Liverpool",
+   "player": "Stefan Bajcetic",
    "direction": "out",
    "kind": "Sold",
-   "date": 1787672160000,
-   "link": "https://www.brightonandhovealbion.com/media-article/carlos-baleba-joins-manchester-united"
+   "date": 1788201240000,
+   "link": "https://www.liverpoolfc.com/news/stefan-bajcetic-completes-permanent-transfer-celta-vigo"
   },
   {
    "club": "Man Utd",
@@ -339,36 +347,20 @@
    "link": "https://www.manutd.com/en/news/carlos-baleba-joins-united"
   },
   {
-   "club": "Coventry City",
-   "player": "Stephen Mfuni",
-   "direction": "in",
-   "kind": "Loan in",
-   "date": 1787139840000,
-   "link": "https://www.ccfc.co.uk/news/2026/august/30/coventry-city-sign-stephen-mfuni-on-loan-from-manchester-city/"
-  },
-  {
-   "club": "Leeds United",
-   "player": "Nico Elvedi",
+   "club": "Chelsea",
+   "player": "Valentin Barco",
    "direction": "in",
    "kind": "Signed",
-   "date": 1787133840000,
-   "link": "https://www.leedsunited.com/en/news/leeds-united-sign-nico-elvedi?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
+   "date": 1785599220000,
+   "link": "https://www.chelseafc.com/en/news/article/valentin-barco-signs-for-chelsea/?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
   },
   {
-   "club": "Nottingham Forest",
-   "player": "Steven Benda",
+   "club": "Hull City",
+   "player": "Konstantinos Tzolakis",
    "direction": "in",
    "kind": "Signed",
-   "date": 1786446300000,
-   "link": "https://www.nottinghamforest.co.uk/news/2026/august/15/steven-benda-joins-forest/?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
-  },
-  {
-   "club": "Aston Villa",
-   "player": "Andres Garcia",
-   "direction": "out",
-   "kind": "Loan out",
-   "date": 1784192940000,
-   "link": "https://www.avfc.co.uk/news/2026/july/16/news-garcia-makes-getafe-loan-move/?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
+   "date": 1784911740000,
+   "link": "https://www.wearehullcity.co.uk/news/2026/august/05/tzolakis-completes-hull-city-move/?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
   },
   {
    "club": "AFC Bournemouth",
@@ -377,14 +369,6 @@
    "kind": "Loan in",
    "date": 1784041560000,
    "link": "https://www.afcb.co.uk/news/2026/august/25/michele-di-gregorio-joins-afc-bournemouth-on-loan/"
-  },
-  {
-   "club": "Brentford",
-   "player": "Callum Wilson",
-   "direction": "in",
-   "kind": "Signed",
-   "date": 1783592580000,
-   "link": "https://www.brentfordfc.com/en/news/article/first-team-brentford-sign-callum-wilson-transfer-west-ham-united?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
   },
   {
    "club": "Everton",
@@ -396,51 +380,67 @@
   },
   {
    "club": "Sunderland",
-   "player": "Alfie Pollock",
-   "direction": "in",
-   "kind": "Signed",
-   "date": 1781798160000,
-   "link": "https://www.safc.com/news/2026/august/14/alfie-pollock-signs-for-safc-u18-squad-from-glenavon/"
+   "player": "Harrison Jones",
+   "direction": "out",
+   "kind": "Sold",
+   "date": 1781803200000,
+   "link": "https://www.safc.com/news/2026/june/18/harrison-jones-joins-peterborough-united/?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
+  },
+  {
+   "club": "Brighton & Hove Albion",
+   "player": "Joel Veltman",
+   "direction": "out",
+   "kind": "Released",
+   "date": 1781284260000,
+   "link": "https://www.brightonandhovealbion.com/media-article/mft-transfer-news-joel-veltman-departs-july-2026?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
   },
   {
    "club": "Fulham",
-   "player": "Harry Wilson",
+   "player": "Matt Dibley-Dias",
    "direction": "out",
-   "kind": "Released",
+   "kind": "Loan out",
    "date": 1780923060000,
-   "link": "https://www.fulhamfc.com/news/2026/july/08/harry-wilson-leaves-fulham/?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
+   "link": "https://www.fulhamfc.com/news/2026/august/26/newport-loan-for-dibley-dias/"
   },
   {
-   "club": "Chelsea",
-   "player": "Harrison Murray-Campbell",
+   "club": "Arsenal",
+   "player": "Gabriel Jesus",
    "direction": "out",
-   "kind": "Loan out",
+   "kind": "Sold",
    "date": 1770732420000,
-   "link": "https://www.chelseafc.com/en/news/article/murray-campbell-moves-to-belgian-top-division-on-loan?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
+   "link": "https://www.arsenal.com/news/gabriel-jesus-joins-fc-barcelona-aIweE9b0CIaV"
   },
   {
-   "club": "Newcastle",
-   "player": "Odysseas Vlachodimos",
+   "club": "Brentford",
+   "player": "Reiss Nelson",
    "direction": "out",
-   "kind": "Loan out",
-   "date": 1770732420000,
-   "link": "https://www.newcastleunited.com/en/news/odysseas-rejoins-sevilla-on-season-long-loan?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
+   "kind": "End of loan",
+   "date": 1770077640000,
+   "link": "https://www.brentfordfc.com/en/news/article/first-team-ryan-trevitt-departs-brentford-reiss-nelson-returns-arsenal?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
   },
   {
-   "club": "Liverpool",
-   "player": "Ibrahima Konate",
+   "club": "Aston Villa",
+   "player": "Leon Bailey",
    "direction": "out",
-   "kind": "Released",
+   "kind": "Sold",
    "date": 1769947380000,
-   "link": "https://www.liverpoolfc.com/news/ibrahima-konate-leave-liverpool-fc?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
+   "link": "https://x.com/astonvilla/status/2095266299064762481?s=46"
+  },
+  {
+   "club": "Ipswich",
+   "player": "Chuba Akpom",
+   "direction": "in",
+   "kind": "Signed",
+   "date": 1766753460000,
+   "link": "https://www.itfc.co.uk/news/2026/may/05/permanent-deal-for-chuba/?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
   },
   {
    "club": "Tottenham Hotspur",
-   "player": "Blake Irow",
+   "player": "Mason Melia",
    "direction": "out",
    "kind": "Loan out",
    "date": 1765887480000,
-   "link": "https://www.tottenhamhotspur.com/news/1081426/academy-cheshunt-stint-for-blake?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
+   "link": "https://www.tottenhamhotspur.com/news/1081608/lincoln-loan-for-melia"
   }
  ],
  "spent": "",
