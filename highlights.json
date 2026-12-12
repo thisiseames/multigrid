@@ -1,5 +1,5 @@
 {
- "updated": 1797112855863,
+ "updated": 1797114458187,
  "games": {
   "401873109": {
    "league": "NFL",
@@ -229,7 +229,13 @@
    "title": "Betis 1–1 Racing",
    "start": 1797105600000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "SoC323BTYkA",
+     "title": "REAL BETIS 1 - 1 R. RACING CLUB | RESUMEN LALIGA EA SPORTS",
+     "rank": 3.5
+    }
+   ]
   },
   "401882849": {
    "league": "LaLiga",
@@ -1172,12 +1178,6 @@
     "title": "We Got Away With It! United 1-1 RB Leipzig",
     "published": 1796769213000,
     "source": "Stephen Howson"
-   },
-   {
-    "id": "i3KF6wjIFhg",
-    "title": "What We Learnt From Manchester United 1-1 RB Leipzig",
-    "published": 1796768319000,
-    "source": "MinaFootball"
    }
   ]
  }
