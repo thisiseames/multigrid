@@ -1,5 +1,5 @@
 {
- "updated": 1797114458187,
+ "updated": 1797116035111,
  "games": {
   "401873109": {
    "league": "NFL",
@@ -898,6 +898,18 @@
  "club": {
   "360": [
    {
+    "id": "Jp79BJjJbPM",
+    "title": "Barcelona Fans Are Ungrateful, They Don’t Deserve Hansi Flick💔",
+    "published": 1797114847000,
+    "source": "Adikastakes"
+   },
+   {
+    "id": "lzFQ8LqKamc",
+    "title": "Palace vs Manchester United: Victory Takes Poch's Men Out of the Bottom Three",
+    "published": 1797114589000,
+    "source": "No Question About That"
+   },
+   {
     "id": "Eg8D2jpTUu4",
     "title": "Manchester City Were Lucky to Escape With a Draw Against Chelsea!",
     "published": 1797111562000,
@@ -1166,18 +1178,6 @@
     "title": "TAKE THE POINT AND RUN! (Man United 1-1 RB Leipzig)",
     "published": 1796771035000,
     "source": "Lyes"
-   },
-   {
-    "id": "6jnNf5EWiB0",
-    "title": "What We Learned From Barcelona vs Man City... | Man United 1-1 Leipzig",
-    "published": 1796770426000,
-    "source": "Culture Cams"
-   },
-   {
-    "id": "m5srNN8uOTM",
-    "title": "We Got Away With It! United 1-1 RB Leipzig",
-    "published": 1796769213000,
-    "source": "Stephen Howson"
    }
   ]
  }
