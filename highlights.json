@@ -1,5 +1,5 @@
 {
- "updated": 1797032873082,
+ "updated": 1797034463713,
  "games": {
   "401873108": {
    "league": "NFL",
@@ -325,24 +325,6 @@
     {
      "id": "PkzC-B2HKA4",
      "title": "Cam Spencer Highlights vs San Antonio Spurs",
-     "rank": 1
-    }
-   ]
-  },
-  "401937103": {
-   "league": "NBA",
-   "title": "Pacers 138–110 Heat",
-   "start": 1796688000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "oguARreBiiw",
-     "title": "HEAT at PACERS | FULL GAME HIGHLIGHTS | December 7, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "dvJVIBW3SG0",
-     "title": "Tyrese Haliburton DROPS 33 POINTS to Lead Pacers to BIG WIN Over Heat | Full Game Highlights",
      "rank": 1
     }
    ]
@@ -839,6 +821,12 @@
  },
  "club": {
   "360": [
+   {
+    "id": "P-kPPCHiveY",
+    "title": "Frank Bruno Decides On AJ Or Tyson Fury!",
+    "published": 1797033986000,
+    "source": "DR Sports"
+   },
    {
     "id": "iP-yfYiK_AU",
     "title": "EXCLUSIVE: January Transfer Plans, Injury Returns & The Fight To Save Man United's Season 💪",
