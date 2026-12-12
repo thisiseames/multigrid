@@ -1,5 +1,5 @@
 {
- "updated": 1797036076557,
+ "updated": 1797037691544,
  "games": {
   "401873108": {
    "league": "NFL",
@@ -325,42 +325,6 @@
     {
      "id": "PkzC-B2HKA4",
      "title": "Cam Spencer Highlights vs San Antonio Spurs",
-     "rank": 1
-    }
-   ]
-  },
-  "401937105": {
-   "league": "NBA",
-   "title": "Bulls 91–118 Nets",
-   "start": 1796691600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "sAGlSrFeAz4",
-     "title": "NETS at BULLS | FULL GAME HIGHLIGHTS | December 7, 2026",
-     "rank": 3.5
-    }
-   ]
-  },
-  "401937106": {
-   "league": "NBA",
-   "title": "Pelicans 119–120 Warriors",
-   "start": 1796691600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "oLHYtRWG6XM",
-     "title": "WARRIORS at PELICANS | FULL GAME HIGHLIGHTS | December 7, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "xmf61JaGyfk",
-     "title": "EXTENDED: WARRIORS at PELICANS | FULL GAME HIGHLIGHTS | December 7, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "_hZmisN04tc",
-     "title": "Zion Williamson Highlights vs. Golden State Warriors 12/7/26",
      "rank": 1
     }
    ]
@@ -798,6 +762,18 @@
  },
  "club": {
   "360": [
+   {
+    "id": "G6p58PXf16E",
+    "title": "We RANK the 5 GREATEST Boxing Fights of All Time!",
+    "published": 1797037173000,
+    "source": "DR Sports"
+   },
+   {
+    "id": "NDpDCdny_To",
+    "title": "“FURY WOULD DESTROY MIKE TYSON!” | Agree or Disagree?",
+    "published": 1797036461000,
+    "source": "DR Sports"
+   },
    {
     "id": "P-kPPCHiveY",
     "title": "Frank Bruno Decides On AJ Or Tyson Fury!",
