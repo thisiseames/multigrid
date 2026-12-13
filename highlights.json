@@ -1,5 +1,5 @@
 {
- "updated": 1797141258990,
+ "updated": 1797142832649,
  "games": {
   "401873109": {
    "league": "NFL",
@@ -432,6 +432,11 @@
      "id": "LVqHyaGPKBs",
      "title": "WARRIORS at CAVALIERS | FULL GAME HIGHLIGHTS | December 12, 2026",
      "rank": 3.5
+    },
+    {
+     "id": "jSXiaA1_sVU",
+     "title": "Stephen Curry Recaps Road Win in Cleveland | December 12, 2026",
+     "rank": 1.5
     }
    ]
   },
@@ -490,6 +495,11 @@
    "start": 1797130800000,
    "sources": "feeds",
    "videos": [
+    {
+     "id": "YDaCXB3vdIU",
+     "title": "HAWKS at TRAIL BLAZERS | FULL GAME HIGHLIGHTS | December 12, 2026",
+     "rank": 3.5
+    },
     {
      "id": "zyAcP3P1er4",
      "title": "Game Highlights: Portland Trail Blazers 114, Atlanta Hawks 121 | Dec. 12, 2026",
