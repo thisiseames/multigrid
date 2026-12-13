@@ -1,5 +1,5 @@
 {
- "updated": 1797185402866,
+ "updated": 1797190252450,
  "team": "Man Utd",
  "fx": 0.83505,
  "players": [
@@ -17,22 +17,11 @@
    "status": "a",
    "news": "",
    "chance": null,
-   "minutes": 1260,
+   "minutes": 1289,
    "goals": 0,
    "assists": 0,
-   "points": 28,
+   "points": 32,
    "recent": [
-    {
-     "round": 10,
-     "opponent": "AVL",
-     "home": true,
-     "minutes": 90,
-     "goals": 0,
-     "assists": 0,
-     "points": 1,
-     "bonus": 0,
-     "date": "2026-11-08"
-    },
     {
      "round": 11,
      "opponent": "LIV",
@@ -76,6 +65,17 @@
      "points": 4,
      "bonus": 0,
      "date": "2026-12-05"
+    },
+    {
+     "round": 15,
+     "opponent": "CRY",
+     "home": false,
+     "minutes": 29,
+     "goals": 0,
+     "assists": 0,
+     "points": 4,
+     "bonus": 3,
+     "date": "2026-12-13"
     }
    ]
   },
@@ -99,17 +99,6 @@
    "points": 0,
    "recent": [
     {
-     "round": 10,
-     "opponent": "AVL",
-     "home": true,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-11-08"
-    },
-    {
      "round": 11,
      "opponent": "LIV",
      "home": false,
@@ -152,6 +141,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-05"
+    },
+    {
+     "round": 15,
+     "opponent": "CRY",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-12-13"
     }
    ]
   },
@@ -175,17 +175,6 @@
    "points": 0,
    "recent": [
     {
-     "round": 10,
-     "opponent": "AVL",
-     "home": true,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-11-08"
-    },
-    {
      "round": 11,
      "opponent": "LIV",
      "home": false,
@@ -228,6 +217,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-05"
+    },
+    {
+     "round": 15,
+     "opponent": "CRY",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-12-13"
     }
    ]
   },
@@ -251,17 +251,6 @@
    "points": 0,
    "recent": [
     {
-     "round": 10,
-     "opponent": "AVL",
-     "home": true,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-11-08"
-    },
-    {
      "round": 11,
      "opponent": "LIV",
      "home": false,
@@ -304,6 +293,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-05"
+    },
+    {
+     "round": 15,
+     "opponent": "CRY",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-12-13"
     }
    ]
   },
@@ -321,22 +321,11 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 278,
+   "minutes": 307,
    "goals": 0,
    "assists": 0,
-   "points": 4,
+   "points": 5,
    "recent": [
-    {
-     "round": 10,
-     "opponent": "AVL",
-     "home": true,
-     "minutes": 45,
-     "goals": 0,
-     "assists": 0,
-     "points": -1,
-     "bonus": 0,
-     "date": "2026-11-08"
-    },
     {
      "round": 11,
      "opponent": "LIV",
@@ -380,6 +369,17 @@
      "points": 1,
      "bonus": 0,
      "date": "2026-12-05"
+    },
+    {
+     "round": 15,
+     "opponent": "CRY",
+     "home": false,
+     "minutes": 29,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-12-13"
     }
    ]
   },
@@ -402,17 +402,6 @@
    "assists": 0,
    "points": 12,
    "recent": [
-    {
-     "round": 10,
-     "opponent": "AVL",
-     "home": true,
-     "minutes": 90,
-     "goals": 0,
-     "assists": 0,
-     "points": 2,
-     "bonus": 0,
-     "date": "2026-11-08"
-    },
     {
      "round": 11,
      "opponent": "LIV",
@@ -456,6 +445,17 @@
      "points": 1,
      "bonus": 0,
      "date": "2026-12-05"
+    },
+    {
+     "round": 15,
+     "opponent": "CRY",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-12-13"
     }
    ]
   },
@@ -473,22 +473,11 @@
    "status": "a",
    "news": "",
    "chance": null,
-   "minutes": 997,
+   "minutes": 1026,
    "goals": 0,
    "assists": 1,
-   "points": 22,
+   "points": 23,
    "recent": [
-    {
-     "round": 10,
-     "opponent": "AVL",
-     "home": true,
-     "minutes": 65,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-11-08"
-    },
     {
      "round": 11,
      "opponent": "LIV",
@@ -532,6 +521,17 @@
      "points": 5,
      "bonus": 0,
      "date": "2026-12-05"
+    },
+    {
+     "round": 15,
+     "opponent": "CRY",
+     "home": false,
+     "minutes": 29,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-12-13"
     }
    ]
   },
@@ -546,25 +546,14 @@
    "contract": "2029-06-30",
    "value": "€25.00M",
    "photo": "https://resources.premierleague.com/premierleague/photos/players/110x140/p209365.png",
-   "status": "a",
-   "news": "",
-   "chance": 100,
+   "status": "d",
+   "news": "Unspecified injury - 75% chance of playing",
+   "chance": 75,
    "minutes": 256,
    "goals": 0,
    "assists": 0,
    "points": 7,
    "recent": [
-    {
-     "round": 10,
-     "opponent": "AVL",
-     "home": true,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-11-08"
-    },
     {
      "round": 11,
      "opponent": "LIV",
@@ -608,6 +597,17 @@
      "points": 2,
      "bonus": 0,
      "date": "2026-12-05"
+    },
+    {
+     "round": 15,
+     "opponent": "CRY",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-12-13"
     }
    ]
   },
@@ -630,17 +630,6 @@
    "assists": 0,
    "points": 10,
    "recent": [
-    {
-     "round": 10,
-     "opponent": "AVL",
-     "home": true,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-11-08"
-    },
     {
      "round": 11,
      "opponent": "LIV",
@@ -684,6 +673,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-05"
+    },
+    {
+     "round": 15,
+     "opponent": "CRY",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-12-13"
     }
    ]
   },
@@ -706,17 +706,6 @@
    "assists": 1,
    "points": 10,
    "recent": [
-    {
-     "round": 10,
-     "opponent": "AVL",
-     "home": true,
-     "minutes": 90,
-     "goals": 0,
-     "assists": 1,
-     "points": 3,
-     "bonus": 0,
-     "date": "2026-11-08"
-    },
     {
      "round": 11,
      "opponent": "LIV",
@@ -760,6 +749,17 @@
      "points": 1,
      "bonus": 0,
      "date": "2026-12-05"
+    },
+    {
+     "round": 15,
+     "opponent": "CRY",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-12-13"
     }
    ]
   },
@@ -777,22 +777,11 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 605,
+   "minutes": 634,
    "goals": 1,
    "assists": 1,
-   "points": 20,
+   "points": 21,
    "recent": [
-    {
-     "round": 10,
-     "opponent": "AVL",
-     "home": true,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-11-08"
-    },
     {
      "round": 11,
      "opponent": "LIV",
@@ -836,6 +825,17 @@
      "points": 1,
      "bonus": 0,
      "date": "2026-12-05"
+    },
+    {
+     "round": 15,
+     "opponent": "CRY",
+     "home": false,
+     "minutes": 29,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-12-13"
     }
    ]
   },
@@ -853,22 +853,11 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 1089,
+   "minutes": 1118,
    "goals": 0,
    "assists": 1,
-   "points": 20,
+   "points": 21,
    "recent": [
-    {
-     "round": 10,
-     "opponent": "AVL",
-     "home": true,
-     "minutes": 45,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-11-08"
-    },
     {
      "round": 11,
      "opponent": "LIV",
@@ -912,6 +901,17 @@
      "points": 2,
      "bonus": 0,
      "date": "2026-12-05"
+    },
+    {
+     "round": 15,
+     "opponent": "CRY",
+     "home": false,
+     "minutes": 29,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-12-13"
     }
    ]
   },
@@ -1011,17 +1011,6 @@
    "points": 0,
    "recent": [
     {
-     "round": 10,
-     "opponent": "AVL",
-     "home": true,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-11-08"
-    },
-    {
      "round": 11,
      "opponent": "LIV",
      "home": false,
@@ -1064,6 +1053,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-05"
+    },
+    {
+     "round": 15,
+     "opponent": "CRY",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-12-13"
     }
    ]
   },
@@ -1087,17 +1087,6 @@
    "points": 0,
    "recent": [
     {
-     "round": 10,
-     "opponent": "AVL",
-     "home": true,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-11-08"
-    },
-    {
      "round": 11,
      "opponent": "LIV",
      "home": false,
@@ -1140,6 +1129,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-05"
+    },
+    {
+     "round": 15,
+     "opponent": "CRY",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-12-13"
     }
    ]
   },
@@ -1162,17 +1162,6 @@
    "assists": 1,
    "points": 41,
    "recent": [
-    {
-     "round": 10,
-     "opponent": "AVL",
-     "home": true,
-     "minutes": 90,
-     "goals": 0,
-     "assists": 0,
-     "points": 4,
-     "bonus": 0,
-     "date": "2026-11-08"
-    },
     {
      "round": 11,
      "opponent": "LIV",
@@ -1216,6 +1205,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-05"
+    },
+    {
+     "round": 15,
+     "opponent": "CRY",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-12-13"
     }
    ]
   },
@@ -1233,22 +1233,11 @@
    "status": "a",
    "news": "",
    "chance": null,
-   "minutes": 435,
+   "minutes": 464,
    "goals": 0,
    "assists": 0,
-   "points": 15,
+   "points": 16,
    "recent": [
-    {
-     "round": 10,
-     "opponent": "AVL",
-     "home": true,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-11-08"
-    },
     {
      "round": 11,
      "opponent": "LIV",
@@ -1292,6 +1281,17 @@
      "points": 4,
      "bonus": 0,
      "date": "2026-12-05"
+    },
+    {
+     "round": 15,
+     "opponent": "CRY",
+     "home": false,
+     "minutes": 29,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-12-13"
     }
    ]
   },
@@ -1315,17 +1315,6 @@
    "points": 8,
    "recent": [
     {
-     "round": 10,
-     "opponent": "AVL",
-     "home": true,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-11-08"
-    },
-    {
      "round": 11,
      "opponent": "LIV",
      "home": false,
@@ -1368,6 +1357,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-05"
+    },
+    {
+     "round": 15,
+     "opponent": "CRY",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-12-13"
     }
    ]
   },
@@ -1391,17 +1391,6 @@
    "points": 0,
    "recent": [
     {
-     "round": 10,
-     "opponent": "AVL",
-     "home": true,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-11-08"
-    },
-    {
      "round": 11,
      "opponent": "LIV",
      "home": false,
@@ -1444,6 +1433,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-05"
+    },
+    {
+     "round": 15,
+     "opponent": "CRY",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-12-13"
     }
    ]
   },
@@ -1461,22 +1461,11 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 286,
+   "minutes": 315,
    "goals": 0,
    "assists": 0,
-   "points": 12,
+   "points": 13,
    "recent": [
-    {
-     "round": 10,
-     "opponent": "AVL",
-     "home": true,
-     "minutes": 24,
-     "goals": 0,
-     "assists": 0,
-     "points": 1,
-     "bonus": 0,
-     "date": "2026-11-08"
-    },
     {
      "round": 11,
      "opponent": "LIV",
@@ -1520,6 +1509,17 @@
      "points": 4,
      "bonus": 0,
      "date": "2026-12-05"
+    },
+    {
+     "round": 15,
+     "opponent": "CRY",
+     "home": false,
+     "minutes": 29,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-12-13"
     }
    ]
   },
@@ -1537,22 +1537,11 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 963,
+   "minutes": 992,
    "goals": 1,
    "assists": 1,
-   "points": 44,
+   "points": 45,
    "recent": [
-    {
-     "round": 10,
-     "opponent": "AVL",
-     "home": true,
-     "minutes": 65,
-     "goals": 1,
-     "assists": 0,
-     "points": 7,
-     "bonus": 0,
-     "date": "2026-11-08"
-    },
     {
      "round": 11,
      "opponent": "LIV",
@@ -1596,6 +1585,17 @@
      "points": 4,
      "bonus": 0,
      "date": "2026-12-05"
+    },
+    {
+     "round": 15,
+     "opponent": "CRY",
+     "home": false,
+     "minutes": 29,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-12-13"
     }
    ]
   },
@@ -1613,22 +1613,11 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 1170,
+   "minutes": 1199,
    "goals": 5,
    "assists": 4,
-   "points": 68,
+   "points": 70,
    "recent": [
-    {
-     "round": 10,
-     "opponent": "AVL",
-     "home": true,
-     "minutes": 90,
-     "goals": 1,
-     "assists": 1,
-     "points": 10,
-     "bonus": 0,
-     "date": "2026-11-08"
-    },
     {
      "round": 11,
      "opponent": "LIV",
@@ -1672,6 +1661,17 @@
      "points": 16,
      "bonus": 3,
      "date": "2026-12-05"
+    },
+    {
+     "round": 15,
+     "opponent": "CRY",
+     "home": false,
+     "minutes": 29,
+     "goals": 0,
+     "assists": 0,
+     "points": 2,
+     "bonus": 1,
+     "date": "2026-12-13"
     }
    ]
   },
@@ -1694,17 +1694,6 @@
    "assists": 0,
    "points": 4,
    "recent": [
-    {
-     "round": 10,
-     "opponent": "AVL",
-     "home": true,
-     "minutes": 24,
-     "goals": 0,
-     "assists": 0,
-     "points": 1,
-     "bonus": 0,
-     "date": "2026-11-08"
-    },
     {
      "round": 11,
      "opponent": "LIV",
@@ -1748,6 +1737,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-05"
+    },
+    {
+     "round": 15,
+     "opponent": "CRY",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-12-13"
     }
    ]
   },
@@ -1770,17 +1770,6 @@
    "assists": 2,
    "points": 26,
    "recent": [
-    {
-     "round": 10,
-     "opponent": "AVL",
-     "home": true,
-     "minutes": 24,
-     "goals": 1,
-     "assists": 1,
-     "points": 11,
-     "bonus": 2,
-     "date": "2026-11-08"
-    },
     {
      "round": 11,
      "opponent": "LIV",
@@ -1824,6 +1813,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-05"
+    },
+    {
+     "round": 15,
+     "opponent": "CRY",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-12-13"
     }
    ]
   },
@@ -1846,17 +1846,6 @@
    "assists": 0,
    "points": 8,
    "recent": [
-    {
-     "round": 10,
-     "opponent": "AVL",
-     "home": true,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-11-08"
-    },
     {
      "round": 11,
      "opponent": "LIV",
@@ -1900,6 +1889,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-05"
+    },
+    {
+     "round": 15,
+     "opponent": "CRY",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-12-13"
     }
    ]
   },
@@ -1993,22 +1993,11 @@
    "status": "a",
    "news": "",
    "chance": null,
-   "minutes": 300,
+   "minutes": 329,
    "goals": 1,
    "assists": 0,
-   "points": 16,
+   "points": 17,
    "recent": [
-    {
-     "round": 10,
-     "opponent": "AVL",
-     "home": true,
-     "minutes": 7,
-     "goals": 1,
-     "assists": 0,
-     "points": 5,
-     "bonus": 0,
-     "date": "2026-11-08"
-    },
     {
      "round": 11,
      "opponent": "LIV",
@@ -2052,6 +2041,17 @@
      "points": 1,
      "bonus": 0,
      "date": "2026-12-05"
+    },
+    {
+     "round": 15,
+     "opponent": "CRY",
+     "home": false,
+     "minutes": 29,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-12-13"
     }
    ]
   },
@@ -2066,25 +2066,14 @@
    "contract": "2030-06-30",
    "value": "€75.00M",
    "photo": "https://resources.premierleague.com/premierleague/photos/players/110x140/p430871.png",
-   "status": "a",
-   "news": "",
-   "chance": null,
+   "status": "d",
+   "news": "Unspecified injury - 75% chance of playing",
+   "chance": 75,
    "minutes": 872,
    "goals": 3,
    "assists": 4,
    "points": 62,
    "recent": [
-    {
-     "round": 10,
-     "opponent": "AVL",
-     "home": true,
-     "minutes": 90,
-     "goals": 0,
-     "assists": 1,
-     "points": 5,
-     "bonus": 0,
-     "date": "2026-11-08"
-    },
     {
      "round": 11,
      "opponent": "LIV",
@@ -2128,6 +2117,17 @@
      "points": 14,
      "bonus": 2,
      "date": "2026-12-05"
+    },
+    {
+     "round": 15,
+     "opponent": "CRY",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-12-13"
     }
    ]
   },
@@ -2145,22 +2145,11 @@
    "status": "a",
    "news": "",
    "chance": null,
-   "minutes": 1078,
+   "minutes": 1107,
    "goals": 4,
    "assists": 2,
-   "points": 54,
+   "points": 55,
    "recent": [
-    {
-     "round": 10,
-     "opponent": "AVL",
-     "home": true,
-     "minutes": 82,
-     "goals": 0,
-     "assists": 0,
-     "points": 2,
-     "bonus": 0,
-     "date": "2026-11-08"
-    },
     {
      "round": 11,
      "opponent": "LIV",
@@ -2204,6 +2193,17 @@
      "points": 2,
      "bonus": 0,
      "date": "2026-12-05"
+    },
+    {
+     "round": 15,
+     "opponent": "CRY",
+     "home": false,
+     "minutes": 29,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-12-13"
     }
    ]
   },
@@ -2226,17 +2226,6 @@
    "assists": 0,
    "points": 11,
    "recent": [
-    {
-     "round": 10,
-     "opponent": "AVL",
-     "home": true,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-11-08"
-    },
     {
      "round": 11,
      "opponent": "LIV",
@@ -2280,6 +2269,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-05"
+    },
+    {
+     "round": 15,
+     "opponent": "CRY",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-12-13"
     }
    ]
   }

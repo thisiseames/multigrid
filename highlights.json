@@ -1,5 +1,5 @@
 {
- "updated": 1797188555356,
+ "updated": 1797190189984,
  "games": {
   "401873109": {
    "league": "NFL",
@@ -277,6 +277,13 @@
      "rank": 3.5
     }
    ]
+  },
+  "401882768": {
+   "league": "LaLiga",
+   "title": "Real Sociedad 2–0 Getafe",
+   "start": 1797183000000,
+   "sources": "feeds",
+   "videos": []
   },
   "401882770": {
    "league": "LaLiga",
