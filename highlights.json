@@ -1,5 +1,5 @@
 {
- "updated": 1797183796806,
+ "updated": 1797185373127,
  "games": {
   "401873109": {
    "league": "NFL",
@@ -618,31 +618,6 @@
    "start": 1796846400000,
    "sources": "feeds",
    "videos": []
-  },
-  "401915282": {
-   "league": "Champions League",
-   "title": "S Bratislava 0–3 Shakhtar",
-   "start": 1796838300000,
-   "sources": "feeds",
-   "videos": []
-  },
-  "401915283": {
-   "league": "Champions League",
-   "title": "Betis 0–0 Como",
-   "start": 1796838300000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "sJ41u383Ofs",
-     "title": "Resumen del partido Real Betis Juvenil DH - Como 1907 (4-1) | CANTERA",
-     "rank": 2.5
-    },
-    {
-     "id": "bqxGxhXFkfo",
-     "title": "Resumen del partido Real Betis - FC Como 1907 | HIGHLIGHTS | Real BETIS Balompié",
-     "rank": 2.5
-    }
-   ]
   },
   "401915365": {
    "league": "Champions League",
@@ -1346,12 +1321,6 @@
     "title": "City's ownership story was always nonsense, but it's the basis of their appeal",
     "published": 1796847258000,
     "source": "No Question About That"
-   },
-   {
-    "id": "Jwtu4zL2a-g",
-    "title": "Highlights | Man Utd 1-1 RB Leipzig | UEFA Champions League",
-    "published": 1796839206000,
-    "source": "Man Utd"
    }
   ]
  }
