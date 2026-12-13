@@ -1,5 +1,5 @@
 {
- "updated": 1797133403973,
+ "updated": 1797134975660,
  "games": {
   "401873109": {
    "league": "NFL",
@@ -406,6 +406,11 @@
    "sources": "feeds",
    "videos": [
     {
+     "id": "IEBLCIoFWio",
+     "title": "MAGIC at 76ERS | FULL GAME HIGHLIGHTS | December 12, 2026",
+     "rank": 3.5
+    },
+    {
      "id": "sAJfVLkLtl4",
      "title": "POSTGAME HIGHLIGHTS: ORLANDO MAGIC VS.PHILADELPHIA 76ERS 12.12.26 PRESENTED BY PLANET FITNESS",
      "rank": 2
@@ -421,6 +426,19 @@
    "league": "NBA",
    "title": "Cavaliers 106–116 Warriors",
    "start": 1797123600000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "LVqHyaGPKBs",
+     "title": "WARRIORS at CAVALIERS | FULL GAME HIGHLIGHTS | December 12, 2026",
+     "rank": 3.5
+    }
+   ]
+  },
+  "401910094": {
+   "league": "NBA",
+   "title": "Heat 104–98 Knicks",
+   "start": 1797125400000,
    "sources": "feeds",
    "videos": []
   },
