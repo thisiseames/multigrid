@@ -1,5 +1,5 @@
 {
- "updated": 1797194956022,
+ "updated": 1797196544064,
  "games": {
   "401873109": {
    "league": "NFL",
@@ -24,12 +24,73 @@
     }
    ]
   },
+  "401873110": {
+   "league": "NFL",
+   "title": "Browns 27–13 Falcons",
+   "start": 1797184800000,
+   "sources": "feeds",
+   "videos": []
+  },
+  "401873111": {
+   "league": "NFL",
+   "title": "Dolphins 23–29 Bears",
+   "start": 1797184800000,
+   "sources": "feeds",
+   "videos": []
+  },
+  "401873113": {
+   "league": "NFL",
+   "title": "Commanders 22–19 Texans",
+   "start": 1797184800000,
+   "sources": "feeds",
+   "videos": []
+  },
+  "401873114": {
+   "league": "NFL",
+   "title": "Eagles 0–27 Colts",
+   "start": 1797184800000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "G7zDEdu1aeo",
+     "title": "Indianapolis Colts vs Philadephia Eagles Game Highlights | 2026 NFL Season Week 14",
+     "rank": 3.5
+    }
+   ]
+  },
+  "401873115": {
+   "league": "NFL",
+   "title": "Panthers 52–35 Saints",
+   "start": 1797184800000,
+   "sources": "feeds",
+   "videos": []
+  },
+  "401873117": {
+   "league": "NFL",
+   "title": "Lions 31–24 Titans",
+   "start": 1797184800000,
+   "sources": "feeds",
+   "videos": []
+  },
+  "401873119": {
+   "league": "NFL",
+   "title": "Bengals 30–20 Chiefs",
+   "start": 1797184800000,
+   "sources": "feeds",
+   "videos": []
+  },
   "401874761": {
    "league": "Serie A",
    "title": "Parma 1–0 Fiorentina",
    "start": 1797181200000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "QH0h9HP25qY",
+     "title": "Highlights: Parma - Fiorentina    1 - 0",
+     "rank": 2
+    }
+   ]
   },
   "401874766": {
    "league": "Serie A",
@@ -251,6 +312,13 @@
      "rank": 2
     }
    ]
+  },
+  "401879207": {
+   "league": "Premier League",
+   "title": "C Palace 2–1 Man Utd",
+   "start": 1797188400000,
+   "sources": "feeds",
+   "videos": []
   },
   "401879208": {
    "league": "Premier League",
@@ -1088,6 +1156,36 @@
  },
  "club": {
   "360": [
+   {
+    "id": "DxIMrLJ34GQ",
+    "title": "Bryan Mbeumo gives Manchester United late lifeline against Crystal Palace | Premier League",
+    "published": 1797196470000,
+    "source": "NBC Sports"
+   },
+   {
+    "id": "XeZ5YHzD9J8",
+    "title": "Manchester United Are Fighting Relegation",
+    "published": 1797196457000,
+    "source": "MinaFootball"
+   },
+   {
+    "id": "bK7T7aUTv_Q",
+    "title": "Palace Secure BIG Relegation Battle Win Over Man United! 🔥",
+    "published": 1797195760000,
+    "source": "TNT Sports"
+   },
+   {
+    "id": "Wo2LsMNVGe8",
+    "title": "Jean-Philippe Mateta stuns Manchester United, gives Crystal Palace 2-0 lead | Premier League",
+    "published": 1797195321000,
+    "source": "NBC Sports"
+   },
+   {
+    "id": "eogAZk4LqfQ",
+    "title": "Jean-Philippe Mateta puts Crystal Palace 1-0 ahead of Manchester United | Premier League",
+    "published": 1797195302000,
+    "source": "NBC Sports"
+   },
    {
     "id": "dpFqGV9XinY",
     "title": "Arsenal Destroy Bournemouth 4 - 1. I Have Been Put To SHAME!",
