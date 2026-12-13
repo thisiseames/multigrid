@@ -1,5 +1,5 @@
 {
- "updated": 1797128681290,
+ "updated": 1797130243080,
  "games": {
   "401873109": {
    "league": "NFL",
@@ -376,6 +376,13 @@
     }
    ]
   },
+  "401910091": {
+   "league": "NBA",
+   "title": "Wizards 90–96 Hornets",
+   "start": 1797120000000,
+   "sources": "feeds",
+   "videos": []
+  },
   "401915281": {
    "league": "Champions League",
    "title": "LASK Linz 2–2 Fenerbahce",
@@ -455,29 +462,6 @@
    "start": 1796846400000,
    "sources": "feeds",
    "videos": []
-  },
-  "401937080": {
-   "league": "NBA",
-   "title": "Grizzlies 91–109 Spurs",
-   "start": 1796783400000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "HBWn3zu58jo",
-     "title": "SPURS at GRIZZLIES | EMIRATES NBA CUP 🏆 | FULL GAME HIGHLIGHTS | December 8, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "8H17RsAP5qU",
-     "title": "EXTENDED: SPURS at GRIZZLIES | EMIRATES NBA CUP 🏆 | FULL GAME HIGHLIGHTS | December 8, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "PkzC-B2HKA4",
-     "title": "Cam Spencer Highlights vs San Antonio Spurs",
-     "rank": 1
-    }
-   ]
   },
   "401937107": {
    "league": "NBA",
