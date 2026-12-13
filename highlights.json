@@ -1,5 +1,5 @@
 {
- "updated": 1797138108382,
+ "updated": 1797139675522,
  "games": {
   "401873109": {
    "league": "NFL",
@@ -453,14 +453,26 @@
    "title": "Suns 119–131 Timberwolves",
    "start": 1797127200000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "mRCkuCJoUTY",
+     "title": "TIMBERWOLVES at SUNS | FULL GAME HIGHLIGHTS | December 12, 2026",
+     "rank": 3.5
+    }
+   ]
   },
   "401910096": {
    "league": "NBA",
    "title": "Jazz 123–137 Nuggets",
    "start": 1797129000000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "9lix-RnMVFc",
+     "title": "NUGGETS at JAZZ | FULL GAME HIGHLIGHTS | December 12, 2026",
+     "rank": 3.5
+    }
+   ]
   },
   "401915281": {
    "league": "Champions League",
