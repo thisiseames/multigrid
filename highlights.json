@@ -1,5 +1,5 @@
 {
- "updated": 1797177475759,
+ "updated": 1797179042200,
  "games": {
   "401873109": {
    "league": "NFL",
@@ -370,6 +370,13 @@
      "rank": 3
     }
    ]
+  },
+  "401884706": {
+   "league": "Bundesliga",
+   "title": "Mainz 1–4 Freiburg",
+   "start": 1797172200000,
+   "sources": "feeds",
+   "videos": []
   },
   "401884708": {
    "league": "Bundesliga",
