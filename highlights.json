@@ -1,5 +1,5 @@
 {
- "updated": 1797191795230,
+ "updated": 1797193368308,
  "games": {
   "401873109": {
    "league": "NFL",
@@ -641,61 +641,6 @@
      "rank": 2.5
     }
    ]
-  },
-  "401915281": {
-   "league": "Champions League",
-   "title": "LASK Linz 2–2 Fenerbahce",
-   "start": 1796846400000,
-   "sources": "feeds",
-   "videos": []
-  },
-  "401915365": {
-   "league": "Champions League",
-   "title": "Stuttgart 0–1 Lille",
-   "start": 1796846400000,
-   "sources": "feeds",
-   "videos": []
-  },
-  "401915366": {
-   "league": "Champions League",
-   "title": "PSV 1–1 Atlético",
-   "start": 1796846400000,
-   "sources": "feeds",
-   "videos": []
-  },
-  "401915367": {
-   "league": "Champions League",
-   "title": "Arsenal 2–4 Real Madrid",
-   "start": 1796846400000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "qH465jazen0",
-     "title": "Highlights l Arsenal vs Real Madrid (2-4) l Champions League",
-     "rank": 2.5
-    }
-   ]
-  },
-  "401915368": {
-   "league": "Champions League",
-   "title": "Dortmund 2–1 Inter Milan",
-   "start": 1796846400000,
-   "sources": "feeds",
-   "videos": []
-  },
-  "401915369": {
-   "league": "Champions League",
-   "title": "Liverpool 1–2 FC Porto",
-   "start": 1796846400000,
-   "sources": "feeds",
-   "videos": []
-  },
-  "401915370": {
-   "league": "Champions League",
-   "title": "Lens 4–0 Bodo/Glimt",
-   "start": 1796846400000,
-   "sources": "feeds",
-   "videos": []
   },
   "401937107": {
    "league": "NBA",
@@ -1345,12 +1290,6 @@
     "title": "INSANE.. What We Learned From Arsenal Vs Real Madrid..",
     "published": 1796857056000,
     "source": "Culture Cams"
-   },
-   {
-    "id": "pGeZZA4ePLw",
-    "title": "City's ownership story was always nonsense, but it's the basis of their appeal",
-    "published": 1796847258000,
-    "source": "No Question About That"
    }
   ]
  }
