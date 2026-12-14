@@ -1,5 +1,5 @@
 {
- "updated": 1797223845808,
+ "updated": 1797225447655,
  "games": {
   "401873109": {
    "league": "NFL",
@@ -240,7 +240,18 @@
    "title": "Packers 37–40 Bills",
    "start": 1797211200000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "sQO1lJJYIYc",
+     "title": "Buffalo Bills vs Green Bay Packers Game Highlights | 2026 NFL Season Week 14",
+     "rank": 3.5
+    },
+    {
+     "id": "_-hBzQNp398",
+     "title": "Josh Allen's highlights from INSANE 5-TD game vs Packers | Week 14 2026",
+     "rank": 1.5
+    }
+   ]
   },
   "401874761": {
    "league": "Serie A",
@@ -1065,6 +1076,11 @@
      "rank": 3.5
     },
     {
+     "id": "C3XuYsJ6DnY",
+     "title": "EXTENDED: CLIPPERS at SPURS | FULL GAME HIGHLIGHTS | December 13, 2026",
+     "rank": 3.5
+    },
+    {
      "id": "CNLQofoRkq0",
      "title": "Highlights: SPURS COMPLETE 24-POINT COMEBACK IN WIN VS. CLIPPERS",
      "rank": 2
@@ -1076,7 +1092,18 @@
    "title": "Kings 110–122 Pelicans",
    "start": 1797213600000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "clonUcfDs_Y",
+     "title": "PELICANS at KINGS | FULL GAME HIGHLIGHTS | December 13, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "eRCmp4qI0A0",
+     "title": "Michael Porter Jr. Highlights vs. Sacramento Kings 12/13/2026",
+     "rank": 1.5
+    }
+   ]
   },
   "401937107": {
    "league": "NBA",
