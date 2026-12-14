@@ -8,12 +8,12 @@ globalThis.fetch = async () => ({
   json: async () => ({
     updated: now,
     channels: {
-      CNN: [[now - 7200, now - 3600, 'Over'], [now - 600, now + 600, 'Inside Politics'], [now + 600, now + 4200, 'State of the Union']],
+      CNN: [[now - 7200, now - 3600, 'Over'], [now - 600, now + 600, 'Inside Politics', 'The latest.', '', 'https://example.com/inside.jpg'], [now + 600, now + 4200, 'State of the Union']],
       SKYSPORTSPREMIERLEAGUE: [[now + 300, now + 3900, 'Live PL']],
     },
   }),
 });
-const { alphabeticalGuideRows, folderAfter, guideKey, loadGuide, nowAndNext, clock } = await import('../src/guide.js');
+const { alphabeticalGuideRows, folderAfter, guideKey, loadGuide, nowAndNext, clock, recentlyWatchedRows, rememberLiveWatch } = await import('../src/guide.js');
 
 test('names match whatever the capitals, spaces and symbols', () => {
   assert.equal(guideKey('Sky Sports +'), guideKey('SKY SPORTS PLUS'));
@@ -32,6 +32,23 @@ test('every FAST catalog gives its channels a guide ID', () => {
       assert.equal(channel.provider, provider);
     }
   }
+});
+
+test('recently watched keeps the last channels that are still in the guide', () => {
+  const store = new Map();
+  const storage = {
+    getItem: (key) => store.get(key) ?? null,
+    setItem: (key, value) => store.set(key, String(value)),
+  };
+  const rows = [
+    { item: { input: 'a', name: 'A' }, listing: {} },
+    { item: { input: 'b', name: 'B' }, listing: {} },
+  ];
+  rememberLiveWatch(rows[0].item, storage);
+  rememberLiveWatch(rows[1].item, storage);
+  assert.deepEqual(recentlyWatchedRows(rows, storage).map((row) => row.item.name), ['B', 'A']);
+  rememberLiveWatch(rows[1].item, storage);
+  assert.deepEqual(recentlyWatchedRows(rows, storage).map((row) => row.item.name), ['B', 'A']);
 });
 
 test('the All view orders every channel A–Z, whatever folder it is in', () => {
@@ -57,6 +74,7 @@ test('now and next skip finished shows, and a gap shows only what is next', asyn
   assert.equal(await loadGuide(true), true);
   const cnn = nowAndNext('CNN', { kind: 'iframe' });
   assert.equal(cnn.current.title, 'Inside Politics');
+  assert.equal(cnn.current.image, 'https://example.com/inside.jpg');
   assert.equal(cnn.next.title, 'State of the Union');
   const pl = nowAndNext('Sky Sports Premier League', { kind: 'iframe' });
   assert.equal(pl.current, null);

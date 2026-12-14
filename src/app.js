@@ -8,7 +8,7 @@ import {
 } from './layout.js';
 import { openFavoriteBox } from './favorite-box.js';
 import { GridView } from './grid-view.js';
-import { alphabeticalGuideRows, clock, folderAfter, guideKey, guideUpdated, loadGuide, logoFor, nowAndNext, showsBetween } from './guide.js';
+import { alphabeticalGuideRows, clock, folderAfter, guideKey, guideUpdated, loadGuide, logoFor, nowAndNext, recentlyWatchedRows, rememberLiveWatch, showsBetween } from './guide.js';
 import { addTikTokAccounts, createPlayer, loadTikTokFeeds, localTikTokAccounts, lookupTikTokLive, newestUpload, readerStoryPage, removeTikTokAccounts, replaceLocalTikTokAccounts, saveTikTokFollowing, tiktokAccounts, tiktokFollowing } from './players.js';
 import { channelTitle, eventLabelFor, extraFeedFor } from './channels.js';
 import { COVERAGE_WINDOW, coverageGroups } from './coverage.js';
@@ -14906,6 +14906,7 @@ let coverageData = null;
 let coverageLoading = false;
 // The Guide always opens on All. Folders picked while it's open are forgotten when it closes.
 let guideFolder = '';
+let guideSeeAll = false;
 // Earlier versions remembered the last folder, Games tab and Standings league. Tidy those away.
 try { ['multigrid.guidefolder.v1', 'multigrid.matches.v1', 'multigrid.standings.v1'].forEach((key) => localStorage.removeItem(key)); } catch { /* nothing to tidy */ }
 let guideTimer = null;
@@ -15266,6 +15267,7 @@ const manUtdCard = ({ item, show, next }) => {
 };
 
 function watchChannel(item) {
+  if (nowAndNext(item.name, parseSource(item.input))) rememberLiveWatch(item);
   const inDesk = deskOn && $('guide-dialog').classList.contains('is-desk-panel');
   if (!inDesk) $('guide-dialog').close();
   addStream(item.input);
@@ -15280,7 +15282,7 @@ function guideWatchButton(item, label = 'Watch') {
   }, icon('play'), label);
 }
 
-/** The card that opens over the guide when a show is tapped. */
+/** The premium channel/show sheet that opens over the guide. */
 function showDetails(item, show) {
   const box = $('guide-dialog');
   box.querySelector('.gdetail')?.remove();
@@ -15288,21 +15290,28 @@ function showDetails(item, show) {
   const onNow = show.start <= now && now < show.end;
   const day = dayLabel(show.start);
   const color = teamColorOf(show);
+  const art = guideArt(item, show);
+  const image = art.url ? el('img', { class: art.logo ? 'is-logo' : '', src: art.url, alt: '', referrerPolicy: 'no-referrer' }) : null;
+  fitGuideImage(image);
   const close = () => sheet.remove();
   const sheet = el('div', { class: 'gdetail', on: { click(event) { if (event.target === sheet) close(); } } },
     el('div', { class: 'gdetail-card', role: 'dialog', tabIndex: -1, aria: { label: show.title }, style: color ? `--team:${color}` : '' },
-      el('div', { class: 'gdetail-top' },
-        el('span', { class: 'gdetail-channel', textContent: item.name }),
-        iconButton('close', 'Close', close)),
-      el('h3', { class: 'gdetail-title' }, color ? el('span', { class: 'team-mark' }) : null, show.title),
-      el('div', { class: 'gdetail-when' },
-        show.live ? liveTag() : null,
-        el('span', { textContent: `${day === 'Today' ? '' : `${day} · `}${clock(show.start)} – ${clock(show.end)} · ${durationText(Math.round((show.end - show.start) / 60000))}` })),
-      onNow ? el('div', { class: 'gnow-progress' },
-        el('span', { class: 'gbar' }, el('span', { style: `width:${Math.round(progressOf(show) * 100)}%` })),
-        el('span', { textContent: `${durationText(minutesLeft(show))} left` })) : null,
-      show.about ? el('p', { class: 'gdetail-about', textContent: show.about }) : el('p', { class: 'gdetail-about is-quiet', textContent: 'No description for this one.' }),
-      el('div', { class: 'gdetail-actions' }, guideWatchButton(item, `Watch ${item.name}`))));
+      art.url ? el('div', { class: 'gdetail-hero' }, image, el('div', { class: 'gdetail-hero-shade' })) : null,
+      el('div', { class: 'gdetail-content' },
+        el('div', { class: 'gdetail-top' },
+          el('span', { class: 'gdetail-channel', textContent: item.name }),
+          iconButton('close', 'Close', close)),
+        el('h3', { class: 'gdetail-title' }, color ? el('span', { class: 'team-mark' }) : null, show.title),
+        el('div', { class: 'gdetail-when' },
+          onNow ? liveTag() : null,
+          el('span', { textContent: `${day === 'Today' ? '' : `${day} · `}${clock(show.start)} – ${clock(show.end)} · ${durationText(Math.round((show.end - show.start) / 60000))}` })),
+        onNow ? el('div', { class: 'gnow-progress' },
+          el('span', { class: 'gbar' }, el('span', { style: `width:${Math.round(progressOf(show) * 100)}%` })),
+          el('span', { textContent: `${durationText(minutesLeft(show))} left` })) : null,
+        show.about ? el('p', { class: 'gdetail-about', textContent: show.about }) : el('p', { class: 'gdetail-about is-quiet', textContent: 'No description for this one.' }),
+        el('div', { class: 'gdetail-actions' },
+          guideWatchButton(item, `Watch ${item.name}`),
+          el('button', { type: 'button', class: 'gdetail-guide', on: { click() { sheet.remove(); showGuideTimeline(); } } }, 'Guide')))));
   box.append(sheet);
   sheet.querySelector('.gdetail-card')?.focus({ preventScroll: true });
 }
@@ -15380,6 +15389,119 @@ function nowCard({ item, listing }) {
     el('button', { type: 'button', class: 'gnow-play', title: `Watch ${item.name}`, aria: { label: `Watch ${item.name}` }, on: { click(event) { event.stopPropagation(); watchChannel(item); } } }, icon('play', 16)));
 }
 
+/** The programme still for a channel, falling back to its logo. */
+function guideArt(item, show) {
+  if (show?.image) return { url: show.image, logo: false };
+  const url = logoFor(item.name)?.url || '';
+  return { url, logo: Boolean(url) };
+}
+
+/** A square-ish programme icon is a channel logo; show all of it instead of cropping it. */
+function fitGuideImage(image) {
+  if (!image) return;
+  const mark = () => {
+    if (!image.isConnected || !image.naturalWidth || !image.naturalHeight) return;
+    if (image.naturalWidth / image.naturalHeight < 1.35) image.classList.add('is-logo');
+  };
+  image.addEventListener('load', mark, { once: true });
+  image.addEventListener('error', () => image.remove(), { once: true });
+  if (image.complete) mark();
+}
+
+/** Switch the open guide to its full timeline. */
+function showGuideTimeline() {
+  guideView = 'timeline';
+  guideSeeAll = false;
+  $('guide-dialog').querySelector('.gbody')?.remove();
+  renderGuide();
+}
+
+/** The big featured channel at the top of the premium guide. */
+function guideHero(row) {
+  const { item, listing } = row;
+  const current = listing.current;
+  const show = current || listing.next;
+  if (!show) return null;
+  const art = guideArt(item, show);
+  // The hero fills its frame; only a channel-logo fallback is contained, never a programme still.
+  const image = art.url ? el('img', { class: `ghero-art${art.logo ? ' is-logo' : ''}`, src: art.url, alt: '', loading: 'eager', referrerPolicy: 'no-referrer' }) : null;
+  if (image) image.addEventListener('error', () => image.remove(), { once: true });
+  return el('section', { class: 'ghero' },
+    image,
+    el('div', { class: 'ghero-shade' }),
+    el('div', { class: 'ghero-body' },
+      el('div', { class: 'ghero-kicker' }, current ? liveTag() : null, el('span', { textContent: item.name })),
+      el('h2', { class: 'ghero-title', textContent: show.title }),
+      el('p', { class: 'ghero-meta', textContent: current ? `until ${clock(show.end)} · ${durationText(minutesLeft(show))} left` : `Starts ${clock(show.start)} · ${clock(show.start)} – ${clock(show.end)}` }),
+      show.about ? el('p', { class: 'ghero-about', textContent: show.about }) : null,
+      el('div', { class: 'ghero-actions' },
+        el('button', { type: 'button', class: 'ghero-watch', on: { click: () => watchChannel(item) } }, icon('play', 14), 'Watch'),
+        el('button', { type: 'button', class: 'ghero-guide', on: { click: showGuideTimeline } }, 'Guide'))));
+}
+
+/** One large 16:9 card in a guide rail. */
+function guideCard(row) {
+  const { item, listing } = row;
+  const current = listing.current;
+  const show = current || listing.next;
+  if (!show) return null;
+  const art = guideArt(item, show);
+  const image = art.url ? el('img', { class: art.logo ? 'is-logo' : '', src: art.url, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' }) : null;
+  fitGuideImage(image);
+  return el('button', {
+    type: 'button',
+    class: 'gcard',
+    title: `${item.name}: ${show.title}`,
+    on: { click: () => showDetails(item, show) },
+  },
+  el('span', { class: 'gcard-art' }, image, current ? liveTag() : null),
+  el('span', { class: 'gcard-channel', textContent: item.name }),
+  el('span', { class: 'gcard-title', textContent: show.title }),
+  el('span', { class: 'gcard-time', textContent: current ? `until ${clock(show.end)} · ${durationText(minutesLeft(show))} left` : `Starts ${clock(show.start)}` }));
+}
+
+/** A titled horizontal rail of cards. */
+function guideRail(title, rows, seeAll = false) {
+  const cards = rows.map(guideCard).filter(Boolean);
+  if (!cards.length) return null;
+  return el('section', { class: 'grail' },
+    el('div', { class: 'grail-head' },
+      el('h3', { textContent: title }),
+      seeAll ? el('button', { type: 'button', class: 'gseeall', textContent: 'See all', on: { click: () => { guideSeeAll = true; $('guide-dialog').querySelector('.gbody')?.remove(); renderGuide(); } } }) : null),
+    el('div', { class: 'grail-row' }, ...cards));
+}
+
+/** The premium Now home: one hero, then the user's guide favourites and their history. */
+function guidePremiumBody(rows, withoutSchedule) {
+  const nowRows = rows.filter(({ listing }) => listing.current);
+  const heroRow = nowRows.find(({ listing }) => listing.current.image) || nowRows[0] || rows[0];
+  const onNow = nowRows.filter((row) => row !== heroRow);
+  const recent = recentlyWatchedRows(rows);
+  const parts = [];
+  if (heroRow) parts.push(guideHero(heroRow));
+  if (onNow.length) parts.push(guideRail('On Now', onNow, true));
+  if (!nowRows.length) {
+    parts.push(el('p', { class: 'gnote', textContent: 'Nothing is on now in this folder. See all channels for what is next.' }));
+  }
+  if (!onNow.length) {
+    parts.push(el('div', { class: 'gpremium-more' },
+      el('button', { type: 'button', class: 'gseeall', textContent: 'See all channels', on: { click: () => { guideSeeAll = true; $('guide-dialog').querySelector('.gbody')?.remove(); renderGuide(); } } })));
+  }
+  if (recent.length) parts.push(guideRail('Recently Watched', recent));
+  if (withoutSchedule) parts.push(el('p', { class: 'gnote', textContent: `${plural(withoutSchedule, 'other favorite')} ${withoutSchedule === 1 ? 'has' : 'have'} no TV schedule, like shows, YouTube channels and streaming services.` }));
+  return el('div', { class: 'gbody is-premium' }, ...parts.filter(Boolean));
+}
+
+/** The full channel grid behind See all. */
+function guideSeeAllBody(rows, withoutSchedule) {
+  return el('div', { class: 'gbody is-premium' },
+    el('div', { class: 'gseeall-head' },
+      el('button', { type: 'button', class: 'gback', on: { click: () => { guideSeeAll = false; $('guide-dialog').querySelector('.gbody')?.remove(); renderGuide(); } } }, icon('back', 14), 'Back'),
+      el('h3', { textContent: 'All channels' })),
+    el('div', { class: 'gcard-grid' }, ...rows.map(guideCard).filter(Boolean)),
+    withoutSchedule ? el('p', { class: 'gnote', textContent: `${plural(withoutSchedule, 'other favorite')} ${withoutSchedule === 1 ? 'has' : 'have'} no TV schedule, like shows, YouTube channels and streaming services.` }) : null);
+}
+
 /* Timeline: channels down the side, half hours across, a line at right now. */
 const PER_MINUTE = 4;
 function timelineView(rows, only = null) {
@@ -15431,6 +15553,7 @@ const guideSearchInput = el('input', {
   on: {
     input() {
       guideQuery = guideSearchInput.value.trim();
+      guideSeeAll = false;
       guideSearchClear.hidden = !guideQuery;
       $('guide-dialog').querySelector('.gbody')?.remove();
       renderGuide();
@@ -15567,13 +15690,13 @@ function renderGuide() {
     class: `gview${guideView === id ? ' is-on' : ''}`,
     aria: { selected: String(guideView === id) },
     textContent: label,
-    on: { click() { guideView = id; keep(GUIDE_VIEW_KEY, id); box.querySelector('.gbody')?.remove(); renderGuide(); } },
+    on: { click() { guideView = id; guideSeeAll = false; keep(GUIDE_VIEW_KEY, id); box.querySelector('.gbody')?.remove(); renderGuide(); } },
   })));
   const pills = folders.length ? el('div', { class: 'matches-tabs addp-pills gfolders' }, ...['', ...folders].map((folder) => el('button', {
     type: 'button',
     class: `matches-tab${sameGuideFolder(guideFolder, folder) ? ' is-on' : ''}`,
     textContent: folder || 'All',
-    on: { click() { guideFolder = folder; box.querySelector('.gbody')?.remove(); renderGuide(); } },
+    on: { click() { guideFolder = folder; guideSeeAll = false; box.querySelector('.gbody')?.remove(); renderGuide(); } },
   }))) : null;
 
   let body;
@@ -15590,14 +15713,17 @@ function renderGuide() {
     body = coverageBody(rows, manUtd, manUtdList);
   } else {
     const shown = guideSections().sections.reduce((sum, section) => sum + section.rows.length, 0);
-    const withoutSchedule = Math.max(0, total - shown - twitchRows.length);
-    body = el('div', { class: 'gbody' },
-      manUtd && !manUtdList.length
-        ? el('p', { class: 'match-quiet is-empty', textContent: 'No Man Utd shows in the guide.' })
-        : el('ul', { class: 'gnow-list' }, ...(manUtd ? manUtdList.map(manUtdCard) : rows.map(nowCard))),
-      withoutSchedule && !guideFolder
-        ? el('p', { class: 'gnote', textContent: `${plural(withoutSchedule, 'other favorite')} ${withoutSchedule === 1 ? 'has' : 'have'} no TV schedule, like shows, YouTube channels and streaming services.` })
-        : null);
+    const withoutSchedule = guideFolder ? 0 : Math.max(0, total - shown - twitchRows.length);
+    if (guideSeeAll) {
+      body = guideSeeAllBody(rows, withoutSchedule);
+    } else if (manUtd) {
+      body = el('div', { class: 'gbody' },
+        manUtdList.length
+          ? el('ul', { class: 'gnow-list' }, ...manUtdList.map(manUtdCard))
+          : el('p', { class: 'match-quiet is-empty', textContent: 'No Man Utd shows in the guide.' }));
+    } else {
+      body = guidePremiumBody(rows, withoutSchedule);
+    }
   }
 
   // The search box is the same element every time, so typing keeps its place while the guide redraws.
@@ -15626,6 +15752,7 @@ function renderGuide() {
 
 async function openGuide() {
   guideFolder = '';
+  guideSeeAll = false;
   guideQuery = '';
   coverageData = null;
   coverageLoading = false;
@@ -22294,6 +22421,7 @@ async function openDeskGuide() {
   $('desk-body').append(box);
   deskPanels.add(box);
   guideFolder = '';
+  guideSeeAll = false;
   guideQuery = '';
   guideSearchInput.value = '';
   guideSearchClear.hidden = true;

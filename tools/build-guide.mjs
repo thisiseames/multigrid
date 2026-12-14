@@ -100,13 +100,15 @@ export function shortText(text) {
  * premiere, F a series or season finale, M a film on a movie channel (not a new event).
  * Today's "Events today" is built from S, P and F, never M.
  */
-function listing(start, end, title, description, live, marks = '') {
-  const row = [start, end, title];
-  const about = shortText(description);
-  const flags = `${live ? 'L' : ''}${marks}`;
-  if (about || flags) row.push(about);
-  if (flags) row.push(flags);
-  return row;
+function listing(start, end, title, description, live, marks = '', image = '') {
+  return [
+    start,
+    end,
+    title,
+    shortText(description),
+    `${live ? 'L' : ''}${marks}`,
+    /^https:\/\//i.test(image) ? image : '',
+  ];
 }
 
 const decode = (text) => text.replace(/&amp;/g, '&').replace(/&#0?39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
@@ -187,7 +189,7 @@ async function fastGuide(list, epgUrl, idKey) {
   const data = readXmltv(xml, ids);
   const rows = new Map();
   for (const [id, shows] of data.programmes) {
-    rows.set(id, shows.map((show) => listing(show.start, show.end, show.title, show.about, false)));
+    rows.set(id, shows.map((show) => listing(show.start, show.end, show.title, show.about, false, '', show.start < now + 12 * 3600 ? show.icon : '')));
   }
   return { rows, logos: data.logos };
 }
@@ -256,8 +258,9 @@ for (const channel of channels) {
   if (!kept.length) empty++;
   for (const name of channel.names) {
     const key = guideKey(name);
-    // A provider with a stale guide must not blank a listing another provider already has.
-    if (!kept.length && Array.isArray(result.channels[key]) && result.channels[key].length) continue;
+    // Provider order is the preference order: the first real listing for a name wins, so a
+    // later provider's generic title cannot replace a better one. Empty rows never overwrite.
+    if (Array.isArray(result.channels[key]) && result.channels[key].length) continue;
     result.channels[key] = kept;
   }
   // Sky's logos are white lettering made for dark screens; TV Passport's are made for light ones.

@@ -9,6 +9,7 @@ const XML = `<?xml version="1.0" encoding="UTF-8"?>
   <programme channel="CBC" start="20261214040000 +0000" stop="20261214043000 +0000">
     <title>CBC Ontario News</title>
     <desc>A comprehensive look at the day&#39;s top stories &amp; more.</desc>
+    <icon src="https://example.com/cbc-news.jpg"/>
   </programme>
   <programme channel="CBC" start="20261214043000 +0000" stop="20261214050000 +0000">
     <title>Toronto Now</title>
@@ -33,8 +34,8 @@ test('XMLTV: only the asked-for channel comes back, with its logo and rows', () 
   assert.equal(data.logos.get('CBC'), 'https://example.com/cbc.png');
   assert.equal(data.logos.has('OTHER'), false);
   assert.deepEqual(data.programmes.get('CBC'), [
-    { start: Date.UTC(2026, 11, 14, 4, 0, 0) / 1000, end: Date.UTC(2026, 11, 14, 4, 30, 0) / 1000, title: 'CBC Ontario News', about: "A comprehensive look at the day's top stories & more." },
-    { start: Date.UTC(2026, 11, 14, 4, 30, 0) / 1000, end: Date.UTC(2026, 11, 14, 5, 0, 0) / 1000, title: 'Toronto Now', about: '' },
+    { start: Date.UTC(2026, 11, 14, 4, 0, 0) / 1000, end: Date.UTC(2026, 11, 14, 4, 30, 0) / 1000, title: 'CBC Ontario News', about: "A comprehensive look at the day's top stories & more.", icon: 'https://example.com/cbc-news.jpg' },
+    { start: Date.UTC(2026, 11, 14, 4, 30, 0) / 1000, end: Date.UTC(2026, 11, 14, 5, 0, 0) / 1000, title: 'Toronto Now', about: '', icon: '' },
   ]);
 });
 

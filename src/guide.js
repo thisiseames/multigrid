@@ -36,6 +36,44 @@ export function alphabeticalGuideRows(rows) {
   return [...rows].sort((a, b) => name(a).localeCompare(name(b), undefined, { sensitivity: 'base', numeric: true }));
 }
 
+export const LIVE_WATCHED_KEY = 'multigrid.livewatched.v1';
+
+/** The channels this device watched from the guide, newest first. */
+export function readLiveWatched(storage = globalThis.localStorage) {
+  try {
+    const rows = JSON.parse(storage?.getItem(LIVE_WATCHED_KEY) || '[]');
+    return Array.isArray(rows)
+      ? rows.filter((row) => row && typeof row.input === 'string' && typeof row.name === 'string').slice(0, 20)
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+/** Records a TV channel opened from the guide. */
+export function rememberLiveWatch(item, storage = globalThis.localStorage) {
+  if (!item?.input || !item?.name) return;
+  const rows = readLiveWatched(storage).filter((row) => row.input !== item.input);
+  rows.unshift({ input: item.input, name: item.name, at: Date.now() });
+  try { storage?.setItem(LIVE_WATCHED_KEY, JSON.stringify(rows.slice(0, 20))); } catch { /* not remembered */ }
+}
+
+/** The most recent watched channels that are still in the guide. */
+export function recentlyWatchedRows(rows, storage = globalThis.localStorage) {
+  const byInput = new Map(rows.map((row) => [row.item.input, row]));
+  const byName = new Map(rows.map((row) => [guideKey(row.item.name), row]));
+  const found = [];
+  const seen = new Set();
+  for (const saved of readLiveWatched(storage)) {
+    const row = byInput.get(saved.input) || byName.get(guideKey(saved.name));
+    if (!row || seen.has(row.item.input)) continue;
+    seen.add(row.item.input);
+    found.push(row);
+    if (found.length >= 8) break;
+  }
+  return found;
+}
+
 /** The listings for a favorite: [{ title, start, end }] from now on, or null if it has none. */
 export function listingsFor(name, source) {
   if (!guide || (source && NOT_TV.has(source.kind))) return null;
@@ -43,12 +81,13 @@ export function listingsFor(name, source) {
   if (!Array.isArray(rows)) return null;
   const now = Date.now();
   const shows = rows
-    .filter((row) => Array.isArray(row) && row.length >= 3 && row.length <= 5)
-    .map(([start, end, title, about = '', flags = '']) => ({
+    .filter((row) => Array.isArray(row) && row.length >= 3)
+    .map(([start, end, title, about = '', flags = '', image = '']) => ({
       start: start * 1000,
       end: end * 1000,
       title: String(title),
       about: String(about),
+      image: /^https:\/\//i.test(String(image)) ? String(image) : '',
       live: String(flags).includes('L'),
       // A one-off for Today: S special, P premiere, F finale. M is a film on a movie channel.
       special: String(flags).includes('S'),

@@ -53,9 +53,11 @@ export function readXmltv(text, ids = null) {
     const end = xmltvTime(attribute(match[1], 'stop'));
     const title = decode(inner(match[2], 'title')).trim();
     const about = decode(inner(match[2], 'desc')).trim();
+    const iconTag = match[2].match(/<icon\b([^>]*)\/?>/i)?.[1] || '';
+    const icon = decode(attribute(iconTag, 'src')).trim();
     if (!title || !Number.isFinite(start) || !Number.isFinite(end) || end <= start) continue;
     const rows = programmes.get(id) || [];
-    rows.push({ start, end, title, about });
+    rows.push({ start, end, title, about, icon: /^https:\/\//i.test(icon) ? icon : '' });
     programmes.set(id, rows);
   }
 
