@@ -246,3 +246,30 @@ export function parseXumoPlaylist(text) {
     .filter((item) => item.channelId && !seen.has(item.channelId) && seen.add(item.channelId))
     .sort(fastSort);
 }
+
+/** Local Now's US channels; groups look like "🇺🇸 LᴏᴄᴀʟNᴏᴡ: Sports". */
+export function parseLocalNowPlaylist(text) {
+  const seen = new Set();
+  return parseM3uEntries(text)
+    .filter((entry) => /^https:\/\//i.test(entry.url))
+    .map((entry) => {
+      const channelId = entry.attributes['channel-id'] || entry.attributes['tvg-id'] || '';
+      const rawGroup = entry.attributes['group-title'] || 'Local Now';
+      const group = rawGroup.includes(':') ? rawGroup.slice(rawGroup.indexOf(':') + 1).trim() : rawGroup.trim();
+      const local = /more cities|my city/i.test(group);
+      return {
+        name: entry.name,
+        channelId,
+        tvgId: entry.attributes['tvg-id'] || channelId,
+        logo: /^https:\/\//i.test(entry.attributes['tvg-logo'] || '') ? entry.attributes['tvg-logo'] : '',
+        group: group || 'Local Now',
+        category: local ? 'News' : fastCategoryFromGroup(group),
+        country: 'US',
+        countryCode: 'us',
+        provider: 'localnow',
+        url: entry.url,
+      };
+    })
+    .filter((item) => item.channelId && !seen.has(item.channelId) && seen.add(item.channelId))
+    .sort(fastSort);
+}

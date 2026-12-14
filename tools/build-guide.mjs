@@ -11,7 +11,7 @@ const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (
 const { channels } = JSON.parse(readFileSync(new URL('../guide/channels.json', import.meta.url)));
 
 // Every FAST channel gets its own guide row, keyed by the same provider ID.
-for (const [key, file] of [['samsung', 'samsung-channels.json'], ['plex', 'plex-channels.json'], ['roku', 'roku-channels.json'], ['pluto', 'pluto-channels.json'], ['xumo', 'xumo-channels.json']]) {
+for (const [key, file] of [['samsung', 'samsung-channels.json'], ['plex', 'plex-channels.json'], ['roku', 'roku-channels.json'], ['pluto', 'pluto-channels.json'], ['xumo', 'xumo-channels.json'], ['localnow', 'localnow-channels.json']]) {
   try {
     const list = JSON.parse(readFileSync(new URL(`../${file}`, import.meta.url))).channels || [];
     const byId = new Map(channels.filter((channel) => channel[key]).map((channel) => [String(channel[key]), channel]));
@@ -181,11 +181,12 @@ const FAST_EPG = {
 async function fastGuide(list, epgUrl, idKey) {
   if (!list.length) return { rows: new Map(), logos: new Map() };
   const response = await fetch(epgUrl, {
-    headers: { 'User-Agent': UA, Accept: 'application/gzip,*/*' },
+    headers: { 'User-Agent': UA, Accept: 'application/gzip,application/xml,text/xml,*/*' },
     signal: AbortSignal.timeout(30000),
   });
   if (!response.ok) throw new Error(`${response.status} ${epgUrl}`);
-  const xml = gunzipSync(Buffer.from(await response.arrayBuffer())).toString('utf8');
+  const buffer = Buffer.from(await response.arrayBuffer());
+  const xml = (buffer[0] === 0x1f && buffer[1] === 0x8b ? gunzipSync(buffer) : buffer).toString('utf8');
   const ids = new Set(list.map((channel) => String(channel[idKey])));
   const data = readXmltv(xml, ids);
   const rows = new Map();
@@ -193,6 +194,34 @@ async function fastGuide(list, epgUrl, idKey) {
     rows.set(id, shows.map((show) => listing(show.start, show.end, show.title, show.about, false, '', show.start < now + 12 * 3600 ? show.icon : '')));
   }
   return { rows, logos: data.logos };
+}
+
+/* Local Now: its live API is the source of the repo's daily XML, which goes stale by the afternoon.
+   Fetching the API in the guide job gives current listings for every channel it covers. */
+const LOCALNOW_EPG = 'https://data-store-trans-cdn.api.cms.amdvids.com/live/epg/US/website';
+
+async function localNowGuide(list) {
+  if (!list.length) return { rows: new Map(), logos: new Map() };
+  const data = await get(LOCALNOW_EPG, 'json');
+  if (!data || !Array.isArray(data.channels)) throw new Error('Local Now EPG answered nothing.');
+  const ids = new Set(list.map((channel) => String(channel.localnow)));
+  const rows = new Map();
+  for (const channel of data.channels) {
+    const id = `LN_${channel._id}`;
+    if (!ids.has(id)) continue;
+    const shows = (Array.isArray(channel.program) ? channel.program : [])
+      .map((program) => {
+        const start = Math.round(Number(program.starts_at));
+        const end = Math.round(Number(program.ends_at));
+        const title = String(program.program_title || '').trim();
+        if (!title || !Number.isFinite(start) || !Number.isFinite(end) || end <= start) return null;
+        const about = [program.episode_title, program.program_description].filter(Boolean).join(' — ');
+        return listing(start, end, title, about, false, '', program.image || '');
+      })
+      .filter(Boolean);
+    if (shows.length) rows.set(id, shows);
+  }
+  return { rows, logos: new Map() };
 }
 
 /* SuperSport (South Africa): one free JSON call covers every channel's events. */
@@ -233,6 +262,10 @@ for (const [key, epgUrl] of Object.entries(FAST_EPG)) {
     return { rows: new Map(), logos: new Map() };
   });
 }
+fast.localnow = await localNowGuide(channels.filter((channel) => channel.localnow)).catch((error) => {
+  console.warn(`localnow guide: ${error.message}`);
+  return { rows: new Map(), logos: new Map() };
+});
 let empty = 0;
 for (const channel of channels) {
   const rows = channel.sky ? skyRows.get(channel.sky) ?? []
@@ -242,12 +275,13 @@ for (const channel of channels) {
           : channel.roku ? fast.roku.rows.get(String(channel.roku)) ?? []
             : channel.pluto ? fast.pluto.rows.get(String(channel.pluto)) ?? []
               : channel.xumo ? fast.xumo.rows.get(String(channel.xumo)) ?? []
-                : await tvpassport(channel);
+                : channel.localnow ? fast.localnow.rows.get(String(channel.localnow)) ?? []
+                  : await tvpassport(channel);
   if (channel.supersport) {
     const logo = ss.logos.get(Number(channel.supersport));
     if (logo) channel.logo = logo;
   }
-  for (const key of ['samsung', 'plex', 'roku', 'pluto', 'xumo']) {
+  for (const key of ['samsung', 'plex', 'roku', 'pluto', 'xumo', 'localnow']) {
     if (!channel[key]) continue;
     const logo = fast[key].logos.get(String(channel[key]));
     if (logo) channel.logo = logo;

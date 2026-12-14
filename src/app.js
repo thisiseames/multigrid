@@ -930,9 +930,9 @@ function openChannelFinder(query = '') {
   const target = sourceTarget;
   let provider = 'catalog';
   let channels = [];
-  const fast = { samsung: [], plex: [], roku: [], pluto: [], xumo: [] };
-  const fastLoaded = { samsung: false, plex: false, roku: false, pluto: false, xumo: false };
-  const FAST_PROVIDERS = { samsung: 'Samsung TV Plus', plex: 'Plex', roku: 'Roku', pluto: 'Pluto TV', xumo: 'Xumo' };
+  const fast = { samsung: [], plex: [], roku: [], pluto: [], xumo: [], localnow: [] };
+  const fastLoaded = { samsung: false, plex: false, roku: false, pluto: false, xumo: false, localnow: false };
+  const FAST_PROVIDERS = { samsung: 'Samsung TV Plus', plex: 'Plex', roku: 'Roku', pluto: 'Pluto TV', xumo: 'Xumo', localnow: 'Local Now' };
   let countries = [];
   let country = '';
   let region = 'All';
@@ -972,6 +972,7 @@ function openChannelFinder(query = '') {
       ['roku', 'Roku'],
       ['pluto', 'Pluto TV'],
       ['xumo', 'Xumo'],
+      ['localnow', 'Local Now'],
       ['zlive', 'Zlive'],
     ].map(([value, label]) => el('button', {
       type: 'button',
@@ -1013,7 +1014,9 @@ function openChannelFinder(query = '') {
               ? 'Pluto TV channels. Free, no key; the stream token is fetched when you open a channel.'
               : provider === 'xumo'
                 ? 'Xumo Play channels with their own guide. Free, no key; streams and guide refresh daily.'
-                : 'English-language channels that passed a manifest, segment and CORS test. Paid feeds are not included.';
+                : provider === 'localnow'
+                  ? 'Local Now channels with their own guide. Free, no key; streams and guide refresh daily.'
+                  : 'English-language channels that passed a manifest, segment and CORS test. Paid feeds are not included.';
   };
   const drawTabs = () => {
     if (provider === 'zlive') {

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseChannelList, parseXumoPlaylist } from '../src/channels.js';
+import { parseChannelList, parseLocalNowPlaylist, parseXumoPlaylist } from '../src/channels.js';
 
 const LIST = `#EXTM3U
 #EXTINF:-1 tvg-id="SkyNews.uk" tvg-name="Sky News" tvg-logo="https://example.com/sky.png" group-title="News",Sky News
@@ -129,6 +129,23 @@ https://example.com/duplicate.m3u8
   assert.equal(list[0].country, 'US');
   assert.equal(list[0].category, 'News');
   assert.match(list[0].url, /cloudfront/);
+});
+
+test('Local Now: cleans the group and treats city channels as news', () => {
+  const list = parseLocalNowPlaylist(`#EXTM3U\r\n#EXTINF:-1 tvg-id="LN_1" tvg-name="Local Now NYC" tvg-logo="https://x/1.png" group-title="🇺🇸 LᴏᴄᴀʟNᴏᴡ: More Cities",Local Now NYC\r\nhttps://s5host4.localnow.api.cms.amdvids.com/v1/master/x/playlist.m3u8?a=1\r\n#EXTINF:-1 tvg-id="LN_2" tvg-logo="https://x/2.png" group-title="🇺🇸 LᴏᴄᴀʟNᴏᴡ: Sports",Stadium\r\nhttps://s5host4.localnow.api.cms.amdvids.com/v1/master/y/playlist.m3u8\r\n`);
+  assert.equal(list.length, 2);
+  const nyc = list.find((item) => item.name === 'Local Now NYC');
+  assert.equal(nyc.channelId, 'LN_1');
+  assert.equal(nyc.tvgId, 'LN_1');
+  assert.equal(nyc.group, 'More Cities');
+  assert.equal(nyc.category, 'News');
+  assert.equal(nyc.provider, 'localnow');
+  assert.equal(nyc.country, 'US');
+  assert.match(nyc.url, /playlist\.m3u8/);
+  const sports = list.find((item) => item.name === 'Stadium');
+  assert.equal(sports.group, 'Sports');
+  assert.equal(sports.category, 'Sports');
+  assert.equal(sports.tvgId, 'LN_2');
 });
 
 test('FAST: group and name categories cover the common kinds', () => {

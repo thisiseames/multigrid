@@ -2204,6 +2204,7 @@ body.is-phone #add-button.add-button { border-color: transparent; }
 @media (hover: none) and (max-height: 500px) { .addp-top, .addp-actions { grid-template-columns: 1fr; } }
 /* Channel Finder */
 .channel-box { width: min(640px, calc(100vw - 16px)); }
+#channel-box { width: min(700px, calc(100vw - 16px)); }
 .shorts-box { width: min(520px, calc(100vw - 16px)); max-height: min(84vh, 760px); overflow: hidden; }
 .shorts-note { margin: 10px 0 0; color: var(--text-2); font-size: 12px; line-height: 1.45; }
 .shorts-tools { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
