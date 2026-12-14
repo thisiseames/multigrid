@@ -900,6 +900,8 @@ function zliveRow(item, target) {
 
 /** The directory inside Add stream: the verified catalog and Zlive's 277 live channels. */
 function openChannelFinder(query = '') {
+  // A click can hand its event to this function; only a string is a search.
+  if (typeof query !== 'string') query = '';
   const box = $('channel-box');
   if (box.open) return;
   const keepSearch = Boolean(query);

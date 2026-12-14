@@ -514,6 +514,10 @@ export function parseSource(raw) {
   if (/\.(mp4|m4v|webm)$/i.test(url.pathname)) {
     return { ok: true, input, kind: 'hls', direct: true, label: `Video · ${host}`, openUrl: url.href, url: url.href };
   }
+  // Samsung TV Plus and Roku short links are HLS manifests without an .m3u8 path.
+  if (host === 'jmp2.uk' && /^\/(?:stvp|rok)-/i.test(url.pathname)) {
+    return { ok: true, input, kind: 'hls', label: `HLS · ${host}`, openUrl: url.href, url: url.href };
+  }
   if (/\.m3u8$/i.test(url.pathname)) {
     return { ok: true, input, kind: 'hls', label: `HLS · ${host}`, openUrl: url.href, url: url.href };
   }

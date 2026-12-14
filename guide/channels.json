@@ -76,6 +76,7 @@
     { "names": ["Tennis Channel", "The Tennis Channel"], "tvpassport": "the-tennis-channel-hd/7051" },
     { "names": ["TyC Sports"], "tvpassport": "tyc-sports-hd/16302" },
     { "names": ["beIN Sports Xtra", "beIN Sports Extra"], "tvpassport": "bein-sports-xtra/34594" },
-    { "names": ["beIN Sports 3"], "tvpassport": "bein-sports-3/37182" }
+    { "names": ["beIN Sports 3"], "tvpassport": "bein-sports-3/37182" },
+    { "names": ["CBC News Toronto"], "samsung": "CA1500002Q4" }
   ]
 }

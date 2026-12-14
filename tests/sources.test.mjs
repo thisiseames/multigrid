@@ -305,6 +305,11 @@ test('hls: direct streams', () => {
   const source = parseSource('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8');
   assert.equal(source.kind, 'hls');
   assert.equal(parseSource('https://cdn.example.com/live/index.M3U8?token=abc').kind, 'hls');
+  // Samsung TV Plus and Roku short links are HLS without an .m3u8 path.
+  assert.equal(parseSource('https://jmp2.uk/stvp-CA1500002Q4').kind, 'hls');
+  assert.equal(parseSource('https://jmp2.uk/rok-abc123').kind, 'hls');
+  assert.equal(parseSource('https://jmp2.uk/plu-123.m3u8').kind, 'hls');
+  assert.equal(parseSource('https://jmp2.uk/something-else').kind, 'iframe');
   assert.equal(isBlockedMixedContent(parseSource('http://cdn.example.com/a.m3u8'), env), true);
   assert.equal(isBlockedMixedContent(parseSource('https://cdn.example.com/a.m3u8'), env), false);
   assert.equal(isBlockedMixedContent(parseSource('http://cdn.example.com/a.m3u8'), { protocol: 'http:' }), false);

@@ -36,6 +36,20 @@ const CATEGORIES = [
 ];
 const categoryOf = (group) => CATEGORIES.find(([match]) => match.test(String(group || '')))?.[1] || '';
 
+// Hand-picked FAST channels. Samsung TV Plus uses jmp2.uk's stable short link; the play test
+// below still decides whether it is kept.
+const FAST_CHANNELS = [
+  {
+    name: 'CBC News Toronto',
+    url: 'https://jmp2.uk/stvp-CA1500002Q4',
+    logo: 'https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA1500002Q4_20261117T052614SQUARE.png',
+    group: 'News & Opinion',
+    category: 'News',
+    country: 'Canada',
+    countryCode: 'ca',
+  },
+];
+
 const pause = (ms) => new Promise((done) => setTimeout(done, ms));
 const abs = (base, value) => { try { return new URL(value, base).href; } catch { return ''; } };
 
@@ -108,6 +122,12 @@ for (const country of COUNTRIES) {
   } catch (error) {
     console.warn(`${country.name}: ${error.message}`);
   }
+}
+
+for (const item of FAST_CHANNELS) {
+  if (seen.has(item.url)) continue;
+  seen.add(item.url);
+  candidates.push(item);
 }
 
 console.log(`probe ${candidates.length} channels…`);

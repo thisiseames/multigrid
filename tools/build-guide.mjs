@@ -3,7 +3,9 @@
 //   node tools/build-guide.mjs
 
 import { readFileSync, writeFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
 import { guideKey } from '../src/guide.js';
+import { readXmltv } from '../src/xmltv.js';
 
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36';
 const { channels } = JSON.parse(readFileSync(new URL('../guide/channels.json', import.meta.url)));
@@ -144,6 +146,26 @@ async function tvpassport(channel) {
   return rows;
 }
 
+/* Samsung TV Plus (Canada for now): one gzipped XMLTV file covers every channel. */
+const SAMSUNG_EPG = 'https://raw.githubusercontent.com/matthuisman/i.mjh.nz/master/SamsungTVPlus/ca.xml.gz';
+
+async function samsungGuide(list) {
+  if (!list.length) return { rows: new Map(), logos: new Map() };
+  const response = await fetch(SAMSUNG_EPG, {
+    headers: { 'User-Agent': UA, Accept: 'application/gzip,*/*' },
+    signal: AbortSignal.timeout(30000),
+  });
+  if (!response.ok) throw new Error(`${response.status} ${SAMSUNG_EPG}`);
+  const xml = gunzipSync(Buffer.from(await response.arrayBuffer())).toString('utf8');
+  const ids = new Set(list.map((channel) => String(channel.samsung)));
+  const data = readXmltv(xml, ids);
+  const rows = new Map();
+  for (const [id, shows] of data.programmes) {
+    rows.set(id, shows.map((show) => listing(show.start, show.end, show.title, show.about, false)));
+  }
+  return { rows, logos: data.logos };
+}
+
 /* SuperSport (South Africa): one free JSON call covers every channel's events. */
 async function supersport(list) {
   if (!list.length) return { rows: new Map(), logos: new Map() };
@@ -175,13 +197,22 @@ async function supersport(list) {
 const result = { updated: now, channels: {}, logos: {} };
 const skyRows = await sky(channels.filter((c) => c.sky));
 const ss = await supersport(channels.filter((c) => c.supersport));
+const samsung = await samsungGuide(channels.filter((c) => c.samsung)).catch((error) => {
+  console.warn(`Samsung guide: ${error.message}`);
+  return { rows: new Map(), logos: new Map() };
+});
 let empty = 0;
 for (const channel of channels) {
   const rows = channel.sky ? skyRows.get(channel.sky) ?? []
     : channel.supersport ? ss.rows.get(Number(channel.supersport)) ?? []
-      : await tvpassport(channel);
+      : channel.samsung ? samsung.rows.get(String(channel.samsung)) ?? []
+        : await tvpassport(channel);
   if (channel.supersport) {
     const logo = ss.logos.get(Number(channel.supersport));
+    if (logo) channel.logo = logo;
+  }
+  if (channel.samsung) {
+    const logo = samsung.logos.get(String(channel.samsung));
     if (logo) channel.logo = logo;
   }
   const seen = new Set();
