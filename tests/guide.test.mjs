@@ -22,7 +22,7 @@ test('names match whatever the capitals, spaces and symbols', () => {
 });
 
 test('every FAST catalog gives its channels a guide ID', () => {
-  for (const [name, provider] of [['samsung-channels.json', 'samsung'], ['plex-channels.json', 'plex'], ['roku-channels.json', 'roku']]) {
+  for (const [name, provider] of [['samsung-channels.json', 'samsung'], ['plex-channels.json', 'plex'], ['roku-channels.json', 'roku'], ['pluto-channels.json', 'pluto']]) {
     const file = new URL(`../${name}`, import.meta.url);
     if (!existsSync(file)) continue;
     const { channels } = JSON.parse(readFileSync(file));

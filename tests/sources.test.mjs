@@ -419,6 +419,14 @@ test('season and episode come from the common kinds of episode address', () => {
   assert.equal(episodeOf(''), null);
 });
 
+test('Pluto channels keep their id and resolve their own stream', () => {
+  const source = parseSource('pluto:6536725167bd1a00084481bc');
+  assert.equal(source.ok, true);
+  assert.equal(source.kind, 'pluto');
+  assert.equal(source.pluto.id, '6536725167bd1a00084481bc');
+  assert.equal(parseSource('pluto:').ok, false);
+});
+
 test('a followed podcast show is recognised as a show, not a website', () => {
   const source = parseSource('podcastshow:1439621628');
   assert.equal(source.ok, true);

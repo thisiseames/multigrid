@@ -77,6 +77,23 @@ const lift = (tabId) => ({
   condition: { tabIds: [tabId], resourceTypes: ['sub_frame'] },
 });
 
+// Pluto's boot API and stitcher answer only pluto.tv's origin. The page needs to read
+// them for the fresh stream token, so this tab gets a CORS header for those hosts.
+const PLUTO_RULE = 1_000_000;
+const plutoCors = (tabId) => ({
+  id: PLUTO_RULE + tabId,
+  priority: 2,
+  action: { type: 'modifyHeaders', responseHeaders: [
+    { header: 'access-control-allow-origin', operation: 'set', value: '*' },
+    { header: 'access-control-allow-credentials', operation: 'remove' },
+  ] },
+  condition: {
+    tabIds: [tabId],
+    requestDomains: ['pluto.tv', 'plutotv.net'],
+    resourceTypes: ['xmlhttprequest', 'media', 'other'],
+  },
+});
+
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   const url = sender.url || sender.tab?.url || '';
   if (message?.multigrid === 'live') {
@@ -91,14 +108,20 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   }
   const tabId = sender.tab?.id;
   if (!tabId || sender.frameId !== 0 || message?.multigrid !== 'tab') return;
-  chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: [tabId], addRules: [lift(tabId)] });
+  if (!fromMultigrid(url)) return;
+  chrome.declarativeNetRequest.updateSessionRules({
+    removeRuleIds: [tabId, PLUTO_RULE + tabId],
+    addRules: [lift(tabId), plutoCors(tabId)],
+  });
 });
 
 chrome.tabs.onRemoved.addListener((tabId) => {
-  chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: [tabId] });
+  chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: [tabId, PLUTO_RULE + tabId] });
 });
 
-// A tab that navigates away from MULTIGRID loses the rule; MULTIGRID asks again when it loads.
+// A tab that navigates away from MULTIGRID loses the rules; MULTIGRID asks again when it loads.
 chrome.webNavigation?.onCommitted.addListener((details) => {
-  if (details.frameId === 0) chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: [details.tabId] });
+  if (details.frameId === 0) {
+    chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: [details.tabId, PLUTO_RULE + details.tabId] });
+  }
 });

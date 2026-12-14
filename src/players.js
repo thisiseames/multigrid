@@ -634,6 +634,134 @@ function hlsPlayer(source, options) {
   };
 }
 
+/* ---------- Pluto TV ---------- */
+
+const PLUTO_BOOT = 'https://boot.pluto.tv/v4/start';
+let plutoSession = null;
+
+async function plutoSessionData() {
+  if (plutoSession && Date.now() - plutoSession.at < 30 * 60 * 1000) return plutoSession;
+  if (!hasSoundExtension()) {
+    throw new Error('Pluto TV needs the MULTIGRID Sound extension. Enable it, then reload this tile.');
+  }
+  const clientId = globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}`;
+  const params = new URLSearchParams({
+    appName: 'web',
+    appVersion: '8.0.0',
+    deviceVersion: '122.0.0',
+    deviceModel: 'web',
+    deviceMake: 'chrome',
+    deviceType: 'web',
+    clientID: clientId,
+    clientModelNumber: '1.0.0',
+    serverSideAds: 'false',
+    country: 'CA',
+  });
+  const response = await fetch(`${PLUTO_BOOT}?${params}`, {
+    headers: { Accept: 'application/json' },
+    signal: AbortSignal.timeout?.(15000),
+  });
+  if (!response.ok) throw new Error(`Pluto answered ${response.status}.`);
+  const data = await response.json();
+  if (!data?.sessionToken) throw new Error('Pluto did not return a session token.');
+  plutoSession = {
+    at: Date.now(),
+    token: data.sessionToken,
+    stitcher: String(data.servers?.stitcher || '').replace(/\/+$/, ''),
+    params: String(data.stitcherParams || ''),
+  };
+  return plutoSession;
+}
+
+async function plutoStreamUrl(id) {
+  const session = await plutoSessionData();
+  const base = session.stitcher || 'https://cfd-v4-service-channel-stitcher-use1-1.prd.pluto.tv';
+  const query = new URLSearchParams(session.params);
+  query.set('jwt', session.token);
+  query.set('masterJWTPassthrough', 'true');
+  return `${base}/v2/stitch/hls/channel/${encodeURIComponent(id)}/master.m3u8?${query}`;
+}
+
+/** Pluto's stream token expires, so the channel is resolved when the tile starts. */
+function plutoPlayer(source, options) {
+  const id = String(source.pluto?.id || '');
+  let muted = options.muted;
+  let volume = options.volume;
+  let inner = null;
+  let stopped = false;
+  let wantPaused = false;
+  const text = el('p', { textContent: 'Finding this Pluto channel…' });
+  const retry = el('button', { type: 'button', class: 'pluto-retry', textContent: 'Try again', hidden: true });
+  const status = el('div', { class: 'pluto-status' }, el('b', { textContent: 'Pluto TV' }), text, retry);
+  const box = el('div', { class: 'pluto-live' }, status);
+
+  const tune = async () => {
+    if (stopped) return;
+    box.replaceChildren(status);
+    status.hidden = false;
+    text.textContent = 'Finding this Pluto channel…';
+    retry.hidden = true;
+    inner?.destroy();
+    inner = null;
+    try {
+      const url = await plutoStreamUrl(id);
+      if (stopped) return;
+      const player = hlsPlayer({ ...source, kind: 'hls', url, label: 'Pluto TV' }, { ...options, muted, volume });
+      inner = player;
+      box.replaceChildren(player.el);
+      player.el.addEventListener('play', () => options.onPlayState?.(false));
+      player.el.addEventListener('pause', () => options.onPlayState?.(true));
+      player.start();
+      if (wantPaused) player.el.pause();
+      else if (options.autoplay) player.el.play().catch(() => {});
+    } catch (error) {
+      box.replaceChildren(status);
+      status.hidden = false;
+      text.textContent = error?.message === 'Failed to fetch'
+        ? 'Pluto could not be reached. Reload MULTIGRID Sound 1.19 in chrome://extensions, then try again.'
+        : (error?.message || 'Pluto did not answer.');
+      retry.hidden = false;
+    }
+  };
+  retry.addEventListener('click', tune);
+
+  return {
+    el: box,
+    canMute: true,
+    canVolume: levelWorks,
+    canPause: true,
+    canSeek: true,
+    start: tune,
+    setMuted(next) {
+      muted = next;
+      inner?.setMuted(next);
+    },
+    setVolume(next) {
+      volume = next;
+      inner?.setVolume(next);
+    },
+    setPaused(next) {
+      wantPaused = Boolean(next);
+      if (!inner) return;
+      if (next) inner.el.pause();
+      else inner.el.play().catch(() => {});
+    },
+    seekBy(seconds) {
+      const video = inner?.el;
+      const range = video?.seekable;
+      if (!range?.length) return;
+      const start = range.start(0);
+      const end = range.end(range.length - 1);
+      video.currentTime = Math.min(end, Math.max(start, video.currentTime + seconds));
+    },
+    info: () => inner?.info?.() || {},
+    destroy() {
+      stopped = true;
+      inner?.destroy();
+    },
+  };
+}
+
 const TIKTOK_ERRORS = {
   1001: "TikTok can't find this video. It may be private or removed.",
   2001: "TikTok's servers couldn't load this video. Try again in a moment.",
@@ -3989,6 +4117,7 @@ const PLAYERS = {
   file: filePlayer,
   playlist: playlistPlayer,
   hls: hlsPlayer,
+  pluto: plutoPlayer,
   iframe: genericPlayer,
   reader: readerPlayer,
   audio: audioPlayer,

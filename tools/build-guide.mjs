@@ -11,7 +11,7 @@ const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (
 const { channels } = JSON.parse(readFileSync(new URL('../guide/channels.json', import.meta.url)));
 
 // Every FAST channel gets its own guide row, keyed by the same provider ID.
-for (const [key, file] of [['samsung', 'samsung-channels.json'], ['plex', 'plex-channels.json'], ['roku', 'roku-channels.json']]) {
+for (const [key, file] of [['samsung', 'samsung-channels.json'], ['plex', 'plex-channels.json'], ['roku', 'roku-channels.json'], ['pluto', 'pluto-channels.json']]) {
   try {
     const list = JSON.parse(readFileSync(new URL(`../${file}`, import.meta.url))).channels || [];
     const byId = new Map(channels.filter((channel) => channel[key]).map((channel) => [String(channel[key]), channel]));
@@ -172,6 +172,7 @@ const FAST_EPG = {
   samsung: 'https://raw.githubusercontent.com/matthuisman/i.mjh.nz/master/SamsungTVPlus/ca.xml.gz',
   plex: 'https://raw.githubusercontent.com/matthuisman/i.mjh.nz/master/Plex/ca.xml.gz',
   roku: 'https://raw.githubusercontent.com/matthuisman/i.mjh.nz/master/Roku/all.xml.gz',
+  pluto: 'https://raw.githubusercontent.com/matthuisman/i.mjh.nz/master/PlutoTV/ca.xml.gz',
 };
 
 async function fastGuide(list, epgUrl, idKey) {
@@ -236,12 +237,13 @@ for (const channel of channels) {
       : channel.samsung ? fast.samsung.rows.get(String(channel.samsung)) ?? []
         : channel.plex ? fast.plex.rows.get(String(channel.plex)) ?? []
           : channel.roku ? fast.roku.rows.get(String(channel.roku)) ?? []
-            : await tvpassport(channel);
+            : channel.pluto ? fast.pluto.rows.get(String(channel.pluto)) ?? []
+              : await tvpassport(channel);
   if (channel.supersport) {
     const logo = ss.logos.get(Number(channel.supersport));
     if (logo) channel.logo = logo;
   }
-  for (const key of ['samsung', 'plex', 'roku']) {
+  for (const key of ['samsung', 'plex', 'roku', 'pluto']) {
     if (!channel[key]) continue;
     const logo = fast[key].logos.get(String(channel[key]));
     if (logo) channel.logo = logo;

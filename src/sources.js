@@ -425,6 +425,12 @@ export function parseSource(raw) {
     };
   }
   if (input.startsWith('playlist:')) return parsePlaylist(input);
+  // Pluto's stream URL carries a 24-hour token, so the tile stores only the channel id.
+  if (/^pluto:/i.test(input)) {
+    const id = input.slice('pluto:'.length).trim();
+    if (!/^[\w-]{8,80}$/.test(id)) return fail(input, "That Pluto channel link is damaged.");
+    return { ok: true, input, kind: 'pluto', label: 'Pluto TV', openUrl: null, pluto: { id } };
+  }
   if (/^tiktoklive:/i.test(input)) {
     const name = input.slice('tiktoklive:'.length).trim().replace(/^@/, '');
     if (!/^[\w.]{2,24}$/.test(name)) return fail(input, "That isn't a TikTok username.");

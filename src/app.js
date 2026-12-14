@@ -834,6 +834,8 @@ function channelResultRow(item, now, onDead, target) {
     : now?.next ? `Next: ${clock(now.next.start)} · ${now.next.title}`
       : [item.category, item.country].filter(Boolean).join(' · ');
   const add = el('span', { class: 'ch-add', textContent: 'Add' });
+  // Pluto has no stream URL to test until the tile resolves its fresh token.
+  const needsCheck = parseSource(item.url).kind !== 'pluto';
   const row = el('button', {
     type: 'button',
     class: 'ch-row',
@@ -842,7 +844,7 @@ function channelResultRow(item, now, onDead, target) {
       async click() {
         row.disabled = true;
         add.textContent = 'Checking…';
-        if (!(await plays(item.url))) {
+        if (needsCheck && !(await plays(item.url))) {
           item.dead = true;
           toast(`${item.name} isn't playing right now.`);
           onDead();
@@ -908,9 +910,9 @@ function openChannelFinder(query = '') {
   const target = sourceTarget;
   let provider = 'catalog';
   let channels = [];
-  const fast = { samsung: [], plex: [], roku: [] };
-  const fastLoaded = { samsung: false, plex: false, roku: false };
-  const FAST_PROVIDERS = { samsung: 'Samsung TV Plus', plex: 'Plex', roku: 'Roku' };
+  const fast = { samsung: [], plex: [], roku: [], pluto: [] };
+  const fastLoaded = { samsung: false, plex: false, roku: false, pluto: false };
+  const FAST_PROVIDERS = { samsung: 'Samsung TV Plus', plex: 'Plex', roku: 'Roku', pluto: 'Pluto TV' };
   let countries = [];
   let country = '';
   let region = 'All';
@@ -948,6 +950,7 @@ function openChannelFinder(query = '') {
       ['samsung', 'Samsung TV Plus'],
       ['plex', 'Plex'],
       ['roku', 'Roku'],
+      ['pluto', 'Pluto TV'],
       ['zlive', 'Zlive'],
     ].map(([value, label]) => el('button', {
       type: 'button',
@@ -985,7 +988,9 @@ function openChannelFinder(query = '') {
           ? 'Plex Canada channels with their own guide. Free, no key; stream tokens refresh daily.'
           : provider === 'roku'
             ? "The Roku Channel channels. Free, no key; streams refresh daily, and listings appear when Roku's guide refreshes."
-            : 'English-language channels that passed a manifest, segment and CORS test. Paid feeds are not included.';
+            : provider === 'pluto'
+              ? 'Pluto TV channels. Free, no key; the stream token is fetched when you open a channel.'
+              : 'English-language channels that passed a manifest, segment and CORS test. Paid feeds are not included.';
   };
   const drawTabs = () => {
     if (provider === 'zlive') {
@@ -13068,12 +13073,12 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) saveM
 let addFolder = '';
 const KIND_NAMES = {
   youtube: 'YouTube', youtubechannel: 'YouTube channel', youtubeshorts: 'SHORTS', twitch: 'Twitch', tiktok: 'TikTok', tiktokprofile: 'TikTok profile', tiktoklive: 'TikTok Live', blueskyvideos: 'Bluesky videos', kick: 'Kick', x: 'X', file: 'Video file',
-  playlist: 'Video playlist', hls: 'Live stream', iframe: 'Website', audio: 'Podcast', reader: 'Story', note: 'Note',
+  playlist: 'Video playlist', hls: 'Live stream', pluto: 'Pluto TV', iframe: 'Website', audio: 'Podcast', reader: 'Story', note: 'Note',
   podcastshow: 'Podcast',
 };
 const kindName = (item, source) => (nowAndNext(item.name, source) ? 'TV' : KIND_NAMES[source.kind] || 'Stream');
 
-const KIND_ICONS = { youtube: 'play', youtubechannel: 'play', youtubeshorts: 'play', twitch: 'chat', kick: 'chat', x: 'chat', tiktok: 'phone', tiktokprofile: 'person', tiktoklive: 'live', blueskyvideos: 'play', hls: 'live', iframe: 'play', audio: 'sound', reader: 'reader', file: 'film', playlist: 'film', note: 'pencil', podcastshow: 'sound' };
+const KIND_ICONS = { youtube: 'play', youtubechannel: 'play', youtubeshorts: 'play', twitch: 'chat', kick: 'chat', x: 'chat', tiktok: 'phone', tiktokprofile: 'person', tiktoklive: 'live', blueskyvideos: 'play', hls: 'live', pluto: 'live', iframe: 'play', audio: 'sound', reader: 'reader', file: 'film', playlist: 'film', note: 'pencil', podcastshow: 'sound' };
 const NOT_TV_KINDS = new Set(['youtube', 'youtubechannel', 'youtubeshorts', 'twitch', 'tiktok', 'tiktokprofile', 'tiktoklive', 'blueskyvideos', 'x', 'kick', 'file', 'playlist', 'reader', 'audio', 'note', 'podcastshow']);
 
 /** A picture that falls back to the quiet icon if it doesn't load, or is YouTube's grey stand-in. */
