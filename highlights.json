@@ -1,5 +1,5 @@
 {
- "updated": 1797211051255,
+ "updated": 1797212643510,
  "games": {
   "401873109": {
    "league": "NFL",
@@ -178,6 +178,11 @@
      "id": "nE0Zjrwqof4",
      "title": "Los Angeles Chargers vs Las Vegas Raiders Game Highlights | 2026 NFL Season Week 14",
      "rank": 3.5
+    },
+    {
+     "id": "NK02D5wMrtA",
+     "title": "Chargers vs. Raiders Full Game Highlights | 2026 Week 14",
+     "rank": 2
     }
    ]
   },
@@ -297,7 +302,13 @@
    "title": "Napoli 1–1 Milan",
    "start": 1797191100000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "wGjhl6Cn0Zo",
+     "title": "Pareggio al Maradona, a segno PULISIC | Napoli-Milan 1-1 | Highlights Serie A",
+     "rank": 2
+    }
+   ]
   },
   "401876368": {
    "league": "Ligue 1",
@@ -1004,6 +1015,19 @@
      "id": "l2wNwXiJyTk",
      "title": "Aaron Nesmith's 32 PTS, Ivica Zubac MONSTER Double-Double Lead Pacers Over Pistons | Full Highlights",
      "rank": 1
+    }
+   ]
+  },
+  "401910101": {
+   "league": "NBA",
+   "title": "Bulls 115–107 Rockets",
+   "start": 1797202800000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "9yarXauGyx8",
+     "title": "ROCKETS at BULLS | FULL GAME HIGHLIGHTS | December 13, 2026",
+     "rank": 3.5
     }
    ]
   },
