@@ -5748,7 +5748,7 @@ body.is-phone .hub-bio { width: 100%; border-left: 0; }
 .grail-row { display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; padding: 0 16px 4px; scrollbar-width: none; }
 .grail-row::-webkit-scrollbar { display: none; }
 .gcard {
-  flex: 0 0 252px; width: 252px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 6px;
+  flex: 0 0 252px; width: 252px; min-width: 0; scroll-snap-align: start; display: flex; flex-direction: column; gap: 6px;
   padding: 0; border: 0; background: none; color: var(--text); text-align: left; cursor: pointer;
 }
 .gcard-art { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; background: #0c0c0e; }
@@ -5787,8 +5787,9 @@ body.is-phone .ghero-title { font-size: 26px; }
 body.is-phone .ghero-about { -webkit-line-clamp: 2; font-size: 12.5px; }
 body.is-phone .grail-head { padding: 0 10px 8px; }
 body.is-phone .grail-row { gap: 10px; padding: 0 10px 4px; }
-body.is-phone .gcard { flex-basis: 218px; width: 218px; }
+body.is-phone .grail-row .gcard { flex-basis: 218px; width: 218px; }
 body.is-phone .gcard-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 10px; padding: 0 10px; }
+body.is-phone .gcard-grid .gcard { width: 100%; flex: none; }
 body.is-phone .gseeall-head { padding: 10px 10px 12px; }
 body.is-phone .gdetail-content { padding: 2px 16px calc(18px + env(safe-area-inset-bottom)); }
 body.is-phone .gdetail-title { font-size: 24px; }
