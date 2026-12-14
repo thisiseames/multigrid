@@ -222,3 +222,27 @@ export function parseRokuPlaylist(text) {
     .filter((item) => item.channelId && !seen.has(item.channelId) && seen.add(item.channelId))
     .sort(fastSort);
 }
+
+/** Xumo Play's US channels; the playlist carries the direct HLS addresses. */
+export function parseXumoPlaylist(text) {
+  const seen = new Set();
+  return parseM3uEntries(text)
+    .filter((entry) => /^https:\/\//i.test(entry.url))
+    .map((entry) => {
+      const channelId = entry.attributes['channel-id'] || entry.attributes['tvg-id'] || '';
+      return {
+        name: entry.name,
+        channelId,
+        tvgId: entry.attributes['tvg-id'] || channelId,
+        logo: /^https:\/\//i.test(entry.attributes['tvg-logo'] || '') ? entry.attributes['tvg-logo'] : '',
+        group: entry.attributes['group-title'] || 'Xumo',
+        category: fastCategoryFromGroup(entry.attributes['group-title'] || ''),
+        country: 'US',
+        countryCode: 'us',
+        provider: 'xumo',
+        url: entry.url,
+      };
+    })
+    .filter((item) => item.channelId && !seen.has(item.channelId) && seen.add(item.channelId))
+    .sort(fastSort);
+}

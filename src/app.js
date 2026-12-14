@@ -826,6 +826,15 @@ const MISSING_CHANNEL_NOTES = [
 const COUNTRY_ORDER = ['US', 'Canada', 'Australia', 'Ireland', 'New Zealand', 'UK'];
 const CATEGORY_ORDER = ['News', 'Sports', 'Entertainment', 'Movies', 'Kids', 'Documentary', 'Music', 'General'];
 
+/** A favorite for this channel, by stream address or by the name the guide uses. */
+function savedChannel(item) {
+  const favorites = listFavorites();
+  const exact = favorites.find((favorite) => favorite.input === item.url);
+  if (exact) return exact;
+  const key = guideKey(channelTitle(item.name));
+  return favorites.find((favorite) => guideKey(channelTitle(favorite.name)) === key) || null;
+}
+
 function channelResultRow(item, now, onDead, target) {
   const art = el('span', { class: 'ch-logo' });
   if (item.logo) art.append(el('img', { src: item.logo, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' }));
@@ -833,15 +842,24 @@ function channelResultRow(item, now, onDead, target) {
   const sub = now?.current ? `Now: ${now.current.title}`
     : now?.next ? `Next: ${clock(now.next.start)} · ${now.next.title}`
       : [item.category, item.country].filter(Boolean).join(' · ');
-  const add = el('span', { class: 'ch-add', textContent: 'Add' });
+  const saved = savedChannel(item);
+  const add = el('span', { class: `ch-add${saved ? ' is-added' : ''}` },
+    saved ? icon('check', 12) : null, saved ? 'Added' : 'Add');
   // Pluto has no stream URL to test until the tile resolves its fresh token.
   const needsCheck = parseSource(item.url).kind !== 'pluto';
   const row = el('button', {
     type: 'button',
     class: 'ch-row',
-    title: `Add ${item.name}`,
+    title: saved ? `${item.name} is already in your TV guide` : `Add ${item.name}`,
     on: {
       async click() {
+        if (saved) {
+          $('channel-box').close();
+          $('source-dialog').close();
+          addStream(item.url, target);
+          toast(`Playing ${channelTitle(item.name)}.`);
+          return;
+        }
         row.disabled = true;
         add.textContent = 'Checking…';
         if (needsCheck && !(await plays(item.url))) {
@@ -878,20 +896,22 @@ function zliveRow(item, target) {
   const art = el('span', { class: 'ch-logo' },
     flag ? el('span', { class: 'ch-flag', textContent: flag }) : icon('live', 16));
   const sub = [item.region, item.category, item.quality].filter(Boolean).join(' · ');
-  const add = el('span', { class: 'ch-add', textContent: 'Add' });
+  const saved = savedChannel(item);
+  const add = el('span', { class: `ch-add${saved ? ' is-added' : ''}` },
+    saved ? icon('check', 12) : null, saved ? 'Added' : 'Add');
   return el('button', {
     type: 'button',
     class: 'ch-row',
-    title: `Add ${item.name}`,
+    title: saved ? `${item.name} is already in your TV guide` : `Add ${item.name}`,
     on: {
       click() {
         const input = zliveEmbed(item.url);
         if (!input) return;
         $('channel-box').close();
         $('source-dialog').close();
-        saveFavorite(input, item.name, folderForCategory(item.category));
+        if (!saved) saveFavorite(input, item.name, folderForCategory(item.category));
         addStream(input, target, item.name);
-        toast(`Adding ${item.name}…`);
+        toast(saved ? `Playing ${item.name}.` : `Adding ${item.name}…`);
       },
     },
   },
@@ -910,9 +930,9 @@ function openChannelFinder(query = '') {
   const target = sourceTarget;
   let provider = 'catalog';
   let channels = [];
-  const fast = { samsung: [], plex: [], roku: [], pluto: [] };
-  const fastLoaded = { samsung: false, plex: false, roku: false, pluto: false };
-  const FAST_PROVIDERS = { samsung: 'Samsung TV Plus', plex: 'Plex', roku: 'Roku', pluto: 'Pluto TV' };
+  const fast = { samsung: [], plex: [], roku: [], pluto: [], xumo: [] };
+  const fastLoaded = { samsung: false, plex: false, roku: false, pluto: false, xumo: false };
+  const FAST_PROVIDERS = { samsung: 'Samsung TV Plus', plex: 'Plex', roku: 'Roku', pluto: 'Pluto TV', xumo: 'Xumo' };
   let countries = [];
   let country = '';
   let region = 'All';
@@ -951,6 +971,7 @@ function openChannelFinder(query = '') {
       ['plex', 'Plex'],
       ['roku', 'Roku'],
       ['pluto', 'Pluto TV'],
+      ['xumo', 'Xumo'],
       ['zlive', 'Zlive'],
     ].map(([value, label]) => el('button', {
       type: 'button',
@@ -990,7 +1011,9 @@ function openChannelFinder(query = '') {
             ? "The Roku Channel channels. Free, no key; streams refresh daily, and listings appear when Roku's guide refreshes."
             : provider === 'pluto'
               ? 'Pluto TV channels. Free, no key; the stream token is fetched when you open a channel.'
-              : 'English-language channels that passed a manifest, segment and CORS test. Paid feeds are not included.';
+              : provider === 'xumo'
+                ? 'Xumo Play channels with their own guide. Free, no key; streams and guide refresh daily.'
+                : 'English-language channels that passed a manifest, segment and CORS test. Paid feeds are not included.';
   };
   const drawTabs = () => {
     if (provider === 'zlive') {

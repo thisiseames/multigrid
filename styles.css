@@ -2222,7 +2222,8 @@ body.is-phone #add-button.add-button { border-color: transparent; }
 .shorts-cancel:hover { background: var(--hover); }
 .shorts-play { border: 1px solid #f5f5f7; background: #f5f5f7; color: #0b0b0d; }
 .shorts-play:disabled { opacity: .4; cursor: default; }
-.ch-sources { width: fit-content; margin-top: 10px; }
+.ch-sources { width: fit-content; max-width: 100%; margin-top: 10px; overflow-x: auto; scrollbar-width: none; }
+.ch-sources::-webkit-scrollbar { display: none; }
 .ch-flag { font-size: 18px; line-height: 1; }
 .ch-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .ch-head h2 { margin: 0; font-size: 16px; font-weight: 650; }
@@ -2249,7 +2250,8 @@ body.is-phone #add-button.add-button { border-color: transparent; }
 .ch-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .ch-text b { font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ch-text small { font-size: 11px; color: var(--text-2); }
-.ch-add { flex: none; font-size: 11px; font-weight: 700; color: var(--accent); }
+.ch-add { flex: none; display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+.ch-add.is-added { color: #8d8d95; }
 .ch-note { margin: 8px 0 0; font-size: 11px; line-height: 1.4; color: var(--text-2); }
 .ch-empty { margin: 18px 2px; color: var(--text-2); font-size: 13px; }
 body.is-phone .ch-search { min-height: 44px; font-size: 16px; }

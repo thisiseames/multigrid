@@ -18,6 +18,7 @@ on:
       - 'plex-channels.json'
       - 'roku-channels.json'
       - 'pluto-channels.json'
+      - 'xumo-channels.json'
       - 'tools/build-guide.mjs'
       - 'tools/build-top10.mjs'
       - 'tools/build-charts.mjs'

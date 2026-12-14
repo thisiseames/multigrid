@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseChannelList } from '../src/channels.js';
+import { parseChannelList, parseXumoPlaylist } from '../src/channels.js';
 
 const LIST = `#EXTM3U
 #EXTINF:-1 tvg-id="SkyNews.uk" tvg-name="Sky News" tvg-logo="https://example.com/sky.png" group-title="News",Sky News
@@ -114,6 +114,21 @@ https://example.com/not-roku.m3u8
   assert.equal(list.find((item) => item.name === 'Unbeaten Sports').category, 'Sports');
   assert.equal(list.find((item) => item.name === 'Curiosity Explora').category, 'Documentary');
   assert.equal(list[0].provider, 'roku');
+});
+
+test('Xumo: keeps its channel id, logo and direct stream once', () => {
+  const list = parseXumoPlaylist(`#EXTM3U url-tvg="https://example.com/xumo.xml.gz"
+#EXTINF:-1 tvg-id="99991247" tvg-name="NBC News NOW" tvg-logo="https://image.xumo.com/x.png" group-title="News",NBC News NOW
+https://d4whmvwm0rdvi.cloudfront.net/10007/99991247/hls/master.m3u8?ads.xumo_channelId=99991247
+#EXTINF:-1 tvg-id="99991247" tvg-name="NBC News NOW duplicate" group-title="News",NBC News NOW duplicate
+https://example.com/duplicate.m3u8
+`);
+  assert.equal(list.length, 1);
+  assert.equal(list[0].channelId, '99991247');
+  assert.equal(list[0].provider, 'xumo');
+  assert.equal(list[0].country, 'US');
+  assert.equal(list[0].category, 'News');
+  assert.match(list[0].url, /cloudfront/);
 });
 
 test('FAST: group and name categories cover the common kinds', () => {
