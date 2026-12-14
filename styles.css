@@ -1231,16 +1231,34 @@ code { font: 12px ui-monospace, "SF Mono", Menlo, monospace; color: var(--text);
 
 /* ---------- TV guide ---------- */
 .favorite-now { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--text-2); font-size: 11.5px; }
-.guide { position: relative; width: min(1240px, calc(100vw - 32px)); height: min(920px, calc(100dvh - 24px)); padding: 0; flex-direction: column; overflow: hidden; background: #141416; }
+.guide { position: relative; width: min(1240px, calc(100vw - 32px)); height: min(920px, calc(100dvh - 24px)); padding: 0; flex-direction: row; overflow: hidden; background: #141416; }
 .guide[open] { display: flex; }
-.ghead { flex: none; display: flex; align-items: center; gap: 12px; padding: 14px 14px 10px 18px; }
-.ghead-title { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.ghead-title h2 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
-.ghead-title small { font-size: 12px; color: var(--text-2); }
+.gmain { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ghead { flex: none; display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 10px 14px 4px 18px; min-height: 40px; }
 .gviews { flex: none; display: flex; padding: 3px; border-radius: 999px; background: rgba(255,255,255,.07); }
 .gview { height: 28px; padding: 0 14px; border-radius: 999px; color: var(--text-2); font-size: 13px; font-weight: 600; }
 .gview.is-on { background: var(--text); color: #111; }
 .gfolders { border-bottom: 1px solid var(--border); padding-top: 2px; }
+.gtools { flex: none; display: flex; align-items: center; gap: 14px; padding: 2px 16px 0 12px; border-bottom: 1px solid var(--border); }
+.gtools .gfolders { flex: 1; min-width: 0; padding: 8px 0; border-bottom: 0; }
+.gtools .gviews { margin-left: auto; }
+/* The desktop guide's left rail: category icons, with the update time at the bottom. */
+.gside { flex: none; width: 58px; display: flex; flex-direction: column; align-items: center; padding: 10px 0 12px; background: #000; border-right: 1px solid rgba(255,255,255,.07); overflow-y: auto; scrollbar-width: none; }
+.gside::-webkit-scrollbar { display: none; }
+.gside-items { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.gside-item { position: relative; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; color: #8b8b92; }
+.gside-item:hover { color: #fff; background: rgba(255,255,255,.06); }
+.gside-item.is-on { color: #fff; }
+.gside-item.is-on::after { content: ''; position: absolute; bottom: 1px; width: 16px; height: 2px; border-radius: 1px; background: var(--accent); }
+.gside-foot { margin-top: auto; padding-top: 10px; }
+.gside-info { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--text-2); }
+.gside-info:hover { color: #fff; background: rgba(255,255,255,.06); }
+.ginfo-btn { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--text-2); }
+.ginfo-btn:hover { color: #fff; background: rgba(255,255,255,.06); }
+.ginfo-pop { position: absolute; left: 66px; bottom: 16px; z-index: 20; width: 212px; padding: 12px 14px; border-radius: 12px; background: #161618; border: 1px solid rgba(255,255,255,.13); box-shadow: 0 14px 36px rgba(0,0,0,.6); }
+.ginfo-pop b { display: block; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--text-2); }
+.ginfo-pop .ginfo-when { margin: 4px 0 0; font-size: 14px; font-weight: 600; color: var(--text); }
+.ginfo-pop small { display: block; margin-top: 4px; font-size: 12px; line-height: 1.4; color: var(--text-2); }
 .gbody { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 12px; }
 .gnote { margin: 14px 4px 4px; font-size: 12.5px; color: var(--text-2); }
 .live-badge.is-small { height: 18px; padding: 0 6px; font-size: 10px; letter-spacing: .04em; }
@@ -1294,7 +1312,7 @@ code { font: 12px ui-monospace, "SF Mono", Menlo, monospace; color: var(--text);
 .gtl-now-head::before { content: ''; position: absolute; bottom: 6px; left: -4px; width: 10px; height: 10px; border-radius: 50%; background: #ff5a5f; }
 .gtl-row { position: relative; z-index: 1; }
 .gtl-row { display: flex; height: 64px; border-bottom: 1px solid var(--border); }
-.gtl-channel { position: sticky; left: 0; z-index: 2; flex: none; width: var(--chan); display: flex; align-items: center; padding: 0 10px 0 16px; background: #18181b; border-right: 1px solid var(--border); text-align: left; font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.25; }
+.gtl-channel { position: sticky; left: 0; z-index: 2; flex: none; width: var(--chan); display: flex; align-items: center; padding: 0 10px 0 16px; background: #18181b; border-right: 1px solid var(--border); text-align: left; font-family: inherit; font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.25; cursor: pointer; user-select: none; }
 .gtl-channel > span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .gtl-channel:hover { background: #1f1f23; }
 .gtl-track { position: relative; flex: none; }
@@ -1329,8 +1347,7 @@ code { font: 12px ui-monospace, "SF Mono", Menlo, monospace; color: var(--text);
 body.is-phone .gdetail-actions .match-watch { height: 44px; padding: 0 18px; font-size: 15px; background: #f5f5f7; color: #0b0b0d; }
 @media (max-width: 640px) {
   .guide { width: 100vw; height: 100dvh; max-width: 100vw; max-height: 100dvh; margin: 0; border-radius: 0; border: 0; }
-  .ghead { padding: 12px 10px 8px 14px; gap: 8px; }
-  .ghead-title h2 { font-size: 17px; }
+  .ghead { padding: 12px 10px 6px 14px; gap: 8px; }
   .gview { padding: 0 11px; }
   .gbody { padding: 10px 8px; }
   .gnow-list { grid-template-columns: minmax(0, 1fr); }
@@ -3375,9 +3392,11 @@ body.is-desk-resizing iframe { pointer-events: none; }
 .desk-body .gbody, .desk-body .matches-body { min-height: 0; }
 /* The Guide is built for a wide dialog; in Desk it stacks its head. */
 .desk-body .guide .ghead { flex-wrap: wrap; row-gap: 8px; padding: 10px 10px 8px 14px; }
-.desk-body .guide .ghead-title { flex: 1 1 100%; }
 .desk-body .guide .ghead > button[aria-label="Close"] { display: none; }
-.desk-body .guide .gviews { flex: none; }
+.desk-body .guide .gviews { flex: none; order: 3; flex-basis: 100%; }
+.desk-body .guide .ginfo-btn { order: 1; margin-left: auto; }
+.desk-body .guide .gside { display: none; }
+.desk-body .guide .ginfo-pop { left: auto; right: 10px; bottom: auto; top: 58px; width: 220px; }
 .desk-body .guide .gnow-list { padding-left: 12px; padding-right: 12px; }
 /* Search fills the column instead of floating over the wall. */
 .desk-body > dialog.palette.is-desk-panel { padding: 10px; }
@@ -5777,11 +5796,11 @@ body.is-phone .gdetail-actions { gap: 8px; }
 .ghero-art.is-logo { object-fit: contain; object-position: 78% center; padding: 44px 26px; opacity: .92; }
 .gcard-art img.is-logo { object-fit: contain; padding: 16px 20px; }
 .gdetail-hero img.is-logo { object-fit: contain; padding: 34px 48px; }
-body.is-phone .ghead { flex-wrap: wrap; row-gap: 8px; }
-body.is-phone .ghead-title { flex: 1 1 auto; }
+body.is-phone .ghead { flex-wrap: wrap; row-gap: 8px; padding: 12px 10px 6px 14px; }
 body.is-phone .ghead > button[aria-label="Close"] { order: 2; }
+body.is-phone .ginfo-btn { order: 1; }
 body.is-phone .gviews { order: 3; flex: 1 1 100%; }
-body.is-phone .ghead-title h2 { white-space: nowrap; }
+body.is-phone .ginfo-pop { left: auto; right: 12px; bottom: auto; top: 58px; }
 
 @media (min-width: 641px) {
   .ghero { height: 260px; }
@@ -5792,5 +5811,5 @@ body.is-phone .ghead-title h2 { white-space: nowrap; }
 .gbody.is-timeline { display: flex; flex-direction: column; overflow: hidden; padding: 0; }
 .gtl-hero { flex: none; }
 .gtl-hero .ghero { height: 260px; margin: 10px 12px 12px; }
-.gtl-scroll { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.gtl-scroll { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; overscroll-behavior-x: none; }
 body.is-phone .gtl-hero .ghero { height: 220px; margin: 8px 8px 10px; }

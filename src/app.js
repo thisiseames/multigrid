@@ -15500,7 +15500,21 @@ function timelineView(rows, only = null) {
     const shows = showsBetween(item.name, parseSource(item.input), from, to).filter((show) => !only || only(item, show));
     if (!shows.length) return null;
     return el('div', { class: 'gtl-row' },
-      el('button', { type: 'button', class: 'gtl-channel', title: `Watch ${item.name}`, on: { click: () => watchChannel(item) } }, el('span', { textContent: item.name })),
+      el('div', {
+        class: 'gtl-channel',
+        title: `Watch ${item.name}`,
+        role: 'button',
+        tabIndex: 0,
+        aria: { label: `Watch ${item.name}` },
+        on: {
+          click: () => watchChannel(item),
+          keydown: (event) => {
+            if (event.key !== 'Enter' && event.key !== ' ') return;
+            event.preventDefault();
+            watchChannel(item);
+          },
+        },
+      }, el('span', { textContent: item.name })),
       el('div', { class: 'gtl-track', style: `width:${width}px` }, ...shows.map((show) => {
         const color = teamColorOf(show);
         const onNow = show.start <= now && now < show.end;
@@ -15648,6 +15662,71 @@ function coverageBody(rows, manUtd, manUtdList) {
   return body;
 }
 
+/** Category names are the owner's folders, so map the common ones and fall back to a grid. */
+const GUIDE_FOLDER_ICONS = [
+  [/document/i, 'eye'],
+  [/entertain/i, 'star'],
+  [/music/i, 'music'],
+  [/news/i, 'reader'],
+  [/series/i, 'film'],
+  [/sport/i, 'sports'],
+  [/man\s*utd|football|soccer/i, 'pitch'],
+];
+const guideFolderIcon = (folder) => GUIDE_FOLDER_ICONS.find(([match]) => match.test(folder))?.[1] || 'tiles';
+
+let guideInfoOutside = null;
+
+/** The update time, behind an info button: the rail on desktop, the header on phone and Desk. */
+function guideInfo(updated) {
+  if (guideInfoOutside) document.removeEventListener('click', guideInfoOutside);
+  const pop = el('div', { class: 'ginfo-pop', role: 'status' },
+    el('b', { textContent: 'TV guide' }),
+    el('p', { class: 'ginfo-when', textContent: updated ? `Updated ${clock(updated)}` : 'Not updated yet' }),
+    el('small', { textContent: 'Listings refresh while the guide is open.' }));
+  pop.hidden = true;
+  const makeButton = (className) => el('button', {
+    type: 'button',
+    class: className,
+    title: 'Guide information',
+    aria: { label: 'Guide information', expanded: 'false' },
+    on: {
+      click() {
+        pop.hidden = !pop.hidden;
+        this.setAttribute('aria-expanded', String(!pop.hidden));
+      },
+    },
+  }, icon('info', 18));
+  guideInfoOutside = (event) => {
+    if (!pop.isConnected) { document.removeEventListener('click', guideInfoOutside); return; }
+    if (!pop.hidden && !pop.contains(event.target) && !event.target.closest('.gside-info, .ginfo-btn')) pop.hidden = true;
+  };
+  document.addEventListener('click', guideInfoOutside);
+  return { makeButton, pop };
+}
+
+/** The thin Samsung-style category rail down the left of the desktop guide. */
+function guideSideRail(box, folders, infoButton) {
+  const choose = (folder) => {
+    guideFolder = folder;
+    guideSeeAll = false;
+    box.querySelector('.gbody')?.remove();
+    renderGuide();
+  };
+  const items = ['', ...folders].map((folder) => {
+    const on = sameGuideFolder(guideFolder, folder);
+    return el('button', {
+      type: 'button',
+      class: `gside-item${on ? ' is-on' : ''}`,
+      title: folder || 'All channels',
+      aria: { label: folder || 'All channels', pressed: String(on) },
+      on: { click: () => choose(folder) },
+    }, icon(guideFolderIcon(folder), 20));
+  });
+  return el('nav', { class: 'gside', aria: { label: 'Guide categories' } },
+    el('div', { class: 'gside-items' }, ...items),
+    el('div', { class: 'gside-foot' }, infoButton));
+}
+
 function renderGuide() {
   const box = $('guide-dialog');
   const { total } = guideSections();
@@ -15711,14 +15790,25 @@ function renderGuide() {
   // The search box is the same element every time, so typing keeps its place while the guide redraws.
   const typing = document.activeElement === guideSearchInput;
   const caret = typing ? guideSearchInput.selectionStart : null;
+  const compact = onPhoneScreen() || box.classList.contains('is-desk-panel');
+  const info = guideInfo(updated);
+  const rail = compact ? null : guideSideRail(box, folders, info.makeButton('gside-info'));
+  const head = el('div', { class: 'ghead' },
+    compact ? info.makeButton('ginfo-btn') : null,
+    compact && !guideQuery ? views : null,
+    iconButton('close', 'Close', () => box.close()));
+  const tools = compact ? null : el('div', { class: 'gtools' },
+    pills,
+    guideQuery ? null : views);
   box.replaceChildren(...[
-    el('div', { class: 'ghead' },
-      el('div', { class: 'ghead-title' }, el('h2', { textContent: 'TV guide' }), updated ? el('small', { textContent: `Updated ${clock(updated)}` }) : null),
-      guideQuery ? null : views,
-      iconButton('close', 'Close', () => box.close())),
-    rows.length ? guideSearchBox : null,
-    guideQuery ? null : pills,
-    body].filter(Boolean));
+    rail,
+    el('div', { class: 'gmain' },
+      head,
+      rows.length ? guideSearchBox : null,
+      guideQuery ? null : (compact ? pills : tools),
+      body),
+    info.pop,
+  ].filter(Boolean));
   if (typing) {
     guideSearchInput.focus();
     try { guideSearchInput.setSelectionRange(caret, caret); } catch { /* not a text box */ }

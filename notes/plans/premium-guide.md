@@ -18,6 +18,21 @@ The Guide is now a black, Samsung-style home instead of a grey grid of small car
 - **Timeline:** the same hero above the time grid, with a **Now** button back to
   the home. The grid scrolls in its own area, so the channel column stays pinned
   to the left on mobile. Coverage, search and folder pills are unchanged.
+- **Desktop rail:** a 58 px black icon strip on the left, Samsung-style, with one
+  icon per guide category (All, Documentary, Entertainment, Music, News, Series,
+  Sports, Man Utd; unknown folders fall back to a grid). The text category pills
+  stay where they were; the rail is a second way to pick the same folder, and the
+  active icon gets an accent underline. Hidden on phone and in the Desk panel.
+- **One toolbar row:** on desktop, Now / Timeline / Coverage moved onto the same
+  row as the text categories. The "TV guide" title is gone; the close button is
+  the only thing left in the top row.
+- **Update time:** the "Updated 3:30 am" line is now behind an info (i) button at
+  the bottom of the rail on desktop and in the header on phone/Desk. It opens a
+  small popover with the time and "Listings refresh while the guide is open."
+- **Channel column:** the timeline channel cell is now a plain sticky block with
+  button semantics (Enter/Space), not a native `<button>`, and the grid's
+  horizontal overscroll is disabled, to avoid the iPhone rubber-band/sticky
+  quirk.
 - **Twitch:** the Hasan/Twitch live-status strip was removed from the Guide.
   Hasan stays in the Live section and the Dock.
 
@@ -42,9 +57,13 @@ titles. Empty rows still never overwrite a listing.
 
 - Live at 1440×900: black guide, 1240×868, hero, 10-card On Now rail with artwork,
   labels and times, See all, channel detail.
-- Phone 390: black, two-row header, 230 px hero, 218 px cards, no horizontal
-  overflow.
+- Desktop rail checked with six categories: one icon per folder, active underline,
+  folder selection synced with the text pills, info popover at the bottom.
+- Phone 390: no rail; info (i) and close on the first header row, views on the
+  second, categories below search, no horizontal overflow.
+- Desk panel: no rail; info and views in the panel header, no overflow.
 - Recently Watched appears after watching CBC News from the guide; See all opens
   the full grid; detail Watch/Guide work.
-- Timeline hero and pinned channel column checked at 390 with `scrollLeft = 600`.
+- Timeline hero and pinned channel column checked at 390 with `scrollLeft = 600`
+  in Chrome and WebKit; channel and TODAY corner stay at x=0.
 - 781 tests. Live at `ecff54ff`; guide data at `c22a3585`.
