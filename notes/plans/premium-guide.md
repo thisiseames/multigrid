@@ -66,4 +66,4 @@ titles. Empty rows still never overwrite a listing.
   the full grid; detail Watch/Guide work.
 - Timeline hero and pinned channel column checked at 390 with `scrollLeft = 600`
   in Chrome and WebKit; channel and TODAY corner stay at x=0.
-- 781 tests. Live at `ecff54ff`; guide data at `c22a3585`.
+- 781 tests. Live at `e3ef867c`; guide data at `c22a3585`.
