@@ -33,4 +33,4 @@
 
 ## Next
 
-Pluto: 258 CA channels with a fresh-token resolver, because its URLs expire.
+Pluto shipped with the fresh-token resolver; see `fast-pluto.md`.
