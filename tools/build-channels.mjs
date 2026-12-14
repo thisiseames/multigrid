@@ -41,7 +41,9 @@ const categoryOf = (group) => CATEGORIES.find(([match]) => match.test(String(gro
 const FAST_CHANNELS = [
   {
     name: 'CBC News Toronto',
+    // The short link is resolved to the stream at build time; the page gets the direct HLS URL.
     url: 'https://jmp2.uk/stvp-CA1500002Q4',
+    resolve: true,
     logo: 'https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA1500002Q4_20261117T052614SQUARE.png',
     group: 'News & Opinion',
     category: 'News',
@@ -85,6 +87,20 @@ async function plays(url) {
     return media.ok && Boolean(media.headers.get('access-control-allow-origin'));
   } catch {
     return false;
+  }
+}
+
+/** Follows a provider short link to the stream itself, so the page never needs the proxy's CORS. */
+async function finalUrl(url) {
+  try {
+    const response = await fetch(url, {
+      headers: { Accept: 'application/vnd.apple.mpegurl,*/*' },
+      redirect: 'follow',
+      signal: AbortSignal.timeout(TIMEOUT),
+    });
+    return response.url || url;
+  } catch {
+    return url;
   }
 }
 
@@ -133,10 +149,11 @@ for (const item of FAST_CHANNELS) {
 console.log(`probe ${candidates.length} channels…`);
 let done = 0;
 const checked = await mapLimit(candidates, CONCURRENCY, async (item) => {
-  const ok = await plays(item.url);
+  const url = item.resolve ? await finalUrl(item.url) : item.url;
+  const ok = await plays(url);
   done += 1;
   if (done % 50 === 0) console.log(`  ${done}/${candidates.length}`);
-  return ok ? { name: item.name, url: item.url, logo: item.logo || '', group: item.group || '', category: item.category, country: item.country, countryCode: item.countryCode } : null;
+  return ok ? { name: item.name, url, logo: item.logo || '', group: item.group || '', category: item.category, country: item.country, countryCode: item.countryCode } : null;
 });
 const channels = checked.filter(Boolean).sort((a, b) => (COUNTRY_ORDER.indexOf(a.country) - COUNTRY_ORDER.indexOf(b.country)) || (CATEGORY_ORDER.indexOf(a.category) - CATEGORY_ORDER.indexOf(b.category)) || a.name.localeCompare(b.name));
 
