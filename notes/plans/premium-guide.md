@@ -22,7 +22,9 @@ The Guide is now a black, Samsung-style home instead of a grey grid of small car
   icon per guide category (All, Documentary, Entertainment, Music, News, Series,
   Sports, Man Utd; unknown folders fall back to a grid). The text category pills
   stay where they were; the rail is a second way to pick the same folder, and the
-  active icon gets an accent underline. Hidden on phone and in the Desk panel.
+  active icon gets an accent underline. The icon group is centered vertically in
+  the strip, with the info (i) button pinned to the bottom. Hidden on phone and in
+  the Desk panel.
 - **One toolbar row:** on desktop, Now / Timeline / Coverage moved onto the same
   row as the text categories. The "TV guide" title is gone; the close button is
   the only thing left in the top row.
