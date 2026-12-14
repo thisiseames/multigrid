@@ -908,17 +908,18 @@ function openChannelFinder(query = '') {
   const target = sourceTarget;
   let provider = 'catalog';
   let channels = [];
-  let samsung = [];
+  const fast = { samsung: [], plex: [], roku: [] };
+  const fastLoaded = { samsung: false, plex: false, roku: false };
+  const FAST_PROVIDERS = { samsung: 'Samsung TV Plus', plex: 'Plex', roku: 'Roku' };
   let countries = [];
   let country = '';
   let region = 'All';
   let zlive = [];
   let catalogLoaded = false;
-  let samsungLoaded = false;
   let zliveLoaded = false;
   let category = 'All';
   const nowCache = new Map();
-  const providerChannels = () => (provider === 'samsung' ? samsung : channels);
+  const providerChannels = () => (FAST_PROVIDERS[provider] ? fast[provider] : channels);
   const refreshCountries = () => {
     countries = [...new Set(providerChannels().map((item) => item.country).filter(Boolean))]
       .sort((a, b) => (COUNTRY_ORDER.indexOf(a) + 1 || 99) - (COUNTRY_ORDER.indexOf(b) + 1 || 99));
@@ -945,6 +946,8 @@ function openChannelFinder(query = '') {
     sources.replaceChildren(...[
       ['catalog', 'Catalog'],
       ['samsung', 'Samsung TV Plus'],
+      ['plex', 'Plex'],
+      ['roku', 'Roku'],
       ['zlive', 'Zlive'],
     ].map(([value, label]) => el('button', {
       type: 'button',
@@ -960,8 +963,8 @@ function openChannelFinder(query = '') {
           if (!keepSearch) search.value = '';
           search.placeholder = value === 'zlive'
             ? 'Search Zlive channels, sports or regions'
-            : value === 'samsung'
-              ? 'Search Samsung TV Plus channels'
+            : FAST_PROVIDERS[value]
+              ? `Search ${FAST_PROVIDERS[value]} channels`
               : 'Search English channels, teams or shows';
           refreshCountries();
           drawSources();
@@ -969,7 +972,7 @@ function openChannelFinder(query = '') {
           drawCategories();
           paint();
           if (value === 'zlive' && !zliveLoaded) loadZliveChannels();
-          if (value === 'samsung' && !samsungLoaded) loadSamsung();
+          if (FAST_PROVIDERS[value] && !fastLoaded[value]) loadFast(value);
           if (value === 'catalog' && !catalogLoaded) loadCatalog();
         },
       },
@@ -978,7 +981,11 @@ function openChannelFinder(query = '') {
       ? "Live channels from Zlive's public embed manifest. Free, no key; links can stop working."
       : provider === 'samsung'
         ? 'Samsung TV Plus Canada channels with their own guide. Free, no key; streams refresh daily.'
-        : 'English-language channels that passed a manifest, segment and CORS test. Paid feeds are not included.';
+        : provider === 'plex'
+          ? 'Plex Canada channels with their own guide. Free, no key; stream tokens refresh daily.'
+          : provider === 'roku'
+            ? "The Roku Channel channels. Free, no key; streams refresh daily, and listings appear when Roku's guide refreshes."
+            : 'English-language channels that passed a manifest, segment and CORS test. Paid feeds are not included.';
   };
   const drawTabs = () => {
     if (provider === 'zlive') {
@@ -1101,33 +1108,34 @@ function openChannelFinder(query = '') {
       results.replaceChildren(el('p', { class: 'ch-empty', textContent: 'Channels could not load.' }));
     });
   };
-  const loadSamsung = () => {
-    if (provider === 'samsung') {
+  const loadFast = (kind) => {
+    const label = FAST_PROVIDERS[kind];
+    if (provider === kind) {
       count.textContent = 'Loading…';
-      results.replaceChildren(el('p', { class: 'ch-empty', textContent: 'Loading Samsung TV Plus channels…' }));
+      results.replaceChildren(el('p', { class: 'ch-empty', textContent: `Loading ${label} channels…` }));
     }
-    loadJob('samsung-channels.json').then((data) => {
+    loadJob(`${kind}-channels.json`).then((data) => {
       if (!box.open) return;
-      samsung = (Array.isArray(data?.channels) ? data.channels : [])
+      fast[kind] = (Array.isArray(data?.channels) ? data.channels : [])
         .filter((item) => item && item.name && item.url && item.country);
-      if (!samsung.length) {
-        if (provider === 'samsung') {
+      if (!fast[kind].length) {
+        if (provider === kind) {
           count.textContent = '';
-          results.replaceChildren(el('p', { class: 'ch-empty', textContent: 'No Samsung TV Plus channels yet.' }));
+          results.replaceChildren(el('p', { class: 'ch-empty', textContent: `No ${label} channels yet.` }));
         }
         return;
       }
-      samsungLoaded = true;
-      if (provider === 'samsung') {
+      fastLoaded[kind] = true;
+      if (provider === kind) {
         refreshCountries();
         drawTabs();
         drawCategories();
         paint();
       }
     }).catch(() => {
-      if (!box.open || provider !== 'samsung') return;
+      if (!box.open || provider !== kind) return;
       count.textContent = '';
-      results.replaceChildren(el('p', { class: 'ch-empty', textContent: 'Samsung TV Plus channels could not load.' }));
+      results.replaceChildren(el('p', { class: 'ch-empty', textContent: `${label} channels could not load.` }));
     });
   };
   const loadZliveChannels = () => {

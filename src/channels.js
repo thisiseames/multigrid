@@ -127,3 +127,98 @@ export function eventLabelFor(raw) {
   const date = new Date(`${parts[at]}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
   return `${league} · ${date} · ${team(away)} at ${team(home)}`;
 }
+
+/** One raw M3U entry: its attributes, display name and stream address. */
+export function parseM3uEntries(text) {
+  const lines = String(text || '').split(/\r?\n/);
+  const entries = [];
+  for (let index = 0; index < lines.length; index++) {
+    if (!lines[index].startsWith('#EXTINF')) continue;
+    const info = lines[index].slice(lines[index].indexOf(':') + 1);
+    const attributes = {};
+    for (const match of info.matchAll(ATTRIBUTE)) attributes[match[1]] = match[2];
+    let next = index + 1;
+    while (next < lines.length && lines[next].startsWith('#')) next++;
+    const url = (lines[next] || '').trim();
+    index = next;
+    const name = (attributes['tvg-name'] || info.split(',').slice(1).join(',') || '').trim();
+    if (name && url) entries.push({ attributes, name, url });
+  }
+  return entries;
+}
+
+/** FAST providers' group names mapped to the guide's categories. */
+export function fastCategoryFromGroup(group) {
+  const text = String(group || '');
+  if (/\bnews\b/i.test(text)) return 'News';
+  if (/\bsports?\b|outdoor|motor/i.test(text)) return 'Sports';
+  if (/\bmovies?\b|cinema/i.test(text)) return 'Movies';
+  if (/\bkids?\b|child|animation/i.test(text)) return 'Kids';
+  if (/documentary|nature|animals|educational/i.test(text)) return 'Documentary';
+  if (/\bmusic\b/i.test(text)) return 'Music';
+  if (/entertain|comedy|reality|crime|game show|cooking|sci-fi|horror/i.test(text)) return 'Entertainment';
+  return 'General';
+}
+
+/** Plex's playlist has no genre, so infer one from the channel name. */
+export function fastCategoryFromName(name) {
+  const text = String(name || '');
+  if (/\bnews\b|weather|business/i.test(text)) return 'News';
+  if (/\bsports?\b|nfl|nba|nhl|mlb|golf|football|soccer|hockey|baseball|basketball|racing|motorsport|fight|wrestling/i.test(text)) return 'Sports';
+  if (/\bkids?\b|child|cartoon|anime|family/i.test(text)) return 'Kids';
+  if (/\bmovies?\b|cinema|film/i.test(text)) return 'Movies';
+  if (/\bmusic\b|hits\b|classic rock/i.test(text)) return 'Music';
+  if (/documentary|nature|history|science|true crime/i.test(text)) return 'Documentary';
+  if (/comedy|reality|crime|drama|entertainment|game show/i.test(text)) return 'Entertainment';
+  return 'General';
+}
+
+const fastSort = (a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base', numeric: true });
+
+/** Plex TV's Canadian channels, with their tokenised stream addresses. */
+export function parsePlexPlaylist(text) {
+  const seen = new Set();
+  return parseM3uEntries(text)
+    .filter((entry) => /^https:\/\/epg\.provider\.plex\.tv\/library\/parts\//i.test(entry.url))
+    .map((entry) => {
+      const channelId = entry.attributes['channel-id'] || entry.attributes['tvg-id'] || '';
+      return {
+        name: entry.name,
+        channelId,
+        tvgId: entry.attributes['tvg-id'] || channelId,
+        logo: /^https:\/\//i.test(entry.attributes['tvg-logo'] || '') ? entry.attributes['tvg-logo'] : '',
+        group: 'Plex',
+        category: fastCategoryFromName(entry.name),
+        country: 'Canada',
+        countryCode: 'ca',
+        provider: 'plex',
+        url: entry.url,
+      };
+    })
+    .filter((item) => item.channelId && !seen.has(item.channelId) && seen.add(item.channelId))
+    .sort(fastSort);
+}
+
+/** The Roku Channel's channels; the short links are resolved by the builder. */
+export function parseRokuPlaylist(text) {
+  const seen = new Set();
+  return parseM3uEntries(text)
+    .filter((entry) => /^https:\/\/jmp2\.uk\/rok-/i.test(entry.url))
+    .map((entry) => {
+      const channelId = entry.attributes['channel-id'] || entry.attributes['tvg-id'] || '';
+      return {
+        name: entry.name,
+        channelId,
+        tvgId: entry.attributes['tvg-id'] || channelId,
+        logo: /^https:\/\//i.test(entry.attributes['tvg-logo'] || '') ? entry.attributes['tvg-logo'] : '',
+        group: entry.attributes['group-title'] || 'Roku',
+        category: fastCategoryFromGroup(entry.attributes['group-title'] || ''),
+        country: 'US',
+        countryCode: 'us',
+        provider: 'roku',
+        url: entry.url,
+      };
+    })
+    .filter((item) => item.channelId && !seen.has(item.channelId) && seen.add(item.channelId))
+    .sort(fastSort);
+}

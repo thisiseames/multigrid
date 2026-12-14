@@ -21,14 +21,16 @@ test('names match whatever the capitals, spaces and symbols', () => {
   assert.notEqual(guideKey('ESPN+'), guideKey('ESPN'));
 });
 
-test('the Samsung catalog gives every channel a guide ID', () => {
-  const file = new URL('../samsung-channels.json', import.meta.url);
-  if (!existsSync(file)) return;
-  const { channels } = JSON.parse(readFileSync(file));
-  assert.ok(channels.length > 0);
-  for (const channel of channels) {
-    assert.match(channel.channelId, /^[A-Z0-9]+$/);
-    assert.equal(channel.provider, 'samsung');
+test('every FAST catalog gives its channels a guide ID', () => {
+  for (const [name, provider] of [['samsung-channels.json', 'samsung'], ['plex-channels.json', 'plex'], ['roku-channels.json', 'roku']]) {
+    const file = new URL(`../${name}`, import.meta.url);
+    if (!existsSync(file)) continue;
+    const { channels } = JSON.parse(readFileSync(file));
+    assert.ok(channels.length > 0, name);
+    for (const channel of channels) {
+      assert.match(channel.channelId, /^[A-Za-z0-9-]+$/, name);
+      assert.equal(channel.provider, provider);
+    }
   }
 });
 

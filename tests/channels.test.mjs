@@ -82,3 +82,47 @@ test('channels: an event URL becomes a searchable label', () => {
   );
   assert.equal(eventLabelFor('https://example.com/live/foo'), '');
 });
+
+import { fastCategoryFromGroup, fastCategoryFromName, parsePlexPlaylist, parseRokuPlaylist } from '../src/channels.js';
+
+test('FAST: Plex channels keep their IDs and infer a category', () => {
+  const list = parsePlexPlaylist(`#EXTM3U
+#EXTINF:-1 channel-id="plex-1" tvg-id="plex-1" tvg-name="CBC News" tvg-logo="https://example.com/cbc.png" group-title="Canada",CBC News
+https://epg.provider.plex.tv/library/parts/plex-1/?X-Plex-Token=abc
+#EXTINF:-1 channel-id="plex-2" tvg-id="plex-2" tvg-name="NFL Channel" group-title="Canada",NFL Channel
+https://epg.provider.plex.tv/library/parts/plex-2/?X-Plex-Token=abc
+#EXTINF:-1 tvg-name="Not Plex" group-title="Canada",Not Plex
+https://example.com/not-plex.m3u8
+`);
+  assert.deepEqual(list.map((item) => item.name), ['CBC News', 'NFL Channel']);
+  assert.equal(list[0].channelId, 'plex-1');
+  assert.equal(list[0].category, 'News');
+  assert.equal(list[1].category, 'Sports');
+  assert.equal(list[0].provider, 'plex');
+});
+
+test('FAST: Roku channels keep their IDs and group categories', () => {
+  const list = parseRokuPlaylist(`#EXTM3U
+#EXTINF:-1 channel-id="roku-1" tvg-id="roku-1" tvg-name="Unbeaten Sports" group-title="Sports",Unbeaten Sports
+https://jmp2.uk/rok-roku-1.m3u8
+#EXTINF:-1 channel-id="roku-2" tvg-id="roku-2" tvg-name="Curiosity Explora" group-title="Documentary",Curiosity Explora
+https://jmp2.uk/rok-roku-2.m3u8
+#EXTINF:-1 tvg-name="Not Roku" group-title="News",Not Roku
+https://example.com/not-roku.m3u8
+`);
+  assert.deepEqual(list.map((item) => item.name), ['Curiosity Explora', 'Unbeaten Sports']);
+  assert.equal(list.find((item) => item.name === 'Unbeaten Sports').category, 'Sports');
+  assert.equal(list.find((item) => item.name === 'Curiosity Explora').category, 'Documentary');
+  assert.equal(list[0].provider, 'roku');
+});
+
+test('FAST: group and name categories cover the common kinds', () => {
+  assert.equal(fastCategoryFromGroup('News'), 'News');
+  assert.equal(fastCategoryFromGroup('Sports'), 'Sports');
+  assert.equal(fastCategoryFromGroup('TV & Entertainment'), 'Entertainment');
+  assert.equal(fastCategoryFromGroup('Animals'), 'Documentary');
+  assert.equal(fastCategoryFromName('CTV News'), 'News');
+  assert.equal(fastCategoryFromName('NFL Channel'), 'Sports');
+  assert.equal(fastCategoryFromName('Kids Cartoons'), 'Kids');
+  assert.equal(fastCategoryFromName('21 Jump Street'), 'General');
+});

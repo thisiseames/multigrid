@@ -10,24 +10,26 @@ import { readXmltv } from '../src/xmltv.js';
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36';
 const { channels } = JSON.parse(readFileSync(new URL('../guide/channels.json', import.meta.url)));
 
-// Every Samsung channel gets its own guide row, keyed by the same Samsung ID.
-try {
-  const samsung = JSON.parse(readFileSync(new URL('../samsung-channels.json', import.meta.url))).channels || [];
-  const bySamsung = new Map(channels.filter((channel) => channel.samsung).map((channel) => [String(channel.samsung), channel]));
-  for (const item of samsung) {
-    const id = String(item.channelId || '');
-    if (!id) continue;
-    const existing = bySamsung.get(id);
-    if (existing) {
-      if (!existing.names.includes(item.name)) existing.names.push(item.name);
-      existing.logo ||= item.logo || '';
-      continue;
+// Every FAST channel gets its own guide row, keyed by the same provider ID.
+for (const [key, file] of [['samsung', 'samsung-channels.json'], ['plex', 'plex-channels.json'], ['roku', 'roku-channels.json']]) {
+  try {
+    const list = JSON.parse(readFileSync(new URL(`../${file}`, import.meta.url))).channels || [];
+    const byId = new Map(channels.filter((channel) => channel[key]).map((channel) => [String(channel[key]), channel]));
+    for (const item of list) {
+      const id = String(item.channelId || '');
+      if (!id) continue;
+      const existing = byId.get(id);
+      if (existing) {
+        if (!existing.names.includes(item.name)) existing.names.push(item.name);
+        existing.logo ||= item.logo || '';
+        continue;
+      }
+      const row = { names: [item.name], [key]: id, logo: item.logo || '' };
+      channels.push(row);
+      byId.set(id, row);
     }
-    const row = { names: [item.name], samsung: id, logo: item.logo || '' };
-    channels.push(row);
-    bySamsung.set(id, row);
-  }
-} catch { /* no Samsung catalog yet */ }
+  } catch { /* no catalog yet */ }
+}
 const now = Math.floor(Date.now() / 1000);
 const keepFrom = now - 30 * 60;
 const keepTo = now + 30 * 60 * 60;
@@ -165,18 +167,22 @@ async function tvpassport(channel) {
   return rows;
 }
 
-/* Samsung TV Plus (Canada for now): one gzipped XMLTV file covers every channel. */
-const SAMSUNG_EPG = 'https://raw.githubusercontent.com/matthuisman/i.mjh.nz/master/SamsungTVPlus/ca.xml.gz';
+/* FAST providers: one gzipped XMLTV file covers every channel in a provider. */
+const FAST_EPG = {
+  samsung: 'https://raw.githubusercontent.com/matthuisman/i.mjh.nz/master/SamsungTVPlus/ca.xml.gz',
+  plex: 'https://raw.githubusercontent.com/matthuisman/i.mjh.nz/master/Plex/ca.xml.gz',
+  roku: 'https://raw.githubusercontent.com/matthuisman/i.mjh.nz/master/Roku/all.xml.gz',
+};
 
-async function samsungGuide(list) {
+async function fastGuide(list, epgUrl, idKey) {
   if (!list.length) return { rows: new Map(), logos: new Map() };
-  const response = await fetch(SAMSUNG_EPG, {
+  const response = await fetch(epgUrl, {
     headers: { 'User-Agent': UA, Accept: 'application/gzip,*/*' },
     signal: AbortSignal.timeout(30000),
   });
-  if (!response.ok) throw new Error(`${response.status} ${SAMSUNG_EPG}`);
+  if (!response.ok) throw new Error(`${response.status} ${epgUrl}`);
   const xml = gunzipSync(Buffer.from(await response.arrayBuffer())).toString('utf8');
-  const ids = new Set(list.map((channel) => String(channel.samsung)));
+  const ids = new Set(list.map((channel) => String(channel[idKey])));
   const data = readXmltv(xml, ids);
   const rows = new Map();
   for (const [id, shows] of data.programmes) {
@@ -216,22 +222,28 @@ async function supersport(list) {
 const result = { updated: now, channels: {}, logos: {} };
 const skyRows = await sky(channels.filter((c) => c.sky));
 const ss = await supersport(channels.filter((c) => c.supersport));
-const samsung = await samsungGuide(channels.filter((c) => c.samsung)).catch((error) => {
-  console.warn(`Samsung guide: ${error.message}`);
-  return { rows: new Map(), logos: new Map() };
-});
+const fast = {};
+for (const [key, epgUrl] of Object.entries(FAST_EPG)) {
+  fast[key] = await fastGuide(channels.filter((channel) => channel[key]), epgUrl, key).catch((error) => {
+    console.warn(`${key} guide: ${error.message}`);
+    return { rows: new Map(), logos: new Map() };
+  });
+}
 let empty = 0;
 for (const channel of channels) {
   const rows = channel.sky ? skyRows.get(channel.sky) ?? []
     : channel.supersport ? ss.rows.get(Number(channel.supersport)) ?? []
-      : channel.samsung ? samsung.rows.get(String(channel.samsung)) ?? []
-        : await tvpassport(channel);
+      : channel.samsung ? fast.samsung.rows.get(String(channel.samsung)) ?? []
+        : channel.plex ? fast.plex.rows.get(String(channel.plex)) ?? []
+          : channel.roku ? fast.roku.rows.get(String(channel.roku)) ?? []
+            : await tvpassport(channel);
   if (channel.supersport) {
     const logo = ss.logos.get(Number(channel.supersport));
     if (logo) channel.logo = logo;
   }
-  if (channel.samsung) {
-    const logo = samsung.logos.get(String(channel.samsung));
+  for (const key of ['samsung', 'plex', 'roku']) {
+    if (!channel[key]) continue;
+    const logo = fast[key].logos.get(String(channel[key]));
     if (logo) channel.logo = logo;
   }
   const seen = new Set();
@@ -240,7 +252,12 @@ for (const channel of channels) {
     .sort((a, b) => a[0] - b[0])
     .filter(([start]) => !seen.has(start) && seen.add(start));
   if (!kept.length) empty++;
-  for (const name of channel.names) result.channels[guideKey(name)] = kept;
+  for (const name of channel.names) {
+    const key = guideKey(name);
+    // A provider with a stale guide must not blank a listing another provider already has.
+    if (!kept.length && Array.isArray(result.channels[key]) && result.channels[key].length) continue;
+    result.channels[key] = kept;
+  }
   // Sky's logos are white lettering made for dark screens; TV Passport's are made for light ones.
   const logo = channel.sky ? { url: `https://d2n0069hmnqmmx.cloudfront.net/epgdata/1.0/newchanlogos/600/600/skychb${channel.sky}.png`, tone: 'dark' }
     : channel.logo ? { url: channel.logo, tone: 'light' } : null;

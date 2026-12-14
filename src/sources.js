@@ -518,6 +518,10 @@ export function parseSource(raw) {
   if (host === 'jmp2.uk' && /^\/(?:stvp|rok)-/i.test(url.pathname)) {
     return { ok: true, input, kind: 'hls', label: `HLS · ${host}`, openUrl: url.href, url: url.href };
   }
+  // Plex's live channel parts are HLS manifests behind its library API.
+  if (host === 'epg.provider.plex.tv' && /^\/library\/parts\//.test(url.pathname)) {
+    return { ok: true, input, kind: 'hls', label: `HLS · ${host}`, openUrl: url.href, url: url.href };
+  }
   if (/\.m3u8$/i.test(url.pathname)) {
     return { ok: true, input, kind: 'hls', label: `HLS · ${host}`, openUrl: url.href, url: url.href };
   }

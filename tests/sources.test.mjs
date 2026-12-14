@@ -310,6 +310,7 @@ test('hls: direct streams', () => {
   assert.equal(parseSource('https://jmp2.uk/rok-abc123').kind, 'hls');
   assert.equal(parseSource('https://jmp2.uk/plu-123.m3u8').kind, 'hls');
   assert.equal(parseSource('https://jmp2.uk/something-else').kind, 'iframe');
+  assert.equal(parseSource('https://epg.provider.plex.tv/library/parts/abc/?X-Plex-Token=1').kind, 'hls');
   assert.equal(isBlockedMixedContent(parseSource('http://cdn.example.com/a.m3u8'), env), true);
   assert.equal(isBlockedMixedContent(parseSource('https://cdn.example.com/a.m3u8'), env), false);
   assert.equal(isBlockedMixedContent(parseSource('http://cdn.example.com/a.m3u8'), { protocol: 'http:' }), false);
