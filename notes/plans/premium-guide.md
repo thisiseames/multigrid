@@ -40,7 +40,7 @@ titles. Empty rows still never overwrite a listing.
 
 ## Verified
 
-- Live at 1440: black guide, 820 px tall, hero, 10-card On Now rail with artwork,
+- Live at 1440×900: black guide, 1240×868, hero, 10-card On Now rail with artwork,
   labels and times, See all, channel detail.
 - Phone 390: black, two-row header, 230 px hero, 218 px cards, no horizontal
   overflow.
