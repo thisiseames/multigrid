@@ -15476,10 +15476,14 @@ function guidePremiumBody(rows, withoutSchedule) {
   const nowRows = rows.filter(({ listing }) => listing.current);
   const heroRow = nowRows.find(({ listing }) => listing.current.image) || nowRows[0] || rows[0];
   const onNow = nowRows.filter((row) => row !== heroRow);
+  // A rail, not the whole guide: ten favourites, artwork first; See all has the rest.
+  const railRows = [...onNow]
+    .sort((a, b) => Number(Boolean(b.listing.current?.image)) - Number(Boolean(a.listing.current?.image)))
+    .slice(0, 10);
   const recent = recentlyWatchedRows(rows);
   const parts = [];
   if (heroRow) parts.push(guideHero(heroRow));
-  if (onNow.length) parts.push(guideRail('On Now', onNow, true));
+  if (railRows.length) parts.push(guideRail('On Now', railRows, true));
   if (!nowRows.length) {
     parts.push(el('p', { class: 'gnote', textContent: 'Nothing is on now in this folder. See all channels for what is next.' }));
   }

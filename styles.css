@@ -5803,3 +5803,9 @@ body.is-phone .ghead-title { flex: 1 1 auto; }
 body.is-phone .ghead > button[aria-label="Close"] { order: 2; }
 body.is-phone .gviews { order: 3; flex: 1 1 100%; }
 body.is-phone .ghead-title h2 { white-space: nowrap; }
+
+@media (min-width: 641px) {
+  .guide { height: min(820px, calc(100dvh - 32px)); }
+  .ghero { height: 260px; }
+  .gcard { flex-basis: 240px; width: 240px; }
+}
