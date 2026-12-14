@@ -1,5 +1,5 @@
 {
- "updated": 1797206157652,
+ "updated": 1797207784845,
  "games": {
   "401873109": {
    "league": "NFL",
@@ -168,6 +168,13 @@
     }
    ]
   },
+  "401873118": {
+   "league": "NFL",
+   "title": "Raiders 18–41 Chargers",
+   "start": 1797195900000,
+   "sources": "feeds",
+   "videos": []
+  },
   "401873119": {
    "league": "NFL",
    "title": "Bengals 30–20 Chiefs",
@@ -185,6 +192,13 @@
      "rank": 2
     }
    ]
+  },
+  "401873120": {
+   "league": "NFL",
+   "title": "49ers 27–12 Rams",
+   "start": 1797197100000,
+   "sources": "feeds",
+   "videos": []
   },
   "401874761": {
    "league": "Serie A",
@@ -1428,7 +1442,7 @@
    },
    {
     "id": "UmiJAdG3yCU",
-    "title": "Thomas Frank and Mauricio Pochettino react to Palace's vital win over Manchester United",
+    "title": "Pochettino and Frank open up on relegation battle six-pointer at Selhurst Park!",
     "published": 1797199476000,
     "source": "Sky Sports News"
    },
