@@ -5809,3 +5809,10 @@ body.is-phone .ghead-title h2 { white-space: nowrap; }
   .ghero { height: 260px; }
   .gcard { flex-basis: 240px; width: 240px; }
 }
+
+/* Timeline: hero above a two-axis scroll area; the channel column stays left. */
+.gbody.is-timeline { display: flex; flex-direction: column; overflow: hidden; padding: 0; }
+.gtl-hero { flex: none; }
+.gtl-hero .ghero { height: 260px; margin: 10px 12px 12px; }
+.gtl-scroll { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+body.is-phone .gtl-hero .ghero { height: 220px; margin: 8px 8px 10px; }

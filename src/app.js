@@ -14870,7 +14870,8 @@ function refreshFavoriteLists() {
 
 /** Favorites with listings, in the same folders and order as everywhere else. */
 function guideSections() {
-  const favorites = listFavorites().sort(byName).filter((item) => !isPodcastShowInput(item.input));
+  const favorites = listFavorites().sort(byName)
+    .filter((item) => !isPodcastShowInput(item.input) && parseSource(item.input).kind !== 'twitch');
   const sections = [];
   const withListings = (items) => items
     .map((item) => ({ item, listing: nowAndNext(item.name, parseSource(item.input)) }))
@@ -14884,16 +14885,8 @@ function guideSections() {
   return { sections, total: favorites.length };
 }
 
-/** Twitch channels kept as favorites; the TV guide's strip is deliberately Hasan-only. */
-const GUIDE_TWITCH = new Set(['hasanabi']);
-const twitchFavorites = () => listFavorites().filter((item) => {
-  const source = parseSource(item.input);
-  return source.kind === 'twitch' && source.twitch?.type === 'channel'
-    && GUIDE_TWITCH.has(String(source.twitch.id || '').toLowerCase());
-});
-
 function syncGuideButton() {
-  $('guide-button').hidden = !guideSections().sections.length && twitchFavorites().length === 0;
+  $('guide-button').hidden = !guideSections().sections.length;
 }
 
 const GUIDE_VIEW_KEY = 'multigrid.guideview.v1';
@@ -15316,46 +15309,6 @@ function showDetails(item, show) {
   sheet.querySelector('.gdetail-card')?.focus({ preventScroll: true });
 }
 
-/** A compact strip of Twitch favorites above the TV listings, with live/offline status. */
-function twitchGuide() {
-  const items = twitchFavorites();
-  if (!items.length) return null;
-  const row = el('div', { class: 'gtwitch-row' });
-  const section = el('section', { class: 'gtwitch', aria: { label: 'Twitch channels' } },
-    el('div', { class: 'gtwitch-head' }, el('b', { textContent: 'Twitch' }), el('small', { textContent: 'Live status' })),
-    row);
-  for (const item of items) {
-    const source = parseSource(item.input);
-    const logo = el('span', { class: 'gtwitch-logo' }, icon('chat', 16));
-    const state = el('span', { class: 'gtwitch-state', textContent: '…' });
-    const meta = el('small', { class: 'gtwitch-meta', textContent: 'Checking status' });
-    const card = el('button', {
-      type: 'button',
-      class: 'gtwitch-card',
-      title: `Open ${item.name}`,
-      on: { click() { watchChannel(item); } },
-    },
-    logo,
-    el('span', { class: 'gtwitch-text' },
-      el('span', { class: 'gtwitch-name' }, el('b', { textContent: item.name }), state),
-      meta));
-    row.append(card);
-    twitchStatus(source.twitch.id).then((status) => {
-      if (!status || !card.isConnected) {
-        if (!status) { state.replaceChildren(); meta.textContent = 'Status unavailable'; }
-        return;
-      }
-      if (status.logo) logo.replaceChildren(el('img', { src: status.logo, alt: '', referrerPolicy: 'no-referrer' }));
-      state.replaceChildren(status.live ? liveTag() : el('span', { class: 'live-badge is-small is-offline', textContent: 'Offline' }));
-      meta.textContent = status.live
-        ? [status.game, status.viewers ? `${viewerCount(status.viewers)} watching` : '', status.title].filter(Boolean).join(' · ') || 'Live now'
-        : 'Not streaming';
-      card.title = status.live ? `Watch ${item.name}: ${status.title}` : `Open ${item.name}`;
-    });
-  }
-  return section;
-}
-
 /** The channel at the top of a Now card: its logo when the listings have one, else its name. */
 function guideChannelMark(name) {
   const logo = logoFor(name);
@@ -15416,8 +15369,31 @@ function showGuideTimeline() {
   renderGuide();
 }
 
+/** Switch the open guide back to the Now home. */
+function showGuideNow() {
+  guideView = 'now';
+  guideSeeAll = false;
+  $('guide-dialog').querySelector('.gbody')?.remove();
+  renderGuide();
+}
+
+/** The channel shown above the Timeline. */
+function timelineHeroRow(rows, manUtd, manUtdList) {
+  if (manUtd) {
+    const pick = manUtdList[0];
+    if (!pick) return null;
+    const now = Date.now();
+    const live = pick.show.start <= now && now < pick.show.end;
+    return { item: pick.item, listing: live ? { current: pick.show, next: null } : { current: null, next: pick.show } };
+  }
+  return rows.find(({ listing }) => listing.current?.image)
+    || rows.find(({ listing }) => listing.current)
+    || rows[0]
+    || null;
+}
+
 /** The big featured channel at the top of the premium guide. */
-function guideHero(row) {
+function guideHero(row, { secondary = 'Guide', onSecondary = showGuideTimeline } = {}) {
   const { item, listing } = row;
   const current = listing.current;
   const show = current || listing.next;
@@ -15436,7 +15412,7 @@ function guideHero(row) {
       show.about ? el('p', { class: 'ghero-about', textContent: show.about }) : null,
       el('div', { class: 'ghero-actions' },
         el('button', { type: 'button', class: 'ghero-watch', on: { click: () => watchChannel(item) } }, icon('play', 14), 'Watch'),
-        el('button', { type: 'button', class: 'ghero-guide', on: { click: showGuideTimeline } }, 'Guide'))));
+        el('button', { type: 'button', class: 'ghero-guide', on: { click: onSecondary } }, secondary))));
 }
 
 /** One large 16:9 card in a guide rail. */
@@ -15677,9 +15653,7 @@ function renderGuide() {
   const { total } = guideSections();
   const { rows, folders } = guideChannels();
   const updated = guideUpdated();
-  const twitchRows = twitchFavorites();
-  const twitchBox = twitchRows.length ? twitchGuide() : null;
-  const oldScroll = box.querySelector('.gbody');
+  const oldScroll = box.querySelector('.gbody .gtl-scroll') || box.querySelector('.gbody');
   const keepTop = oldScroll?.scrollTop ?? 0;
   const keepLeft = oldScroll?.scrollLeft ?? null;
   const detail = box.querySelector('.gdetail');
@@ -15712,12 +15686,16 @@ function renderGuide() {
       ? el('ul', { class: 'gfound-list' }, ...found.map(guideResultRow))
       : el('p', { class: 'match-quiet is-empty', textContent: `No shows on your channels match “${guideQuery}” in the guide, which runs about a day ahead.` }));
   } else if (guideView === 'timeline') {
-    body = el('div', { class: 'gbody is-timeline' }, timelineView(manUtd ? manUtdList.map(({ item }) => ({ item })) : rows, manUtd ? isManUtdShow : null));
+    const timelineRows = manUtd ? manUtdList.map(({ item }) => ({ item })) : rows;
+    const featured = timelineHeroRow(rows, manUtd, manUtdList);
+    body = el('div', { class: 'gbody is-timeline' },
+      featured ? el('div', { class: 'gtl-hero' }, guideHero(featured, { secondary: 'Now', onSecondary: showGuideNow })) : null,
+      el('div', { class: 'gtl-scroll' }, timelineView(timelineRows, manUtd ? isManUtdShow : null)));
   } else if (guideView === 'coverage') {
     body = coverageBody(rows, manUtd, manUtdList);
   } else {
     const shown = guideSections().sections.reduce((sum, section) => sum + section.rows.length, 0);
-    const withoutSchedule = guideFolder ? 0 : Math.max(0, total - shown - twitchRows.length);
+    const withoutSchedule = guideFolder ? 0 : Math.max(0, total - shown);
     if (guideSeeAll) {
       body = guideSeeAllBody(rows, withoutSchedule);
     } else if (manUtd) {
@@ -15740,16 +15718,16 @@ function renderGuide() {
       iconButton('close', 'Close', () => box.close())),
     rows.length ? guideSearchBox : null,
     guideQuery ? null : pills,
-    twitchBox,
     body].filter(Boolean));
   if (typing) {
     guideSearchInput.focus();
     try { guideSearchInput.setSelectionRange(caret, caret); } catch { /* not a text box */ }
   }
   if (detail) box.append(detail);
-  body.scrollTop = keepTop;
+  const scroller = body.querySelector('.gtl-scroll') || body;
+  scroller.scrollTop = keepTop;
   if (guideView === 'timeline' && rows.length) {
-    body.scrollLeft = keepLeft ?? 0;
+    scroller.scrollLeft = keepLeft ?? 0;
   }
   requestAnimationFrame(() => pills?.querySelector('.is-on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' }));
 }
