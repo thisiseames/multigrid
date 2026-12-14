@@ -1243,7 +1243,10 @@ code { font: 12px ui-monospace, "SF Mono", Menlo, monospace; color: var(--text);
 .gtools .gfolders { flex: 1; min-width: 0; padding: 8px 0; border-bottom: 0; }
 .gtools .gviews { margin-left: auto; }
 /* The desktop guide's left rail: category icons, with the update time at the bottom. */
-.gside { flex: none; width: 58px; display: flex; flex-direction: column; align-items: center; padding: 10px 0 12px; background: #000; border-right: 1px solid rgba(255,255,255,.07); overflow: hidden; }
+.gside { position: relative; flex: none; width: 58px; display: flex; flex-direction: column; align-items: center; padding: 10px 0 12px; background: #000; border-right: 1px solid rgba(255,255,255,.07); overflow: hidden; }
+.gside-top { position: absolute; top: 8px; left: 6px; z-index: 3; }
+.gside-close { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--text-2); }
+.gside-close:hover { color: #fff; background: rgba(255,255,255,.06); }
 .gside-scroll { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center; overflow-y: auto; scrollbar-width: none; }
 .gside-scroll::-webkit-scrollbar { display: none; }
 .gside-items { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: auto 0; }
@@ -5712,10 +5715,18 @@ body.is-phone .hub-bio { width: 100%; border-left: 0; }
 .gnow:has(.gnow-main:focus-visible) { outline-color: #f5f5f7; }
 
 .gbody.is-premium { padding: 0 0 18px; }
+.ghero-wrap { margin: 12px 12px 20px; min-width: 0; }
 .ghero {
-  position: relative; height: 300px; margin: 12px 12px 20px; border-radius: 18px;
+  position: relative; height: 300px; margin: 0; border-radius: 18px;
   overflow: hidden; background: #09090b; isolation: isolate;
 }
+.ghero-dots { display: flex; justify-content: center; align-items: center; gap: 2px; padding-top: 6px; }
+.ghero-dot { position: relative; width: 16px; height: 16px; padding: 0; border: 0; background: none; cursor: pointer; }
+.ghero-dot::before { content: ''; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; border-radius: 999px; background: #55555d; transform: translate(-50%, -50%); transition: width .2s ease, background .2s ease; }
+.ghero-dot:hover::before { background: #9a9aa2; }
+.ghero-dot.is-on { width: 26px; }
+.ghero-dot.is-on::before { width: 18px; background: #f5f5f7; }
+.ghero-dot:focus-visible { outline: 2px solid #f5f5f7; outline-offset: 1px; border-radius: 999px; }
 .ghero-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .ghero-shade {
   position: absolute; inset: 0; z-index: 1;
@@ -5784,7 +5795,8 @@ body.is-phone .hub-bio { width: 100%; border-left: 0; }
 .gdetail-guide { height: 38px; padding: 0 14px; border: 1px solid #34343a; border-radius: 999px; background: #121214; color: #f5f5f7; font: inherit; font-size: 13px; font-weight: 650; cursor: pointer; }
 .gdetail-guide:hover { background: #1c1c20; }
 
-body.is-phone .ghero { height: 230px; margin: 8px 8px 16px; border-radius: 14px; }
+body.is-phone .ghero { height: 230px; border-radius: 14px; }
+body.is-phone .ghero-wrap { margin: 8px 8px 16px; }
 body.is-phone .ghero-body { padding: 18px; max-width: 100%; }
 body.is-phone .ghero-title { font-size: 26px; }
 body.is-phone .ghero-about { -webkit-line-clamp: 2; font-size: 12.5px; }
@@ -5815,6 +5827,8 @@ body.is-phone .ginfo-pop { left: auto; right: 12px; bottom: auto; top: 58px; }
 /* Timeline: hero above a two-axis scroll area; the channel column stays left. */
 .gbody.is-timeline { display: flex; flex-direction: column; overflow: hidden; padding: 0; }
 .gtl-hero { flex: none; }
-.gtl-hero .ghero { height: 260px; margin: 10px 12px 12px; }
+.gtl-hero .ghero { height: 260px; }
+.gtl-hero .ghero-wrap { margin: 10px 12px 12px; }
 .gtl-scroll { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; overscroll-behavior-x: none; }
-body.is-phone .gtl-hero .ghero { height: 220px; margin: 8px 8px 10px; }
+body.is-phone .gtl-hero .ghero { height: 220px; }
+body.is-phone .gtl-hero .ghero-wrap { margin: 8px 8px 10px; }

@@ -14923,6 +14923,8 @@ let guideView = ['now', 'timeline', 'coverage'].includes(guideViewSaved)
   && !(onPhoneScreen() && guideViewSaved === 'coverage') ? guideViewSaved : 'now';
 let coverageData = null;
 let coverageLoading = false;
+let guideHeroOffset = 0;
+let guideHeroActive = '';
 // The Guide always opens on All. Folders picked while it's open are forgotten when it closes.
 let guideFolder = '';
 let guideSeeAll = false;
@@ -15403,19 +15405,89 @@ function showGuideNow() {
   renderGuide();
 }
 
-/** The channel shown above the Timeline. */
-function timelineHeroRow(rows, manUtd, manUtdList) {
+const HERO_CANDIDATES = 5;
+const HERO_ROTATE_MS = 15000;
+
+/** Live favourites, artwork first; upcoming shows only when nothing is live. */
+function heroPool(rows, manUtd = false, manUtdList = []) {
   if (manUtd) {
-    const pick = manUtdList[0];
-    if (!pick) return null;
     const now = Date.now();
-    const live = pick.show.start <= now && now < pick.show.end;
-    return { item: pick.item, listing: live ? { current: pick.show, next: null } : { current: null, next: pick.show } };
+    return manUtdList.map(({ item, show }) => {
+      const live = show.start <= now && now < show.end;
+      return { item, listing: live ? { current: show, next: null } : { current: null, next: show } };
+    });
   }
-  return rows.find(({ listing }) => listing.current?.image)
-    || rows.find(({ listing }) => listing.current)
-    || rows[0]
-    || null;
+  const live = rows.filter(({ listing }) => listing.current);
+  if (live.length) {
+    return [
+      ...live.filter(({ listing }) => listing.current?.image),
+      ...live.filter(({ listing }) => !listing.current?.image),
+    ];
+  }
+  const next = rows.filter(({ listing }) => listing.next);
+  return [
+    ...next.filter(({ listing }) => listing.next?.image),
+    ...next.filter(({ listing }) => !listing.next?.image),
+  ];
+}
+
+/** Up to five hero slides, sliding one further along the pool each time the guide opens. */
+function heroCandidates(pool) {
+  const count = pool.length;
+  if (!count) return [];
+  const size = Math.min(HERO_CANDIDATES, count);
+  const start = ((guideHeroOffset % count) + count) % count;
+  return Array.from({ length: size }, (_, index) => pool[(start + index) % count]);
+}
+
+const heroRowKey = (row) => `${guideKey(row.item.name)}:${(row.listing.current || row.listing.next)?.start ?? ''}`;
+
+/** A hero that rotates through a few live favourites; dots jump straight to one. */
+function guideHeroCarousel(candidates, options = {}) {
+  if (!candidates.length) return null;
+  const wrap = el('div', { class: 'ghero-wrap' });
+  const slot = el('div', { class: 'ghero-slot' });
+  let index = Math.max(0, candidates.findIndex((row) => heroRowKey(row) === guideHeroActive));
+  let dots = null;
+  const draw = () => {
+    const row = candidates[index] || candidates[0];
+    if (!row) return;
+    guideHeroActive = heroRowKey(row);
+    slot.replaceChildren(guideHero(row, options) || '');
+    if (dots) [...dots.children].forEach((dot, at) => {
+      dot.classList.toggle('is-on', at === index);
+      dot.setAttribute('aria-pressed', String(at === index));
+    });
+  };
+  if (candidates.length > 1) {
+    dots = el('div', { class: 'ghero-dots', role: 'group', aria: { label: 'Featured channels' } },
+      ...candidates.map((row, at) => {
+        const show = row.listing.current || row.listing.next;
+        return el('button', {
+          type: 'button',
+          class: 'ghero-dot',
+          title: `${row.item.name}: ${show?.title ?? ''}`,
+          aria: { label: `Feature ${row.item.name}`, pressed: 'false' },
+          on: { click: () => { index = at; draw(); } },
+        });
+      }));
+  }
+  draw();
+  wrap.append(slot, ...(dots ? [dots] : []));
+  if (candidates.length > 1) {
+    let paused = false;
+    wrap.addEventListener('mouseenter', () => { paused = true; });
+    wrap.addEventListener('mouseleave', () => { paused = false; });
+    wrap.addEventListener('focusin', () => { paused = true; });
+    wrap.addEventListener('focusout', () => { paused = false; });
+    const timer = setInterval(() => {
+      if (!wrap.isConnected || !$('guide-dialog').open) { clearInterval(timer); return; }
+      if (paused) return;
+      index = (index + 1) % candidates.length;
+      draw();
+    }, HERO_ROTATE_MS);
+  }
+  return wrap;
 }
 
 /** The big featured channel at the top of the premium guide. */
@@ -15476,15 +15548,17 @@ function guideRail(title, rows, seeAll = false) {
 /** The premium Now home: one hero, then the user's guide favourites and their history. */
 function guidePremiumBody(rows, withoutSchedule) {
   const nowRows = rows.filter(({ listing }) => listing.current);
-  const heroRow = nowRows.find(({ listing }) => listing.current.image) || nowRows[0] || rows[0];
-  const onNow = nowRows.filter((row) => row !== heroRow);
+  const candidates = heroCandidates(heroPool(rows));
+  const featured = new Set(candidates);
+  const hero = guideHeroCarousel(candidates);
+  const onNow = nowRows.filter((row) => !featured.has(row));
   // A rail, not the whole guide: ten favourites, artwork first; See all has the rest.
   const railRows = [...onNow]
     .sort((a, b) => Number(Boolean(b.listing.current?.image)) - Number(Boolean(a.listing.current?.image)))
     .slice(0, 10);
   const recent = recentlyWatchedRows(rows);
   const parts = [];
-  if (heroRow) parts.push(guideHero(heroRow));
+  if (hero) parts.push(hero);
   if (railRows.length) parts.push(guideRail('On Now', railRows, true));
   if (!nowRows.length) {
     parts.push(el('p', { class: 'gnote', textContent: 'Nothing is on now in this folder. See all channels for what is next.' }));
@@ -15749,6 +15823,11 @@ function guideSideRail(box, folders, infoButton) {
     }, icon(guideFolderIcon(folder), 20));
   });
   return el('nav', { class: 'gside', aria: { label: 'Guide categories' } },
+    el('div', { class: 'gside-top' }, (() => {
+      const close = iconButton('close', 'Close', () => box.close());
+      close.classList.add('gside-close');
+      return close;
+    })()),
     el('div', { class: 'gside-scroll' }, el('div', { class: 'gside-items' }, ...items)),
     el('div', { class: 'gside-foot' }, infoButton));
 }
@@ -15792,9 +15871,9 @@ function renderGuide() {
       : el('p', { class: 'match-quiet is-empty', textContent: `No shows on your channels match “${guideQuery}” in the guide, which runs about a day ahead.` }));
   } else if (guideView === 'timeline') {
     const timelineRows = manUtd ? manUtdList.map(({ item }) => ({ item })) : rows;
-    const featured = timelineHeroRow(rows, manUtd, manUtdList);
+    const hero = guideHeroCarousel(heroCandidates(heroPool(rows, manUtd, manUtdList)), { secondary: 'Now', onSecondary: showGuideNow });
     body = el('div', { class: 'gbody is-timeline' },
-      featured ? el('div', { class: 'gtl-hero' }, guideHero(featured, { secondary: 'Now', onSecondary: showGuideNow })) : null,
+      hero ? el('div', { class: 'gtl-hero' }, hero) : null,
       el('div', { class: 'gtl-scroll' }, timelineView(timelineRows, manUtd ? isManUtdShow : null)));
   } else if (guideView === 'coverage') {
     body = coverageBody(rows, manUtd, manUtdList);
@@ -15819,10 +15898,10 @@ function renderGuide() {
   const compact = onPhoneScreen() || box.classList.contains('is-desk-panel');
   const info = guideInfo(updated);
   const rail = compact ? null : guideSideRail(box, folders, info.makeButton('gside-info'));
-  const head = el('div', { class: 'ghead' },
-    compact ? info.makeButton('ginfo-btn') : null,
-    compact && !guideQuery ? views : null,
-    iconButton('close', 'Close', () => box.close()));
+  const head = compact ? el('div', { class: 'ghead' },
+    info.makeButton('ginfo-btn'),
+    !guideQuery ? views : null,
+    iconButton('close', 'Close', () => box.close())) : null;
   const tools = compact ? null : el('div', { class: 'gtools' },
     pills,
     guideQuery ? null : views);
@@ -15856,6 +15935,8 @@ async function openGuide() {
   coverageLoading = false;
   guideSearchInput.value = '';
   guideSearchClear.hidden = true;
+  guideHeroOffset += 1;
+  guideHeroActive = '';
   $('guide-dialog').querySelector('.gbody')?.remove();
   renderGuide();
   openDialog($('guide-dialog'));
@@ -22523,6 +22604,8 @@ async function openDeskGuide() {
   guideQuery = '';
   guideSearchInput.value = '';
   guideSearchClear.hidden = true;
+  guideHeroOffset += 1;
+  guideHeroActive = '';
   box.querySelector('.gbody')?.remove();
   renderGuide();
   if (!box.open) box.show();
