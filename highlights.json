@@ -1,5 +1,5 @@
 {
- "updated": 1797209417565,
+ "updated": 1797211051255,
  "games": {
   "401873109": {
    "league": "NFL",
@@ -204,7 +204,13 @@
    "title": "49ers 27–12 Rams",
    "start": 1797197100000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "zxG1F_ojnfU",
+     "title": "Los Angeles Rams vs. San Francisco 49ers Game Highlights | NFL 2026 Season Week 14",
+     "rank": 3.5
+    }
+   ]
   },
   "401873121": {
    "league": "NFL",
@@ -988,7 +994,18 @@
    "title": "Pacers 122–108 Pistons",
    "start": 1797199200000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "r3zQfBB24wA",
+     "title": "PISTONS at PACERS | FULL GAME HIGHLIGHTS | December 13, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "l2wNwXiJyTk",
+     "title": "Aaron Nesmith's 32 PTS, Ivica Zubac MONSTER Double-Double Lead Pacers Over Pistons | Full Highlights",
+     "rank": 1
+    }
+   ]
   },
   "401937107": {
    "league": "NBA",
@@ -1544,12 +1561,6 @@
     "source": "NBC Sports"
    },
    {
-    "id": "eogAZk4LqfQ",
-    "title": "Jean-Philippe Mateta puts Crystal Palace 1-0 ahead of Manchester United | Premier League",
-    "published": 1797195302000,
-    "source": "NBC Sports"
-   },
-   {
     "id": "dpFqGV9XinY",
     "title": "Arsenal Destroy Bournemouth 4 - 1. I Have Been Put To SHAME!",
     "published": 1797183513000,
@@ -1740,12 +1751,6 @@
     "title": "Mateta. January. 👀",
     "published": 1796886070000,
     "source": "Stephen Howson"
-   },
-   {
-    "id": "JU70gXK-aKI",
-    "title": "Real Madrid Destroy Arsenal At The Emirates, That Was Scary!",
-    "published": 1796863960000,
-    "source": "Adikastakes"
    }
   ]
  }
