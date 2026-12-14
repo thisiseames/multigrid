@@ -32,4 +32,4 @@ The `jmp2.uk` short link works in Node but fails CORS in the browser from multig
 
 ## Next
 
-Plex (465 CA) and Roku (255) use the same provider pattern. Pluto needs a fresh-token resolver because its URLs expire.
+Plex (455 CA) and Roku (255) shipped with the same provider pattern; see `fast-plex-roku.md`. Pluto needs a fresh-token resolver because its URLs expire.
