@@ -1,5 +1,5 @@
 {
- "updated": 1797244515659,
+ "updated": 1797249318474,
  "window": {
   "name": "Summer 2026",
   "playlist": "4658365"
@@ -283,6 +283,22 @@
  ],
  "league": [
   {
+   "club": "Fulham",
+   "player": "Luc De Fougerolles",
+   "direction": "out",
+   "kind": "Loan out",
+   "date": 1788633300000,
+   "link": "https://www.fulhamfc.com/news/2026/september/05/luc-de-fougerolles-joins-real-salt-lake-on-loan/"
+  },
+  {
+   "club": "Chelsea",
+   "player": "Shumaira Mheuka",
+   "direction": "out",
+   "kind": "Loan out",
+   "date": 1788357960000,
+   "link": "https://www.chelseafc.com/en/news/article/shumaira-mheuka-signs-new-chelsea-contract-and-joins-celtic-on-loan"
+  },
+  {
    "club": "Crystal Palace",
    "player": "Quinten Timber",
    "direction": "in",
@@ -300,19 +316,19 @@
   },
   {
    "club": "Brighton & Hove Albion",
-   "player": "Igor Julio",
+   "player": "Matias Orozco",
    "direction": "out",
-   "kind": "Sold",
-   "date": 1788290220000,
-   "link": "https://www.brightonandhovealbion.com/media-article/mft-transfer-news-igor-julio-burnley-permanent-september-2026"
+   "kind": "Loan out",
+   "date": 1788291300000,
+   "link": "https://www.brightonandhovealbion.com/media-article/mft-mu21-transfer-news-matias-orozco-castellon-september-2026"
   },
   {
-   "club": "Newcastle",
-   "player": "Matias Fernandez-Pardo",
-   "direction": "in",
-   "kind": "Signed",
-   "date": 1787771460000,
-   "link": "https://www.newcastleunited.com/en/news/newcastle-united-sign-matias-fernandez-pardo"
+   "club": "Ipswich",
+   "player": "Tudor Mendel",
+   "direction": "out",
+   "kind": "Loan out",
+   "date": 1788279300000,
+   "link": "https://www.itfc.co.uk/news/2026/september/01/league-one-loan-for-tudor/"
   },
   {
    "club": "Man Utd",
@@ -323,36 +339,52 @@
    "link": "https://www.manutd.com/en/news/carlos-baleba-joins-united"
   },
   {
-   "club": "Nottingham Forest",
-   "player": "Ousmane Diomande",
-   "direction": "in",
-   "kind": "Signed",
-   "date": 1786446300000,
-   "link": "https://www.nottinghamforest.co.uk/news/2026/august/11/forest-complete-signing-of-ousmane-diomande/?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
-  },
-  {
-   "club": "Everton",
-   "player": "Brennan Johnson",
-   "direction": "in",
-   "kind": "Signed",
-   "date": 1786441260000,
-   "link": "https://www.evertonfc.com/news/2026/august/11/everton-sign-johnson-as-mcneil-/?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
-  },
-  {
    "club": "Sunderland",
-   "player": "Arthur Masuaku",
-   "direction": "out",
-   "kind": "Sold",
-   "date": 1786383060000,
-   "link": "https://www.safc.com/news/2026/august/10/masuaku-makes-turkish-move/?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
+   "player": "Jules Ahoka",
+   "direction": "in",
+   "kind": "Signed",
+   "date": 1787664360000,
+   "link": "https://www.safc.com/news/2026/august/24/jules-ahoka-signs-for-sunderland-afc/"
   },
   {
    "club": "Coventry City",
-   "player": "Caleb Yirenkyi",
+   "player": "Dan Bentley",
    "direction": "in",
    "kind": "Signed",
-   "date": 1785840000000,
-   "link": "https://www.ccfc.co.uk/news/2026/august/07/caleb-yirenkyi-joins-coventry-city-from-fc-nordsjaelland/?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
+   "date": 1787139840000,
+   "link": "https://www.ccfc.co.uk/news/2026/august/21/dan-bentley-joins-coventry-city-from-wolverhampton-wanderers/?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
+  },
+  {
+   "club": "Brentford",
+   "player": "Donal O'Connor",
+   "direction": "out",
+   "kind": "Sold",
+   "date": 1786527840000,
+   "link": "https://www.brentfordfc.com/en/news/article/brentford-b-confirm-permanent-signing-of-donal-oconnor?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
+  },
+  {
+   "club": "Nottingham Forest",
+   "player": "Steven Benda",
+   "direction": "in",
+   "kind": "Signed",
+   "date": 1786446300000,
+   "link": "https://www.nottinghamforest.co.uk/news/2026/august/15/steven-benda-joins-forest/?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
+  },
+  {
+   "club": "Aston Villa",
+   "player": "Johan Manzambi",
+   "direction": "in",
+   "kind": "Signed",
+   "date": 1784308200000,
+   "link": "https://www.avfc.co.uk/news/2026/july/17/signing-aston-villa-confirm-johan-manzambi-signing/?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
+  },
+  {
+   "club": "Leeds United",
+   "player": "Tarik Muharemovic",
+   "direction": "in",
+   "kind": "Signed",
+   "date": 1784304480000,
+   "link": "https://www.leedsunited.com/en/news/tarik-muharemovic-signs-for-leeds-united?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
   },
   {
    "club": "AFC Bournemouth",
@@ -363,20 +395,12 @@
    "link": "https://www.afcb.co.uk/news/2026/august/25/michele-di-gregorio-joins-afc-bournemouth-on-loan/"
   },
   {
-   "club": "Ipswich",
-   "player": "Cieran Slicker",
-   "direction": "out",
-   "kind": "Loan out",
-   "date": 1783760400000,
-   "link": "https://www.itfc.co.uk/news/2026/july/13/league-one-loan-for-slicks/"
-  },
-  {
-   "club": "Tottenham Hotspur",
-   "player": "Yusuf Akhamrich",
-   "direction": "out",
-   "kind": "Loan out",
-   "date": 1783760400000,
-   "link": "https://www.tottenhamhotspur.com/news/1077531/orient-loan-for-akhamrich"
+   "club": "Everton",
+   "player": "Tyrique George",
+   "direction": "in",
+   "kind": "Signed",
+   "date": 1782484800000,
+   "link": "https://www.evertonfc.com/news/2026/july/06/george-signs-for-everton-on-permanent-deal/?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
   },
   {
    "club": "Hull City",
@@ -387,60 +411,36 @@
    "link": "https://www.wearehullcity.co.uk/news/2026/july/02/hull-city-complete-butland-signing/?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
   },
   {
-   "club": "Leeds United",
-   "player": "Largie Ramazani",
-   "direction": "out",
-   "kind": "Loan out",
-   "date": 1781545140000,
-   "link": "https://www.leedsunited.com/en/news/largie-ramazani-joins-burnley-on-loan"
-  },
-  {
-   "club": "Chelsea",
-   "player": "Landon Emenalo",
-   "direction": "out",
-   "kind": "Loan out",
-   "date": 1781286060000,
-   "link": "https://www.chelseafc.com/en/news/article/tyrique-george-departs-chelsea-for-everton?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
-  },
-  {
-   "club": "Fulham",
-   "player": "Ollie Gofford",
-   "direction": "out",
-   "kind": "Released",
-   "date": 1780923060000,
-   "link": "https://www.fulhamfc.com/news/2026/june/08/player-contract-updates/?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
+   "club": "Tottenham Hotspur",
+   "player": "Martin Dubravka",
+   "direction": "in",
+   "kind": "Signed",
+   "date": 1780661700000,
+   "link": "https://www.tottenhamhotspur.com/news/1074879/dubravka-deal-completed?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
   },
   {
    "club": "Arsenal",
-   "player": "Axel Donczew",
-   "direction": "in",
-   "kind": "Signed",
-   "date": 1770732420000,
-   "link": "https://www.arsenal.com/news/axel-donczew-completes-arsenal-move-aFmnW7M6SWf8"
-  },
-  {
-   "club": "Aston Villa",
-   "player": "Leon Bailey",
+   "player": "Ismeal Kabia",
    "direction": "out",
-   "kind": "Sold",
-   "date": 1769947380000,
-   "link": "https://x.com/astonvilla/status/2095266299064762481?s=46"
+   "kind": "Loan out",
+   "date": 1780586160000,
+   "link": "https://www.arsenal.com/news/ismeal-kabia-joins-st-mirren-on-loan-aknou2E5Gft7?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
   },
   {
    "club": "Liverpool",
-   "player": "Emmanuel Airoboma",
+   "player": "Josh Davidson",
    "direction": "out",
    "kind": "Released",
    "date": 1769947380000,
    "link": "https://www.liverpoolfc.com/news/liverpool-confirm-premier-league-retained-list?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
   },
   {
-   "club": "Brentford",
-   "player": "Ethan Pinnock",
+   "club": "Newcastle",
+   "player": "Kieran Trippier",
    "direction": "out",
-   "kind": "Sold",
-   "date": 1765887480000,
-   "link": "https://www.brentfordfc.com/en/news/article/first-team-ethan-pinnock-brentford-coventry-city-transfer"
+   "kind": "Released",
+   "date": 1766753460000,
+   "link": "https://www.newcastleunited.com/en/news/kieran-trippier-and-newcastle-united-to-part-ways?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
   }
  ],
  "spent": "",
