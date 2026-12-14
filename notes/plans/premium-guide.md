@@ -15,7 +15,11 @@ The Guide is now a black, Samsung-style home instead of a grey grid of small car
   device-local in `multigrid.livewatched.v1`.
 - **Channel detail:** large hero art, channel, show title, time range, progress,
   description, Watch and Guide.
-- Timeline, Coverage, search and folder pills are unchanged.
+- **Timeline:** the same hero above the time grid, with a **Now** button back to
+  the home. The grid scrolls in its own area, so the channel column stays pinned
+  to the left on mobile. Coverage, search and folder pills are unchanged.
+- **Twitch:** the Hasan/Twitch live-status strip was removed from the Guide.
+  Hasan stays in the Live section and the Dock.
 
 ## Artwork
 
@@ -42,4 +46,5 @@ titles. Empty rows still never overwrite a listing.
   overflow.
 - Recently Watched appears after watching CBC News from the guide; See all opens
   the full grid; detail Watch/Guide work.
-- 781 tests. Live at `c5802aea`; guide data at `c22a3585`.
+- Timeline hero and pinned channel column checked at 390 with `scrollLeft = 600`.
+- 781 tests. Live at `ecff54ff`; guide data at `c22a3585`.

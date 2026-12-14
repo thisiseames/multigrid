@@ -1244,23 +1244,6 @@ code { font: 12px ui-monospace, "SF Mono", Menlo, monospace; color: var(--text);
 .gbody { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 12px; }
 .gnote { margin: 14px 4px 4px; font-size: 12.5px; color: var(--text-2); }
 .live-badge.is-small { height: 18px; padding: 0 6px; font-size: 10px; letter-spacing: .04em; }
-/* Twitch strip above the TV listings: channels have live status, not schedules. */
-.gtwitch { flex: none; padding: 10px 12px 11px; border-bottom: 1px solid var(--border); background: rgba(255,255,255,.02); }
-.gtwitch-head { display: flex; align-items: baseline; gap: 8px; margin: 0 2px 7px; }
-.gtwitch-head b { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); }
-.gtwitch-head small { font-size: 11px; color: var(--text-2); }
-.gtwitch-row { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
-.gtwitch-row::-webkit-scrollbar { display: none; }
-.gtwitch-card { flex: none; width: 250px; min-width: 0; display: flex; align-items: center; gap: 9px; padding: 9px 10px; border-radius: 11px; background: var(--surface); border: 1px solid rgba(255,255,255,.05); text-align: left; }
-.gtwitch-card:hover { background: var(--raised); }
-.gtwitch-logo { flex: none; width: 30px; height: 30px; border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: var(--raised); color: var(--text-2); }
-.gtwitch-logo img { width: 100%; height: 100%; object-fit: cover; }
-.gtwitch-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.gtwitch-name { display: flex; align-items: center; gap: 6px; min-width: 0; }
-.gtwitch-name b { font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.gtwitch-state { display: inline-flex; flex: none; }
-.gtwitch-state .live-badge.is-small { height: 16px; }
-.gtwitch-meta { min-width: 0; font-size: 11px; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .team-mark { display: inline-block; flex: none; width: 4px; height: 1em; margin-right: 8px; border-radius: 2px; background: var(--team); vertical-align: -2px; }
 .gbar { position: relative; display: block; flex: 1; height: 4px; border-radius: 2px; background: rgba(255,255,255,.12); overflow: hidden; }
 .gbar > span { position: absolute; inset: 0 auto 0 0; border-radius: 2px; background: var(--accent); }
@@ -1350,8 +1333,6 @@ body.is-phone .gdetail-actions .match-watch { height: 44px; padding: 0 18px; fon
   .ghead-title h2 { font-size: 17px; }
   .gview { padding: 0 11px; }
   .gbody { padding: 10px 8px; }
-  .gtwitch { padding: 8px 8px 9px; }
-  .gtwitch-card { width: 220px; }
   .gnow-list { grid-template-columns: minmax(0, 1fr); }
   .gtl { --chan: 104px; }
   .gtl-channel { padding: 0 8px 0 12px; font-size: 12px; }
@@ -3397,7 +3378,6 @@ body.is-desk-resizing iframe { pointer-events: none; }
 .desk-body .guide .ghead-title { flex: 1 1 100%; }
 .desk-body .guide .ghead > button[aria-label="Close"] { display: none; }
 .desk-body .guide .gviews { flex: none; }
-.desk-body .guide .gtwitch-card { width: 220px; }
 .desk-body .guide .gnow-list { padding-left: 12px; padding-right: 12px; }
 /* Search fills the column instead of floating over the wall. */
 .desk-body > dialog.palette.is-desk-panel { padding: 10px; }
@@ -5702,7 +5682,6 @@ body.is-phone .hub-bio { width: 100%; border-left: 0; }
 .guide { background: #000; }
 .ghead { background: #000; }
 .gbody { background: #000; }
-.gtwitch { background: #000; }
 .gtl-head, .gtl-corner { background: #000; }
 .gsearch input { background: #0e0e10; border-color: #242428; }
 .gnow { background: #0c0c0e; }
