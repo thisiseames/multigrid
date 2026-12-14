@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 const now = Math.floor(Date.now() / 1000);
 globalThis.fetch = async () => ({
@@ -19,6 +19,17 @@ test('names match whatever the capitals, spaces and symbols', () => {
   assert.equal(guideKey('Sky Sports +'), guideKey('SKY SPORTS PLUS'));
   assert.equal(guideKey('ESPN 2'), guideKey('espn2'));
   assert.notEqual(guideKey('ESPN+'), guideKey('ESPN'));
+});
+
+test('the Samsung catalog gives every channel a guide ID', () => {
+  const file = new URL('../samsung-channels.json', import.meta.url);
+  if (!existsSync(file)) return;
+  const { channels } = JSON.parse(readFileSync(file));
+  assert.ok(channels.length > 0);
+  for (const channel of channels) {
+    assert.match(channel.channelId, /^[A-Z0-9]+$/);
+    assert.equal(channel.provider, 'samsung');
+  }
 });
 
 test('the All view orders every channel A–Z, whatever folder it is in', () => {

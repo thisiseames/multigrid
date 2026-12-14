@@ -898,7 +898,7 @@ function zliveRow(item, target) {
   add);
 }
 
-/** The directory inside Add stream: the verified catalog and Zlive's 277 live channels. */
+/** The directory inside Add stream: the verified catalog, Samsung TV Plus and Zlive. */
 function openChannelFinder(query = '') {
   // A click can hand its event to this function; only a string is a search.
   if (typeof query !== 'string') query = '';
@@ -908,14 +908,22 @@ function openChannelFinder(query = '') {
   const target = sourceTarget;
   let provider = 'catalog';
   let channels = [];
+  let samsung = [];
   let countries = [];
   let country = '';
   let region = 'All';
   let zlive = [];
   let catalogLoaded = false;
+  let samsungLoaded = false;
   let zliveLoaded = false;
   let category = 'All';
   const nowCache = new Map();
+  const providerChannels = () => (provider === 'samsung' ? samsung : channels);
+  const refreshCountries = () => {
+    countries = [...new Set(providerChannels().map((item) => item.country).filter(Boolean))]
+      .sort((a, b) => (COUNTRY_ORDER.indexOf(a) + 1 || 99) - (COUNTRY_ORDER.indexOf(b) + 1 || 99));
+    if (!countries.includes(country)) country = countries[0] || '';
+  };
   const search = el('input', { type: 'search', class: 'ch-search', placeholder: 'Search English channels, teams or shows', autocomplete: 'off', value: query });
   const sources = el('div', { class: 'gviews ch-sources', role: 'tablist', aria: { label: 'Channel sources' } });
   const tabs = el('div', { class: 'ch-tabs', role: 'tablist', aria: { label: 'Countries' } });
@@ -936,6 +944,7 @@ function openChannelFinder(query = '') {
   const drawSources = () => {
     sources.replaceChildren(...[
       ['catalog', 'Catalog'],
+      ['samsung', 'Samsung TV Plus'],
       ['zlive', 'Zlive'],
     ].map(([value, label]) => el('button', {
       type: 'button',
@@ -951,19 +960,25 @@ function openChannelFinder(query = '') {
           if (!keepSearch) search.value = '';
           search.placeholder = value === 'zlive'
             ? 'Search Zlive channels, sports or regions'
-            : 'Search English channels, teams or shows';
+            : value === 'samsung'
+              ? 'Search Samsung TV Plus channels'
+              : 'Search English channels, teams or shows';
+          refreshCountries();
           drawSources();
           drawTabs();
           drawCategories();
           paint();
           if (value === 'zlive' && !zliveLoaded) loadZliveChannels();
+          if (value === 'samsung' && !samsungLoaded) loadSamsung();
           if (value === 'catalog' && !catalogLoaded) loadCatalog();
         },
       },
     })));
     note.textContent = provider === 'zlive'
       ? "Live channels from Zlive's public embed manifest. Free, no key; links can stop working."
-      : 'English-language channels that passed a manifest, segment and CORS test. Paid feeds are not included.';
+      : provider === 'samsung'
+        ? 'Samsung TV Plus Canada channels with their own guide. Free, no key; streams refresh daily.'
+        : 'English-language channels that passed a manifest, segment and CORS test. Paid feeds are not included.';
   };
   const drawTabs = () => {
     if (provider === 'zlive') {
@@ -1012,7 +1027,7 @@ function openChannelFinder(query = '') {
         const br = ZLIVE_CATEGORIES.indexOf(b);
         return (ar === -1 ? 99 : ar) - (br === -1 ? 99 : br) || a.localeCompare(b);
       })
-      : CATEGORY_ORDER.filter((name) => channels.some((item) => item.category === name));
+      : CATEGORY_ORDER.filter((name) => providerChannels().some((item) => item.category === name));
     if (category !== 'All' && !present.includes(category)) category = 'All';
     cats.replaceChildren(...['All', ...present].map((name) => el('button', {
       type: 'button',
@@ -1046,7 +1061,7 @@ function openChannelFinder(query = '') {
       results.replaceChildren(...children);
       return;
     }
-    const live = channels.filter((item) => !item.dead);
+    const live = providerChannels().filter((item) => !item.dead);
     const pool = query
       ? live.filter((item) => (category === 'All' || item.category === category) && searchText(item).includes(query))
       : live.filter((item) => item.country === country && (category === 'All' || item.category === category));
@@ -1074,10 +1089,8 @@ function openChannelFinder(query = '') {
         return;
       }
       catalogLoaded = true;
-      countries = [...new Set(channels.map((item) => item.country))]
-        .sort((a, b) => (COUNTRY_ORDER.indexOf(a) + 1 || 99) - (COUNTRY_ORDER.indexOf(b) + 1 || 99));
-      country = countries[0] || '';
       if (provider === 'catalog') {
+        refreshCountries();
         drawTabs();
         drawCategories();
         paint();
@@ -1086,6 +1099,35 @@ function openChannelFinder(query = '') {
       if (!box.open || provider !== 'catalog') return;
       count.textContent = '';
       results.replaceChildren(el('p', { class: 'ch-empty', textContent: 'Channels could not load.' }));
+    });
+  };
+  const loadSamsung = () => {
+    if (provider === 'samsung') {
+      count.textContent = 'Loading…';
+      results.replaceChildren(el('p', { class: 'ch-empty', textContent: 'Loading Samsung TV Plus channels…' }));
+    }
+    loadJob('samsung-channels.json').then((data) => {
+      if (!box.open) return;
+      samsung = (Array.isArray(data?.channels) ? data.channels : [])
+        .filter((item) => item && item.name && item.url && item.country);
+      if (!samsung.length) {
+        if (provider === 'samsung') {
+          count.textContent = '';
+          results.replaceChildren(el('p', { class: 'ch-empty', textContent: 'No Samsung TV Plus channels yet.' }));
+        }
+        return;
+      }
+      samsungLoaded = true;
+      if (provider === 'samsung') {
+        refreshCountries();
+        drawTabs();
+        drawCategories();
+        paint();
+      }
+    }).catch(() => {
+      if (!box.open || provider !== 'samsung') return;
+      count.textContent = '';
+      results.replaceChildren(el('p', { class: 'ch-empty', textContent: 'Samsung TV Plus channels could not load.' }));
     });
   };
   const loadZliveChannels = () => {

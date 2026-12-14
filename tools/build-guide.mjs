@@ -9,6 +9,25 @@ import { readXmltv } from '../src/xmltv.js';
 
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36';
 const { channels } = JSON.parse(readFileSync(new URL('../guide/channels.json', import.meta.url)));
+
+// Every Samsung channel gets its own guide row, keyed by the same Samsung ID.
+try {
+  const samsung = JSON.parse(readFileSync(new URL('../samsung-channels.json', import.meta.url))).channels || [];
+  const bySamsung = new Map(channels.filter((channel) => channel.samsung).map((channel) => [String(channel.samsung), channel]));
+  for (const item of samsung) {
+    const id = String(item.channelId || '');
+    if (!id) continue;
+    const existing = bySamsung.get(id);
+    if (existing) {
+      if (!existing.names.includes(item.name)) existing.names.push(item.name);
+      existing.logo ||= item.logo || '';
+      continue;
+    }
+    const row = { names: [item.name], samsung: id, logo: item.logo || '' };
+    channels.push(row);
+    bySamsung.set(id, row);
+  }
+} catch { /* no Samsung catalog yet */ }
 const now = Math.floor(Date.now() / 1000);
 const keepFrom = now - 30 * 60;
 const keepTo = now + 30 * 60 * 60;
