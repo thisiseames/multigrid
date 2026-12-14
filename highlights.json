@@ -1,5 +1,5 @@
 {
- "updated": 1797217465050,
+ "updated": 1797219058300,
  "games": {
   "401873109": {
    "league": "NFL",
@@ -1051,7 +1051,13 @@
    "title": "Spurs 111–106 Clippers",
    "start": 1797206400000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "W76rmrlQb4w",
+     "title": "CLIPPERS at SPURS | FULL GAME HIGHLIGHTS | December 13, 2026",
+     "rank": 3.5
+    }
+   ]
   },
   "401937107": {
    "league": "NBA",
