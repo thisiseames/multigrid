@@ -1243,14 +1243,15 @@ code { font: 12px ui-monospace, "SF Mono", Menlo, monospace; color: var(--text);
 .gtools .gfolders { flex: 1; min-width: 0; padding: 8px 0; border-bottom: 0; }
 .gtools .gviews { margin-left: auto; }
 /* The desktop guide's left rail: category icons, with the update time at the bottom. */
-.gside { flex: none; width: 58px; display: flex; flex-direction: column; align-items: center; padding: 10px 0 12px; background: #000; border-right: 1px solid rgba(255,255,255,.07); overflow-y: auto; scrollbar-width: none; }
-.gside::-webkit-scrollbar { display: none; }
-.gside-items { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.gside { flex: none; width: 58px; display: flex; flex-direction: column; align-items: center; padding: 10px 0 12px; background: #000; border-right: 1px solid rgba(255,255,255,.07); overflow: hidden; }
+.gside-scroll { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center; overflow-y: auto; scrollbar-width: none; }
+.gside-scroll::-webkit-scrollbar { display: none; }
+.gside-items { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: auto 0; }
 .gside-item { position: relative; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; color: #8b8b92; }
 .gside-item:hover { color: #fff; background: rgba(255,255,255,.06); }
 .gside-item.is-on { color: #fff; }
 .gside-item.is-on::after { content: ''; position: absolute; bottom: 1px; width: 16px; height: 2px; border-radius: 1px; background: var(--accent); }
-.gside-foot { margin-top: auto; padding-top: 10px; }
+.gside-foot { flex: none; display: flex; align-items: center; justify-content: center; padding-top: 8px; }
 .gside-info { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--text-2); }
 .gside-info:hover { color: #fff; background: rgba(255,255,255,.06); }
 .ginfo-btn { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--text-2); }

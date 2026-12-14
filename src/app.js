@@ -15723,7 +15723,7 @@ function guideSideRail(box, folders, infoButton) {
     }, icon(guideFolderIcon(folder), 20));
   });
   return el('nav', { class: 'gside', aria: { label: 'Guide categories' } },
-    el('div', { class: 'gside-items' }, ...items),
+    el('div', { class: 'gside-scroll' }, el('div', { class: 'gside-items' }, ...items)),
     el('div', { class: 'gside-foot' }, infoButton));
 }
 
