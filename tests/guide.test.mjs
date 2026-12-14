@@ -13,12 +13,24 @@ globalThis.fetch = async () => ({
     },
   }),
 });
-const { folderAfter, guideKey, loadGuide, nowAndNext, clock } = await import('../src/guide.js');
+const { alphabeticalGuideRows, folderAfter, guideKey, loadGuide, nowAndNext, clock } = await import('../src/guide.js');
 
 test('names match whatever the capitals, spaces and symbols', () => {
   assert.equal(guideKey('Sky Sports +'), guideKey('SKY SPORTS PLUS'));
   assert.equal(guideKey('ESPN 2'), guideKey('espn2'));
   assert.notEqual(guideKey('ESPN+'), guideKey('ESPN'));
+});
+
+test('the All view orders every channel A–Z, whatever folder it is in', () => {
+  const rows = [
+    { item: { name: 'Sky Sports Premier League' } },
+    { item: { name: 'CBC News Toronto' } },
+    { item: { name: 'BBC Two' } },
+    { item: { name: 'ESPN' } },
+  ];
+  assert.deepEqual(alphabeticalGuideRows(rows).map((row) => row.item.name), [
+    'BBC Two', 'CBC News Toronto', 'ESPN', 'Sky Sports Premier League',
+  ]);
 });
 
 test('the Man Utd folder goes after Sports and nothing else moves', () => {

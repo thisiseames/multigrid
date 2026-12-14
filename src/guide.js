@@ -30,6 +30,12 @@ export function loadGuide(force = false) {
 
 export const guideUpdated = () => (guide ? guide.updated * 1000 : 0);
 
+/** Guide rows A–Z by channel name, for the All view. */
+export function alphabeticalGuideRows(rows) {
+  const name = (row) => String(row?.item?.name || '');
+  return [...rows].sort((a, b) => name(a).localeCompare(name(b), undefined, { sensitivity: 'base', numeric: true }));
+}
+
 /** The listings for a favorite: [{ title, start, end }] from now on, or null if it has none. */
 export function listingsFor(name, source) {
   if (!guide || (source && NOT_TV.has(source.kind))) return null;

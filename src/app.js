@@ -8,7 +8,7 @@ import {
 } from './layout.js';
 import { openFavoriteBox } from './favorite-box.js';
 import { GridView } from './grid-view.js';
-import { clock, folderAfter, guideKey, guideUpdated, loadGuide, logoFor, nowAndNext, showsBetween } from './guide.js';
+import { alphabeticalGuideRows, clock, folderAfter, guideKey, guideUpdated, loadGuide, logoFor, nowAndNext, showsBetween } from './guide.js';
 import { addTikTokAccounts, createPlayer, loadTikTokFeeds, localTikTokAccounts, lookupTikTokLive, newestUpload, readerStoryPage, removeTikTokAccounts, replaceLocalTikTokAccounts, saveTikTokFollowing, tiktokAccounts, tiktokFollowing } from './players.js';
 import { channelTitle, eventLabelFor, extraFeedFor } from './channels.js';
 import { COVERAGE_WINDOW, coverageGroups } from './coverage.js';
@@ -14887,11 +14887,11 @@ function guideChannels() {
     : [...real];
   if (guideFolder && !folders.some((folder) => sameGuideFolder(folder, guideFolder))) guideFolder = '';
   const special = sameGuideFolder(guideFolder, MAN_UTD_FOLDER);
-  const rows = special
-    ? all
-    : sections
-      .filter((section) => !guideFolder || sameGuideFolder(section.folder, guideFolder))
-      .flatMap((section) => section.rows);
+  const selected = sections
+    .filter((section) => !guideFolder || sameGuideFolder(section.folder, guideFolder))
+    .flatMap((section) => section.rows);
+  // All is one A–Z list, not the folders joined together. A chosen folder keeps its own order.
+  const rows = special ? all : guideFolder ? selected : alphabeticalGuideRows(selected);
   return { rows, folders };
 }
 
