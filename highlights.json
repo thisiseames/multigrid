@@ -1,5 +1,5 @@
 {
- "updated": 1797207784845,
+ "updated": 1797209417565,
  "games": {
   "401873109": {
    "league": "NFL",
@@ -173,7 +173,13 @@
    "title": "Raiders 18–41 Chargers",
    "start": 1797195900000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "nE0Zjrwqof4",
+     "title": "Los Angeles Chargers vs Las Vegas Raiders Game Highlights | 2026 NFL Season Week 14",
+     "rank": 3.5
+    }
+   ]
   },
   "401873119": {
    "league": "NFL",
@@ -199,6 +205,19 @@
    "start": 1797197100000,
    "sources": "feeds",
    "videos": []
+  },
+  "401873121": {
+   "league": "NFL",
+   "title": "Seahawks 38–10 Giants",
+   "start": 1797197100000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "KFD5SqnV2Aw",
+     "title": "New York Giants vs Seattle Seahawks Game Highlights | 2026 NFL Season Week 14",
+     "rank": 3.5
+    }
+   ]
   },
   "401874761": {
    "league": "Serie A",
@@ -956,8 +975,20 @@
      "id": "BR3-PHbyNZw",
      "title": "RAPTORS at THUNDER | FULL GAME HIGHLIGHTS | December 13, 2026",
      "rank": 3.5
+    },
+    {
+     "id": "kxmNQoSAnoI",
+     "title": "OKC Thunder vs Toronto Raptors | Game Highlights | December 13, 2026",
+     "rank": 2.5
     }
    ]
+  },
+  "401910100": {
+   "league": "NBA",
+   "title": "Pacers 122–108 Pistons",
+   "start": 1797199200000,
+   "sources": "feeds",
+   "videos": []
   },
   "401937107": {
    "league": "NBA",
@@ -1393,6 +1424,12 @@
  "club": {
   "360": [
    {
+    "id": "n2f_uJYOQZI",
+    "title": "Can Poch FIX This To Avoid Relegation?! | Paddock Analysis | Crystal Palace 2-1 Manchester United",
+    "published": 1797208964000,
+    "source": "Stretford Paddock"
+   },
+   {
     "id": "AcyoVZ-v6V4",
     "title": "Real Madrid Destroys Osasuna 5-0. They Might Be Cursed…",
     "published": 1797205223000,
@@ -1709,12 +1746,6 @@
     "title": "Real Madrid Destroy Arsenal At The Emirates, That Was Scary!",
     "published": 1796863960000,
     "source": "Adikastakes"
-   },
-   {
-    "id": "mP1N_DiCkII",
-    "title": "REAL MADRID JUST EXPOSED ARSENAL!",
-    "published": 1796863271000,
-    "source": "Lyes"
    }
   ]
  }
