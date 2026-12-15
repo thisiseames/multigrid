@@ -1,5 +1,5 @@
 {
- "updated": 1797363761620,
+ "updated": 1797365332568,
  "games": {
   "401873110": {
    "league": "NFL",
@@ -293,19 +293,6 @@
    "sources": "feeds",
    "videos": []
   },
-  "401874775": {
-   "league": "Serie A",
-   "title": "Udinese 2–3 Frosinone",
-   "start": 1797018300000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "pCfhfP8a6Qo",
-     "title": "Udinese 2-3 Frosinone | Highlights | Serie A 2026/27",
-     "rank": 2.5
-    }
-   ]
-  },
   "401874783": {
    "league": "Serie A",
    "title": "Juventus 1–2 Monza",
@@ -448,13 +435,6 @@
    "league": "Ligue 1",
    "title": "Brest 0–1 Troyes",
    "start": 1797104700000,
-   "sources": "feeds",
-   "videos": []
-  },
-  "401876375": {
-   "league": "Ligue 1",
-   "title": "Auxerre 1–1 Toulouse",
-   "start": 1797018300000,
    "sources": "feeds",
    "videos": []
   },
@@ -730,24 +710,6 @@
      "id": "juKx5iKW-Hg",
      "title": "RCD ESPANYOL 1 - 1 CELTA | RESUMEN LALIGA EA SPORTS",
      "rank": 3.5
-    }
-   ]
-  },
-  "401882773": {
-   "league": "LaLiga",
-   "title": "Elche 0–0 Sevilla",
-   "start": 1797019200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "YPHi_6Afj34",
-     "title": "ELCHE CF 0 - 0 SEVILLA FC | RESUMEN LALIGA EA SPORTS",
-     "rank": 3.5
-    },
-    {
-     "id": "ouh7mESGu9Q",
-     "title": "Elche CF - Sevilla FC (0-0) LALIGA | Resumen",
-     "rank": 2
     }
    ]
   },
