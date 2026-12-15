@@ -1,5 +1,5 @@
 {
- "updated": 1797310155586,
+ "updated": 1797311716724,
  "games": {
   "401873110": {
    "league": "NFL",
@@ -250,7 +250,18 @@
    "title": "Jaguars 27–9 Steelers",
    "start": 1797297300000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "6G8pZ_RmFJI",
+     "title": "Pittsburgh Steelers vs Jacksonville Jaguars Game Highlights | 2026 NFL Season Week 14",
+     "rank": 3.5
+    },
+    {
+     "id": "uefK2KlRvRg",
+     "title": "Steelers vs. Jaguars Week 14 Highlights | Jacksonville Jaguars",
+     "rank": 2
+    }
+   ]
   },
   "401874761": {
    "league": "Serie A",
@@ -1333,6 +1344,16 @@
      "id": "6IaLF_36zWU",
      "title": "KNICKS at ROCKETS | FULL GAME HIGHLIGHTS | December 14, 2026",
      "rank": 3.5
+    },
+    {
+     "id": "RJ3mzso-Ys8",
+     "title": "Tari Eason (16 points) Highlights vs. New York Knicks",
+     "rank": 1
+    },
+    {
+     "id": "BB0YdRh2ya0",
+     "title": "Jabari Smith Jr. (17 points) Highlights vs. New York Knicks",
+     "rank": 1
     }
    ]
   },
@@ -1341,14 +1362,26 @@
    "title": "Suns 124–106 Hawks",
    "start": 1797300000000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "c2tB-88kGOI",
+     "title": "HAWKS at SUNS | FULL GAME HIGHLIGHTS | December 14, 2026",
+     "rank": 3.5
+    }
+   ]
   },
   "401910113": {
    "league": "NBA",
    "title": "Jazz 115–119 Timberwolves",
    "start": 1797300000000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "bMEBRLfAhIA",
+     "title": "TIMBERWOLVES at JAZZ | FULL GAME HIGHLIGHTS | December 14, 2026",
+     "rank": 3.5
+    }
+   ]
   }
  },
  "clubs": {
@@ -1556,12 +1589,6 @@
     "source": "Man Utd"
    },
    {
-    "id": "es-ktP880_8",
-    "title": "\"Man Utd have got worse\" 📉 | Carra and Mason discuss Man Utd's form, Pochettino's approach and more",
-    "published": 1797279030000,
-    "source": "Sky Sports Premier League"
-   },
-   {
     "id": "P5UKv0WO5Vo",
     "title": "Have Manchester United got worse under Mauricio Pochettino?",
     "published": 1797276895000,
@@ -1658,18 +1685,6 @@
     "source": "Stretford Paddock"
    },
    {
-    "id": "sQ05iBYD5pQ",
-    "title": "Crystal Palace vs. Manchester United | PREMIER LEAGUE HIGHLIGHTS | Week 15 | Fubo Canada",
-    "published": 1797202459000,
-    "source": "Fubo Canada"
-   },
-   {
-    "id": "qrxsPyV5VyE",
-    "title": "I'm Done.",
-    "published": 1797202129000,
-    "source": "Lyes"
-   },
-   {
     "id": "jdLLV0j2wYs",
     "title": "NO Leadership In This Team! | Andy Tate REACTS! | Crystal Palace 2-1 Manchester United",
     "published": 1797201238000,
@@ -1700,22 +1715,10 @@
     "source": "Stephen Howson"
    },
    {
-    "id": "Vb5cnBk47A4",
-    "title": "Palace pile more misery on Pochettino! | Crystal Palace 2-1 Man Utd | Premier League Highlights",
-    "published": 1797196874000,
-    "source": "Sky Sports Premier League"
-   },
-   {
     "id": "YD9xJBS7-pA",
     "title": "Mateta Brace Punishes United! 💥 | Crystal Palace 2-1 Man United | Premier League Highlights",
     "published": 1797196597000,
     "source": "TNT Sports"
-   },
-   {
-    "id": "XeZ5YHzD9J8",
-    "title": "Manchester United Are Fighting Relegation",
-    "published": 1797196457000,
-    "source": "MinaFootball"
    },
    {
     "id": "bK7T7aUTv_Q",
@@ -1758,12 +1761,6 @@
     "title": "Manchester City Were Lucky to Escape With a Draw Against Chelsea!",
     "published": 1797111562000,
     "source": "Adikastakes"
-   },
-   {
-    "id": "PbKhLtMd4Gw",
-    "title": "What We Learned From Man City 3-3 Chelsea..",
-    "published": 1797111240000,
-    "source": "Lyes"
    },
    {
     "id": "gkvJimIRmqo",
@@ -1842,12 +1839,6 @@
     "title": "Weekend Predictions - Episode 15",
     "published": 1797021576000,
     "source": "Adikastakes"
-   },
-   {
-    "id": "rrzDvE7U1sg",
-    "title": "Here's My Starting XI For Crystal Palace vs Manchester United",
-    "published": 1797001921000,
-    "source": "MinaFootball"
    },
    {
     "id": "Hj5uhxNIYaE",
