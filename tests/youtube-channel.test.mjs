@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadYouTubeChannel, loadYouTubePlaylist, readYouTubeChannel, readYouTubeFeed, readYouTubeMusicPlaylist, readYouTubePlaylist, readYouTubePlaylists, readYouTubeShorts, readYouTubeVideos } from '../src/youtube-channel.js';
+import { DESK_UPLOAD_PER_CHANNEL, DESK_UPLOAD_TOTAL, deskUploads, loadYouTubeChannel, loadYouTubePlaylist, readYouTubeChannel, readYouTubeFeed, readYouTubeMusicPlaylist, readYouTubePlaylist, readYouTubePlaylists, readYouTubeShorts, readYouTubeVideos } from '../src/youtube-channel.js';
+import { ageDays } from '../src/music-videos.js';
 
 const CHANNEL = `UC${'a'.repeat(22)}`;
 const page = (data) => `<!doctype html><html><body><script>var ytInitialData = ${JSON.stringify(data)};</script></body></html>`;
@@ -108,6 +109,47 @@ const playlistsPage = page({
       ] } },
     ] } } } },
   ] } },
+});
+
+test('Desk YouTube uploads: newest first, max 6 per channel, max 30, duplicates once', () => {
+  const videos = (prefix, count) => Array.from({ length: count }, (_, i) => ({
+    id: `${prefix}${i}`,
+    title: `${prefix} video ${i}`,
+    published: `${i + 1} days ago`,
+  }));
+  const channels = [
+    { ref: 'UCa', name: 'Channel A' },
+    { ref: 'UCb', name: 'Channel B' },
+    { ref: 'UCc', name: 'Channel C' },
+    { ref: 'UCd', name: 'Channel D' },
+    { ref: 'UCe', name: 'Channel E' },
+    { ref: 'UCf', name: 'Channel F' },
+  ];
+  const store = {
+    UCa: { videos: [...videos('a', 8), { id: 'a0', title: 'dup', published: '1 hour ago' }] },
+    UCb: { videos: videos('b', 8) },
+    UCc: { videos: [] },
+    UCd: { videos: [{ id: 'd0', title: 'D live', published: '3 hours ago' }, ...videos('d', 7)] },
+    UCe: { videos: videos('e', 8) },
+    UCf: { videos: videos('f', 8) },
+  };
+  const found = deskUploads(channels, store);
+  assert.equal(found.length, DESK_UPLOAD_TOTAL);
+  for (const channel of channels) {
+    assert.ok(found.filter((item) => item.channel.ref === channel.ref).length <= DESK_UPLOAD_PER_CHANNEL);
+  }
+  assert.equal(found.filter((item) => item.channel.name === 'Channel A').length, 6);
+  assert.equal(found[0].channel.name, 'Channel D');
+  assert.equal(found[0].video.id, 'd0');
+  assert.equal(found.filter((item) => item.video.id === 'a0').length, 1);
+  // Upload ages are ascending across the result (newest first), except equal-age ties keep channel order.
+  const days = found.map((item) => ageDays(item.video.published));
+  assert.deepEqual(days, [...days].sort((a, b) => a - b));
+  // Unknown age sits last, and smaller options cap the list.
+  const extra = deskUploads([{ ref: 'x', name: 'X' }], { x: { videos: [{ id: 'old', title: 'Old', published: '' }, { id: 'new', title: 'New', published: '5 minutes ago' }] } });
+  assert.deepEqual(extra.map((item) => item.video.id), ['new', 'old']);
+  assert.equal(deskUploads(channels, store, { total: 4, perChannel: 2 }).length, 4);
+  assert.deepEqual(deskUploads([], store), []);
 });
 
 test('a YouTube channel page gives the header and latest videos', () => {

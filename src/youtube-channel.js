@@ -2,6 +2,8 @@
 // The page's ytInitialData carries the header, videos, Shorts and playlists; nothing is
 // framed, and each tab is cached for ten minutes. No key, account or server.
 
+import { ageDays } from './music-videos.js';
+
 const READER = 'https://r.jina.ai/';
 const TTL = 10 * 60 * 1000;
 const cache = new Map();
@@ -518,4 +520,35 @@ export function loadYouTubeChannel(raw, { tab = 'videos', force = false, signal 
     .finally(() => inflight.delete(key));
   inflight.set(key, ask);
   return ask;
+}
+
+export const DESK_UPLOAD_TOTAL = 30;
+export const DESK_UPLOAD_PER_CHANNEL = 6;
+
+/**
+ * The Desk YouTube panel's list: up to `perChannel` newest uploads from each favorite channel,
+ * newest first across channels, up to `total`. `store` is the cached { ref: { videos } } map;
+ * duplicate video ids are listed once.
+ */
+export function deskUploads(channels, store, { total = DESK_UPLOAD_TOTAL, perChannel = DESK_UPLOAD_PER_CHANNEL } = {}) {
+  const out = [];
+  const seen = new Set();
+  for (const channel of channels ?? []) {
+    const ref = typeof channel === 'string' ? channel : channel?.ref;
+    const name = typeof channel === 'string' ? '' : channel?.name || '';
+    let count = 0;
+    for (const video of store?.[ref]?.videos ?? []) {
+      if (count >= perChannel) break;
+      if (!video?.id || seen.has(video.id)) continue;
+      seen.add(video.id);
+      out.push({ video, channel: { ref, name }, at: count });
+      count += 1;
+    }
+  }
+  const age = (item) => {
+    const days = ageDays(item.video.published);
+    return Number.isFinite(days) ? days : 1e9;
+  };
+  out.sort((a, b) => age(a) - age(b) || a.at - b.at);
+  return out.slice(0, total);
 }

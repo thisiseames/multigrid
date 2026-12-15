@@ -112,7 +112,7 @@ import { PAUSE_MS, liveGame, momentOf, noteChance, pickBig } from './redzone.js'
 import { findScore, normTitle, scoreLine, shardKey, votesText } from './scores.js';
 import { musicAlbumTitle, musicArtistGroups, musicCountText } from './music.js';
 import { DAY, artistSearchUrl, coverUrl, mergeNew, newFor, nextOffset, pickArtist, pickRelease, albumSearchUrl, singleSearchUrl, releaseLine, releasesOf, releasesUrl, sameTitle } from './new-releases.js';
-import { loadYouTubeChannel, loadYouTubePlaylist, readYouTubeSearch } from './youtube-channel.js';
+import { deskUploads, loadYouTubeChannel, loadYouTubePlaylist, readYouTubeSearch } from './youtube-channel.js';
 import { channelHandle, highlightGame, oembedUrl, storiesFor, trailerName } from './youtube-xray.js';
 import { articleOf, articleQuery, extractOf, triviaFacts, wikiTextUrl } from './trivia.js';
 import { topicInput, topicOf } from './topic-feeds.js';
@@ -11732,7 +11732,10 @@ async function checkFavUploads() {
   fyChecking = true;
   let done = 0;
   let drawn = false;
-  const redraw = () => { if (homeOpen || document.body.classList.contains('is-wall')) drawHome(); };
+  const redraw = () => {
+    if (homeOpen || document.body.classList.contains('is-wall')) drawHome();
+    if (deskOn && deskPanel === 'youtube') drawDeskYouTube();
+  };
   try {
     // Four channels at a time, a slow one given up after 15 s (asked again next run); the row shows as soon as the
     // first four are in, then once more when all are.
@@ -11750,12 +11753,68 @@ async function checkFavUploads() {
         try { localStorage.setItem(FY_KEY, JSON.stringify(kept)); } catch { /* kept for this visit */ }
         done += 1;
         if (!drawn && done >= Math.min(4, due.length)) { drawn = true; redraw(); }
+        else if (deskOn && deskPanel === 'youtube') drawDeskYouTube();
       }
     };
     await Promise.all(Array.from({ length: Math.min(4, due.length) }, worker));
   } finally { fyChecking = false; }
   if (done && (!drawn || done > Math.min(4, due.length))) redraw();
+  else if (deskOn && deskPanel === 'youtube') drawDeskYouTube();
   if (done && readerTab === 'Rundown' && !$('reader-menu').hidden && !readerStoryOpen) fillReader();
+}
+
+/* The Desk's YouTube panel: newest uploads from the favorite channels, newest first, in a scrolling list. */
+function buildDeskYouTube() {
+  const menu = $('youtube-menu');
+  menu.replaceChildren(
+    el('div', { class: 'youtube-head' },
+      el('h3', { textContent: 'YouTube' }),
+      el('span', { textContent: 'Newest uploads from your favorite channels' })),
+    el('div', { class: 'matches-body youtube-body' }));
+  checkFavUploads();
+  drawDeskYouTube();
+}
+
+function youtubeDeskRow(video, channel) {
+  const thumb = el('span', { class: 'fart is-picture youtube-thumb' });
+  artPicture(thumb, `https://i.ytimg.com/vi/${encodeURIComponent(video.id)}/mqdefault.jpg`, () => {
+    thumb.className = 'fart is-icon youtube-thumb';
+    thumb.replaceChildren(icon('play', 20));
+  });
+  const wrap = el('span', { class: 'youtube-thumb-wrap' }, thumb,
+    videoAge(video.published) <= 1 ? el('span', { class: 'youtube-new', textContent: 'New' }) : null);
+  const meta = [channel.name, video.published].filter(Boolean).join(' · ');
+  return el('li', { class: 'trow youtube-row' },
+    el('button', {
+      type: 'button',
+      class: 'trow-main youtube-row-main',
+      title: video.title,
+      aria: { label: `${video.title}${channel.name ? ` — ${channel.name}` : ''}` },
+      on: { click() { addStream(`https://www.youtube.com/watch?v=${video.id}`, { mode: 'add' }, video.title); } },
+    },
+    wrap,
+    el('span', { class: 'trow-text' },
+      el('span', { class: 'trow-title youtube-row-title', textContent: video.title }),
+      el('span', { class: 'trow-sub youtube-row-sub', textContent: meta }))));
+}
+
+function drawDeskYouTube() {
+  const body = $('youtube-menu')?.querySelector('.youtube-body');
+  if (!body) return;
+  const scroll = body.scrollTop;
+  const channels = youtubeFavChannels();
+  if (!channels.length) {
+    body.replaceChildren(el('p', { class: 'youtube-note', textContent: 'No YouTube channels in your favorites yet.' }));
+    return;
+  }
+  const refs = channels.map((item) => ({ ref: favChannelRef(item), name: item.name }));
+  const uploads = deskUploads(refs, fyStore());
+  if (!uploads.length) {
+    body.replaceChildren(el('p', { class: 'youtube-note', textContent: fyChecking ? 'Checking your YouTube channels…' : 'Couldn’t load uploads right now.' }));
+    return;
+  }
+  body.replaceChildren(el('ul', { class: 'rlist youtube-list' }, ...uploads.map(({ video, channel }) => youtubeDeskRow(video, channel))));
+  body.scrollTop = scroll;
 }
 function favUploadCards() {
   checkFavUploads();
@@ -22436,7 +22495,7 @@ $('parent-host').textContent = env.hostname;
 /* ---------- Desk: the wall and one panel side by side ---------- */
 
 const DESK_KEY = 'multigrid.desk.v1';
-const DESK_PANELS = new Set(['today', 'reader', 'sports', 'guide', 'search']);
+const DESK_PANELS = new Set(['today', 'reader', 'sports', 'guide', 'youtube', 'search']);
 const DESK_SPORTS = new Set(['games', 'standings', 'transfers', 'team']);
 const deskPanels = new Set();
 
@@ -22525,6 +22584,8 @@ function showDeskPanel(kind, sport = null) {
     mountDeskPopover(menu, build);
   } else if (panel === 'guide') {
     openDeskGuide();
+  } else if (panel === 'youtube') {
+    mountDeskPopover($('youtube-menu'), buildDeskYouTube);
   } else if (panel === 'search') {
     openDeskSearch();
   }
