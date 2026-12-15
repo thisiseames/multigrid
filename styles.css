@@ -3396,13 +3396,7 @@ body.is-desk-resizing iframe { pointer-events: none; }
 .desk-body > .popover.is-desk-panel > .matches-body,
 .desk-body > .popover.is-desk-panel > .gbody { flex: 1; min-height: 0; }
 .desk-body .gbody, .desk-body .matches-body { min-height: 0; }
-/* The Guide is built for a wide dialog; in Desk it stacks its head. */
-.desk-body .guide .ghead { flex-wrap: wrap; row-gap: 8px; padding: 10px 10px 8px 14px; }
-.desk-body .guide .ghead > button[aria-label="Close"] { display: none; }
-.desk-body .guide .gviews { flex: none; order: 3; flex-basis: 100%; }
-.desk-body .guide .ginfo-btn { order: 1; margin-left: auto; }
-.desk-body .guide .gside { display: none; }
-.desk-body .guide .ginfo-pop { left: auto; right: 10px; bottom: auto; top: 58px; width: 220px; }
+/* The Guide inside Desk is laid out by the container rules at the end of this file. */
 .desk-body .guide .gnow-list { padding-left: 12px; padding-right: 12px; }
 /* Search fills the column instead of floating over the wall. */
 .desk-body > dialog.palette.is-desk-panel { padding: 10px; }
@@ -5831,3 +5825,112 @@ body.is-phone .ginfo-pop { left: auto; right: 12px; bottom: auto; top: 58px; }
 .gtl-scroll { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; overscroll-behavior-x: none; }
 body.is-phone .gtl-hero .ghero { height: 220px; }
 body.is-phone .gtl-hero .ghero-wrap { margin: 8px 8px 10px; }
+
+/* ---------- Desk: the Guide fits the panel (300–620 px) via container queries ---------- */
+.desk-body .guide { container-type: inline-size; container-name: deskguide; }
+.desk-body .guide .ghead { flex-wrap: nowrap; align-items: center; justify-content: flex-end; gap: 8px; min-height: 0; padding: 8px 10px 6px 12px; }
+.desk-body .guide .ghead > button[aria-label="Close"] { display: none; }
+.desk-body .guide .gviews { flex: 0 1 auto; order: 0; width: fit-content; min-width: 0; margin: 0 auto 0 0; padding: 3px; overflow-x: auto; scrollbar-width: none; }
+.desk-body .guide .gviews::-webkit-scrollbar { display: none; }
+.desk-body .guide .gview { height: 26px; padding: 0 10px; font-size: 12px; }
+.desk-body .guide .ginfo-btn { order: 1; flex: none; margin-left: 0; width: 28px; height: 28px; }
+.desk-body .guide .gside { display: none; }
+.desk-body .guide .ginfo-pop { left: auto; right: 10px; bottom: auto; top: 44px; width: 210px; }
+.desk-body .guide .gsearch { margin: 6px 10px 2px; }
+.desk-body .guide .gsearch input { height: 34px; font-size: 13px; border-radius: 9px; }
+.desk-body .guide .gfolders { padding: 7px 10px 5px; gap: 14px; }
+.desk-body .guide .gfolders .matches-tab { height: 26px; font-size: 11px; letter-spacing: .045em; }
+.desk-body .guide .gfolders .matches-tab.is-on::after { bottom: 2px; }
+
+/* Hero: compact at narrow widths; grows with the panel below. */
+.desk-body .guide .ghero-wrap { margin: 8px 8px 12px; }
+.desk-body .guide .ghero { height: 170px; border-radius: 14px; }
+.desk-body .guide .ghero-body { max-width: 100%; padding: 12px 14px; gap: 5px; }
+.desk-body .guide .ghero-kicker { gap: 6px; font-size: 10px; }
+.desk-body .guide .ghero-title { font-size: 22px; line-height: 1.08; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.desk-body .guide .ghero-meta { font-size: 11px; }
+.desk-body .guide .ghero-about { max-width: none; font-size: 11.5px; line-height: 1.38; }
+.desk-body .guide .ghero-actions { gap: 6px; margin-top: 2px; }
+.desk-body .guide .ghero-watch, .desk-body .guide .ghero-guide { height: 30px; padding: 0 12px; gap: 5px; font-size: 12px; }
+.desk-body .guide .ghero-dots { padding-top: 4px; }
+.desk-body .guide .ghero-dot { width: 14px; height: 14px; }
+.desk-body .guide .ghero-dot.is-on { width: 22px; }
+.desk-body .guide .ghero-dot.is-on::before { width: 14px; }
+.desk-body .guide .ghero-art.is-logo { object-position: 84% center; padding: 20px 16px; opacity: .7; }
+.desk-body .guide .gtl-hero .ghero-wrap { margin: 8px 8px 10px; }
+
+/* Rails, cards, See all, detail. */
+.desk-body .guide .grail { margin-bottom: 14px; }
+.desk-body .guide .grail-head { padding: 0 10px 7px; gap: 8px; }
+.desk-body .guide .grail-head h3 { font-size: 14.5px; }
+.desk-body .guide .gseeall { padding: 3px 0; font-size: 11.5px; }
+.desk-body .guide .grail-row { gap: 10px; padding: 0 10px 4px; }
+.desk-body .guide .grail-row .gcard { flex: 0 0 clamp(130px, calc(50cqw - 15px), 215px); width: clamp(130px, calc(50cqw - 15px), 215px); gap: 5px; }
+.desk-body .guide .gcard-art { border-radius: 10px; }
+.desk-body .guide .gcard-art .live-badge { left: 6px; top: 6px; }
+.desk-body .guide .gcard-channel { font-size: 9.5px; letter-spacing: .05em; }
+.desk-body .guide .gcard-title { font-size: 12.5px; }
+.desk-body .guide .gcard-time { font-size: 10.5px; }
+.desk-body .guide .gseeall-head { padding: 8px 10px 10px; gap: 8px; }
+.desk-body .guide .gseeall-head h3 { font-size: 15px; }
+.desk-body .guide .gback { height: 28px; padding: 0 9px; font-size: 11.5px; }
+.desk-body .guide .gcard-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 14px 10px; padding: 0 10px; }
+.desk-body .guide .gnote { margin: 10px 10px 4px; }
+.desk-body .guide .gpremium-more { padding: 0 10px 14px; }
+.desk-body .guide .gnow-list { padding-left: 10px; padding-right: 10px; gap: 8px; }
+.desk-body .guide .gnow { padding: 10px 10px 10px 12px; }
+.desk-body .guide .gdetail { padding: 8px; }
+.desk-body .guide .gdetail-card { border-radius: 14px; }
+.desk-body .guide .gdetail-content { padding: 2px 14px 16px; }
+.desk-body .guide .gdetail-title { font-size: 20px; }
+
+/* Timeline grid: a phone-like channel column so the schedule gets the room. */
+.desk-body .guide .gtl { --chan: 104px; }
+.desk-body .guide .gtl-head { height: 30px; }
+.desk-body .guide .gtl-corner { padding-left: 12px; font-size: 10px; letter-spacing: .05em; }
+.desk-body .guide .gtl-mark { padding-left: 6px; font-size: 10px; }
+.desk-body .guide .gtl-lines { padding-bottom: 8px; }
+.desk-body .guide .gtl-row { height: 58px; }
+.desk-body .guide .gtl-channel { padding: 0 8px 0 12px; font-size: 12px; }
+.desk-body .guide .gtl-show { top: 5px; bottom: 5px; padding: 0 8px; border-radius: 8px; gap: 2px; }
+.desk-body .guide .gtl-title { font-size: 12px; }
+.desk-body .guide .gtl-time { font-size: 10.5px; }
+
+@container deskguide (min-width: 420px) {
+  .desk-body .guide .ghead { padding: 8px 12px 6px 14px; }
+  .desk-body .guide .gsearch { margin: 6px 12px 2px; }
+  .desk-body .guide .gfolders { padding: 8px 12px 6px; gap: 16px; }
+  .desk-body .guide .ghero-wrap { margin: 10px 10px 14px; }
+  .desk-body .guide .gtl-hero .ghero-wrap { margin: 10px 10px 12px; }
+  .desk-body .guide .ghero { height: 200px; border-radius: 16px; }
+  .desk-body .guide .ghero-body { padding: 14px 16px; gap: 6px; }
+  .desk-body .guide .ghero-kicker { font-size: 10.5px; }
+  .desk-body .guide .ghero-title { font-size: 26px; }
+  .desk-body .guide .ghero-meta { font-size: 11.5px; }
+  .desk-body .guide .ghero-about { font-size: 12px; }
+  .desk-body .guide .ghero-watch, .desk-body .guide .ghero-guide { height: 32px; padding: 0 14px; font-size: 12.5px; }
+  .desk-body .guide .gtl-row { height: 60px; }
+  .desk-body .guide .gcard-grid { gap: 16px 10px; padding: 0 12px; }
+  .desk-body .guide .grail-head, .desk-body .guide .gseeall-head { padding-left: 12px; padding-right: 12px; }
+  .desk-body .guide .grail-row { padding: 0 12px 4px; }
+}
+@container deskguide (min-width: 540px) {
+  .desk-body .guide .ghead { padding: 8px 14px 6px 16px; }
+  .desk-body .guide .gsearch { margin: 8px 14px 2px; }
+  .desk-body .guide .gsearch input { height: 36px; font-size: 14px; }
+  .desk-body .guide .gfolders { padding: 8px 14px 6px; gap: 18px; }
+  .desk-body .guide .ghero-wrap { margin: 10px 12px 16px; }
+  .desk-body .guide .gtl-hero .ghero-wrap { margin: 10px 12px 12px; }
+  .desk-body .guide .ghero { height: 230px; border-radius: 18px; }
+  .desk-body .guide .ghero-body { padding: 16px 20px; gap: 7px; }
+  .desk-body .guide .ghero-title { font-size: 30px; }
+  .desk-body .guide .ghero-about { font-size: 12.5px; }
+  .desk-body .guide .ghero-watch, .desk-body .guide .ghero-guide { height: 34px; padding: 0 15px; font-size: 13px; }
+  .desk-body .guide .gtl-row { height: 62px; }
+  .desk-body .guide .gcard-grid { padding: 0 14px; gap: 18px 12px; }
+  .desk-body .guide .grail-head, .desk-body .guide .gseeall-head { padding-left: 14px; padding-right: 14px; }
+  .desk-body .guide .grail-row { padding: 0 14px 4px; }
+  .desk-body .guide .grail-head h3 { font-size: 15.5px; }
+  .desk-body .guide .gcard-title { font-size: 13px; }
+  .desk-body .guide .gcard-time { font-size: 11px; }
+}
