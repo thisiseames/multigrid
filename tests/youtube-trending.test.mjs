@@ -62,10 +62,19 @@ test('categoryRows removes duplicates and keeps the best 12', () => {
   assert.equal(new Set(rows.map((row) => row.id)).size, 12);
 });
 
-test('the selected categories are the approved nine, without Film & Animation or Education', () => {
+test('the approved nine tabs; Movies and Shows use search, not the store categories', () => {
   assert.deepEqual(YOUTUBE_CATEGORIES.map((category) => category.name), [
     'All', 'Music', 'Sports', 'Comedy', 'Entertainment', 'News & Politics', 'Science & Technology', 'Movies', 'Shows',
   ]);
-  assert.ok(YOUTUBE_CATEGORIES.every((category) => category.id === 'all' || /^\d+$/.test(category.api)));
-  assert.ok(!YOUTUBE_CATEGORIES.some((category) => category.api === '1' || category.api === '27'));
+  for (const id of ['music', 'sports', 'comedy', 'entertainment', 'news', 'science']) {
+    const category = YOUTUBE_CATEGORIES.find((item) => item.id === id);
+    assert.match(category.api, /^\d+$/);
+    assert.ok(!category.searchOnly);
+  }
+  for (const id of ['movies', 'shows']) {
+    const category = YOUTUBE_CATEGORIES.find((item) => item.id === id);
+    assert.equal(category.api, '');
+    assert.equal(category.searchOnly, true);
+  }
+  assert.ok(!YOUTUBE_CATEGORIES.some((category) => ['1', '27', '30', '43'].includes(category.api)));
 });

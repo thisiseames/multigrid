@@ -1,9 +1,10 @@
 // Makes youtube-trending.json for the Home row. YouTube's official Data API supplies the US
-// mostPopular chart for each chosen category. The API key lives in the GitHub secret
-// YOUTUBE_API_KEY. Long videos come first; thin categories are filled from YouTube's
-// medium-length (4–20 minute) English-language search for that category, and live/upcoming
-// items are always left out. A category that fails keeps its previous long rows; if everything
-// fails the old file stays.
+// mostPopular chart for each chosen chart category. The API key lives in the GitHub secret
+// YOUTUBE_API_KEY. Movies and Shows have no supported YouTube chart — categories 30 and 43 are
+// non-assignable store categories — so those two tabs use YouTube search for videos about movies
+// and TV shows instead. Long videos come first; thin categories are filled from YouTube's
+// medium-length (4–20 minute) English-language search, and live/upcoming items are always left
+// out. A category that fails keeps its previous long rows; if everything fails the old file stays.
 // Run by .github/workflows/youtube-trending.yml.
 //   YOUTUBE_API_KEY=... node tools/build-youtube-trending.mjs
 
@@ -68,9 +69,11 @@ async function videosByIds(ids) {
 }
 
 /**
- * The category chart is Shorts-heavy for Sports and Entertainment. Search inside the same
- * category for medium-length videos by view count. Search costs 100 quota units, so it only
- * runs when the chart cannot fill the tab; results are filtered to English/Latin-script rows.
+ * Charts are Shorts-heavy for Sports and Entertainment, and Movies and Shows have no supported
+ * chart at all (30 and 43 are non-assignable store categories). Search for medium-length videos
+ * by view count: inside the category for chart tabs, and across YouTube for Movies and Shows.
+ * Search costs 100 quota units, so it only runs when a tab still needs videos; results are
+ * filtered to English/Latin-script rows.
  */
 async function searchRows(category, duration = 'medium') {
   const url = new URL(SEARCH_ENDPOINT);
@@ -93,10 +96,12 @@ async function searchRows(category, duration = 'medium') {
 const categories = [];
 for (const category of YOUTUBE_CATEGORIES) {
   let entries = [];
-  try {
-    entries = await chart(category);
-  } catch (error) {
-    console.warn(`${category.name} chart: ${error.message}`);
+  if (!category.searchOnly) {
+    try {
+      entries = await chart(category);
+    } catch (error) {
+      console.warn(`${category.name} chart: ${error.message}`);
+    }
   }
   if (entries.length < 12) {
     try {
@@ -105,7 +110,7 @@ for (const category of YOUTUBE_CATEGORIES) {
       console.warn(`${category.name} search: ${error.message}`);
     }
   }
-  // Movies and Shows are mostly full-length, so their medium search can be empty.
+  // Some topics return fewer than 12 medium-length videos, so try long-form too.
   if (entries.length < 12) {
     try {
       entries = mergeRows(entries, await searchRows(category, 'long'), 12);

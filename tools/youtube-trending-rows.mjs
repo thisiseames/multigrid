@@ -1,7 +1,9 @@
 // Reading YouTube Data API rows for the Trending on YouTube home row. Kept separate so the
 // parsing and Shorts filter can be tested without the network.
 
-/** The categories the row can show. Film & Animation and Education are deliberately absent. */
+/** The categories the row can show. Film & Animation and Education are deliberately absent.
+    YouTube's Movies (30) and Shows (43) categories are non-assignable store categories with no
+    supported chart, so those two tabs come from YouTube search for videos about movies and shows. */
 export const YOUTUBE_CATEGORIES = [
   { id: 'all', name: 'All', api: '' },
   { id: 'music', name: 'Music', api: '10' },
@@ -10,8 +12,8 @@ export const YOUTUBE_CATEGORIES = [
   { id: 'entertainment', name: 'Entertainment', api: '24' },
   { id: 'news', name: 'News & Politics', api: '25' },
   { id: 'science', name: 'Science & Technology', api: '28' },
-  { id: 'movies', name: 'Movies', api: '30' },
-  { id: 'shows', name: 'Shows', api: '43' },
+  { id: 'movies', name: 'Movies', api: '', searchOnly: true },
+  { id: 'shows', name: 'Shows', api: '', searchOnly: true },
 ];
 
 /** Long-form first: YouTube Shorts now run to three minutes, so keep anything comfortably longer. */
