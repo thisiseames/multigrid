@@ -57,6 +57,43 @@ bounce), white LIVE text. No new colours (never periwinkle).
 - [x] push main + branch; verify on multigrid.club; notes/history.md entry; tick this list
 
 
+## Recently watched pill (Dec 15, 2026) — DONE, live at `847c0218`
+
+Owner: “Add 13th pill to the end of the dock. ‘Recently watched’ that when clicked pops up a
+row of recently watched.”
+
+- **13th pill:** always at the end of the laptop Dock after the up-to-12 items: 96 px wide
+  (84 × 48 dark tile, clock/history icon, full label “Recently watched” on one line). No drag
+  or ⋯ menu. The opening edge width includes the pill: `count * 84 + count * 8 + 96 + 20 + 24`
+  (dock 1,220 px / edge 1,244 px at 12 items). Works with zero dock items when streams exist.
+- **Row:** clicking the pill toggles `.dock-recent-pop`, centred above the Dock
+  (`bottom: calc(100% + 10px)`, max-width `min(760px, 100vw - 24px)`), black glass, small
+  “Recently watched” heading. Cards are 124 px wide, 16:9 `favoriteArt`, the Dock’s `.dock-live`
+  mark when the current programme is live, name below; horizontal scroll (hidden scrollbar).
+  Uses `multigrid.recent.v1` (`listRecent`, last 10 streams, newest first), merged with the
+  saved favorite’s art/current name through `dockRecentItems` in `src/dock.js`. Non-favorites
+  keep their stored name + fallback art. Empty history keeps the pill and shows “Nothing
+  watched yet.”
+- **Click a card:** closes the row and calls `addStream(item.input)` like a Dock click.
+- **Closes:** second pill click; click outside (capture pointerdown); Escape; any other Dock
+  click (`dockItem` pointerdown + outside listener + `drawDock`); mouse leaving the Dock via
+  the existing 1 s timer. Opening the row closes any `.dock-menu`.
+- **Twitch:** after appending, `dockRecentHitsTwitch` checks the row rect against every visible
+  Twitch tile in `ws` / `liveWs`; if it overlaps, the row is removed and the pill stays closed.
+- **Phone Dock unchanged** (laptop `#dock` is `display: none` on phones).
+
+### Verified (local WebKit + live)
+- 1440 local: 13 children (12 slots + pill), pill 96 px, label scroll/client 93 px, dock 1,220 px,
+  edge 1,244 px; row 10 cards newest first (old name replaced by favorite name, art merged),
+  760 px centered, row 736/1,314 px horizontal scroll (`scrollLeft` 400 works); LIVE badge on a
+  live-flagged channel; clicking card plays and closes; toggle, Escape, outside click, mouse
+  leave (dock hidden) and other Dock click close; empty state 180 px wide; Twitch tile overlap
+  blocks the row.
+- 1280 local: dock 30..1,250 fits, 3-card short history is 414 px wide; no page overflow.
+- 390 local/live: laptop Dock `display: none`; phone Dock opens with 12 items, no pill.
+- Live multigrid.club (real 965 favorites, 10 recents) at 1440, 1280: pill/row/cards real data,
+  no overflow, live close paths; 390 phone Dock unchanged; no storage modified. 785 tests.
+
 ## Gotchas found while building
 - Pictures inside a dock item start Chrome's own image drag, which fires pointercancel and kills the custom drag: pointerdown calls preventDefault, dragstart is blocked, images have -webkit-user-drag:none and pointer-events:none, and a cancelled press is NOT treated as a click.
 - The opening edge is always the very bottom of the window (over the ticker's edge when it's on), but only across the dock's centred width plus 12 px of hit padding on each side; the dock itself sits above the ticker. The edge is recalculated when the dock is drawn, so adding or removing slots updates it.
