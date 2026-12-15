@@ -21381,6 +21381,7 @@ function buildSavedDrop() {
     onPhoneScreen() ? el('div', { class: 'sdrop-sep' }) : null,
     onPhoneScreen() ? phoneDropRow('phone', 'Reels', 'Vertical feeds', () => $('reels-button').click()) : null,
     onPhoneScreen() ? phoneDropRow('live', 'Live', phoneLiveNote(), () => $('live-button').click()) : null,
+    onPhoneScreen() ? phoneDropRow('youtube', 'YouTube', 'Newest uploads and search', () => $('youtube-button').click()) : null,
     onPhoneScreen() ? phoneDropRow('sound', 'Sound', 'Mixer and mute', () => $('mixer-button').click()) : null,
     onPhoneScreen() ? phoneDropRow('remote', 'Remote', 'Control the laptop from here', () => { closePopovers(); $('remote-button').click(); }) : null,
     // Game mode's switch lives here too: live scores beside the streams (in the ticker on a phone).
@@ -22534,7 +22535,7 @@ $('tiktok-button').addEventListener('click', () => togglePopover($('tiktok-butto
 $('youtube-button').addEventListener('click', () => {
   if (deskOn) { showDeskPanel('youtube'); return; }
   togglePopover($('youtube-button'), $('youtube-menu'), buildDeskYouTube);
-  if (!$('youtube-menu').hidden) $('youtube-menu').querySelector('.youtube-search-input')?.focus();
+  if (!$('youtube-menu').hidden && !onPhoneScreen()) $('youtube-menu').querySelector('.youtube-search-input')?.focus();
 });
 $('music-button').addEventListener('click', () => { togglePopover($('music-button'), $('music-menu'), buildMusicMenu); warmMusicPlayer(); });
 setTimeout(() => refreshLiveStatuses(), 2000);

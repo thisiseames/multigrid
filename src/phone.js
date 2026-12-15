@@ -25,6 +25,7 @@ const TITLES = {
   'reels-menu': 'Reels',
   'live-menu': 'Live',
   'tiktok-menu': 'TikTok',
+  'youtube-menu': 'YouTube',
   'music-menu': 'Music',
 };
 // Which tab lights up while a panel is open.

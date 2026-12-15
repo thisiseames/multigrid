@@ -2963,6 +2963,11 @@ body.remote-open { overflow: hidden; }
   body.sheet-dragging .sheet-frame, body.sheet-dragging .popover.is-sheet { animation: none; transition: none; }
   /* The vertical menus fill the sheet: the list scrolls and the add field stays at the bottom. */
   body.is-phone .popover.reels-menu.is-sheet { display: flex; flex-direction: column; overflow: hidden; }
+  body.is-phone .popover.youtube-desk.is-sheet { overflow: hidden; }
+  body.is-phone .popover.youtube-desk .youtube-head { padding: 6px 16px 10px; }
+  body.is-phone .popover.youtube-desk .youtube-head h3 { display: none; }
+  body.is-phone .popover.youtube-desk .youtube-search { height: 44px; }
+  body.is-phone .popover.youtube-desk .youtube-search-input { font-size: 16px; }
   body.is-phone .reels-menu.is-sheet .reels-head { flex: none; }
   body.is-phone .reels-menu.is-sheet .reels-list { flex: 1 1 auto; min-height: 0; max-height: none; }
   body.is-phone .reels-menu.is-sheet .reels-empty { flex: none; }
