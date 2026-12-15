@@ -46,3 +46,16 @@ dialog inside Desk).
   hero 260 px, cards 240 px) and phone Guide at 390 (no rail, header close, hero
   230 px, cards 218 px, no overflow) unchanged.
 - Live on multigrid.club at 300 and 380 px; 784 tests. Code at `a24bb350`.
+
+## Scroll fix (Dec 15)
+
+The redesigned Guide did not scroll vertically inside Desk: `.gmain` (the flex
+column holding the search, categories and body) had the default `min-height: auto`,
+so it grew with its content (773 → 2,080 px in See all) and `.gbody` never got a
+constrained height to scroll. `.gmain` now has `min-height: 0`.
+
+- Live at 300 px: See all body 610 px viewport / 9,612 px content, `scrollTop`
+  400 works; Timeline `.gtl-scroll` 404 px / 7,230 px, `scrollTop` 300 works.
+- WebKit real-wheel test with 48 seeded favourites: See all wheel +420 →
+  `scrollTop` 420; Timeline wheel +360 → `scrollTop` 360.
+- 784 tests. Code at `2208cde0`.
