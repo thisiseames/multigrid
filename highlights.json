@@ -1,5 +1,5 @@
 {
- "updated": 1797294385456,
+ "updated": 1797295969513,
  "games": {
   "401873109": {
    "league": "NFL",
@@ -1194,42 +1194,6 @@
      "id": "2Qj82z5nUdM",
      "title": "Zion Williamson Highlights vs. Sacramento Kings 12/13/2026",
      "rank": 0.5
-    }
-   ]
-  },
-  "401937110": {
-   "league": "NBA",
-   "title": "Nets 121–116 Pelicans",
-   "start": 1796949000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "sUgk0WL2Xe8",
-     "title": "PELICANS at NETS | FULL GAME HIGHLIGHTS | December 10, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "tV0t_ZFKTpU",
-     "title": "HIGHLIGHTS: Mikel Brown Jr. Drops New CAREER-HIGH 29 Points in Nets W! 🔥",
-     "rank": 1
-    },
-    {
-     "id": "3p1QhexahT0",
-     "title": "Zion Williamson Highlights vs. Brooklyn Nets 12/10/2026",
-     "rank": 0.5
-    }
-   ]
-  },
-  "401937111": {
-   "league": "NBA",
-   "title": "Heat 139–89 Cavaliers",
-   "start": 1796949000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "w-ahUKaLZW0",
-     "title": "CAVALIERS at HEAT | FULL GAME HIGHLIGHTS | December 10, 2026",
-     "rank": 3.5
     }
    ]
   },
