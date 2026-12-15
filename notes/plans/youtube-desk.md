@@ -128,3 +128,17 @@ Owner: "Maybe add YouTube to top bar as well as in the search palette" → "Put 
   real "Premier League highlights" query in an isolated live-code context returned 12 real panel
   rows and 4 palette rows; error state verified under real 429; live Desk state restored to Guide
   and test tab closed.
+
+## Phone: YouTube in the MULTIGRID dropdown (Dec 15, code `0e84e0ab`)
+
+Owner: "Put the YouTube button on mobile on the multigrid dropdown."
+
+- `buildSavedDrop()` adds a phone-only `phoneDropRow('youtube', 'YouTube', 'Newest uploads and search', () => $('youtube-button').click())` after Live and before Sound.
+- `src/phone.js` `TITLES` now includes `'youtube-menu': 'YouTube'`, so the existing phone sheet system opens `#youtube-menu` as a sheet with the frame title YouTube, close ×, scrim and swipe-down. The top-bar `#youtube-button` stays hidden on phone (`display:none`); its click handler runs the panel open and only focuses the search box when `!onPhoneScreen()`, so the phone sheet does not raise the keyboard on open.
+- Phone sheet CSS: `.popover.youtube-desk.is-sheet { overflow: hidden }` (inner `.youtube-body` scrolls); inner `h3` hidden to avoid a duplicate “YouTube” title; `.youtube-head` compact; search row 44 px, input 16 px.
+- Tapping a result calls `playYouTubeVideo`, which closes the sheet (`closePopovers`) and adds the video tile; reopening starts fresh with newest uploads and an empty search box.
+
+### Verified
+- Local WebKit 390×844 touch with seeded cache: top-bar YouTube button `display:none`; dropdown rows Reels, Live, YouTube, Sound, Remote… (YouTube after Live before Sound); tapping opens `#youtube-menu.is-sheet` in `#sheet-frame`, title “YouTube”, × visible, h3 hidden, subtitle shown, input 16 px / search 44 px, not focused, rows scrolled inside body, page scroll width 390; routed search returns 3 rows with filled 16:9 thumbs; clear returns newest; clicking result closes sheet/frame/scrim and adds `https://www.youtube.com/watch?v=ars1AAAAAAA`; reopen fresh; ×, scrim tap and swipe-down on the sheet head all close; no errors.
+- 787 tests pass.
+- Live multigrid.club at 390 touch (isolated Playwright context with seeded cache): dropdown order and YouTube sheet open/size/close verified, no overflow, no errors. Real browser tab closed; Desk state left at Guide.
