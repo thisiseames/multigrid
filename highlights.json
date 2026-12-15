@@ -1,5 +1,5 @@
 {
- "updated": 1797303854792,
+ "updated": 1797305422313,
  "games": {
   "401873110": {
    "league": "NFL",
@@ -1190,6 +1190,11 @@
      "id": "8xT629voTIs",
      "title": "RAPTORS at HORNETS | FULL GAME HIGHLIGHTS | December 14, 2026",
      "rank": 3.5
+    },
+    {
+     "id": "FuSK2tSk72s",
+     "title": "Game Highlights | Hornets Get It Done Against Raptors | 12/14/2026",
+     "rank": 2.5
     }
    ]
   },
@@ -1198,7 +1203,13 @@
    "title": "Pistons 106–108 Nets",
    "start": 1797292800000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "a2ucG5vLesI",
+     "title": "NETS at PISTONS | FULL GAME HIGHLIGHTS | December 14, 2026",
+     "rank": 3.5
+    }
+   ]
   },
   "401910106": {
    "league": "NBA",
@@ -1228,30 +1239,25 @@
    "title": "Celtics 134–103 Wizards",
    "start": 1797294600000,
    "sources": "feeds",
-   "videos": []
-  },
-  "401937117": {
-   "league": "NBA",
-   "title": "Clippers 113–127 Rockets",
-   "start": 1796959800000,
-   "sources": "feeds",
    "videos": [
     {
-     "id": "jQVdiAgJO68",
-     "title": "Kevin Durant (33 points) Highlights vs. LA Clippers",
-     "rank": 0.5
+     "id": "vpUzueuy4Go",
+     "title": "WIZARDS at CELTICS | FULL GAME HIGHLIGHTS | December 14, 2026",
+     "rank": 3.5
     },
     {
-     "id": "OcQ-IU9TIt4",
-     "title": "Alperen Sengun (21 points) Highlights vs. LA Clippers",
-     "rank": 0.5
-    },
-    {
-     "id": "lmv5p5F8TGU",
-     "title": "Tari Eason (11 points) Highlights vs. LA Clippers",
-     "rank": 0.5
+     "id": "9j54vpmZvXU",
+     "title": "Highlights: Washington Wizards at Boston Celtics",
+     "rank": 1.5
     }
    ]
+  },
+  "401910109": {
+   "league": "NBA",
+   "title": "Mavericks 119–104 Bucks",
+   "start": 1797296400000,
+   "sources": "feeds",
+   "videos": []
   }
  },
  "clubs": {
