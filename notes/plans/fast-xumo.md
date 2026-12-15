@@ -14,7 +14,8 @@
 - **Added** marker: the Channel Finder now marks any channel already in
   Favorites with a check and a muted "Added" instead of "Add". Clicking it plays
   the channel without saving a duplicate. Matching is by exact stream address or
-  by the guide's channel name. This applies to every provider and Zlive.
+  by the guide's channel name. This applies to every provider (Zlive was later
+  removed from the finder).
 
 ## How
 

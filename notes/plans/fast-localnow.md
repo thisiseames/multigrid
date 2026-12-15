@@ -19,9 +19,9 @@
   with current listings; 525 of the 526 catalog IDs matched, 2,650 rows. Its
   median horizon is about 2–4 hours (max about 24 h), so late in a 3-hour guide
   cycle some Local Now channels can run out; each rebuild refreshes them.
-- **Eight source tabs** now fit the finder at desktop width: the Find a live
-  channel dialog widened from 640 to 700 px (phone unchanged; the row scrolls
-  sideways on narrow screens).
+- **Source tabs:** the finder dialog widened from 640 to 700 px so the seven
+  current tabs fit at desktop width (phone unchanged; the row scrolls sideways on
+  narrow screens). Zlive was removed after its site went down.
 
 ## How
 

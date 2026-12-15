@@ -62,7 +62,7 @@ import { loadMarkets, showMarkets } from './markets.js';
 import { isDarts, loadPPV, todayPPV } from './ppv.js';
 import { loadDaddyLive } from './daddylive.js';
 import { loadMatchora } from './matchora.js';
-import { ZLIVE_CATEGORIES, loadZlive as loadZliveManifest, zliveEmbed } from './zlive.js';
+import { loadZlive as loadZliveManifest, zliveEmbed } from './zlive.js';
 import { followedShowInput, isPodcastShowInput, loadPodcastCharts, lookupShowEpisodes, sameShowName, searchEpisodes, searchShows, showIdFromInput } from './podcasts.js';
 import { audioInput, channelFavoriteInput, episodeOf, episodePage, isBlockedMixedContent, isYouTubeChannelPage, orderPlaylist, parseSource, playlistInput, PLAYLIST_LIMIT, readerInput } from './sources.js';
 import { atlanticMovieUrl, atlanticUrl, cinejoyUrl, flexUrl, movieLink, movieUrl, SERIES_SOURCE_LABELS, seriesLink, seriesSearchUrl } from './series-sources.js';
@@ -883,44 +883,7 @@ function channelResultRow(item, now, onDead, target) {
   return row;
 }
 
-/** The directory inside Add stream: English channels that passed the play test. */
-function flagEmoji(code) {
-  const text = String(code || '').toLocaleLowerCase();
-  if (!/^[a-z]{2}$/.test(text)) return '';
-  return String.fromCodePoint(...[...text].map((char) => 0x1f1e6 + char.charCodeAt(0) - 97));
-}
-
-/** One Zlive channel row. Its embed is player-only, with white controls and no branding. */
-function zliveRow(item, target) {
-  const flag = flagEmoji(item.flag);
-  const art = el('span', { class: 'ch-logo' },
-    flag ? el('span', { class: 'ch-flag', textContent: flag }) : icon('live', 16));
-  const sub = [item.region, item.category, item.quality].filter(Boolean).join(' · ');
-  const saved = savedChannel(item);
-  const add = el('span', { class: `ch-add${saved ? ' is-added' : ''}` },
-    saved ? icon('check', 12) : null, saved ? 'Added' : 'Add');
-  return el('button', {
-    type: 'button',
-    class: 'ch-row',
-    title: saved ? `${item.name} is already in your TV guide` : `Add ${item.name}`,
-    on: {
-      click() {
-        const input = zliveEmbed(item.url);
-        if (!input) return;
-        $('channel-box').close();
-        $('source-dialog').close();
-        if (!saved) saveFavorite(input, item.name, folderForCategory(item.category));
-        addStream(input, target, item.name);
-        toast(saved ? `Playing ${item.name}.` : `Adding ${item.name}…`);
-      },
-    },
-  },
-  art,
-  el('span', { class: 'ch-text' }, el('b', { textContent: item.name }), el('small', { textContent: sub })),
-  add);
-}
-
-/** The directory inside Add stream: the verified catalog, Samsung TV Plus and Zlive. */
+/** The directory inside Add stream: the verified catalog and the FAST providers. */
 function openChannelFinder(query = '') {
   // A click can hand its event to this function; only a string is a search.
   if (typeof query !== 'string') query = '';
@@ -935,10 +898,7 @@ function openChannelFinder(query = '') {
   const FAST_PROVIDERS = { samsung: 'Samsung TV Plus', plex: 'Plex', roku: 'Roku', pluto: 'Pluto TV', xumo: 'Xumo', localnow: 'Local Now' };
   let countries = [];
   let country = '';
-  let region = 'All';
-  let zlive = [];
   let catalogLoaded = false;
-  let zliveLoaded = false;
   let category = 'All';
   const nowCache = new Map();
   const providerChannels = () => (FAST_PROVIDERS[provider] ? fast[provider] : channels);
@@ -958,10 +918,8 @@ function openChannelFinder(query = '') {
     if (!nowCache.has(item.name)) nowCache.set(item.name, nowAndNext(item.name, parseSource(item.url)));
     return nowCache.get(item.name);
   };
-  const searchText = (item) => (provider === 'zlive'
-    ? [item.name, item.region, item.category, item.quality]
-    : [item.name, item.group, item.category, item.country,
-      nowFor(item)?.current?.title, nowFor(item)?.next?.title])
+  const searchText = (item) => [item.name, item.group, item.category, item.country,
+    nowFor(item)?.current?.title, nowFor(item)?.next?.title]
     .filter(Boolean).join(' ').toLocaleLowerCase();
   const noteFor = (query) => MISSING_CHANNEL_NOTES.find((item) => item.match.test(query))?.note || '';
   const drawSources = () => {
@@ -973,7 +931,6 @@ function openChannelFinder(query = '') {
       ['pluto', 'Pluto TV'],
       ['xumo', 'Xumo'],
       ['localnow', 'Local Now'],
-      ['zlive', 'Zlive'],
     ].map(([value, label]) => el('button', {
       type: 'button',
       role: 'tab',
@@ -986,25 +943,20 @@ function openChannelFinder(query = '') {
           provider = value;
           category = 'All';
           if (!keepSearch) search.value = '';
-          search.placeholder = value === 'zlive'
-            ? 'Search Zlive channels, sports or regions'
-            : FAST_PROVIDERS[value]
-              ? `Search ${FAST_PROVIDERS[value]} channels`
-              : 'Search English channels, teams or shows';
+          search.placeholder = FAST_PROVIDERS[value]
+            ? `Search ${FAST_PROVIDERS[value]} channels`
+            : 'Search English channels, teams or shows';
           refreshCountries();
           drawSources();
           drawTabs();
           drawCategories();
           paint();
-          if (value === 'zlive' && !zliveLoaded) loadZliveChannels();
           if (FAST_PROVIDERS[value] && !fastLoaded[value]) loadFast(value);
           if (value === 'catalog' && !catalogLoaded) loadCatalog();
         },
       },
     })));
-    note.textContent = provider === 'zlive'
-      ? "Live channels from Zlive's public embed manifest. Free, no key; links can stop working."
-      : provider === 'samsung'
+    note.textContent = provider === 'samsung'
         ? 'Samsung TV Plus Canada channels with their own guide. Free, no key; streams refresh daily.'
         : provider === 'plex'
           ? 'Plex Canada channels with their own guide. Free, no key; stream tokens refresh daily.'
@@ -1019,28 +971,6 @@ function openChannelFinder(query = '') {
                   : 'English-language channels that passed a manifest, segment and CORS test. Paid feeds are not included.';
   };
   const drawTabs = () => {
-    if (provider === 'zlive') {
-      const present = [...new Set(zlive.map((item) => item.region).filter(Boolean))]
-        .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
-      if (region !== 'All' && !present.includes(region)) region = 'All';
-      tabs.replaceChildren(...['All', ...present].map((name) => el('button', {
-        type: 'button',
-        role: 'tab',
-        class: `ch-tab${name === region ? ' is-on' : ''}`,
-        aria: { selected: String(name === region) },
-        textContent: name,
-        on: {
-          click() {
-            region = name;
-            category = 'All';
-            drawTabs();
-            drawCategories();
-            paint();
-          },
-        },
-      })));
-      return;
-    }
     tabs.replaceChildren(...countries.map((name) => el('button', {
       type: 'button',
       role: 'tab',
@@ -1059,13 +989,7 @@ function openChannelFinder(query = '') {
     })));
   };
   const drawCategories = () => {
-    const present = provider === 'zlive'
-      ? [...new Set(zlive.map((item) => item.category).filter(Boolean))].sort((a, b) => {
-        const ar = ZLIVE_CATEGORIES.indexOf(a);
-        const br = ZLIVE_CATEGORIES.indexOf(b);
-        return (ar === -1 ? 99 : ar) - (br === -1 ? 99 : br) || a.localeCompare(b);
-      })
-      : CATEGORY_ORDER.filter((name) => providerChannels().some((item) => item.category === name));
+    const present = CATEGORY_ORDER.filter((name) => providerChannels().some((item) => item.category === name));
     if (category !== 'All' && !present.includes(category)) category = 'All';
     cats.replaceChildren(...['All', ...present].map((name) => el('button', {
       type: 'button',
@@ -1084,21 +1008,6 @@ function openChannelFinder(query = '') {
   };
   const paint = () => {
     const query = search.value.trim().toLocaleLowerCase();
-    if (provider === 'zlive') {
-      const pool = zlive.filter((item) => (category === 'All' || item.category === category)
-        && (query ? searchText(item).includes(query) : region === 'All' || item.region === region));
-      const shown = pool.slice(0, 120);
-      count.textContent = query
-        ? `${pool.length} match${pool.length === 1 ? '' : 'es'}`
-        : `${pool.length} channel${pool.length === 1 ? '' : 's'}`;
-      const children = shown.map((item) => zliveRow(item, target));
-      if (!children.length) children.push(el('p', {
-        class: 'ch-empty',
-        textContent: query ? 'No Zlive channels match.' : 'No Zlive channels here.',
-      }));
-      results.replaceChildren(...children);
-      return;
-    }
     const live = providerChannels().filter((item) => !item.dead);
     const pool = query
       ? live.filter((item) => (category === 'All' || item.category === category) && searchText(item).includes(query))
@@ -1167,29 +1076,6 @@ function openChannelFinder(query = '') {
       if (!box.open || provider !== kind) return;
       count.textContent = '';
       results.replaceChildren(el('p', { class: 'ch-empty', textContent: `${label} channels could not load.` }));
-    });
-  };
-  const loadZliveChannels = () => {
-    count.textContent = 'Loading…';
-    results.replaceChildren(el('p', { class: 'ch-empty', textContent: 'Loading Zlive channels…' }));
-    loadZliveManifest().then((list) => {
-      if (!box.open) return;
-      if (!list) {
-        if (provider === 'zlive') {
-          count.textContent = '';
-          results.replaceChildren(
-            el('p', { class: 'ch-empty', textContent: "Zlive isn't answering right now." }),
-            el('button', { type: 'button', class: 'text-button', textContent: 'Try again', on: { click: () => loadZliveChannels() } }));
-        }
-        return;
-      }
-      zlive = list;
-      zliveLoaded = true;
-      if (provider === 'zlive') {
-        drawTabs();
-        drawCategories();
-        paint();
-      }
     });
   };
   search.addEventListener('input', paint);
