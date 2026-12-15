@@ -8,6 +8,7 @@
 // Stored as multigrid.dock.v1 = { pins: [input…], added: [{ input, name }…], hidden: [input…], opens: { input: [time…] } }.
 
 export const DOCK_SIZE = 12;
+export const DOCK_RECENT_SIZE = 10;
 const MONTH = 30 * 24 * 3600 * 1000;
 const KEY = 'multigrid.dock.v1';
 
@@ -161,6 +162,23 @@ export function dockItems(data, favorites, recent = [], now = Date.now(), size =
   for (const input of recent) add(input);
   for (const item of favorites ?? []) add(item?.input);
   return picked;
+}
+
+/**
+ * The Dock's Recently watched row: last opened streams, newest first, up to 10.
+ * Each card is merged with its saved favorite (logo, poster, current name) when there is one.
+ */
+export function dockRecentItems(recent, favorites = [], size = DOCK_RECENT_SIZE) {
+  const byInput = new Map((favorites ?? []).filter((item) => item?.input).map((item) => [item.input, item]));
+  const out = [];
+  for (const seen of recent ?? []) {
+    if (!seen || typeof seen.input !== 'string' || !seen.input || typeof seen.name !== 'string') continue;
+    if (out.some((item) => item.input === seen.input)) continue;
+    const favorite = byInput.get(seen.input);
+    out.push({ ...seen, ...(favorite ?? {}), input: seen.input, name: favorite?.name || seen.name, at: seen.at });
+    if (out.length >= size) break;
+  }
+  return out;
 }
 
 export function loadDock() {

@@ -5023,6 +5023,25 @@ body.is-phone .dock-edge, body.is-phone .dock { display: none !important; }
 .dock-live { position: absolute; top: 4px; left: 4px; padding: 1px 4px; border-radius: 3px; background: #f5f5f7; color: #0b0b0d; font: 800 8.5px/1.3 var(--font); letter-spacing: .05em; }
 .dock-more { position: absolute; top: 3px; right: 3px; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: rgba(0, 0, 0, .7); color: #f5f5f7; opacity: 0; cursor: pointer; }
 .dock-slot:hover .dock-more { opacity: 1; }
+/* The Dock's 13th pill and its Recently watched row (notes/plans/dock.md). */
+.dock-recent { width: 96px; cursor: pointer; }
+.dock-recent-tile { width: 84px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 9px; background: #1b1b1f; color: #f5f5f7; box-shadow: 0 0 0 1px rgba(255, 255, 255, .1); }
+.dock-recent[aria-expanded="true"] .dock-recent-tile { background: #2a2a2f; box-shadow: 0 0 0 1px rgba(245, 245, 247, .45); }
+.dock-recent-label { max-width: 96px; }
+.dock-recent:focus-visible, .dock-recent-card:focus-visible { outline: 2px solid #f5f5f7; outline-offset: 2px; }
+.dock-recent-pop { position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%); z-index: 3; width: max-content; min-width: 180px; max-width: min(760px, calc(100vw - 24px)); box-sizing: border-box; padding: 10px 12px 12px; border-radius: 14px; background: rgba(0, 0, 0, .78); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 18px 50px rgba(0, 0, 0, .6); color: #f5f5f7; }
+.dock-recent-head { margin: 0 0 4px 2px; font-size: 11px; font-weight: 700; color: rgba(245, 245, 247, .62); }
+.dock-recent-row { display: flex; gap: 8px; overflow-x: auto; overflow-y: hidden; padding: 4px 1px 2px; scrollbar-width: none; }
+.dock-recent-row::-webkit-scrollbar { display: none; }
+.dock-recent-card { flex: none; width: 124px; padding: 0; border: 0; background: none; color: inherit; display: flex; flex-direction: column; gap: 5px; text-align: left; cursor: pointer; transition: transform .12s ease; }
+.dock-recent-card:hover { transform: translateY(-3px); }
+.dock-recent-art { position: relative; display: block; width: 124px; aspect-ratio: 16 / 9; border-radius: 9px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08); }
+.dock-recent-art .fart { width: 100%; height: 100%; border-radius: 9px; overflow: hidden; }
+.dock-recent-art .fart img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; user-select: none; pointer-events: none; }
+.dock-recent-art .fart.is-logo img { object-fit: contain; }
+.dock-recent-art .fart.is-icon .fart-name { display: none; }
+.dock-recent-card-name { width: 100%; font-size: 10.5px; font-weight: 600; color: rgba(245, 245, 247, .82); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dock-recent-empty { margin: 0 2px 2px; font-size: 12px; color: var(--text-2); }
 .dock-menu { position: absolute; bottom: calc(100% + 8px); transform: translateX(-50%); display: flex; flex-direction: column; align-items: stretch; gap: 2px; padding: 4px; border-radius: 10px; background: #1c1c1f; box-shadow: 0 10px 30px rgba(0, 0, 0, .6); white-space: nowrap; }
 .dock-menu button { height: 30px; padding: 0 12px; border: 0; border-radius: 7px; background: none; color: #f5f5f7; font: 600 12.5px/1 var(--font); text-align: left; cursor: pointer; }
 .dock-menu button:hover { background: #2a2a2e; }

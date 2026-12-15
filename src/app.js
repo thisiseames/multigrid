@@ -123,7 +123,7 @@ import { QUICK_SKIP, chartLabel, creditLead, stationQueue, stationsOf, dropArtis
 import { ROUNDS as ARTIST_ROUNDS, artistKey, artistPool, artistsForYou, emptyArtistTaste, leadArtist, mergeArtistTaste, neighbours as artistNeighbours, nextArtistPair } from './pick-artists.js';
 import { READER_HEADERS as FAL_HEADERS, deezerSearchUrl, deezerTopUrl, fansAlsoLike, fansText, forYou, parseSimilar, parseTop, pickDeezer, readJson as falJson, similarUrl } from './fans-also-like.js';
 import {
-  addToDock, canPinToDock, dockItems, dockShared, freeDockSlots, withSharedDock, isAdded as isDockAdded, isPinned as isDockPinned,
+  addToDock, canPinToDock, dockItems, dockRecentItems, dockShared, freeDockSlots, withSharedDock, isAdded as isDockAdded, isPinned as isDockPinned,
   loadDock, movePin as moveDockPin, noteOpen as noteDockOpen, pin as dockPin, removeFromDock,
   reorderPin as reorderDockPin, saveDock, unpin as dockUnpin,
 } from './dock.js';
@@ -7579,12 +7579,12 @@ function placeDockEdge() {
   const edge = $('dock-edge');
   const { favorites, recent } = dockSources();
   const count = dockItems(loadDock(), favorites, recent).length;
-  const off = onPhoneScreen() || !streamCount(ws) || !count;
+  const off = onPhoneScreen() || !streamCount(ws);
   edge.hidden = off;
   if (off) return;
   const width = window.innerWidth;
-  // 12 slots plus gaps and padding, with 12 px of hit padding on each side.
-  const dockWidth = Math.min(width, count * 84 + Math.max(0, count - 1) * 8 + 20 + 24);
+  // 12 slots plus the Recently watched pill, gaps and padding, with 12 px of hit padding on each side.
+  const dockWidth = Math.min(width, count * 84 + count * 8 + 96 + 20 + 24);
   const dockLeft = (width - dockWidth) / 2;
   const dockRight = dockLeft + dockWidth;
   const twitch = ws.tiles.filter((tile) => isVisible(tile) && parseSource(tile.input).kind === 'twitch')
@@ -7622,8 +7622,84 @@ function hideDockSoon() {
     if (!dock || dockDragging) return;
     dock.classList.remove('is-open');
     dock.querySelector('.dock-menu')?.remove();
+    closeDockRecent();
     setTimeout(() => { if (!dock.classList.contains('is-open')) dock.hidden = true; }, 160);
   }, 1000);
+}
+
+function closeDockRecent() {
+  const dock = document.getElementById('dock');
+  dock?.querySelector('.dock-recent-pop')?.remove();
+  dock?.querySelector('.dock-recent')?.setAttribute('aria-expanded', 'false');
+  document.removeEventListener('pointerdown', dockRecentOutside, true);
+  window.removeEventListener('keydown', dockRecentKey);
+}
+
+function dockRecentOutside(event) {
+  if (!document.getElementById('dock')?.querySelector('.dock-recent-pop')) return;
+  if (event.target?.closest?.('.dock-recent-pop, .dock-recent')) return;
+  closeDockRecent();
+}
+
+function dockRecentKey(event) {
+  if (event.key !== 'Escape') return;
+  event.stopPropagation();
+  closeDockRecent();
+}
+
+function dockRecentHitsTwitch(pop) {
+  const rect = pop.getBoundingClientRect();
+  if (!rect.width || !rect.height) return false;
+  for (const [state, view] of [[ws, grid], [liveWs, liveGrid]]) {
+    for (const tile of state?.tiles ?? []) {
+      if (!isVisible(tile) || !tile.input || parseSource(tile.input).kind !== 'twitch') continue;
+      const box = view.viewFor(tile.id)?.root?.getBoundingClientRect();
+      if (!box || box.width <= 0 || box.height <= 0) continue;
+      if (box.right <= 0 || box.left >= window.innerWidth || box.bottom <= 0 || box.top >= window.innerHeight) continue;
+      if (box.left < rect.right && box.right > rect.left && box.top < rect.bottom && box.bottom > rect.top) return true;
+    }
+  }
+  return false;
+}
+
+function dockRecentCard(item) {
+  const source = parseSource(item.input);
+  const live = Boolean(nowAndNext(item.name, source)?.current?.live);
+  return el('button', {
+    type: 'button',
+    class: 'dock-recent-card',
+    title: item.name,
+    aria: { label: item.name },
+    on: { click() { closeDockRecent(); addStream(item.input); } },
+  },
+  el('span', { class: 'dock-recent-art' }, favoriteArt(item, source), live ? el('span', { class: 'dock-live', textContent: 'LIVE' }) : null),
+  el('span', { class: 'dock-recent-card-name', textContent: item.name }));
+}
+
+function toggleDockRecent(pill) {
+  const dock = document.getElementById('dock');
+  if (!dock) return;
+  if (dock.querySelector('.dock-recent-pop')) {
+    closeDockRecent();
+    return;
+  }
+  dock.querySelector('.dock-menu')?.remove();
+  const items = dockRecentItems(listRecent(), listFavorites())
+    .map((item) => ({ ...item, name: displayNameFor(item.input, item.name) }));
+  const pop = el('div', { class: 'dock-recent-pop', role: 'dialog', aria: { label: 'Recently watched' } },
+    el('div', { class: 'dock-recent-head', textContent: 'Recently watched' }),
+    items.length
+      ? el('div', { class: 'dock-recent-row' }, ...items.map(dockRecentCard))
+      : el('p', { class: 'dock-recent-empty', textContent: 'Nothing watched yet.' }));
+  dock.append(pop);
+  // Never cover a visible Twitch tile.
+  if (dockRecentHitsTwitch(pop)) {
+    pop.remove();
+    return;
+  }
+  pill.setAttribute('aria-expanded', 'true');
+  document.addEventListener('pointerdown', dockRecentOutside, true);
+  window.addEventListener('keydown', dockRecentKey);
 }
 
 const DOCK_FULL = 'The Dock is full. Unpin or remove a tile first.';
@@ -7697,11 +7773,24 @@ function drawDock() {
   drawPhoneDock();
   const dock = document.getElementById('dock');
   if (!dock) return;
+  closeDockRecent();
   const { favorites, recent } = dockSources();
   const items = dockItems(loadDock(), favorites, recent)
     .map((item) => ({ ...item, name: displayNameFor(item.input, item.name) }));
-  dock.replaceChildren(...items.map((item) => dockItem(item)));
+  dock.replaceChildren(...items.map((item) => dockItem(item)), dockRecentPill());
   placeDockEdge();
+}
+
+function dockRecentPill() {
+  return el('button', {
+    type: 'button',
+    class: 'dock-item dock-recent',
+    title: 'Recently watched',
+    aria: { label: 'Recently watched', expanded: 'false', haspopup: 'dialog' },
+    on: { click() { toggleDockRecent(this); } },
+  },
+  el('span', { class: 'dock-recent-tile' }, icon('history', 20)),
+  el('span', { class: 'dock-name dock-recent-label', textContent: 'Recently watched' }));
 }
 
 function dockItem(item) {
@@ -7724,6 +7813,7 @@ function dockItem(item) {
     // Pictures would start the browser's own image drag, which cancels this one.
     event.preventDefault();
     document.getElementById('dock')?.querySelector('.dock-menu')?.remove();
+    closeDockRecent();
     const startX = event.clientX;
     const startY = event.clientY;
     let dragging = false;

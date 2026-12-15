@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  DOCK_SIZE, addToDock, canPinToDock, dockData, dockItems, freeDockSlots, isAdded, isPinned,
+  DOCK_SIZE, DOCK_RECENT_SIZE, addToDock, canPinToDock, dockData, dockItems, dockRecentItems, freeDockSlots, isAdded, isPinned,
   movePin, noteOpen, pin, removeFromDock, reorderPin, unpin,
 } from '../src/dock.js';
 
@@ -103,6 +103,27 @@ test('pin, unpin, and old opens dropped', () => {
   data = { ...data, opens: { [at(2)]: [now - 40 * day] } };
   data = noteOpen(data, at(3), now);
   assert.deepEqual(Object.keys(data.opens), [at(3)]);
+});
+
+test('Recently watched row: newest first, up to 10, favorite art and names merged', () => {
+  const recents = Array.from({ length: 12 }, (_, i) => ({ input: `https://example.com/${i}`, name: `Seen ${i}`, at: 100 - i }));
+  const saved = [
+    { input: 'https://example.com/2', name: 'F2 New', logo: 'logo.png', group: 'News' },
+    { input: 'https://example.com/0', name: 'F0' },
+  ];
+  const cards = dockRecentItems(recents, saved);
+  assert.equal(cards.length, DOCK_RECENT_SIZE);
+  assert.deepEqual(cards.slice(0, 3).map((item) => item.name), ['F0', 'Seen 1', 'F2 New']);
+  assert.equal(cards[0].logo, undefined);
+  assert.equal(cards[2].logo, 'logo.png');
+  assert.equal(cards[2].group, 'News');
+  assert.equal(cards[2].at, 98);
+  assert.equal(cards[1].at, 99);
+  assert.deepEqual(dockRecentItems([], saved), []);
+  assert.deepEqual(
+    dockRecentItems([{ input: '', name: 'x' }, { input: 'a' }, null, { input: 'b', name: 'B' }, { input: 'b', name: 'B again' }], []).map((item) => item.input),
+    ['b'],
+  );
 });
 
 test('Sync carries pins, added and removed tiles, never a fresh dock (notes/plans/phone-dock.md)', async () => {
