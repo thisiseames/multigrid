@@ -1,5 +1,5 @@
 {
- "updated": 1797305422313,
+ "updated": 1797307017435,
  "games": {
   "401873110": {
    "league": "NFL",
@@ -1195,6 +1195,11 @@
      "id": "FuSK2tSk72s",
      "title": "Game Highlights | Hornets Get It Done Against Raptors | 12/14/2026",
      "rank": 2.5
+    },
+    {
+     "id": "XpA-YzXwhwA",
+     "title": "Player Highlights | Brandon Miller Drops 23 Points vs. Raptors | 12/14/2026",
+     "rank": 1
     }
    ]
   },
@@ -1252,12 +1257,64 @@
     }
    ]
   },
+  "401910108": {
+   "league": "NBA",
+   "title": "Bulls 120–125 Heat",
+   "start": 1797296400000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "zj0XlZUZNdk",
+     "title": "HEAT at BULLS | FULL GAME HIGHLIGHTS | December 14, 2026",
+     "rank": 3.5
+    }
+   ]
+  },
   "401910109": {
    "league": "NBA",
    "title": "Mavericks 119–104 Bucks",
    "start": 1797296400000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "sSw6NZKoLe0",
+     "title": "BUCKS at MAVERICKS | FULL GAME HIGHLIGHTS | December 14, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "_p6v3DgRpZQ",
+     "title": "Highlights: Bucks 104 - Mavericks 119 | 12.14.26",
+     "rank": 1.5
+    },
+    {
+     "id": "Y_sb9zl3Jc0",
+     "title": "Highlights: Ryan Rollins Scores 24 Points vs. Mavericks | 12.14.26",
+     "rank": 0.5
+    }
+   ]
+  },
+  "401910110": {
+   "league": "NBA",
+   "title": "Grizzlies 135–129 Warriors",
+   "start": 1797296400000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "I3xDLaFeGB0",
+     "title": "Cedric Coward Highlights vs Golden State Warriors",
+     "rank": 1
+    },
+    {
+     "id": "4-yqVSLWuz4",
+     "title": "Jerami Grant Highlights vs Golden State Warriors",
+     "rank": 1
+    },
+    {
+     "id": "EYI2oqKvPts",
+     "title": "Isaiah Stewart Highlights vs Golden State Warriors",
+     "rank": 1
+    }
+   ]
   }
  },
  "clubs": {
