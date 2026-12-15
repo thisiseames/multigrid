@@ -1,5 +1,5 @@
 {
- "updated": 1797299117184,
+ "updated": 1797300713886,
  "games": {
   "401873110": {
    "league": "NFL",
@@ -1177,24 +1177,6 @@
      "id": "2Qj82z5nUdM",
      "title": "Zion Williamson Highlights vs. Sacramento Kings 12/13/2026",
      "rank": 0.5
-    }
-   ]
-  },
-  "401937113": {
-   "league": "NBA",
-   "title": "Suns 104–123 Thunder",
-   "start": 1796954400000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "NxZgjTQ3YFQ",
-     "title": "THUNDER at SUNS | FULL GAME HIGHLIGHTS | December 10, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "ltxsOtYXPvA",
-     "title": "Dillon Brooks 30+ PTS IN BACK-TO-BACK GAMES | Player Highlights vs Oklahoma City Thunder",
-     "rank": 1
     }
    ]
   },
