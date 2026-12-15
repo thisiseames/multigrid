@@ -150,6 +150,13 @@ test('Desk YouTube uploads: newest first, max 6 per channel, max 30, duplicates 
   assert.deepEqual(extra.map((item) => item.video.id), ['new', 'old']);
   assert.equal(deskUploads(channels, store, { total: 4, perChannel: 2 }).length, 4);
   assert.deepEqual(deskUploads([], store), []);
+  // Hours and minutes sort precisely ("31 min ago" is newer than "20h ago", which is newer than "2d ago").
+  const hourly = deskUploads([{ ref: 'a', name: 'A' }, { ref: 'b', name: 'B' }, { ref: 'c', name: 'C' }], {
+    a: { videos: [{ id: 'a1', title: 'A', published: '20h ago' }] },
+    b: { videos: [{ id: 'b1', title: 'B', published: '2d ago' }, { id: 'b2', title: 'B2', published: '31 min ago' }] },
+    c: { videos: [{ id: 'c1', title: 'C', published: '2h ago' }] },
+  });
+  assert.deepEqual(hourly.map((item) => item.video.id), ['b2', 'c1', 'a1', 'b1']);
 });
 
 test('a YouTube channel page gives the header and latest videos', () => {

@@ -2,8 +2,6 @@
 // The page's ytInitialData carries the header, videos, Shorts and playlists; nothing is
 // framed, and each tab is cached for ten minutes. No key, account or server.
 
-import { ageDays } from './music-videos.js';
-
 const READER = 'https://r.jina.ai/';
 const TTL = 10 * 60 * 1000;
 const cache = new Map();
@@ -525,6 +523,21 @@ export function loadYouTubeChannel(raw, { tab = 'videos', force = false, signal 
 export const DESK_UPLOAD_TOTAL = 30;
 export const DESK_UPLOAD_PER_CHANNEL = 6;
 
+/** "31 min ago", "20h ago", "2 days ago", "Streamed 1 month ago" → age in minutes (Infinity when unknown). */
+function ageMinutes(text) {
+  const found = String(text || '').toLowerCase().match(/(\d+)\s*(seconds?|secs?|minutes?|mins?|hours?|hrs?|days?|weeks?|wks?|months?|mos?|years?|yrs?|[smhdwy])\b/);
+  if (!found) return Infinity;
+  const n = Number(found[1]);
+  const unit = found[2];
+  if (unit === 's' || unit.startsWith('sec')) return n / 60;
+  if (unit === 'm' || unit.startsWith('min')) return n;
+  if (unit.startsWith('mo')) return n * 43200;
+  if (unit === 'h' || unit.startsWith('hr') || unit.startsWith('hour')) return n * 60;
+  if (unit === 'd' || unit.startsWith('day')) return n * 1440;
+  if (unit === 'w' || unit.startsWith('week') || unit.startsWith('wk')) return n * 10080;
+  return n * 525600;
+}
+
 /**
  * The Desk YouTube panel's list: up to `perChannel` newest uploads from each favorite channel,
  * newest first across channels, up to `total`. `store` is the cached { ref: { videos } } map;
@@ -546,8 +559,8 @@ export function deskUploads(channels, store, { total = DESK_UPLOAD_TOTAL, perCha
     }
   }
   const age = (item) => {
-    const days = ageDays(item.video.published);
-    return Number.isFinite(days) ? days : 1e9;
+    const minutes = ageMinutes(item.video.published);
+    return Number.isFinite(minutes) ? minutes : 1e9;
   };
   out.sort((a, b) => age(a) - age(b) || a.at - b.at);
   return out.slice(0, total);
