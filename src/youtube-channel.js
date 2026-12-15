@@ -565,3 +565,34 @@ export function deskUploads(channels, store, { total = DESK_UPLOAD_TOTAL, perCha
   out.sort((a, b) => age(a) - age(b) || a.at - b.at);
   return out.slice(0, total);
 }
+
+export const YOUTUBE_SEARCH_KEEP_MS = 10 * 60 * 1000;
+export const YOUTUBE_SEARCH_MIN = 2;
+const searchCache = new Map();
+const searchInflight = new Map();
+
+export const youtubeSearchUrl = (query) => `${READER}https://www.youtube.com/results?search_query=${encodeURIComponent(String(query || '').trim())}`;
+export const youtubeSearchKey = (query) => String(query || '').trim().toLowerCase().replace(/\s+/g, ' ');
+
+/** A YouTube search through the free reader, read into videos and kept ten minutes per query. */
+export function searchYouTube(raw, { fetchImpl = fetch, cache = searchCache, inflight = searchInflight, now = Date.now } = {}) {
+  const query = String(raw || '').trim();
+  const key = youtubeSearchKey(query);
+  if (key.length < YOUTUBE_SEARCH_MIN) return Promise.resolve([]);
+  const known = cache.get(key);
+  if (known && now() - known.at < YOUTUBE_SEARCH_KEEP_MS) return Promise.resolve(known.videos);
+  if (inflight.has(key)) return inflight.get(key);
+  const ask = (async () => {
+    const response = await fetchImpl(youtubeSearchUrl(query), {
+      headers: { 'X-Return-Format': 'html', Accept: 'text/html' },
+      cache: 'no-cache',
+      signal: AbortSignal.timeout?.(15000),
+    });
+    if (!response.ok) throw new Error(`YouTube search answered ${response.status}.`);
+    const videos = (readYouTubeSearch(await response.text()) || []).filter((video) => video?.id && /^[\w-]{6,}$/.test(video.id));
+    cache.set(key, { at: now(), videos });
+    return videos;
+  })().finally(() => inflight.delete(key));
+  inflight.set(key, ask);
+  return ask;
+}

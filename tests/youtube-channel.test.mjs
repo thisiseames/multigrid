@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { DESK_UPLOAD_PER_CHANNEL, DESK_UPLOAD_TOTAL, deskUploads, loadYouTubeChannel, loadYouTubePlaylist, readYouTubeChannel, readYouTubeFeed, readYouTubeMusicPlaylist, readYouTubePlaylist, readYouTubePlaylists, readYouTubeShorts, readYouTubeVideos } from '../src/youtube-channel.js';
+import { DESK_UPLOAD_PER_CHANNEL, DESK_UPLOAD_TOTAL, YOUTUBE_SEARCH_KEEP_MS, deskUploads, loadYouTubeChannel, loadYouTubePlaylist, readYouTubeChannel, readYouTubeFeed, readYouTubeMusicPlaylist, readYouTubePlaylist, readYouTubePlaylists, readYouTubeShorts, readYouTubeVideos, searchYouTube, youtubeSearchUrl } from '../src/youtube-channel.js';
 import { ageDays } from '../src/music-videos.js';
 
 const CHANNEL = `UC${'a'.repeat(22)}`;
@@ -157,6 +157,52 @@ test('Desk YouTube uploads: newest first, max 6 per channel, max 30, duplicates 
     c: { videos: [{ id: 'c1', title: 'C', published: '2h ago' }] },
   });
   assert.deepEqual(hourly.map((item) => item.video.id), ['b2', 'c1', 'a1', 'b1']);
+});
+
+test('YouTube search reads results, caches each query for 10 minutes, skips short queries', async () => {
+  const resultVideo = (id, title) => ({ videoRenderer: {
+    videoId: id,
+    title: { runs: [{ text: title }] },
+    thumbnail: { thumbnails: [{ url: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, width: 480, height: 360 }] },
+    ownerText: { runs: [{ text: 'Test Channel' }] },
+    viewCountText: { simpleText: '12K views' },
+    publishedTimeText: { simpleText: '2d ago' },
+    lengthText: { simpleText: '8:30' },
+  } });
+  const html = page({ contents: { twoColumnSearchResultsRenderer: { primaryContents: { sectionListRenderer: { contents: [
+    { itemSectionRenderer: { contents: [resultVideo('vid1AAAAAAA', 'First result'), resultVideo('vid2BBBBBBB', 'Second result')] } },
+  ] } } } } });
+  const calls = [];
+  const fetchImpl = async (url, options) => { calls.push({ url, options }); return { ok: true, text: async () => html }; };
+  const cache = new Map();
+  const inflight = new Map();
+  let now = 1_000_000;
+  const options = { fetchImpl, cache, inflight, now: () => now };
+  assert.deepEqual(await searchYouTube(' a ', options), []);
+  assert.equal(calls.length, 0);
+  const first = await searchYouTube('  Arsenal goals ', options);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].url, youtubeSearchUrl('Arsenal goals'));
+  assert.match(calls[0].url, /search_query=Arsenal%20goals$/);
+  assert.equal(calls[0].options.headers['X-Return-Format'], 'html');
+  assert.deepEqual(first.map((video) => video.id), ['vid1AAAAAAA', 'vid2BBBBBBB']);
+  assert.equal(first[0].title, 'First result');
+  assert.equal(first[0].channel, 'Test Channel');
+  assert.equal(first[0].views, '12K views');
+  assert.equal(first[0].published, '2d ago');
+  assert.equal(first[0].cover, 'https://i.ytimg.com/vi/vid1AAAAAAA/hqdefault.jpg');
+  const cached = await searchYouTube('arsenal goals', options);
+  assert.deepEqual(cached.map((video) => video.id), ['vid1AAAAAAA', 'vid2BBBBBBB']);
+  assert.equal(calls.length, 1);
+  now += YOUTUBE_SEARCH_KEEP_MS + 1;
+  await searchYouTube('arsenal goals', options);
+  assert.equal(calls.length, 2);
+  // A failed search is not cached.
+  let fails = 0;
+  const failing = async () => { fails += 1; return { ok: false, status: 503 }; };
+  await assert.rejects(() => searchYouTube('broken query', { ...options, fetchImpl: failing }));
+  await assert.rejects(() => searchYouTube('broken query', { ...options, fetchImpl: failing }));
+  assert.equal(fails, 2);
 });
 
 test('a YouTube channel page gives the header and latest videos', () => {

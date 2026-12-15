@@ -112,7 +112,7 @@ import { PAUSE_MS, liveGame, momentOf, noteChance, pickBig } from './redzone.js'
 import { findScore, normTitle, scoreLine, shardKey, votesText } from './scores.js';
 import { musicAlbumTitle, musicArtistGroups, musicCountText } from './music.js';
 import { DAY, artistSearchUrl, coverUrl, mergeNew, newFor, nextOffset, pickArtist, pickRelease, albumSearchUrl, singleSearchUrl, releaseLine, releasesOf, releasesUrl, sameTitle } from './new-releases.js';
-import { deskUploads, loadYouTubeChannel, loadYouTubePlaylist, readYouTubeSearch } from './youtube-channel.js';
+import { YOUTUBE_SEARCH_MIN, deskUploads, loadYouTubeChannel, loadYouTubePlaylist, readYouTubeSearch, searchYouTube } from './youtube-channel.js';
 import { channelHandle, highlightGame, oembedUrl, storiesFor, trailerName } from './youtube-xray.js';
 import { articleOf, articleQuery, extractOf, triviaFacts, wikiTextUrl } from './trivia.js';
 import { topicInput, topicOf } from './topic-feeds.js';
@@ -2180,6 +2180,11 @@ function openPalette(options = {}) {
   let games = [];
   let ppvLoaded = false;
   let livePending = 0;
+  let ytResults = [];
+  let ytPending = false;
+  let ytKey = '';
+  let ytTimer = 0;
+  let ytAsk = 0;
   const loaded = { catalog: false, zlive: false, daddy: false, matchora: false, sports: false, sportsAll: false, guide: false };
   let items = [];
   let active = 0;
@@ -2187,7 +2192,7 @@ function openPalette(options = {}) {
   let gamesTimer = 0;
   const input = el('input', {
     type: 'search', class: 'palette-input', autocomplete: 'off', spellcheck: 'false', autofocus: true,
-    placeholder: repair ? `Find another source for ${label}` : 'Find a channel, show, game or action',
+    placeholder: repair ? `Find another source for ${label}` : 'Find a channel, show, game, video or action',
   });
   const results = el('div', { class: 'palette-results' });
   const phone = document.body.classList.contains('is-phone');
@@ -2266,6 +2271,7 @@ function openPalette(options = {}) {
     { label: 'Reader', sub: 'Saved articles', icon: 'reader', run: () => $('reader-button').click() },
     { label: 'Sports', sub: 'Games and standings', icon: 'sports', run: () => $('sports-button').click() },
     { label: 'TV guide', sub: 'What’s on now and next', icon: 'guide', run: () => $('guide-button').click() },
+    ...(onPhoneScreen() ? [] : [{ label: 'YouTube', sub: 'Newest uploads and search', icon: 'youtube', run: () => $('youtube-button').click() }]),
     { label: 'Help', sub: 'How MULTIGRID works', icon: 'help', run: () => $('help-button').click() },
   ].map((item) => ({ group: 'Actions', ...item, run: () => closeAnd(item.run) }));
   const has = (text, query) => text.toLocaleLowerCase().includes(query);
@@ -2283,6 +2289,41 @@ function openPalette(options = {}) {
     clearTimeout(paintTimer);
     paintTimer = 0;
     paint();
+  };
+  const resetYouTube = () => {
+    clearTimeout(ytTimer);
+    ytTimer = 0;
+    ytAsk += 1;
+    ytKey = '';
+    ytPending = false;
+    ytResults = [];
+  };
+  const ensureYouTube = () => {
+    if (repair) { resetYouTube(); return; }
+    const raw = input.value.trim();
+    const key = raw.toLocaleLowerCase();
+    if (key.length < YOUTUBE_SEARCH_MIN) { resetYouTube(); return; }
+    if (key === ytKey && (ytPending || ytResults.length)) return;
+    clearTimeout(ytTimer);
+    ytAsk += 1;
+    const ask = ytAsk;
+    ytKey = key;
+    ytPending = true;
+    ytResults = [];
+    ytTimer = setTimeout(() => {
+      ytTimer = 0;
+      searchYouTube(raw).then((videos) => {
+        if (ask !== ytAsk) return;
+        ytPending = false;
+        ytResults = videos;
+        if (box.open) schedulePaint();
+      }).catch(() => {
+        if (ask !== ytAsk) return;
+        ytPending = false;
+        ytResults = [];
+        if (box.open) schedulePaint();
+      });
+    }, 350);
   };
   const addLive = (key, promise, save) => {
     if (loaded[key]) return;
@@ -2669,14 +2710,32 @@ function openPalette(options = {}) {
         }
       }
     }
+    const ytMatch = !repair && query.length >= YOUTUBE_SEARCH_MIN && ytKey === query;
+    const ytItems = ytMatch ? ytResults.slice(0, 4).map((video) => ({
+      group: 'YouTube',
+      label: video.title || 'YouTube video',
+      sub: [video.channel, video.views, video.published].filter(Boolean).join(' · '),
+      art: () => {
+        const art = el('span', { class: 'fart is-picture' });
+        artPicture(art, `https://i.ytimg.com/vi/${encodeURIComponent(video.id)}/mqdefault.jpg`, () => {
+          art.className = 'fart is-icon';
+          art.replaceChildren(icon('play', 16));
+        });
+        return art;
+      },
+      icon: 'youtube',
+      run: () => closeAnd(() => addStream(`https://www.youtube.com/watch?v=${video.id}`, target, video.title || 'YouTube video')),
+    })) : [];
     const ppvItems = !repair && !query ? ppv.slice(0, 4).map(ppvItem) : [];
-    items = [...repairItems, ...found, ...favorites, ...liveChannels, ...gameItems, ...sportsItems, ...liveMatches, ...ppvItems];
+    items = [...repairItems, ...found, ...favorites, ...ytItems, ...liveChannels, ...gameItems, ...sportsItems, ...liveMatches, ...ppvItems];
     const groups = new Map();
     for (const item of items) groups.set(item.group, [...(groups.get(item.group) || []), item]);
-    const loading = (repair || query.length >= 2) && livePending > 0;
+    const youtubePending = ytMatch && ytPending && !ytResults.length;
+    const loading = (repair || query.length >= 2) && (livePending > 0 || youtubePending);
+    const loadingText = youtubePending && livePending > 0 ? 'Searching YouTube and live sources…' : youtubePending ? 'Searching YouTube…' : 'Searching live sources…';
     const empty = repair
       ? (loading ? 'Loading sources…' : 'No sources found. Search for a channel or team.')
-      : (query ? (loading ? 'Searching live sources…' : 'Nothing matches.') : 'Type to find something.');
+      : (query ? (loading ? loadingText : 'Nothing matches.') : 'Type to find something.');
     results.replaceChildren(...(items.length
       ? [...groups].flatMap(([group, list]) => [
         el('p', { class: 'palette-group', textContent: group }),
@@ -2704,7 +2763,7 @@ function openPalette(options = {}) {
         }),
       ])
       : [el('p', { class: 'palette-empty', textContent: empty })]));
-    if (items.length && loading) results.append(el('p', { class: 'palette-hint', textContent: 'Searching live sources…' }));
+    if (items.length && loading) results.append(el('p', { class: 'palette-hint', textContent: loadingText }));
     active = Math.min(active, Math.max(0, items.length - 1));
     mark();
   };
@@ -2713,7 +2772,7 @@ function openPalette(options = {}) {
     buttons.forEach((button, index) => button.classList.toggle('is-on', index === active));
     buttons[active]?.scrollIntoView({ block: 'nearest' });
   };
-  input.addEventListener('input', () => { active = 0; lastInputAt = Date.now(); ensureLive(); schedulePaint(); });
+  input.addEventListener('input', () => { active = 0; lastInputAt = Date.now(); ensureLive(); ensureYouTube(); schedulePaint(); });
   input.addEventListener('keydown', (event) => {
     if (event.key === 'ArrowDown') { event.preventDefault(); flushPaint(); active = Math.min(items.length - 1, active + 1); mark(); }
     else if (event.key === 'ArrowUp') { event.preventDefault(); flushPaint(); active = Math.max(0, active - 1); mark(); }
@@ -2727,6 +2786,7 @@ function openPalette(options = {}) {
     clearTimeout(gamesTimer);
     paintTimer = 0;
     gamesTimer = 0;
+    resetYouTube();
   }, { once: true });
   if (repair) ensureLive(true);
   paint();
@@ -11732,9 +11792,10 @@ async function checkFavUploads() {
   fyChecking = true;
   let done = 0;
   let drawn = false;
+  const redrawPanel = () => { if (!$('youtube-menu')?.hidden) drawDeskYouTube(); };
   const redraw = () => {
     if (homeOpen || document.body.classList.contains('is-wall')) drawHome();
-    if (deskOn && deskPanel === 'youtube') drawDeskYouTube();
+    redrawPanel();
   };
   try {
     // Four channels at a time, a slow one given up after 15 s (asked again next run); the row shows as soon as the
@@ -11753,54 +11814,140 @@ async function checkFavUploads() {
         try { localStorage.setItem(FY_KEY, JSON.stringify(kept)); } catch { /* kept for this visit */ }
         done += 1;
         if (!drawn && done >= Math.min(4, due.length)) { drawn = true; redraw(); }
-        else if (deskOn && deskPanel === 'youtube') drawDeskYouTube();
+        else redrawPanel();
       }
     };
     await Promise.all(Array.from({ length: Math.min(4, due.length) }, worker));
   } finally { fyChecking = false; }
   if (done && (!drawn || done > Math.min(4, due.length))) redraw();
-  else if (deskOn && deskPanel === 'youtube') drawDeskYouTube();
+  else redrawPanel();
   if (done && readerTab === 'Rundown' && !$('reader-menu').hidden && !readerStoryOpen) fillReader();
 }
 
-/* The Desk's YouTube panel: newest uploads from the favorite channels, newest first, in a scrolling list. */
+/* The YouTube panel (Desk tab or top-bar popover): newest uploads from the favorite channels, with YouTube search. */
+const YT_PANEL_DELAY = 400;
+const YT_PANEL_MAX = 12;
+let ytPanelTimer = 0;
+let ytPanelAsk = 0;
+let ytPanelQuery = '';
+let ytPanelStatus = 'idle';
+let ytPanelVideos = [];
+
 function buildDeskYouTube() {
   const menu = $('youtube-menu');
+  clearTimeout(ytPanelTimer);
+  ytPanelTimer = 0;
+  ytPanelAsk += 1;
+  ytPanelQuery = '';
+  ytPanelStatus = 'idle';
+  ytPanelVideos = [];
+  const search = el('input', {
+    type: 'search', class: 'youtube-search-input', placeholder: 'Search YouTube',
+    aria: { label: 'Search YouTube' }, autocomplete: 'off', spellcheck: 'false',
+  });
+  const clear = el('button', {
+    type: 'button', class: 'youtube-search-clear', title: 'Clear search', aria: { label: 'Clear search' }, hidden: true,
+    on: { click() { search.value = ''; runDeskYouTubeSearch(true); search.focus(); } },
+  }, icon('close', 14));
+  search.addEventListener('input', () => runDeskYouTubeSearch(false));
+  search.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') { event.preventDefault(); runDeskYouTubeSearch(true); }
+    else if (event.key === 'Escape' && search.value) { event.preventDefault(); event.stopPropagation(); search.value = ''; runDeskYouTubeSearch(true); }
+  });
   menu.replaceChildren(
     el('div', { class: 'youtube-head' },
       el('h3', { textContent: 'YouTube' }),
       el('span', { textContent: 'Newest uploads from your favorite channels' })),
+    el('div', { class: 'youtube-search' }, el('span', { class: 'youtube-search-icon' }, icon('search', 15)), search, clear),
     el('div', { class: 'matches-body youtube-body' }));
   checkFavUploads();
   drawDeskYouTube();
 }
 
-function youtubeDeskRow(video, channel) {
+function runDeskYouTubeSearch(immediate = false) {
+  const menu = $('youtube-menu');
+  const input = menu?.querySelector('.youtube-search-input');
+  const clear = menu?.querySelector('.youtube-search-clear');
+  if (!input || !clear) return;
+  const raw = input.value.trim();
+  clear.hidden = !input.value.length;
+  clearTimeout(ytPanelTimer);
+  ytPanelTimer = 0;
+  ytPanelAsk += 1;
+  const ask = ytPanelAsk;
+  if (raw.length < YOUTUBE_SEARCH_MIN) {
+    ytPanelQuery = '';
+    ytPanelStatus = 'idle';
+    ytPanelVideos = [];
+    drawDeskYouTube();
+    return;
+  }
+  ytPanelQuery = raw;
+  ytPanelStatus = 'loading';
+  ytPanelVideos = [];
+  drawDeskYouTube();
+  const go = () => {
+    ytPanelTimer = 0;
+    const panel = $('youtube-menu');
+    if (ask !== ytPanelAsk || !panel || panel.hidden) return;
+    searchYouTube(raw).then((videos) => {
+      if (ask !== ytPanelAsk) return;
+      ytPanelVideos = videos;
+      ytPanelStatus = 'done';
+      drawDeskYouTube();
+    }).catch(() => {
+      if (ask !== ytPanelAsk) return;
+      ytPanelVideos = [];
+      ytPanelStatus = 'failed';
+      drawDeskYouTube();
+    });
+  };
+  if (immediate) go();
+  else ytPanelTimer = setTimeout(go, YT_PANEL_DELAY);
+}
+
+function playYouTubeVideo(video) {
+  const menu = $('youtube-menu');
+  if (menu && !menu.classList.contains('is-desk-panel')) closePopovers();
+  addStream(`https://www.youtube.com/watch?v=${video.id}`, { mode: 'add' }, video.title || 'YouTube video');
+}
+
+function youtubeDeskRow(video, channel, { search = false } = {}) {
   const thumb = el('span', { class: 'fart is-picture youtube-thumb' });
   artPicture(thumb, `https://i.ytimg.com/vi/${encodeURIComponent(video.id)}/mqdefault.jpg`, () => {
     thumb.className = 'fart is-icon youtube-thumb';
     thumb.replaceChildren(icon('play', 20));
   });
-  const wrap = el('span', { class: 'youtube-thumb-wrap' }, thumb,
-    videoAge(video.published) <= 1 ? el('span', { class: 'youtube-new', textContent: 'New' }) : null);
-  const meta = [channel.name, video.published].filter(Boolean).join(' · ');
+  const badge = search ? (video.live ? 'LIVE' : '') : (videoAge(video.published) <= 1 ? 'New' : '');
+  const wrap = el('span', { class: 'youtube-thumb-wrap' }, thumb, badge ? el('span', { class: 'youtube-new', textContent: badge }) : null);
+  const name = channel?.name || video.channel || '';
+  const meta = [name, search ? video.views : '', video.published].filter(Boolean).join(' · ');
+  const title = video.title || 'YouTube video';
   return el('li', { class: 'trow youtube-row' },
     el('button', {
       type: 'button',
       class: 'trow-main youtube-row-main',
-      title: video.title,
-      aria: { label: `${video.title}${channel.name ? ` — ${channel.name}` : ''}` },
-      on: { click() { addStream(`https://www.youtube.com/watch?v=${video.id}`, { mode: 'add' }, video.title); } },
+      title,
+      aria: { label: `${title}${name ? ` — ${name}` : ''}` },
+      on: { click() { playYouTubeVideo(video); } },
     },
     wrap,
     el('span', { class: 'trow-text' },
-      el('span', { class: 'trow-title youtube-row-title', textContent: video.title }),
+      el('span', { class: 'trow-title youtube-row-title', textContent: title }),
       el('span', { class: 'trow-sub youtube-row-sub', textContent: meta }))));
 }
 
 function drawDeskYouTube() {
   const body = $('youtube-menu')?.querySelector('.youtube-body');
   if (!body) return;
+  if (ytPanelQuery) {
+    if (ytPanelStatus === 'loading') body.replaceChildren(el('p', { class: 'youtube-note', textContent: 'Searching YouTube…' }));
+    else if (ytPanelStatus === 'failed') body.replaceChildren(el('p', { class: 'youtube-note', textContent: 'Couldn’t search YouTube right now.' }));
+    else if (!ytPanelVideos.length) body.replaceChildren(el('p', { class: 'youtube-note', textContent: 'No YouTube videos found.' }));
+    else body.replaceChildren(el('ul', { class: 'rlist youtube-list' }, ...ytPanelVideos.slice(0, YT_PANEL_MAX).map((video) => youtubeDeskRow(video, null, { search: true }))));
+    body.scrollTop = 0;
+    return;
+  }
   const scroll = body.scrollTop;
   const channels = youtubeFavChannels();
   if (!channels.length) {
@@ -22384,6 +22531,11 @@ $('live-button').addEventListener('click', () => {
 new ResizeObserver(() => { if (liveWs) sizeLivePanel(); }).observe($('live-room-stage'));
 window.addEventListener('resize', () => { if (liveWs) sizeLivePanel(); });
 $('tiktok-button').addEventListener('click', () => togglePopover($('tiktok-button'), $('tiktok-menu'), buildTikTokMenu));
+$('youtube-button').addEventListener('click', () => {
+  if (deskOn) { showDeskPanel('youtube'); return; }
+  togglePopover($('youtube-button'), $('youtube-menu'), buildDeskYouTube);
+  if (!$('youtube-menu').hidden) $('youtube-menu').querySelector('.youtube-search-input')?.focus();
+});
 $('music-button').addEventListener('click', () => { togglePopover($('music-button'), $('music-menu'), buildMusicMenu); warmMusicPlayer(); });
 setTimeout(() => refreshLiveStatuses(), 2000);
 // TikTok, Twitch and Kick every 30 seconds (YouTube keeps its own five-minute answers).

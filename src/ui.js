@@ -66,6 +66,7 @@ const ICON_PATHS = {
   fwd10: '<path d="M11.8 4.6A5.2 5.2 0 1 0 13.1 9"/><path d="M11.6 1.9v2.9h2.9"/><text x="7.6" y="10.6" font-size="5.4" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none">10</text>',
   pause: '<path fill="currentColor" stroke="none" d="M4.5 3h2.4v10H4.5zM9.1 3h2.4v10H9.1z"/>',
   play: '<path fill="currentColor" stroke="none" d="M5 3.3v9.4a.5.5 0 0 0 .76.43l7.4-4.7a.5.5 0 0 0 0-.86l-7.4-4.7A.5.5 0 0 0 5 3.3z"/>',
+  youtube: '<rect x="1.7" y="3.3" width="12.6" height="9.4" rx="2.4"/><path d="M6.6 5.9v4.2l4-2.1z" fill="currentColor" stroke="none"/>',
 };
 
 export function icon(name, size = 16) {

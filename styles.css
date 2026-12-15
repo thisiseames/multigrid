@@ -2657,6 +2657,14 @@ body.is-phone .resume-note button { height: 44px; padding: 0 16px; font-size: 14
 .youtube-head { flex: none; padding: 14px 16px 10px; border-bottom: 1px solid var(--border); }
 .youtube-head h3 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -.01em; }
 .youtube-head span { display: block; margin-top: 2px; font-size: 12px; color: var(--text-2); }
+.youtube-search { flex: none; display: flex; align-items: center; gap: 7px; margin: 10px 12px 0; padding: 0 8px 0 10px; height: 38px; border-radius: 10px; border: 1px solid var(--border-strong); background: #0b0b0d; }
+.youtube-search:focus-within { border-color: rgba(245, 245, 247, .55); }
+.youtube-search-icon { flex: none; display: inline-flex; color: var(--text-2); }
+.youtube-search-input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: none; color: var(--text); font: inherit; font-size: 13.5px; outline: none; }
+.youtube-search-input::-webkit-search-cancel-button, .youtube-search-input::-webkit-search-decoration { -webkit-appearance: none; display: none; }
+.youtube-search-clear { flex: none; width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--text-2); }
+.youtube-search-clear:hover { color: var(--text); background: var(--hover); }
+.youtube-search-clear[hidden] { display: none; }
 .youtube-body { padding-top: 10px; }
 .youtube-note { margin: 18px 4px; font-size: 13px; line-height: 1.45; color: var(--text-2); }
 .youtube-list { border-radius: 14px; }
@@ -2794,7 +2802,7 @@ body.remote-open { overflow: hidden; }
   /* The top bar keeps Layout, Sound and Add, each a full-size tap. */
   #reader-button, #matches-button, #standings-button, #guide-button,
   #remote-button, #saved-button, #help-button, #fullscreen-button,
-  #sports-button, #more-button { display: none !important; }
+  #sports-button, #more-button, #youtube-button { display: none !important; }
   #today-button { display: inline-flex !important; width: 44px; height: 44px; padding: 0; border-radius: 12px; }
   body.is-phone #home-button {
     display: inline-flex !important;
@@ -2817,6 +2825,7 @@ body.remote-open { overflow: hidden; }
   body.is-phone .topbar > .spacer { flex: none; width: 0; min-width: 0; }
   body.is-phone .topbar > #live-button,
   body.is-phone .topbar > #reels-button,
+  body.is-phone .topbar > #youtube-button,
   body.is-phone .topbar > #mixer-button { display: none !important; }
   body.is-phone .topbar > #palette-button,
   body.is-phone .topbar > #today-button,
