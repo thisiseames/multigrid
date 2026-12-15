@@ -1,5 +1,5 @@
 {
- "updated": 1797302283469,
+ "updated": 1797303854792,
  "games": {
   "401873110": {
    "league": "NFL",
@@ -1185,6 +1185,19 @@
    "title": "Hornets 110–99 Raptors",
    "start": 1797292800000,
    "sources": "feeds",
+   "videos": [
+    {
+     "id": "8xT629voTIs",
+     "title": "RAPTORS at HORNETS | FULL GAME HIGHLIGHTS | December 14, 2026",
+     "rank": 3.5
+    }
+   ]
+  },
+  "401910105": {
+   "league": "NBA",
+   "title": "Pistons 106–108 Nets",
+   "start": 1797292800000,
+   "sources": "feeds",
    "videos": []
   },
   "401910106": {
@@ -1193,6 +1206,11 @@
    "start": 1797292800000,
    "sources": "feeds",
    "videos": [
+    {
+     "id": "FiPwHVAIS8Y",
+     "title": "76ERS at MAGIC | FULL GAME HIGHLIGHTS | December 14, 2026",
+     "rank": 3.5
+    },
     {
      "id": "4KbrMQmQ4Jw",
      "title": "POSTGAME HIGHLIGHTS: PHILADELPHIA 76ERS VS.ORLANDO MAGIC 12.14.26 PRESENTED BY PLANET FITNESS",
@@ -1205,44 +1223,12 @@
     }
    ]
   },
-  "401937114": {
+  "401910107": {
    "league": "NBA",
-   "title": "Warriors 142–117 Nuggets",
-   "start": 1796958000000,
+   "title": "Celtics 134–103 Wizards",
+   "start": 1797294600000,
    "sources": "feeds",
-   "videos": [
-    {
-     "id": "x2OmIEz5u3E",
-     "title": "NUGGETS at WARRIORS | FULL GAME HIGHLIGHTS | December 10, 2026",
-     "rank": 3.5
-    }
-   ]
-  },
-  "401937115": {
-   "league": "NBA",
-   "title": "Lakers 119–120 Jazz",
-   "start": 1796958000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "SieaDZD8-LM",
-     "title": "JAZZ at LAKERS | FULL GAME HIGHLIGHTS | December 10, 2026",
-     "rank": 3.5
-    }
-   ]
-  },
-  "401937116": {
-   "league": "NBA",
-   "title": "Kings 109–106 Timberwolves",
-   "start": 1796958000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "jhrTh9xRZ_g",
-     "title": "TIMBERWOLVES at KINGS | FULL GAME HIGHLIGHTS | December 10, 2026",
-     "rank": 3.5
-    }
-   ]
+   "videos": []
   },
   "401937117": {
    "league": "NBA",
