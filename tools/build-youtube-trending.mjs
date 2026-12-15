@@ -73,14 +73,14 @@ async function videosByIds(ids) {
  * Search costs 100 quota units, so it only runs when a tab still needs videos; results are
  * filtered to English/Latin-script rows.
  */
-async function searchRows(category, duration = 'medium', query = SEARCH_QUERY[category.id] || category.name) {
+async function searchRows(category, duration = 'medium', query = SEARCH_QUERY[category.id] || category.name, order = 'viewCount') {
   const url = new URL(SEARCH_ENDPOINT);
   url.searchParams.set('part', 'id');
   url.searchParams.set('type', 'video');
   url.searchParams.set('q', query);
   if (category.api) url.searchParams.set('videoCategoryId', category.api);
   url.searchParams.set('videoDuration', duration);
-  url.searchParams.set('order', 'viewCount');
+  url.searchParams.set('order', order);
   url.searchParams.set('publishedAfter', new Date(now - 14 * 86400000).toISOString());
   url.searchParams.set('regionCode', 'US');
   url.searchParams.set('relevanceLanguage', 'en');
@@ -96,11 +96,14 @@ for (const category of YOUTUBE_CATEGORIES) {
   let entries = [];
   if (category.searchOnly) {
     // Movies and Shows: YouTube has no supported chart for their store categories, so search
-    // for actual movie/TV videos (recaps, analysis, reviews) and mix the two queries.
+    // for actual movie/TV videos (recaps, analysis, reviews). Relevance keeps the results on
+    // topic where view-count order lets any popular video mentioning the words rank first;
+    // then order those relevant recent uploads by views and mix the two queries.
     const lists = [];
     for (const query of category.queries ?? []) {
       try {
-        lists.push(await searchRows(category, 'medium', query));
+        const rows = await searchRows(category, 'medium', query, 'relevance');
+        lists.push([...rows].sort((a, b) => b.views - a.views));
       } catch (error) {
         console.warn(`${category.name} search (${query}): ${error.message}`);
       }
