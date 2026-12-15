@@ -63,3 +63,12 @@ check; no paid fallback.
   newest first (31 min → 1h → 2h → 3h → …), real thumbnails loaded, 300/380/420/620 tabs all
   visible, Search panel `rgb(0,0,0)`, phone Desk hidden; Desk state backed up and restored
   to its prior `{on:true,width:300,panel:"reader",sport:"games"}`. Temporary tab closed.
+
+## Fix: thumbnails didn't fill the slot (Dec 15, code `9e6f88b2`)
+
+The shared Today-row rule `.trow-main .fart { width: 64px; height: 40px }` (specificity 0,2,0)
+outranked `.youtube-thumb { width: 100%; height: 100% }` (0,1,0), so each image rendered at
+64×40 in the top-left of the 16:9 grey slot. Rules are now `.youtube-row-main .youtube-thumb`
+and `.youtube-row-main .youtube-thumb img` (same specificity, later in the file): wrap, thumb
+and img all measure 96×54 at 300 px and 112×63 at 380/620 px with `object-fit: cover`, verified
+locally and live on multigrid.club; live Desk state restored and test tab closed.
