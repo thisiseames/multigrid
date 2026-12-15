@@ -9,7 +9,7 @@
 //   YOUTUBE_API_KEY=... node tools/build-youtube-trending.mjs
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { MIN_SECONDS, YOUTUBE_CATEGORIES, categoryRows, mergeRows } from './youtube-trending-rows.mjs';
+import { MIN_SECONDS, YOUTUBE_CATEGORIES, categoryRows, mergeRows, mixRows } from './youtube-trending-rows.mjs';
 
 const FILE = new URL('../youtube-trending.json', import.meta.url);
 const ENDPOINT = 'https://www.googleapis.com/youtube/v3/videos';
@@ -23,8 +23,6 @@ const SEARCH_QUERY = {
   comedy: 'late night comedy',
   entertainment: 'hollywood entertainment news',
   science: 'technology',
-  movies: 'movie',
-  shows: 'tv show',
 };
 
 if (!KEY) {
@@ -75,11 +73,11 @@ async function videosByIds(ids) {
  * Search costs 100 quota units, so it only runs when a tab still needs videos; results are
  * filtered to English/Latin-script rows.
  */
-async function searchRows(category, duration = 'medium') {
+async function searchRows(category, duration = 'medium', query = SEARCH_QUERY[category.id] || category.name) {
   const url = new URL(SEARCH_ENDPOINT);
   url.searchParams.set('part', 'id');
   url.searchParams.set('type', 'video');
-  url.searchParams.set('q', SEARCH_QUERY[category.id] || category.name);
+  url.searchParams.set('q', query);
   if (category.api) url.searchParams.set('videoCategoryId', category.api);
   url.searchParams.set('videoDuration', duration);
   url.searchParams.set('order', 'viewCount');
@@ -96,26 +94,38 @@ async function searchRows(category, duration = 'medium') {
 const categories = [];
 for (const category of YOUTUBE_CATEGORIES) {
   let entries = [];
-  if (!category.searchOnly) {
+  if (category.searchOnly) {
+    // Movies and Shows: YouTube has no supported chart for their store categories, so search
+    // for actual movie/TV videos (recaps, analysis, reviews) and mix the two queries.
+    const lists = [];
+    for (const query of category.queries ?? []) {
+      try {
+        lists.push(await searchRows(category, 'medium', query));
+      } catch (error) {
+        console.warn(`${category.name} search (${query}): ${error.message}`);
+      }
+    }
+    entries = mixRows(lists, 12, 3);
+  } else {
     try {
       entries = await chart(category);
     } catch (error) {
       console.warn(`${category.name} chart: ${error.message}`);
     }
-  }
-  if (entries.length < 12) {
-    try {
-      entries = mergeRows(entries, await searchRows(category), 12);
-    } catch (error) {
-      console.warn(`${category.name} search: ${error.message}`);
+    if (entries.length < 12) {
+      try {
+        entries = mergeRows(entries, await searchRows(category), 12);
+      } catch (error) {
+        console.warn(`${category.name} search: ${error.message}`);
+      }
     }
-  }
-  // Some topics return fewer than 12 medium-length videos, so try long-form too.
-  if (entries.length < 12) {
-    try {
-      entries = mergeRows(entries, await searchRows(category, 'long'), 12);
-    } catch (error) {
-      console.warn(`${category.name} long search: ${error.message}`);
+    // Some topics return fewer than 12 medium-length videos, so try long-form too.
+    if (entries.length < 12) {
+      try {
+        entries = mergeRows(entries, await searchRows(category, 'long'), 12);
+      } catch (error) {
+        console.warn(`${category.name} long search: ${error.message}`);
+      }
     }
   }
   if (!entries.length) {

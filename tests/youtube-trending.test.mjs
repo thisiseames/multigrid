@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { MIN_SECONDS, YOUTUBE_CATEGORIES, categoryRows, durationSeconds, mergeRows, videoRow } from '../tools/youtube-trending-rows.mjs';
+import { MIN_SECONDS, YOUTUBE_CATEGORIES, categoryRows, durationSeconds, mergeRows, mixRows, videoRow } from '../tools/youtube-trending-rows.mjs';
 
 const video = (id, overrides = {}) => ({
   id,
@@ -75,6 +75,16 @@ test('the approved nine tabs; Movies and Shows use search, not the store categor
     const category = YOUTUBE_CATEGORIES.find((item) => item.id === id);
     assert.equal(category.api, '');
     assert.equal(category.searchOnly, true);
+    assert.ok(category.queries.length >= 2);
   }
   assert.ok(!YOUTUBE_CATEGORIES.some((category) => ['1', '27', '30', '43'].includes(category.api)));
+});
+
+test('mixRows interleaves search lists, drops repeats and caps one channel', () => {
+  const row = (id, channel) => ({ id, channel, title: id });
+  const a = [row('a1', 'A'), row('a2', 'A'), row('a3', 'A'), row('a4', 'C')];
+  const b = [row('a1', 'A'), row('b1', 'B'), row('b2', 'B'), row('b3', 'B'), row('b4', 'D')];
+  const out = mixRows([a, b], 6, 2);
+  assert.deepEqual(out.map((item) => item.id), ['a1', 'a2', 'b1', 'b2', 'a4', 'b4']);
+  assert.equal(new Set(out.map((item) => item.id)).size, out.length);
 });

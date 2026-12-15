@@ -12,8 +12,8 @@ export const YOUTUBE_CATEGORIES = [
   { id: 'entertainment', name: 'Entertainment', api: '24' },
   { id: 'news', name: 'News & Politics', api: '25' },
   { id: 'science', name: 'Science & Technology', api: '28' },
-  { id: 'movies', name: 'Movies', api: '', searchOnly: true },
-  { id: 'shows', name: 'Shows', api: '', searchOnly: true },
+  { id: 'movies', name: 'Movies', api: '', searchOnly: true, queries: ['movie recap', 'film analysis'] },
+  { id: 'shows', name: 'Shows', api: '', searchOnly: true, queries: ['tv show review', 'tv show recap'] },
 ];
 
 /** Long-form first: YouTube Shorts now run to three minutes, so keep anything comfortably longer. */
@@ -93,6 +93,29 @@ export function mergeRows(primary, extra, limit = 12) {
     seen.add(row.id);
     rows.push(row);
     if (rows.length >= limit) break;
+  }
+  return rows;
+}
+
+/** Interleave search lists, dropping repeats and capping one channel so a tab stays varied. */
+export function mixRows(lists, limit = 12, perChannel = 3) {
+  const seen = new Set();
+  const used = new Map();
+  const rows = [];
+  const sources = (lists ?? []).filter(Array.isArray);
+  const depth = Math.max(0, ...sources.map((list) => list.length));
+  for (let at = 0; at < depth && rows.length < limit; at++) {
+    for (const list of sources) {
+      const row = list[at];
+      if (!row?.id || seen.has(row.id)) continue;
+      const channel = String(row.channel || '').toLocaleLowerCase();
+      const count = used.get(channel) || 0;
+      if (channel && count >= perChannel) continue;
+      seen.add(row.id);
+      if (channel) used.set(channel, count + 1);
+      rows.push(row);
+      if (rows.length >= limit) break;
+    }
   }
   return rows;
 }
