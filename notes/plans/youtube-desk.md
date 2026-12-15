@@ -72,3 +72,59 @@ outranked `.youtube-thumb { width: 100%; height: 100% }` (0,1,0), so each image 
 and `.youtube-row-main .youtube-thumb img` (same specificity, later in the file): wrap, thumb
 and img all measure 96×54 at 300 px and 112×63 at 380/620 px with `object-fit: cover`, verified
 locally and live on multigrid.club; live Desk state restored and test tab closed.
+
+## Top-bar YouTube button + YouTube search (Dec 15, code `0ada5333`)
+
+Owner: "Maybe add YouTube to top bar as well as in the search palette" → "Put it after TikTok before music in top bar."
+
+- **Top bar:** `#youtube-button` (new `youtube` icon: rounded rectangle + play) between
+  `#tiktok-button` and `#music-button`; laptop only (hidden on phone by the phone top-bar rules,
+  and `#youtube-button` is in the ≤640 px hide list). With Desk on it calls
+  `showDeskPanel('youtube')`; with Desk off it toggles `#youtube-menu` as a floating popover and
+  focuses the search box. Same shared panel element as the Desk tab.
+- **Panel search:** `buildDeskYouTube` now renders the header, a `.youtube-search` row
+  (search icon, `.youtube-search-input` placeholder "Search YouTube", clear ×) and the scrolling
+  body. `runDeskYouTubeSearch` waits 400 ms (Enter searches at once), needs 2+ characters, shows
+  "Searching YouTube…" then up to 12 search rows (thumbnail/title/channel · views · age, LIVE
+  tag if live) or "No YouTube videos found." / "Couldn’t search YouTube right now."; clearing or
+  dropping below 2 chars returns to newest uploads. Esc clears text and stops propagation; a
+  second Esc closes the popover. Clicking a row calls `playYouTubeVideo`: closes the panel only
+  when it is a floating popover; in Desk it stays open and adds the video to the wall.
+- **Search helper:** `src/youtube-channel.js` exports `youtubeSearchUrl`, `youtubeSearchKey`,
+  `YOUTUBE_SEARCH_KEEP_MS` (10 min), `YOUTUBE_SEARCH_MIN` (2) and `searchYouTube(raw, { fetchImpl,
+  cache, inflight, now })`: r.jina.ai YouTube results -> `readYouTubeSearch`, validates ids,
+  caches per lowercase/space-normalised query for 10 min, shares in-flight promises, does not
+  cache failures, 15 s timeout. Background upload refresh redraws the panel whenever
+  `#youtube-menu` is open (Desk or popover).
+- **Palette:** after 2+ chars it runs `ensureYouTube()` (350 ms debounce, cached), adding a
+  **YouTube** group after Favorites and before Live channels with up to 4 rows (thumbnail via
+  `artPicture`, title, channel · views · age); clicking uses `closeAnd(addStream)` (Desk stays
+  open). While waiting, the loading hint/empty text says "Searching YouTube…" (or "and live
+  sources…"); failure quietly omits the group. **Actions → YouTube** row (laptop only) opens the
+  top-bar panel; Fix stream never runs YouTube search. Placeholder now "Find a channel, show,
+  game, video or action".
+- **Cost:** $0/month; free r.jina.ai reader, one request per paused query, cached 10 min.
+  Observed live: background channel refresh (68 stale favorites) can exhaust the per-IP reader
+  limit (HTTP 429); the panel shows the error state and the palette omits the section. Real query
+  "Premier League highlights" verified returning 12 real panel rows and 4 palette rows when not
+  throttled.
+
+### Verified
+- Local WebKit: top bar order tiktok → youtube → music, visible at 1440/1280/1024 (icon-only under
+  1120), no top-bar overflow; floating panel opens focused with newest rows; 1 char makes no
+  search call; typed 6-char query triggers one request; results 12 rows with filled 16:9 thumbs
+  and channel · views · age; clear returns newest uploads and hides ×; retype uses cache (no new
+  call); Esc clears then closes; outside click closes; stale slow response ignored; empty and
+  failure messages; Enter results in ~27 ms; clicking a result adds the YouTube URL and closes
+  the popover.
+- Desk on: top-bar YouTube switches Desk to YouTube; search fits at 300/380/620 with all six
+  tabs visible; searching and clicking a result adds the video while Desk stays on YouTube with
+  the query kept.
+- Palette: YouTube group after Favorites with 4 thumb/title/sub rows; click adds video and closes
+  palette; short query 0 requests; failure omits group; Actions → YouTube opens the panel; phone
+  390 hides the top-bar button and shows 4 YouTube palette rows with no overflow.
+- Node tests: 787 pass, including `searchYouTube` read/cache/expiry/failure/min-length test.
+- Live multigrid.club: top-bar order and floating panel focus/rect verified in the real browser;
+  real "Premier League highlights" query in an isolated live-code context returned 12 real panel
+  rows and 4 palette rows; error state verified under real 429; live Desk state restored to Guide
+  and test tab closed.
