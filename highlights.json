@@ -1,29 +1,6 @@
 {
- "updated": 1797295969513,
+ "updated": 1797297542497,
  "games": {
-  "401873109": {
-   "league": "NFL",
-   "title": "Patriots 9–10 Vikings",
-   "start": 1796951700000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "79_H9Smw_rM",
-     "title": "Minnesota Vikings vs New England Patriots Game Highlights | 2026 NFL Season Week 14",
-     "rank": 3.5
-    },
-    {
-     "id": "jQHj3GJuVxE",
-     "title": "New England Patriots vs. Minnesota Vikings Game Highlights | 2026 NFL Season",
-     "rank": 2.5
-    },
-    {
-     "id": "1h7tYm5VN4k",
-     "title": "Minnesota Vikings Game Highlights vs. New England Patriots | Week 14",
-     "rank": 2
-    }
-   ]
-  },
   "401873110": {
    "league": "NFL",
    "title": "Browns 27–13 Falcons",
@@ -562,7 +539,13 @@
    "title": "Hull 2–0 Spurs",
    "start": 1797278400000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "-H0R6mmfA80",
+     "title": "Hull City 2-0 Tottenham | Premier League Highlights",
+     "rank": 2
+    }
+   ]
   },
   "401879206": {
    "league": "Premier League",
@@ -1197,29 +1180,6 @@
     }
    ]
   },
-  "401937112": {
-   "league": "NBA",
-   "title": "Bucks 119–130 Raptors",
-   "start": 1796950800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "ZPnoLuaKMKU",
-     "title": "RAPTORS at BUCKS | FULL GAME HIGHLIGHTS | December 10, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "WkyBR9OdhlU",
-     "title": "Highlights: Bucks 119 - Raptors 130 | 12.10.26",
-     "rank": 2
-    },
-    {
-     "id": "WMUlc7hjttA",
-     "title": "Highlights: Tyler Herro Scores 25 Points vs. Raptors | 12.10.26",
-     "rank": 1
-    }
-   ]
-  },
   "401937113": {
    "league": "NBA",
    "title": "Suns 104–123 Thunder",
@@ -1297,24 +1257,6 @@
      "id": "lmv5p5F8TGU",
      "title": "Tari Eason (11 points) Highlights vs. LA Clippers",
      "rank": 0.5
-    }
-   ]
-  },
-  "401938765": {
-   "league": "NBA",
-   "title": "Mavericks 129–95 Trail Blazers",
-   "start": 1796950800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "x9aN7xeQvCE",
-     "title": "TRAIL BLAZERS at MAVERICKS | FULL GAME HIGHLIGHTS | December 10, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "G3-ldxpQp0k",
-     "title": "Game Highlights: Portland Trail Blazers 95, Dallas Mavericks 129 | Dec. 10, 2026",
-     "rank": 2
     }
    ]
   }
@@ -1566,12 +1508,6 @@
     "source": "DR Sports"
    },
    {
-    "id": "O64UXbw5wbg",
-    "title": "Arsenal will look to put the 'nail in the coffin' of Manchester United | The 2 Robbies Podcast",
-    "published": 1797264022000,
-    "source": "NBC Sports"
-   },
-   {
     "id": "6B5OkAT2fNw",
     "title": "Mbeumo Is RIGHT! Rashford MUST Start! 5 Things We Learned",
     "published": 1797254195000,
@@ -1612,12 +1548,6 @@
     "title": "Manchester United Are The WORST Team In The Premier League...",
     "published": 1797236138000,
     "source": "Culture Cams"
-   },
-   {
-    "id": "G-UyzbG93K4",
-    "title": "Relegation reality hits Man United; Maresca’s chaotic Chelsea reunion | The 2 Robbies Podcast (FULL)",
-    "published": 1797214940000,
-    "source": "NBC Sports"
    },
    {
     "id": "n2f_uJYOQZI",
