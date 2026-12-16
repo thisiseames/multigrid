@@ -7407,3 +7407,86 @@ body.is-phone .music-samples-full { height: 40px; padding: 0 15px; font-size: 12
 
 /* Home always covers the stream's GUIDE tab (the overlay code also stands down while Home is shown). */
 #stage:has(.home:not([hidden])) .channel-overlay { display: none !important; }
+
+/* =====================================================================
+   Music extras: sleep timer menu (full screen), related songs in Up next,
+   other performances shelf in About.
+   ===================================================================== */
+.music-sleep-menu { position: fixed; z-index: 190; width: 232px; padding: 6px; border-radius: 14px; background: #0c0c0f; border: 1px solid rgba(255, 255, 255, .12); box-shadow: 0 20px 48px rgba(0, 0, 0, .6); color: #f5f5f7; display: flex; flex-direction: column; gap: 2px; }
+.music-sleep-item { width: 100%; height: 38px; display: flex; align-items: center; gap: 10px; padding: 0 10px; border: 0; border-radius: 9px; background: transparent; color: rgba(255, 255, 255, .82); font: inherit; font-size: 13px; font-weight: 600; text-align: left; cursor: pointer; }
+.music-sleep-item:hover, .music-sleep-item:focus-visible { background: rgba(255, 255, 255, .08); color: #fff; outline: none; }
+.music-sleep-item.is-on { color: #fff; }
+.music-sleep-item > svg { width: 15px; height: 15px; opacity: .7; flex: none; }
+.music-sleep-label { flex: 1; min-width: 0; }
+.music-sleep-check { flex: none; width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; }
+.music-sleep-check svg { width: 15px; height: 15px; opacity: 1; }
+.music-sleep-note { margin: 4px 8px 4px; font-size: 11.5px; font-weight: 500; color: rgba(255, 255, 255, .5); }
+.music-sleep-item.is-on .music-sleep-label { font-weight: 700; }
+
+.music-upnext-related { margin-top: 6px; padding-top: 2px; border-top: 1px solid rgba(255, 255, 255, .07); }
+.music-upnext-related .music-upnext-row { padding-right: 0; }
+.music-upnext-related .music-more-button { width: 30px; height: 30px; }
+
+.music-performances { margin-top: 4px; }
+.music-performances-title { margin: 0 0 10px; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .42); }
+.music-page .music-artist-section ul.music-performances-list { display: flex; flex-direction: row; gap: 12px; overflow-x: auto; margin: 0 -2px; padding: 2px 2px 8px; list-style: none; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .16) transparent; }
+.music-performance-li { flex: 0 0 190px; min-width: 0; scroll-snap-align: start; }
+.music-page .music-performance-card { width: 100%; display: flex; flex-direction: column; gap: 5px; padding: 0; border: 0; background: transparent; text-align: left; color: inherit; cursor: pointer; transition: transform .18s ease; }
+.music-performance-card:hover { transform: translateY(-2px); }
+.music-performance-art { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #15151a; box-shadow: 0 10px 24px rgba(0, 0, 0, .3), 0 0 0 1px rgba(255, 255, 255, .06); }
+.music-performance-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.music-performance-art .music-static-play { left: 8px; bottom: 8px; width: 28px; height: 28px; }
+.music-performance-card b { width: 100%; font-size: 12.5px; font-weight: 650; line-height: 1.3; color: #f5f5f7; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.music-performance-card small { width: 100%; font-size: 11px; color: rgba(255, 255, 255, .5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.is-phone .music-page .music-artist-section ul.music-performances-list { margin: 0 -16px; padding: 2px 16px 8px; scroll-padding-left: 16px; }
+body.is-phone .music-performance-li { flex: 0 0 162px; }
+@media (hover: none) {
+  .music-performance-card:hover { transform: none; }
+}
+
+/* =====================================================================
+   Music Activity: bell + unread dot in the Music top bar, and its sheet
+   (new releases and new music videos since the last look).
+   ===================================================================== */
+.music-page .music-head-activity { position: relative; }
+.music-page .music-head-activity.has-unread { color: #fff; }
+.music-activity-dot { position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; border-radius: 50%; background: #ff5a5f; box-shadow: 0 0 0 2px #09090b; pointer-events: none; }
+.music-activity-dot[hidden] { display: none; }
+.music-activity-box { width: min(620px, calc(100vw - 24px)); max-width: calc(100vw - 24px); max-height: min(86dvh, 820px); padding: 0; border-radius: 20px; background: #0b0b0f; border: 1px solid rgba(255, 255, 255, .1); box-shadow: 0 28px 70px rgba(0, 0, 0, .6); color: #f5f5f7; overflow: hidden; }
+.music-activity-box[open] { display: flex; flex-direction: column; }
+.music-activity-head { flex: none; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 16px 12px 14px 20px; border-bottom: 1px solid rgba(255, 255, 255, .07); }
+.music-activity-head-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.music-activity-kicker { font-size: 10px; font-weight: 750; letter-spacing: .18em; color: rgba(255, 255, 255, .45); }
+.music-activity-head-text b { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+.music-activity-head-text small { font-size: 12.5px; color: rgba(255, 255, 255, .5); }
+.music-activity-head > button { flex: none; width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .08); background: rgba(255, 255, 255, .055); color: rgba(255, 255, 255, .8); cursor: pointer; }
+.music-activity-head > button:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+.music-activity-head > button svg { width: 16px; height: 16px; }
+.music-activity-body { flex: 1; min-height: 0; overflow-y: auto; padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 20px; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .16) transparent; }
+.music-activity-section-title { margin: 0 0 10px; font-size: 11.5px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: rgba(255, 255, 255, .45); }
+.music-activity-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.music-activity-row { display: flex; align-items: center; gap: 12px; padding: 8px 6px; border-radius: 12px; min-width: 0; }
+.music-activity-row:hover { background: rgba(255, 255, 255, .04); }
+.music-activity-art { flex: none; width: 52px; height: 52px; border-radius: 10px; overflow: hidden; background: #15151a; }
+.music-activity-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.music-activity-art .music-monogram { font-size: 13px; padding: 4px; }
+.music-activity-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.music-activity-text b { display: flex; align-items: center; gap: 7px; min-width: 0; font-size: 14px; font-weight: 650; color: #f5f5f7; white-space: nowrap; }
+.music-activity-text b > span:first-child { overflow: hidden; text-overflow: ellipsis; }
+.music-activity-text small { font-size: 11.5px; color: rgba(255, 255, 255, .52); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.music-activity-new { flex: none; padding: 2px 6px; border-radius: 999px; background: #f5f5f7; color: #09090b; font-size: 9px; font-weight: 800; letter-spacing: .08em; }
+.music-activity-actions { flex: none; display: flex; align-items: center; gap: 6px; }
+.music-activity-actions .nr-btn { height: 30px; min-height: 30px; padding: 0 12px; font-size: 11.5px; }
+.music-activity-foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px 14px 20px; border-top: 1px solid rgba(255, 255, 255, .07); background: rgba(255, 255, 255, .02); }
+.music-activity-foot small { font-size: 12px; color: rgba(255, 255, 255, .45); }
+.music-activity-open { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; border: 0; border-radius: 999px; background: #f5f5f7; color: #09090b; font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+.music-activity-open:hover { background: #fff; }
+.music-activity-open svg { width: 15px; height: 15px; }
+body.is-phone .music-activity-box[open] { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0; }
+body.is-phone .music-activity-head { padding: 12px 8px 12px 16px; }
+body.is-phone .music-activity-head > button { width: 44px; height: 44px; }
+body.is-phone .music-activity-body { padding: 14px 12px calc(18px + env(safe-area-inset-bottom)); }
+body.is-phone .music-activity-foot { padding: 10px 12px calc(12px + env(safe-area-inset-bottom)) 16px; }
+body.is-phone .music-activity-art { width: 46px; height: 46px; }
+body.is-phone .music-activity-row { gap: 9px; padding: 7px 2px; }
+body.is-phone .music-activity-actions .nr-btn { padding: 0 10px; }
