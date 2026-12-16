@@ -12466,7 +12466,8 @@ document.addEventListener('keydown', (event) => {
     return;
   }
   if (!musicPageOpen) return;
-  if (document.querySelector('.popover:not([hidden])')) return;
+  // A popover tucked inside the hidden Desk doesn't count; only one actually on screen.
+  if ([...document.querySelectorAll('.popover:not([hidden])')].some((popover) => popover.getClientRects().length > 0)) return;
   event.preventDefault();
   event.stopPropagation();
   closeMusicPage({ focus: true });
@@ -13534,12 +13535,14 @@ function setMusicPageOpen(open, { focus = false } = {}) {
     musicPageOpen = true;
     page.hidden = false;
     document.body.classList.add('music-page-open');
+    syncDeskAside();
     buildMusicPage();
     warmMusicPlayer();
   } else {
     musicPageOpen = false;
     page.hidden = true;
     document.body.classList.remove('music-page-open');
+    syncDeskAside();
   }
   const button = $('music-button');
   button?.setAttribute('aria-expanded', String(musicPageOpen));
@@ -15414,6 +15417,7 @@ function drawEditHome() {
 function syncHome(show) {
   const home = $('home');
   clearTimeout(homeTimer);
+  syncDeskAside();
   // The Vertical Room steps aside with the wall while Home shows, and comes back as it was (notes/plans/vertical-room.md).
   const room = $('live-room');
   if (room) {
@@ -21829,6 +21833,7 @@ $('palette-button').addEventListener('click', () => {
 document.addEventListener('keydown', (event) => {
   if (!(event.metaKey || event.ctrlKey) || event.altKey || event.shiftKey || event.key.toLocaleLowerCase() !== 'k') return;
   event.preventDefault();
+  if (musicPageOpen) closeMusicPage();
   if (deskOn) showDeskPanel('search');
   else openPalette();
 });
@@ -22533,7 +22538,12 @@ function buildMoreMenu() {
     onPhoneScreen() ? null : switchRow('Fill wall', 'expand', wallFill, () => { toggleWallFill(); buildMoreMenu(); }),
     switchRow('Channel overlay', 'guide', isChannelOverlayOn(), () => { setChannelOverlayOn(!isChannelOverlayOn()); buildMoreMenu(); }),
     onPhoneScreen() ? null : switchRow('Daypart home', 'today', daypartPreview, () => setDaypartHome(!daypartPreview)),
-    onPhoneScreen() ? null : switchRow('Desk', 'desk', deskOn, () => { setDesk(!deskOn); buildMoreMenu(); }),
+    onPhoneScreen() ? null : switchRow('Desk', 'desk', deskOn, () => {
+      // Turning Desk on while Home is showing returns to the wall, where Desk lives.
+      if (!deskOn && homeOpen) { homeOpen = false; render(); }
+      setDesk(!deskOn);
+      buildMoreMenu();
+    }),
     onPhoneScreen() ? null : switchRow('RedZone', 'expand', isRedZoneOn(), () => { toggleRedZone(); buildMoreMenu(); }),
     !onPhoneScreen() && canPopOutGrid() && streamCount(ws) ? row(isGridPoppedOut() ? 'Bring grid back' : 'Pop out grid', 'popout', then(popOutWholeGrid)) : null,
     row(audible ? 'Mute all' : 'Unmute all', audible ? 'muted' : 'sound', () => { muteAll(); buildMoreMenu(); }),
@@ -23505,6 +23515,46 @@ const DESK_KEY = 'multigrid.desk.v1';
 const DESK_PANELS = new Set(['today', 'reader', 'sports', 'guide', 'youtube', 'search']);
 const DESK_SPORTS = new Set(['games', 'standings', 'transfers', 'team']);
 const deskPanels = new Set();
+let deskPaused = false; // Desk steps aside while Home or the Music page is in front, then comes back as it was.
+let deskDialogPaused = false; // A Desk Guide/Search dialog was closed to step aside, to reopen on return.
+
+/** Whether Desk should step aside for a full-page view: the Music page, or Home when it is open. */
+function deskStepsAside() {
+  return Boolean(musicPageOpen || homeOpen);
+}
+
+/** Hides or restores Desk without changing the Desk switch, so Home and Music get the whole width. */
+function syncDeskAside() {
+  const aside = deskStepsAside();
+  if (aside === deskPaused) return;
+  deskPaused = aside;
+  if (!deskOn) return;
+  const desk = $('desk');
+  if (aside) {
+    // Guide and Search are dialogs; close them while away so they can't sit above Music or Home.
+    for (const panel of [...deskPanels]) {
+      if (panel.tagName === 'DIALOG' && panel.open) {
+        deskMoving = true;
+        try { panel.close(); } finally { deskMoving = false; }
+        deskDialogPaused = true;
+      }
+    }
+  }
+  document.body.classList.toggle('is-desk', !aside);
+  if (desk) desk.hidden = aside;
+  if (!aside) {
+    applyDeskWidth(deskWidth);
+    if (deskDialogPaused) {
+      const paused = deskPanel;
+      requestAnimationFrame(() => {
+        if (!deskDialogPaused || deskPaused || !deskOn || musicPageOpen || homeOpen) return;
+        deskDialogPaused = false;
+        if (deskPanel === paused) showDeskPanel(paused, deskSport, { keepHome: true });
+      });
+    }
+  }
+  requestAnimationFrame(() => grid.fit());
+}
 
 function readDeskState() {
   try {
@@ -23568,8 +23618,14 @@ function mountDeskPopover(menu, build) {
   deskPanels.add(menu);
 }
 
-function showDeskPanel(kind, sport = null) {
+function showDeskPanel(kind, sport = null, { keepHome = false } = {}) {
   if (!deskOn) return;
+  // Asking for a Desk panel from Home goes back to the wall with that panel in Desk.
+  if (homeOpen && !keepHome) {
+    homeOpen = false;
+    render();
+  }
+  deskDialogPaused = false;
   const panel = DESK_PANELS.has(kind) ? kind : 'today';
   deskPanel = panel;
   if (panel === 'sports' && DESK_SPORTS.has(sport)) deskSport = sport;
@@ -23610,20 +23666,21 @@ function setDesk(on, options = {}) {
   }
   const next = Boolean(on);
   if (next === deskOn) {
-    if (next && options.panel) showDeskPanel(options.panel, options.sport);
+    if (next && options.panel) showDeskPanel(options.panel, options.sport, { keepHome: Boolean(options.keepHome) });
     return;
   }
   deskOn = next;
-  document.body.classList.toggle('is-desk', deskOn);
+  deskPaused = deskStepsAside();
+  document.body.classList.toggle('is-desk', deskOn && !deskPaused);
   const desk = $('desk');
-  if (desk) desk.hidden = !deskOn;
+  if (desk) desk.hidden = !deskOn || deskPaused;
   if (deskOn) {
     closePopovers();
     if (xr.id) closeXRay();
     syncGameMode();
     paintRoom();
     applyDeskWidth(deskWidth);
-    showDeskPanel(options.panel || deskPanel || 'today', options.sport || deskSport);
+    showDeskPanel(options.panel || deskPanel || 'today', options.sport || deskSport, { keepHome: Boolean(options.keepHome) });
   } else {
     clearDeskPanel();
     setDeskTab('');
@@ -23631,6 +23688,7 @@ function setDesk(on, options = {}) {
     paintRoom();
     requestAnimationFrame(() => grid.fit());
   }
+  if (deskOn && deskPaused) requestAnimationFrame(() => grid.fit());
   saveDeskState();
   if (!$('more-menu').hidden) buildMoreMenu();
 }
@@ -23679,10 +23737,10 @@ function openDeskSearch() {
 
 // A closed Guide or Search returns the Desk to Today instead of leaving an empty column.
 $('guide-dialog').addEventListener('close', () => {
-  if (!deskMoving && deskOn && $('guide-dialog').classList.contains('is-desk-panel')) showDeskPanel('today');
+  if (!deskMoving && !deskPaused && deskOn && $('guide-dialog').classList.contains('is-desk-panel')) showDeskPanel('today');
 });
 $('palette').addEventListener('close', () => {
-  if (!deskMoving && deskOn && $('palette').classList.contains('is-desk-panel')) showDeskPanel('today');
+  if (!deskMoving && !deskPaused && deskOn && $('palette').classList.contains('is-desk-panel')) showDeskPanel('today');
 });
 
 for (const tab of document.querySelectorAll('.desk-tab')) {
@@ -23726,7 +23784,7 @@ function initDesk() {
   deskPanel = DESK_PANELS.has(saved.panel) ? saved.panel : 'today';
   deskSport = DESK_SPORTS.has(saved.sport) ? saved.sport : 'games';
   applyDeskWidth(deskWidth);
-  if (saved.on === true && !onPhoneScreen()) setDesk(true, { panel: deskPanel, sport: deskSport });
+  if (saved.on === true && !onPhoneScreen()) setDesk(true, { panel: deskPanel, sport: deskSport, keepHome: true });
   else {
     $('desk').hidden = true;
     document.body.classList.remove('is-desk');
