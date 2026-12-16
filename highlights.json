@@ -1,5 +1,5 @@
 {
- "updated": 1797459426156,
+ "updated": 1797460980248,
  "games": {
   "401873110": {
    "league": "NFL",
@@ -1131,6 +1131,27 @@
      "rank": 2
     }
    ]
+  },
+  "401932163": {
+   "league": "Carabao Cup",
+   "title": "C Palace 1–0 Sunderland",
+   "start": 1797449400000,
+   "sources": "feeds",
+   "videos": []
+  },
+  "401932185": {
+   "league": "Carabao Cup",
+   "title": "Man City 5–0 Bradford",
+   "start": 1797364800000,
+   "sources": "feeds",
+   "videos": []
+  },
+  "401932187": {
+   "league": "Carabao Cup",
+   "title": "Liverpool 4–2 Bournemouth",
+   "start": 1797451200000,
+   "sources": "feeds",
+   "videos": []
   }
  },
  "clubs": {
@@ -1327,7 +1348,13 @@
   "seriea:17530": "",
   "seriea:3997": "",
   "seriea:109": "UC9nwpWq73kl4e2a51d1aCog",
-  "seriea:2925": "UCKPvGWyCL62gKy-i_Fz_CJA"
+  "seriea:2925": "UCKPvGWyCL62gKy-i_Fz_CJA",
+  "carabao:364": "UC9LQwHZoucFT94I2h6JOcjw",
+  "carabao:349": "UCeOCuVSSweaEj6oVtJZEKQw",
+  "carabao:384": "UCWB9N0012fG6bGyj486Qxmg",
+  "carabao:366": "UCrw-7k6yJc0EMJdf-0BAkoQ",
+  "carabao:382": "",
+  "carabao:387": ""
  },
  "club": {
   "360": [
@@ -1612,18 +1639,6 @@
     "title": "99% sure 🤔",
     "published": 1797155970000,
     "source": "Stephen Howson"
-   },
-   {
-    "id": "Jp79BJjJbPM",
-    "title": "Barcelona Fans Are Ungrateful, They Don’t Deserve Hansi Flick💔",
-    "published": 1797114847000,
-    "source": "Adikastakes"
-   },
-   {
-    "id": "lzFQ8LqKamc",
-    "title": "Palace vs Manchester United: Victory Takes Poch's Men Out of the Bottom Three",
-    "published": 1797114589000,
-    "source": "No Question About That"
    }
   ]
  }
