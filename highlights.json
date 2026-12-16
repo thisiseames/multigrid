@@ -1,5 +1,5 @@
 {
- "updated": 1797431180585,
+ "updated": 1797432768830,
  "games": {
   "401873110": {
    "league": "NFL",
@@ -746,13 +746,6 @@
     }
    ]
   },
-  "401884701": {
-   "league": "Bundesliga",
-   "title": "Paderborn 1–4 Elversberg",
-   "start": 1797085800000,
-   "sources": "feeds",
-   "videos": []
-  },
   "401884702": {
    "league": "Bundesliga",
    "title": "Bremen 0–3 Leverkusen",
@@ -765,13 +758,6 @@
      "rank": 3
     }
    ]
-  },
-  "401884703": {
-   "league": "Bundesliga",
-   "title": "Cologne 4–1 RB Leipzig",
-   "start": 1797085800000,
-   "sources": "feeds",
-   "videos": []
   },
   "401884705": {
    "league": "Bundesliga",
@@ -818,26 +804,6 @@
     {
      "id": "0byKlahtybw",
      "title": "Hoffenheim Ends Bayern's Unbeaten Run! | HOFFENHEIM - FC BAYERN | Highlights | MD 13 – Bundesliga",
-     "rank": 3
-    }
-   ]
-  },
-  "401884708": {
-   "league": "Bundesliga",
-   "title": "Stuttgart 2–1 Union Berlin",
-   "start": 1797085800000,
-   "sources": "feeds",
-   "videos": []
-  },
-  "401884709": {
-   "league": "Bundesliga",
-   "title": "Dortmund 4–2 Augsburg",
-   "start": 1797085800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "IO8AQt8GMF0",
-     "title": "INSANE First Half! | BORUSSIA DORTMUND - FC AUGSBURG | Highlights | Matchday 13 – Bundesliga",
      "rank": 3
     }
    ]
