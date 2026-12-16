@@ -6041,7 +6041,7 @@ body.is-phone .gtl-hero .ghero-wrap { margin: 8px 8px 10px; }
 .popular-empty { margin: 0; padding: 12px 48px; font-size: 13px; color: rgba(255, 255, 255, .6); }
 
 /* See all: the full poster grid for the chosen service and Movies/Shows. */
-.popular-box { width: min(940px, calc(100vw - 20px)); max-height: min(88dvh, 860px); padding: 16px; display: flex; flex-direction: column; }
+.popular-box { width: min(940px, calc(100vw - 20px)); max-height: min(88dvh, 860px); padding: 16px; flex-direction: column; }
 .popular-box[open] { display: flex; }
 .popular-box .ch-head { flex: none; margin-bottom: 4px; }
 .popular-box .ch-head h2 { font-size: 18px; }
