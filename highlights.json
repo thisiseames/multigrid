@@ -1,5 +1,5 @@
 {
- "updated": 1797437476865,
+ "updated": 1797439031468,
  "games": {
   "401873110": {
    "league": "NFL",
@@ -377,13 +377,6 @@
      "rank": 2
     }
    ]
-  },
-  "401876370": {
-   "league": "Ligue 1",
-   "title": "PSG 2–0 Paris FC",
-   "start": 1797092100000,
-   "sources": "feeds",
-   "videos": []
   },
   "401876371": {
    "league": "Ligue 1",
@@ -1613,12 +1606,6 @@
     "title": "Ayden Heaven... It's OVER.",
     "published": 1797269287000,
     "source": "Stephen Howson"
-   },
-   {
-    "id": "70UwNgYoy_g",
-    "title": "Kaveh Solhekol Q&A | Manchester City appeal & Man Utd relegation crisis assessed",
-    "published": 1797267606000,
-    "source": "Sky Sports News"
    },
    {
     "id": "ZrCekZX_wM4",
