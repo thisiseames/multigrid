@@ -1,5 +1,5 @@
 {
- "updated": 1797407660157,
+ "updated": 1797409214552,
  "games": {
   "401873110": {
    "league": "NFL",
@@ -1386,7 +1386,23 @@
    "title": "Trail Blazers 111–120 Nuggets",
    "start": 1797393600000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "pUZyUhQgXNI",
+     "title": "NUGGETS at TRAIL BLAZERS | FULL GAME HIGHLIGHTS | December 15, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "jHf69xD_ZUA",
+     "title": "Game Highlights: Portland Trail Blazers 111, Denver Nuggets 120 | Dec. 15, 2026",
+     "rank": 2.5
+    },
+    {
+     "id": "c9toMJS3p2U",
+     "title": "Nikola Jokić 30-BALL! | Game Highlights DEN vs. POR",
+     "rank": 2
+    }
+   ]
   }
  },
  "clubs": {
@@ -1587,6 +1603,12 @@
  },
  "club": {
   "360": [
+   {
+    "id": "uPQ5lYFns0E",
+    "title": "Bottom by Christmas? United's Slide Into Disaster",
+    "published": 1797408038000,
+    "source": "No Question About That"
+   },
    {
     "id": "P2O2xXHFkQo",
     "title": "Barcelona Is Too Good at Football, It's Actually Depressing💔",
@@ -1904,12 +1926,6 @@
     "title": "BIGGEST GAME OF THE SEASON! Crystal Palace Vs Manchester United | Match Preview",
     "published": 1797076809000,
     "source": "Stretford Paddock"
-   },
-   {
-    "id": "adfKSiYFrAQ",
-    "title": "One Game. Six Pointer. MUST Win.",
-    "published": 1797062418000,
-    "source": "Stephen Howson"
    }
   ]
  }
