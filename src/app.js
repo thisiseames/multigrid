@@ -13411,8 +13411,8 @@ function buildMusicPage({ keepScroll = false } = {}) {
       albumsSection,
       musicSinglesSection(group),
       musicVideosSection(group),
-      onScreenSection(group),
       onStageSection(group),
+      onScreenSection(group),
       fansSection(group.channel.name, null, { mode: 'artist', group }));
   } else if (mode === 'discover') {
     const artist = musicMenuView.artist;
@@ -15596,8 +15596,8 @@ function openMusicArtist(group, holder) {
     group.singles?.length ? el('section', { class: 'music-artist-section' },
       el('h3', { textContent: 'Singles' }),
       el('ul', {}, ...group.singles.map((single) => row({ ...single, name: musicAlbumTitle(channel.name, single.name) }, 'Single', true)))) : null,
-    onScreenSection(group),
     onStageSection(group),
+    onScreenSection(group),
   ].filter(Boolean));
   box.addEventListener('close', () => box.remove());
   document.body.append(box);
