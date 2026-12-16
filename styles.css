@@ -293,13 +293,12 @@ body.is-fullscreen.show-bar .topbar { transform: none; }
   flex: none;
   height: 32px;
   padding: 0 10px 0 6px;
-  border-radius: 9px;
-  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: #000;
   display: flex;
   align-items: center;
   gap: 6px;
-  background: var(--raised);
-  border-radius: 7px;
 }
 .channel-mute { width: 26px; height: 26px; flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 5px; color: var(--text-2); }
 .channel-mute:hover { background: var(--hover); }
