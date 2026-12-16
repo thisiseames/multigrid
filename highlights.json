@@ -1,5 +1,5 @@
 {
- "updated": 1797395255093,
+ "updated": 1797396815420,
  "games": {
   "401873110": {
    "league": "NFL",
@@ -1373,7 +1373,13 @@
    "title": "Cavaliers 113–117 Spurs",
    "start": 1797382800000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "vRX9vIsr50w",
+     "title": "SPURS at CAVALIERS | FULL GAME HIGHLIGHTS | December 15, 2026",
+     "rank": 3.5
+    }
+   ]
   }
  },
  "clubs": {
