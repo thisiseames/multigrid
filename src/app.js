@@ -12262,6 +12262,9 @@ function syncMusicBig() {
     dock.setAttribute('aria-label', on ? 'Now playing' : 'Music player');
   }
   document.body.classList.toggle('music-big-open', on);
+  // Desktop full screen: the Lyrics column becomes a right-hand panel over the overlay, and the
+  // overlay's content shifts left so the video and controls never sit under it.
+  document.body.classList.toggle('music-big-lyrics', Boolean(on && !document.body.classList.contains('is-phone') && typeof lyr !== 'undefined' && lyr.open));
   for (const node of document.querySelectorAll('.music-now-expand')) {
     node.hidden = !musicState;
     node.disabled = !musicState;
@@ -12450,6 +12453,7 @@ function closeLyrics() {
   if (box?.open) box.close();
   $('gamebar').hidden = !(isGameOn() && !onPhoneScreen());
   lyricsButtonSync();
+  syncMusicBig();
 }
 
 function paintLyricsNote(text) {
