@@ -1,5 +1,5 @@
 {
- "updated": 1797442159441,
+ "updated": 1797443734049,
  "games": {
   "401873110": {
    "league": "NFL",
@@ -436,24 +436,6 @@
     }
    ]
   },
-  "401878742": {
-   "league": "Premier League",
-   "title": "Man City 3–3 Chelsea",
-   "start": 1797096600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "7EzjM_gBS0A",
-     "title": "Manchester City vs. Chelsea FC | PREMIER LEAGUE HIGHLIGHTS | Week 15 | Fubo Canada",
-     "rank": 3.5
-    },
-    {
-     "id": "d3AW4fuFVQU",
-     "title": "Manchester City 3-3 Chelsea | HIGHLIGHTS | Premier League 26/27",
-     "rank": 2
-    }
-   ]
-  },
   "401878745": {
    "league": "Premier League",
    "title": "Brighton 2–1 Everton",
@@ -580,19 +562,6 @@
     }
    ]
   },
-  "401882770": {
-   "league": "LaLiga",
-   "title": "Málaga 0–6 Barcelona",
-   "start": 1797096600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "6kxiTQhYCzk",
-     "title": "MÁLAGA CF 0 - 6 FC BARCELONA | RESUMEN LALIGA EA SPORTS",
-     "rank": 3.5
-    }
-   ]
-  },
   "401882772": {
    "league": "LaLiga",
    "title": "Espanyol 1–1 Celta Vigo",
@@ -674,24 +643,6 @@
     {
      "id": "Aw18JRIHk30",
      "title": "Kofane Sends Bayer Second! | WERDER BREMEN - BAYER LEVERKUSEN | Highlights | MD 13 – Bundesliga",
-     "rank": 3
-    }
-   ]
-  },
-  "401884705": {
-   "league": "Bundesliga",
-   "title": "Gladbach 2–2 Frankfurt",
-   "start": 1797096600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "7RBRmlnKu3I",
-     "title": "Twice Down, Never Out! | BORUSSIA M'GLADBACH - EINTRACHT FRANKFURT | Highlights | MD 13 – Bundesliga",
-     "rank": 3
-    },
-    {
-     "id": "Udhc-UZuxr0",
-     "title": "Frankfurt Fights Back! | BORUSSIA M'GLADBACH - EINTRACHT FRANKFURT | Highlights | MD 13 – Bundesliga",
      "rank": 3
     }
    ]
