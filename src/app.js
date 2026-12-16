@@ -5948,9 +5948,10 @@ async function falAddAlbum(item, button) {
     // A "Topic" channel comes as /channel/UC…; an official one as /@handle (its id read from its page).
     const direct = String(about?.author_url || '').match(/\/channel\/(UC[\w-]{22})/)?.[1] || '';
     const handle = direct ? '' : channelHandle(about);
-    const channel = direct || (handle ? (await loadYouTubeChannel(handle).catch(() => null))?.header?.id : '');
+    const page = direct ? null : await loadYouTubeChannel(handle).catch(() => null);
+    const channel = direct || page?.header?.id || '';
     if (!channel) { toast(`Couldn't find ${capsToTitle(item.folder)}'s YouTube channel.`); return; }
-    saveFavorite(`https://www.youtube.com/channel/${channel}/videos`, item.folder, 'MUSIC');
+    await saveMusicArtistChannel(channel, item.folder, page?.header?.avatar || '');
     saveFavorite(album.input, album.name, 'MUSIC', undefined, album.poster);
     refreshFavorites();
     toast(`Added ${item.title}: ${capsToTitle(item.folder)} is in your Music now.`);
@@ -6202,6 +6203,7 @@ async function pickAddArtist(item, button) {
     let song = null;
     let id = '';
     let channel = '';
+    let avatar = '';
     for (const candidate of (item.tops || []).slice(0, 3)) {
       const video = await songLink({ title: candidate.title, artist: item.name }).catch(() => '');
       const about = video ? await ytOembed(video) : null;
@@ -6210,11 +6212,12 @@ async function pickAddArtist(item, button) {
       if (!about || !squash(about.author_name).includes(squash(item.name))) continue;
       const direct = String(about?.author_url || '').match(/\/channel\/(UC[\w-]{22})/)?.[1] || '';
       const handle = direct ? '' : channelHandle(about);
-      const found = direct || (handle ? (await loadYouTubeChannel(handle).catch(() => null))?.header?.id : '');
-      if (found) { song = candidate; id = video; channel = found; break; }
+      const page = handle ? await loadYouTubeChannel(handle).catch(() => null) : null;
+      const found = direct || page?.header?.id || '';
+      if (found) { song = candidate; id = video; channel = found; avatar = page?.header?.avatar || ''; break; }
     }
     if (!channel) { toast(`Couldn't find ${item.name}'s YouTube channel.`); return; }
-    saveFavorite(`https://www.youtube.com/channel/${channel}/videos`, folder, 'MUSIC');
+    await saveMusicArtistChannel(channel, folder, avatar);
     // Their best-known album; if YouTube Music has none by that name, the song itself as a single. An artist
     // card needs one or the other to show in Music.
     let album = false;
@@ -11286,6 +11289,98 @@ const musicFirstPoster = (group) => group?.albums?.find((item) => item.poster)?.
   || group?.singles?.find((item) => item.poster)?.poster || '';
 const musicLibraryPoster = (groups) => groups.map(musicFirstPoster).find(Boolean) || '';
 const musicPlayingCover = () => musicCurrentTrack()?.cover || musicState?.cover || '';
+
+/* Music artist photos: the channel's own picture, kept on its channel favourite (the way the Music pack's
+   artists are), so a newly added artist shows a photo on their card instead of a video frame or a monogram. */
+const MUSIC_PHOTO_RETRY = 10 * 60 * 1000;
+const MUSIC_PHOTO_FAIL = 60 * 1000;
+const musicPhotoTried = new Map();
+let musicPhotoRun = null;
+let musicPhotoRetryTimer = 0;
+const musicAvatar = (url) => (/^https:\/\//.test(url || '') ? url.replace(/=s\d+(-|$)/, '=s400$1') : '');
+function musicChannelIdOf(input) {
+  const source = parseSource(input || '');
+  if (source.kind !== 'youtube' || !isYouTubeChannelPage(input)) return '';
+  const yt = source.youtube || {};
+  if (/^UC[\w-]{22}$/.test(yt.channel || '')) return yt.channel;
+  // A channel saved as its uploads feed ("…/channel/UC…/videos") comes through as list "UU…".
+  if (/^UU[\w-]{22}$/.test(yt.list || '')) return `UC${yt.list.slice(2)}`;
+  return String(input || '').match(/\/channel\/(UC[\w-]{22})/)?.[1] || '';
+}
+function fetchMusicChannelPhoto(channelId) {
+  if (!/^UC[\w-]{22}$/.test(channelId)) return Promise.resolve('');
+  const tried = musicPhotoTried.get(channelId);
+  if (tried && Date.now() - tried.at < (tried.error ? MUSIC_PHOTO_FAIL : MUSIC_PHOTO_RETRY)) return Promise.resolve(tried.url);
+  return loadYouTubeChannel(channelId, { tab: 'videos' })
+    .then((data) => {
+      const avatar = musicAvatar(data?.header?.avatar);
+      musicPhotoTried.set(channelId, { at: Date.now(), url: avatar, error: false });
+      return avatar;
+    })
+    .catch(() => {
+      musicPhotoTried.set(channelId, { at: Date.now(), url: '', error: true });
+      return '';
+    });
+}
+function saveMusicArtistPhoto(input, url) {
+  if (!url) return false;
+  const item = listFavorites().find((favorite) => favorite.input === input);
+  if (!item || item.poster || item.logo) return false;
+  return saveFavorite(item.input, item.name, item.group, undefined, url);
+}
+function repaintMusicPage() {
+  if (musicPageOpen && $('music-page') && !$('music-page').hidden) buildMusicPage({ keepScroll: true });
+}
+/** Adds a MUSIC artist channel with its channel photo; when the photo isn't known yet it is filled in a moment later. */
+async function saveMusicArtistChannel(channelId, name, avatar = '') {
+  if (!/^UC[\w-]{22}$/.test(channelId)) return false;
+  const input = `https://www.youtube.com/channel/${channelId}/videos`;
+  if (!saveFavorite(input, name, 'MUSIC', undefined, musicAvatar(avatar) || undefined)) return false;
+  if (!avatar) {
+    fetchMusicChannelPhoto(channelId).then((url) => {
+      if (saveMusicArtistPhoto(input, url)) repaintMusicPage();
+    });
+  }
+  return true;
+}
+const musicArtistsMissingPhoto = () => listFavorites().filter((item) => (
+  String(item.group || '').trim().toLocaleLowerCase() === 'music' && !item.poster && !item.logo && Boolean(musicChannelIdOf(item.input))
+));
+const musicPhotoWait = (item) => {
+  const tried = musicPhotoTried.get(musicChannelIdOf(item.input));
+  return tried ? Math.max(0, (tried.error ? MUSIC_PHOTO_FAIL : MUSIC_PHOTO_RETRY) - (Date.now() - tried.at)) : 0;
+};
+/** A failed ask (usually a busy reader) is tried again in a minute while Music is open; a channel with no photo is left alone. */
+function scheduleMusicPhotoRetry(items) {
+  if (musicPhotoRetryTimer) return;
+  const waits = items
+    .map((item) => ({ tried: musicPhotoTried.get(musicChannelIdOf(item.input)), wait: musicPhotoWait(item) }))
+    .filter(({ tried, wait }) => tried?.error && wait > 0)
+    .map(({ wait }) => wait);
+  if (!waits.length) return;
+  musicPhotoRetryTimer = setTimeout(() => { musicPhotoRetryTimer = 0; ensureMusicArtistPhotos(); }, Math.min(...waits) + 500);
+}
+/** Fills in the photos of Music artist channels that don't have one yet, in the background one at a time. */
+function ensureMusicArtistPhotos() {
+  const page = $('music-page');
+  if (!page || page.hidden || musicPhotoRun) return;
+  const missing = () => musicArtistsMissingPhoto();
+  const ready = missing().filter((item) => musicPhotoWait(item) === 0);
+  if (!ready.length) { scheduleMusicPhotoRetry(missing()); return; }
+  musicPhotoRun = (async () => {
+    const asked = new Set();
+    try {
+      for (let item = missing().find((entry) => !asked.has(entry.input) && musicPhotoWait(entry) === 0); item; item = missing().find((entry) => !asked.has(entry.input) && musicPhotoWait(entry) === 0)) {
+        asked.add(item.input);
+        const url = await fetchMusicChannelPhoto(musicChannelIdOf(item.input));
+        if (saveMusicArtistPhoto(item.input, url)) repaintMusicPage();
+      }
+    } finally {
+      musicPhotoRun = null;
+      scheduleMusicPhotoRetry(missing());
+    }
+  })();
+}
 const AUDIO_DOCK_STORE = 'multigrid.audiodock.v1';
 // var, not let: the sound renderer can run before this part of the file has run.
 var audioDock = null; // eslint-disable-line no-var
@@ -12444,7 +12539,7 @@ async function addPlayingSongToMusic() {
     let note = '';
     if (!group) {
       const channel = await artistChannelForSong(artistName, song);
-      if (channel) saveFavorite(`https://www.youtube.com/channel/${channel}/videos`, artistName, 'MUSIC');
+      if (channel) await saveMusicArtistChannel(channel, artistName);
       else note = ` Couldn't find ${artistName}'s channel, so it is saved in MUSIC.`;
     }
     const saved = saveFavorite(`https://www.youtube.com/watch?v=${song.id}`, `${artistName} · ${song.title.toUpperCase()}`, folder, undefined, song.cover);
@@ -13428,6 +13523,7 @@ function buildMusicPage({ keepScroll = false } = {}) {
         el('div', { class: 'music-body' }, el('div', { class: 'music-content' }, hero, body)))));
   paintMusic();
   if (keepScroll) page.querySelector('.music-body').scrollTop = oldScroll;
+  ensureMusicArtistPhotos();
 }
 
 function setMusicPageOpen(open, { focus = false } = {}) {
