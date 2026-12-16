@@ -7325,3 +7325,30 @@ body.is-phone .music-tuner-foot { padding: 10px 12px calc(12px + env(safe-area-i
 body.is-phone .music-tuner-summary { flex: 1 1 100%; }
 body.is-phone .music-tuner-foot button { flex: 1; height: 44px; }
 body.is-phone .music-page .music-artist-section ul.music-tuner-stations { grid-template-columns: 1fr; }
+
+/* =====================================================================
+   Artist page extras: Top songs rows, Playlists shelf and the About card
+   (bio from Wikipedia + Deezer fans).
+   ===================================================================== */
+.music-page .music-top-songs-section .music-top-song { width: 100%; }
+.music-page .music-artist-section ul.music-top-songs { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.music-page .music-top-song .music-artist-text { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; }
+.music-page .music-top-song .music-artist-text b { flex: none; width: 100%; }
+.music-page .music-top-song .music-artist-text small { flex: none; }
+.music-page .music-playlist-card .music-artist-text small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+
+.music-about-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(220px, .8fr); gap: 14px; align-items: stretch; }
+.music-about-grid.is-bio-only { grid-template-columns: minmax(0, 1fr); }
+.music-about-bio { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border-radius: 16px; background: linear-gradient(140deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02)), #101013; border: 1px solid rgba(255, 255, 255, .075); }
+.music-about-text { margin: 0; font-size: 13.5px; line-height: 1.62; color: rgba(255, 255, 255, .78); }
+.music-page .music-about-more { align-self: flex-start; padding: 2px 0; font-size: 12px; color: rgba(255, 255, 255, .62); text-decoration: none; }
+.music-page .music-about-more:hover { color: #fff; text-decoration: underline; }
+.music-about-fans { position: relative; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; justify-content: center; gap: 3px; min-height: 112px; padding: 16px 18px; border-radius: 16px; background: linear-gradient(135deg, #2b2b46, #12121b 82%); border: 1px solid rgba(255, 255, 255, .09); box-shadow: 0 12px 28px rgba(0, 0, 0, .22); }
+.music-about-fans-kicker { position: relative; z-index: 1; font-size: 9.5px; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; color: rgba(255, 255, 255, .52); }
+.music-about-fans b { position: relative; z-index: 1; font-size: 23px; font-weight: 800; letter-spacing: -.025em; line-height: 1.1; color: #fff; }
+.music-about-fans small { position: relative; z-index: 1; font-size: 11.5px; color: rgba(255, 255, 255, .58); }
+.music-about-fans img { position: absolute; z-index: 0; right: -20px; bottom: -26px; width: 118px; height: 118px; border-radius: 50%; object-fit: cover; opacity: .42; pointer-events: none; -webkit-mask-image: radial-gradient(circle, #000 55%, transparent 78%); mask-image: radial-gradient(circle, #000 55%, transparent 78%); }
+body.is-phone .music-about-grid { grid-template-columns: 1fr; gap: 10px; }
+body.is-phone .music-about-bio { padding: 14px 15px; border-radius: 14px; }
+body.is-phone .music-about-text { font-size: 13px; }
+body.is-phone .music-about-fans { min-height: 96px; padding: 14px 16px; border-radius: 14px; }

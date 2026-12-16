@@ -5937,7 +5937,7 @@ function discoverBody(artist, hero = null) {
     }));
     albumsSection.hidden = false;
   })().catch(() => {});
-  return el('div', { class: 'music-stack' }, songsSection, albumsSection, fansSection(artist.name, artist.mbid, musicMenuView));
+  return el('div', { class: 'music-stack' }, songsSection, albumsSection, artistAboutSection(artist.name, { fansCard: false }), fansSection(artist.name, artist.mbid, musicMenuView));
 }
 /** Add to Music for an artist you don't have: the album, and their YouTube channel so their card appears. */
 async function falAddAlbum(item, button) {
@@ -11303,6 +11303,12 @@ let tunerPools = (() => { const kept = musicReadLocal(TUNER_POOL_KEY, {}); retur
 const tunerPoolAsks = new Map();
 let tunerDialogState = null;
 let tunerBuild = null;
+/* Artist page extras (plan item 7): playlists read from the artist's channel (kept a week) and short bios. */
+const MUSIC_PLAYLISTS_KEY = 'multigrid.musicplaylists.v1';
+const MUSIC_PLAYLISTS_TTL = 7 * 24 * 3600 * 1000;
+let musicPlaylistCache = (() => { const kept = musicReadLocal(MUSIC_PLAYLISTS_KEY, {}); return kept && typeof kept === 'object' && !Array.isArray(kept) ? kept : {}; })();
+const musicPlaylistAsks = new Set();
+const musicBioCache = new Map();
 
 /* Premium Music page presentational helpers: monogram fallback covers, artwork hero and empty state. */
 const musicTone = (text) => {
@@ -13379,6 +13385,151 @@ function yourStationsShelf() {
     })));
 }
 
+/* ---------- Artist page extras: top songs, playlists, bio + fans ---------- */
+/** The artist's counts with their Deezer fans appended once known ("1 album · 1 single · 25.7M fans on Deezer"). */
+function artistFansLine(name, base) {
+  const line = el('p', { class: 'music-hero-sub fal-fans artist-fans-line', textContent: base });
+  falDeezer(name).then((deezer) => {
+    if (deezer?.fans && line.isConnected) line.textContent = [base, `${fansText(deezer.fans)} on Deezer`].filter(Boolean).join(' · ');
+  }).catch(() => {});
+  return line;
+}
+async function playArtistTopSong(name, track, button) {
+  if (button?.disabled) return;
+  if (button) button.disabled = true;
+  try {
+    const clean = await resolveTrackVideo({ title: track.title, artist: name, album: track.album || '', cover: track.cover || '' });
+    if (!clean) { toast(`${track.title}: not found to play.`); return; }
+    playFreshTrack(clean);
+  } finally {
+    if (button) button.disabled = false;
+  }
+}
+/** The artist's Deezer top songs on their own page: cover, title, album, Play next / Add to queue. */
+function artistTopSongsSection(group) {
+  const name = group.channel.name;
+  const list = el('ul', { class: 'music-track-list music-top-songs' });
+  const section = el('section', { class: 'music-artist-section music-track-section music-top-songs-section' },
+    el('h3', { class: 'music-section-title', textContent: 'Top songs' }), list);
+  section.hidden = true;
+  (async () => {
+    const deezer = await falDeezer(name);
+    const top = deezer?.id ? await falTop(deezer.id) : null;
+    if (!top?.length) return;
+    list.replaceChildren(...top.slice(0, 8).map((track) => {
+      const play = el('button', {
+        type: 'button', class: 'music-artist-pick music-track music-top-song', title: `Play ${track.title}`,
+        on: { click(event) { playArtistTopSong(name, track, event.currentTarget); } },
+      },
+      el('span', { class: 'music-song-cover' }, musicArt(track.cover || '', track.title, 'music-song-art'), el('span', { class: 'music-track-play' }, icon('play', 16))),
+      el('span', { class: 'music-artist-text' }, el('b', { textContent: track.title }), track.album ? el('small', { textContent: track.album }) : null),
+      el('span', { class: 'music-track-bars', aria: { hidden: 'true' } }, el('i'), el('i'), el('i')));
+      const more = makeTrackMoreButton({ title: track.title, artist: track.artist || name, album: track.album || '', cover: track.cover || '' });
+      return el('li', { class: 'music-track-li' }, play, el('span', { class: 'music-row-actions' }, more));
+    }));
+    section.hidden = false;
+    paintMusic();
+  })().catch(() => {});
+  return section;
+}
+/** Playlists from the artist's YouTube channel Playlists tab, kept a week on this device; a tap plays the playlist. */
+function musicPlaylistItems(items) {
+  const seen = new Set();
+  const out = [];
+  for (const item of Array.isArray(items) ? items : []) {
+    const id = String(item?.id || '').trim();
+    const title = String(item?.title || '').replace(/\s+/g, ' ').trim();
+    if (!/^[\w-]{6,}$/.test(id) || !title || seen.has(id)) continue;
+    seen.add(id);
+    out.push({ id, url: `https://www.youtube.com/playlist?list=${id}`, title, cover: String(item.cover || ''), count: String(item.count || '').trim() });
+    if (out.length >= 12) break;
+  }
+  return out;
+}
+function musicPlaylistsCached(channelId) {
+  const kept = musicPlaylistCache[channelId];
+  return kept && Array.isArray(kept.items) && Date.now() - Number(kept.at || 0) < MUSIC_PLAYLISTS_TTL ? kept.items : null;
+}
+function artistPlaylistsSection(group) {
+  const channelId = musicChannelIdOf(group.channel.input);
+  if (!channelId) return null;
+  const list = el('ul', { class: 'music-cover-grid music-playlist-grid' });
+  const section = el('section', { class: 'music-artist-section music-cover-section music-playlists-section' },
+    el('h3', { class: 'music-section-title', textContent: 'Playlists' }), list);
+  section.hidden = true;
+  const draw = (playlists) => {
+    if (!playlists?.length) { section.hidden = true; return; }
+    list.replaceChildren(...playlists.map((playlist) => {
+      const title = capsToTitle(playlist.title);
+      return el('li', { class: 'music-cover-li' }, el('button', {
+        type: 'button', class: `music-artist-pick music-cover-card music-playlist-card music-tone-${musicTone(playlist.title)}`, title: `Play ${title}`,
+        on: { click() {
+          beginMusic(group, { input: playlist.url, name: `${group.channel.name} · ${playlist.title}`, poster: playlist.cover || '' }, [], 0, 0);
+        } },
+      },
+      el('span', { class: 'music-cover-art' }, musicArt(playlist.cover || '', playlist.title, 'music-cover'), el('span', { class: 'music-hover-play' }, icon('play', 18))),
+      el('span', { class: 'music-artist-text' }, el('b', { textContent: title }), el('small', { textContent: playlist.count || 'Playlist' }))));
+    }));
+    section.hidden = false;
+  };
+  const cached = musicPlaylistsCached(channelId);
+  if (cached) draw(musicPlaylistItems(cached));
+  else if (!musicPlaylistAsks.has(channelId)) {
+    musicPlaylistAsks.add(channelId);
+    loadYouTubeChannel(channelId, { tab: 'playlists' }).then((data) => {
+      const items = musicPlaylistItems(data?.playlists);
+      musicPlaylistCache[channelId] = { at: Date.now(), items };
+      musicWriteLocal(MUSIC_PLAYLISTS_KEY, musicPlaylistCache);
+      if (section.isConnected) draw(items);
+      else if (musicPageOpen && musicMenuView.mode === 'artist' && musicChannelIdOf(musicMenuView.group?.channel?.input || '') === channelId) buildMusicPage({ keepScroll: true });
+    }).catch(() => { /* no playlists shown */ }).finally(() => musicPlaylistAsks.delete(channelId));
+  }
+  return section;
+}
+async function artistBio(name) {
+  const key = artistKey(name);
+  if (!key) return null;
+  if (!musicBioCache.has(key)) {
+    musicBioCache.set(key, wikiSummary(capsToTitle(name)).catch(() => null));
+  }
+  return musicBioCache.get(key);
+}
+/** About: a short Wikipedia bio and, on your artists, a Deezer fans card. Hidden when neither is known. */
+function artistAboutSection(name, { fansCard = true } = {}) {
+  const body = el('div', { class: 'music-about-grid' });
+  const section = el('section', { class: 'music-artist-section music-about-section' },
+    el('h3', { class: 'music-section-title', textContent: 'About' }), body);
+  section.hidden = true;
+  (async () => {
+    const [bio, deezer] = await Promise.all([artistBio(name), fansCard ? falDeezer(name).catch(() => null) : Promise.resolve(null)]);
+    if (!bio?.extract && !deezer?.fans) return;
+    const parts = [];
+    if (bio?.extract) {
+      const sentences = bio.extract.match(/[^.!?]+[.!?]+(\s|$)/g) || [bio.extract];
+      let text = '';
+      for (const sentence of sentences) { if (text && text.length + sentence.length > 460) break; text += sentence; }
+      if (text.trim().length < bio.extract.length) text = `${text.trim()}…`;
+      parts.push(el('div', { class: 'music-about-bio' },
+        el('p', { class: 'music-about-text', textContent: text.trim() }),
+        bio.title ? el('a', {
+          class: 'music-text-link music-about-more', href: `https://en.wikipedia.org/wiki/${encodeURIComponent(String(bio.title).replace(/ /g, '_'))}`,
+          target: '_blank', rel: 'noopener noreferrer', textContent: 'More on Wikipedia',
+        }) : null));
+    }
+    if (deezer?.fans) {
+      parts.push(el('div', { class: 'music-about-fans' },
+        el('span', { class: 'music-about-fans-kicker', textContent: 'On Deezer' }),
+        el('b', { textContent: fansText(deezer.fans) }),
+        el('small', { textContent: `Fans of ${capsToTitle(name)}` }),
+        deezer.picture ? el('img', { src: deezer.picture, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.remove(); } } }) : null));
+    }
+    body.replaceChildren(...parts);
+    body.classList.toggle('is-bio-only', parts.length === 1);
+    section.hidden = false;
+  })().catch(() => {});
+  return section;
+}
+
 /** The artist's saved singles in the Music menu: tap one and the Music player plays that song. */
 function musicSinglesSection(group) {
   if (!group.singles?.length) return null;
@@ -15106,7 +15257,7 @@ function buildMusicPage({ keepScroll = false } = {}) {
   } else if (mode === 'artist') {
     title = group.channel.name;
     kicker = 'ARTIST';
-    subtitle = musicCountText(group);
+    subtitle = artistFansLine(group.channel.name, musicCountText(group));
     heroGlow = musicFirstPoster(group);
     heroAvatar = favoriteArt(group.channel, parseSource(group.channel.input), true);
     heroAvatarClass = 'is-round';
@@ -15124,11 +15275,14 @@ function buildMusicPage({ keepScroll = false } = {}) {
         el('span', { class: 'music-artist-text' }, el('b', { textContent: name }), el('small', { textContent: 'Album' }))));
       })));
     body = el('div', { class: 'music-stack' },
+      artistTopSongsSection(group),
       albumsSection,
       musicSinglesSection(group),
+      artistPlaylistsSection(group),
       musicVideosSection(group),
       onStageSection(group),
       onScreenSection(group),
+      artistAboutSection(group.channel.name, { fansCard: true }),
       fansSection(group.channel.name, null, { mode: 'artist', group }));
   } else if (mode === 'discover') {
     const artist = musicMenuView.artist;
