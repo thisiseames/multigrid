@@ -123,6 +123,7 @@ import { ageDays as videoAge, musicVideos, recentVideos, videoSearchUrl, videoSo
 import { QUICK_SKIP, chartLabel, creditLead, stationQueue, stationsOf, dropArtist, pickRadioVideo, songKey, markHeard, mixRadio, nextSeedArtist, radioNeedsMore, readHeard, refillRadio, removeFromRadio, roundRobin } from './song-radio.js';
 import { addTracks as queueAddTracks, cleanTrack, dragMove as queueDragMove, moveItem as queueMoveItem, readQueue, removeAt as queueRemoveAt, takeNext as queueTakeNext } from './music-queue.js';
 import { HISTORY_LIMIT, addPlay as historyAddPlay, historyYears, latestUnfinished, progressFraction, pruneHistory, recapOf, recentSongs } from './music-history.js';
+import { MUSIC_SEARCH_TTL, deezerArtistSearchUrl, mbAlbumSearchUrl, parseAlbumSearch, parseArtistSearch, searchLocal, youtubeSongs } from './music-search.js';
 import { ROUNDS as ARTIST_ROUNDS, artistKey, artistPool, artistsForYou, emptyArtistTaste, leadArtist, mergeArtistTaste, neighbours as artistNeighbours, nextArtistPair } from './pick-artists.js';
 import { READER_HEADERS as FAL_HEADERS, deezerSearchUrl, deezerTopUrl, fansAlsoLike, fansText, forYou, parseSimilar, parseTop, pickDeezer, readJson as falJson, similarUrl } from './fans-also-like.js';
 import {
@@ -11252,6 +11253,15 @@ let musicLogWrite = 0;
 let musicProgressWrite = 0;
 let musicRecapYear = new Date().getFullYear();
 let musicHistoryUndo = null;
+/* Music search (plan item 6): songs from YouTube, artists from Deezer, albums from MusicBrainz, plus your library. */
+let musicSearchQuery = '';
+let musicSearchFilter = 'all';
+let musicSearchFrom = null;
+let musicSearchShown = null;
+let musicSearchTimer = 0;
+const musicSearchCache = new Map();
+const musicSearchJobs = new Map();
+const musicSearchNorm = (q) => String(q || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 
 /* Premium Music page presentational helpers: monogram fallback covers, artwork hero and empty state. */
 const musicTone = (text) => {
@@ -12525,6 +12535,295 @@ function musicSongsTab(songs) {
     })));
 }
 
+/* ---------- Music search: songs (YouTube), artists (Deezer), albums (MusicBrainz), plus your library ---------- */
+function musicSearchInput({ sidebar = false } = {}) {
+  const input = el('input', {
+    type: 'search', class: sidebar ? 'music-side-search-input' : 'music-search-input',
+    placeholder: sidebar ? 'Search Music' : 'Search songs, artists, albums',
+    value: musicSearchQuery || '', autocomplete: 'off', spellcheck: false, enterkeyhint: 'search',
+    aria: { label: 'Search Music' },
+  });
+  if (sidebar) {
+    // Desktop: clicking the sidebar field opens Search and keeps the cursor right there to keep typing.
+    const enter = () => { if (musicMenuView.mode !== 'search') openMusicSearch(null, null, { focusSidebar: true }); };
+    input.addEventListener('focus', enter);
+    input.addEventListener('click', enter);
+  }
+  input.addEventListener('input', () => onMusicSearchInput(input.value));
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') { event.preventDefault(); runMusicSearch(); }
+  });
+  return input;
+}
+function syncMusicSearchInputs() {
+  for (const input of document.querySelectorAll('#music-page .music-search-input, #music-page .music-side-search-input')) {
+    if (input.value !== musicSearchQuery) input.value = musicSearchQuery;
+  }
+  const has = Boolean(musicSearchQuery.trim());
+  for (const button of document.querySelectorAll('#music-page .music-search-clear')) button.hidden = !has;
+}
+function focusMusicSearchInput() {
+  requestAnimationFrame(() => {
+    const input = document.querySelector('#music-page .music-search-input');
+    if (!input) return;
+    input.focus({ preventScroll: true });
+    try { input.setSelectionRange(input.value.length, input.value.length); } catch { /* search inputs can refuse */ }
+  });
+}
+function onMusicSearchInput(value) {
+  musicSearchQuery = String(value ?? '');
+  syncMusicSearchInputs();
+  runMusicSearch({ delay: 300 });
+}
+function musicSearchFilters() {
+  const tabs = [['all', 'All'], ['songs', 'Songs'], ['artists', 'Artists'], ['albums', 'Albums']];
+  return el('div', { class: 'music-search-filters', role: 'tablist', aria: { label: 'Search filters' } },
+    ...tabs.map(([key, label]) => el('button', {
+      type: 'button', role: 'tab', class: `music-search-filter${musicSearchFilter === key ? ' is-on' : ''}`,
+      aria: { selected: String(musicSearchFilter === key) }, textContent: label,
+      on: { click() { if (musicSearchFilter === key) return; musicSearchFilter = key; buildMusicPage({ keepScroll: true }); } },
+    })));
+}
+function musicSearchTop() {
+  const clear = iconButton('close', 'Clear search', () => { onMusicSearchInput(''); focusMusicSearchInput(); });
+  clear.classList.add('music-search-clear');
+  clear.hidden = !musicSearchQuery.trim();
+  return el('div', { class: 'music-search-top' },
+    el('div', { class: 'music-search-bar' },
+      el('span', { class: 'music-search-bar-icon' }, icon('search', 20)),
+      musicSearchInput(),
+      clear),
+    musicSearchFilters());
+}
+/** Opens Search from wherever you are; Back (or Esc) returns to that view. Keeps the last query. */
+function openMusicSearch(query = null, from = null, { focusSidebar = false } = {}) {
+  if (musicMenuView.mode !== 'search') {
+    musicSearchFrom = from || { ...musicMenuView };
+    musicSearchFilter = 'all';
+    if (query != null) musicSearchQuery = String(query);
+  } else if (query != null) musicSearchQuery = String(query);
+  musicMenuView = { mode: 'search' };
+  buildMusicPage();
+  requestAnimationFrame(() => {
+    const selector = focusSidebar ? '.music-side-search-input' : '.music-search-input';
+    const input = document.querySelector(`#music-page ${selector}`);
+    if (!input) return;
+    input.focus({ preventScroll: true });
+    try { input.setSelectionRange(input.value.length, input.value.length); } catch { /* search inputs can refuse */ }
+  });
+}
+function leaveMusicSearch() {
+  clearTimeout(musicSearchTimer); musicSearchTimer = 0;
+  musicSearchShown = null;
+  const back = musicSearchFrom && musicSearchFrom.mode !== 'search' ? musicSearchFrom : { mode: 'root' };
+  musicSearchFrom = null;
+  musicMenuView = back;
+  buildMusicPage();
+}
+function musicSearchLocal(q) {
+  const groups = musicLibrary();
+  const artists = groups.map((entry) => ({ name: capsToTitle(entry.channel.name), group: entry }));
+  const albums = [];
+  for (const entry of groups) {
+    for (const album of entry.albums) {
+      albums.push({ title: musicAlbumTitle(entry.channel.name, album.name) || album.name, artist: capsToTitle(entry.channel.name), group: entry, album });
+    }
+  }
+  return searchLocal({ artists, albums, songs: musicSavedSongs() }, q, { limit: 24 });
+}
+async function musicSearchAskSongs(q) {
+  const videos = await searchYouTube(q);
+  return { items: youtubeSongs(videos, 24) };
+}
+async function musicSearchAskArtists(q) {
+  const response = await fetch(deezerArtistSearchUrl(q, 12), { headers: FAL_HEADERS });
+  if (!response.ok) return null;
+  return { items: parseArtistSearch(falJson(await response.text()), 12) };
+}
+async function musicSearchAskAlbums(q) {
+  const answer = await askMB(mbAlbumSearchUrl(q, 24), { quiet: true });
+  if (!answer) return null;
+  return { items: parseAlbumSearch(answer, 16) };
+}
+/** One remote source's answer for a query, kept 10 minutes; failures aren't kept so the next try asks again. */
+function musicSearchSource(kind, q) {
+  const key = `${kind}|${musicSearchNorm(q)}`;
+  const kept = musicSearchCache.get(key);
+  if (kept && Date.now() - kept.at < MUSIC_SEARCH_TTL) return Promise.resolve(kept.value);
+  if (musicSearchJobs.has(key)) return musicSearchJobs.get(key);
+  const ask = kind === 'songs' ? musicSearchAskSongs(q) : kind === 'artists' ? musicSearchAskArtists(q) : musicSearchAskAlbums(q);
+  const job = ask.then((value) => {
+    if (value) musicSearchCache.set(key, { at: Date.now(), value });
+    return value;
+  }).catch(() => null).finally(() => musicSearchJobs.delete(key));
+  musicSearchJobs.set(key, job);
+  return job;
+}
+function musicSearchStartNodes() {
+  const groups = musicLibrary();
+  const chips = groups.slice(0, 12).map((entry) => el('button', {
+    type: 'button', class: 'music-search-chip', textContent: capsToTitle(entry.channel.name),
+    on: { click() { onMusicSearchInput(capsToTitle(entry.channel.name)); focusMusicSearchInput(); } },
+  }));
+  return [
+    musicEmpty({ iconName: 'search', title: 'Search Music', text: 'Find songs, artists and albums from YouTube, Deezer and MusicBrainz, plus your own library.' }),
+    chips.length ? el('section', { class: 'music-artist-section music-search-section music-search-suggest' },
+      el('h3', { class: 'music-section-title', textContent: 'Try one of your artists' }),
+      el('div', { class: 'music-search-chips' }, ...chips)) : null,
+  ].filter(Boolean);
+}
+function musicSearchSection(title, ...children) {
+  return el('section', { class: 'music-artist-section music-search-section' }, el('h3', { class: 'music-section-title', textContent: title }), ...children);
+}
+function musicSearchStatus(text) {
+  return el('p', { class: 'music-search-status', role: 'status', textContent: text });
+}
+function musicSearchLocalArtistCard(entry) {
+  const group = entry.group;
+  return el('li', { class: 'music-circle-li' }, el('button', {
+    type: 'button', class: `music-artist-pick music-circle-card music-tone-${musicTone(entry.name)}`, title: `Open ${entry.name}`,
+    on: { click() { musicMenuView = { mode: 'artist', group, from: { mode: 'search' } }; buildMusicPage(); } },
+  },
+  el('span', { class: 'music-circle-art' }, musicArtistArt(group)),
+  el('span', { class: 'music-artist-text' }, el('b', { textContent: entry.name }), el('small', { textContent: `Your artist · ${musicCountText(group)}` }))));
+}
+function musicSearchRemoteArtistCard(artist) {
+  const holder = el('span', { class: 'music-artist-art is-cover fal-art' }, icon('music', 18));
+  if (artist.picture) {
+    const img = el('img', { src: artist.picture, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' });
+    img.addEventListener('error', () => img.remove(), { once: true });
+    holder.append(img);
+  }
+  return el('li', { class: 'music-circle-li' }, el('button', {
+    type: 'button', class: `music-artist-pick music-circle-card music-tone-${musicTone(artist.name)}`, title: `Open ${artist.name}`,
+    on: { click() { musicMenuView = { mode: 'discover', artist: { name: artist.name, mbid: '' }, from: { mode: 'search' } }; buildMusicPage(); } },
+  },
+  el('span', { class: 'music-circle-art' }, holder),
+  el('span', { class: 'music-artist-text' }, el('b', { textContent: artist.name }), el('small', { textContent: artist.fans ? `${fansText(artist.fans)} on Deezer` : 'Artist on Deezer' }))));
+}
+function musicSearchLocalSongRow(song) {
+  const track = { id: song.id, url: song.url, title: song.title, artist: song.artist, album: 'Single', cover: song.cover };
+  const row = el('button', {
+    type: 'button', class: 'music-artist-pick music-track music-search-song', title: `Play ${song.title}`,
+    on: { click() { playFreshTrack(track); } },
+  },
+  el('span', { class: 'music-song-cover' }, musicArt(song.cover, song.title, 'music-song-art'), el('span', { class: 'music-track-play' }, icon('play', 16))),
+  el('span', { class: 'music-artist-text' }, el('b', { textContent: song.title }), el('small', { textContent: song.artist })));
+  const like = makeTrackLikeButton({ id: song.id, title: song.title, artist: song.artist, cover: song.cover });
+  const more = makeTrackMoreButton(track);
+  return el('li', { class: 'music-track-li' }, row, el('span', { class: 'music-row-actions' }, like, more));
+}
+function musicSearchVideoRow(video) {
+  const cover = video.cover || `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`;
+  const track = { id: video.id, url: `https://www.youtube.com/watch?v=${video.id}`, title: video.title, artist: video.channel || 'YouTube', album: '', cover };
+  const row = el('button', {
+    type: 'button', class: 'music-artist-pick music-track music-search-song', title: `Play ${video.title}`,
+    on: { click() { playFreshTrack(track); } },
+  },
+  el('span', { class: 'music-song-cover' }, musicArt(cover, video.title, 'music-song-art'), el('span', { class: 'music-track-play' }, icon('play', 16))),
+  el('span', { class: 'music-artist-text' }, el('b', { textContent: video.title }), el('small', { textContent: video.channel || 'YouTube' })),
+  video.duration ? el('small', { class: 'music-search-duration', textContent: video.duration }) : null);
+  return el('li', { class: 'music-track-li' }, row, el('span', { class: 'music-row-actions' }, makeTrackMoreButton(track)));
+}
+function musicSearchLocalAlbumCard(entry) {
+  return el('li', { class: 'music-cover-li' }, el('button', {
+    type: 'button', class: `music-artist-pick music-cover-card music-tone-${musicTone(entry.title)}`, title: `Open ${entry.title}`,
+    on: { click() { musicMenuView = { mode: 'album', group: entry.group, album: entry.album, from: { mode: 'search' } }; buildMusicPage(); } },
+  },
+  el('span', { class: 'music-cover-art' }, musicAlbumArt(entry.album, entry.title), el('span', { class: 'music-hover-play' }, icon('play', 18))),
+  el('span', { class: 'music-artist-text' }, el('b', { textContent: entry.title }), el('small', { textContent: `${entry.artist} · Album` }))));
+}
+function musicSearchAlbumCard(item) {
+  const folder = String(item.artist || '').toUpperCase();
+  const release = { id: item.id, title: item.title, artist: item.artist, kind: item.kind, date: item.date, folder };
+  const line = item.date ? (item.yearOnly ? `${item.kind} · ${item.date.slice(0, 4)}` : releaseLine(release)) : item.kind;
+  return el('li', { class: `nr-item music-release-card music-tone-${musicTone(item.title)}` },
+    el('span', { class: 'music-release-cover' }, musicArt(coverUrl(item.id), item.title, 'music-cover')),
+    el('span', { class: 'music-artist-text' }, el('b', { textContent: item.title }), el('small', { textContent: `${item.artist} · ${line}` })),
+    el('span', { class: 'nr-actions' },
+      el('button', { type: 'button', class: 'nr-btn is-play', textContent: 'Play', on: { click: (event) => playNewRelease(release, event.currentTarget) } }),
+      el('button', { type: 'button', class: 'nr-btn is-add', textContent: 'Add to Music', on: { click: (event) => falAddAlbum(release, event.currentTarget) } })));
+}
+function renderMusicSearch(host, state) {
+  if (!state || !state.q) { host.replaceChildren(...musicSearchStartNodes()); return; }
+  const filter = musicSearchFilter;
+  const want = (key) => filter === 'all' || filter === key;
+  const local = state.local || { artists: [], albums: [], songs: [] };
+  const limit = filter === 'all' ? 6 : 30;
+  const nodes = [];
+  // Artists: your library first, then Deezer.
+  if (want('artists')) {
+    const remote = state.artists;
+    const cards = [...local.artists.slice(0, limit).map(musicSearchLocalArtistCard), ...((remote?.items || []).map(musicSearchRemoteArtistCard))].slice(0, limit);
+    if (cards.length) nodes.push(musicSearchSection('Artists', el('ul', { class: 'music-circle-grid music-search-artists' }, ...cards)));
+    else if (filter === 'artists') nodes.push(musicSearchSection('Artists', musicSearchStatus(remote === undefined ? 'Searching artists…' : remote?.failed ? "Couldn't search artists right now." : `No artists match “${state.q}”.`)));
+  }
+  // Songs: saved songs first, then YouTube videos.
+  if (want('songs')) {
+    const remote = state.songs;
+    const localRows = local.songs.slice(0, limit).map(musicSearchLocalSongRow);
+    const videoRows = (remote?.items || []).slice(0, Math.max(0, limit - localRows.length)).map(musicSearchVideoRow);
+    const rows = [...localRows, ...videoRows];
+    if (rows.length) nodes.push(musicSearchSection('Songs', el('ul', { class: 'music-track-list music-search-songs' }, ...rows)));
+    else if (filter === 'songs') nodes.push(musicSearchSection('Songs', musicSearchStatus(remote === undefined ? 'Searching YouTube…' : remote?.failed ? "Couldn't search songs right now." : `No songs match “${state.q}”.`)));
+  }
+  // Albums: your library as cover cards, then MusicBrainz release groups with Play / Add.
+  if (want('albums')) {
+    const remote = state.albums;
+    const localAlbums = local.albums.slice(0, limit);
+    const remoteAlbums = (remote?.items || []).slice(0, Math.max(0, limit - localAlbums.length));
+    if (localAlbums.length || remoteAlbums.length) {
+      const parts = [];
+      if (localAlbums.length) parts.push(el('ul', { class: 'music-cover-grid music-search-albums' }, ...localAlbums.map(musicSearchLocalAlbumCard)));
+      if (remoteAlbums.length) {
+        if (localAlbums.length) parts.push(el('h4', { class: 'music-search-sub', textContent: 'More albums' }));
+        parts.push(el('ul', { class: 'music-release-grid music-search-releases' }, ...remoteAlbums.map(musicSearchAlbumCard)));
+      }
+      nodes.push(el('section', { class: 'music-artist-section music-search-section' }, el('h3', { class: 'music-section-title', textContent: 'Albums' }), ...parts));
+    } else if (filter === 'albums') nodes.push(musicSearchSection('Albums', musicSearchStatus(remote === undefined ? 'Searching albums…' : remote?.failed ? "Couldn't search albums right now." : `No albums match “${state.q}”.`)));
+  }
+  if (!nodes.length) {
+    const pending = (want('songs') && state.songs === undefined) || (want('artists') && state.artists === undefined) || (want('albums') && state.albums === undefined);
+    if (pending) {
+      nodes.push(el('div', { class: 'music-search-waiting' }, musicSearchStatus('Searching…')));
+    } else {
+      const failed = [state.songs, state.artists, state.albums].some((slot) => slot?.failed);
+      nodes.push(musicEmpty({
+        iconName: 'search',
+        title: failed ? "Couldn't search right now" : `No results for “${state.q}”`,
+        text: failed ? 'Check the connection and try again.' : 'Try another spelling, or search for a song, artist or album.',
+      }));
+    }
+  }
+  host.replaceChildren(...nodes);
+}
+/** Shows local matches at once, then each remote source as it answers (cached ten minutes). */
+function runMusicSearch({ delay = 0 } = {}) {
+  clearTimeout(musicSearchTimer); musicSearchTimer = 0;
+  const host = document.getElementById('music-search-results');
+  if (!host) return;
+  const q = musicSearchQuery.trim();
+  if (!q) { musicSearchShown = null; renderMusicSearch(host, null); return; }
+  const state = { q, local: musicSearchLocal(q), songs: undefined, artists: undefined, albums: undefined };
+  musicSearchShown = state;
+  renderMusicSearch(host, state);
+  const start = () => {
+    if (musicSearchShown !== state) return;
+    for (const slot of ['songs', 'artists', 'albums']) {
+      musicSearchSource(slot, q).then((value) => {
+        if (musicSearchShown !== state) return;
+        state[slot] = value ? { items: value.items || [] } : { failed: true };
+        const target = document.getElementById('music-search-results');
+        if (!target) return;
+        closePopovers();
+        renderMusicSearch(target, state);
+      });
+    }
+  };
+  if (delay > 0) musicSearchTimer = setTimeout(start, delay);
+  else start();
+}
+
 /** The artist's saved singles in the Music menu: tap one and the Music player plays that song. */
 function musicSinglesSection(group) {
   if (!group.singles?.length) return null;
@@ -13280,6 +13579,13 @@ document.addEventListener('keydown', (event) => {
   if ([...document.querySelectorAll('.popover:not([hidden])')].some((popover) => popover.getClientRects().length > 0)) return;
   event.preventDefault();
   event.stopPropagation();
+  if (musicMenuView.mode === 'search') {
+    // Esc in the search field with text clears it; otherwise it leaves Search for where you came from.
+    const input = event.target?.closest?.('.music-search-input, .music-side-search-input');
+    if (input && input.value.trim()) onMusicSearchInput('');
+    else leaveMusicSearch();
+    return;
+  }
   closeMusicPage({ focus: true });
 }, true);
 
@@ -14136,7 +14442,7 @@ function buildMusicPage({ keepScroll = false } = {}) {
   const oldScroll = keepScroll && oldBody ? oldBody.scrollTop : 0;
   const groups = musicLibrary();
   const mode = musicMenuView.mode;
-  if (mode !== 'root' && mode !== 'discover' && !musicMenuView.group) musicMenuView = { mode: 'root' };
+  if (mode !== 'root' && mode !== 'discover' && mode !== 'search' && !musicMenuView.group) musicMenuView = { mode: 'root' };
   const group = musicMenuView.group || null;
   const album = musicMenuView.album || null;
   if (mode === 'root') { checkNewReleases(); checkNewVideos(); }
@@ -14267,6 +14573,9 @@ function buildMusicPage({ keepScroll = false } = {}) {
     heroAvatar = falPicture(artist.name, 'music-artist-art is-cover fal-hero-art');
     heroAvatarClass = 'is-round';
     heroClass = 'is-discover';
+  } else if (mode === 'search') {
+    title = 'Search';
+    body = el('div', { id: 'music-search-results', class: 'music-stack music-search-results' });
   } else {
     const list = musicListOf(album);
     const cached = musicTracks.get(list)
@@ -14319,21 +14628,29 @@ function buildMusicPage({ keepScroll = false } = {}) {
     body = el('div', { class: 'music-stack' }, songs);
   }
   const back = mode === 'root' ? null : iconButton('back', 'Back', () => {
-    musicMenuView = mode === 'album' ? { mode: 'artist', group }
-      : mode === 'discover' && musicMenuView.from ? musicMenuView.from : { mode: 'root' };
+    if (mode === 'search') { leaveMusicSearch(); return; }
+    if (mode === 'album') { musicMenuView = musicMenuView.from || { mode: 'artist', group }; buildMusicPage(); return; }
+    if ((mode === 'artist' || mode === 'discover') && musicMenuView.from) { musicMenuView = musicMenuView.from; buildMusicPage(); return; }
+    musicMenuView = { mode: 'root' };
     buildMusicPage();
   });
+  const headSearch = iconButton('search', 'Search Music', () => {
+    if (musicMenuView.mode === 'search') focusMusicSearchInput();
+    else openMusicSearch();
+  });
+  headSearch.classList.add('music-head-search');
   const head = el('div', { class: 'music-head' },
     back,
     el('div', { class: 'music-crumb' },
       el('span', { class: 'music-crumb-brand' }, icon('music', 15), el('span', { textContent: 'Music' })),
       el('span', { class: 'music-crumb-sep', textContent: '/' }),
       el('b', { textContent: title })),
+    headSearch,
     iconButton('close', 'Close Music', () => closeMusicPage({ focus: true })));
   const nav = el('nav', { class: 'music-nav', role: 'tablist', aria: { label: 'Music sections' } },
     ...sectionKeys.map((key) => el('button', {
-      type: 'button', role: 'tab', class: `music-nav-item${musicRootTab === key ? ' is-on' : ''}`,
-      aria: { selected: String(musicRootTab === key) },
+      type: 'button', role: 'tab', class: `music-nav-item${mode === 'root' && musicRootTab === key ? ' is-on' : ''}`,
+      aria: { selected: String(mode === 'root' && musicRootTab === key) },
       on: { click: () => selectTab(key) },
     }, el('span', { class: 'music-nav-icon' }, icon(sectionIcons[key], 18)), el('span', { class: 'music-nav-label', textContent: sectionLabels[key] }), key === 'new' ? el('small', { textContent: String(newCount) }) : null)));
   const mobileTabs = mode === 'root'
@@ -14345,7 +14662,7 @@ function buildMusicPage({ keepScroll = false } = {}) {
         on: { click: () => selectTab(key) },
       })))
     : null;
-  const hero = musicHero({
+  const hero = mode === 'search' ? musicSearchTop() : musicHero({
     kicker, title, subtitle, glow: heroGlow, avatar: heroAvatar, avatarClass: heroAvatarClass,
     actions: heroActions, className: heroClass,
   });
@@ -14368,6 +14685,9 @@ function buildMusicPage({ keepScroll = false } = {}) {
           el('span', { class: 'music-side-kicker', textContent: 'MULTIGRID' }),
           el('h2', { textContent: 'Music' }),
           el('small', { textContent: 'Your library' })),
+        el('label', { class: `music-side-search${mode === 'search' ? ' is-on' : ''}` },
+          el('span', { class: 'music-side-search-icon' }, icon('search', 15)),
+          musicSearchInput({ sidebar: true })),
         nav,
         sideCard),
       el('div', { class: 'music-main' },
@@ -14375,6 +14695,7 @@ function buildMusicPage({ keepScroll = false } = {}) {
         mobileTabs,
         el('div', { class: 'music-body' }, el('div', { class: 'music-content' }, hero, body)))));
   paintMusic();
+  if (mode === 'search') runMusicSearch();
   if (keepScroll) page.querySelector('.music-body').scrollTop = oldScroll;
   ensureMusicArtistPhotos();
 }

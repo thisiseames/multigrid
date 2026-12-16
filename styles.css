@@ -7088,3 +7088,94 @@ body.is-phone .music-page .music-artist-section ul.music-jump-rail > li.music-ju
 .music-songs-list .music-track-num { width: 24px; }
 body.is-phone .music-page .music-track .music-song-cover { width: 42px; height: 42px; }
 body.is-phone .music-page .music-song-cover .music-track-play { display: none; }
+
+/* =====================================================================
+   Music search: sidebar field + phone top-bar button, search bar and
+   filter chips, result sections (songs, artists, albums).
+   ===================================================================== */
+.music-page .music-head-search { display: none !important; }
+body.is-phone .music-page .music-head-search { display: inline-flex !important; }
+.music-page .music-side-search {
+  flex: none; display: flex; align-items: center; gap: 8px; height: 40px; margin-top: -8px; padding: 0 12px;
+  border-radius: 12px; background: rgba(255, 255, 255, .055); border: 1px solid rgba(255, 255, 255, .075);
+  color: rgba(255, 255, 255, .5); cursor: text; transition: background .16s ease, border-color .16s ease;
+}
+.music-page .music-side-search:hover { background: rgba(255, 255, 255, .08); }
+.music-page .music-side-search.is-on { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .16); color: rgba(255, 255, 255, .8); }
+.music-side-search-icon { flex: none; width: 16px; height: 16px; display: inline-flex; align-items: center; justify-content: center; }
+.music-side-search-icon svg { width: 15px; height: 15px; }
+.music-page .music-side-search-input {
+  flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: transparent;
+  color: #f5f5f7; font: inherit; font-size: 13px; font-weight: 600; -webkit-appearance: none; appearance: none;
+}
+.music-page .music-side-search-input::placeholder { color: rgba(255, 255, 255, .38); font-weight: 550; }
+.music-page .music-side-search-input::-webkit-search-cancel-button,
+.music-page .music-search-input::-webkit-search-cancel-button,
+.music-page .music-side-search-input::-webkit-search-decoration,
+.music-page .music-search-input::-webkit-search-decoration { -webkit-appearance: none; display: none; }
+
+.music-search-top { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; }
+.music-search-bar {
+  display: flex; align-items: center; gap: 12px; height: 58px; padding: 0 12px 0 18px;
+  border-radius: 18px; background: #111115; border: 1px solid rgba(255, 255, 255, .11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 14px 34px rgba(0, 0, 0, .22);
+  transition: border-color .18s ease, background .18s ease;
+}
+.music-search-bar:focus-within { border-color: rgba(255, 255, 255, .26); background: #131318; }
+.music-search-bar-icon { flex: none; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; color: rgba(255, 255, 255, .5); }
+.music-search-bar-icon svg { width: 20px; height: 20px; }
+.music-page .music-search-input {
+  flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: transparent;
+  color: #f5f5f7; font: inherit; font-size: clamp(17px, 1.7vw, 21px); font-weight: 700; letter-spacing: -.015em;
+  -webkit-appearance: none; appearance: none;
+}
+.music-page .music-search-input::placeholder { color: rgba(255, 255, 255, .34); font-weight: 600; }
+.music-page .music-search-bar .music-search-clear {
+  flex: none; width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center;
+  border: 0; border-radius: 50%; background: rgba(255, 255, 255, .07); color: rgba(255, 255, 255, .7); cursor: pointer;
+}
+.music-page .music-search-bar .music-search-clear:hover { background: rgba(255, 255, 255, .14); color: #fff; }
+.music-page .music-search-bar .music-search-clear[hidden] { display: none; }
+.music-search-filters { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.music-page .music-search-filter {
+  height: 36px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .075);
+  background: rgba(255, 255, 255, .055); color: rgba(255, 255, 255, .68); font: inherit; font-size: 13px; font-weight: 650;
+  cursor: pointer; transition: background .16s ease, color .16s ease, border-color .16s ease;
+}
+.music-page .music-search-filter:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+.music-page .music-search-filter.is-on { background: #f5f5f7; color: #09090b; border-color: transparent; }
+.music-search-status { margin: 0; padding: 10px 0 4px; font-size: 13px; color: rgba(255, 255, 255, .52); }
+.music-search-waiting { padding: 8px 0 12px; }
+.music-search-section .music-section-title { margin-bottom: 12px; }
+.music-search-sub { margin: 14px 0 10px; font-size: 11.5px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: rgba(255, 255, 255, .42); }
+.music-search-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.music-page .music-search-chip {
+  height: 36px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .09);
+  background: rgba(255, 255, 255, .055); color: #f5f5f7; font: inherit; font-size: 13px; font-weight: 650; cursor: pointer;
+  transition: background .16s ease, border-color .16s ease;
+}
+.music-page .music-search-chip:hover { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .18); }
+.music-search-results .music-artist-section ul.music-track-list { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.music-search-duration { flex: none; padding-right: 4px; font-size: 11.5px; font-weight: 600; color: rgba(255, 255, 255, .42); font-variant-numeric: tabular-nums; }
+.music-search-releases { margin: 0; padding: 0; }
+.music-search-albums { margin-bottom: 2px; }
+.music-search-results > .music-empty-card { margin-top: 4px; }
+
+body.is-phone .music-page .music-search-top { margin-top: 4px; gap: 12px; }
+body.is-phone .music-page .music-search-bar { height: 50px; padding: 0 8px 0 14px; border-radius: 15px; gap: 9px; }
+body.is-phone .music-page .music-search-input { font-size: 16px; }
+body.is-phone .music-page .music-search-filters { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px 2px; scrollbar-width: none; }
+body.is-phone .music-page .music-search-filters::-webkit-scrollbar { display: none; }
+body.is-phone .music-page .music-search-filter { flex: none; height: 34px; padding: 0 14px; }
+body.is-phone .music-page .music-search-duration { display: none; }
+body.is-phone .music-page .music-search-releases { grid-template-columns: 1fr; }
+body.is-phone .music-page .music-search-sub { margin: 10px 0 8px; }
+
+/* Local artist art fills search circle cards the same way remote pictures do. */
+.music-page .music-circle-art .music-artist-art > .fart { width: 100%; height: 100%; border-radius: 50%; }
+.music-page .music-circle-art .music-artist-art > .fart.is-logo { padding: 22%; }
+.music-page .music-circle-art .music-artist-art > .fart img { width: 100%; height: 100%; object-fit: cover; }
+.music-page .music-circle-art .music-artist-art > .fart.is-logo img { object-fit: contain; }
+.music-page .music-circle-art .music-artist-art,
+body.is-phone .music-page .music-circle-art .music-artist-art { width: 100%; height: 100%; border-radius: 50%; }
+body.is-phone .music-page .music-circle-art .music-artist-art > .fart { width: 100%; height: 100%; border-radius: 50%; }
