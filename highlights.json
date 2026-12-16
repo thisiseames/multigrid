@@ -1,5 +1,5 @@
 {
- "updated": 1797423303772,
+ "updated": 1797424876640,
  "games": {
   "401873110": {
    "league": "NFL",
@@ -1603,6 +1603,12 @@
  },
  "club": {
   "360": [
+   {
+    "id": "cBT0VvCssGY",
+    "title": "What The Glazers LOSE",
+    "published": 1797424723000,
+    "source": "Stephen Howson"
+   },
    {
     "id": "r_seAJV1Fas",
     "title": "Do Manchester United need a squad rebuild?",
