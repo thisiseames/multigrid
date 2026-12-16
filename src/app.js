@@ -125,6 +125,7 @@ import { addTracks as queueAddTracks, cleanTrack, dragMove as queueDragMove, mov
 import { HISTORY_LIMIT, addPlay as historyAddPlay, historyYears, latestUnfinished, progressFraction, pruneHistory, recapOf, recentSongs } from './music-history.js';
 import { MUSIC_SEARCH_TTL, deezerArtistSearchUrl, mbAlbumSearchUrl, parseAlbumSearch, parseArtistSearch, searchLocal, youtubeSongs } from './music-search.js';
 import { MUSIC_GENRE_TTL, MUSIC_GENRES_TTL, genreListUrl, genreTracksUrl, parseGenreTracks, parseGenres } from './music-explore.js';
+import { SONG_MODES, TUNER_FILTERS, TUNER_KEY, TUNER_MAX, TUNER_MAX_ARTISTS, TUNER_POOL_KEY, TUNER_TTL, VARIETIES, cleanTunerStation, normalizeTunerConfig, pickTunerStation, readTunerStations, removeTunerStation, saveTunerStation, tunerSongKey } from './music-tuner.js';
 import { ROUNDS as ARTIST_ROUNDS, artistKey, artistPool, artistsForYou, emptyArtistTaste, leadArtist, mergeArtistTaste, neighbours as artistNeighbours, nextArtistPair } from './pick-artists.js';
 import { READER_HEADERS as FAL_HEADERS, deezerSearchUrl, deezerTopUrl, fansAlsoLike, fansText, forYou, parseSimilar, parseTop, pickDeezer, readJson as falJson, similarUrl } from './fans-also-like.js';
 import {
@@ -6421,6 +6422,25 @@ async function growRadio() {
   const token = radio.token;
   radio.growing = true;
   try {
+    // A Tuner station refills from the songs kept back for it first: its own artists' deeper list.
+    if (radio.tuner?.reserve?.length) {
+      const have = new Set(radio.queue.map(tunerSongKey));
+      const next = [];
+      while (radio.tuner.reserve.length && next.length < 5) {
+        const song = radio.tuner.reserve.shift();
+        const key = tunerSongKey(song);
+        if (have.has(key)) continue;
+        have.add(key);
+        next.push(song);
+      }
+      if (next.length) {
+        radio.queue = refillRadio(radio.queue, next, { heard: readHeard() });
+        if (musicState?.radio) musicState.tracks = radioTracks();
+        paintRadio();
+      }
+      if (next.length >= 5 || radio.tuner.reserve.length) return;
+      // The reserve ran dry with fewer than five: the usual radio growth tops it up with similar artists below.
+    }
     let names = [];
     // Artists of songs played to the end lead; then the rest of the starting artist's similar artists.
     for (let tries = 0; tries < 3 && !names.length; tries += 1) {
@@ -6494,7 +6514,7 @@ function radioSection() {
     rows.length ? el('ul', { class: 'radio-list' }, ...rows) : el('p', { class: 'music-panel-empty', textContent: 'Finding more songs…' }));
 }
 /** "Radio · Drake" or, for a chart station, "Hot 100 · Station". */
-const radioTitle = () => (radio?.station ? `${radio.start} · Station` : `Radio · ${radio?.start || ''}`);
+const radioTitle = () => (radio?.tuner ? radio.start : radio?.station ? `${radio.start} · Station` : `Radio · ${radio?.start || ''}`);
 
 /** A Billboard 200 album's song: the artist's most popular song from that album (Deezer), else their top song. */
 async function radioAlbumSong(song) {
@@ -11277,6 +11297,12 @@ let musicGenreTracks = (() => {
 let musicGenreLoading = false;
 let musicGenresError = false;
 const musicGenreAsks = new Set();
+/* Music Tuner (plan item 3): stations built from picked artists, saved in Your stations (max 12) on this device. */
+let tunerSaved = readTunerStations(musicReadLocal(TUNER_KEY, []));
+let tunerPools = (() => { const kept = musicReadLocal(TUNER_POOL_KEY, {}); return kept && typeof kept === 'object' && !Array.isArray(kept) ? kept : {}; })();
+const tunerPoolAsks = new Map();
+let tunerDialogState = null;
+let tunerBuild = null;
 
 /* Premium Music page presentational helpers: monogram fallback covers, artwork hero and empty state. */
 const musicTone = (text) => {
@@ -12978,6 +13004,381 @@ function musicGenreBody(genre) {
     })));
 }
 
+/* ---------- Music Tuner: pick artists, choose songs and variety, build a station that fills in as it plays ---------- */
+const tunerModeLabel = (id) => SONG_MODES.find((mode) => mode.id === id)?.label || 'Blend';
+const tunerVarietyLabel = (id) => VARIETIES.find((item) => item.id === id)?.label || 'Medium';
+function tunerPoolCached(name) {
+  const kept = tunerPools[artistKey(name)];
+  return kept && Array.isArray(kept.songs) && Date.now() - Number(kept.at || 0) < TUNER_TTL ? kept.songs : null;
+}
+function tunerPoolFor(name) {
+  const cached = tunerPoolCached(name);
+  if (cached) return Promise.resolve(cached);
+  const key = artistKey(name);
+  if (tunerPoolAsks.has(key)) return tunerPoolAsks.get(key);
+  const ask = (async () => {
+    // Deezer's artist lookup gives the id (kept for a week); their top 50 gives popular songs and deep cuts.
+    const artist = (await falDeezer(name).catch(() => null)) || (await falDeezer(name).catch(() => null));
+    if (!artist?.id) return null;
+    const response = await fetch(deezerTopUrl(artist.id, 50), { headers: FAL_HEADERS });
+    if (!response.ok) return null;
+    const songs = parseTop(falJson(await response.text()));
+    if (!Array.isArray(songs)) return null;
+    const mine = new Set([artistKey(name), artistKey(artist.name || '')]);
+    const own = songs.filter((song) => !song.artist || mine.has(artistKey(song.artist)) || mine.has(artistKey(creditLead(song.artist))));
+    if (!own.length) return null;
+    tunerPools[key] = { at: Date.now(), songs: own };
+    musicWriteLocal(TUNER_POOL_KEY, tunerPools);
+    return own;
+  })().catch(() => null).finally(() => tunerPoolAsks.delete(key));
+  tunerPoolAsks.set(key, ask);
+  return ask;
+}
+function saveTunerStationNow(station) {
+  tunerSaved = saveTunerStation(tunerSaved, station, TUNER_MAX);
+  musicWriteLocal(TUNER_KEY, tunerSaved);
+}
+function tunerYourArtists() {
+  const out = [];
+  const seen = new Set();
+  for (const entry of musicLibrary()) {
+    const name = capsToTitle(entry.channel.name);
+    const key = artistKey(name);
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    out.push(name);
+  }
+  return out;
+}
+function tunerSuggestedNames() {
+  const mine = new Set(falMine().map(artistKey));
+  const seen = new Set();
+  return forYou([...fy.rows].map(([artist, similar]) => ({ artist, similar })), falMine())
+    .map((item) => capsToTitle(item.name))
+    .filter((name) => {
+      const key = artistKey(name);
+      if (!key || mine.has(key) || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .slice(0, 24);
+}
+function tunerArtistGroupsNodes() {
+  const state = tunerDialogState;
+  if (!state) return [];
+  const query = state.query.trim().toLowerCase();
+  const match = (name) => !query || name.toLowerCase().includes(query);
+  const chip = (name) => {
+    const on = state.artists.has(name);
+    return el('button', {
+      type: 'button', class: `music-tuner-artist${on ? ' is-on' : ''}`, title: on ? `Remove ${name}` : `Add ${name}`,
+      aria: { pressed: String(on) },
+      on: { click() {
+        if (state.artists.has(name)) state.artists.delete(name);
+        else if (state.artists.size >= TUNER_MAX_ARTISTS) { toast(`Up to ${TUNER_MAX_ARTISTS} artists in one station.`); return; }
+        else state.artists.add(name);
+        const box = document.getElementById('music-tuner-box');
+        if (box) drawMusicTuner(box);
+      } },
+    }, icon(on ? 'check' : 'plus', 14), el('span', { textContent: name }));
+  };
+  const your = tunerYourArtists().filter(match);
+  const suggested = state.suggested.filter(match);
+  const nodes = [];
+  if (your.length) nodes.push(el('div', { class: 'music-tuner-group' },
+    el('h4', { class: 'music-tuner-group-title', textContent: 'Your artists' }),
+    el('div', { class: 'music-tuner-artists' }, ...your.map(chip))));
+  if (suggested.length) nodes.push(el('div', { class: 'music-tuner-group' },
+    el('h4', { class: 'music-tuner-group-title', textContent: 'Suggested' }),
+    el('div', { class: 'music-tuner-artists' }, ...suggested.map(chip))));
+  else if (state.suggestedBusy && !query) nodes.push(el('div', { class: 'music-tuner-group' },
+    el('h4', { class: 'music-tuner-group-title', textContent: 'Suggested' }),
+    el('p', { class: 'music-tuner-status', textContent: 'Finding artists like yours…' })));
+  if (!your.length && !suggested.length && !(state.suggestedBusy && !query)) {
+    nodes.push(el('p', { class: 'music-tuner-status', textContent: query ? `No artists match “${state.query.trim()}”.` : 'No artists yet. Add artists to your MUSIC folder first.' }));
+  }
+  return nodes;
+}
+function drawTunerArtistGroups() {
+  const holder = document.getElementById('music-tuner-artists');
+  if (holder) holder.replaceChildren(...tunerArtistGroupsNodes());
+}
+function tunerSegment(options, current, onPick) {
+  return el('div', { class: 'music-tuner-seg', role: 'group' }, ...options.map((option) => el('button', {
+    type: 'button', class: `music-tuner-seg-btn${current === option.id ? ' is-on' : ''}`, aria: { pressed: String(current === option.id) },
+    textContent: option.label, on: { click() { onPick(option.id); } },
+  })));
+}
+function updateTunerBuildingDom() {
+  const state = tunerDialogState;
+  const progress = state?.building;
+  if (!progress) return;
+  const text = document.getElementById('music-tuner-progress-text');
+  if (text) text.textContent = `Reading songs for ${progress.total} artist${progress.total === 1 ? '' : 's'}… ${progress.done} of ${progress.total} ready`;
+  const fill = document.getElementById('music-tuner-progress-fill');
+  if (fill) fill.style.width = `${Math.max(4, Math.round((progress.done / Math.max(1, progress.total)) * 100))}%`;
+  if (progress.started) {
+    const note = document.getElementById('music-tuner-progress-note');
+    if (note) note.textContent = 'The station is playing; more artists are joining its queue as they arrive.';
+  }
+}
+function drawMusicTuner(box) {
+  const state = tunerDialogState;
+  if (!state) return;
+  const head = el('div', { class: 'music-tuner-head' },
+    el('div', { class: 'music-tuner-head-text' },
+      el('span', { class: 'music-tuner-kicker', textContent: 'MUSIC TUNER' }),
+      el('b', { textContent: 'Create a station' }),
+      el('small', { textContent: 'Pick artists, choose how familiar and how varied, and the station builds as it plays.' })),
+    iconButton('close', 'Close tuner', () => box.close()));
+  const body = el('div', { class: 'music-tuner-body' });
+  const foot = el('div', { class: 'music-tuner-foot' });
+  if (state.building) {
+    const progress = state.building;
+    const pct = progress.total ? Math.round((progress.done / progress.total) * 100) : 0;
+    body.append(el('div', { class: 'music-tuner-building' },
+      el('span', { class: 'music-tuner-building-icon' }, icon('tuner', 26)),
+      el('b', { textContent: `Building ${progress.name}` }),
+      el('p', { id: 'music-tuner-progress-text', role: 'status', textContent: `Reading songs for ${progress.total} artist${progress.total === 1 ? '' : 's'}… ${progress.done} of ${progress.total} ready` }),
+      el('span', { class: 'music-tuner-progress', aria: { hidden: 'true' } }, el('i', { id: 'music-tuner-progress-fill', style: `width:${Math.max(4, pct)}%` })),
+      el('small', { id: 'music-tuner-progress-note', textContent: progress.started ? 'The station is playing; more artists are joining its queue as they arrive.' : "The station starts as soon as the first artist's songs are in." })));
+    foot.append(el('button', { type: 'button', class: 'music-tuner-cancel', textContent: 'Cancel', on: { click: () => box.close() } }));
+    box.replaceChildren(head, body, foot);
+    return;
+  }
+  const selected = [...state.artists];
+  const search = el('input', {
+    type: 'search', class: 'music-tuner-search', placeholder: 'Find an artist', value: state.query,
+    autocomplete: 'off', spellcheck: false, aria: { label: 'Find an artist' },
+  });
+  search.addEventListener('input', () => { state.query = search.value; drawTunerArtistGroups(); });
+  const selectedRow = el('div', { class: 'music-tuner-selected' },
+    ...(selected.length
+      ? selected.map((name) => el('button', {
+        type: 'button', class: 'music-tuner-chip', title: `Remove ${name}`,
+        on: { click() { state.artists.delete(name); drawMusicTuner(box); } },
+      }, el('span', { textContent: name }), icon('close', 12)))
+      : [el('small', { class: 'music-tuner-hint', textContent: 'Pick at least one artist.' })]));
+  const modeNote = SONG_MODES.find((mode) => mode.id === state.config.songMode)?.note || '';
+  const varietyNote = VARIETIES.find((item) => item.id === state.config.variety)?.note || '';
+  body.append(
+    el('section', { class: 'music-tuner-section' },
+      el('div', { class: 'music-tuner-section-head' },
+        el('h3', {}, el('span', { textContent: 'Artists' }), el('small', { class: 'music-tuner-count', textContent: `${selected.length} of ${TUNER_MAX_ARTISTS}` })),
+        el('label', { class: 'music-tuner-search-wrap' }, icon('search', 15), search)),
+      selectedRow,
+      el('div', { id: 'music-tuner-artists', class: 'music-tuner-groups' }, ...tunerArtistGroupsNodes())),
+    el('section', { class: 'music-tuner-section' },
+      el('h3', { textContent: 'Song selection' }),
+      tunerSegment(SONG_MODES, state.config.songMode, (id) => { state.config = normalizeTunerConfig({ ...state.config, songMode: id }); drawMusicTuner(box); }),
+      el('small', { class: 'music-tuner-note', textContent: modeNote })),
+    el('section', { class: 'music-tuner-section' },
+      el('h3', { textContent: 'Artist variety' }),
+      tunerSegment(VARIETIES, state.config.variety, (id) => { state.config = normalizeTunerConfig({ ...state.config, variety: id }); drawMusicTuner(box); }),
+      el('small', { class: 'music-tuner-note', textContent: varietyNote })),
+    el('section', { class: 'music-tuner-section' },
+      el('h3', { textContent: 'Filters' }),
+      el('div', { class: 'music-tuner-filters' }, ...TUNER_FILTERS.map((filter) => {
+        const on = state.config.filters.includes(filter.id);
+        return el('button', {
+          type: 'button', class: `music-tuner-filter${on ? ' is-on' : ''}`, aria: { pressed: String(on) }, textContent: filter.label,
+          on: { click() {
+            const next = on ? state.config.filters.filter((id) => id !== filter.id) : [...state.config.filters, filter.id];
+            if (!next.length) { toast('Keep at least one filter: Popular or Deep cuts.'); return; }
+            state.config = normalizeTunerConfig({ ...state.config, filters: next });
+            drawMusicTuner(box);
+          } },
+        });
+      })),
+      el('small', { class: 'music-tuner-note', textContent: 'Popular plays the songs people know; Deep cuts digs past the top 10.' })));
+  if (state.error) body.append(el('p', { class: 'music-tuner-error', role: 'alert', textContent: state.error }));
+  const summary = `${selected.length} artist${selected.length === 1 ? '' : 's'} · ${tunerModeLabel(state.config.songMode)} · ${tunerVarietyLabel(state.config.variety)} variety`;
+  foot.append(
+    el('small', { class: 'music-tuner-summary', textContent: summary }),
+    el('button', { type: 'button', class: 'music-tuner-cancel', textContent: 'Cancel', on: { click: () => box.close() } }),
+    el('button', { type: 'button', class: 'music-tuner-create', disabled: selected.length === 0, textContent: 'Create station', on: { click: () => startTunerBuild(box) } }));
+  box.replaceChildren(head, body, foot);
+}
+/** Opens the Tuner; `initial` carries a saved station (artists, config, id) and autoStart to build it now. */
+function openMusicTuner(initial = null) {
+  let box = document.getElementById('music-tuner-box');
+  if (!box) {
+    box = el('dialog', { id: 'music-tuner-box', class: 'dialog music-tuner-box', aria: { label: 'Music Tuner' } });
+    box.addEventListener('click', (event) => { if (event.target === box) box.close(); });
+    box.addEventListener('close', () => {
+      // Closing before the first artist arrives cancels the build; once playing it carries on in the background.
+      if (tunerBuild && !tunerBuild.started) tunerBuild = null;
+      tunerDialogState = null;
+    });
+    document.body.append(box);
+  }
+  const artists = new Set();
+  for (const raw of initial?.artists || []) {
+    const name = capsToTitle(String(raw || '').trim());
+    if (name) artists.add(name);
+  }
+  tunerDialogState = {
+    id: initial?.id || '', artists, config: normalizeTunerConfig(initial?.config || {}),
+    query: '', building: null, error: '', autoStart: Boolean(initial?.autoStart) && artists.size > 0,
+    suggestedBusy: !fy.rows.size, suggested: fy.rows.size ? tunerSuggestedNames() : [],
+  };
+  if (!fy.rows.size) {
+    checkForYou().then(() => {
+      if (!tunerDialogState) return;
+      tunerDialogState.suggested = tunerSuggestedNames();
+      tunerDialogState.suggestedBusy = false;
+      const boxNow = document.getElementById('music-tuner-box');
+      if (boxNow?.open && tunerDialogState && !tunerDialogState.building) drawTunerArtistGroups();
+    }).catch(() => { if (tunerDialogState) tunerDialogState.suggestedBusy = false; });
+  }
+  drawMusicTuner(box);
+  if (!box.open) openDialog(box);
+  if (tunerDialogState.autoStart) {
+    const state = tunerDialogState;
+    state.autoStart = false;
+    requestAnimationFrame(() => { if (box.open && tunerDialogState === state) startTunerBuild(box); });
+  }
+}
+function startTunerBuild(box) {
+  const state = tunerDialogState;
+  if (!state || state.building) return;
+  const artists = [...state.artists].slice(0, TUNER_MAX_ARTISTS);
+  if (!artists.length) return;
+  const config = normalizeTunerConfig(state.config);
+  const station = cleanTunerStation({ id: state.id || `tuner-${Date.now().toString(36)}`, artists, config, at: Date.now() });
+  if (!station) return;
+  const build = { token: {}, station, total: artists.length, done: 0, ok: 0, failed: [], pools: [], started: false, saved: false, box };
+  tunerBuild = build;
+  state.error = '';
+  state.building = { name: station.name, total: artists.length, done: 0, started: false };
+  drawMusicTuner(box);
+  runTunerWorkers(build, artists);
+}
+function onTunerPool(build, pool) {
+  const picks = pickTunerStation(build.pools, build.station.config);
+  if (!picks.picks.length) return;
+  if (!build.started) {
+    build.started = true;
+    saveTunerStationNow({ ...build.station, at: Date.now() });
+    build.saved = true;
+    if (tunerDialogState?.building) tunerDialogState.building.started = true;
+    startTunerStation(build, picks);
+    if (build.box?.open) build.box.close();
+    return;
+  }
+  // Already playing: rebuild the songs still to come from all the artists in, so a late artist slots in
+  // at the next round instead of waiting behind the first artist's whole list. Played songs stay played.
+  if (radio?.station === `tuner:${build.station.id}` && radio.token === build.token && radio.tuner) {
+    const played = radio.queue.slice(0, radio.index + 1);
+    const playedKeys = new Set(played.map(tunerSongKey));
+    const upcoming = [...picks.picks, ...picks.reserve].filter((song) => !playedKeys.has(tunerSongKey(song)));
+    radio.queue = [...played, ...upcoming];
+    radio.tuner.reserve = [];
+    if (musicState?.radio) musicState.tracks = radioTracks();
+    paintRadio();
+  }
+}
+function runTunerWorkers(build, names) {
+  const queue = names.slice();
+  const work = async () => {
+    while (queue.length && tunerBuild === build) {
+      const name = queue.shift();
+      const songs = await tunerPoolFor(name);
+      if (tunerBuild !== build) return;
+      build.done += 1;
+      if (songs?.length) {
+        build.ok += 1;
+        const pool = { artist: name, songs };
+        build.pools.push(pool);
+        onTunerPool(build, pool);
+      } else build.failed.push(name);
+      const progress = tunerDialogState?.building;
+      if (progress) { progress.done = build.done; updateTunerBuildingDom(); }
+    }
+  };
+  Promise.all(Array.from({ length: Math.min(3, queue.length) }, work)).then(() => {
+    if (tunerBuild !== build) return;
+    tunerBuild = null;
+    if (!build.ok) {
+      if (tunerDialogState && build.box?.open) {
+        tunerDialogState.building = null;
+        tunerDialogState.error = "Couldn't find songs for those artists. Check the connection and try again.";
+        drawMusicTuner(build.box);
+      }
+      return;
+    }
+    if (!build.saved) { saveTunerStationNow({ ...build.station, at: Date.now() }); build.saved = true; }
+    if (build.box?.open) build.box.close();
+    const active = radio?.station === `tuner:${build.station.id}` && musicState?.radio;
+    const made = active ? null : pickTunerStation(build.pools, build.station.config);
+    const count = active ? radio.queue.length + (radio.tuner?.reserve?.length || 0) : made.picks.length + made.reserve.length;
+    const failed = build.failed.length ? ` (${build.failed.length} artist${build.failed.length === 1 ? '' : 's'} had no songs)` : '';
+    toast(`${build.station.name} is ready${count ? ` · ${count} songs` : ''}${failed}.`);
+    if (musicPageOpen && musicMenuView.mode === 'root' && musicRootTab === 'charts') buildMusicPage({ keepScroll: true });
+  });
+}
+function startTunerStation(build, picks) {
+  const station = build.station;
+  const queue = (picks.picks || []).map((song) => ({ ...song }));
+  if (!queue.length) return;
+  radio = {
+    start: station.name, station: `tuner:${station.id}`, queue, index: 0, grown: [], liked: [],
+    used: new Set(station.artists.map((name) => artistKey(name))), pool: station.artists.slice(), growing: false,
+    token: build.token, loading: false, keep: new Set(station.artists.map((name) => artistKey(name))),
+    tuner: { id: station.id, reserve: (picks.reserve || []).map((song) => ({ ...song })), artists: station.artists.slice(), config: station.config },
+  };
+  musicMenuView = { mode: 'root' };
+  musicRootTab = 'charts';
+  toast(`Starting ${station.name}…`);
+  paintRadio();
+  radioPlay(0);
+}
+function playSavedTunerStation(station) {
+  if (!station) return;
+  const pools = [];
+  for (const name of station.artists) {
+    const songs = tunerPoolCached(name);
+    if (songs?.length) pools.push({ artist: name, songs });
+  }
+  const picks = pickTunerStation(pools, station.config);
+  if (pools.length === station.artists.length && picks.picks.length) {
+    const build = { token: {}, station, started: false, saved: true, pools, total: station.artists.length, done: station.artists.length, ok: pools.length, failed: [], box: null };
+    if (tunerBuild && !tunerBuild.started) tunerBuild = null;
+    startTunerStation(build, picks);
+    return;
+  }
+  openMusicTuner({ artists: station.artists, config: station.config, id: station.id, autoStart: true });
+}
+function yourStationsShelf() {
+  if (!tunerSaved.length) return null;
+  return el('section', { class: 'music-artist-section music-tuner-shelf' },
+    el('h3', { class: 'music-section-title', textContent: 'Your stations' }),
+    el('ul', { class: 'music-tuner-stations' }, ...tunerSaved.map((station) => {
+      const on = radio?.station === `tuner:${station.id}` && musicState?.radio;
+      const { config } = station;
+      const filters = config.filters.map((id) => TUNER_FILTERS.find((filter) => filter.id === id)?.label).filter(Boolean).join(' + ');
+      const meta = [tunerModeLabel(config.songMode), `${tunerVarietyLabel(config.variety)} variety`, filters].filter(Boolean).join(' · ');
+      const artistsText = `${station.artists.slice(0, 3).join(', ')}${station.artists.length > 3 ? ` +${station.artists.length - 3}` : ''}`;
+      const play = el('button', {
+        type: 'button', class: `music-artist-pick music-tuner-station${on ? ' is-on' : ''}`, title: `Play ${station.name}`,
+        on: { click: () => playSavedTunerStation(station) },
+      },
+      el('span', { class: 'music-tuner-station-icon', aria: { hidden: 'true' } }, icon(on ? 'sound' : 'tuner', 18)),
+      el('span', { class: 'music-artist-text' },
+        el('b', { textContent: station.name }),
+        el('small', { textContent: meta }),
+        el('small', { class: 'music-tuner-station-artists', textContent: artistsText })));
+      const remove = iconButton('close', `Remove ${station.name}`, () => {
+        tunerSaved = removeTunerStation(tunerSaved, station.id);
+        musicWriteLocal(TUNER_KEY, tunerSaved);
+        toast(`Removed ${station.name} from Your stations.`);
+        buildMusicPage({ keepScroll: true });
+      });
+      remove.classList.add('music-tuner-station-remove');
+      return el('li', { class: 'music-tuner-station-li' }, play, remove);
+    })));
+}
+
 /** The artist's saved singles in the Music menu: tap one and the Music player plays that song. */
 function musicSinglesSection(group) {
   if (!group.singles?.length) return null;
@@ -14667,6 +15068,8 @@ function buildMusicPage({ keepScroll = false } = {}) {
       heroActions = el('button', { type: 'button', class: 'music-hero-action music-recap-open', title: 'Listening recap', on: { click: () => openMusicHistory('recap') } }, icon('history', 16), el('span', { textContent: 'Recap' }));
     } else if (musicRootTab === 'songs' && songs.length) {
       heroActions = el('button', { type: 'button', class: 'music-hero-action is-primary music-songs-play', title: 'Play all saved songs', on: { click: () => musicPlaySavedSongs(songs, 0) } }, icon('play', 16), el('span', { textContent: 'Play all' }));
+    } else if (musicRootTab === 'charts') {
+      heroActions = el('button', { type: 'button', class: 'music-radio-start music-tuner-open', title: 'Create your own station', on: { click: () => openMusicTuner() } }, icon('tuner', 16), el('span', { textContent: 'Create a station' }));
     }
     checkForYou();
     if (musicRootTab === 'songs') {
@@ -14684,7 +15087,7 @@ function buildMusicPage({ keepScroll = false } = {}) {
     } else if (musicRootTab === 'foryou') {
       body = forYouShelf();
     } else if (musicRootTab === 'charts') {
-      body = el('div', { class: 'music-stack' }, radio?.station ? radioSection() : null, stationsShelf());
+      body = el('div', { class: 'music-stack' }, radio?.station ? radioSection() : null, stationsShelf(), yourStationsShelf());
     } else {
       body = el('div', { class: 'music-stack' },
         radioSection(),
