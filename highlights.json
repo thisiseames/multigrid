@@ -1,5 +1,5 @@
 {
- "updated": 1797424876640,
+ "updated": 1797426438633,
  "games": {
   "401873110": {
    "league": "NFL",
@@ -683,19 +683,6 @@
     {
      "id": "6kxiTQhYCzk",
      "title": "MÁLAGA CF 0 - 6 FC BARCELONA | RESUMEN LALIGA EA SPORTS",
-     "rank": 3.5
-    }
-   ]
-  },
-  "401882771": {
-   "league": "LaLiga",
-   "title": "Levante 3–3 Alavés",
-   "start": 1797080400000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "9KgD1qUmIrs",
-     "title": "LEVANTE UD 3 - 3 DEPORTIVO ALAVÉS | RESUMEN LALIGA EA SPORTS",
      "rank": 3.5
     }
    ]
