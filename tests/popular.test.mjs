@@ -7,11 +7,17 @@ import {
 
 const now = Date.UTC(2026, 11, 15, 12, 0, 0);
 
-test('the seven Atlantic services and their JustWatch packages are configured', () => {
-  assert.deepEqual(POPULAR_SERVICES.map((service) => service.name), ['Netflix', 'Prime Video', 'Disney+', 'Max', 'Hulu', 'Apple TV+', 'Paramount+']);
-  assert.deepEqual(POPULAR_SERVICES.map((service) => service.package), ['nfx', 'amp', 'dnp', 'mxx', 'hlu', 'atp', 'pmp']);
+test('the eighteen Popular services and their JustWatch packages are configured', () => {
+  assert.deepEqual(POPULAR_SERVICES.map((service) => service.name), [
+    'Netflix', 'Prime Video', 'Disney+', 'Max', 'Hulu', 'Apple TV+', 'Paramount+',
+    'Peacock Premium', 'Crunchyroll', 'Starz', 'AMC+', 'MGM Plus', 'Discovery+', 'Shudder', 'BritBox', 'The Roku Channel', 'Tubi TV', 'Pluto TV',
+  ]);
+  assert.deepEqual(POPULAR_SERVICES.map((service) => service.package), ['nfx', 'amp', 'dnp', 'mxx', 'hlu', 'atp', 'pmp', 'pct', 'cru', 'stz', 'acp', 'epx', 'dpu', 'shd', 'bbo', 'rkc', 'tbv', 'ptv']);
   assert.deepEqual(POPULAR_QUERIES.map((query) => query.id), ['movies', 'shows']);
   assert.deepEqual(POPULAR_PROVIDER_IDS, POPULAR_SERVICES.map((service) => service.id));
+  assert.equal(new Set(POPULAR_SERVICES.map((service) => service.id)).size, 18);
+  assert.equal(new Set(POPULAR_SERVICES.map((service) => service.package)).size, 18);
+  assert.ok(POPULAR_SERVICES.every((service) => service.id && service.name && service.icon));
 });
 
 test('JustWatch image helpers make HTTPS poster, backdrop and icon URLs', () => {

@@ -1,7 +1,7 @@
 # Refreshes catalog.json once a day for The Multigrid Ten: popular films and shows in Canada
 # from JustWatch's public question, six genres plus the overall list. Also refreshes
-# popular.json: JustWatch's most popular Movies and Shows in the US for Netflix, Prime Video,
-# Disney+, Max, Hulu, Apple TV+ and Paramount+ (the Home "Popular on [service]" row).
+# popular.json: JustWatch's most popular Movies and Shows in the US for the services in
+# tools/popular-rows.mjs (the Home "Popular on [service]" row).
 # No key or account. If JustWatch doesn't answer, each old file is left as it was.
 name: catalog
 

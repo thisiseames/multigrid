@@ -3,7 +3,7 @@
 
 import { scoresOf } from './top10-rows.mjs';
 
-/** The seven services Atlantic shows, read from JustWatch's US catalogue. */
+/** The services the Home "Popular on" row offers, read from JustWatch's US catalogue. */
 export const POPULAR_SERVICES = [
   { id: 'netflix', name: 'Netflix', package: 'nfx', icon: '/icon/207360008/{profile}/netflix.{format}' },
   { id: 'prime', name: 'Prime Video', package: 'amp', icon: '/icon/322992749/{profile}/amazonprime.{format}' },
@@ -12,6 +12,17 @@ export const POPULAR_SERVICES = [
   { id: 'hulu', name: 'Hulu', package: 'hlu', icon: '/icon/116305230/{profile}/hulu.{format}' },
   { id: 'apple', name: 'Apple TV+', package: 'atp', icon: '/icon/357333613/{profile}/appletvplus.{format}' },
   { id: 'paramount', name: 'Paramount+', package: 'pmp', icon: '/icon/242706661/{profile}/paramountplus.{format}' },
+  { id: 'peacock', name: 'Peacock Premium', package: 'pct', icon: '/icon/194173870/{profile}/peacocktv.{format}' },
+  { id: 'crunchyroll', name: 'Crunchyroll', package: 'cru', icon: '/icon/324213205/{profile}/crunchyroll.{format}' },
+  { id: 'starz', name: 'Starz', package: 'stz', icon: '/icon/301254735/{profile}/starz.{format}' },
+  { id: 'amc', name: 'AMC+', package: 'acp', icon: '/icon/277399832/{profile}/amcplus.{format}' },
+  { id: 'mgm', name: 'MGM Plus', package: 'epx', icon: '/icon/302467394/{profile}/epix.{format}' },
+  { id: 'discovery', name: 'Discovery+', package: 'dpu', icon: '/icon/240558410/{profile}/discoveryplusus.{format}' },
+  { id: 'shudder', name: 'Shudder', package: 'shd', icon: '/icon/2562359/{profile}/shudder.{format}' },
+  { id: 'britbox', name: 'BritBox', package: 'bbo', icon: '/icon/340824362/{profile}/britbox.{format}' },
+  { id: 'roku', name: 'The Roku Channel', package: 'rkc', icon: '/icon/76972041/{profile}/rokuchannel.{format}' },
+  { id: 'tubi', name: 'Tubi TV', package: 'tbv', icon: '/icon/313528601/{profile}/tubitv.{format}' },
+  { id: 'pluto', name: 'Pluto TV', package: 'ptv', icon: '/icon/312204955/{profile}/plutotv.{format}' },
 ];
 
 export const POPULAR_QUERIES = [

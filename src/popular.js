@@ -9,7 +9,7 @@ export const POPULAR_KINDS = [
   { id: 'movies', label: 'Movies' },
   { id: 'shows', label: 'Shows' },
 ];
-export const POPULAR_PROVIDER_IDS = ['netflix', 'prime', 'disney', 'max', 'hulu', 'apple', 'paramount'];
+export const POPULAR_PROVIDER_IDS = ['netflix', 'prime', 'disney', 'max', 'hulu', 'apple', 'paramount', 'peacock', 'crunchyroll', 'starz', 'amc', 'mgm', 'discovery', 'shudder', 'britbox', 'roku', 'tubi', 'pluto'];
 export const POPULAR_LIMIT = 20;
 
 let popularCache = null;
