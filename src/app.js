@@ -124,6 +124,7 @@ import { QUICK_SKIP, chartLabel, creditLead, stationQueue, stationsOf, dropArtis
 import { addTracks as queueAddTracks, cleanTrack, dragMove as queueDragMove, moveItem as queueMoveItem, readQueue, removeAt as queueRemoveAt, takeNext as queueTakeNext } from './music-queue.js';
 import { HISTORY_LIMIT, addPlay as historyAddPlay, historyYears, latestUnfinished, progressFraction, pruneHistory, recapOf, recentSongs } from './music-history.js';
 import { MUSIC_SEARCH_TTL, deezerArtistSearchUrl, mbAlbumSearchUrl, parseAlbumSearch, parseArtistSearch, searchLocal, youtubeSongs } from './music-search.js';
+import { MUSIC_GENRE_TTL, MUSIC_GENRES_TTL, genreListUrl, genreTracksUrl, parseGenreTracks, parseGenres } from './music-explore.js';
 import { ROUNDS as ARTIST_ROUNDS, artistKey, artistPool, artistsForYou, emptyArtistTaste, leadArtist, mergeArtistTaste, neighbours as artistNeighbours, nextArtistPair } from './pick-artists.js';
 import { READER_HEADERS as FAL_HEADERS, deezerSearchUrl, deezerTopUrl, fansAlsoLike, fansText, forYou, parseSimilar, parseTop, pickDeezer, readJson as falJson, similarUrl } from './fans-also-like.js';
 import {
@@ -11262,6 +11263,20 @@ let musicSearchTimer = 0;
 const musicSearchCache = new Map();
 const musicSearchJobs = new Map();
 const musicSearchNorm = (q) => String(q || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+/* Explore genres (plan item 8): Deezer's genre list (a week) and each genre's chart songs (six hours), kept on this device. */
+const MUSIC_GENRES_KEY = 'multigrid.musicgenres.v1';
+const MUSIC_GENRE_TRACKS_KEY = 'multigrid.musicgenre.v1';
+let musicGenreList = (() => {
+  const kept = musicReadLocal(MUSIC_GENRES_KEY, null);
+  return kept && Array.isArray(kept.items) && kept.items.length && Date.now() - Number(kept.at || 0) < MUSIC_GENRES_TTL ? kept.items : null;
+})();
+let musicGenreTracks = (() => {
+  const kept = musicReadLocal(MUSIC_GENRE_TRACKS_KEY, {});
+  return kept && typeof kept === 'object' && !Array.isArray(kept) ? kept : {};
+})();
+let musicGenreLoading = false;
+let musicGenresError = false;
+const musicGenreAsks = new Set();
 
 /* Premium Music page presentational helpers: monogram fallback covers, artwork hero and empty state. */
 const musicTone = (text) => {
@@ -12011,7 +12026,7 @@ function makeCardMoreButton(track) {
 function musicQueuePanelEl() {
   let panel = document.getElementById('music-upnext');
   if (!panel) {
-    panel = el('aside', { id: 'music-upnext', class: 'music-upnext-panel', 'aria-label': 'Up next', hidden: true });
+    panel = el('aside', { id: 'music-upnext', class: 'music-queue-panel', 'aria-label': 'Up next', hidden: true });
     document.body.append(panel);
   }
   return panel;
@@ -12822,6 +12837,145 @@ function runMusicSearch({ delay = 0 } = {}) {
   };
   if (delay > 0) musicSearchTimer = setTimeout(start, delay);
   else start();
+}
+
+/* ---------- Explore: Deezer genres, genre top songs and a station from them ---------- */
+function freshMusicGenreTracks(id) {
+  const entry = musicGenreTracks[id];
+  return entry && Array.isArray(entry.items) && Date.now() - Number(entry.at || 0) < MUSIC_GENRE_TTL ? entry.items : null;
+}
+function loadMusicGenres() {
+  if (musicGenreLoading || musicGenresError) return;
+  musicGenreLoading = true;
+  fetch(genreListUrl(), { headers: FAL_HEADERS }).then((response) => (response.ok ? response.text() : '')).then((text) => {
+    const data = falJson(text);
+    if (!data || !Array.isArray(data.data)) throw new Error('Genres answer');
+    musicGenreList = parseGenres(data);
+    musicWriteLocal(MUSIC_GENRES_KEY, { at: Date.now(), items: musicGenreList });
+  }).catch(() => {
+    musicGenresError = true;
+  }).finally(() => {
+    musicGenreLoading = false;
+    if (musicPageOpen && musicMenuView.mode === 'root' && musicRootTab === 'explore') buildMusicPage({ keepScroll: true });
+  });
+}
+function loadMusicGenreTracks(id) {
+  if (!id || musicGenreAsks.has(id) || freshMusicGenreTracks(id)) return;
+  const entry = musicGenreTracks[id];
+  if (entry?.error) return; // Try again clears it
+  musicGenreAsks.add(id);
+  fetch(genreTracksUrl(id, 30), { headers: FAL_HEADERS }).then((response) => (response.ok ? response.text() : '')).then((text) => {
+    const items = parseGenreTracks(falJson(text), 30);
+    if (!items) throw new Error('Genre songs answer');
+    musicGenreTracks[id] = { at: Date.now(), items };
+    musicWriteLocal(MUSIC_GENRE_TRACKS_KEY, musicGenreTracks);
+  }).catch(() => {
+    musicGenreTracks[id] = { error: true };
+  }).finally(() => {
+    musicGenreAsks.delete(id);
+    if (musicPageOpen && musicMenuView.mode === 'genre' && String(musicMenuView.genre?.id) === String(id)) buildMusicPage({ keepScroll: true });
+  });
+}
+function musicGenresRetry() {
+  musicGenresError = false;
+  musicGenreList = null;
+  buildMusicPage({ keepScroll: true });
+}
+function musicGenreCard(genre) {
+  return el('li', { class: `music-genre-li music-tone-${musicTone(genre.name)}` }, el('button', {
+    type: 'button', class: 'music-genre-card', title: `Open ${genre.name}`,
+    on: { click() { musicMenuView = { mode: 'genre', genre, from: { mode: 'root' } }; buildMusicPage(); } },
+  },
+  el('span', { class: 'music-genre-art', aria: { hidden: 'true' } }, musicArt(genre.picture || '', genre.name, 'music-genre-pic')),
+  el('span', { class: 'music-genre-shade', aria: { hidden: 'true' } }),
+  el('span', { class: 'music-genre-text' }, el('b', { textContent: genre.name })),
+  el('span', { class: 'music-genre-go', aria: { hidden: 'true' } }, icon('play', 16))));
+}
+function exploreGenresSection() {
+  if (musicGenresError) {
+    return musicEmpty({
+      iconName: 'compass', title: "Genres couldn't load", text: 'Check the connection and try again.',
+      actions: el('div', { class: 'music-empty-actions' }, el('button', { type: 'button', class: 'music-play-album music-genres-retry', textContent: 'Try again', on: { click: musicGenresRetry } })),
+    });
+  }
+  if (!musicGenreList) {
+    loadMusicGenres();
+    return el('section', { class: 'music-artist-section music-genre-section' },
+      el('h3', { class: 'music-section-title', textContent: 'Genres' }),
+      el('p', { class: 'music-search-status', role: 'status', textContent: 'Loading genres…' }));
+  }
+  return el('section', { class: 'music-artist-section music-genre-section' },
+    el('h3', { class: 'music-section-title', textContent: 'Genres' }),
+    el('ul', { class: 'music-genre-grid' }, ...musicGenreList.map(musicGenreCard)));
+}
+/** Starts a genre's top songs at `index` (or the first); the station carries on as radio after the chart. */
+function musicGenreStart(genre, index = 0) {
+  if (!genre) return;
+  const tracks = freshMusicGenreTracks(genre.id);
+  if (!tracks?.length) {
+    const entry = musicGenreTracks[genre.id];
+    if (entry?.error) {
+      delete musicGenreTracks[genre.id];
+      toast('Trying to load the genre songs again…');
+      buildMusicPage({ keepScroll: true });
+      return;
+    }
+    if (!musicGenreAsks.has(genre.id)) loadMusicGenreTracks(genre.id);
+    toast(musicGenreAsks.has(genre.id) ? 'The genre songs are still loading…' : 'Loading the genre songs…');
+    buildMusicPage({ keepScroll: true });
+    return;
+  }
+  startGenreStation(genre, tracks, index);
+}
+async function startGenreStation(genre, tracks, index = 0) {
+  if (!genre || !Array.isArray(tracks) || !tracks.length) return;
+  const token = {};
+  const artists = [...new Set(tracks.map((song) => creditLead(song.artist)).filter(Boolean))];
+  const queue = tracks.map((song, position) => ({
+    title: song.title, artist: song.artist, album: song.album || '', cover: song.cover || '',
+    place: { rank: position + 1, move: '' },
+  }));
+  const at = Math.min(Math.max(0, Number(index) || 0), queue.length - 1);
+  radio = { start: genre.name, station: `genre:${genre.id}`, queue, index: at, grown: [], liked: [], used: new Set(), pool: artists, growing: false, token, loading: false };
+  musicMenuView = { mode: 'root' };
+  musicRootTab = 'explore';
+  toast(`Starting the ${genre.name} station…`);
+  paintRadio();
+  await radioPlay(at);
+}
+function musicGenreBody(genre) {
+  if (!genre) return musicEmpty({ iconName: 'compass', title: 'Genre not found', text: 'Pick another genre from Explore.' });
+  const entry = musicGenreTracks[genre.id];
+  const tracks = freshMusicGenreTracks(genre.id);
+  if (!tracks && !entry?.error) {
+    loadMusicGenreTracks(genre.id);
+    return el('section', { class: 'music-artist-section music-track-section music-genre-songs' },
+      el('h3', { class: 'music-section-title', textContent: 'Top songs' }),
+      el('p', { class: 'music-search-status', role: 'status', textContent: 'Loading the genre songs…' }));
+  }
+  if (!tracks) {
+    return musicEmpty({
+      iconName: 'compass', title: "Those songs couldn't load", text: 'Check the connection and try again.',
+      actions: el('div', { class: 'music-empty-actions' }, el('button', {
+        type: 'button', class: 'music-play-album music-genre-retry', textContent: 'Try again',
+        on: { click() { delete musicGenreTracks[genre.id]; buildMusicPage({ keepScroll: true }); } },
+      })),
+    });
+  }
+  if (!tracks.length) return musicEmpty({ iconName: 'compass', title: `No songs in ${genre.name} right now`, text: 'Try another genre from Explore.' });
+  return el('section', { class: 'music-artist-section music-track-section music-genre-songs' },
+    el('h3', { class: 'music-section-title', textContent: `Top songs · ${tracks.length}` }),
+    el('ul', { class: 'music-track-list' }, ...tracks.map((track, index) => {
+      const row = el('button', {
+        type: 'button', class: 'music-artist-pick music-track music-genre-track', title: `Play ${track.title}`,
+        on: { click() { musicGenreStart(genre, index); } },
+      },
+      el('span', { class: 'music-track-num', textContent: String(index + 1) }),
+      el('span', { class: 'music-song-cover' }, musicArt(track.cover, track.title, 'music-song-art'), el('span', { class: 'music-track-play' }, icon('play', 16))),
+      el('span', { class: 'music-artist-text' }, el('b', { textContent: track.title }), el('small', { textContent: [track.artist, track.album].filter(Boolean).join(' · ') })));
+      const more = makeTrackMoreButton({ title: track.title, artist: track.artist, album: track.album || '', cover: track.cover || '' });
+      return el('li', { class: 'music-track-li' }, row, el('span', { class: 'music-row-actions' }, more));
+    })));
 }
 
 /** The artist's saved singles in the Music menu: tap one and the Music player plays that song. */
@@ -14442,7 +14596,7 @@ function buildMusicPage({ keepScroll = false } = {}) {
   const oldScroll = keepScroll && oldBody ? oldBody.scrollTop : 0;
   const groups = musicLibrary();
   const mode = musicMenuView.mode;
-  if (mode !== 'root' && mode !== 'discover' && mode !== 'search' && !musicMenuView.group) musicMenuView = { mode: 'root' };
+  if (mode !== 'root' && mode !== 'discover' && mode !== 'search' && mode !== 'genre' && !musicMenuView.group) musicMenuView = { mode: 'root' };
   const group = musicMenuView.group || null;
   const album = musicMenuView.album || null;
   if (mode === 'root') { checkNewReleases(); checkNewVideos(); }
@@ -14450,9 +14604,9 @@ function buildMusicPage({ keepScroll = false } = {}) {
   const hasNew = newCount > 0;
   if (!hasNew && musicRootTab === 'new') musicRootTab = 'artists';
   const songs = musicSavedSongs();
-  const sectionLabels = { artists: 'Artists', songs: 'Songs', new: 'New releases', foryou: 'For you', charts: 'Charts' };
-  const sectionIcons = { artists: 'person', songs: 'heartFilled', new: 'music', foryou: 'star', charts: 'radio' };
-  const sectionKeys = ['artists', 'songs', ...(hasNew ? ['new'] : []), 'foryou', 'charts'];
+  const sectionLabels = { artists: 'Artists', songs: 'Songs', new: 'New releases', foryou: 'For you', explore: 'Explore', charts: 'Charts' };
+  const sectionIcons = { artists: 'person', songs: 'heartFilled', new: 'music', foryou: 'star', explore: 'compass', charts: 'radio' };
+  const sectionKeys = ['artists', 'songs', ...(hasNew ? ['new'] : []), 'foryou', 'explore', 'charts'];
   const selectTab = (key) => { musicRootTab = key; musicMenuView = { mode: 'root' }; buildMusicPage(); };
   const albumCount = groups.reduce((total, entry) => total + entry.albums.length, 0);
   const singleCount = groups.reduce((total, entry) => total + (entry.singles?.length || 0), 0);
@@ -14487,6 +14641,11 @@ function buildMusicPage({ keepScroll = false } = {}) {
         title: sectionLabels.foryou,
         sub: 'Artists chosen from the ones you already love.',
       },
+      explore: {
+        kicker: 'DISCOVER',
+        title: sectionLabels.explore,
+        sub: 'Browse genres and start a station from their top songs.',
+      },
       charts: {
         kicker: 'BILLBOARD STATIONS',
         title: sectionLabels.charts,
@@ -14498,6 +14657,7 @@ function buildMusicPage({ keepScroll = false } = {}) {
     subtitle = meta.sub;
     if (musicRootTab === 'artists') heroGlow = musicLibraryPoster(groups);
     else if (musicRootTab === 'songs') heroGlow = songs[0]?.cover || '';
+    else if (musicRootTab === 'explore') heroGlow = musicGenreList?.[0]?.picture || '';
     else if (musicRootTab === 'new') heroGlow = nr.items?.[0] ? coverUrl(nr.items[0].id) : (newMusicVideos({ recent: true })[0]?.video.cover || '');
     else if (musicRootTab === 'charts') {
       const on = musicCharts?.find((chart) => chart.id === radio?.station && musicState?.radio);
@@ -14511,6 +14671,8 @@ function buildMusicPage({ keepScroll = false } = {}) {
     checkForYou();
     if (musicRootTab === 'songs') {
       body = el('div', { class: 'music-stack' }, radioSection(), musicSongsTab(songs));
+    } else if (musicRootTab === 'explore') {
+      body = el('div', { class: 'music-stack' }, radioSection(), exploreGenresSection());
     } else if (!groups.length) {
       body = musicEmpty({
         iconName: 'music',
@@ -14573,6 +14735,18 @@ function buildMusicPage({ keepScroll = false } = {}) {
     heroAvatar = falPicture(artist.name, 'music-artist-art is-cover fal-hero-art');
     heroAvatarClass = 'is-round';
     heroClass = 'is-discover';
+  } else if (mode === 'genre') {
+    const genre = musicMenuView.genre || null;
+    title = genre?.name || 'Genre';
+    kicker = 'GENRE';
+    subtitle = 'Top songs on Deezer · they play as a station';
+    heroGlow = genre?.picture || '';
+    heroClass = 'is-genre';
+    heroActions = el('button', {
+      type: 'button', class: 'music-radio-start music-genre-start', title: `Start a ${title} station`,
+      on: { click() { musicGenreStart(genre); } },
+    }, icon('radio', 16), el('span', { textContent: 'Start station' }));
+    body = musicGenreBody(genre);
   } else if (mode === 'search') {
     title = 'Search';
     body = el('div', { id: 'music-search-results', class: 'music-stack music-search-results' });
@@ -14630,7 +14804,7 @@ function buildMusicPage({ keepScroll = false } = {}) {
   const back = mode === 'root' ? null : iconButton('back', 'Back', () => {
     if (mode === 'search') { leaveMusicSearch(); return; }
     if (mode === 'album') { musicMenuView = musicMenuView.from || { mode: 'artist', group }; buildMusicPage(); return; }
-    if ((mode === 'artist' || mode === 'discover') && musicMenuView.from) { musicMenuView = musicMenuView.from; buildMusicPage(); return; }
+    if (musicMenuView.from) { musicMenuView = musicMenuView.from; buildMusicPage(); return; }
     musicMenuView = { mode: 'root' };
     buildMusicPage();
   });
