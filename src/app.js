@@ -11152,6 +11152,7 @@ function openPodcast(input, extra = {}) {
   if (!source.ok || source.kind !== 'audio') return;
   if (audioDock) closeAudioDock({ restoreDocks: false });
   const restore = Boolean(extra.restore);
+  if (musicBig) musicSetBig(false, { focus: false });
   if (musicState) musicPause();
   if (podcastState && podcastAudio && podcastState.url === source.url) {
     drawPodcastDock();
@@ -11214,6 +11215,7 @@ let musicVolumeSliding = false;
 let musicTimer = null;
 let musicPendingSeek = 0;
 let musicLastSave = 0;
+let musicBig = false;
 const AUDIO_DOCK_STORE = 'multigrid.audiodock.v1';
 // var, not let: the sound renderer can run before this part of the file has run.
 var audioDock = null; // eslint-disable-line no-var
@@ -11379,6 +11381,7 @@ function seekMusic(value) {
 
 function closeMusic() {
   closeLyrics();
+  musicSetBig(false, { focus: false });
   clearInterval(musicTimer);
   musicTimer = null;
   musicPlayer?.destroy();
@@ -11823,6 +11826,7 @@ function musicWatchBig() {
   if (!musicState?.videos) return;
   const track = musicCurrentTrack();
   if (!track?.id) return;
+  musicSetBig(false, { focus: false });
   const at = Math.floor(Number(musicPlayer?.info?.()?.at) || 0);
   const state = { ...musicState, at };
   if (isPhoneScreen() && musicPlayer) {
@@ -12247,6 +12251,53 @@ function musicVolumeInput() {
   return input;
 }
 
+/* Full-screen Now Playing: the dock itself expands to cover the page, so its YouTube iframe never
+   moves and keeps playing at the same second. Open from the dock or the Music menu bar. */
+function syncMusicBig() {
+  if (musicBig && !musicState) musicBig = false;
+  const dock = $('music-dock');
+  const on = Boolean(musicBig && musicState);
+  if (dock) {
+    dock.classList.toggle('is-big', on);
+    dock.setAttribute('aria-label', on ? 'Now playing' : 'Music player');
+  }
+  document.body.classList.toggle('music-big-open', on);
+  for (const node of document.querySelectorAll('.music-now-expand')) {
+    node.hidden = !musicState;
+    node.disabled = !musicState;
+    const glyph = on ? 'collapse' : 'expand';
+    if (node.dataset.glyph !== glyph) {
+      node.dataset.glyph = glyph;
+      node.replaceChildren(icon(glyph));
+    }
+    node.title = on ? 'Exit full screen' : 'Full screen';
+    node.setAttribute('aria-label', node.title);
+    node.setAttribute('aria-expanded', String(on));
+  }
+}
+
+function musicSetBig(on, { focus = true } = {}) {
+  if (on) {
+    if (!musicState) return;
+    closePopovers();
+    musicBig = true;
+  } else musicBig = false;
+  syncMusicBig();
+  if (focus) requestAnimationFrame(() => $('music-dock')?.querySelector('.music-now-expand')?.focus({ preventScroll: true }));
+}
+
+function musicToggleBig() {
+  if (!musicState) return;
+  musicSetBig(!musicBig);
+}
+
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || !musicBig) return;
+  event.preventDefault();
+  event.stopPropagation();
+  musicSetBig(false);
+}, true);
+
 function musicControls({ compact = false } = {}) {
   const prev = iconButton('back', 'Previous song', () => musicStep(-1));
   prev.classList.add('music-now-prev');
@@ -12274,7 +12325,9 @@ function musicControls({ compact = false } = {}) {
   // Song radio: a never-ending queue from the song playing (notes/plans/song-radio.md).
   const radioButton = iconButton('radio', 'Radio from this song', radioFromSong);
   radioButton.classList.add('music-now-radio');
-  return el('span', { class: 'music-now-controls' }, prev, play, next, volumeWrap, lyrics, radioButton, open, close);
+  const expand = iconButton('expand', 'Full screen', musicToggleBig);
+  expand.classList.add('music-now-expand');
+  return el('span', { class: 'music-now-controls' }, prev, play, next, volumeWrap, lyrics, radioButton, expand, open, close);
 }
 
 /* Lyrics (hand-off notes: notes/plans/lyrics.md). The words for the song playing, from LRCLIB:
@@ -12790,8 +12843,13 @@ function drawMusicDock() {
   if (!musicState && !musicPlayer) { dock.hidden = true; return; }
   if (!dock.dataset.ready) {
     const holder = el('span', { class: 'music-video' });
+    const backdropImg = el('img', { class: 'music-big-backdrop-img', alt: '', referrerPolicy: 'no-referrer' });
+    backdropImg.addEventListener('error', () => { backdropImg.hidden = true; });
+    const backdrop = el('span', { class: 'music-big-backdrop', aria: { hidden: 'true' } }, backdropImg);
+    const bigHead = el('span', { class: 'music-big-head' }, icon('music', 15), el('span', { textContent: 'Now playing' }));
     const title = el('b', { class: 'music-now-title' });
     const sub = el('small', { class: 'music-now-artist' });
+    const meta = el('small', { class: 'music-big-meta' });
     const seek = musicSeekInput();
     const time = el('small', { class: 'music-now-time' });
     const controls = musicControls({ compact: true });
@@ -12799,13 +12857,16 @@ function drawMusicDock() {
     open.classList.add('music-now-open');
     const close = iconButton('close', 'Close music player', closeMusic);
     close.classList.add('music-now-close');
-    const big = iconButton('expand', 'Watch big', musicWatchBig);
+    const big = iconButton('tiles', 'Watch big', musicWatchBig);
     big.classList.add('music-now-big');
-    controls.append(big, open, close);
+    controls.insertBefore(big, controls.querySelector('.music-now-expand'));
+    controls.append(open, close);
     dock.replaceChildren(
+      backdrop,
+      bigHead,
       holder,
       el('span', { class: 'music-now-art' }),
-      el('span', { class: 'music-now-text' }, title, sub),
+      el('span', { class: 'music-now-text' }, title, sub, meta),
       controls,
       el('span', { class: 'music-now-line' }, seek, time));
     dock.dataset.ready = '1';
@@ -12847,6 +12908,15 @@ function paintMusic() {
   }
   for (const node of document.querySelectorAll('.music-now-prev, .music-now-next')) node.disabled = !state;
   for (const node of document.querySelectorAll('.music-now-big')) node.hidden = !state?.videos;
+  const metaText = state ? musicAlbumTitle(artist, state.albumName || '') : '';
+  for (const node of document.querySelectorAll('.music-big-meta')) node.textContent = metaText && metaText !== title ? metaText : '';
+  for (const node of document.querySelectorAll('.music-big-backdrop-img')) {
+    if (node.dataset.cover === cover) continue;
+    node.dataset.cover = cover;
+    node.hidden = !cover;
+    if (cover) node.src = cover;
+    else node.removeAttribute('src');
+  }
   for (const node of document.querySelectorAll('.music-now-radio')) {
     node.disabled = !state;
     node.classList.toggle('is-on', Boolean(state?.radio));
@@ -12878,6 +12948,7 @@ function paintMusic() {
   button?.classList.toggle('is-playing', playing);
   button?.classList.toggle('has-music', Boolean(state));
   $('music-dock')?.classList.toggle('has-video', Boolean(musicPlayer?.el));
+  syncMusicBig();
   lyricsForSong();
 }
 
@@ -13347,6 +13418,7 @@ function sendToAudioDock(id) {
   const title = labelOf(tile);
   const volume = Math.max(0, Math.min(100, Number(tile.volume) || 100));
   closePopovers();
+  if (musicBig) musicSetBig(false, { focus: false });
   if (musicState) musicPause();
   if (podcastAudio && !podcastAudio.paused) podcastAudio.pause();
   if (audioDock) closeAudioDock({ restoreDocks: false });
