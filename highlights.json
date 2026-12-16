@@ -1,5 +1,5 @@
 {
- "updated": 1797457868846,
+ "updated": 1797459426156,
  "games": {
   "401873110": {
    "league": "NFL",
@@ -616,29 +616,6 @@
      "id": "0byKlahtybw",
      "title": "Hoffenheim Ends Bayern's Unbeaten Run! | HOFFENHEIM - FC BAYERN | Highlights | MD 13 – Bundesliga",
      "rank": 3
-    }
-   ]
-  },
-  "401910090": {
-   "league": "NBA",
-   "title": "Grizzlies 136–103 Bucks",
-   "start": 1797112800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "8TdsQeZZRo4",
-     "title": "BUCKS at GRIZZLIES | FULL GAME HIGHLIGHTS | December 12, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "ZLgQTWBo1Ro",
-     "title": "Highlights: Bucks 103 - Grizzlies 136 | 12.12.26",
-     "rank": 1.5
-    },
-    {
-     "id": "Vv9QhZNFbeU",
-     "title": "Cam Spencer Highlights vs Milwaukee Bucks",
-     "rank": 1
     }
    ]
   },
