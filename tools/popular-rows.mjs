@@ -20,8 +20,6 @@ export const POPULAR_SERVICES = [
   { id: 'discovery', name: 'Discovery+', package: 'dpu', icon: '/icon/240558410/{profile}/discoveryplusus.{format}' },
   { id: 'shudder', name: 'Shudder', package: 'shd', icon: '/icon/2562359/{profile}/shudder.{format}' },
   { id: 'britbox', name: 'BritBox', package: 'bbo', icon: '/icon/340824362/{profile}/britbox.{format}' },
-  { id: 'roku', name: 'The Roku Channel', package: 'rkc', icon: '/icon/76972041/{profile}/rokuchannel.{format}' },
-  { id: 'tubi', name: 'Tubi TV', package: 'tbv', icon: '/icon/313528601/{profile}/tubitv.{format}' },
   { id: 'pluto', name: 'Pluto TV', package: 'ptv', icon: '/icon/312204955/{profile}/plutotv.{format}' },
 ];
 

@@ -31,7 +31,7 @@ const TABLES = {
 };
 const kindOf = (path) => (path.startsWith('soccer/') ? 'soccer' : path.split('/')[1]);
 
-export const LEAGUES = MY_LEAGUES.map(({ id, name, path }) => ({ id, name, path, kind: kindOf(path), ...TABLES[id] }));
+export const LEAGUES = MY_LEAGUES.map(({ id, name, path, cup }) => ({ id, name, path, kind: kindOf(path), ...(cup ? { cup: true } : {}), ...TABLES[id] }));
 
 /** A league with one of its conferences chosen, ready to load and draw. */
 export const withConference = (league, index = 0) => (league.conferences ? { ...league, ...league.conferences[index] ?? league.conferences[0], id: league.id, name: league.name } : league);

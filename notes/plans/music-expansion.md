@@ -62,9 +62,9 @@ after reload.
   pill).
 - lists.json: restored RT Certified Fresh / Verified Hot / Most Popular TV art lost by the Dec 16 19:57 job (JustWatch
   returned 0/20); build-lists.mjs now keeps previous art per title and keeps the old list whole if a run finds no art.
-- Popular on services: expanded from 7 to 18 (Peacock Premium, Crunchyroll, Starz, AMC+, MGM Plus, Discovery+,
-  Shudder, BritBox, The Roku Channel, Tubi TV, Pluto TV) in tools/popular-rows.mjs + src/popular.js; popular.json
-  regenerated locally (18 services, 36 fresh lists).
+- Popular on services: expanded from 7 to 16 (Peacock Premium, Crunchyroll, Starz, AMC+, MGM Plus, Discovery+, Shudder, BritBox,
+  Pluto TV) in tools/popular-rows.mjs + src/popular.js; popular.json regenerated locally; The Roku Channel and Tubi TV
+  were removed later the same day on the owner's ask.
 
 ## Verification
 Unit tests: tests/music-queue, music-history, music-search, music-explore, music-tuner, music-samples, music-extra,

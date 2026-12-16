@@ -11,6 +11,9 @@ export const MY_LEAGUES = [
   { id: 'seriea', name: 'Serie A', path: 'soccer/ita.1', odds: 100618 },
   { id: 'ucl', name: 'Champions League', path: 'soccer/uefa.champions', odds: 100977 },
   { id: 'unl', name: 'Nations League', path: 'soccer/uefa.nations', odds: 100816 },
+  // Knockout cups: fixtures, scores and odds come from ESPN/Polymarket like the leagues; they have no table.
+  { id: 'carabao', name: 'Carabao Cup', path: 'soccer/eng.league_cup', odds: 101102, cup: true },
+  { id: 'facup', name: 'FA Cup', path: 'soccer/eng.fa', odds: 101807, cup: true },
   { id: 'nfl', name: 'NFL', path: 'football/nfl', odds: 450 },
   { id: 'nba', name: 'NBA', path: 'basketball/nba', odds: 745 },
 ];

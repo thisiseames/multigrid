@@ -16811,7 +16811,7 @@ let homeTimer = null;
 let homeShownAt = 0;
 const HERO_EVERY = 8000;
 let heroItems = [];
-let youtubeTab = 'all';
+let youtubeTab = 'music';
 let heroAt = 0;
 let heroTimer = null;
 let heroHoldUntil = 0;
@@ -16991,9 +16991,7 @@ function youtubeCard(entry) {
 
 /** One Home row with a category strip; changing a tab redraws only this row. */
 function youtubeRow(categories) {
-  const selected = categories.find((category) => category.id === youtubeTab)
-    ?? categories.find((category) => category.id === 'all')
-    ?? categories[0];
+  const selected = categories.find((category) => category.id === youtubeTab) ?? categories[0];
   youtubeTab = selected.id;
   const list = el('ul', { class: 'hrow' });
   const draw = (category) => {
@@ -17756,13 +17754,13 @@ async function drawHome() {
   };
   const pickRows = Object.fromEntries(PICK_ROW_IDS.map((id) => [id, pickRow(id)]));
 
+  // The "All" category was removed from Home (owner, Dec 16); the row starts on Music.
   const youtubeCategories = (Array.isArray(youtubeData?.categories) ? youtubeData.categories : [])
-    .filter((category) => category && typeof category.id === 'string' && typeof category.name === 'string'
+    .filter((category) => category && typeof category.id === 'string' && category.id !== 'all' && typeof category.name === 'string'
       && Array.isArray(category.entries) && category.entries.length);
   const youtubeSection = youtubeCategories.length ? youtubeRow(youtubeCategories) : null;
   const shelfSection = shortShelfSection();
-  const youtubeTop = (youtubeCategories.find((category) => category.id === 'all')?.entries
-    ?? youtubeCategories[0]?.entries ?? []).slice(0, 3).map(youtubeCard);
+  const youtubeTop = (youtubeCategories[0]?.entries ?? []).slice(0, 3).map(youtubeCard);
   const homeCharts = chartsView(chartsData);
   const chartsSection = homeCharts
     ? el('section', { class: 'home-row home-charts' },
@@ -19729,6 +19727,12 @@ async function fillStandings() {
   const body = menu.querySelector('.matches-body');
   if (!body.firstChild) body.replaceChildren(el('div', { class: 'matches-loading' }, ...Array.from({ length: 6 }, () => el('span', { class: 'skeleton is-thin' }))));
   if (league === TOP_FIVE_GA) return fillTopFive(menu, body, asked);
+  // Knockout cups (Carabao Cup, FA Cup) have fixtures and scores, not a league table.
+  if (league.cup) {
+    body.replaceChildren(el('p', { class: 'match-quiet is-empty', textContent: `${league.name} is a knockout cup, so there is no league table. Open Games for its fixtures and results.` }));
+    menu.querySelector('.matches-updated').textContent = '';
+    return;
+  }
   const leadersAsk = league.kind === 'soccer' ? loadLeaders(league).catch(() => null) : Promise.resolve(null);
   try {
     const groups = await loadLeague(league);
@@ -20279,9 +20283,14 @@ document.addEventListener('multigrid:addstream', (event) => { if (event.detail?.
 
 const READER_TAB_KEY = 'multigrid.readertab.v1';
 const READER_GROUPS = ['All', 'News', 'Sport', 'Man United', 'Entertainment', 'Tech', 'Travel', 'Podcasts & Video'];
-// Follow a story (notes/plans/follow-story.md): a Following tab leads the tabs while you follow anything.
-// The Rundown (notes/plans/rundown.md) leads them all, and the Reader opens on it.
-const readerGroups = () => ['Rundown', ...(readThreads().length ? ['Following'] : []), ...READER_GROUPS];
+// Follow a story (notes/plans/follow-story.md): a Following tab sits after the Rundown while you follow anything.
+// The Rundown (notes/plans/rundown.md) opens the Reader by default and sits right after Tech in the tabs.
+const readerGroups = () => {
+  const groups = [...READER_GROUPS];
+  const after = Math.max(0, groups.indexOf('Tech') + 1);
+  groups.splice(after, 0, 'Rundown', ...(readThreads().length ? ['Following'] : []));
+  return groups;
+};
 let readerRundown = ''; // the story open in the Rundown tab ('' = the list)
 let readerLand = true; // the next build is the Reader opening
 let readerThread = ''; // the thread open in the Following tab ('' = the list of threads)

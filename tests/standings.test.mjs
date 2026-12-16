@@ -21,6 +21,7 @@ globalThis.fetch = async (url) => {
   return answers[key] ? { ok: true, json: async () => answers[key] } : { ok: false, status: 404 };
 };
 const { LEAGUES, loadLeague, loadLeaders, loadTopFiveGA, gaRanking, withConference } = await import('../src/standings.js');
+const { MY_LEAGUES } = await import('../src/leagues.js');
 const league = (id) => LEAGUES.find((item) => item.id === id);
 
 test('standings include the Bundesliga, Ligue 1 and Serie A tables', () => {
@@ -102,4 +103,16 @@ test('Top 5 G+A merges the five leagues and names a league that failed', async (
   const { rows, missing } = await loadTopFiveGA();
   assert.deepEqual(rows.map((row) => [row.name, row.value, row.league]).slice(0, 2), [['Two', 17, 'Premier League'], ['One', 13, 'Premier League']]);
   assert.deepEqual(missing, ['LaLiga', 'Bundesliga', 'Serie A', 'Ligue 1']);
+});
+
+test('Carabao Cup and FA Cup are in the sports leagues as knockout cups', () => {
+  const cups = MY_LEAGUES.filter((item) => item.cup).map((item) => [item.id, item.name, item.path, item.odds]);
+  assert.deepEqual(cups, [
+    ['carabao', 'Carabao Cup', 'soccer/eng.league_cup', 101102],
+    ['facup', 'FA Cup', 'soccer/eng.fa', 101807],
+  ]);
+  assert.deepEqual(LEAGUES.filter((item) => item.cup).map((item) => [item.id, item.name, item.kind]), [['carabao', 'Carabao Cup', 'soccer'], ['facup', 'FA Cup', 'soccer']]);
+  const names = MY_LEAGUES.map((item) => item.name);
+  assert.ok(names.indexOf('Carabao Cup') > names.indexOf('Nations League') && names.indexOf('Carabao Cup') < names.indexOf('NFL'));
+  assert.ok(names.indexOf('FA Cup') === names.indexOf('Carabao Cup') + 1);
 });
