@@ -5819,6 +5819,8 @@ function drawPickOne() {
     body = el('div', { class: 'pick-body' }, el('p', { class: 'pick-question', textContent: 'Titles are still loading. Try again in a minute.' }));
   }
   box.replaceChildren(head, body);
+  box.scrollTop = 0;
+  box.querySelector('.pick-body')?.scrollTo({ top: 0 });
 }
 
 /* Fans also like (hand-off notes: notes/plans/fans-also-like.md): artists similar to yours (ListenBrainz) that
@@ -6713,6 +6715,8 @@ function drawPickArtists() {
     body = el('div', { class: 'pick-body' }, el('p', { class: 'pick-question', textContent: 'Add a few artists to the MUSIC folder first, then try again.' }));
   }
   box.replaceChildren(head, body);
+  box.scrollTop = 0;
+  box.querySelector('.pick-body')?.scrollTo({ top: 0 });
 }
 
 /** A replay plays in a tile of its own beside the game, with the sound; it closes itself at the end. */
