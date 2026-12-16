@@ -20725,8 +20725,8 @@ function buildReader() {
   readerListScroll = 0;
   menu.classList.remove('is-reader-story');
   const groups = readerGroups();
-  // Opening the Reader lands on the Rundown; a rebuild while it's open (after Follow) keeps your place.
-  if (readerLand || !groups.includes(readerTab)) { readerTab = 'Rundown'; readerRundown = ''; }
+  // Opening the Reader lands on All (owner, Dec 16); a rebuild while it's open (after Follow) keeps your place.
+  if (readerLand || !groups.includes(readerTab)) { readerTab = 'All'; readerRundown = ''; }
   readerLand = false;
   readerThread = '';
   const tabs = el('div', { class: 'matches-tabs', role: 'tablist' }, ...groups.map((name) => el('button', {
