@@ -29,6 +29,7 @@ export const HOME_ROWS = [
   { id: 'onnow', title: 'On now' },
   { id: 'ten', title: 'The Multigrid Ten' },
   { id: 'netflix', title: 'Top 10 on Netflix · Canada' },
+  { id: 'popular', title: 'Popular on Netflix' },
   { id: 'trending', title: 'Trending in Canada' },
   ...PICK_ROWS,
   { id: 'trailers', title: 'Trending trailers' },
@@ -45,22 +46,22 @@ export const HOME_ROWS = [
 export const DAYPARTS = [
   {
     id: 'morning', label: 'Morning edition', from: 5, to: 11,
-    rows: ['continue', 'newmusic', 'newvideos', 'teams', 'fresh', 'onnow', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'trailers', 'favuploads', 'youtube', 'shortvideos', 'recent'],
+    rows: ['continue', 'newmusic', 'newvideos', 'teams', 'fresh', 'onnow', 'ten', 'netflix', 'popular', 'trending', ...PICK_ROW_IDS, 'trailers', 'favuploads', 'youtube', 'shortvideos', 'recent'],
     hero: ['teamsLive', 'continue', 'fresh', 'teamsPost', 'onnow', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'youtube'],
   },
   {
     id: 'afternoon', label: 'Afternoon edition', from: 11, to: 17,
-    rows: ['teams', 'onnow', 'continue', 'newmusic', 'newvideos', 'fresh', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'trailers', 'favuploads', 'youtube', 'shortvideos', 'recent'],
+    rows: ['teams', 'onnow', 'continue', 'newmusic', 'newvideos', 'fresh', 'ten', 'netflix', 'popular', 'trending', ...PICK_ROW_IDS, 'trailers', 'favuploads', 'youtube', 'shortvideos', 'recent'],
     hero: ['teamsLive', 'onnow', 'continue', 'fresh', 'teamsPost', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'youtube'],
   },
   {
     id: 'prime', label: 'Prime time', from: 17, to: 23,
-    rows: ['teams', 'onnow', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'trailers', 'favuploads', 'youtube', 'shortvideos', 'fresh', 'continue', 'newmusic', 'newvideos', 'recent'],
+    rows: ['teams', 'onnow', 'ten', 'netflix', 'popular', 'trending', ...PICK_ROW_IDS, 'trailers', 'favuploads', 'youtube', 'shortvideos', 'fresh', 'continue', 'newmusic', 'newvideos', 'recent'],
     hero: ['teamsLive', 'onnow', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'youtube', 'fresh', 'continue', 'teamsPost'],
   },
   {
     id: 'late', label: 'After hours', from: 23, to: 5,
-    rows: ['continue', 'newmusic', 'newvideos', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'trailers', 'favuploads', 'youtube', 'shortvideos', 'fresh', 'onnow', 'teams', 'recent'],
+    rows: ['continue', 'newmusic', 'newvideos', 'ten', 'netflix', 'popular', 'trending', ...PICK_ROW_IDS, 'trailers', 'favuploads', 'youtube', 'shortvideos', 'fresh', 'onnow', 'teams', 'recent'],
     hero: ['continue', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'youtube', 'fresh', 'onnow', 'teamsLive', 'teamsPost'],
   },
 ];
@@ -143,6 +144,14 @@ export function homeLayout(saved) {
     if (row.id === 'shortvideos') {
       const after = order.indexOf('youtube') >= 0 ? order.indexOf('youtube') : order.indexOf('trailers');
       if (after >= 0) order.splice(after + 1, 0, row.id);
+      else order.push(row.id);
+      continue;
+    }
+    // Popular on [service] goes directly after Top 10 on Netflix in older saved layouts.
+    if (row.id === 'popular') {
+      const after = order.indexOf('netflix');
+      const at = after >= 0 ? after + 1 : order.indexOf('trending');
+      if (at >= 0) order.splice(at, 0, row.id);
       else order.push(row.id);
       continue;
     }

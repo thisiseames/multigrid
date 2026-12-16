@@ -1,9 +1,17 @@
 # Refreshes catalog.json once a day for The Multigrid Ten: popular films and shows in Canada
-# from JustWatch's public question, six genres plus the overall list. No key or account.
-# If JustWatch doesn't answer, catalog.json is left as it was.
+# from JustWatch's public question, six genres plus the overall list. Also refreshes
+# popular.json: JustWatch's most popular Movies and Shows in the US for Netflix, Prime Video,
+# Disney+, Max, Hulu, Apple TV+ and Paramount+ (the Home "Popular on [service]" row).
+# No key or account. If JustWatch doesn't answer, each old file is left as it was.
 name: catalog
 
 on:
+  push:
+    paths:
+      - 'tools/build-popular.mjs'
+      - 'tools/popular-rows.mjs'
+      - 'src/popular.js'
+      - '.github/workflows/catalog.yml'
   schedule:
     - cron: '43 9 * * *'
   workflow_dispatch:
@@ -25,12 +33,14 @@ jobs:
         with:
           node-version: 22
       - run: node tools/build-catalog.mjs
+      - run: node tools/build-popular.mjs
       - name: Save the catalogue
         run: |
           git config user.name "multigrid-catalog"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add catalog.json
+          if [ -f popular.json ]; then git add popular.json; fi
           git diff --cached --quiet && exit 0
-          git commit -m "Update the Multigrid Ten catalogue"
+          git commit -m "Update the Multigrid Ten catalogue and Popular lists"
           git pull --rebase
           git push

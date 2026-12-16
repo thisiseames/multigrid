@@ -64,6 +64,7 @@ import { loadDaddyLive } from './daddylive.js';
 import { loadMatchora } from './matchora.js';
 import { loadZlive as loadZliveManifest, zliveEmbed } from './zlive.js';
 import { filterYouTubePodcasts, followedShowInput, isPodcastShowInput, loadPodcastCharts, loadYouTubePodcasts, lookupShowEpisodes, sameShowName, searchEpisodes, searchShows, showIdFromInput } from './podcasts.js';
+import { POPULAR_KINDS, loadPopular, popularChoice, popularList } from './popular.js';
 import { audioInput, channelFavoriteInput, episodeOf, episodePage, isBlockedMixedContent, isYouTubeChannelPage, orderPlaylist, parseSource, playlistInput, PLAYLIST_LIMIT, readerInput } from './sources.js';
 import { atlanticMovieUrl, atlanticUrl, cinejoyUrl, flexUrl, movieLink, movieUrl, SERIES_SOURCE_LABELS, seriesLink, seriesSearchUrl } from './series-sources.js';
 import { searchTmdbPeople } from './people-search.js';
@@ -13940,6 +13941,7 @@ function homeCard(item) {
   const show = (picture) => art.replaceChildren(picture, ...badges);
   const fill = () => {
     if (item.match) show(teamsArt(item.match, 54));
+    else if (item.cardImage) show(homePicture(item.cardImage, () => show(item.art?.() ?? ''), item.cardFallbacks));
     else if (item.backdrop) show(homePicture(item.backdrop, () => show(item.art?.() ?? ''), item.backdropFallbacks));
     else show(item.art?.() ?? '');
   };
@@ -13950,10 +13952,12 @@ function homeCard(item) {
     type: 'button', class: 'hcard-x', title: `Remove ${item.title} from ${item.forgetFrom || 'Continue watching'}`, aria: { label: `Remove ${item.title} from ${item.forgetFrom || 'Continue watching'}` },
     on: { click(event) { event.stopPropagation(); item.forget(); drawHome(); } },
   }, icon('close', 14)) : null;
-  return el('li', { class: 'hcard' }, remove, el('button', {
+  const main = {
     type: 'button', class: 'hcard-main', title: item.title,
     on: { click: () => item.play(), mouseenter: () => showHero(item, { hold: true }), focus: () => showHero(item, { hold: true }) },
-  }, art, el('span', { class: 'hcard-text' }, el('b', { textContent: item.title }), item.cardMeta || item.meta ? el('small', { textContent: item.cardMeta || item.meta }) : null, item.scores ? scoreChip(item.scores) : null)));
+  };
+  if (item.posterCard) main.aria = { label: item.title };
+  return el('li', { class: `hcard${item.posterCard ? ' poster-card' : ''}` }, remove, el('button', main, art, item.posterCard ? null : el('span', { class: 'hcard-text' }, el('b', { textContent: item.title }), item.cardMeta || item.meta ? el('small', { textContent: item.cardMeta || item.meta }) : null, item.scores ? scoreChip(item.scores) : null)));
 }
 
 const homeRow = (title, items, note = '') => (items.length ? el('section', { class: 'home-row' },
@@ -14261,6 +14265,204 @@ function shortShelfSection() {
   return row;
 }
 
+/* ---------- Home: Popular on [streaming service] ---------- */
+
+const POPULAR_KEY = 'multigrid.popular.v1';
+const readPopularStored = () => {
+  try { return popularChoice(JSON.parse(localStorage.getItem(POPULAR_KEY) || 'null')); } catch { return popularChoice(null); }
+};
+let popularState = readPopularStored();
+function savePopularState(next) {
+  popularState = popularChoice(next);
+  try { localStorage.setItem(POPULAR_KEY, JSON.stringify(popularState)); } catch { /* not remembered */ }
+}
+
+function popularProviderIcon(provider) {
+  const box = el('span', { class: 'popular-provider-icon' }, el('span', { class: 'popular-initial', textContent: String(provider.name || '?').trim().slice(0, 1) }));
+  if (provider.icon) {
+    const img = el('img', { alt: '', referrerPolicy: 'no-referrer', decoding: 'async' });
+    img.addEventListener('load', () => box.replaceChildren(img), { once: true });
+    img.addEventListener('error', () => {}, { once: true });
+    img.src = provider.icon;
+  }
+  return box;
+}
+
+function popularCardItem(entry, provider, kind, favorites, trailerByTitle) {
+  const add = homeAddAction({ title: entry.title, year: entry.year, kind: entry.kind, favorites });
+  const trailer = trailerByTitle.get(titleKey(entry.title)) || '';
+  const sub = [entry.year || '', entry.kind === 'film' ? 'Film' : 'Series', `Popular on ${provider.name}`].filter(Boolean).join(' · ');
+  const scores = {
+    ...(Number.isFinite(entry.imdb) ? { imdb: entry.imdb } : {}),
+    ...(Number.isFinite(entry.rt) ? { rt: entry.rt } : {}),
+    ...(entry.fresh ? { fresh: true } : {}),
+  };
+  return {
+    key: `p:${provider.id}:${kind}:${entry.rank}:${entry.title}`,
+    label: `Popular on ${provider.name}`,
+    title: entry.title, kind: entry.kind, year: entry.year || 0,
+    meta: [sub, scoreLine(scores)].filter(Boolean).join(' · '),
+    cardMeta: sub,
+    scores,
+    desc: entry.desc || '',
+    backdrop: entry.backdrop || entry.poster || '',
+    cardImage: entry.poster || entry.backdrop || '',
+    posterCard: true,
+    art: () => el('span', { class: 'title-card' }, el('span', { class: 'title-card-kind', textContent: `Popular on ${provider.name}` }), el('span', { class: 'title-card-name', textContent: entry.title })),
+    playLabel: trailer ? 'Play trailer' : add.label,
+    add: trailer ? add : null,
+    play: trailer ? () => playFromHome(`https://www.youtube.com/watch?v=${trailer}`) : add.run,
+  };
+}
+
+function openPopularSeeAll(data, provider, kind, favorites, trailerByTitle) {
+  let box = document.getElementById('popular-box');
+  if (!box) {
+    box = el('dialog', { id: 'popular-box', class: 'dialog popular-box', aria: { label: 'Popular titles' } });
+    box.addEventListener('click', (event) => { if (event.target === box) box.close(); });
+    document.body.append(box);
+  }
+  const entries = popularList(data, provider.id, kind);
+  const kindLabel = POPULAR_KINDS.find((item) => item.id === kind)?.label || 'Movies';
+  const grid = el('ul', { class: 'popular-grid' }, ...entries.map((entry) => {
+    const item = popularCardItem(entry, provider, kind, favorites, trailerByTitle);
+    const art = el('span', { class: 'popular-grid-art' });
+    const fallback = () => art.replaceChildren(el('span', { class: 'title-card' }, el('span', { class: 'title-card-kind', textContent: provider.name }), el('span', { class: 'title-card-name', textContent: entry.title })));
+    const src = entry.poster || entry.backdrop;
+    if (src) art.append(homePicture(src, fallback, entry.backdrop && entry.backdrop !== src ? [entry.backdrop] : []));
+    else fallback();
+    return el('li', { class: 'popular-grid-item' }, el('button', {
+      type: 'button', class: 'popular-grid-card', title: entry.title,
+      on: { click() { box.close(); item.play(); } },
+    },
+    art,
+    el('b', { textContent: entry.title }),
+    el('small', { textContent: [entry.year || '', entry.kind === 'film' ? 'Film' : 'Series'].filter(Boolean).join(' · ') })));
+  }));
+  box.replaceChildren(
+    el('div', { class: 'ch-head' }, el('h2', { textContent: `Popular on ${provider.name}` }), iconButton('close', 'Close', () => box.close())),
+    el('p', { class: 'popular-box-sub', textContent: `${kindLabel} · ${entries.length} most popular right now` }),
+    grid);
+  openDialog(box);
+  box.querySelector('.popular-grid')?.scrollTo?.(0, 0);
+}
+
+function popularRowElement(data, favorites, trailerByTitle) {
+  if (!data?.providers?.length) return null;
+  const row = el('section', { class: 'home-row popular-row' });
+  let cleanupMenu = null;
+  const draw = () => {
+    cleanupMenu?.();
+    cleanupMenu = null;
+    const provider = data.providers.find((item) => item.id === popularState.provider) || data.providers[0];
+    const kind = POPULAR_KINDS.some((item) => item.id === popularState.kind) ? popularState.kind : POPULAR_KINDS[0].id;
+    const entries = popularList(data, provider.id, kind);
+    const items = entries.map((entry) => popularCardItem(entry, provider, kind, favorites, trailerByTitle));
+
+    let menu = null;
+    let providerButton = null;
+    const removeMenuListeners = () => {
+      if (!menu) return;
+      document.removeEventListener('pointerdown', menuOutside, true);
+      window.removeEventListener('keydown', menuKey);
+    };
+    const closeMenu = () => {
+      if (!menu) return;
+      menu.hidden = true;
+      providerButton?.setAttribute('aria-expanded', 'false');
+      removeMenuListeners();
+    };
+    const menuOutside = (event) => {
+      if (!menu || menu.hidden) return;
+      if (menu.contains(event.target) || providerButton?.contains(event.target)) return;
+      closeMenu();
+    };
+    const menuKey = (event) => {
+      if (event.key !== 'Escape') return;
+      closeMenu();
+      providerButton?.focus();
+    };
+    const openMenu = () => {
+      if (!menu) return;
+      menu.hidden = false;
+      menu.classList.remove('is-up');
+      const anchor = providerButton?.getBoundingClientRect();
+      const panel = menu.getBoundingClientRect();
+      if (anchor && panel.height && anchor.bottom + 8 + panel.height > window.innerHeight - 8) menu.classList.add('is-up');
+      providerButton?.setAttribute('aria-expanded', 'true');
+      document.addEventListener('pointerdown', menuOutside, true);
+      window.addEventListener('keydown', menuKey);
+    };
+
+    const providerMenu = el('div', { class: 'popular-menu', role: 'menu', hidden: true, aria: { label: 'Streaming service' } },
+      ...data.providers.map((item) => el('button', {
+        type: 'button', role: 'menuitemradio', class: `popular-menu-item${item.id === provider.id ? ' is-on' : ''}`,
+        aria: { checked: String(item.id === provider.id) },
+        on: { click() { savePopularState({ provider: item.id, kind }); draw(); } },
+      },
+      popularProviderIcon(item),
+      el('span', { textContent: item.name }),
+      item.id === provider.id ? el('span', { class: 'popular-check' }, icon('check', 16)) : null)));
+    const providerBtn = el('button', {
+      type: 'button', class: 'popular-provider', title: `Change service (currently ${provider.name})`,
+      aria: { haspopup: 'menu', expanded: 'false' },
+      on: { click() { if (providerMenu.hidden) openMenu(); else closeMenu(); } },
+    }, popularProviderIcon(provider), el('span', { class: 'popular-provider-label', textContent: provider.name }), icon('chevron', 16));
+    menu = providerMenu;
+    providerButton = providerBtn;
+    cleanupMenu = removeMenuListeners;
+
+    const kinds = el('div', { class: 'popular-kinds', role: 'tablist', aria: { label: 'Movies or shows' } },
+      ...POPULAR_KINDS.map((item) => el('button', {
+        type: 'button', role: 'tab', class: `popular-kind${item.id === kind ? ' is-on' : ''}`,
+        aria: { selected: String(item.id === kind) },
+        textContent: item.label,
+        on: { click() { if (kind === item.id) return; savePopularState({ provider: provider.id, kind: item.id }); draw(); } },
+      })));
+    const seeAll = el('button', {
+      type: 'button', class: 'popular-seeall', textContent: 'See all', hidden: !entries.length,
+      on: { click() { openPopularSeeAll(data, provider, kind, favorites, trailerByTitle); } },
+    });
+    const rail = entries.length
+      ? el('ul', { class: 'hrow popular-hrow' }, ...items.map(homeCard))
+      : el('p', { class: 'popular-empty', textContent: 'No titles right now.' });
+    const step = () => {
+      const card = rail.querySelector?.('.hcard');
+      return card ? (card.getBoundingClientRect().width + 12) * 2 : rail.clientWidth * 0.8;
+    };
+    const scrollRail = (direction) => {
+      if (rail.tagName !== 'UL') return;
+      rail.scrollBy({ left: step() * direction, behavior: 'smooth' });
+    };
+    const left = el('button', { type: 'button', class: 'popular-arrow', title: 'Scroll left', aria: { label: 'Scroll left' }, on: { click: () => scrollRail(-1) } }, icon('back', 15));
+    const right = el('button', { type: 'button', class: 'popular-arrow', title: 'Scroll right', aria: { label: 'Scroll right' }, on: { click: () => scrollRail(1) } }, icon('next', 15));
+    const updateArrows = () => {
+      if (rail.tagName !== 'UL') { left.disabled = true; right.disabled = true; return; }
+      left.disabled = rail.scrollLeft <= 2;
+      right.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
+    };
+    if (rail.tagName === 'UL') {
+      rail.addEventListener('scroll', updateArrows, { passive: true });
+      requestAnimationFrame(updateArrows);
+    } else {
+      left.disabled = true;
+      right.disabled = true;
+    }
+    row.replaceChildren(
+      el('div', { class: 'popular-head' },
+        el('div', { class: 'popular-title-group' },
+          el('span', { class: 'popular-title-prefix', textContent: 'Popular on' }),
+          el('div', { class: 'popular-picker' }, providerBtn, providerMenu),
+          kinds),
+        el('div', { class: 'popular-actions' },
+          seeAll,
+          el('div', { class: 'popular-arrows' }, left, right))),
+      rail);
+  };
+  draw();
+  return row;
+}
+
 async function drawHome() {
   const home = $('home');
   const asked = ++homeAsked;
@@ -14343,7 +14545,7 @@ async function drawHome() {
   // rows already on screen until the new ones are ready.
   if (firstLoad) paint([phoneEdition]);
 
-  const [sections, , episodes, , , top, catalog, movieJob, showJob, picks, youtubeData, chartsData] = await Promise.all([
+  const [sections, , episodes, , , top, catalog, movieJob, showJob, picks, youtubeData, chartsData, popularData] = await Promise.all([
     loadTab(MATCH_TABS.find((tab) => tab.mine), now).catch(() => null),
     loadGuide().catch(() => false),
     episodesForFavorites().catch(() => []),
@@ -14356,6 +14558,7 @@ async function drawHome() {
     loadPicks().catch(() => null),
     loadYouTubeTrending().catch(() => null),
     loadJob('charts.json'),
+    loadPopular().catch(() => null),
   ]);
   if (asked !== homeAsked) return;
   // Matchday: today's game for your team, from the same schedules.
@@ -14486,6 +14689,15 @@ async function drawHome() {
   const trailerByTitle = new Map(charts.flatMap((chart) => chart.entries)
     .filter((entry) => entry.trailer)
     .map((entry) => [titleKey(entry.title), entry.trailer]));
+  // Popular titles can also use the trailers the IMDb/RT lists jobs already found.
+  const popularTrailers = new Map(trailerByTitle);
+  for (const list of Array.isArray(picks?.lists) ? picks.lists : []) {
+    for (const entry of Array.isArray(list?.entries) ? list.entries : []) {
+      const trailer = /^[\w-]{11}$/.test(entry?.trailer || '') ? entry.trailer : '';
+      if (trailer && entry?.title && !popularTrailers.has(titleKey(entry.title))) popularTrailers.set(titleKey(entry.title), trailer);
+    }
+  }
+  const popularSection = popularRowElement(popularData, favorites, popularTrailers);
   const tenTop = tenEntries.map((entry) => {
     const trailer = trailerByTitle.get(titleKey(entry.title)) || '';
     const add = homeAddAction({ title: entry.title, year: entry.year, kind: entry.kind, favorites });
@@ -14574,11 +14786,12 @@ async function drawHome() {
   const rowElements = new Map(orderedRows.map((row) => [
     row.id,
     row.id === 'ten' ? withPickOne(homeRow(row.title, tenTop, tenNote))
-      : row.id === 'youtube' ? youtubeSection
-        : row.id === 'shortvideos' ? shelfSection
-          // Daypart home leaves Charts out, as before it was a row.
-          : row.id === 'charts' ? (preview ? null : chartsSection)
-            : homeRow(row.title, rowItems[row.id] ?? []),
+      : row.id === 'popular' ? popularSection
+        : row.id === 'youtube' ? youtubeSection
+          : row.id === 'shortvideos' ? shelfSection
+            // Daypart home leaves Charts out, as before it was a row.
+            : row.id === 'charts' ? (preview ? null : chartsSection)
+              : homeRow(row.title, rowItems[row.id] ?? []),
   ]));
   // Only rows with something to show count for the Matchday drop position. An empty/hidden
   // Trending row must not leave the Reaction row above the real bottom rows.

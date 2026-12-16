@@ -29,7 +29,7 @@ test('the standard layout: every row in order and on; Ten, Top 10 and Trending o
 
 test('a saved layout: its order, The Ten after On now, unknown and repeated ids dropped', () => {
   const layout = homeLayout({ order: ['trending', 'gone', 'continue', 'trending'], hidden: ['onnow', 'gone'], banner: { netflix: true, teams: 'yes' } });
-  assert.deepEqual(layout.rows.map((row) => row.id), ['trending', ...PICK_ROW_IDS, 'continue', 'newmusic', 'newvideos', 'recent', 'teams', 'fresh', 'onnow', 'ten', 'netflix', 'trailers', 'favuploads', 'youtube', 'shortvideos', 'charts']);
+  assert.deepEqual(layout.rows.map((row) => row.id), ['trending', ...PICK_ROW_IDS, 'continue', 'newmusic', 'newvideos', 'recent', 'teams', 'fresh', 'onnow', 'ten', 'netflix', 'popular', 'trailers', 'favuploads', 'youtube', 'shortvideos', 'charts']);
   assert.equal(layout.rows.find((row) => row.id === 'onnow').on, false);
   assert.equal(layout.banner.netflix, true);
   assert.equal(layout.banner.teams, true);
@@ -76,7 +76,7 @@ test('every edition can cycle the new rows after Trending in Canada', () => {
 test('moving, hiding and the banner', () => {
   let layout = homeLayout(null);
   layout = moveRow(layout, 'trending', -1);
-  assert.deepEqual(layout.rows.slice(7, 10).map((row) => row.id), ['ten', 'trending', 'netflix']);
+  assert.deepEqual(layout.rows.slice(7, 11).map((row) => row.id), ['ten', 'netflix', 'trending', 'popular']);
   assert.equal(moveRow(layout, 'continue', -1), layout);
   assert.equal(moveRow(layout, 'charts', 1), layout);
   layout = setRow(layout, 'continue', false);
@@ -105,10 +105,10 @@ test('a daypart orders only the rows that are switched on', () => {
   const layout = homeLayout({ order: ['ten', 'continue'], hidden: ['teams'] });
   const visible = layout.rows.filter((row) => row.on);
   const prime = daypartFor(new Date(2026, 10, 24, 20));
-  assert.deepEqual(daypartOrder(prime, visible).map((row) => row.id), ['onnow', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'trailers', 'favuploads', 'youtube', 'shortvideos', 'fresh', 'continue', 'newmusic', 'newvideos', 'recent', 'charts']);
+  assert.deepEqual(daypartOrder(prime, visible).map((row) => row.id), ['onnow', 'ten', 'netflix', 'popular', 'trending', ...PICK_ROW_IDS, 'trailers', 'favuploads', 'youtube', 'shortvideos', 'fresh', 'continue', 'newmusic', 'newvideos', 'recent', 'charts']);
   const all = homeLayout(null).rows.filter((row) => row.on);
-  assert.deepEqual(daypartOrder(prime, all).map((row) => row.id), ['teams', 'onnow', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'trailers', 'favuploads', 'youtube', 'shortvideos', 'fresh', 'continue', 'newmusic', 'newvideos', 'recent', 'charts']);
-  assert.deepEqual(daypartOrder(daypartFor(new Date(2026, 10, 24, 8)), all).map((row) => row.id), ['continue', 'newmusic', 'newvideos', 'teams', 'fresh', 'onnow', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'trailers', 'favuploads', 'youtube', 'shortvideos', 'recent', 'charts']);
+  assert.deepEqual(daypartOrder(prime, all).map((row) => row.id), ['teams', 'onnow', 'ten', 'netflix', 'popular', 'trending', ...PICK_ROW_IDS, 'trailers', 'favuploads', 'youtube', 'shortvideos', 'fresh', 'continue', 'newmusic', 'newvideos', 'recent', 'charts']);
+  assert.deepEqual(daypartOrder(daypartFor(new Date(2026, 10, 24, 8)), all).map((row) => row.id), ['continue', 'newmusic', 'newvideos', 'teams', 'fresh', 'onnow', 'ten', 'netflix', 'popular', 'trending', ...PICK_ROW_IDS, 'trailers', 'favuploads', 'youtube', 'shortvideos', 'recent', 'charts']);
 });
 
 test('New from your artists sits under Continue watching, also in older saved layouts', () => {
@@ -116,6 +116,15 @@ test('New from your artists sits under Continue watching, also in older saved la
   const old = homeLayout({ order: ['teams', 'continue', 'ten'] });
   assert.deepEqual(old.rows.slice(0, 3).map((row) => row.id), ['teams', 'continue', 'newmusic']);
   for (const part of DAYPARTS) assert.equal(part.rows[part.rows.indexOf('continue') + 1], 'newmusic', part.id);
+});
+
+test('Popular on Netflix sits after Top 10 on Netflix in standard and older saved layouts', () => {
+  const rows = homeLayout(null).rows.map((row) => row.id);
+  assert.equal(rows[rows.indexOf('netflix') + 1], 'popular');
+  assert.equal(rows[rows.indexOf('popular') + 1], 'trending');
+  const old = homeLayout({ order: ['continue', 'netflix', 'trending'] }).rows.map((row) => row.id);
+  assert.equal(old[old.indexOf('netflix') + 1], 'popular');
+  for (const part of DAYPARTS) assert.equal(part.rows[part.rows.indexOf('netflix') + 1], 'popular', part.id);
 });
 
 test('Charts is a row like the others: last by default, movable and hideable (owner, Nov 29)', () => {
