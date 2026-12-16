@@ -126,6 +126,7 @@ import { HISTORY_LIMIT, addPlay as historyAddPlay, historyYears, latestUnfinishe
 import { MUSIC_SEARCH_TTL, deezerArtistSearchUrl, mbAlbumSearchUrl, parseAlbumSearch, parseArtistSearch, searchLocal, youtubeSongs } from './music-search.js';
 import { MUSIC_GENRE_TTL, MUSIC_GENRES_TTL, genreListUrl, genreTracksUrl, parseGenreTracks, parseGenres } from './music-explore.js';
 import { SONG_MODES, TUNER_FILTERS, TUNER_KEY, TUNER_MAX, TUNER_MAX_ARTISTS, TUNER_POOL_KEY, TUNER_TTL, VARIETIES, cleanTunerStation, normalizeTunerConfig, pickTunerStation, readTunerStations, removeTunerStation, saveTunerStation, tunerSongKey } from './music-tuner.js';
+import { SAMPLE_SWIPE_PX, SAMPLE_WHEEL_MS, nextSample, prevSample, sampleAt, sampleDone, sampleFraction, sampleGesture, sampleKey } from './music-samples.js';
 import { ROUNDS as ARTIST_ROUNDS, artistKey, artistPool, artistsForYou, emptyArtistTaste, leadArtist, mergeArtistTaste, neighbours as artistNeighbours, nextArtistPair } from './pick-artists.js';
 import { READER_HEADERS as FAL_HEADERS, deezerSearchUrl, deezerTopUrl, fansAlsoLike, fansText, forYou, parseSimilar, parseTop, pickDeezer, readJson as falJson, similarUrl } from './fans-also-like.js';
 import {
@@ -11309,6 +11310,8 @@ const MUSIC_PLAYLISTS_TTL = 7 * 24 * 3600 * 1000;
 let musicPlaylistCache = (() => { const kept = musicReadLocal(MUSIC_PLAYLISTS_KEY, {}); return kept && typeof kept === 'object' && !Array.isArray(kept) ? kept : {}; })();
 const musicPlaylistAsks = new Set();
 const musicBioCache = new Map();
+/* Samples (plan item 11): 30-second clips of an artist's official music videos in a full-screen vertical overlay. */
+let samples = null; // { group, videos, index, open, paused, ended, reduced, token, player, timer, at, length, wheelAt, swipeAt }
 
 /* Premium Music page presentational helpers: monogram fallback covers, artwork hero and empty state. */
 const musicTone = (text) => {
@@ -13530,6 +13533,234 @@ function artistAboutSection(name, { fansCard = true } = {}) {
   return section;
 }
 
+/* ---------- Samples: 30-second clips of an artist's official music videos, full screen ---------- */
+function musicSamplesShell() {
+  let box = document.getElementById('music-samples');
+  if (box) return box;
+  box = el('div', { id: 'music-samples', class: 'music-samples', role: 'dialog', aria: { modal: 'true', label: 'Samples' }, hidden: true });
+  box.addEventListener('wheel', (event) => {
+    if (!samples?.open) return;
+    event.preventDefault();
+    if (Math.abs(event.deltaY) < 6) return;
+    const now = Date.now();
+    if (now - samples.wheelAt < SAMPLE_WHEEL_MS) return;
+    samples.wheelAt = now;
+    samplesStep(event.deltaY > 0 ? 1 : -1);
+  }, { passive: false });
+  document.body.append(box);
+  return box;
+}
+function musicSamplesDom(box) {
+  const headingTitle = el('b');
+  const count = el('span', { class: 'music-samples-count' });
+  const stateBadge = el('span', { class: 'music-samples-state', aria: { hidden: 'true' } });
+  const tap = el('button', { type: 'button', class: 'music-samples-tap', title: 'Pause sample', aria: { label: 'Pause sample' } }, stateBadge);
+  let down = null;
+  tap.addEventListener('pointerdown', (event) => {
+    down = { y: event.clientY, x: event.clientX };
+    try { tap.setPointerCapture(event.pointerId); } catch { /* older browsers */ }
+  });
+  tap.addEventListener('pointerup', (event) => {
+    if (!down || !samples?.open) { down = null; return; }
+    const dy = event.clientY - down.y;
+    const dx = event.clientX - down.x;
+    down = null;
+    // Finger up is the next sample, finger down the previous one (wheel deltaY is the other way round).
+    const move = Math.abs(dy) >= SAMPLE_SWIPE_PX && Math.abs(dy) > Math.abs(dx) ? sampleGesture(-dy) : '';
+    if (move) {
+      samples.swipeAt = Date.now();
+      samplesStep(move === 'next' ? 1 : -1);
+    }
+  });
+  tap.addEventListener('pointercancel', () => { down = null; });
+  tap.addEventListener('click', () => {
+    if (!samples?.open) return;
+    // The click a browser fires right after a swipe is not a tap to pause.
+    if (Date.now() - (samples.swipeAt || 0) < 350) return;
+    samplesToggle();
+  });
+  const prev = el('button', { type: 'button', class: 'music-samples-step is-prev', title: 'Previous sample', aria: { label: 'Previous sample' }, on: { click: () => samplesStep(-1) } }, icon('up', 22));
+  const next = el('button', { type: 'button', class: 'music-samples-step is-next', title: 'Next sample', aria: { label: 'Next sample' }, on: { click: () => samplesStep(1) } }, icon('down', 22));
+  const close = el('button', { type: 'button', class: 'music-samples-close', title: 'Close samples', aria: { label: 'Close samples' }, on: { click: () => samplesClose() } }, icon('close', 20));
+  const infoTitle = el('b');
+  const infoSub = el('small');
+  const full = el('button', { type: 'button', class: 'music-samples-full', title: 'Play the full video', on: { click: () => samplesPlayFull() } }, icon('play', 15), el('span', { textContent: 'Play full' }));
+  const fill = el('i');
+  const backdrop = el('img', { class: 'music-samples-backdrop', alt: '', referrerPolicy: 'no-referrer' });
+  const player = el('div', { class: 'music-samples-player' });
+  const frame = el('div', { class: 'music-samples-frame' }, player, tap);
+  box.replaceChildren(...[
+    backdrop,
+    el('div', { class: 'music-samples-top' },
+      close,
+      el('div', { class: 'music-samples-heading' }, headingTitle, el('small', { textContent: 'Samples · official music videos' })),
+      count),
+    el('div', { class: 'music-samples-stage' }, frame),
+    el('div', { class: 'music-samples-side' }, prev, next),
+    el('div', { class: 'music-samples-bottom' }, el('div', { class: 'music-samples-info' }, infoTitle, infoSub), full),
+    el('div', { class: 'music-samples-progress', aria: { hidden: 'true' } }, fill),
+  ]);
+  box.__parts = { headingTitle, count, stateBadge, tap, prev, next, infoTitle, infoSub, full, fill, backdrop, player, frame };
+}
+function paintMusicSamples() {
+  const box = document.getElementById('music-samples');
+  const parts = box?.__parts;
+  if (!parts || !samples) return;
+  const video = samples.videos[samples.index];
+  if (!video) return;
+  parts.headingTitle.textContent = capsToTitle(samples.group.channel.name);
+  parts.count.textContent = `${samples.index + 1} / ${samples.videos.length}`;
+  parts.infoTitle.textContent = video.title || 'Music video';
+  parts.infoSub.textContent = [video.published || '', samples.reduced ? 'Swipe or use the arrows for more' : 'The next sample plays after 30 seconds'].filter(Boolean).join(' · ');
+  parts.prev.disabled = samples.index <= 0;
+  parts.next.disabled = samples.index >= samples.videos.length - 1;
+  const cover = video.cover || '';
+  parts.backdrop.hidden = !cover;
+  if (cover) parts.backdrop.src = cover; else parts.backdrop.removeAttribute('src');
+  const paused = samples.paused || samples.ended;
+  const last = samples.index >= samples.videos.length - 1;
+  parts.tap.title = paused ? (samples.ended && last ? 'Replay sample' : 'Play sample') : 'Pause sample';
+  parts.tap.setAttribute('aria-label', parts.tap.title);
+  parts.tap.classList.toggle('is-paused', paused);
+  parts.frame.classList.toggle('is-paused', paused);
+  parts.stateBadge.replaceChildren(icon(paused ? 'play' : 'pause', 30));
+}
+/** Starts (or restarts) the sample's own player: 30-second clips only, no YouTube chrome, cropped to vertical. */
+function startSamplePlayer() {
+  const box = document.getElementById('music-samples');
+  const holder = box?.__parts?.player;
+  if (!box || !holder || !samples) return;
+  const token = samples.token;
+  const atIndex = samples.index;
+  samples.player?.destroy?.();
+  samples.player = null;
+  samples.at = 0; samples.length = 0; samples.ended = false; samples.paused = false;
+  holder.replaceChildren();
+  const video = samples.videos[samples.index];
+  if (!video) return;
+  const source = parseSource(`https://www.youtube.com/watch?v=${video.id}`);
+  if (!source?.ok) { paintMusicSamples(); return; }
+  let made = null;
+  const live = () => Boolean(samples && samples.token === token && samples.open && samples.index === atIndex && samples.player === made);
+  made = createPlayer(source, {
+    muted: false, volume: Number(musicState?.volume) || 100, autoplay: true, controls: false, env,
+    onError() { if (live()) samplesStep(1); },
+    onPlayState(paused) {
+      // A player that pauses itself (buffer, an embed pause) shows as paused; our own toggle already set it.
+      if (paused && live() && !samples.paused && !samples.ended) { samples.paused = true; paintMusicSamples(); }
+    },
+  });
+  if (!made) { paintMusicSamples(); return; }
+  samples.player = made;
+  holder.append(made.el);
+  Promise.resolve(made.start?.()).catch(() => {});
+  paintMusicSamples();
+}
+function startSamplesTimer() {
+  if (samples?.timer) clearInterval(samples.timer);
+  if (!samples) return;
+  samples.timer = setInterval(() => {
+    if (!samples?.open) return;
+    const info = samples.player?.info?.() || null;
+    if (info) { samples.at = Number(info.at) || 0; samples.length = Number(info.length) || 0; }
+    const box = document.getElementById('music-samples');
+    const fill = box?.__parts?.fill;
+    if (fill) fill.style.width = `${Math.round(sampleFraction(samples.at, samples.length) * 100)}%`;
+    if (samples.paused || samples.ended || !samples.player) return;
+    if (!sampleDone(samples.at, samples.length)) return;
+    const last = samples.index >= samples.videos.length - 1;
+    if (samples.reduced || last) {
+      // Reduced motion: no auto-advance — stop at the end of the clip (or the last sample) and wait.
+      samples.paused = true;
+      samples.ended = true;
+      samples.player?.setPaused?.(true);
+      paintMusicSamples();
+      return;
+    }
+    samplesStep(1);
+  }, 200);
+}
+function samplesStep(delta) {
+  if (!samples?.open) return;
+  const index = delta > 0 ? nextSample(samples.index, samples.videos.length) : prevSample(samples.index, samples.videos.length);
+  if (index === samples.index) return;
+  samples.index = index;
+  startSamplePlayer();
+}
+function samplesToggle() {
+  if (!samples?.open) return;
+  if (samples.ended) {
+    if (samples.index < samples.videos.length - 1) samplesStep(1);
+    else startSamplePlayer();
+    return;
+  }
+  samples.paused = !samples.paused;
+  samples.player?.setPaused?.(samples.paused);
+  paintMusicSamples();
+}
+function samplesPlayFull() {
+  if (!samples) return;
+  const { group, videos, index } = samples;
+  const video = videos[index];
+  samplesClose();
+  mvPlay(group, videos, index);
+  if (video?.title) toast(`Playing ${video.title}…`);
+}
+function samplesClose() {
+  const current = samples;
+  if (!current) return;
+  samples = null;
+  if (current.timer) clearInterval(current.timer);
+  current.player?.destroy?.();
+  const box = document.getElementById('music-samples');
+  if (box) { box.hidden = true; box.replaceChildren(); delete box.__parts; }
+  document.body.classList.remove('music-samples-open');
+  if (musicPageOpen) document.querySelector('#music-page .music-samples-open')?.focus?.({ preventScroll: true });
+}
+function openMusicSamples(group, videos, index = 0) {
+  const list = (Array.isArray(videos) ? videos : []).filter((video) => video?.id);
+  if (!list.length) { toast(`${capsToTitle(group.channel.name)} has no official music videos to sample yet.`); return; }
+  if (musicState && !musicPaused) musicPause();
+  if (samples?.timer) clearInterval(samples.timer);
+  samples?.player?.destroy?.();
+  const reduced = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+  samples = { group, videos: list, index: sampleAt(index, list.length), open: true, paused: false, ended: false, reduced, token: {}, player: null, timer: null, at: 0, length: 0, wheelAt: 0, swipeAt: 0 };
+  const box = musicSamplesShell();
+  musicSamplesDom(box);
+  box.hidden = false;
+  document.body.classList.add('music-samples-open');
+  startSamplePlayer();
+  startSamplesTimer();
+  requestAnimationFrame(() => box.querySelector('.music-samples-close')?.focus?.({ preventScroll: true }));
+}
+/** The Samples pill in an artist's hero: hidden until their official music videos are known. */
+function artistSamplesButton(group) {
+  const name = capsToTitle(group.channel.name);
+  const button = el('button', {
+    type: 'button', class: 'music-hero-action music-samples-open', title: `Samples from ${name}'s official music videos`, hidden: true,
+    on: { click() {
+      const videos = mvCached(group) || [];
+      if (!videos.length) { toast('No official music videos to sample yet.'); return; }
+      openMusicSamples(group, videos, 0);
+    } },
+  }, icon('play', 16), el('span', { textContent: 'Samples' }));
+  const cached = mvCached(group);
+  if (cached?.length) button.hidden = false;
+  else mvLoad(group).then((videos) => { if (videos?.length) button.hidden = false; }).catch(() => {});
+  return button;
+}
+document.addEventListener('keydown', (event) => {
+  if (!samples?.open || document.querySelector('dialog[open]')) return;
+  const action = event.key === 'Escape' ? 'close' : sampleKey(event.key);
+  if (!action) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  if (action === 'close') samplesClose();
+  else if (action === 'next') samplesStep(1);
+  else if (action === 'prev') samplesStep(-1);
+  else if (action === 'toggle') samplesToggle();
+}, true);
+
 /** The artist's saved singles in the Music menu: tap one and the Music player plays that song. */
 function musicSinglesSection(group) {
   if (!group.singles?.length) return null;
@@ -14117,14 +14348,15 @@ function newVideosStrip() {
   if (!items.length) return null;
   return el('section', { class: 'music-artist-section mv-section' },
     el('div', { class: 'mv-head' }, el('h3', { class: 'music-section-title', textContent: 'New music videos' })),
-    el('ul', { class: 'mv-list music-video-rail' }, ...items.map(({ video, group, list }) => el('li', { class: 'music-video-li' }, el('button', {
-      type: 'button', class: 'mv-card music-video-card', title: `Play ${video.title}`,
-      on: { click: () => mvPlay(group, list, list.indexOf(video)) },
-    },
-    el('span', { class: `mv-thumb music-video-thumb music-tone-${musicTone(video.title)}` }, el('img', { src: video.cover, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.remove(); } } }), el('span', { class: 'music-static-play' }, icon('play', 16))),
-    el('b', { textContent: video.title }),
-    el('small', { textContent: `${capsToTitle(group.channel.name)} · ${video.published}` }))),
-    makeCardMoreButton({ id: video.id, url: `https://www.youtube.com/watch?v=${video.id}`, title: video.title, artist: capsToTitle(group.channel.name), album: 'Music videos', cover: video.cover }))));
+    el('ul', { class: 'mv-list music-video-rail' }, ...items.map(({ video, group, list }) => el('li', { class: 'music-video-li' },
+      el('button', {
+        type: 'button', class: 'mv-card music-video-card', title: `Play ${video.title}`,
+        on: { click: () => mvPlay(group, list, list.indexOf(video)) },
+      },
+      el('span', { class: `mv-thumb music-video-thumb music-tone-${musicTone(video.title)}` }, el('img', { src: video.cover, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.remove(); } } }), el('span', { class: 'music-static-play' }, icon('play', 16))),
+      el('b', { textContent: video.title }),
+      el('small', { textContent: `${capsToTitle(group.channel.name)} · ${video.published}` })),
+      makeCardMoreButton({ id: video.id, url: `https://www.youtube.com/watch?v=${video.id}`, title: video.title, artist: capsToTitle(group.channel.name), album: 'Music videos', cover: video.cover })))));
 }
 
 function musicVideosSection(group) {
@@ -14136,14 +14368,15 @@ function musicVideosSection(group) {
       el('div', { class: 'mv-head' },
         el('h3', { class: 'music-section-title', textContent: 'Music videos' }),
         el('button', { type: 'button', class: 'nr-btn is-play mv-playall', textContent: 'Play all', on: { click: () => mvPlay(group, videos, 0) } })),
-      el('ul', { class: 'mv-list music-video-rail' }, ...videos.map((video, index) => el('li', { class: 'music-video-li' }, el('button', {
-        type: 'button', class: 'mv-card music-video-card', title: `Play ${video.title}`,
-        on: { click: () => mvPlay(group, videos, index) },
-      },
-      el('span', { class: `mv-thumb music-video-thumb music-tone-${musicTone(video.title)}` }, el('img', { src: video.cover, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.remove(); } } }), el('span', { class: 'music-static-play' }, icon('play', 16))),
-      el('b', { textContent: video.title }),
-      el('small', { textContent: video.published || '' }))),
-      makeCardMoreButton({ id: video.id, url: `https://www.youtube.com/watch?v=${video.id}`, title: video.title, artist: capsToTitle(group.channel.name), album: 'Music videos', cover: video.cover }))));
+      el('ul', { class: 'mv-list music-video-rail' }, ...videos.map((video, index) => el('li', { class: 'music-video-li' },
+        el('button', {
+          type: 'button', class: 'mv-card music-video-card', title: `Play ${video.title}`,
+          on: { click: () => mvPlay(group, videos, index) },
+        },
+        el('span', { class: `mv-thumb music-video-thumb music-tone-${musicTone(video.title)}` }, el('img', { src: video.cover, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.remove(); } } }), el('span', { class: 'music-static-play' }, icon('play', 16))),
+        el('b', { textContent: video.title }),
+        el('small', { textContent: video.published || '' })),
+        makeCardMoreButton({ id: video.id, url: `https://www.youtube.com/watch?v=${video.id}`, title: video.title, artist: capsToTitle(group.channel.name), album: 'Music videos', cover: video.cover })))));
   };
   const cached = mvCached(group);
   if (cached) draw(cached);
@@ -14266,6 +14499,7 @@ function musicToggleBig() {
 
 document.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape') return;
+  if (samples?.open) return; // the Samples overlay closes first (its own listener handles Esc and the arrow keys)
   // Let a dialog (phone lyrics, pickers) close first, then popovers, then full screen, then the Music page.
   if (document.querySelector('dialog[open]')) return;
   if (musicQueueOpen) {
@@ -15262,7 +15496,9 @@ function buildMusicPage({ keepScroll = false } = {}) {
     heroAvatar = favoriteArt(group.channel, parseSource(group.channel.input), true);
     heroAvatarClass = 'is-round';
     heroClass = 'is-artist';
-    heroActions = el('button', { type: 'button', class: 'music-radio-start', on: { click(event) { startRadio(group.channel.name, { button: event.currentTarget }); } } }, icon('radio', 16), el('span', { textContent: 'Radio' }));
+    heroActions = el('div', { class: 'music-hero-pills' },
+      el('button', { type: 'button', class: 'music-radio-start', on: { click(event) { startRadio(group.channel.name, { button: event.currentTarget }); } } }, icon('radio', 16), el('span', { textContent: 'Radio' })),
+      artistSamplesButton(group));
     const albumsSection = !group.albums.length ? null : el('section', { class: 'music-artist-section music-cover-section' },
       el('h3', { class: 'music-section-title', textContent: 'Albums' }),
       el('ul', { class: 'music-cover-grid' }, ...group.albums.map((item) => {
@@ -15443,6 +15679,7 @@ function setMusicPageOpen(open, { focus = false } = {}) {
     buildMusicPage();
     warmMusicPlayer();
   } else {
+    if (samples?.open) samplesClose();
     musicPageOpen = false;
     page.hidden = true;
     document.body.classList.remove('music-page-open');
@@ -17340,6 +17577,7 @@ function syncHome(show) {
   if (!show) {
     home.hidden = true;
     $('stage').classList.remove('has-home');
+    grid.syncChannelOverlays();
     homeAsked++;
     heroKey = '';
     clearTimeout(heroTimer);
@@ -17347,6 +17585,7 @@ function syncHome(show) {
   }
   const fresh = home.hidden;
   home.hidden = false;
+  grid.syncChannelOverlays();
   if (!home.dataset.scrollWatch) {
     home.dataset.scrollWatch = '1';
     home.addEventListener('scroll', () => $('stage').classList.toggle('is-scrolled', home.scrollTop > 40), { passive: true });
@@ -18191,6 +18430,8 @@ function youtubeChannelOverlay(tile, source, name, player) {
 /** The full-screen / solo side panel: TV guide, other series, or other YouTube channels. */
 function channelOverlayFor(id, player = null) {
   if (!isChannelOverlayOn()) return null;
+  // Home sits above the stage; the stream's GUIDE tab belongs to the stream, not to Home.
+  if (!$('home')?.hidden) return null;
   const tile = tileById(id);
   if (!tile || !isStream(tile)) return null;
   const source = parseSource(tile.input);
