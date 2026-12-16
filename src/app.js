@@ -122,6 +122,7 @@ import { dockForSync as tiktokDockForSync, isDocked as isTikTokDocked, moveDock 
 import { ageDays as videoAge, musicVideos, recentVideos, videoSearchUrl, videoSongTitle } from './music-videos.js';
 import { QUICK_SKIP, chartLabel, creditLead, stationQueue, stationsOf, dropArtist, pickRadioVideo, songKey, markHeard, mixRadio, nextSeedArtist, radioNeedsMore, readHeard, refillRadio, removeFromRadio, roundRobin } from './song-radio.js';
 import { addTracks as queueAddTracks, cleanTrack, dragMove as queueDragMove, moveItem as queueMoveItem, readQueue, removeAt as queueRemoveAt, takeNext as queueTakeNext } from './music-queue.js';
+import { HISTORY_LIMIT, addPlay as historyAddPlay, historyYears, latestUnfinished, progressFraction, pruneHistory, recapOf, recentSongs } from './music-history.js';
 import { ROUNDS as ARTIST_ROUNDS, artistKey, artistPool, artistsForYou, emptyArtistTaste, leadArtist, mergeArtistTaste, neighbours as artistNeighbours, nextArtistPair } from './pick-artists.js';
 import { READER_HEADERS as FAL_HEADERS, deezerSearchUrl, deezerTopUrl, fansAlsoLike, fansText, forYou, parseSimilar, parseTop, pickDeezer, readJson as falJson, similarUrl } from './fans-also-like.js';
 import {
@@ -11238,6 +11239,19 @@ let musicReturn = null; // Where the album, single or radio carries on once the 
 let musicQueueOpen = false; // Full-screen Up next panel.
 let musicUpNextKey = '';
 const musicAddBusy = new Set();
+/* Listening history & Continue (kept on this device; notes/plans/music-premium-look.md and the plan in history). */
+const MUSIC_LOG_KEY = 'multigrid.musiclog.v1';
+const MUSIC_PROGRESS_KEY = 'multigrid.musicprogress.v1';
+const musicReadLocal = (key, fallback) => { try { const value = JSON.parse(localStorage.getItem(key) || 'null'); return value && typeof value === 'object' ? value : fallback; } catch { return fallback; } };
+const musicWriteLocal = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* not remembered */ } };
+let musicLog = (() => { const saved = musicReadLocal(MUSIC_LOG_KEY, []); return Array.isArray(saved) ? pruneHistory(saved, Date.now()) : []; })();
+let musicProgress = (() => { const saved = musicReadLocal(MUSIC_PROGRESS_KEY, {}); return saved && !Array.isArray(saved) ? saved : {}; })();
+let musicPlayEntry = null;
+let musicPlayMark = 0;
+let musicLogWrite = 0;
+let musicProgressWrite = 0;
+let musicRecapYear = new Date().getFullYear();
+let musicHistoryUndo = null;
 
 /* Premium Music page presentational helpers: monogram fallback covers, artwork hero and empty state. */
 const musicTone = (text) => {
@@ -11480,8 +11494,13 @@ function syncMusicButton() {
 function musicPause() {
   // A song still starting counts as paused in the dock, but the player is told to stop all the same.
   if (!musicPlayer && musicPaused) return;
+  if (musicState && !musicPaused) trackMusicTime();
   musicPaused = true;
   musicPlayer?.setPaused(true);
+  if (musicState) {
+    updateMusicProgress({ force: true });
+    if (musicPlayEntry) musicHistorySaveLog(true);
+  }
   saveMusic();
   paintMusic();
 }
@@ -11498,10 +11517,16 @@ function musicToggle() {
     return;
   }
   const next = musicPaused;
+  if (next && musicState && !musicPaused) trackMusicTime();
   musicPaused = !next;
   // The phone's ready-made player waits muted; it gets its sound in this same tap.
   if (next) { musicPlayer.setVolume(Number(musicState.volume) || 100); musicPlayer.setMuted(Boolean(musicState.muted)); }
   musicPlayer.setPaused(!next);
+  if (!next) {
+    // Paused from the dock or full screen: keep the history and the Continue position.
+    updateMusicProgress({ force: true });
+    if (musicPlayEntry) musicHistorySaveLog(true);
+  }
   paintMusic();
   saveMusic();
 }
@@ -11571,6 +11596,12 @@ function seekMusic(value) {
 function closeMusic() {
   closeLyrics();
   musicSetBig(false, { focus: false });
+  if (musicState && !musicPaused) trackMusicTime();
+  if (musicState) {
+    updateMusicProgress({ force: true });
+    if (musicPlayEntry) musicHistorySaveLog(true);
+  }
+  musicPlayEntry = null;
   clearInterval(musicTimer);
   musicTimer = null;
   musicPlayer?.destroy();
@@ -11618,6 +11649,7 @@ function startMusicTimer() {
       }
     }
     if (!musicState.tracks.length && info.title) musicState.trackTitle = info.title;
+    trackMusicTime();
     if (Date.now() - musicLastSave > 10000 && !musicPaused) {
       musicLastSave = Date.now();
       saveMusic();
@@ -11680,6 +11712,12 @@ function warmMusicPlayer() {
 function beginMusic(group, album, tracks, index, at = 0, options = {}) {
   if (audioDock) closeAudioDock({ restoreDocks: false });
   // Starting new music replaces any manual queue and return point; the queue's own steps pass keepQueue.
+  if (musicState) {
+    trackMusicTime();
+    if (musicPlayEntry) { musicHistorySaveLog(true); }
+    updateMusicProgress({ force: true });
+  }
+  musicPlayEntry = null;
   if (!options.keepQueue) { musicQueued = []; musicReturn = null; }
   const list = musicListOf(album);
   const queue = Array.isArray(tracks) ? tracks : [];
@@ -11750,6 +11788,8 @@ function beginMusic(group, album, tracks, index, at = 0, options = {}) {
     musicTracks.set(list, { loading: true });
     hydrateMusicTracks(list, musicPlayer);
   }
+  startPlayLog();
+  updateMusicProgress({ force: true, at: Number(at) || 0 });
   startMusicTimer();
   saveMusic();
   paintMusic();
@@ -11760,6 +11800,11 @@ function beginMusic(group, album, tracks, index, at = 0, options = {}) {
 /** The current song ended: play the queue next, then carry on with radio, the list or the album. */
 function musicEnded() {
   if (!musicState) return;
+  const info = musicPlayer?.info?.() || null;
+  const length = Number(info?.length) || 0;
+  const ended = musicPlayEntry;
+  trackMusicTime();
+  if (ended) { ended.done = true; musicHistorySaveLog(true); }
   if (musicQueued.length) {
     if (!musicState.queueItem) rememberMusicReturn();
     playNextQueued();
@@ -11769,7 +11814,14 @@ function musicEnded() {
   if (musicState.queueItem) { resumeMusicReturn(); return; }
   if (!musicState.list && musicState.tracks.length > musicState.index + 1) {
     beginMusic(musicGroupFromState(), musicAlbumFromState(), musicState.tracks, musicState.index + 1, 0);
+    return;
   }
+  const tracks = musicState.tracks || [];
+  if (musicState.list && (tracks.length === 0 || tracks.length > musicState.index + 1)) return;
+  // The album, list or single reached its last song.
+  updateMusicProgress({ finished: true, force: true, at: length || undefined });
+  musicPaused = true;
+  paintMusic();
 }
 
 /* ---------- Music queue: Play next / Add to queue and Up next in full-screen Now Playing ---------- */
@@ -12098,6 +12150,316 @@ function drawMusicUpNext() {
   }
   panel.replaceChildren(head, body);
   musicUpNextKey = musicUpNextSignature();
+}
+
+/* ---------- Listening history: plays, Continue where you left off, Jump back in, Recap ---------- */
+function musicHistorySaveLog(force = false) {
+  const now = Date.now();
+  if (!force && now - musicLogWrite < 5000) return;
+  musicLogWrite = now;
+  musicWriteLocal(MUSIC_LOG_KEY, musicLog);
+}
+function musicHistorySaveProgress(force = false) {
+  const now = Date.now();
+  if (!force && now - musicProgressWrite < 4000) return;
+  musicProgressWrite = now;
+  musicWriteLocal(MUSIC_PROGRESS_KEY, musicProgress);
+}
+function musicProgressContext() {
+  if (!musicState) return '';
+  if (musicState.queueItem || musicState.radio) return '';
+  const input = String(musicState.albumInput || '');
+  if (!input || /^radio:/.test(input)) return '';
+  return input;
+}
+/** Starts one play in the history log (the current song; radio and queued songs too). */
+function startPlayLog() {
+  if (!musicState) return;
+  const info = musicPlayer?.info?.() || null;
+  const track = musicCurrentTrack();
+  const title = String(track?.title || musicState.trackTitle || info?.title || 'Music').trim() || 'Music';
+  const artist = String(musicState.artist || track?.artist || info?.author || '').trim();
+  const rawId = String(track?.id || info?.id || '').trim();
+  const id = /^[\w-]{11}$/.test(rawId) ? rawId : '';
+  const albumName = String(musicState.albumName || '').trim();
+  const album = albumName && albumName !== 'Music' && albumName !== title ? albumName : '';
+  const entry = {
+    id, title, artist, album,
+    cover: track?.cover || musicState.cover || (id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : ''),
+    at: Date.now(), ms: 0, done: false,
+  };
+  musicPlayEntry = entry;
+  musicPlayMark = Date.now();
+  musicLog = historyAddPlay(pruneHistory(musicLog, Date.now()), entry);
+  musicHistorySaveLog(true);
+}
+/** Saves where the current album, list or single is (Continue card and Jump back in). */
+function updateMusicProgress({ force = false, finished = false, at = null } = {}) {
+  const key = musicProgressContext();
+  if (!key) return;
+  const info = musicPlayer?.info?.() || null;
+  const length = Number(info?.length) || 0;
+  const prev = musicProgress[key] || {};
+  const now = Date.now();
+  const track = musicCurrentTrack();
+  const curAt = at != null ? Number(at) : (info && Number.isFinite(Number(info.at)) ? Number(info.at) : (Number(musicState.at) || 0));
+  const tracks = Array.isArray(musicState.tracks) ? musicState.tracks.slice(0, 100).map((item) => ({ id: item.id || '', url: item.url || '', title: item.title || '', artist: item.artist || '', album: item.album || '', cover: item.cover || '' })) : [];
+  const entry = {
+    key,
+    albumInput: musicState.albumInput,
+    albumName: musicState.albumName || 'Music',
+    artist: musicState.artist || '',
+    cover: track?.cover || musicState.cover || prev.cover || '',
+    title: track?.title || musicState.trackTitle || 'Music',
+    index: Number.isInteger(musicState.index) ? musicState.index : 0,
+    at: Math.max(0, Math.round(curAt)),
+    length: length > 0 ? Math.round(length) : (Number(prev.length) || 0),
+    tracks,
+    videos: Boolean(musicState.videos),
+    kind: musicState.videos ? 'videos' : (tracks.length > 1 ? 'list' : 'single'),
+    updatedAt: now,
+    finished: Boolean(finished),
+  };
+  musicProgress[key] = entry;
+  const keys = Object.keys(musicProgress).sort((a, b) => (Number(musicProgress[b]?.updatedAt) || 0) - (Number(musicProgress[a]?.updatedAt) || 0));
+  for (const old of keys.slice(12)) if (old !== key) delete musicProgress[old];
+  musicHistorySaveProgress(force || finished);
+}
+/** Adds the wall-clock time played since the last second tick to the current play. */
+function trackMusicTime() {
+  const now = Date.now();
+  if (musicPlayEntry && !musicPaused) {
+    const delta = Math.max(0, Math.min(2000, now - musicPlayMark));
+    musicPlayEntry.ms += delta;
+  }
+  musicPlayMark = now;
+  if (!musicState || musicPaused) return;
+  updateMusicProgress();
+  if (musicPlayEntry) musicHistorySaveLog();
+  musicHistorySaveProgress();
+}
+function musicHistoryClock(ms) {
+  const total = Math.max(0, Number(ms) || 0);
+  if (total < 60000) return `${Math.max(1, Math.round(total / 1000))} sec`;
+  const minutes = Math.round(total / 60000);
+  if (minutes < 60) return `${minutes} min`;
+  const hours = Math.floor(minutes / 60);
+  return `${hours} hr ${minutes % 60} min`;
+}
+function musicHistoryAgo(ms) {
+  const diff = Math.max(0, Date.now() - (Number(ms) || 0));
+  const minutes = Math.floor(diff / 60000);
+  if (minutes < 1) return 'Just now';
+  if (minutes < 60) return `${minutes} min ago`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours} hr ago`;
+  const days = Math.floor(hours / 24);
+  if (days === 1) return 'Yesterday';
+  if (days < 7) return `${days} days ago`;
+  return new Date(Number(ms)).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+}
+function musicContinueLabel(entry) {
+  if (!entry) return '';
+  const tracks = Array.isArray(entry.tracks) ? entry.tracks.length : 0;
+  if (tracks > 1) return `Track ${Math.min(tracks, (Number(entry.index) || 0) + 1)} of ${tracks}`;
+  return entry.videos ? 'Music video' : 'Single';
+}
+function musicContinueTitle(entry) {
+  if (!entry) return '';
+  if ((entry.kind === 'list' || entry.kind === 'videos') && entry.albumName && entry.albumName !== 'Music') {
+    return musicAlbumTitle(entry.artist || '', entry.albumName) || entry.albumName;
+  }
+  return entry.title || entry.albumName || 'Music';
+}
+function musicContinueCard(entry) {
+  if (!entry) return null;
+  const title = musicContinueTitle(entry);
+  const length = Number(entry.length) || 0;
+  const at = Number(entry.at) || 0;
+  const timeLine = length > 0 ? `${musicClock(at)} / ${musicClock(length)}` : '';
+  return el('section', { class: 'music-artist-section music-continue-section' },
+    el('div', { class: 'music-continue-card' },
+      musicArt(entry.cover || '', title, 'music-continue-art'),
+      el('div', { class: 'music-continue-text' },
+        el('span', { class: 'music-continue-kicker', textContent: 'Continue where you left off' }),
+        el('b', { class: 'music-continue-title', textContent: title }),
+        el('small', { class: 'music-continue-sub', textContent: [entry.artist, musicContinueLabel(entry)].filter(Boolean).join(' · ') }),
+        el('span', { class: 'music-continue-bar', aria: { hidden: 'true' } }, el('i', { class: 'music-continue-fill', style: `width:${Math.round(Math.max(4, progressFraction(entry) * 100))}%` }))),
+      el('button', { type: 'button', class: 'music-continue-go', title: `Continue ${title}`, on: { click: () => resumeMusicProgress(entry) } },
+        icon('play', 16), el('span', { textContent: 'Continue' }), timeLine ? el('small', { textContent: timeLine }) : null)));
+}
+function resumeMusicProgress(entry) {
+  if (!entry) return;
+  const tracks = (Array.isArray(entry.tracks) ? entry.tracks : []).filter((track) => track && track.id);
+  if (!tracks.length) { toast("That album can't be resumed."); return; }
+  const index = Math.min(Math.max(0, Number(entry.index) || 0), tracks.length - 1);
+  const at = entry.finished ? 0 : Math.max(0, Number(entry.at) || 0);
+  const group = { channel: { name: entry.artist || 'Music', input: '' }, albums: [] };
+  const album = { input: entry.albumInput, name: entry.albumName || 'Music', poster: entry.cover || '', videos: Boolean(entry.videos) };
+  beginMusic(group, album, tracks, index, at);
+}
+/** Jump back in: recent albums, lists, singles and your artists in the order played. */
+function musicJumpBackItems() {
+  const items = [];
+  const seenArtists = new Set();
+  const recent = Object.values(musicProgress).sort((a, b) => (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0)).slice(0, 6);
+  for (const entry of recent) {
+    if (!entry || !Array.isArray(entry.tracks) || !entry.tracks.some((t) => t && t.id)) continue;
+    const title = musicContinueTitle(entry);
+    const tracks = entry.tracks.length;
+    const sub = entry.finished ? 'Play again' : tracks > 1 ? `Continue · ${musicContinueLabel(entry)}` : 'Continue';
+    items.push({
+      key: `c:${entry.key}`,
+      title,
+      sub,
+      artist: entry.artist || '',
+      cover: entry.cover || '',
+      progress: entry.finished ? 0 : progressFraction(entry),
+      play: () => resumeMusicProgress(entry),
+    });
+    if (entry.artist) seenArtists.add(artistKey(entry.artist));
+  }
+  const groups = musicLibrary();
+  for (const entry of recentSongs(musicLog, 80)) {
+    if (items.length >= 8) break;
+    const key = artistKey(entry.artist || '');
+    if (!key || seenArtists.has(key)) continue;
+    const group = groups.find((g) => artistKey(g.channel.name) === key);
+    if (!group) continue;
+    seenArtists.add(key);
+    items.push({
+      key: `a:${key}`,
+      title: capsToTitle(group.channel.name),
+      sub: 'Artist',
+      artist: group.channel.name,
+      artistGroup: group,
+      cover: group.channel.poster || '',
+      progress: 0,
+      play: () => { musicMenuView = { mode: 'artist', group }; buildMusicPage(); },
+    });
+  }
+  return items.slice(0, 8);
+}
+function musicJumpBackIn() {
+  const items = musicJumpBackItems();
+  if (!items.length) return null;
+  return el('section', { class: 'music-artist-section music-jump-section' },
+    el('div', { class: 'music-jump-head' },
+      el('h3', { class: 'music-section-title', textContent: 'Jump back in' }),
+      el('button', { type: 'button', class: 'music-text-link', textContent: 'See all', on: { click: () => openMusicHistory('recent') } })),
+    el('ul', { class: 'music-jump-rail' }, ...items.map((item) => el('li', { class: 'music-jump-li' },
+      el('button', { type: 'button', class: `music-jump-card music-tone-${musicTone(item.title)}`, title: `${item.title}`, on: { click: item.play } },
+        el('span', { class: 'music-jump-art' }, item.artistGroup ? musicArtistArt(item.artistGroup) : musicArt(item.cover, item.title, 'music-jump-cover'), item.progress > 0 ? el('span', { class: 'music-jump-bar', aria: { hidden: 'true' } }, el('i', { style: `width:${Math.round(Math.max(4, item.progress * 100))}%` })) : null),
+        el('b', { textContent: item.title }),
+        el('small', { textContent: [item.artist && capsToTitle(item.artist) !== item.title ? capsToTitle(item.artist) : '', item.sub].filter(Boolean).join(' · ') }))))));
+}
+function musicRecapArt(url, name, cls = '') {
+  return musicArt(url || '', name, `music-recap-art ${cls}`.trim());
+}
+function openMusicHistory(tab = 'recap', year = null) {
+  if (year) musicRecapYear = Number(year) || musicRecapYear;
+  let box = document.getElementById('music-history-box');
+  if (!box) {
+    box = el('dialog', { id: 'music-history-box', class: 'dialog music-history-box', aria: { label: 'Listening' } });
+    box.addEventListener('click', (event) => { if (event.target === box) box.close(); });
+    document.body.append(box);
+  }
+  drawMusicHistory(box, tab);
+  if (!box.open) openDialog(box);
+}
+function drawMusicHistory(box, tab = 'recap') {
+  const nowYear = new Date().getFullYear();
+  const years = historyYears(musicLog, nowYear);
+  if (!years.includes(Number(musicRecapYear))) musicRecapYear = nowYear;
+  const tabButton = (key, label) => el('button', {
+    type: 'button', role: 'tab', class: `matches-tab${tab === key ? ' is-on' : ''}`, aria: { selected: String(tab === key) }, textContent: label,
+    on: { click: () => drawMusicHistory(box, key) },
+  });
+  const head = el('div', { class: 'music-history-head' },
+    el('div', { class: 'music-history-tabs', role: 'tablist', aria: { label: 'Listening' } }, tabButton('recap', 'Recap'), tabButton('recent', 'Recently played')),
+    iconButton('close', 'Close history', () => box.close()));
+  const body = el('div', { class: 'music-history-body' });
+  if (tab === 'recap') {
+    const recap = recapOf(musicLog, musicRecapYear);
+    const stats = el('div', { class: 'music-recap-stats' },
+      el('div', { class: 'music-recap-stat' }, el('b', { textContent: musicHistoryClock(recap.ms) }), el('small', { textContent: 'listened' })),
+      el('div', { class: 'music-recap-stat' }, el('b', { textContent: String(recap.plays) }), el('small', { textContent: recap.plays === 1 ? 'song played' : 'songs played' })));
+    const bar = (frac) => el('span', { class: 'music-recap-bar', aria: { hidden: 'true' } }, el('i', { style: `width:${Math.round(Math.max(4, Math.min(1, frac) * 100))}%` }));
+    const topArtists = recap.artists.length ? el('section', { class: 'music-recap-section' },
+      el('h3', { class: 'music-section-title', textContent: 'Top artists' }),
+      el('ul', { class: 'music-recap-list' }, ...recap.artists.map((item, index) => {
+        const max = recap.artists[0].ms || 1;
+        const frac = item.ms / max;
+        return el('li', { class: 'music-recap-row' }, el('span', { class: 'music-recap-rank', textContent: String(index + 1) }),
+          el('span', { class: `music-recap-avatar music-tone-${musicTone(item.name)}` }, el('span', { class: 'music-monogram', textContent: musicInitials(item.name) })),
+          el('span', { class: 'music-recap-text' }, el('b', { textContent: item.name }), el('small', { textContent: `${item.plays} ${item.plays === 1 ? 'play' : 'plays'} · ${musicHistoryClock(item.ms)}` }), bar(frac)));
+      }))) : null;
+    const topSongs = recap.songs.length ? el('section', { class: 'music-recap-section' },
+      el('h3', { class: 'music-section-title', textContent: 'Top songs' }),
+      el('ul', { class: 'music-recap-list' }, ...recap.songs.map((item, index) => {
+        const max = recap.songs[0].ms || 1;
+        return el('li', { class: 'music-recap-row' }, el('span', { class: 'music-recap-rank', textContent: String(index + 1) }),
+          musicRecapArt(item.cover, item.title),
+          el('span', { class: 'music-recap-text' }, el('b', { textContent: item.title }), el('small', { textContent: `${item.artist} · ${item.plays} ${item.plays === 1 ? 'play' : 'plays'}` }), bar(item.ms / max)));
+      }))) : null;
+    const topAlbums = recap.albums.length ? el('section', { class: 'music-recap-section' },
+      el('h3', { class: 'music-section-title', textContent: 'Top albums' }),
+      el('ul', { class: 'music-recap-list' }, ...recap.albums.map((item, index) => {
+        const max = recap.albums[0].ms || 1;
+        return el('li', { class: 'music-recap-row' }, el('span', { class: 'music-recap-rank', textContent: String(index + 1) }),
+          musicRecapArt(item.cover, item.name),
+          el('span', { class: 'music-recap-text' }, el('b', { textContent: musicAlbumTitle(item.artist, item.name) }), el('small', { textContent: `${item.artist} · ${item.plays} ${item.plays === 1 ? 'play' : 'plays'}` }), bar(item.ms / max)));
+      }))) : null;
+    const yearPick = years.length > 1 ? el('select', { class: 'music-recap-year', aria: { label: 'Recap year' }, on: { change(event) { musicRecapYear = Number(event.currentTarget.value); drawMusicHistory(box, 'recap'); } } }, ...years.map((year) => el('option', { value: String(year), textContent: String(year), selected: Number(year) === Number(musicRecapYear) }))) : null;
+    body.append(...[
+      el('div', { class: 'music-history-title' }, el('b', { textContent: `Your ${musicRecapYear} in Music` }), yearPick),
+      recap.plays ? stats : null,
+      recap.plays ? topArtists : musicEmpty({ iconName: 'history', title: `Nothing played in ${musicRecapYear} yet`, text: 'Songs you play in Music are counted here, on this device.' }),
+      topSongs, topAlbums,
+      recap.plays ? el('p', { class: 'music-history-note', textContent: 'Based on what played in Music on this device.' }) : null,
+    ].filter(Boolean));
+  } else {
+    const songs = recentSongs(musicLog, 80);
+    const clearAll = () => {
+      musicHistoryUndo = { log: musicLog, progress: musicProgress };
+      musicLog = [];
+      musicProgress = {};
+      musicHistorySaveLog(true);
+      musicHistorySaveProgress(true);
+      drawMusicHistory(box, 'recent');
+      if (musicPageOpen) buildMusicPage({ keepScroll: true });
+    };
+    const undoClear = () => {
+      if (!musicHistoryUndo) return;
+      musicLog = musicHistoryUndo.log;
+      musicProgress = musicHistoryUndo.progress;
+      musicHistoryUndo = null;
+      musicHistorySaveLog(true);
+      musicHistorySaveProgress(true);
+      drawMusicHistory(box, 'recent');
+      if (musicPageOpen) buildMusicPage({ keepScroll: true });
+    };
+    body.append(...[
+      songs.length ? el('ul', { class: 'music-recent-list' }, ...songs.map((entry) => el('li', {},
+        el('button', { type: 'button', class: 'music-recent-row', title: `Play ${entry.title}`,
+          on: { click: async () => {
+            const track = cleanTrack(entry) || await resolveTrackVideo({ title: entry.title, artist: entry.artist, album: entry.album, cover: entry.cover });
+            if (!track) { toast(`Couldn't find ${entry.title} to play.`); return; }
+            box.close();
+            playFreshTrack(track);
+          } } },
+        musicArt(entry.cover || '', entry.title, 'music-recent-art'),
+        el('span', { class: 'music-recent-text' }, el('b', { textContent: entry.title }), el('small', { textContent: [entry.artist, entry.album && entry.album !== entry.title ? entry.album : ''].filter(Boolean).join(' · ') })),
+        el('small', { class: 'music-recent-when', textContent: musicHistoryAgo(entry.at) }))))) : musicEmpty({ iconName: 'history', title: 'Nothing played yet', text: 'Songs you play in Music show up here, newest first.' }),
+      el('div', { class: 'music-history-foot' },
+        el('small', { textContent: `Kept on this device · ${HISTORY_LIMIT.toLocaleString()} most recent plays` }),
+        songs.length ? el('button', { type: 'button', class: 'music-text-link music-history-clear', textContent: 'Clear history', on: { click: clearAll } }) : null),
+      musicHistoryUndo ? el('div', { class: 'music-history-undo', role: 'status' },
+        el('span', { textContent: 'Listening history cleared.' }),
+        el('button', { type: 'button', class: 'music-text-link music-history-undo-btn', textContent: 'Undo', on: { click: undoClear } })) : null,
+    ].filter(Boolean));
+  }
+  box.replaceChildren(head, body);
 }
 
 /** The artist's saved singles in the Music menu: tap one and the Music player plays that song. */
@@ -13760,6 +14122,9 @@ function buildMusicPage({ keepScroll = false } = {}) {
       const on = musicCharts?.find((chart) => chart.id === radio?.station && musicState?.radio);
       heroGlow = (radio?.station ? musicPlayingCover() : '') || on?.entries?.[0]?.image || musicCharts?.[0]?.entries?.[0]?.image || '';
     }
+    if (musicRootTab === 'artists') {
+      heroActions = el('button', { type: 'button', class: 'music-hero-action music-recap-open', title: 'Listening recap', on: { click: () => openMusicHistory('recap') } }, icon('history', 16), el('span', { textContent: 'Recap' }));
+    }
     checkForYou();
     if (!groups.length) {
       body = musicEmpty({
@@ -13776,6 +14141,8 @@ function buildMusicPage({ keepScroll = false } = {}) {
     } else {
       body = el('div', { class: 'music-stack' },
         radioSection(),
+        musicContinueCard(latestUnfinished(musicProgress, Date.now())),
+        musicJumpBackIn(),
         el('section', { class: 'music-artist-section music-artists' },
           el('h3', { class: 'music-section-title', textContent: 'Your artists' }),
           el('ul', { class: 'music-artist-grid' }, ...groups.map((entry) => el('li', {},
