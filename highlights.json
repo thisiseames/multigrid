@@ -1,5 +1,5 @@
 {
- "updated": 1797450015159,
+ "updated": 1797451575154,
  "games": {
   "401873110": {
    "league": "NFL",
@@ -306,13 +306,6 @@
     }
    ]
   },
-  "401874821": {
-   "league": "Serie A",
-   "title": "Como 2–1 Bologna",
-   "start": 1797104700000,
-   "sources": "feeds",
-   "videos": []
-  },
   "401875007": {
    "league": "Serie A",
    "title": "Lazio 2–1 AS Roma",
@@ -371,19 +364,6 @@
     }
    ]
   },
-  "401876371": {
-   "league": "Ligue 1",
-   "title": "Nice 1–2 Lens",
-   "start": 1797104700000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "e8jn0Ue0Arc",
-     "title": "Résumé : OGC Nice 1-2 RC Lens I Ligue 1 McDonald's 26-27",
-     "rank": 2.5
-    }
-   ]
-  },
   "401876372": {
    "league": "Ligue 1",
    "title": "Lorient 2–0 Lille",
@@ -396,27 +376,6 @@
      "rank": 2.5
     }
    ]
-  },
-  "401876373": {
-   "league": "Ligue 1",
-   "title": "Le Havre AC 2–0 Le Mans",
-   "start": 1797104700000,
-   "sources": "feeds",
-   "videos": []
-  },
-  "401876374": {
-   "league": "Ligue 1",
-   "title": "Brest 0–1 Troyes",
-   "start": 1797104700000,
-   "sources": "feeds",
-   "videos": []
-  },
-  "401876376": {
-   "league": "Ligue 1",
-   "title": "Angers 1–0 Strasbourg",
-   "start": 1797104700000,
-   "sources": "feeds",
-   "videos": []
   },
   "401878741": {
    "league": "Premier League",
@@ -590,24 +549,6 @@
      "id": "LQJ3eF4LPzE",
      "title": "Highlights | RC Deportivo 1-1 Athletic Club | LaLiga 2026/27 J16",
      "rank": 2
-    }
-   ]
-  },
-  "401882775": {
-   "league": "LaLiga",
-   "title": "Betis 1–1 Racing",
-   "start": 1797105600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "SoC323BTYkA",
-     "title": "REAL BETIS 1 - 1 R. RACING CLUB | RESUMEN LALIGA EA SPORTS",
-     "rank": 3.5
-    },
-    {
-     "id": "Gtnic6q3s4E",
-     "title": "Resumen del partido Real Betis - Real Racing Club | HIGHLIGHTS | Real BETIS Balompié",
-     "rank": 2.5
     }
    ]
   },
@@ -1724,12 +1665,6 @@
     "title": "WE NEED SOME MORE GIRLS IN HERE!... | MAN CITY 3-3 CHELSEA",
     "published": 1797107213000,
     "source": "Culture Cams"
-   },
-   {
-    "id": "dllDW6YmV40",
-    "title": "I Dislike These Players So Much, They Are Ruining Liverpool😡",
-    "published": 1797104959000,
-    "source": "Adikastakes"
    }
   ]
  }
