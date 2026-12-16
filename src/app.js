@@ -11744,7 +11744,7 @@ function beginMusic(group, album, tracks, index, at = 0, options = {}) {
   musicState = {
     albumInput: album.input,
     albumName: album.name || musicState?.albumName || 'Music',
-    artist: group.channel.name,
+    artist: track?.artist || group.channel.name,
     list,
     tracks: queue,
     index: chosen,
@@ -12460,6 +12460,69 @@ function drawMusicHistory(box, tab = 'recap') {
     ].filter(Boolean));
   }
   box.replaceChildren(head, body);
+}
+
+/** Every single saved in MUSIC (the heart), newest added first across all artists. */
+function musicSavedSongs() {
+  const favs = listFavorites();
+  const groups = musicLibrary();
+  const groupBySingle = new Map();
+  for (const entry of groups) for (const single of entry.singles || []) groupBySingle.set(single.input, entry);
+  const songs = [];
+  const seen = new Set();
+  for (const item of favs) {
+    if (item.group.toLocaleLowerCase() !== 'music') continue;
+    const source = parseSource(item.input);
+    const id = source.youtube?.id || '';
+    if (!id || source.youtube?.list || isYouTubeChannelPage(item.input) || seen.has(id)) continue;
+    seen.add(id);
+    const entry = groupBySingle.get(item.input);
+    let artist = entry?.channel.name || '';
+    let title = entry ? musicAlbumTitle(artist, item.name) : '';
+    if (!artist || !title) {
+      const cut = item.name.indexOf(' · ');
+      if (cut > 0) { artist = artist || item.name.slice(0, cut).trim(); title = item.name.slice(cut + 3).trim(); }
+      else title = item.name;
+    }
+    artist = capsToTitle(artist || 'Music');
+    title = capsToTitle(title) || 'Song';
+    const cover = item.poster || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+    songs.push({ id, url: item.input, title, artist, album: 'Single', cover });
+  }
+  return songs;
+}
+const musicSongsGroup = () => ({ channel: { name: 'Your Songs', input: '' }, albums: [] });
+/** Plays the saved songs list from one row: the rest follow in order, like an album. */
+function musicPlaySavedSongs(songs, index = 0) {
+  if (!songs?.length) return;
+  beginMusic(musicSongsGroup(), { input: 'songs:', name: 'Songs', poster: songs[0].cover || '' }, songs, index, 0);
+}
+function musicSongsTab(songs) {
+  if (!songs.length) {
+    return musicEmpty({
+      iconName: 'heart',
+      title: 'No saved songs yet',
+      text: 'Tap the heart on any song, or use Add song while one plays, and it shows up here.',
+    });
+  }
+  return el('section', { class: 'music-artist-section music-track-section music-songs-section' },
+    el('h3', { class: 'music-section-title', textContent: `Saved songs · ${songs.length}` }),
+    el('ul', { class: 'music-track-list music-songs-list' }, ...songs.map((song, index) => {
+      const row = el('button', {
+        type: 'button', class: 'music-artist-pick music-track music-song-row', title: `Play ${song.title}`,
+        on: { click: () => musicPlaySavedSongs(songs, index) },
+      },
+      el('span', { class: 'music-track-num', textContent: String(index + 1) }),
+      el('span', { class: 'music-song-cover' },
+        musicArt(song.cover, song.title, 'music-song-art'),
+        el('span', { class: 'music-track-bars', aria: { hidden: 'true' } }, el('i'), el('i'), el('i')),
+        el('span', { class: 'music-track-play' }, icon('play', 16))),
+      el('span', { class: 'music-artist-text' }, el('b', { textContent: song.title }), el('small', { textContent: song.artist })));
+      row.dataset.musicSongId = song.id;
+      const like = makeTrackLikeButton({ id: song.id, title: song.title, artist: song.artist, cover: song.cover });
+      const more = makeTrackMoreButton({ id: song.id, url: song.url, title: song.title, artist: song.artist, album: 'Single', cover: song.cover });
+      return el('li', { class: 'music-track-li' }, row, el('span', { class: 'music-row-actions' }, like, more));
+    })));
 }
 
 /** The artist's saved singles in the Music menu: tap one and the Music player plays that song. */
@@ -13974,6 +14037,11 @@ function paintMusic() {
     node.classList.toggle('is-current', current);
     node.closest('.music-track-li')?.classList.toggle('is-current', current);
   }
+  for (const node of document.querySelectorAll('[data-music-song-id]')) {
+    const current = Boolean(state && !state.radio && track?.id === node.dataset.musicSongId);
+    node.classList.toggle('is-current', current);
+    node.closest('.music-track-li')?.classList.toggle('is-current', current);
+  }
   for (const node of document.querySelectorAll('.music-now-queue')) {
     node.disabled = !state;
     const on = Boolean(musicQueueOpen && musicBig && state);
@@ -14075,9 +14143,10 @@ function buildMusicPage({ keepScroll = false } = {}) {
   const newCount = (nr.items?.length || 0) + newMusicVideos({ recent: true }).length;
   const hasNew = newCount > 0;
   if (!hasNew && musicRootTab === 'new') musicRootTab = 'artists';
-  const sectionLabels = { artists: 'Artists', new: 'New releases', foryou: 'For you', charts: 'Charts' };
-  const sectionIcons = { artists: 'person', new: 'music', foryou: 'star', charts: 'radio' };
-  const sectionKeys = ['artists', ...(hasNew ? ['new'] : []), 'foryou', 'charts'];
+  const songs = musicSavedSongs();
+  const sectionLabels = { artists: 'Artists', songs: 'Songs', new: 'New releases', foryou: 'For you', charts: 'Charts' };
+  const sectionIcons = { artists: 'person', songs: 'heartFilled', new: 'music', foryou: 'star', charts: 'radio' };
+  const sectionKeys = ['artists', 'songs', ...(hasNew ? ['new'] : []), 'foryou', 'charts'];
   const selectTab = (key) => { musicRootTab = key; musicMenuView = { mode: 'root' }; buildMusicPage(); };
   const albumCount = groups.reduce((total, entry) => total + entry.albums.length, 0);
   const singleCount = groups.reduce((total, entry) => total + (entry.singles?.length || 0), 0);
@@ -14102,6 +14171,11 @@ function buildMusicPage({ keepScroll = false } = {}) {
         title: sectionLabels.new,
         sub: 'New albums and singles from the artists in your Music.',
       },
+      songs: {
+        kicker: 'YOUR LIBRARY',
+        title: sectionLabels.songs,
+        sub: songs.length ? `${songs.length} saved song${songs.length === 1 ? '' : 's'} · newest first` : 'Every song you save with a heart lands here.',
+      },
       foryou: {
         kicker: 'DISCOVER',
         title: sectionLabels.foryou,
@@ -14117,6 +14191,7 @@ function buildMusicPage({ keepScroll = false } = {}) {
     kicker = meta.kicker;
     subtitle = meta.sub;
     if (musicRootTab === 'artists') heroGlow = musicLibraryPoster(groups);
+    else if (musicRootTab === 'songs') heroGlow = songs[0]?.cover || '';
     else if (musicRootTab === 'new') heroGlow = nr.items?.[0] ? coverUrl(nr.items[0].id) : (newMusicVideos({ recent: true })[0]?.video.cover || '');
     else if (musicRootTab === 'charts') {
       const on = musicCharts?.find((chart) => chart.id === radio?.station && musicState?.radio);
@@ -14124,9 +14199,13 @@ function buildMusicPage({ keepScroll = false } = {}) {
     }
     if (musicRootTab === 'artists') {
       heroActions = el('button', { type: 'button', class: 'music-hero-action music-recap-open', title: 'Listening recap', on: { click: () => openMusicHistory('recap') } }, icon('history', 16), el('span', { textContent: 'Recap' }));
+    } else if (musicRootTab === 'songs' && songs.length) {
+      heroActions = el('button', { type: 'button', class: 'music-hero-action is-primary music-songs-play', title: 'Play all saved songs', on: { click: () => musicPlaySavedSongs(songs, 0) } }, icon('play', 16), el('span', { textContent: 'Play all' }));
     }
     checkForYou();
-    if (!groups.length) {
+    if (musicRootTab === 'songs') {
+      body = el('div', { class: 'music-stack' }, radioSection(), musicSongsTab(songs));
+    } else if (!groups.length) {
       body = musicEmpty({
         iconName: 'music',
         title: 'No music yet',
@@ -24176,7 +24255,8 @@ $('podcasts-button').addEventListener('click', () => { closePopovers(); openPodc
 $('music-button').addEventListener('click', () => { toggleMusicPage(); });
 // The Music page covers the stage; clicking another top-bar control or another phone tab returns to it first.
 $('topbar')?.addEventListener('click', (event) => {
-  if (musicPageOpen && !event.target.closest('#music-button')) closeMusicPage();
+  // The toast sits in the top bar; its Undo (a heart, a cleared history) must not leave Music.
+  if (musicPageOpen && !event.target.closest('#music-button') && !event.target.closest('#toast')) closeMusicPage();
 }, true);
 $('tabbar')?.addEventListener('click', (event) => {
   const button = event.target.closest('.tab');
