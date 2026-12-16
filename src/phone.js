@@ -26,7 +26,6 @@ const TITLES = {
   'live-menu': 'Live',
   'tiktok-menu': 'TikTok',
   'youtube-menu': 'YouTube',
-  'music-menu': 'Music',
 };
 // Which tab lights up while a panel is open.
 const TAB_OF = {
@@ -35,13 +34,20 @@ const TAB_OF = {
   'transfers-menu': 'sports',
   'team-menu': 'sports',
   'reader-menu': 'reader',
-  'music-menu': 'music',
 };
 
 const tabbar = $('tabbar');
 const frame = $('sheet-frame');
 const scrim = $('sheet-scrim');
 let openMenu = null;
+let musicPageOpen = false;
+
+// The Music page lives in the stage area (not a sheet): app.js tells us when it opens or closes so
+// the Music tab stays lit and other tabs return to Watch.
+document.addEventListener('multigrid:music-page', (event) => {
+  musicPageOpen = Boolean(event.detail?.open);
+  if (!openMenu) setActive(musicPageOpen ? 'music' : 'watch');
+});
 
 function setActive(tab) {
   for (const button of tabbar.querySelectorAll('.tab')) {
@@ -57,7 +63,7 @@ function showSheet(menu) {
   document.body.classList.toggle('sheet-open', sheet);
   frame.hidden = !sheet;
   scrim.hidden = !sheet;
-  setActive(menu ? (TAB_OF[menu.id] ?? 'watch') : 'watch');
+  setActive(menu ? (TAB_OF[menu.id] ?? 'watch') : (musicPageOpen ? 'music' : 'watch'));
   if (!sheet) return;
   menu.classList.add('is-sheet');
   frame.style.transform = '';
@@ -66,7 +72,6 @@ function showSheet(menu) {
   $('sheet-title').textContent = menu.dataset.title || TITLES[menu.id];
   const sports = menu.id === 'matches-menu' || menu.id === 'standings-menu' || menu.id === 'transfers-menu' || menu.id === 'team-menu';
   document.body.classList.toggle('sports-sheet', Boolean(sheet && sports));
-  document.body.classList.toggle('music-sheet', Boolean(sheet && menu.id === 'music-menu'));
   $('sheet-title').hidden = sports;
   $('sheet-switch').hidden = !sports;
   for (const button of $('sheet-switch').querySelectorAll('button')) {
@@ -112,7 +117,7 @@ const syncGuideTab = () => { $('tab-guide').hidden = $('guide-button').hidden; }
 new MutationObserver(syncGuideTab).observe($('guide-button'), { attributes: true, attributeFilter: ['hidden'] });
 syncGuideTab();
 
-// The Music tab is always there (owner, Nov 29); with no artists it opens the Music sheet's empty message.
+// The Music tab is always there (owner, Nov 29); with no artists it opens the Music page's empty message.
 
 /* ---------- Sheet head: close, Matches/Standings, swipe down ---------- */
 

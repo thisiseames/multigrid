@@ -5865,7 +5865,7 @@ function falPicture(name, cls = 'music-artist-art is-cover fal-art') {
 function falRow(artist, note, from) {
   return el('li', {}, el('button', {
     type: 'button', class: 'music-artist-pick', title: `Open ${artist.name}`,
-    on: { click() { musicMenuView = { mode: 'discover', artist: { name: artist.name, mbid: artist.mbid }, from }; buildMusicMenu(); } },
+    on: { click() { musicMenuView = { mode: 'discover', artist: { name: artist.name, mbid: artist.mbid }, from }; buildMusicPage(); } },
   },
   falPicture(artist.name),
   el('span', { class: 'music-artist-text' }, el('b', { textContent: artist.name }), el('small', { textContent: note })),
@@ -5991,7 +5991,7 @@ async function checkForYouNow() {
     }
     fy.day = nrToday();
   } finally { fy.busy = false; }
-  if (!$('music-menu').hidden && musicMenuView.mode === 'root' && musicRootTab === 'foryou') buildMusicMenu();
+  if (!$('music-page').hidden && musicMenuView.mode === 'root' && musicRootTab === 'foryou') buildMusicPage();
 }
 function forYouShelf() {
   const list = forYou([...fy.rows].map(([artist, similar]) => ({ artist, similar })), falMine());
@@ -6464,7 +6464,7 @@ function radioSection() {
       radio.queue = removeFromRadio(radio.queue, radio.index, at);
       musicState.tracks = radioTracks();
       radioAhead();
-      buildMusicMenu();
+      buildMusicPage();
     });
     remove.classList.add('radio-remove');
     return el('li', { class: 'radio-row' }, play, add, remove);
@@ -6543,7 +6543,7 @@ function stationsShelf() {
 
 /** Redraws the parts of the Music menu that show the radio. */
 function paintRadio() {
-  if ($('music-menu') && !$('music-menu').hidden) buildMusicMenu();
+  if ($('music-page') && !$('music-page').hidden) buildMusicPage();
 }
 
 /** Radio from the song playing (the player's Radio button). */
@@ -11216,6 +11216,8 @@ let musicTimer = null;
 let musicPendingSeek = 0;
 let musicLastSave = 0;
 let musicBig = false;
+let musicPageOpen = false;
+const musicAddBusy = new Set();
 const AUDIO_DOCK_STORE = 'multigrid.audiodock.v1';
 // var, not let: the sound renderer can run before this part of the file has run.
 var audioDock = null; // eslint-disable-line no-var
@@ -11558,7 +11560,7 @@ function beginMusic(group, album, tracks, index, at = 0) {
   saveMusic();
   paintMusic();
   syncMusicButton();
-  if (musicMenuView.mode === 'album' && musicMenuView.album?.input === album.input) buildMusicMenu();
+  if (musicMenuView.mode === 'album' && musicMenuView.album?.input === album.input) buildMusicPage();
 }
 
 /** The artist's saved singles in the Music menu: tap one and the Music player plays that song. */
@@ -11686,12 +11688,13 @@ async function openOnScreenCredit(credit, kind, saved) {
   const input = saved?.input || savedTitleFavorite(credit.title, kind)?.input
     || listPlaces(50).find((item) => titleKey(item.name) === titleKey(credit.title))?.input;
   if (input) {
+    closeMusicPage();
     closePopovers();
     addStream(input, { mode: 'add' }, credit.title);
     return;
   }
   const clip = await onScreenTrailer(credit);
-  if (clip) { closePopovers(); playExtra(clip); return; }
+  if (clip) { closeMusicPage(); closePopovers(); playExtra(clip); return; }
   closePopovers();
   openSeriesSearch({ query: credit.title, kind: 'any' });
 }
@@ -11773,7 +11776,7 @@ function onStageRow(item) {
   art.append(image);
   return el('li', {}, el('button', {
     type: 'button', class: 'music-artist-pick on-stage-row', title: `Play ${item.title}`,
-    on: { click: () => { closePopovers(); playExtra({ id: item.id, title: item.title, note: 'Live · YouTube' }); } },
+    on: { click: () => { closeMusicPage(); closePopovers(); playExtra({ id: item.id, title: item.title, note: 'Live · YouTube' }); } },
   },
   art,
   el('span', { class: 'music-artist-text' }, el('b', { textContent: item.title }), el('small', { textContent: 'Live · YouTube' })),
@@ -11826,6 +11829,7 @@ function musicWatchBig() {
   if (!musicState?.videos) return;
   const track = musicCurrentTrack();
   if (!track?.id) return;
+  closeMusicPage();
   musicSetBig(false, { focus: false });
   const at = Math.floor(Number(musicPlayer?.info?.()?.at) || 0);
   const state = { ...musicState, at };
@@ -11901,7 +11905,7 @@ async function checkNewVideos() {
   } finally { mvChecking = false; }
   // Home shows on its own when the wall is empty (homeOpen is false then), so check what's on screen.
   if (homeOpen || document.body.classList.contains('is-wall')) drawHome();
-  if (!$('music-menu').hidden && musicMenuView.mode === 'root') buildMusicMenu();
+  if (!$('music-page').hidden && musicMenuView.mode === 'root') buildMusicPage();
 }
 function newVideoCards() {
   checkNewVideos();
@@ -12262,9 +12266,11 @@ function syncMusicBig() {
     dock.setAttribute('aria-label', on ? 'Now playing' : 'Music player');
   }
   document.body.classList.toggle('music-big-open', on);
-  // Desktop full screen: the Lyrics column becomes a right-hand panel over the overlay, and the
-  // overlay's content shifts left so the video and controls never sit under it.
-  document.body.classList.toggle('music-big-lyrics', Boolean(on && !document.body.classList.contains('is-phone') && typeof lyr !== 'undefined' && lyr.open));
+  // Desktop lyrics: in full screen the Lyrics column becomes a right-hand panel over the overlay;
+  // on the full Music page it stays as the normal right-hand column beside the page.
+  const desktopLyrics = typeof lyr !== 'undefined' && lyr.open && !document.body.classList.contains('is-phone');
+  document.body.classList.toggle('music-big-lyrics', Boolean(on && desktopLyrics));
+  document.body.classList.toggle('music-page-lyrics', Boolean(musicPageOpen && desktopLyrics));
   for (const node of document.querySelectorAll('.music-now-expand')) {
     node.hidden = !musicState;
     node.disabled = !musicState;
@@ -12295,11 +12301,102 @@ function musicToggleBig() {
 }
 
 document.addEventListener('keydown', (event) => {
-  if (event.key !== 'Escape' || !musicBig) return;
+  if (event.key !== 'Escape') return;
+  // Let a dialog (phone lyrics, pickers) close first, then popovers, then full screen, then the Music page.
+  if (document.querySelector('dialog[open]')) return;
+  if (musicBig) {
+    event.preventDefault();
+    event.stopPropagation();
+    musicSetBig(false);
+    return;
+  }
+  if (!musicPageOpen) return;
+  if (document.querySelector('.popover:not([hidden])')) return;
   event.preventDefault();
   event.stopPropagation();
-  musicSetBig(false);
+  closeMusicPage({ focus: true });
 }, true);
+
+/** The song the Music player is on right now (from the queue or the YouTube player), or null. */
+function playingMusicSong() {
+  if (!musicState) return null;
+  const track = musicCurrentTrack();
+  const info = musicPlayer?.info?.() || null;
+  const id = String(track?.id || info?.id || '').trim();
+  if (!/^[\w-]{11}$/.test(id)) return null;
+  const title = String(track?.title || info?.title || musicState.trackTitle || '').trim();
+  if (!title) return null;
+  const artist = String(track?.artist || musicState.artist || info?.author || 'Music').trim();
+  const cover = track?.cover || musicState.cover || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+  return { id, title, artist, cover };
+}
+
+/** The saved single for this video in MUSIC, if the song is already in the library. */
+function savedSingleFor(song) {
+  if (!song) return null;
+  return listFavorites().find((item) => {
+    if (item.group.toLocaleLowerCase() !== 'music') return false;
+    const source = parseSource(item.input);
+    return source.youtube?.id === song.id && !source.youtube?.list;
+  }) || null;
+}
+
+function libraryArtistForSong(song) {
+  const keys = new Set([song.artist, leadArtist(song.artist), creditLead(song.artist), musicState?.artist || '']
+    .map((name) => artistKey(name)).filter(Boolean));
+  return musicLibrary().find((group) => keys.has(artistKey(group.channel.name))) || null;
+}
+
+/** The artist's own YouTube channel for Add song: the playing video's uploader first, then their top songs. */
+async function artistChannelForSong(artistName, song) {
+  const fromAbout = async (about) => {
+    const direct = String(about?.author_url || '').match(/\/channel\/(UC[\w-]{22})/)?.[1] || '';
+    if (direct) return direct;
+    const handle = channelHandle(about);
+    return handle ? (await loadYouTubeChannel(handle).catch(() => null))?.header?.id || '' : '';
+  };
+  const own = await fromAbout(await ytOembed(song.id).catch(() => null));
+  if (own) return own;
+  const deezer = await falDeezer(artistName).catch(() => null);
+  const tops = artistOwnSongs(deezer?.id ? await falTopClips(deezer.id).catch(() => null) : null, { key: artistKey(artistName), name: artistName });
+  const squash = (text) => artistKey(text).replace(/ /g, '');
+  for (const candidate of tops.slice(0, 3)) {
+    const video = await songLink({ title: candidate.title, artist: artistName }).catch(() => '');
+    const about = video ? await ytOembed(video) : null;
+    if (!about || !squash(about.author_name || '').includes(squash(artistName))) continue;
+    const channel = await fromAbout(about);
+    if (channel) return channel;
+  }
+  return '';
+}
+
+/** Add song: saves the playing song as a single under its artist in Music (adding their channel if new). */
+async function addPlayingSongToMusic() {
+  const song = playingMusicSong();
+  if (!song || musicAddBusy.has(song.id)) return;
+  if (savedSingleFor(song)) { toast(`${song.title} is already in your Music.`); return; }
+  musicAddBusy.add(song.id);
+  paintMusic();
+  try {
+    const group = libraryArtistForSong(song);
+    const artistName = group?.channel?.name || creditLead(song.artist || '').toUpperCase() || song.artist.toUpperCase() || 'UNKNOWN';
+    const folder = group?.channel?.group || 'MUSIC';
+    let note = '';
+    if (!group) {
+      const channel = await artistChannelForSong(artistName, song);
+      if (channel) saveFavorite(`https://www.youtube.com/channel/${channel}/videos`, artistName, 'MUSIC');
+      else note = ` Couldn't find ${artistName}'s channel, so it is saved in MUSIC.`;
+    }
+    const saved = saveFavorite(`https://www.youtube.com/watch?v=${song.id}`, `${artistName} · ${song.title.toUpperCase()}`, folder, undefined, song.cover);
+    if (!saved) { toast(STORAGE_FULL); return; }
+    refreshFavorites();
+    if (musicPageOpen) buildMusicPage({ keepScroll: true });
+    toast(`Added ${song.title} to ${artistName} in Music.${note}`);
+  } finally {
+    musicAddBusy.delete(song.id);
+    paintMusic();
+  }
+}
 
 function musicControls({ compact = false } = {}) {
   const prev = iconButton('back', 'Previous song', () => musicStep(-1));
@@ -12317,7 +12414,7 @@ function musicControls({ compact = false } = {}) {
     volumePop.hidden = !volumePop.hidden;
     mute.setAttribute('aria-expanded', String(!volumePop.hidden));
   });
-  const open = compact ? null : iconButton('music', 'Open music', openMusicMenu);
+  const open = compact ? null : iconButton('music', 'Open music', toggleMusicPage);
   open?.classList.add('music-now-open');
   const close = compact ? null : iconButton('close', 'Close music player', closeMusic);
   close?.classList.add('music-now-close');
@@ -12328,9 +12425,11 @@ function musicControls({ compact = false } = {}) {
   // Song radio: a never-ending queue from the song playing (notes/plans/song-radio.md).
   const radioButton = iconButton('radio', 'Radio from this song', radioFromSong);
   radioButton.classList.add('music-now-radio');
+  const add = iconButton('plus', 'Add song to Music', addPlayingSongToMusic);
+  add.classList.add('music-now-add');
   const expand = iconButton('expand', 'Full screen', musicToggleBig);
   expand.classList.add('music-now-expand');
-  return el('span', { class: 'music-now-controls' }, prev, play, next, volumeWrap, lyrics, radioButton, expand, open, close);
+  return el('span', { class: 'music-now-controls' }, prev, play, next, el('span', { class: 'music-controls-break', aria: { hidden: 'true' } }), volumeWrap, lyrics, radioButton, add, expand, open, close);
 }
 
 /* Lyrics (hand-off notes: notes/plans/lyrics.md). The words for the song playing, from LRCLIB:
@@ -12589,7 +12688,7 @@ async function checkNewReleases() {
   show();
 }
 function nrRepaint() {
-  if (!$('music-menu').hidden && musicMenuView.mode === 'root') buildMusicMenu();
+  if (!$('music-page').hidden && musicMenuView.mode === 'root') buildMusicPage();
   if (homeOpen) drawHome();
 }
 /** Already in that artist's card. */
@@ -12857,7 +12956,7 @@ function drawMusicDock() {
     const seek = musicSeekInput();
     const time = el('small', { class: 'music-now-time' });
     const controls = musicControls({ compact: true });
-    const open = iconButton('music', 'Open music', openMusicMenu);
+    const open = iconButton('music', 'Open music', toggleMusicPage);
     open.classList.add('music-now-open');
     const close = iconButton('close', 'Close music player', closeMusic);
     close.classList.add('music-now-close');
@@ -12912,6 +13011,21 @@ function paintMusic() {
   }
   for (const node of document.querySelectorAll('.music-now-prev, .music-now-next')) node.disabled = !state;
   for (const node of document.querySelectorAll('.music-now-big')) node.hidden = !state?.videos;
+  const song = playingMusicSong();
+  const savedSingle = savedSingleFor(song);
+  for (const node of document.querySelectorAll('.music-now-add')) {
+    const busy = Boolean(song && musicAddBusy.has(song.id));
+    const addState = !song ? 'none' : busy ? 'busy' : savedSingle ? 'added' : 'add';
+    node.disabled = !song || busy;
+    node.classList.toggle('is-added', addState === 'added');
+    if (node.dataset.addState !== addState) {
+      node.dataset.addState = addState;
+      node.replaceChildren(icon(addState === 'added' ? 'check' : addState === 'busy' ? 'reload' : 'plus'));
+    }
+    const label = addState === 'added' ? 'Added to Music' : addState === 'busy' ? 'Adding song…' : 'Add song to Music';
+    node.title = label;
+    node.setAttribute('aria-label', label);
+  }
   const metaText = state ? musicAlbumTitle(artist, state.albumName || '') : '';
   for (const node of document.querySelectorAll('.music-big-meta')) node.textContent = metaText && metaText !== title ? metaText : '';
   for (const node of document.querySelectorAll('.music-big-backdrop-img')) {
@@ -12969,13 +13083,13 @@ function musicOembedTitle(id) {
 
 function loadMusicTracks(album, group) {
   const list = musicListOf(album);
-  if (!list) { musicTracks.set('', { error: true }); buildMusicMenu(); return; }
+  if (!list) { musicTracks.set('', { error: true }); buildMusicPage(); return; }
   if (musicTrackAsks.has(list)) return;
   musicTrackAsks.add(list);
   musicTracks.set(list, { loading: true });
   const done = () => {
     musicTrackAsks.delete(list);
-    if (musicMenuView.mode === 'album' && musicMenuView.album?.input === album.input) buildMusicMenu();
+    if (musicMenuView.mode === 'album' && musicMenuView.album?.input === album.input) buildMusicPage();
   };
   loadYouTubePlaylist(list)
     .then((data) => {
@@ -12996,7 +13110,7 @@ function hydrateMusicTracks(list, player) {
   const giveUp = () => {
     if (musicPlayer !== player || !musicState || musicState.list !== list || musicState.tracks.length) return;
     musicTracks.set(list, { error: true });
-    if (menuOnThisAlbum()) buildMusicMenu();
+    if (menuOnThisAlbum()) buildMusicPage();
   };
   const timer = setInterval(async () => {
     if (musicPlayer !== player || !musicState || musicState.list !== list) { clearInterval(timer); return; }
@@ -13024,58 +13138,89 @@ function hydrateMusicTracks(list, player) {
     musicTracks.set(list, { tracks });
     saveMusic();
     paintMusic();
-    if (menuOnThisAlbum()) buildMusicMenu();
+    if (menuOnThisAlbum()) buildMusicPage();
   }, 600);
 }
 
-function buildMusicMenu() {
-  const menu = $('music-menu');
+function buildMusicPage({ keepScroll = false } = {}) {
+  const page = $('music-page');
+  if (!page) return;
+  const oldBody = page.querySelector('.music-body');
+  const oldScroll = keepScroll && oldBody ? oldBody.scrollTop : 0;
   const groups = musicLibrary();
   const mode = musicMenuView.mode;
   if (mode !== 'root' && mode !== 'discover' && !musicMenuView.group) musicMenuView = { mode: 'root' };
   const group = musicMenuView.group || null;
   const album = musicMenuView.album || null;
-  const title = musicMenuView.mode === 'album' && album ? musicAlbumTitle(group.channel.name, album.name)
-    : musicMenuView.mode === 'artist' && group ? group.channel.name
-      : musicMenuView.mode === 'discover' ? musicMenuView.artist.name : 'Music';
-  const back = musicMenuView.mode === 'root' ? null : iconButton('back', 'Back', () => {
-    musicMenuView = musicMenuView.mode === 'album' ? { mode: 'artist', group }
-      : musicMenuView.mode === 'discover' && musicMenuView.from ? musicMenuView.from : { mode: 'root' };
-    buildMusicMenu();
+  if (mode === 'root') { checkNewReleases(); checkNewVideos(); }
+  const newCount = (nr.items?.length || 0) + newMusicVideos({ recent: true }).length;
+  const hasNew = newCount > 0;
+  if (!hasNew && musicRootTab === 'new') musicRootTab = 'artists';
+  const sectionLabels = { artists: 'Artists', new: 'New releases', foryou: 'For you', charts: 'Charts' };
+  const sectionKeys = ['artists', ...(hasNew ? ['new'] : []), 'foryou', 'charts'];
+  const selectTab = (key) => { musicRootTab = key; musicMenuView = { mode: 'root' }; buildMusicPage(); };
+  let title = '';
+  let subtitle = '';
+  if (mode === 'root') {
+    const section = {
+      artists: [sectionLabels.artists, `${groups.length} artist${groups.length === 1 ? '' : 's'} in your Music`],
+      new: [sectionLabels.new, 'New albums and singles from your artists'],
+      foryou: [sectionLabels.foryou, 'Artists like the ones in your Music'],
+      charts: [sectionLabels.charts, 'Billboard stations and Up next'],
+    }[musicRootTab] || [sectionLabels.artists, ''];
+    [title, subtitle] = section;
+  } else if (mode === 'album' && album) {
+    title = musicAlbumTitle(group.channel.name, album.name);
+    subtitle = `${group.channel.name} · Album`;
+  } else if (mode === 'artist' && group) {
+    title = group.channel.name;
+    subtitle = 'Artist';
+  } else {
+    title = musicMenuView.artist.name;
+    subtitle = 'Artist';
+  }
+  const back = mode === 'root' ? null : iconButton('back', 'Back', () => {
+    musicMenuView = mode === 'album' ? { mode: 'artist', group }
+      : mode === 'discover' && musicMenuView.from ? musicMenuView.from : { mode: 'root' };
+    buildMusicPage();
   });
   const head = el('div', { class: 'music-head' },
     back,
-    el('span', { class: 'music-head-text' },
-      el('b', { textContent: title }),
-      el('small', { textContent: musicMenuView.mode === 'album' ? `${group.channel.name} · Album` : musicMenuView.mode === 'artist' || musicMenuView.mode === 'discover' ? 'Artist' : `${groups.length} artist${groups.length === 1 ? '' : 's'}` })),
-    iconButton('close', 'Close', () => closePopovers()));
+    el('span', { class: 'music-head-text' }, el('b', { textContent: title }), el('small', { textContent: subtitle })),
+    iconButton('close', 'Close Music', () => closeMusicPage({ focus: true })));
+  const nav = el('nav', { class: 'music-nav', role: 'tablist', aria: { label: 'Music sections' } },
+    ...sectionKeys.map((key) => el('button', {
+      type: 'button', role: 'tab', class: `music-nav-item${musicRootTab === key ? ' is-on' : ''}`,
+      aria: { selected: String(musicRootTab === key) },
+      on: { click: () => selectTab(key) },
+    }, el('span', { textContent: sectionLabels[key] }), key === 'new' ? el('small', { textContent: String(newCount) }) : null)));
+  const mobileTabs = mode === 'root'
+    ? el('div', { class: 'addp-pills music-tabs music-mobile-tabs', role: 'tablist', aria: { label: 'Music sections' } },
+      ...sectionKeys.map((key) => el('button', {
+        type: 'button', role: 'tab', class: `matches-tab${musicRootTab === key ? ' is-on' : ''}`,
+        aria: { selected: String(musicRootTab === key) },
+        textContent: key === 'new' ? `${sectionLabels.new} · ${newCount}` : sectionLabels[key],
+        on: { click: () => selectTab(key) },
+      })))
+    : null;
   let body;
-  if (musicMenuView.mode === 'root') {
-    checkNewReleases();
-    // Two tabs (owner, Nov 29): the artists, and New from your artists, so the new list doesn't push the
-    // artists down. The New tab shows only when there is something.
-    checkNewVideos();
-    const hasNew = Boolean(nr.items?.length) || newMusicVideos({ recent: true }).length > 0;
-    if (!hasNew && musicRootTab === 'new') musicRootTab = 'artists';
+  if (mode === 'root') {
     checkForYou();
-    const tab = (key, label) => el('button', { type: 'button', role: 'tab', class: `matches-tab${musicRootTab === key ? ' is-on' : ''}`, aria: { selected: String(musicRootTab === key) }, textContent: label, on: { click: () => { musicRootTab = key; buildMusicMenu(); } } });
-    const tabs = el('div', { class: 'addp-pills music-tabs', role: 'tablist' }, tab('artists', 'Artists'), hasNew ? tab('new', `New releases · ${(nr.items?.length || 0) + newMusicVideos({ recent: true }).length}`) : null, tab('foryou', 'For you'), tab('charts', 'Charts'));
     body = !groups.length ? null
-      : musicRootTab === 'new' ? el('div', {}, tabs, newVideosStrip(), newReleasesShelf())
-      : musicRootTab === 'foryou' ? el('div', {}, tabs, forYouShelf())
-      : musicRootTab === 'charts' ? el('div', {}, tabs, radio?.station ? radioSection() : null, stationsShelf())
-      : el('div', {}, tabs, radioSection(), el('section', { class: 'music-artist-section' },
-        null,
-        el('ul', {}, ...groups.map((entry) => el('li', {},
+      : musicRootTab === 'new' ? el('div', { class: 'music-stack' }, newVideosStrip(), newReleasesShelf())
+      : musicRootTab === 'foryou' ? forYouShelf()
+      : musicRootTab === 'charts' ? el('div', { class: 'music-stack' }, radio?.station ? radioSection() : null, stationsShelf())
+      : el('div', { class: 'music-stack' }, radioSection(), el('section', { class: 'music-artist-section' },
+        el('ul', { class: 'music-artist-grid' }, ...groups.map((entry) => el('li', {},
           el('button', {
             type: 'button', class: 'music-artist-pick', title: `Open ${entry.channel.name}`,
-            on: { click() { musicMenuView = { mode: 'artist', group: entry }; buildMusicMenu(); } },
+            on: { click() { musicMenuView = { mode: 'artist', group: entry }; buildMusicPage(); } },
           },
           musicArtistArt(entry),
           el('span', { class: 'music-artist-text' }, el('b', { textContent: entry.channel.name }), el('small', { textContent: musicCountText(entry) })),
           icon('next', 14)))))));
     body ||= el('p', { class: 'music-empty', textContent: 'No music yet. Add an artist channel and its albums to the MUSIC folder.' });
-  } else if (musicMenuView.mode === 'artist') {
+  } else if (mode === 'artist') {
     body = el('div', {},
       el('div', { class: 'music-artist-hero' },
         favoriteArt(group.channel, parseSource(group.channel.input), true),
@@ -13086,7 +13231,7 @@ function buildMusicMenu() {
         el('ul', {}, ...group.albums.map((item) => el('li', {},
           el('button', {
             type: 'button', class: 'music-artist-pick', title: `Open ${musicAlbumTitle(group.channel.name, item.name)}`,
-            on: { click() { musicMenuView = { mode: 'album', group, album: item }; buildMusicMenu(); } },
+            on: { click() { musicMenuView = { mode: 'album', group, album: item }; buildMusicPage(); } },
           },
           musicAlbumArt(item),
           el('span', { class: 'music-artist-text' }, el('b', { textContent: musicAlbumTitle(group.channel.name, item.name) }), el('small', { textContent: 'Album playlist' })),
@@ -13096,7 +13241,7 @@ function buildMusicMenu() {
       onScreenSection(group),
       onStageSection(group),
       fansSection(group.channel.name, null, { mode: 'artist', group }));
-  } else if (musicMenuView.mode === 'discover') {
+  } else if (mode === 'discover') {
     body = discoverBody(musicMenuView.artist);
   } else {
     const list = musicListOf(album);
@@ -13124,7 +13269,7 @@ function buildMusicMenu() {
           el('button', { type: 'button', class: 'music-play-album', textContent: 'Play album', on: { click: () => beginMusic(group, album, [], 0, 0) } }),
           el('button', {
             type: 'button', class: 'music-retry', textContent: 'Try again',
-            on: { click() { musicTracks.delete(list); buildMusicMenu(); } },
+            on: { click() { musicTracks.delete(list); buildMusicPage(); } },
           })));
     } else {
       songs = el('p', { class: 'music-empty', textContent: 'Loading songs…' });
@@ -13136,15 +13281,47 @@ function buildMusicMenu() {
         el('div', {}, el('span', { textContent: 'Album' }), el('b', { textContent: musicAlbumTitle(group.channel.name, album.name) }), el('small', { textContent: `${group.channel.name}${cached?.tracks?.length ? ` · ${cached.tracks.length} songs` : ''}` }))),
       songs);
   }
-  menu.replaceChildren(head, el('div', { class: 'music-body' }, body), musicNowBar());
+  page.replaceChildren(
+    el('div', { class: 'music-page-shell' },
+      el('aside', { class: 'music-side' },
+        el('div', { class: 'music-side-head' },
+          el('span', { class: 'music-side-kicker', textContent: 'MULTIGRID' }),
+          el('h2', { textContent: 'Music' }),
+          el('small', { textContent: 'Your library' })),
+        nav),
+      el('div', { class: 'music-main' },
+        head,
+        mobileTabs,
+        el('div', { class: 'music-body' }, el('div', { class: 'music-content' }, body)))));
   paintMusic();
+  if (keepScroll) page.querySelector('.music-body').scrollTop = oldScroll;
 }
 
-function openMusicMenu() {
-  if (!$('music-menu').hidden) { closePopovers(); return; }
-  togglePopover($('music-button'), $('music-menu'), buildMusicMenu);
-  warmMusicPlayer();
+function setMusicPageOpen(open, { focus = false } = {}) {
+  const page = $('music-page');
+  if (!page) return;
+  if (open) {
+    closePopovers();
+    musicPageOpen = true;
+    page.hidden = false;
+    document.body.classList.add('music-page-open');
+    buildMusicPage();
+    warmMusicPlayer();
+  } else {
+    musicPageOpen = false;
+    page.hidden = true;
+    document.body.classList.remove('music-page-open');
+  }
+  const button = $('music-button');
+  button?.setAttribute('aria-expanded', String(musicPageOpen));
+  button?.classList.toggle('is-on', musicPageOpen);
+  syncMusicBig();
+  document.dispatchEvent(new CustomEvent('multigrid:music-page', { detail: { open: musicPageOpen } }));
+  if (focus && !musicPageOpen && !onPhoneScreen()) button?.focus?.({ preventScroll: true });
 }
+function openMusicPage() { if (!musicPageOpen) setMusicPageOpen(true); }
+function closeMusicPage({ focus = false } = {}) { if (musicPageOpen) setMusicPageOpen(false, { focus }); }
+function toggleMusicPage() { setMusicPageOpen(!musicPageOpen); }
 
 function restoreMusic() {
   const saved = readMusicStore();
@@ -22977,7 +23154,15 @@ $('youtube-button').addEventListener('click', () => {
   if (!$('youtube-menu').hidden && !onPhoneScreen()) $('youtube-menu').querySelector('.youtube-search-input')?.focus();
 });
 $('podcasts-button').addEventListener('click', () => { closePopovers(); openPodcastBox('youtube'); });
-$('music-button').addEventListener('click', () => { togglePopover($('music-button'), $('music-menu'), buildMusicMenu); warmMusicPlayer(); });
+$('music-button').addEventListener('click', () => { toggleMusicPage(); });
+// The Music page covers the stage; clicking another top-bar control or another phone tab returns to it first.
+$('topbar')?.addEventListener('click', (event) => {
+  if (musicPageOpen && !event.target.closest('#music-button')) closeMusicPage();
+}, true);
+$('tabbar')?.addEventListener('click', (event) => {
+  const button = event.target.closest('.tab');
+  if (musicPageOpen && button && button.dataset.tab !== 'music') closeMusicPage();
+}, true);
 setTimeout(() => refreshLiveStatuses(), 2000);
 // TikTok, Twitch and Kick every 30 seconds (YouTube keeps its own five-minute answers).
 setInterval(() => { if (!document.hidden) refreshLiveStatuses(); }, 30000);
