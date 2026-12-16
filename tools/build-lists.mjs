@@ -150,9 +150,21 @@ for (const source of SOURCES) {
         return bestJustWatchMatch(await askJustWatch(entry), entry, { strictYear: !rt });
       },
     });
-    // The Home rows use landscape art only; portrait posters stay out of the shared file.
-    entries = art.entries.map(({ poster, ...entry }) => entry);
+    // RT rows ask JustWatch again every run (their list year is not the release year). When a title gets
+    // no match — a rate-limited run, say — keep the art and story it had last time; when nothing at all
+    // matched and the old list had art, keep the old list whole instead of replacing it with text cards.
+    const oldByTitle = new Map((previous?.entries ?? []).map((entry) => [`${entry.kind}|${String(entry.title || '').toLowerCase()}`, entry]));
+    const merged = art.entries.map(({ poster, ...entry }) => {
+      if (!rt || entry.image) return entry;
+      const old = oldByTitle.get(`${entry.kind}|${String(entry.title || '').toLowerCase()}`);
+      return old?.image ? { ...old, rank: entry.rank, title: entry.title, url: entry.url } : entry;
+    });
     if (art.asked) console.log(`  JustWatch art: ${art.found}/${art.asked} found`);
+    if (rt && previous?.entries?.some((entry) => entry.image) && !merged.some((entry) => entry.image)) {
+      throw new Error('JustWatch returned no art; keeping the last one');
+    }
+    // The Home rows use landscape art only; portrait posters stay out of the shared file.
+    entries = merged;
     lists.push({ id: source.id, source: source.source, name: source.name, kind: source.kind, url: source.url, entries });
     console.log(`${source.source} · ${source.name}: ${entries.length} titles, first ${entries[0].title}`);
   } catch (error) {
