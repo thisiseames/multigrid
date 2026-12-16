@@ -6672,10 +6672,12 @@ function drawPickArtists() {
   const box = document.getElementById('pick-artists-box');
   const session = artistSession;
   if (!box || !session) return;
+  const close = iconButton('close', 'Close', () => box.close());
+  close.classList.add('pick-close');
   const head = el('div', { class: 'pick-head' },
     el('h2', { textContent: 'Find new artists' }),
     el('span', { class: 'pick-kinds' }),
-    iconButton('close', 'Close', () => box.close()));
+    close);
   let body;
   if (session.loading) {
     body = el('div', { class: 'pick-body' }, el('p', { class: 'pick-question', textContent: 'Finding artists like yours…' }));
