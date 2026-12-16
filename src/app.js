@@ -121,6 +121,7 @@ import { FOLLOWING_INPUT, mergeSeen as mergeTikTokSeen, restoreSelection, seenMa
 import { dockForSync as tiktokDockForSync, isDocked as isTikTokDocked, moveDock as moveTikTokDock, readDock as readTikTokDock, toggleDock as toggleTikTokDock, writeDock as writeTikTokDock } from './tiktok-dock.js';
 import { ageDays as videoAge, musicVideos, recentVideos, videoSearchUrl, videoSongTitle } from './music-videos.js';
 import { QUICK_SKIP, chartLabel, creditLead, stationQueue, stationsOf, dropArtist, pickRadioVideo, songKey, markHeard, mixRadio, nextSeedArtist, radioNeedsMore, readHeard, refillRadio, removeFromRadio, roundRobin } from './song-radio.js';
+import { addTracks as queueAddTracks, cleanTrack, dragMove as queueDragMove, moveItem as queueMoveItem, readQueue, removeAt as queueRemoveAt, takeNext as queueTakeNext } from './music-queue.js';
 import { ROUNDS as ARTIST_ROUNDS, artistKey, artistPool, artistsForYou, emptyArtistTaste, leadArtist, mergeArtistTaste, neighbours as artistNeighbours, nextArtistPair } from './pick-artists.js';
 import { READER_HEADERS as FAL_HEADERS, deezerSearchUrl, deezerTopUrl, fansAlsoLike, fansText, forYou, parseSimilar, parseTop, pickDeezer, readJson as falJson, similarUrl } from './fans-also-like.js';
 import {
@@ -5903,14 +5904,15 @@ function discoverBody(artist, hero = null) {
     }
     const top = deezer?.id ? await falTop(deezer.id) : null;
     if (top?.length) {
-      songs.replaceChildren(...top.map((track, index) => el('li', {}, el('button', {
+      songs.replaceChildren(...top.map((track, index) => el('li', { class: 'music-track-li' }, el('button', {
         type: 'button', class: 'music-artist-pick music-track', title: `Play ${track.title}`,
         on: { click(event) { falPlaySong(track, artist, event.currentTarget); } },
       },
       el('span', { class: 'music-track-num', textContent: String(index + 1) }),
       el('span', { class: 'music-track-bars', aria: { hidden: 'true' } }, el('i'), el('i'), el('i')),
       el('span', { class: 'music-artist-text' }, el('b', { textContent: track.title }), track.album ? el('small', { textContent: track.album }) : null),
-      el('span', { class: 'music-track-play' }, icon('play', 16))))));
+      el('span', { class: 'music-track-play' }, icon('play', 16))),
+      el('span', { class: 'music-row-actions' }, makeTrackMoreButton({ title: track.title, artist: track.artist || artist.name, album: track.album || '', cover: track.cover || '' })))));
       songsSection.hidden = false;
     }
   })().catch(() => {});
@@ -6302,7 +6304,7 @@ async function startRadio(artist, { seed = null, button = null } = {}) {
       musicState.albumName = `Radio · ${name}`;
       musicState.tracks = radioTracks();
       musicState.index = 0;
-      if (musicPlayer) musicPlayer.onEnded = radioEnded;
+      if (musicPlayer) musicPlayer.onEnded = musicEnded;
       radio.startedAt = Date.now();
       markHeard(seed);
       saveMusic();
@@ -6396,7 +6398,7 @@ async function radioPlay(index, { tries = 0 } = {}) {
   radio.startedAt = Date.now();
   const tracks = radioTracks();
   beginMusic({ channel: { name: song.artist, input: '' }, albums: [] }, { input: `radio:${radio.start}`, name: radioTitle(), poster: tracks[index].cover, radio: true }, tracks, index, 0);
-  if (musicPlayer) musicPlayer.onEnded = radioEnded;
+  if (musicPlayer) musicPlayer.onEnded = musicEnded;
   markHeard(song);
   radioAhead();
   paintRadio();
@@ -11231,6 +11233,10 @@ let musicPendingSeek = 0;
 let musicLastSave = 0;
 let musicBig = false;
 let musicPageOpen = false;
+let musicQueued = []; // Play next / Add to queue songs waiting after the current one.
+let musicReturn = null; // Where the album, single or radio carries on once the manual queue is empty.
+let musicQueueOpen = false; // Full-screen Up next panel.
+let musicUpNextKey = '';
 const musicAddBusy = new Set();
 
 /* Premium Music page presentational helpers: monogram fallback covers, artwork hero and empty state. */
@@ -11457,6 +11463,9 @@ const saveMusic = () => {
     muted: musicState.muted,
     trackTitle: musicState.trackTitle,
     cover: musicState.cover,
+    videos: Boolean(musicState.videos),
+    queueItem: Boolean(musicState.queueItem),
+    queued: musicQueued.map((track) => ({ id: track.id, url: track.url, title: track.title, artist: track.artist, album: track.album, cover: track.cover })),
   });
 };
 
@@ -11480,7 +11489,12 @@ function musicPause() {
 function musicToggle() {
   if (!musicState) return;
   if (!musicPlayer) {
-    beginMusic(musicGroupFromState(), musicAlbumFromState(), musicState.tracks, musicState.index, musicState.at);
+    // A queued song restored from a reload picks its waiting queue back up.
+    if (musicState.queueItem) {
+      const current = musicCurrentTrack();
+      if (current) { musicReturn = null; startQueueItem(current); return; }
+    }
+    beginMusic(musicGroupFromState(), musicAlbumFromState(), musicState.tracks, musicState.index, musicState.at, { keepQueue: true });
     return;
   }
   const next = musicPaused;
@@ -11494,6 +11508,16 @@ function musicToggle() {
 
 function musicStep(delta) {
   if (!musicState) return;
+  // Songs waiting in the queue play before the album, list or radio carries on.
+  if (delta > 0 && musicQueued.length) {
+    if (!musicState.queueItem) rememberMusicReturn();
+    playNextQueued();
+    return;
+  }
+  if (musicState.queueItem) {
+    if (delta > 0) resumeMusicReturn();
+    return;
+  }
   if (musicState.radio && radio) { radioStep(delta); return; }
   const button = musicState.list ? musicPlayer?.stripButtons?.[delta < 0 ? 0 : 2] : null;
   if (button && !button.hidden) { button.click(); return; }
@@ -11553,6 +11577,10 @@ function closeMusic() {
   musicPlayer = null;
   musicState = null;
   radio = null;
+  musicQueued = [];
+  musicReturn = null;
+  musicQueueOpen = false;
+  syncMusicQueuePanel();
   musicPaused = true;
   musicPendingSeek = 0;
   writeMusicStore(null);
@@ -11649,8 +11677,10 @@ function warmMusicPlayer() {
   }
 }
 
-function beginMusic(group, album, tracks, index, at = 0) {
+function beginMusic(group, album, tracks, index, at = 0, options = {}) {
   if (audioDock) closeAudioDock({ restoreDocks: false });
+  // Starting new music replaces any manual queue and return point; the queue's own steps pass keepQueue.
+  if (!options.keepQueue) { musicQueued = []; musicReturn = null; }
   const list = musicListOf(album);
   const queue = Array.isArray(tracks) ? tracks : [];
   const chosen = Number.isInteger(index) ? Math.min(Math.max(0, index), Math.max(0, queue.length - 1)) : 0;
@@ -11689,6 +11719,7 @@ function beginMusic(group, album, tracks, index, at = 0) {
     videos: Boolean(album.videos),
     // Song radio (notes/plans/song-radio.md): Next/Previous and the end of a song follow the radio.
     radio: Boolean(album.radio),
+    queueItem: Boolean(options.queueItem),
   };
   // The dock shows Play until YouTube says the song is playing: the iPhone can refuse to start it,
   // and a Pause button over a silent player made the first tap do nothing (plan notes/plans/phone-music.md).
@@ -11714,7 +11745,7 @@ function beginMusic(group, album, tracks, index, at = 0) {
     musicPlayer.setVolume(volume);
     musicPlayer.setMuted(muted);
   }
-  if (musicPlayer) musicPlayer.onEnded = null;
+  if (musicPlayer) musicPlayer.onEnded = musicEnded;
   if (!queue.length) {
     musicTracks.set(list, { loading: true });
     hydrateMusicTracks(list, musicPlayer);
@@ -11726,6 +11757,349 @@ function beginMusic(group, album, tracks, index, at = 0) {
   if (musicMenuView.mode === 'album' && musicMenuView.album?.input === album.input) buildMusicPage();
 }
 
+/** The current song ended: play the queue next, then carry on with radio, the list or the album. */
+function musicEnded() {
+  if (!musicState) return;
+  if (musicQueued.length) {
+    if (!musicState.queueItem) rememberMusicReturn();
+    playNextQueued();
+    return;
+  }
+  if (musicState.radio && radio) { radioEnded(); return; }
+  if (musicState.queueItem) { resumeMusicReturn(); return; }
+  if (!musicState.list && musicState.tracks.length > musicState.index + 1) {
+    beginMusic(musicGroupFromState(), musicAlbumFromState(), musicState.tracks, musicState.index + 1, 0);
+  }
+}
+
+/* ---------- Music queue: Play next / Add to queue and Up next in full-screen Now Playing ---------- */
+function musicGroupForTrack(track) {
+  return { channel: { name: track.artist || 'Music', input: '' }, albums: [] };
+}
+function musicAlbumForTrack(track) {
+  return { input: `queue:${track.id}`, name: track.album || 'Music', poster: track.cover || '' };
+}
+/** Remembers where the album, list or radio carries on once the songs in the manual queue have played. */
+function rememberMusicReturn() {
+  if (!musicState) { musicReturn = null; return; }
+  if (musicState.radio && radio) { musicReturn = { type: 'radio' }; return; }
+  const next = musicState.index + 1;
+  if (Array.isArray(musicState.tracks) && musicState.tracks.length > next) {
+    const album = musicAlbumFromState();
+    album.radio = false;
+    musicReturn = { type: 'tracks', group: musicGroupFromState(), album, tracks: musicState.tracks.slice(), next };
+  } else musicReturn = null;
+}
+function resumeMusicReturn() {
+  const back = musicReturn;
+  musicReturn = null;
+  if (!back) { refreshMusicQueuePanel(); return; }
+  if (back.type === 'radio') { if (radio) radioPlay(radio.index + 1); return; }
+  if (back.type === 'tracks' && back.tracks?.[back.next]) {
+    beginMusic(back.group, back.album, back.tracks, back.next, 0);
+  }
+}
+function startQueueItem(track) {
+  if (!track) return;
+  beginMusic(musicGroupForTrack(track), musicAlbumForTrack(track), [track], 0, 0, { keepQueue: true, queueItem: true });
+}
+function playNextQueued() {
+  const { track, rest } = queueTakeNext(musicQueued);
+  musicQueued = rest;
+  if (!track) { resumeMusicReturn(); return; }
+  startQueueItem(track);
+  refreshMusicQueuePanel();
+}
+function playQueuedAt(index) {
+  const track = musicQueued[index];
+  if (!track) return;
+  if (musicState && !musicState.queueItem && !musicReturn) rememberMusicReturn();
+  musicQueued = queueRemoveAt(musicQueued, index);
+  startQueueItem(track);
+  refreshMusicQueuePanel();
+}
+/** Plays a song fresh as a single video: search results, related songs, or the first song of a new queue. */
+function playFreshTrack(track) {
+  const clean = cleanTrack(track);
+  if (!clean) { toast("That song can't play here."); return false; }
+  beginMusic(musicGroupForTrack(clean), { input: clean.url, name: clean.album || 'Music', poster: clean.cover || '' }, [clean], 0, 0);
+  return true;
+}
+/** The YouTube video for a song picked from a list without one (Deezer top songs, related songs). */
+async function resolveTrackVideo(track) {
+  const clean = cleanTrack(track);
+  if (clean) return clean;
+  const id = await songLink({ title: track?.title || '', artist: track?.artist || '' }).catch(() => '');
+  if (!id) return null;
+  return cleanTrack({ ...track, id, cover: track?.cover || `https://i.ytimg.com/vi/${id}/hqdefault.jpg` });
+}
+/** Play next / Add to queue for one song or a list. With nothing playing, the first song starts now. */
+async function musicQueueAdd(tracks, { next = false, anchor = null } = {}) {
+  const raw = (Array.isArray(tracks) ? tracks : [tracks]).filter(Boolean);
+  if (!raw.length) return false;
+  const resolved = [];
+  for (const item of raw) {
+    const ready = cleanTrack(item);
+    if (ready) { resolved.push(ready); continue; }
+    if (anchor) anchor.disabled = true;
+    const found = await resolveTrackVideo(item);
+    if (anchor) anchor.disabled = false;
+    if (!found) { toast(`Couldn't find ${item.title || 'that song'} to play.`); if (!resolved.length) return false; break; }
+    resolved.push(found);
+  }
+  if (!resolved.length) return false;
+  if (!musicState) {
+    playFreshTrack(resolved[0]);
+    musicQueued = resolved.slice(1);
+    saveMusic();
+  } else {
+    musicQueued = queueAddTracks(musicQueued, resolved, { next });
+    saveMusic();
+  }
+  refreshMusicQueuePanel();
+  const n = resolved.length;
+  toast(n === 1 ? `${next ? 'Playing next' : 'Added to queue'}: ${resolved[0].title}` : `${n} songs ${next ? 'up next' : 'added to queue'}`);
+  return true;
+}
+function queueTrackFromItem(item) {
+  // Accepts a Music track, a YouTube search result or a Deezer top song.
+  const id = item?.id || item?.videoId || '';
+  return { id, url: item?.url || '', title: item?.title || 'Song', artist: item?.artist || item?.channel || '', album: item?.album || '', cover: item?.cover || '' };
+}
+function musicQueuePopover() {
+  let pop = document.getElementById('music-queue-menu');
+  if (!pop) {
+    pop = el('div', { id: 'music-queue-menu', class: 'popover music-queue-menu', hidden: true, role: 'menu', 'aria-label': 'Song options' });
+    document.body.append(pop);
+  }
+  return pop;
+}
+function openMusicQueueMenu(anchor, tracks, { fresh = false } = {}) {
+  const list = (Array.isArray(tracks) ? tracks : [tracks]).filter(Boolean);
+  if (!list.length) return;
+  const pop = musicQueuePopover();
+  const run = (next) => async (event) => {
+    event.stopPropagation();
+    const pending = musicQueueAdd(list, { next, anchor });
+    closePopovers();
+    await pending;
+  };
+  const build = () => {
+    pop.replaceChildren(...[
+      fresh ? el('button', { type: 'button', role: 'menuitem', class: 'music-queue-menu-item', on: { click: (event) => { event.stopPropagation(); closePopovers(); playFreshTrack(list[0]); } } }, icon('play', 15), el('span', { textContent: 'Play now' })) : null,
+      el('button', { type: 'button', role: 'menuitem', class: 'music-queue-menu-item', on: { click: run(true) } }, icon('next', 15), el('span', { textContent: 'Play next' })),
+      el('button', { type: 'button', role: 'menuitem', class: 'music-queue-menu-item', on: { click: run(false) } }, icon('queue', 15), el('span', { textContent: 'Add to queue' })),
+    ].filter(Boolean));
+  };
+  togglePopover(anchor, pop, build);
+}
+/** The ••• button beside a song row or card. */
+function makeTrackMoreButton(getTracks, options = {}) {
+  const button = el('button', { type: 'button', class: 'music-row-icon music-more-button', title: 'More', aria: { label: 'More song options', haspopup: 'menu' } }, icon('more', 16));
+  button.addEventListener('click', (event) => {
+    event.stopPropagation();
+    openMusicQueueMenu(button, typeof getTracks === 'function' ? getTracks() : getTracks, options);
+  });
+  return button;
+}
+
+/** The heart on album tracks and Songs rows: saves the song as a Single in MUSIC (a saved song), or removes it. */
+function makeTrackLikeButton({ id, title, artist, cover }) {
+  const button = el('button', { type: 'button', class: 'music-row-icon music-like-button', title: `Save ${title} to Songs`, aria: { label: `Save ${title} to Songs`, pressed: 'false' } }, icon('heart', 16));
+  const paint = () => {
+    const on = Boolean(savedSingleFor({ id }));
+    button.classList.toggle('is-liked', on);
+    button.setAttribute('aria-pressed', String(on));
+    const label = on ? `Remove ${title} from Songs` : `Save ${title} to Songs`;
+    button.title = label;
+    button.setAttribute('aria-label', label);
+    button.replaceChildren(icon(on ? 'heartFilled' : 'heart', 16));
+  };
+  button.addEventListener('click', (event) => {
+    event.stopPropagation();
+    if (button.disabled) return;
+    const before = listFavorites();
+    const existing = savedSingleFor({ id });
+    if (existing) removeFavorite(existing.input);
+    else {
+      const name = `${String(artist || '').trim().toUpperCase()} · ${String(title || '').trim().toUpperCase()}`;
+      const url = `https://www.youtube.com/watch?v=${id}`;
+      if (!saveFavorite(url, name, 'MUSIC', undefined, cover || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`)) { toast(STORAGE_FULL); return; }
+    }
+    refreshFavorites();
+    paint();
+    const undo = () => { replaceFavorites(before); refreshFavorites(); if (musicPageOpen) buildMusicPage({ keepScroll: true }); };
+    toast(existing ? `Removed ${title} from Songs.` : `Saved ${title} to Songs.`, { label: 'Undo', run: undo });
+    if (musicPageOpen) buildMusicPage({ keepScroll: true });
+  });
+  paint();
+  return button;
+}
+/** A ••• corner button for a Single or Music video card. */
+function makeCardMoreButton(track) {
+  const button = el('button', { type: 'button', class: 'music-card-more', title: 'More', aria: { label: 'More song options', haspopup: 'menu' } }, icon('more', 16));
+  button.addEventListener('click', (event) => {
+    event.stopPropagation();
+    openMusicQueueMenu(button, [queueTrackFromItem(track)], { fresh: true });
+  });
+  return button;
+}
+
+/** Full-screen Up next panel: queued songs first, then what the album, list or radio plays after them. */
+function musicQueuePanelEl() {
+  let panel = document.getElementById('music-upnext');
+  if (!panel) {
+    panel = el('aside', { id: 'music-upnext', class: 'music-upnext-panel', 'aria-label': 'Up next', hidden: true });
+    document.body.append(panel);
+  }
+  return panel;
+}
+function syncMusicQueuePanel() {
+  const on = Boolean(musicBig && musicState);
+  if (!on) musicQueueOpen = false;
+  const show = Boolean(on && musicQueueOpen);
+  document.body.classList.toggle('music-big-queue', show);
+  const panel = musicQueuePanelEl();
+  panel.hidden = !show;
+  for (const b of document.querySelectorAll('.music-now-queue')) {
+    b.classList.toggle('is-on', show);
+    b.setAttribute('aria-expanded', String(show));
+  }
+}
+function closeMusicQueuePanel() {
+  if (!musicQueueOpen) return;
+  musicQueueOpen = false;
+  syncMusicQueuePanel();
+}
+function musicToggleQueue() {
+  if (!musicBig || !musicState) return;
+  musicQueueOpen = !musicQueueOpen;
+  if (musicQueueOpen) {
+    if (lyr.open) closeLyrics();
+    if (typeof closeMusicSleepPopover === 'function') closeMusicSleepPopover();
+  }
+  syncMusicQueuePanel();
+  if (musicQueueOpen) drawMusicUpNext();
+}
+function refreshMusicQueuePanel() {
+  if (!musicQueueOpen) { musicUpNextKey = ''; return; }
+  drawMusicUpNext();
+}
+function musicSourceUpcoming() {
+  // { heading, rows: [{ key, title, artist, cover, play }] }
+  const rows = [];
+  const addTrack = (track, play) => {
+    const id = track.id || '';
+    rows.push({
+      key: `t:${id}:${track.title}:${track.artist || ''}`,
+      title: track.title || 'Song', artist: track.artist || '', cover: track.cover || '', play,
+    });
+  };
+  if (radio && (musicState.radio || (musicState.queueItem && musicReturn?.type === 'radio'))) {
+    const start = radio.index + 1;
+    radio.queue.slice(start, start + 10).forEach((song, offset) => {
+      rows.push({
+        key: `r:${start + offset}:${song.title}:${song.artist || ''}`,
+        title: song.title || 'Song',
+        artist: [chartLabel(song.place), song.artist].filter(Boolean).join(' · '),
+        cover: song.cover || '',
+        play: () => radioPlay(start + offset),
+      });
+    });
+    return { heading: radio.tuner ? `${radio.start}` : `Next on ${radioTitle()}`, rows };
+  }
+  if (musicState.queueItem) {
+    const back = musicReturn;
+    if (back?.type === 'tracks' && back.tracks?.[back.next]) {
+      back.tracks.slice(back.next, back.next + 8).forEach((track, offset) => addTrack(track, () => beginMusic(back.group, back.album, back.tracks, back.next + offset, 0)));
+      return { heading: `Next on ${musicAlbumTitle(musicState.artist || '', back.album.name || 'this list') || 'this list'}`, rows };
+    }
+    return { heading: '', rows };
+  }
+  if (!musicState.radio && Array.isArray(musicState.tracks) && musicState.tracks.length > musicState.index + 1) {
+    musicState.tracks.slice(musicState.index + 1, musicState.index + 9).forEach((track, offset) => {
+      addTrack(track, () => beginMusic(musicGroupFromState(), musicAlbumFromState(), musicState.tracks, musicState.index + 1 + offset, 0));
+    });
+    const name = musicAlbumTitle(musicState.artist || '', musicState.albumName || '');
+    return { heading: `Next on ${name || 'this list'}`, rows };
+  }
+  return { heading: '', rows };
+}
+function musicUpNextSignature() {
+  if (!musicState || !musicQueueOpen) return '';
+  const up = musicSourceUpcoming();
+  return [musicState.index, musicState.queueItem ? 'q' : '', musicState.tracks?.length || 0, musicState.list || '', musicState.radio ? 'r' : '', radio?.index ?? '', radio?.queue?.length || 0,
+    musicQueued.map((t) => t.id).join(','), up.rows.map((r) => r.key).join('|'), musicState.queueItem ? (musicReturn?.next ?? '') : '', musicState.queueItem ? (musicReturn?.type || '') : '', musicState.tracks?.[musicState.index]?.id || musicState.trackTitle || ''].join('~');
+}
+function drawMusicUpNext() {
+  if (!musicQueueOpen || !musicState) return;
+  const panel = musicQueuePanelEl();
+  const head = el('div', { class: 'music-upnext-head' },
+    el('b', { textContent: 'Up next' }),
+    iconButton('close', 'Close up next', closeMusicQueuePanel));
+  const body = el('div', { class: 'music-upnext-body' });
+  const now = musicCurrentTrack();
+  body.append(el('div', { class: 'music-upnext-now' },
+    musicArt(now?.cover || musicState.cover || '', now?.title || musicState.trackTitle || 'Song', 'music-upnext-art'),
+    el('span', { class: 'music-upnext-text' }, el('b', { textContent: now?.title || musicState.trackTitle || 'Music' }), el('small', { textContent: 'Now playing' + (musicState.artist ? ` · ${musicState.artist}` : '') }))));
+  if (musicQueued.length) {
+    body.append(el('h4', { class: 'music-upnext-label', textContent: 'In your queue' }));
+    const list = el('ul', { class: 'music-upnext-list is-queued' });
+    musicQueued.forEach((track, index) => {
+      const handle = el('button', { type: 'button', class: 'music-upnext-handle', title: `Drag to reorder ${track.title}`, 'aria-label': `Reorder ${track.title}` }, icon('grip', 16));
+      handle.addEventListener('pointerdown', (event) => {
+        if (event.button !== undefined && event.button !== 0) return;
+        event.preventDefault();
+        const startY = event.clientY;
+        const rowEls = [...list.querySelectorAll('.music-upnext-row')];
+        const step = rowEls.length > 1 ? Math.abs(rowEls[1].getBoundingClientRect().top - rowEls[0].getBoundingClientRect().top) : 60;
+        const li = handle.closest('.music-upnext-row');
+        li.classList.add('is-dragging');
+        const move = (ev) => { li.style.transform = `translateY(${ev.clientY - startY}px)`; };
+        const end = (ev) => {
+          window.removeEventListener('pointermove', move);
+          window.removeEventListener('pointerup', end);
+          window.removeEventListener('pointercancel', end);
+          li.classList.remove('is-dragging');
+          li.style.transform = '';
+          const moved = queueDragMove(musicQueued, index, (ev.clientY ?? startY) - startY, step);
+          if (moved.to !== index) { musicQueued = moved.queue; saveMusic(); drawMusicUpNext(); }
+        };
+        window.addEventListener('pointermove', move);
+        window.addEventListener('pointerup', end);
+        window.addEventListener('pointercancel', end);
+      });
+      const remove = el('button', { type: 'button', class: 'music-upnext-remove', title: `Remove ${track.title} from queue`, 'aria-label': `Remove ${track.title} from queue` }, icon('close', 15));
+      remove.addEventListener('click', (event) => {
+        event.stopPropagation();
+        musicQueued = queueRemoveAt(musicQueued, index);
+        saveMusic();
+        drawMusicUpNext();
+      });
+      list.append(el('li', { class: 'music-upnext-row is-queued' },
+        handle,
+        el('button', { type: 'button', class: 'music-upnext-main', title: `Play ${track.title} now`, on: { click: () => playQueuedAt(index) } },
+          musicArt(track.cover, track.title, 'music-upnext-art'),
+          el('span', { class: 'music-upnext-text' }, el('b', { textContent: track.title }), el('small', { textContent: track.artist || (track.album && track.album !== 'Music' ? track.album : 'Up next') }))),
+        remove));
+    });
+    body.append(list);
+  }
+  const up = musicSourceUpcoming();
+  if (up.rows.length) {
+    body.append(el('h4', { class: 'music-upnext-label', textContent: up.heading }));
+    body.append(el('ul', { class: 'music-upnext-list is-source' }, ...up.rows.map((row) => el('li', { class: 'music-upnext-row' },
+      el('button', { type: 'button', class: 'music-upnext-main', title: `Play ${row.title}`, on: { click: () => row.play() } },
+        musicArt(row.cover, row.title, 'music-upnext-art'),
+        el('span', { class: 'music-upnext-text' }, el('b', { textContent: row.title }), el('small', { textContent: row.artist })))))));
+  }
+  if (!musicQueued.length && !up.rows.length) {
+    body.append(el('p', { class: 'music-upnext-empty', textContent: 'Nothing is queued. Tap ••• on any song to Play next or Add to queue, or start Radio from this song.' }));
+  }
+  panel.replaceChildren(head, body);
+  musicUpNextKey = musicUpNextSignature();
+}
+
 /** The artist's saved singles in the Music menu: tap one and the Music player plays that song. */
 function musicSinglesSection(group) {
   if (!group.singles?.length) return null;
@@ -11734,12 +12108,14 @@ function musicSinglesSection(group) {
     el('ul', { class: 'music-cover-grid' }, ...group.singles.map((single) => {
       const id = parseSource(single.input).youtube?.id;
       const title = musicAlbumTitle(group.channel.name, single.name);
+      const cover = single.poster || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
       return el('li', { class: 'music-cover-li' }, el('button', {
         type: 'button', class: `music-artist-pick music-cover-card music-tone-${musicTone(title)}`, title: `Play ${title}`,
-        on: { click() { beginMusic(group, { input: single.input, name: title, poster: single.poster }, [{ id, title, cover: single.poster || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, url: single.input }], 0, 0); } },
+        on: { click() { beginMusic(group, { input: single.input, name: title, poster: single.poster }, [{ id, title, cover, url: single.input }], 0, 0); } },
       },
       el('span', { class: 'music-cover-art' }, musicAlbumArt(single, title), el('span', { class: 'music-hover-play' }, icon('play', 18))),
-      el('span', { class: 'music-artist-text' }, el('b', { textContent: title }), el('small', { textContent: 'Single' }))));
+      el('span', { class: 'music-artist-text' }, el('b', { textContent: title }), el('small', { textContent: 'Single' }))),
+      makeCardMoreButton({ id, url: single.input, title, artist: group.channel.name, album: 'Single', cover }));
     })));
 }
 /* On Screen: the films and series a MUSIC artist appears in, from TMDB's curated Known For shelf.
@@ -12317,7 +12693,8 @@ function newVideosStrip() {
     },
     el('span', { class: `mv-thumb music-video-thumb music-tone-${musicTone(video.title)}` }, el('img', { src: video.cover, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.remove(); } } }), el('span', { class: 'music-static-play' }, icon('play', 16))),
     el('b', { textContent: video.title }),
-    el('small', { textContent: `${capsToTitle(group.channel.name)} · ${video.published}` }))))));
+    el('small', { textContent: `${capsToTitle(group.channel.name)} · ${video.published}` }))),
+    makeCardMoreButton({ id: video.id, url: `https://www.youtube.com/watch?v=${video.id}`, title: video.title, artist: capsToTitle(group.channel.name), album: 'Music videos', cover: video.cover }))));
 }
 
 function musicVideosSection(group) {
@@ -12335,7 +12712,8 @@ function musicVideosSection(group) {
       },
       el('span', { class: `mv-thumb music-video-thumb music-tone-${musicTone(video.title)}` }, el('img', { src: video.cover, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.remove(); } } }), el('span', { class: 'music-static-play' }, icon('play', 16))),
       el('b', { textContent: video.title }),
-      el('small', { textContent: video.published || '' }))))));
+      el('small', { textContent: video.published || '' }))),
+      makeCardMoreButton({ id: video.id, url: `https://www.youtube.com/watch?v=${video.id}`, title: video.title, artist: capsToTitle(group.channel.name), album: 'Music videos', cover: video.cover }))));
   };
   const cached = mvCached(group);
   if (cached) draw(cached);
@@ -12438,6 +12816,7 @@ function syncMusicBig() {
     node.setAttribute('aria-label', node.title);
     node.setAttribute('aria-expanded', String(on));
   }
+  syncMusicQueuePanel();
 }
 
 function musicSetBig(on, { focus = true } = {}) {
@@ -12459,6 +12838,12 @@ document.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape') return;
   // Let a dialog (phone lyrics, pickers) close first, then popovers, then full screen, then the Music page.
   if (document.querySelector('dialog[open]')) return;
+  if (musicQueueOpen) {
+    event.preventDefault();
+    event.stopPropagation();
+    closeMusicQueuePanel();
+    return;
+  }
   if (musicBig) {
     event.preventDefault();
     event.stopPropagation();
@@ -12583,9 +12968,13 @@ function musicControls({ compact = false } = {}) {
   radioButton.classList.add('music-now-radio');
   const add = iconButton('plus', 'Add song to Music', addPlayingSongToMusic);
   add.classList.add('music-now-add');
+  // Up next in full screen: the queue and what the album, list or radio plays after it.
+  const queueButton = iconButton('queue', 'Up next', musicToggleQueue);
+  queueButton.classList.add('music-now-queue');
+  queueButton.setAttribute('aria-expanded', String(musicQueueOpen));
   const expand = iconButton('expand', 'Full screen', musicToggleBig);
   expand.classList.add('music-now-expand');
-  return el('span', { class: 'music-now-controls' }, prev, play, next, el('span', { class: 'music-controls-break', aria: { hidden: 'true' } }), volumeWrap, lyrics, radioButton, add, expand, open, close);
+  return el('span', { class: 'music-now-controls' }, prev, play, next, el('span', { class: 'music-controls-break', aria: { hidden: 'true' } }), volumeWrap, lyrics, radioButton, add, queueButton, expand, open, close);
 }
 
 /* Lyrics (hand-off notes: notes/plans/lyrics.md). The words for the song playing, from LRCLIB:
@@ -13219,13 +13608,22 @@ function paintMusic() {
   }
   for (const node of document.querySelectorAll('[data-music-track]')) {
     const [list, index] = node.dataset.musicTrack.split('|');
-    node.classList.toggle('is-current', Boolean(state && state.list === list && state.index === Number(index)));
+    const current = Boolean(state && state.list === list && state.index === Number(index));
+    node.classList.toggle('is-current', current);
+    node.closest('.music-track-li')?.classList.toggle('is-current', current);
+  }
+  for (const node of document.querySelectorAll('.music-now-queue')) {
+    node.disabled = !state;
+    const on = Boolean(musicQueueOpen && musicBig && state);
+    node.classList.toggle('is-on', on);
+    node.setAttribute('aria-expanded', String(on));
   }
   const button = $('music-button');
   button?.classList.toggle('is-playing', playing);
   button?.classList.toggle('has-music', Boolean(state));
   $('music-dock')?.classList.toggle('has-video', Boolean(musicPlayer?.el));
   syncMusicBig();
+  if (musicQueueOpen && musicUpNextSignature() !== musicUpNextKey) drawMusicUpNext();
   lyricsForSong();
 }
 
@@ -13449,8 +13847,16 @@ function buildMusicPage({ keepScroll = false } = {}) {
           el('span', { class: 'music-artist-text' }, el('b', { textContent: track.title }), track.length ? el('small', { textContent: track.length }) : null),
           el('span', { class: 'music-track-play' }, icon('play', 16)));
           row.dataset.musicTrack = `${list}|${index}`;
-          return el('li', {}, row);
+          const cover = track.cover || album.poster || `https://i.ytimg.com/vi/${track.id}/hqdefault.jpg`;
+          const like = makeTrackLikeButton({ id: track.id, title: track.title, artist: group.channel.name, cover });
+          const more = makeTrackMoreButton({ id: track.id, url: `https://www.youtube.com/watch?v=${track.id}`, title: track.title, artist: group.channel.name, album: albumName, cover });
+          return el('li', { class: 'music-track-li' }, row, el('span', { class: 'music-row-actions' }, like, more));
         })));
+      const albumQueueTracks = cached.tracks.map((track) => queueTrackFromItem({ id: track.id, url: `https://www.youtube.com/watch?v=${track.id}`, title: track.title, artist: group.channel.name, album: albumName, cover: track.cover || album.poster || '' }));
+      heroActions = el('button', {
+        type: 'button', class: 'music-hero-action music-album-queue', title: 'Album queue options', aria: { label: 'Album queue options', haspopup: 'menu' },
+        on: { click(event) { event.stopPropagation(); openMusicQueueMenu(event.currentTarget, albumQueueTracks); } },
+      }, icon('more', 16), el('span', { textContent: 'Queue' }));
     } else if (cached?.error) {
       songs = musicEmpty({
         iconName: 'music',
@@ -13557,14 +13963,19 @@ function toggleMusicPage() { setMusicPageOpen(!musicPageOpen); }
 
 function restoreMusic() {
   const saved = readMusicStore();
-  if (!saved?.list || !saved.albumInput) return;
+  // Radio and stations aren't restored (notes/plans/song-radio.md); albums, lists, singles and a queued
+  // song come back paused where they were, with any waiting queue.
+  if (!saved?.albumInput || /^radio:/.test(String(saved.albumInput))) return;
   const tracks = Array.isArray(saved.tracks) ? saved.tracks.filter((track) => track && track.id) : [];
+  if (!saved.list && !saved.queueItem && !tracks.length) return;
   const index = Math.min(Math.max(0, Number(saved.index) || 0), Math.max(0, tracks.length - 1));
+  musicQueued = readQueue(saved.queued);
+  musicReturn = null;
   musicState = {
     albumInput: saved.albumInput,
     albumName: saved.albumName || 'Music',
     artist: saved.artist || 'Music',
-    list: saved.list,
+    list: saved.list || '',
     tracks,
     index,
     at: Math.max(0, Number(saved.at) || 0),
@@ -13572,6 +13983,8 @@ function restoreMusic() {
     muted: Boolean(saved.muted),
     trackTitle: tracks[index]?.title || saved.trackTitle || saved.albumName || 'Music',
     cover: tracks[index]?.cover || saved.cover || '',
+    videos: Boolean(saved.videos),
+    queueItem: Boolean(saved.queueItem),
   };
   musicPaused = true;
   drawMusicDock();

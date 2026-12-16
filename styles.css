@@ -6820,3 +6820,134 @@ body.is-phone .music-page .music-hero-avatar .fart.is-icon .fart-name { font-siz
   .music-page .music-track:hover:not(.is-current) { background: transparent; }
   .music-page .music-artist-tile:hover, .music-page .music-cover-card:hover, .music-page .music-release-card:hover, .music-page .music-circle-card:hover, .music-page .music-video-card:hover, .music-page .station-card:hover, .music-page .xr-titlecard.on-screen-card:hover { transform: none; }
 }
+
+/* =====================================================================
+   Music queue: row actions (like / more), Play next & Add to queue menu,
+   full-screen Up next panel (desktop right column, phone bottom sheet).
+   ===================================================================== */
+.music-page .music-track-li {
+  display: flex; align-items: center; gap: 2px; padding: 0 6px 0 0;
+  border: 1px solid transparent; border-radius: 12px; background: transparent;
+  transition: background .16s ease, border-color .16s ease;
+}
+.music-page .music-track-li:hover { background: rgba(255, 255, 255, .055); }
+.music-page .music-track-li.is-current { background: rgba(255, 255, 255, .075); border-color: rgba(255, 255, 255, .075); }
+.music-page .music-track-li .music-track {
+  flex: 1; min-width: 0; padding: 9px 4px 9px 12px; border: 0; border-radius: 10px;
+  background: transparent !important; gap: 13px;
+}
+.music-page .music-track-li .music-track:hover { background: transparent !important; }
+.music-row-actions { flex: none; display: inline-flex; align-items: center; gap: 0; }
+.music-row-icon {
+  flex: none; width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%; border: 0; background: transparent; color: rgba(255, 255, 255, .46);
+  cursor: pointer; transition: background .16s ease, color .16s ease, opacity .16s ease;
+}
+.music-row-icon:hover, .music-row-icon:focus-visible { background: rgba(255, 255, 255, .1); color: #fff; }
+.music-row-icon:disabled { opacity: .4; }
+.music-row-icon svg { width: 17px; height: 17px; }
+.music-like-button.is-liked { color: #fff; }
+.music-more-button svg, .music-card-more svg { width: 17px; height: 17px; }
+.music-cover-li, .music-video-li { position: relative; }
+.music-card-more {
+  position: absolute; top: 8px; right: 8px; z-index: 3; width: 32px; height: 32px;
+  display: inline-flex; align-items: center; justify-content: center; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .2); background: rgba(8, 8, 11, .62); color: #fff;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .35); transition: background .16s ease, transform .16s ease;
+}
+.music-card-more:hover { background: rgba(8, 8, 11, .85); transform: scale(1.05); }
+.music-queue-menu { padding: 6px; min-width: 178px; z-index: 190; border-radius: 12px; background: #0c0c0f; border-color: rgba(255, 255, 255, .12); }
+.music-queue-menu-item {
+  width: 100%; height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 12px;
+  border: 0; border-radius: 9px; background: transparent; color: #f5f5f7; text-align: left;
+  font-size: 13.5px; font-weight: 600; cursor: pointer;
+}
+.music-queue-menu-item:hover, .music-queue-menu-item:focus-visible { background: rgba(255, 255, 255, .09); }
+.music-queue-menu-item svg { width: 15px; height: 15px; opacity: .8; }
+.music-page .music-hero-action {
+  display: inline-flex; align-items: center; gap: 8px; height: 42px; min-height: 42px; padding: 0 18px;
+  border-radius: 999px; border: 1px solid rgba(255, 255, 255, .17); background: rgba(255, 255, 255, .08);
+  color: #f5f5f7; font-size: 13.5px; font-weight: 650; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  cursor: pointer; transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.music-page .music-hero-action:hover { background: rgba(255, 255, 255, .15); border-color: rgba(255, 255, 255, .28); transform: translateY(-1px); }
+.music-page .music-hero-action svg { width: 16px; height: 16px; }
+.music-hero-pills { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+body.is-phone .music-page .music-hero-action { height: 36px; min-height: 36px; padding: 0 14px; font-size: 12px; }
+body.is-phone .music-page .music-track-li .music-track { padding: 8px 2px 8px 8px; gap: 8px; }
+
+/* Full-screen controls: Up next & sleep timer only appear in full screen. */
+#music-dock:not(.is-big) .music-now-queue,
+#music-dock:not(.is-big) .music-now-sleep { display: none !important; }
+#music-dock.is-big .music-now-queue.is-on,
+#music-dock.is-big .music-now-sleep.is-on { background: rgba(255, 255, 255, .16); color: #fff; }
+
+/* Full-screen Up next: the dock shifts left while the panel sits on the right (like Lyrics). */
+body:not(.is-phone).music-big-queue { --mb-queue-w: clamp(280px, 31vw, 400px); --mb-queue-gap: clamp(16px, 2vw, 32px); }
+body:not(.is-phone).music-big-queue #music-dock.is-big { padding-right: calc(var(--mb-queue-w) + var(--mb-queue-gap)); }
+body:not(.is-phone).music-big-queue #music-dock.is-big .music-now-controls { flex-wrap: wrap; row-gap: 8px; }
+body:not(.is-phone).music-big-queue #music-dock.is-big .music-now-controls button.music-now-expand { right: calc(var(--mb-queue-w) + var(--mb-queue-gap)); }
+.music-upnext-panel {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 161; width: var(--mb-queue-w, clamp(300px, 31vw, 380px));
+  display: flex; flex-direction: column; overflow: hidden; padding-top: env(safe-area-inset-top);
+  background: rgba(8, 8, 11, .93); -webkit-backdrop-filter: blur(28px) saturate(1.1); backdrop-filter: blur(28px) saturate(1.1);
+  border-left: 1px solid rgba(255, 255, 255, .11); box-shadow: -24px 0 60px rgba(0, 0, 0, .45); color: #f5f5f7;
+}
+.music-upnext-panel[hidden] { display: none; }
+.music-upnext-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 16px 12px 10px 20px; }
+.music-upnext-head b { font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
+.music-upnext-head button { flex: none; width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; color: rgba(255, 255, 255, .72); cursor: pointer; }
+.music-upnext-head button:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+.music-upnext-head button svg { width: 16px; height: 16px; }
+.music-upnext-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 12px calc(22px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 2px; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .16) transparent; }
+.music-upnext-now { display: flex; align-items: center; gap: 10px; padding: 4px 6px 12px; margin-bottom: 4px; border-bottom: 1px solid rgba(255, 255, 255, .07); }
+.music-upnext-art { position: relative; flex: none; width: 44px; height: 44px; border-radius: 9px; overflow: hidden; display: block; background: #16161b; }
+.music-upnext-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.music-upnext-art.is-fallback { display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--tone-a, #2c2c36), var(--tone-b, #131317) 78%); }
+.music-upnext-art .music-monogram { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 3px; font-size: 11px; font-weight: 800; line-height: 1; color: rgba(255, 255, 255, .88); text-align: center; text-transform: uppercase; }
+.music-upnext-now .music-upnext-art { width: 48px; height: 48px; }
+.music-upnext-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; text-align: left; }
+.music-upnext-text b { font-size: 13.5px; font-weight: 650; line-height: 1.25; color: #f5f5f7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.music-upnext-text small { font-size: 11.5px; line-height: 1.35; color: rgba(255, 255, 255, .52); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.music-upnext-label { margin: 12px 8px 4px; font-size: 10.5px; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .42); }
+.music-upnext-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.music-upnext-row { display: flex; align-items: center; gap: 6px; min-height: 56px; padding: 4px 2px 4px 0; border-radius: 12px; background: transparent; position: relative; transition: background .16s ease; }
+.music-upnext-row:hover { background: rgba(255, 255, 255, .06); }
+.music-upnext-row.is-queued { padding-left: 0; }
+.music-upnext-row > .music-upnext-main { padding-left: 2px; }
+.music-upnext-row.is-queued > .music-upnext-main { padding-left: 0; }
+.music-upnext-handle { flex: none; width: 26px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; color: rgba(255, 255, 255, .34); cursor: grab; touch-action: none; }
+.music-upnext-handle:hover { color: #fff; background: rgba(255, 255, 255, .08); }
+.music-upnext-handle:active { cursor: grabbing; }
+.music-upnext-handle svg { width: 15px; height: 15px; }
+.music-upnext-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; text-align: left; }
+.music-upnext-remove { flex: none; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; color: rgba(255, 255, 255, .45); cursor: pointer; }
+.music-upnext-remove:hover { background: rgba(255, 255, 255, .09); color: #fff; }
+.music-upnext-remove svg { width: 15px; height: 15px; }
+.music-upnext-row.is-dragging { z-index: 3; background: rgba(255, 255, 255, .11); box-shadow: 0 14px 30px rgba(0, 0, 0, .5); }
+.music-upnext-heavy-note { color: rgba(255, 255, 255, .55); font-size: 12.5px; margin: 4px 8px; }
+.music-upnext-empty { margin: 8px 4px; padding: 18px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, .07); background: rgba(255, 255, 255, .035); color: rgba(255, 255, 255, .6); font-size: 13px; line-height: 1.5; }
+
+/* Phone: Up next is a bottom sheet with the player controls still above it. */
+body.is-phone .music-upnext-panel {
+  top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: 54dvh; padding-top: 6px;
+  border-left: 0; border-top: 1px solid rgba(255, 255, 255, .13); border-radius: 22px 22px 0 0;
+  background: #0b0b0f; box-shadow: 0 -22px 54px rgba(0, 0, 0, .58); z-index: 163;
+}
+/* Phone full screen with Up next open: the player sits in the top part, controls above the sheet. */
+body.is-phone.music-big-queue #music-dock.is-big { padding-bottom: calc(54dvh + env(safe-area-inset-bottom) + 8px); overflow: hidden; row-gap: 6px; }
+body.is-phone.music-big-queue #music-dock.is-big .music-now-art { width: min(18dvh, 100px); }
+body.is-phone.music-big-queue #music-dock.is-big .music-video { max-height: 24dvh; }
+body.is-phone .music-upnext-panel::before { content: ''; flex: none; width: 38px; height: 4px; border-radius: 999px; background: rgba(255, 255, 255, .24); margin: 4px auto 0; }
+body.is-phone .music-upnext-head { padding: 8px 10px 8px 18px; }
+body.is-phone .music-upnext-head b { font-size: 17px; }
+body.is-phone .music-upnext-body { padding: 0 10px calc(16px + env(safe-area-inset-bottom)); }
+body.is-phone .music-upnext-handle { width: 28px; }
+body.is-phone .music-upnext-remove { width: 36px; height: 36px; }
+body.is-phone .music-page .music-track-li { padding-right: 2px; }
+
+/* Phone full screen with Up next: shrink the video/cover into the top part instead of clipping the header. */
+body.is-phone.music-big-queue #music-dock.is-big .music-video { width: auto; max-width: 100%; height: 100%; max-height: 100%; min-height: 0; aspect-ratio: 16 / 9; justify-self: center; }
+body.is-phone.music-big-queue #music-dock.is-big .music-now-art { width: auto; height: 100%; max-height: 100%; max-width: 100%; min-height: 0; aspect-ratio: 1 / 1; justify-self: center; }
+body.is-phone.music-big-queue #music-dock.is-big .music-now-text { min-height: 0; }
