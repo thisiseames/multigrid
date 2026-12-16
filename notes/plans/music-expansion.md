@@ -47,6 +47,8 @@ device except hearts (saved Singles in MUSIC, synced through favorites).
     releases (Play / Add to Music) and new music videos (Play), NEW badges for unread items; opening marks read;
     footer Open New releases. First ever run sets the baseline with nothing unread.
 
+Also Dec 16: **Deezer through JSONP** (`deezerJson`, CSP allows api.deezer.com) because the reader now refuses Deezer; cache `multigrid.fans.v2`, failures not cached; For you rotates daily and on **New picks** (`forYouMix`, `multigrid.foryou.v1`), similar lists cached a day.
+
 Defaults/omissions per plan: no mood/activity filters, no lyric translations, monthly audience replaced by Deezer
 fans, no shuffle/repeat (unless asked), no playlists editor, no uploads, no automatic Daily mixes, nothing autoplays
 after reload.

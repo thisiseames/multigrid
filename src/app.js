@@ -129,7 +129,7 @@ import { SONG_MODES, TUNER_FILTERS, TUNER_KEY, TUNER_MAX, TUNER_MAX_ARTISTS, TUN
 import { SAMPLE_SWIPE_PX, SAMPLE_WHEEL_MS, nextSample, prevSample, sampleAt, sampleDone, sampleFraction, sampleGesture, sampleKey } from './music-samples.js';
 import { SLEEP_CHOICES, parseRelatedArtists, performanceQuery, pickPerformances, pickRelatedArtists, pickRelatedSongs, sleepExpired, sleepLabel, sleepNote } from './music-extra.js';
 import { ROUNDS as ARTIST_ROUNDS, artistKey, artistPool, artistsForYou, emptyArtistTaste, leadArtist, mergeArtistTaste, neighbours as artistNeighbours, nextArtistPair } from './pick-artists.js';
-import { READER_HEADERS as FAL_HEADERS, deezerRelatedUrl, deezerSearchUrl, deezerTopUrl, fansAlsoLike, fansText, forYou, parseSimilar, parseTop, pickDeezer, readJson as falJson, similarUrl } from './fans-also-like.js';
+import { READER_HEADERS as FAL_HEADERS, deezerRelatedUrl, deezerSearchUrl, deezerTopUrl, fansAlsoLike, fansText, forYou, forYouMix, parseSimilar, parseTop, pickDeezer, readJson as falJson, similarUrl } from './fans-also-like.js';
 import {
   addToDock, canPinToDock, dockItems, dockRecentItems, dockShared, freeDockSlots, withSharedDock, isAdded as isDockAdded, isPinned as isDockPinned,
   loadDock, movePin as moveDockPin, noteOpen as noteDockOpen, pin as dockPin, removeFromDock,
@@ -5824,7 +5824,7 @@ function drawPickOne() {
 /* Fans also like (hand-off notes: notes/plans/fans-also-like.md): artists similar to yours (ListenBrainz) that
    you don't have, their pictures and top songs (Deezer), their albums (MusicBrainz, as New releases). All read
    through r.jina.ai, cached a week (multigrid.fans.v1). */
-const FAL_KEY = 'multigrid.fans.v1';
+const FAL_KEY = 'multigrid.fans.v2'; // v2: Deezer answers come from JSONP (the reader now refuses Deezer)
 const FAL_WEEK = 7 * DAY;
 let falKept = null;
 function falCache() {
@@ -5837,16 +5837,55 @@ function falKeep(key, value) {
   try { localStorage.setItem(FAL_KEY, JSON.stringify(cache)); } catch { /* full: kept for this visit */ }
 }
 const falAsks = new Map();
-/** A cached (a week) read through the reader, one at a time like the reader's other callers. */
-function falAsk(key, url, parse) {
+const deezerCalls = new Map();
+let deezerSeq = 0;
+/**
+ * Deezer's public API through JSONP: its answers carry no CORS header and the reader refuses Deezer now, but
+ * the API itself answers a script tag (output=jsonp&callback=…). The CSP allows api.deezer.com scripts.
+ */
+function deezerJson(url) {
+  const raw = String(url || '').replace(/^https:\/\/r\.jina\.ai\//, '');
+  if (!/^https:\/\/api\.deezer\.com\//.test(raw)) return Promise.resolve(null);
+  const direct = raw.replace(/[?&]output=jsonp[^&]*/g, '').replace(/[?&]callback=[^&]*/g, '');
+  if (deezerCalls.has(direct)) return deezerCalls.get(direct);
+  const ask = new Promise((resolve) => {
+    const name = `__mgDeezer${++deezerSeq}`;
+    const script = document.createElement('script');
+    let done = false;
+    const finish = (data) => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      try { delete window[name]; } catch { window[name] = undefined; }
+      script.remove();
+      resolve(data && typeof data === 'object' ? data : null);
+    };
+    const timer = setTimeout(() => finish(null), 15000);
+    window[name] = (data) => finish(data);
+    script.async = true;
+    script.src = `${direct}${direct.includes('?') ? '&' : '?'}output=jsonp&callback=${name}`;
+    script.onerror = () => finish(null);
+    document.head.append(script);
+  });
+  deezerCalls.set(direct, ask);
+  ask.then(() => deezerCalls.delete(direct));
+  return ask;
+}
+/** A cached read: Deezer through JSONP, other sources through the reader. Failures are not parsed or kept. */
+function falAsk(key, url, parse, ttl = FAL_WEEK) {
   const kept = falCache()[key];
-  if (kept && Date.now() - kept.at < FAL_WEEK) return Promise.resolve(kept.value);
+  if (kept && Date.now() - kept.at < ttl) return Promise.resolve(kept.value);
   if (!falAsks.has(key)) {
-    falAsks.set(key, fetch(url, { headers: FAL_HEADERS }).then((answer) => (answer.ok ? answer.text() : '')).then((text) => {
-      const value = parse(falJson(text));
+    const source = String(url).startsWith('https://r.jina.ai/https://api.deezer.com/')
+      ? deezerJson(url)
+      : fetch(url, { headers: FAL_HEADERS }).then((answer) => (answer.ok ? answer.text() : '')).then((text) => falJson(text)).catch(() => null);
+    const ask = source.then((answer) => {
+      if (!answer) return null;
+      const value = parse(answer);
       if (value) falKeep(key, value);
       return value;
-    }).catch(() => null).finally(() => falAsks.delete(key)));
+    }).catch(() => null).finally(() => falAsks.delete(key));
+    falAsks.set(key, ask);
   }
   return falAsks.get(key);
 }
@@ -5858,14 +5897,22 @@ async function falMbid(name) {
   const answer = await askMB(artistSearchUrl(name), { quiet: true });
   return answer ? pickArtist(answer, name) : '';
 }
-const falSimilar = (mbid) => (mbid ? falAsk(`sim:${mbid}`, similarUrl(mbid), (answer) => parseSimilar(answer)) : Promise.resolve(null));
+// Similar lists are kept a day (not a week), so For you re-reads ListenBrainz daily.
+const falSimilar = (mbid) => (mbid ? falAsk(`sim:${mbid}`, similarUrl(mbid), (answer) => parseSimilar(answer), DAY) : Promise.resolve(null));
 const falDeezer = (name) => falAsk(`dz:${String(name).toLowerCase()}`, deezerSearchUrl(name), (answer) => pickDeezer(answer, name) || { none: true });
 const falTop = (id) => falAsk(`top:${id}`, deezerTopUrl(id), (answer) => parseTop(answer));
 
 function falPicture(name, cls = 'music-artist-art is-cover fal-art') {
   const holder = el('span', { class: cls }, icon('music', 18));
   falDeezer(name).then((artist) => {
-    if (artist?.picture) holder.append(el('img', { src: artist.picture, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer', on: { error(event) { event.currentTarget.remove(); } } }));
+    if (!holder.isConnected) return;
+    if (artist?.picture) {
+      const img = el('img', { src: artist.picture, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' });
+      img.addEventListener('error', () => { img.remove(); holder.replaceChildren(el('span', { class: 'music-monogram', textContent: musicInitials(name) })); }, { once: true });
+      holder.replaceChildren(img);
+    } else {
+      holder.replaceChildren(el('span', { class: 'music-monogram', textContent: musicInitials(name) }));
+    }
   });
   return holder;
 }
@@ -5994,17 +6041,41 @@ function checkForYou() {
 async function checkForYouNow() {
   fy.busy = true;
   try {
+    const rows = new Map();
     for (const entry of musicLibrary()) {
       const name = entry.channel.name;
       const similar = await falSimilar(await falMbid(name));
-      if (similar) fy.rows.set(name, similar);
+      if (similar) rows.set(name, similar);
     }
-    fy.day = nrToday();
+    // Swap in the fresh rows only when something answered, so a failed read keeps the last list and retries.
+    if (rows.size) { fy.rows = rows; fy.day = nrToday(); }
   } finally { fy.busy = false; }
   if (!$('music-page').hidden && musicMenuView.mode === 'root' && musicRootTab === 'foryou') buildMusicPage();
 }
+/** For you turns: the picks rotate with the day, and "New picks" moves to the next set right away. */
+const FORYOU_TURN_KEY = 'multigrid.foryou.v1';
+function forYouTurn() {
+  const day = nrToday();
+  try {
+    const saved = JSON.parse(localStorage.getItem(FORYOU_TURN_KEY) || 'null');
+    if (saved && saved.day === day) return { day, turn: Math.max(0, Number(saved.turn) || 0) };
+  } catch { /* start the day at turn 0 */ }
+  return { day, turn: 0 };
+}
+function forYouSeed() {
+  const { day, turn } = forYouTurn();
+  const dayNumber = Math.floor(Date.parse(`${day}T00:00:00Z`) / 86400000) || 0;
+  return dayNumber * 7919 + turn * 104729 + 17;
+}
+function forYouNewPicks() {
+  const { day, turn } = forYouTurn();
+  try { localStorage.setItem(FORYOU_TURN_KEY, JSON.stringify({ day, turn: turn + 1 })); } catch { /* rotates for this visit */ }
+  buildMusicPage({ keepScroll: true });
+}
+const FORYOU_MAX = 16;
 function forYouShelf() {
-  const list = forYou([...fy.rows].map(([artist, similar]) => ({ artist, similar })), falMine());
+  checkForYou();
+  const list = forYouMix([...fy.rows].map(([artist, similar]) => ({ artist, similar })), falMine(), { max: FORYOU_MAX, seed: forYouSeed() });
   const promo = pickArtistsPromo();
   if (!list.length) {
     return el('div', { class: 'music-stack' },
@@ -6019,7 +6090,9 @@ function forYouShelf() {
   return el('div', { class: 'music-stack' },
     el('div', { class: 'music-promo-wrap' }, promo),
     el('section', { class: 'music-artist-section music-circle-section' },
-      el('h3', { class: 'music-section-title', textContent: 'Artists like yours' }),
+      el('div', { class: 'music-jump-head' },
+        el('h3', { class: 'music-section-title', textContent: 'Artists like yours' }),
+        el('button', { type: 'button', class: 'music-text-link music-foryou-refresh', title: 'Show another set of artists like yours', on: { click: forYouNewPicks } }, icon('reload', 14), el('span', { textContent: 'New picks' }))),
       el('ul', { class: 'music-circle-grid' }, ...list.map((artist) => falRow(artist, like(artist.because), { mode: 'root' })))));
 }
 
@@ -12714,9 +12787,9 @@ async function musicSearchAskSongs(q) {
   return { items: youtubeSongs(videos, 24) };
 }
 async function musicSearchAskArtists(q) {
-  const response = await fetch(deezerArtistSearchUrl(q, 12), { headers: FAL_HEADERS });
-  if (!response.ok) return null;
-  return { items: parseArtistSearch(falJson(await response.text()), 12) };
+  const data = await deezerJson(deezerArtistSearchUrl(q, 12));
+  if (!data) return null;
+  return { items: parseArtistSearch(data, 12) };
 }
 async function musicSearchAskAlbums(q) {
   const answer = await askMB(mbAlbumSearchUrl(q, 24), { quiet: true });
@@ -12910,8 +12983,7 @@ function freshMusicGenreTracks(id) {
 function loadMusicGenres() {
   if (musicGenreLoading || musicGenresError) return;
   musicGenreLoading = true;
-  fetch(genreListUrl(), { headers: FAL_HEADERS }).then((response) => (response.ok ? response.text() : '')).then((text) => {
-    const data = falJson(text);
+  deezerJson(genreListUrl()).then((data) => {
     if (!data || !Array.isArray(data.data)) throw new Error('Genres answer');
     musicGenreList = parseGenres(data);
     musicWriteLocal(MUSIC_GENRES_KEY, { at: Date.now(), items: musicGenreList });
@@ -12927,8 +12999,8 @@ function loadMusicGenreTracks(id) {
   const entry = musicGenreTracks[id];
   if (entry?.error) return; // Try again clears it
   musicGenreAsks.add(id);
-  fetch(genreTracksUrl(id, 30), { headers: FAL_HEADERS }).then((response) => (response.ok ? response.text() : '')).then((text) => {
-    const items = parseGenreTracks(falJson(text), 30);
+  deezerJson(genreTracksUrl(id, 30)).then((data) => {
+    const items = parseGenreTracks(data, 30);
     if (!items) throw new Error('Genre songs answer');
     musicGenreTracks[id] = { at: Date.now(), items };
     musicWriteLocal(MUSIC_GENRE_TRACKS_KEY, musicGenreTracks);
@@ -13057,10 +13129,9 @@ function tunerPoolFor(name) {
     // Deezer's artist lookup gives the id (kept for a week); their top 50 gives popular songs and deep cuts.
     const artist = (await falDeezer(name).catch(() => null)) || (await falDeezer(name).catch(() => null));
     if (!artist?.id) return null;
-    const response = await fetch(deezerTopUrl(artist.id, 50), { headers: FAL_HEADERS });
-    if (!response.ok) return null;
-    const songs = parseTop(falJson(await response.text()));
-    if (!Array.isArray(songs)) return null;
+    const data = await deezerJson(deezerTopUrl(artist.id, 50));
+    if (!data || !Array.isArray(data.data)) return null;
+    const songs = parseTop(data);
     const mine = new Set([artistKey(name), artistKey(artist.name || '')]);
     const own = songs.filter((song) => !song.artist || mine.has(artistKey(song.artist)) || mine.has(artistKey(creditLead(song.artist))));
     if (!own.length) return null;
