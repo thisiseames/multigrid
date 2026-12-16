@@ -1,5 +1,5 @@
 {
- "updated": 1797429584455,
+ "updated": 1797431180585,
  "games": {
   "401873110": {
    "league": "NFL",
@@ -302,19 +302,6 @@
     {
      "id": "sY1g9Q2PDw4",
      "title": "HIGHLIGHTS Juventus-Monza 1-2 | Serie A",
-     "rank": 2.5
-    }
-   ]
-  },
-  "401874820": {
-   "league": "Serie A",
-   "title": "Cagliari 0–0 Venezia",
-   "start": 1797084000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "ImcTuiv-4Gw",
-     "title": "HIGHLIGHTS | Cagliari-Venezia 0-0 | SERIE A ENILIVE",
      "rank": 2.5
     }
    ]
