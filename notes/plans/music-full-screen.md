@@ -96,3 +96,25 @@ and audio; no API or job changes.
   - Phone 390×844: dock 69 px with no overflow, expand opens 390×844 overlay, video stage 358×201,
     all controls in viewport, volume visible, collapse returns to dock; Music sheet footer 128 px,
     expand closes sheet/scrim and opens overlay; no page errors.
+
+
+## Follow-up (Dec 16): desktop full-screen Lyrics
+
+Owner: “in the full screen desktop you can’t see the lyrics.” The existing desktop Lyrics column opened in the
+normal stage-row layout, so the fixed full-screen overlay (z-index 160) covered it. Now `syncMusicBig()` toggles
+`body.music-big-lyrics` whenever full screen is open on desktop with `lyr.open` true, and `closeLyrics()` calls
+`syncMusicBig()` so closing via the panel’s own × also clears it. CSS: the existing `#lyrics` column becomes fixed
+right at `clamp(280px, 31vw, 400px)` wide, z-index 161, over the overlay, with its tabs/close/live line follow and
+tap-to-seek intact; `#music-dock.is-big` gets matching right padding (panel + gap) so the video, title, seek line
+and controls move left and never sit under the panel; the collapse button’s fixed right offset matches the content
+edge; controls get `flex-wrap: wrap` for narrow windows. Closing lyrics removes the class and re-centers the
+overlay; expanding while lyrics are already open applies it automatically; Esc collapses the overlay and leaves
+lyrics visible in the normal stage-row column. Phone still uses `#lyrics-box`.
+
+Verified local WebKit 1440×900, 1280×800 and 1024×768 with mocked LRCLIB: panel fixed at right (400/397/317 px),
+`videoClearOfLyrics`, `controlsClearOfLyrics`, `expandClearOfLyrics` all true, close × visible, no horizontal
+overflow; line click seeked to ~8 s; close lyrics restored video x=276 and expand right=1376; open-from-column then
+expand applied the class; Esc returned `lyricsPosition: static` with lyrics open. Live multigrid.club 1440×900:
+Charts → Latin → BbY WOW → full screen → Lyrics showed the fixed 400 px panel (x=1040, zIndex 161) with tabs,
+song, close × and “Finding the lyrics…”, video x=93–982 / expand right=1011 clear of it; closing re-centered video
+to x=276 and expand right to 1376; no page errors. Code `564a2b00`; 799 tests.
