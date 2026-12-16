@@ -303,3 +303,170 @@ export function lookupShowEpisodes(id, { fetchImpl = fetch, signal, now = Date.n
       .slice(0, MAX_SHOW_EPISODES);
   });
 }
+
+/* ---------- YouTube's public Popular podcasts list ---------- */
+
+export const YOUTUBE_PODCASTS_PATH = 'youtube-podcasts.json';
+export const MAX_YOUTUBE_PODCASTS = 100;
+export const MAX_YOUTUBE_SHOW_EPISODES = 15;
+
+let youTubePodcastsCache = null;
+
+const xmlText = (value) => String(value ?? '')
+  .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+  .replace(/&#(\d+);/g, (_, number) => String.fromCodePoint(Number(number)))
+  .replace(/&quot;/g, '"')
+  .replace(/&apos;/g, "'")
+  .replace(/&lt;/g, '<')
+  .replace(/&gt;/g, '>')
+  .replace(/&amp;/g, '&');
+
+/** One YouTube podcasts page (ytInitialData) → the ranked Popular podcasts shows. */
+export function parseYouTubePopularPodcasts(html) {
+  const found = String(html || '').match(/var ytInitialData = (\{[\s\S]*?\});<\/script>/);
+  if (!found) return [];
+  let data;
+  try { data = JSON.parse(found[1]); } catch { return []; }
+  const lockups = [];
+  const walk = (node) => {
+    if (!node || typeof node !== 'object') return;
+    if (node.lockupViewModel?.contentType === 'LOCKUP_CONTENT_TYPE_PODCAST') lockups.push(node.lockupViewModel);
+    if (Array.isArray(node)) for (const item of node) walk(item);
+    else for (const value of Object.values(node)) walk(value);
+  };
+  walk(data);
+  const out = [];
+  const seen = new Set();
+  for (const lockup of lockups) {
+    const id = String(lockup?.contentId ?? '').trim();
+    const metadata = lockup?.metadata?.lockupMetadataViewModel;
+    const name = String(metadata?.title?.content ?? '').trim();
+    if (!id || !name || seen.has(id)) continue;
+    seen.add(id);
+    const rows = metadata?.metadata?.contentMetadataViewModel?.metadataRows ?? [];
+    const partsOf = (row) => row?.metadataParts ?? [];
+    const firstParts = partsOf(rows[0]);
+    const channel = firstParts.map((part) => String(part?.text?.content ?? '').trim()).find(Boolean) || '';
+    const command = firstParts.map((part) => part?.text?.commandRuns?.[0]?.onTap?.innertubeCommand).find(Boolean);
+    const channelId = String(command?.browseEndpoint?.browseId ?? '').trim();
+    const verified = firstParts.some((part) => /verif/i.test(`${part?.icon?.accessibilityLabel ?? ''} ${part?.icon?.name ?? ''}`));
+    const updatedLabel = rows
+      .map((row) => String(partsOf(row)[0]?.text?.content ?? '').trim())
+      .find((text) => /^updated\b/i.test(text)) || '';
+    const overlay = lockup?.contentImage?.collectionThumbnailViewModel?.primaryThumbnail?.thumbnailViewModel;
+    const badges = (overlay?.overlays ?? []).flatMap((item) => item?.thumbnailOverlayBadgeViewModel?.thumbnailBadges ?? []);
+    const countText = badges
+      .map((badge) => String(badge?.thumbnailBadgeViewModel?.text ?? '').trim())
+      .find((text) => /episodes?/i.test(text)) || '';
+    const episodeCount = Number((countText.match(/([\d,]+)/)?.[1] || '').replace(/,/g, '')) || 0;
+    const art = (overlay?.image?.sources ?? [])
+      .filter((source) => /^https:\/\//.test(String(source?.url ?? '')))
+      .sort((a, b) => (Number(b.width) || 0) * (Number(b.height) || 0) - (Number(a.width) || 0) * (Number(a.height) || 0))[0]?.url || '';
+    out.push({
+      rank: out.length + 1,
+      id,
+      name,
+      channel,
+      channelId,
+      verified,
+      episodeCount,
+      updatedLabel,
+      art,
+    });
+  }
+  return out.slice(0, MAX_YOUTUBE_PODCASTS);
+}
+
+/** A playlist RSS feed → its newest episodes (up to 15), newest first. */
+export function parseYouTubePlaylistFeed(xml) {
+  const text = String(xml || '');
+  if (!/<feed\b/i.test(text)) return [];
+  const out = [];
+  const seen = new Set();
+  for (const found of text.matchAll(/<entry\b[\s\S]*?<\/entry>/gi)) {
+    const entry = found[0];
+    const id = String(entry.match(/<yt:videoId>\s*([\w-]{6,})\s*<\/yt:videoId>/i)?.[1] ?? '').trim();
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    const title = xmlText(entry.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || '').replace(/\s+/g, ' ').trim() || id;
+    const time = Date.parse(String(entry.match(/<published>([\s\S]*?)<\/published>/i)?.[1] ?? '').trim()) || 0;
+    const thumb = xmlText(entry.match(/<media:thumbnail\b[^>]*\burl="([^"]*)"/i)?.[1] || '');
+    const image = /^https:\/\//.test(thumb) ? thumb : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+    out.push({ id, title, time, image });
+  }
+  return out.slice(0, MAX_YOUTUBE_SHOW_EPISODES);
+}
+
+/** Validate the job-written YouTube podcasts file; missing, malformed or 48-hour-old gives null. */
+export function readYouTubePodcasts(data, { now = Date.now() } = {}) {
+  const raw = Number(data?.updated);
+  const updated = raw > 0 && raw < 1e12 ? raw * 1000 : raw;
+  if (!Number.isFinite(updated) || updated <= 0 || now - updated > CHART_STALE_MS) return null;
+  const shows = (Array.isArray(data?.shows) ? data.shows : [])
+    .map((show, index) => {
+      const id = String(show?.id ?? '').trim();
+      const name = String(show?.name ?? '').trim();
+      if (!id || !name) return null;
+      const rank = Number(show?.rank);
+      const count = Number(show?.episodeCount ?? (typeof show?.episodes === 'number' ? show.episodes : 0));
+      const episodes = (Array.isArray(show?.episodes) ? show.episodes : [])
+        .map((episode) => {
+          const episodeId = String(episode?.id ?? '').trim();
+          const title = String(episode?.title ?? '').trim();
+          if (!episodeId || !/^[\w-]{6,}$/.test(episodeId) || !title) return null;
+          const time = Number(episode?.time);
+          const image = secureUrl(episode?.image) || `https://i.ytimg.com/vi/${episodeId}/hqdefault.jpg`;
+          return { id: episodeId, title, time: time > 0 ? time : 0, image };
+        })
+        .filter(Boolean)
+        .sort((a, b) => (b.time || 0) - (a.time || 0))
+        .slice(0, MAX_YOUTUBE_SHOW_EPISODES);
+      return {
+        rank: Number.isFinite(rank) && rank > 0 ? Math.floor(rank) : index + 1,
+        id,
+        name,
+        channel: String(show?.channel ?? '').trim(),
+        channelId: String(show?.channelId ?? '').trim(),
+        verified: Boolean(show?.verified),
+        episodeCount: Number.isFinite(count) && count > 0 ? Math.round(count) : 0,
+        updatedLabel: String(show?.updatedLabel ?? '').trim(),
+        art: secureUrl(show?.art),
+        episodes,
+      };
+    })
+    .filter(Boolean)
+    .sort((a, b) => a.rank - b.rank)
+    .slice(0, MAX_YOUTUBE_PODCASTS);
+  if (!shows.length) return null;
+  return { updated, region: String(data?.region || 'ca').toLowerCase(), shows };
+}
+
+/** The popular shows matching a local filter by show or channel name. */
+export function filterYouTubePodcasts(shows, query) {
+  const wanted = String(query ?? '').trim().toLocaleLowerCase();
+  if (!wanted) return Array.isArray(shows) ? shows : [];
+  return (Array.isArray(shows) ? shows : []).filter((show) => `${show.name} ${show.channel}`.toLocaleLowerCase().includes(wanted));
+}
+
+/** Read the job-built YouTube podcasts file once per ten minutes; a missing file is retried after a minute. */
+export async function loadYouTubePodcasts({ fetchImpl = fetch, now = Date.now(), force = false, signal } = {}) {
+  const ttl = youTubePodcastsCache?.value ? 10 * 60 * 1000 : 60 * 1000;
+  if (!force && youTubePodcastsCache && now - youTubePodcastsCache.at < ttl) return youTubePodcastsCache.value;
+  try {
+    const response = await fetchImpl(YOUTUBE_PODCASTS_PATH, { cache: 'no-cache', signal });
+    if (!response.ok) {
+      youTubePodcastsCache = { at: now, value: null };
+      return null;
+    }
+    const value = readYouTubePodcasts(await response.json(), { now });
+    youTubePodcastsCache = { at: now, value };
+    return value;
+  } catch {
+    youTubePodcastsCache = { at: now, value: null };
+    return null;
+  }
+}
+
+export function clearYouTubePodcastCache() {
+  youTubePodcastsCache = null;
+}

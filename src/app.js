@@ -63,7 +63,7 @@ import { isDarts, loadPPV, todayPPV } from './ppv.js';
 import { loadDaddyLive } from './daddylive.js';
 import { loadMatchora } from './matchora.js';
 import { loadZlive as loadZliveManifest, zliveEmbed } from './zlive.js';
-import { followedShowInput, isPodcastShowInput, loadPodcastCharts, lookupShowEpisodes, sameShowName, searchEpisodes, searchShows, showIdFromInput } from './podcasts.js';
+import { filterYouTubePodcasts, followedShowInput, isPodcastShowInput, loadPodcastCharts, loadYouTubePodcasts, lookupShowEpisodes, sameShowName, searchEpisodes, searchShows, showIdFromInput } from './podcasts.js';
 import { audioInput, channelFavoriteInput, episodeOf, episodePage, isBlockedMixedContent, isYouTubeChannelPage, orderPlaylist, parseSource, playlistInput, PLAYLIST_LIMIT, readerInput } from './sources.js';
 import { atlanticMovieUrl, atlanticUrl, cinejoyUrl, flexUrl, movieLink, movieUrl, SERIES_SOURCE_LABELS, seriesLink, seriesSearchUrl } from './series-sources.js';
 import { searchTmdbPeople } from './people-search.js';
@@ -9793,7 +9793,7 @@ function showCard(show, holder) {
 }
 
 function podcastFindButton() {
-  return el('button', { type: 'button', class: 'pod-find', on: { click: openPodcastBox } },
+  return el('button', { type: 'button', class: 'pod-find', on: { click: () => openPodcastBox('apple') } },
     icon('search', 15), el('span', { textContent: 'Find a podcast' }));
 }
 
@@ -10060,10 +10060,71 @@ function podcastChartShowRow(show, box, state, draw) {
     el('small', { textContent: sub }))));
 }
 
-function openPodcastBox() {
+function podcastYouTubeRow(show, state, draw) {
+  const art = el('span', { class: 'ch-logo pod-logo' }, icon('sound', 18));
+  if (show.art) artPicture(art, show.art, () => art.replaceChildren(icon('sound', 18)));
+  const sub = [show.channel, show.updatedLabel, show.episodeCount ? `${show.episodeCount.toLocaleString()} episodes` : '']
+    .filter(Boolean).join(' · ') || 'Podcast';
+  return el('li', {}, el('button', {
+    type: 'button',
+    class: 'ch-row pod-row chart-row pod-yt-row',
+    title: `Open ${show.name}`,
+    on: { click() { state.show = show; draw(); } },
+  },
+  el('span', { class: 'pod-rank', textContent: String(show.rank) }),
+  art,
+  el('span', { class: 'ch-text' },
+    el('b', { textContent: show.name, title: show.name }),
+    el('small', { textContent: sub }))));
+}
+
+function podcastYouTubeShow(show, state, draw) {
+  const meta = [show.channel, show.updatedLabel, show.episodeCount ? `${show.episodeCount.toLocaleString()} episodes` : '']
+    .filter(Boolean).join(' · ') || 'YouTube';
+  const episodes = Array.isArray(show.episodes) ? show.episodes : [];
+  const list = episodes.length
+    ? el('ul', { class: 'pod-list pod-dialog-list' }, ...episodes.map((episode) => el('li', {}, el('button', {
+      type: 'button',
+      class: 'pod-ep pod-yt-ep',
+      title: episode.title,
+      on: {
+        click() {
+          if ($('podcast-box')?.open) $('podcast-box').close();
+          if ($('source-dialog').open) $('source-dialog').close();
+          addStream(`https://www.youtube.com/watch?v=${encodeURIComponent(episode.id)}`, { mode: 'add' }, episode.title);
+        },
+      },
+    },
+    (() => {
+      const art = el('span', { class: 'pod-yt-art' });
+      artPicture(art, episode.image || `https://i.ytimg.com/vi/${encodeURIComponent(episode.id)}/hqdefault.jpg`, () => art.replaceChildren(icon('play', 16)));
+      return art;
+    })(),
+    el('span', { class: 'pod-text' },
+      el('b', { class: 'pod-title', textContent: episode.title }),
+      el('small', { class: 'pod-meta', textContent: [show.channel, episode.time ? dayLabel(episode.time) : ''].filter(Boolean).join(' · ') })),
+    el('span', { class: 'pod-state pod-yt-play' }, icon('play', 13))))))
+    : el('p', { class: 'favorites-empty', textContent: 'No episodes found for this show.' });
+  return el('div', { class: 'pod-dialog-show' },
+    el('button', {
+      type: 'button',
+      class: 'pod-back',
+      on: { click() { state.show = null; draw(); } },
+    }, icon('back', 14), el('span', { textContent: 'Popular podcasts' })),
+    el('div', { class: 'pod-show-head' },
+      podcastShowArt(show.art),
+      el('span', { class: 'pod-show-text' },
+        el('b', { textContent: show.name, title: show.name }),
+        el('small', { textContent: meta }))),
+    list);
+}
+
+function openPodcastBox(source = 'apple') {
   const box = $('podcast-box');
   if (box.open) return;
+  const startSource = source === 'youtube' ? 'youtube' : 'apple';
   const state = {
+    source: startSource,
     tab: 'shows',
     query: '',
     shows: [],
@@ -10073,6 +10134,8 @@ function openPodcastBox() {
     chart: null,
     chartStatus: 'loading',
     chartTab: 'shows',
+    youtube: null,
+    youtubeStatus: 'loading',
     show: null,
     showStatus: 'idle',
     showEpisodes: [],
@@ -10090,13 +10153,51 @@ function openPodcastBox() {
     autocomplete: 'off',
     aria: { label: 'Search podcasts' },
   });
+  const sourceTabs = el('div', { class: 'pod-source', role: 'tablist', aria: { label: 'Podcast source' } });
   const tabs = el('div', { class: 'ch-tabs', role: 'tablist', aria: { label: 'Podcast search type' } });
   const count = el('p', { class: 'ch-count' });
   const results = el('div', { class: 'ch-results pod-results' });
-  const foot = el('p', { class: 'ch-note' },
-    'Podcast search from ',
-    el('a', { href: 'https://podcasts.apple.com/', target: '_blank', rel: 'noopener' }, 'Apple Podcasts'),
-    '.');
+  const foot = el('p', { class: 'ch-note' });
+
+  const drawFoot = () => {
+    if (state.source === 'youtube') foot.replaceChildren('Popular podcasts from YouTube.');
+    else foot.replaceChildren('Podcast search from ',
+      el('a', { href: 'https://podcasts.apple.com/', target: '_blank', rel: 'noopener' }, 'Apple Podcasts'), '.');
+  };
+  const drawSources = () => {
+    sourceTabs.replaceChildren(...[['apple', 'Apple'], ['youtube', 'YouTube']].map(([id, label]) => el('button', {
+      type: 'button',
+      role: 'tab',
+      class: `pod-source-tab${state.source === id ? ' is-on' : ''}`,
+      aria: { selected: String(state.source === id) },
+      textContent: label,
+      on: {
+        click() {
+          if (state.source === id) return;
+          state.source = id;
+          state.query = '';
+          search.value = '';
+          state.show = null;
+          state.showStatus = 'idle';
+          state.showEpisodes = [];
+          state.shows = [];
+          state.episodes = [];
+          state.status = 'idle';
+          state.error = '';
+          clearTimeout(state.timer);
+          state.controller?.abort();
+          state.token += 1;
+          state.showToken += 1;
+          if (id === 'youtube') loadYouTube();
+          else {
+            draw();
+            if (!state.chart) loadCharts();
+          }
+          if (!document.body.classList.contains('is-phone')) search.focus();
+        },
+      },
+    })));
+  };
 
   const drawTabs = () => {
     const chartMode = state.query.trim().length < 2;
@@ -10131,12 +10232,40 @@ function openPodcastBox() {
 
   const draw = () => {
     const inShow = Boolean(state.show);
+    const youtubeMode = state.source === 'youtube';
+    sourceTabs.hidden = inShow;
     search.hidden = inShow;
-    tabs.hidden = inShow;
+    tabs.hidden = inShow || youtubeMode;
     count.hidden = inShow;
-    heading.textContent = inShow ? state.show.name : 'Find a podcast';
+    heading.textContent = inShow ? state.show.name : (youtubeMode ? 'Popular podcasts' : 'Find a podcast');
+    search.placeholder = youtubeMode ? 'Filter popular podcasts' : 'Search podcasts or episodes';
+    search.setAttribute('aria-label', youtubeMode ? 'Filter popular podcasts' : 'Search podcasts');
+    drawSources();
+    drawFoot();
     if (inShow) {
-      results.replaceChildren(podcastDialogShow(state.show, state, draw));
+      results.replaceChildren(youtubeMode ? podcastYouTubeShow(state.show, state, draw) : podcastDialogShow(state.show, state, draw));
+      return;
+    }
+    if (youtubeMode) {
+      if (!state.youtube && state.youtubeStatus === 'loading') {
+        count.textContent = 'Loading popular podcasts…';
+        results.replaceChildren(el('p', { class: 'ch-empty', textContent: 'Loading popular podcasts…' }));
+        return;
+      }
+      if (!state.youtube) {
+        count.textContent = '';
+        results.replaceChildren(
+          el('p', { class: 'ch-empty', textContent: 'Popular podcasts aren’t available right now.' }),
+          el('button', { type: 'button', class: 'text-button', textContent: 'Try again', on: { click: loadYouTube } }));
+        return;
+      }
+      const filtered = filterYouTubePodcasts(state.youtube.shows, state.query);
+      count.textContent = state.query.trim()
+        ? `${filtered.length} of ${state.youtube.shows.length} podcasts`
+        : `${state.youtube.shows.length} popular podcasts · Updated ${clock(state.youtube.updated)}`;
+      results.replaceChildren(filtered.length
+        ? el('ul', { class: 'pod-list pod-dialog-list' }, ...filtered.map((show) => podcastYouTubeRow(show, state, draw)))
+        : el('p', { class: 'ch-empty', textContent: 'No podcasts match.' }));
       return;
     }
     drawTabs();
@@ -10193,6 +10322,7 @@ function openPodcastBox() {
   };
 
   const runSearch = async () => {
+    if (state.source === 'youtube') return;
     const query = state.query.trim();
     if (query.length < 2) {
       state.status = 'idle';
@@ -10225,6 +10355,7 @@ function openPodcastBox() {
   search.addEventListener('input', () => {
     state.query = search.value;
     state.show = null;
+    if (state.source === 'youtube') { draw(); return; }
     clearTimeout(state.timer);
     state.controller?.abort();
     state.token++;
@@ -10244,6 +10375,7 @@ function openPodcastBox() {
   search.addEventListener('keydown', (event) => {
     if (event.key !== 'Enter') return;
     event.preventDefault();
+    if (state.source === 'youtube') return;
     clearTimeout(state.timer);
     state.query = search.value;
     runSearch();
@@ -10265,6 +10397,22 @@ function openPodcastBox() {
     });
   };
 
+  const loadYouTube = () => {
+    if (!state.youtube) state.youtubeStatus = 'loading';
+    draw();
+    loadYouTubePodcasts().then((data) => {
+      if (!box.open) return;
+      state.youtube = data;
+      state.youtubeStatus = data ? 'done' : 'empty';
+      draw();
+    }).catch(() => {
+      if (!box.open) return;
+      state.youtube = null;
+      state.youtubeStatus = 'empty';
+      draw();
+    });
+  };
+
   box.onclose = () => {
     clearTimeout(state.timer);
     state.controller?.abort();
@@ -10273,13 +10421,15 @@ function openPodcastBox() {
   };
   box.replaceChildren(
     el('div', { class: 'ch-head' }, heading, iconButton('close', 'Close', () => box.close())),
+    sourceTabs,
     search,
     tabs,
     count,
     results,
     foot);
   openDialog(box);
-  loadCharts();
+  if (startSource === 'youtube') loadYouTube();
+  else loadCharts();
   if (!document.body.classList.contains('is-phone')) search.focus();
 }
 
@@ -22537,6 +22687,7 @@ $('youtube-button').addEventListener('click', () => {
   togglePopover($('youtube-button'), $('youtube-menu'), buildDeskYouTube);
   if (!$('youtube-menu').hidden && !onPhoneScreen()) $('youtube-menu').querySelector('.youtube-search-input')?.focus();
 });
+$('podcasts-button').addEventListener('click', () => { closePopovers(); openPodcastBox('youtube'); });
 $('music-button').addEventListener('click', () => { togglePopover($('music-button'), $('music-menu'), buildMusicMenu); warmMusicPlayer(); });
 setTimeout(() => refreshLiveStatuses(), 2000);
 // TikTok, Twitch and Kick every 30 seconds (YouTube keeps its own five-minute answers).
