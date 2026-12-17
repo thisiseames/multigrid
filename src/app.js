@@ -121,6 +121,7 @@ import { FOLLOWING_INPUT, mergeSeen as mergeTikTokSeen, restoreSelection, seenMa
 import { dockForSync as tiktokDockForSync, isDocked as isTikTokDocked, moveDock as moveTikTokDock, readDock as readTikTokDock, toggleDock as toggleTikTokDock, writeDock as writeTikTokDock } from './tiktok-dock.js';
 import { ageDays as videoAge, musicVideos, recentVideos, videoSearchUrl, videoSongTitle } from './music-videos.js';
 import { QUICK_SKIP, chartLabel, creditLead, stationQueue, stationsOf, dropArtist, pickRadioVideo, songKey, markHeard, mixRadio, nextSeedArtist, radioNeedsMore, readHeard, refillRadio, removeFromRadio, roundRobin } from './song-radio.js';
+import { REMINDER_MINUTES, REMINDER_STORE, addReminder, dueReminders, hasReminder, icsFilename, icsForMatch, markReminderFired, matchKey, matchTitle, pruneReminders, readReminders, reminderFor, removeReminder } from './match-reminders.js';
 import { addTracks as queueAddTracks, cleanTrack, dragMove as queueDragMove, moveItem as queueMoveItem, readQueue, removeAt as queueRemoveAt, takeNext as queueTakeNext } from './music-queue.js';
 import { nextShuffleStep, readShuffleState, shuffleAround, shuffledIndices } from './music-shuffle.js';
 import { HISTORY_LIMIT, addPlay as historyAddPlay, historyYears, latestUnfinished, progressFraction, pruneHistory, recapPeriod, recapTrend, recentSongs, weekBars } from './music-history.js';
@@ -21433,7 +21434,8 @@ function detailsBody(match, details) {
   const facts = [details.venue || match.venue, match.tv.length ? match.tv.slice(0, 3).join(' · ') : ''].filter(Boolean);
   const watch = watchButton(match);
   const lineups = lineupsButton(match);
-  const actions = lineups || watch ? el('span', { class: 'match-actions' }, lineups, watch) : null;
+  const remind = matchReminderControls(match);
+  const actions = lineups || watch || remind ? el('span', { class: 'match-actions' }, remind, lineups, watch) : null;
   if (facts.length || actions) {
     parts.push(el('div', { class: 'match-facts' },
       el('span', { class: 'match-facts-text' }, ...facts.map((text, i) => el('span', { class: i ? 'fact-tv' : 'fact-venue', textContent: text }))),
@@ -22888,6 +22890,120 @@ function matchdayGrid() {
   });
 }
 
+/* ---------- Match reminders: 15 minutes before kickoff, saved on this device ---------- */
+let matchReminders = (() => {
+  try { return readReminders(JSON.parse(localStorage.getItem(REMINDER_STORE) || '{}')); } catch { return {}; }
+})();
+function saveMatchReminders(next) {
+  matchReminders = pruneReminders(next, Date.now());
+  try { localStorage.setItem(REMINDER_STORE, JSON.stringify(matchReminders)); } catch { /* not remembered */ }
+}
+function paintMatchReminders() {
+  for (const button of document.querySelectorAll('.match-remind-bell')) {
+    const key = button.dataset.reminderKey || '';
+    const on = Boolean(matchReminders[key]);
+    const title = button.dataset.reminderTitle || 'this match';
+    const label = on ? `Remove reminder for ${title}` : `Remind me ${REMINDER_MINUTES} minutes before ${title}`;
+    button.classList.toggle('is-on', on);
+    button.setAttribute('aria-pressed', String(on));
+    button.title = label;
+    button.setAttribute('aria-label', label);
+  }
+}
+function askMatchNotifications() {
+  try {
+    if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission().catch(() => {});
+  } catch { /* notifications aren't available here */ }
+}
+function notifyMatchReminder(reminder) {
+  try {
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    const body = `Starts at ${clock(reminder.start)}${reminder.tv?.length ? ` · ${reminder.tv[0]}` : ''}`;
+    new Notification(`${matchTitle(reminder)} in ${REMINDER_MINUTES} minutes`, { body, tag: reminder.key });
+  } catch { /* the in-app alert still shows */ }
+}
+function showMatchReminderAlert(reminder) {
+  let box = document.getElementById('match-reminder-alerts');
+  if (!box) {
+    box = el('div', { id: 'match-reminder-alerts', class: 'match-reminder-alerts' });
+    document.body.append(box);
+  }
+  if (box.querySelector(`[data-reminder-alert="${CSS.escape(reminder.key)}"]`)) return;
+  const minutes = Math.max(0, Math.round((reminder.start - Date.now()) / 60000));
+  const line = `Starts at ${clock(reminder.start)}${minutes > 0 ? ` · in ${minutes} min` : ''}${reminder.tv?.length ? ` · ${reminder.tv[0]}` : ''}`;
+  const alert = el('div', { class: 'match-reminder-alert', role: 'status' },
+    icon('bell', 18),
+    el('span', { class: 'match-reminder-alert-text' }, el('b', { textContent: matchTitle(reminder) }), el('small', { textContent: line })),
+    el('button', { type: 'button', class: 'match-reminder-alert-close', title: 'Dismiss reminder', aria: { label: 'Dismiss reminder' }, on: { click() { alert.remove(); } } }, icon('close', 14)));
+  alert.dataset.reminderAlert = reminder.key;
+  box.append(alert);
+  setTimeout(() => { if (alert.isConnected) alert.remove(); }, 120000);
+}
+function checkMatchReminders(now = Date.now()) {
+  const due = dueReminders(matchReminders, now);
+  if (!due.length) return;
+  let next = matchReminders;
+  for (const reminder of due) {
+    next = markReminderFired(next, reminder.key, now);
+    showMatchReminderAlert(reminder);
+    notifyMatchReminder(reminder);
+  }
+  saveMatchReminders(next);
+}
+function downloadMatchCalendar(match) {
+  const text = icsForMatch(match, Date.now());
+  if (!text) { toast('This match has no kickoff time to add.'); return; }
+  try {
+    const blob = new Blob([text], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = icsFilename(match);
+    link.style.display = 'none';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    toast('Calendar file downloaded. Open it to add the match with a 15-minute alert.');
+  } catch { toast("Couldn't make the calendar file."); }
+}
+function toggleMatchReminder(match) {
+  if (matchReminders[matchKey(match)]) {
+    saveMatchReminders(removeReminder(matchReminders, match));
+    toast(`Reminder removed: ${matchTitle(match)}.`);
+  } else {
+    if (!reminderFor(match, Date.now())) { toast("Can't set a reminder for this match."); return; }
+    saveMatchReminders(addReminder(matchReminders, match, Date.now()));
+    toast(`Reminder set: ${matchTitle(match)}, ${REMINDER_MINUTES} minutes before kickoff.`);
+    askMatchNotifications();
+    checkMatchReminders();
+  }
+  paintMatchReminders();
+}
+/** Bell (remind 15 min before) and calendar (.ics with a 15-minute alert) for an upcoming game. */
+function matchReminderControls(match) {
+  if (!match || match.state !== 'pre' || !Number.isFinite(Number(match.start)) || Number(match.start) <= Date.now()) return null;
+  const key = matchKey(match);
+  const title = matchTitle(match);
+  const bell = el('button', { type: 'button', class: 'match-remind-button match-remind-bell', 'aria-pressed': 'false', on: { click(event) { event.stopPropagation(); toggleMatchReminder(match); } } }, icon('bell', 15));
+  bell.dataset.reminderKey = key;
+  bell.dataset.reminderTitle = title;
+  bell.addEventListener('keydown', (event) => event.stopPropagation());
+  const calendar = el('button', { type: 'button', class: 'match-remind-button match-remind-cal', title: `Add ${title} to calendar`, aria: { label: `Add ${title} to calendar` }, on: { click(event) { event.stopPropagation(); downloadMatchCalendar(match); } } }, icon('calendar', 15));
+  calendar.addEventListener('keydown', (event) => event.stopPropagation());
+  const wrap = el('span', { class: 'match-remind' }, bell, calendar);
+  // Set the starting look now (without re-querying the DOM for this detached button later).
+  const on = hasReminder(matchReminders, match);
+  const label = on ? `Remove reminder for ${title}` : `Remind me ${REMINDER_MINUTES} minutes before ${title}`;
+  bell.classList.toggle('is-on', on);
+  bell.setAttribute('aria-pressed', String(on));
+  bell.title = label;
+  bell.setAttribute('aria-label', label);
+  return wrap;
+}
+setInterval(() => checkMatchReminders(), 20000);
+setTimeout(() => checkMatchReminders(), 1500);
+
 /** The Sports panel's Matchday line, on match day only. */
 function matchdayEntry() {
   const phase = mdPhase();
@@ -22935,6 +23051,8 @@ function matchRow(match, { withDay = false, result = '' } = {}) {
   el('span', { class: 'mrow-end' }, tv, highlightsButton(match), el('span', { class: 'mrow-chevron' }, icon('chevron'))));
   item.append(main, details, boxScoreLink(match));
   if (watch) main.querySelector('.mrow-end').prepend(watch);
+  const remind = matchReminderControls(match);
+  if (remind) main.querySelector('.mrow-end').prepend(remind);
   if (open) fillDetails(match, details, true);
   return item;
 }
@@ -22988,7 +23106,8 @@ function heroCard(match, label) {
   const facts = [match.venue, match.tv.slice(0, 2).join(' · ')].filter(Boolean).join('  ·  ');
   const watch = watchButton(match);
   const lineups = lineupsButton(match);
-  const actions = lineups || watch ? el('span', { class: 'match-actions' }, lineups, watch) : null;
+  const remind = matchReminderControls(match);
+  const actions = lineups || watch || remind ? el('span', { class: 'match-actions' }, remind, lineups, watch) : null;
   return el('div', { class: `hero${match.state === 'in' ? ' is-live' : ''}` },
     el('div', { class: 'hero-top' }, el('span', { class: `hero-label${match.state === 'in' ? ' is-live' : ''}`, textContent: label }), match.league ? el('span', { class: 'hero-league', textContent: match.league }) : null),
     el('div', { class: 'hero-main' }, team(match.home, match.away), middle, team(match.away, match.home)),
