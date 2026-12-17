@@ -3536,6 +3536,7 @@ function prepareAutoplaySound() {
     if (restored) {
       mutePodcastForStream();
       muteAudioDockForStream();
+      muteMusicForStream();
       commit();
     }
   };
@@ -3567,6 +3568,30 @@ function muteAudioDockForStream() {
   return setAudioDockMuted(true);
 }
 
+/** A song counts as sound in One sound too: another source taking over silences Music, which keeps playing. */
+function muteMusicForStream() {
+  if (!isOneSound() || !musicState || musicState.muted) return false;
+  return setMusicMuted(true);
+}
+
+/** With One sound on, playing or unmuting Music turns the streams, podcast and audio dock off (silent). */
+function muteOthersForMusic() {
+  if (!isOneSound()) return false;
+  let changed = false;
+  for (const tile of muteableTiles()) {
+    if (tile.muted) continue;
+    tile.muted = true;
+    const view = grid.viewFor(tile.id);
+    view?.setMuted(true);
+    view?.syncControls();
+    changed = true;
+  }
+  if (changed) commit();
+  if (podcastAssignedSound()) changed = setPodcastMuted(true) || changed;
+  if (audioDock) { closeAudioDock(); changed = true; }
+  return changed;
+}
+
 function muteStreamsForPodcast() {
   if (!isOneSound() || !podcastHasSound()) return false;
   let changed = false;
@@ -3579,6 +3604,8 @@ function muteStreamsForPodcast() {
     changed = true;
   }
   if (changed) commit();
+  muteMusicForStream();
+  muteAudioDockForStream();
   return changed;
 }
 
@@ -3594,6 +3621,7 @@ function muteOthers(id) {
   }
   mutePodcastForStream();
   muteAudioDockForStream();
+  muteMusicForStream();
 }
 
 /* RedZone (laptop): with several games on the grid, the game with the biggest moment right now
@@ -8759,13 +8787,23 @@ function toggleTicker() {
 function toggleOneSound() {
   const on = !isOneSound();
   setOneSound(on);
-  // Turning it on while several are playing keeps the first one that is, in grid order.
+  // Turning it on while several are playing keeps the first source that is: streams in grid order,
+  // then a playing podcast, then the audio dock, otherwise Music.
   if (on) {
     const keep = muteableTiles().find((tile) => !tile.muted);
     if (keep) muteOthers(keep.id);
+    else if (podcastHasSound()) {
+      muteMusicForStream();
+      muteAudioDockForStream();
+    } else if (audioDock && !audioDock.paused && !audioDock.muted) {
+      muteMusicForStream();
+      if (podcastAssignedSound()) setPodcastMuted(true);
+    } else {
+      muteOthersForMusic();
+    }
   }
   commit();
-  toast(on ? 'One sound: turning a stream or podcast on now turns the others off.' : 'Any number of streams and the podcast can have sound now.');
+  toast(on ? 'One sound: turning a stream, podcast, video or song on now turns the others off.' : 'Any number of streams, podcasts, videos and songs can have sound now.');
 }
 
 function toggleMute(id) {
@@ -11273,7 +11311,9 @@ function openPodcast(input, extra = {}) {
   if (audioDock) closeAudioDock({ restoreDocks: false });
   const restore = Boolean(extra.restore);
   if (musicBig) musicSetBig(false, { focus: false });
-  if (musicState) musicPause();
+  // One sound silences Music while opening the podcast; otherwise opening the dock pauses it.
+  if (isOneSound()) muteMusicForStream();
+  else if (musicState) musicPause();
   if (podcastState && podcastAudio && podcastState.url === source.url) {
     drawPodcastDock();
     if (!restore) {
@@ -11665,8 +11705,13 @@ function musicToggle() {
   if (next && musicState && !musicPaused) trackMusicTime();
   musicPaused = !next;
   // The phone's ready-made player waits muted; it gets its sound in this same tap.
-  if (next) { musicPlayer.setVolume(Number(musicState.volume) || 100); musicPlayer.setMuted(Boolean(musicState.muted)); }
+  if (next) {
+    if (audioDock) closeAudioDock();
+    musicPlayer.setVolume(Number(musicState.volume) || 100);
+    musicPlayer.setMuted(Boolean(musicState.muted));
+  }
   musicPlayer.setPaused(!next);
+  if (next && !musicState.muted) muteOthersForMusic();
   if (!next) {
     // Paused from the dock or full screen: keep the history and the Continue position.
     updateMusicProgress({ force: true });
@@ -11703,6 +11748,7 @@ function musicToggleMute() {
   if (!musicState) return;
   musicState.muted = !musicState.muted;
   musicPlayer?.setMuted(musicState.muted);
+  if (!musicState.muted && !musicPaused) muteOthersForMusic();
   saveMusic();
   paintMusic();
   renderSound();
@@ -11712,6 +11758,7 @@ function setMusicMuted(muted) {
   if (!musicState || musicState.muted === muted) return false;
   musicState.muted = muted;
   musicPlayer?.setMuted(muted);
+  if (!muted && !musicPaused) muteOthersForMusic();
   saveMusic();
   paintMusic();
   renderSound();
@@ -11720,12 +11767,14 @@ function setMusicMuted(muted) {
 
 function musicSetVolume(value) {
   if (!musicState) return;
+  const wasMuted = musicState.muted;
   const volume = Math.min(100, Math.max(0, Math.round(Number(value) || 0)));
   musicState.volume = volume;
   musicPlayer?.setVolume(volume);
   if (volume === 0) musicState.muted = true;
   else if (musicState.muted) musicState.muted = false;
   if (musicPlayer) musicPlayer.setMuted(musicState.muted);
+  if (wasMuted && !musicState.muted && !musicPaused) muteOthersForMusic();
   saveMusic();
   paintMusic();
 }
@@ -11822,6 +11871,7 @@ function makeMusicPlayer(source, { muted, volume, autoplay }) {
     onPlayState(paused) {
       if (!musicState) return;
       musicPaused = paused;
+      if (!paused && !musicState.muted) muteOthersForMusic();
       paintMusic(); saveMusic(); renderSound(); syncMusicButton();
     },
   });
@@ -11928,6 +11978,7 @@ function beginMusic(group, album, tracks, index, at = 0, options = {}) {
     musicPlayer.setVolume(volume);
     musicPlayer.setMuted(muted);
   }
+  if (!muted) muteOthersForMusic();
   if (musicPlayer) musicPlayer.onEnded = musicEnded;
   if (!queue.length) {
     musicTracks.set(list, { loading: true });
@@ -16177,6 +16228,7 @@ function toggleAudioDock() {
   if (!audioDock?.player) return;
   audioDock.paused = !audioDock.paused;
   audioDock.player.setPaused?.(audioDock.paused);
+  if (!audioDock.paused && !audioDock.muted) muteTilesForAudioDock();
   audioDockPaint();
   audioDockSave();
   renderSound();
@@ -16194,10 +16246,13 @@ function setAudioDockMuted(next) {
 
 function setAudioDockVolume(value) {
   if (!audioDock?.player) return;
+  const wasMuted = audioDock.muted;
   audioDock.volume = Math.max(0, Math.min(100, Math.round(Number(value) || 0)));
   audioDock.muted = audioDock.volume === 0;
   audioDock.player.setVolume?.(audioDock.volume);
   audioDock.player.setMuted?.(audioDock.muted);
+  // Bringing the Audio Dock's sound back under One sound takes it from the streams, podcast and Music.
+  if (wasMuted && !audioDock.muted) muteTilesForAudioDock();
   audioDockPaint();
   audioDockSave();
   renderSound();
@@ -16285,14 +16340,18 @@ function drawAudioDock({ autoplay = false } = {}) {
 
 function muteTilesForAudioDock() {
   if (!isOneSound()) return;
+  let changed = false;
   for (const tile of muteableTiles()) {
     if (tile.muted) continue;
     tile.muted = true;
     const view = grid.viewFor(tile.id);
     view?.setMuted(true);
     view?.syncControls();
+    changed = true;
   }
-  commit();
+  if (changed) commit();
+  if (podcastAssignedSound()) setPodcastMuted(true);
+  muteMusicForStream();
 }
 
 /** Move a supported tile into the dock, leaving its grid slot empty. */
@@ -16310,7 +16369,9 @@ function sendToAudioDock(id) {
   const volume = Math.max(0, Math.min(100, Number(tile.volume) || 100));
   closePopovers();
   if (musicBig) musicSetBig(false, { focus: false });
-  if (musicState) musicPause();
+  // One sound silences Music while the video plays in the dock; otherwise opening the dock pauses it.
+  if (isOneSound()) muteMusicForStream();
+  else if (musicState) musicPause();
   if (podcastAudio && !podcastAudio.paused) podcastAudio.pause();
   if (audioDock) closeAudioDock({ restoreDocks: false });
   ws = removeTile(ws, id, { keepSlot: true });
