@@ -1,5 +1,5 @@
 {
- "updated": 1797475101340,
+ "updated": 1797476662504,
  "games": {
   "401873110": {
    "league": "NFL",
@@ -619,24 +619,6 @@
     }
    ]
   },
-  "401910097": {
-   "league": "NBA",
-   "title": "Trail Blazers 114–121 Hawks",
-   "start": 1797130800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "YDaCXB3vdIU",
-     "title": "HAWKS at TRAIL BLAZERS | FULL GAME HIGHLIGHTS | December 12, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "zyAcP3P1er4",
-     "title": "Game Highlights: Portland Trail Blazers 114, Atlanta Hawks 121 | Dec. 12, 2026",
-     "rank": 2.5
-    }
-   ]
-  },
   "401910098": {
    "league": "NBA",
    "title": "Nets 105–115 Celtics",
@@ -1019,26 +1001,67 @@
     }
    ]
   },
+  "401910117": {
+   "league": "NBA",
+   "title": "Celtics 119–114 Wizards",
+   "start": 1797465600000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "GVC-l24zL-c",
+     "title": "WIZARDS at CELTICS | FULL GAME HIGHLIGHTS | December 16, 2026",
+     "rank": 3.5
+    }
+   ]
+  },
   "401910118": {
    "league": "NBA",
    "title": "Hornets 109–86 Clippers",
    "start": 1797465600000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "9arHN5LJmqk",
+     "title": "CLIPPERS at HORNETS | FULL GAME HIGHLIGHTS | December 16, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "ZKykC7HoEec",
+     "title": "Game Highlights | Hornets Beat Clippers for Third Straight Win | 12/16/2026 #charlotte #hornets",
+     "rank": 2.5
+    }
+   ]
   },
   "401910119": {
    "league": "NBA",
    "title": "Pistons 108–120 Suns",
    "start": 1797465600000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "61HFtGpPtgo",
+     "title": "SUNS at PISTONS | FULL GAME HIGHLIGHTS | December 16, 2026",
+     "rank": 3.5
+    }
+   ]
   },
   "401910120": {
    "league": "NBA",
    "title": "Pacers 129–106 Warriors",
    "start": 1797465600000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "62z9oaf2LtE",
+     "title": "WARRIORS at PACERS | FULL GAME HIGHLIGHTS | December 16, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "8xzzhJP0EGs",
+     "title": "Kelly Oubre Jr. Scores Season-High 33 PTS to Lead Pacers to Win Over Warriors | Full Game Highlights",
+     "rank": 1
+    }
+   ]
   },
   "401910121": {
    "league": "NBA",
@@ -1046,6 +1069,11 @@
    "start": 1797465600000,
    "sources": "feeds",
    "videos": [
+    {
+     "id": "4UguZeBTmZ0",
+     "title": "CAVALIERS at MAGIC | FULL GAME HIGHLIGHTS | December 16, 2026",
+     "rank": 3.5
+    },
     {
      "id": "fw1oQN4-Fok",
      "title": "POSTGAME HIGHLIGHTS: CLEVELAND CAVALIERS VS.ORLANDO MAGIC 12.16.26 PRESENTED BY PLANET FITNESS",
@@ -1057,6 +1085,13 @@
      "rank": 2.5
     }
    ]
+  },
+  "401910123": {
+   "league": "NBA",
+   "title": "Raptors 93–106 Spurs",
+   "start": 1797467400000,
+   "sources": "feeds",
+   "videos": []
   },
   "401932163": {
    "league": "Carabao Cup",
