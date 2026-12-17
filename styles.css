@@ -7577,3 +7577,105 @@ body.eh-dragging .eh-drag { cursor: grabbing; }
 .match-reminder-alert-close svg { width: 14px; height: 14px; }
 body.is-phone .match-remind-button { width: 34px; height: 34px; }
 body.is-phone .match-remind-button svg { width: 16px; height: 16px; }
+
+/* =====================================================================
+   Podcasts full page (uses the Music page shell: downbeat sidebar,
+   hero, cards). Following, Continue, Charts and Search.
+   ===================================================================== */
+#podcasts-button.is-on { background: var(--hover); color: #fff; }
+.podcasts-page .music-side-card b { font-size: 15px; }
+.podcast-art-box { flex: none; display: flex; align-items: center; justify-content: center; overflow: hidden; background: linear-gradient(135deg, #23232a, #121216); color: rgba(255, 255, 255, .42); }
+.podcast-art-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.podcast-art-box svg { width: 26px; height: 26px; }
+.podcasts-page .podcast-show-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(174px, 1fr)); gap: 24px 20px; }
+.podcast-show-card { width: 100%; display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; transition: transform .18s ease; }
+.podcast-show-card:hover, .podcast-show-card:focus-visible { transform: translateY(-3px); }
+.podcast-show-art { width: 100%; aspect-ratio: 1 / 1; border-radius: 16px; box-shadow: 0 14px 32px rgba(0, 0, 0, .32), 0 0 0 1px rgba(255, 255, 255, .06); transition: box-shadow .2s ease; }
+.podcast-show-card:hover .podcast-show-art, .podcast-show-card:focus-visible .podcast-show-art { box-shadow: 0 20px 44px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .14); }
+.podcast-show-art img { transition: transform .3s ease; }
+.podcast-show-card:hover .podcast-show-art img { transform: scale(1.04); }
+.podcast-show-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 0 2px; }
+.podcast-show-text b { font-size: 14.5px; font-weight: 700; line-height: 1.25; color: #f5f5f7; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.podcast-show-text small { font-size: 12px; color: rgba(255, 255, 255, .5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Row lists: shows, charts, search results */
+.pod-show-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.pod-show-row { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .06); background: rgba(255, 255, 255, .035); min-width: 0; }
+.pod-show-row:hover { background: rgba(255, 255, 255, .06); }
+.pod-show-row .pod-rank { flex: none; min-width: 24px; text-align: right; color: rgba(255, 255, 255, .4); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.pod-show-row-art { width: 56px; height: 56px; border-radius: 12px; }
+.pod-show-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; }
+.pod-show-main b { font-size: 14.5px; font-weight: 700; color: #f5f5f7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pod-show-main small { font-size: 12px; color: rgba(255, 255, 255, .5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pod-show-row-actions { flex: none; display: flex; align-items: center; gap: 6px; }
+.podcasts-page .pod-follow { flex: none; height: 32px; padding: 0 13px; border: 1px solid rgba(255, 255, 255, .17); border-radius: 999px; background: rgba(255, 255, 255, .08); color: #f5f5f7; font-size: 12px; font-weight: 650; white-space: nowrap; cursor: pointer; }
+.podcasts-page .pod-follow:hover { background: rgba(255, 255, 255, .16); }
+.podcasts-page .pod-follow.is-following { color: rgba(255, 255, 255, .64); background: transparent; }
+.podcasts-page .pod-row-follow { border-color: transparent; background: transparent; padding: 0 4px; }
+.pod-open-show { flex: none; display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 10px; border-radius: 999px; color: rgba(255, 255, 255, .7); font-size: 12px; font-weight: 650; white-space: nowrap; cursor: pointer; }
+.pod-open-show:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+.pod-open-show svg { width: 13px; height: 13px; }
+.podcast-section-note { margin: -6px 0 12px; font-size: 11.5px; color: rgba(255, 255, 255, .44); }
+.podcast-muted { margin: 4px 0; font-size: 13.5px; line-height: 1.5; color: rgba(255, 255, 255, .55); }
+.podcast-load-error { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.podcast-load-error p { margin: 0; font-size: 13.5px; color: rgba(255, 255, 255, .6); }
+/* Continue rows */
+.podcast-continue-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.podcast-continue-row { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, .07); background: rgba(255, 255, 255, .035); }
+.podcast-continue-row.is-now { border-color: rgba(255, 255, 255, .2); background: rgba(255, 255, 255, .06); }
+.podcast-continue-art { width: 64px; height: 64px; border-radius: 12px; }
+.podcast-continue-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.podcast-continue-text b { font-size: 14.5px; font-weight: 700; color: #f5f5f7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.podcast-continue-text small { font-size: 12px; color: rgba(255, 255, 255, .52); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.podcast-continue-bar { display: block; height: 3px; width: min(360px, 100%); margin-top: 2px; border-radius: 999px; background: rgba(255, 255, 255, .12); overflow: hidden; }
+.podcast-continue-bar i { display: block; height: 100%; border-radius: inherit; background: #f5f5f7; }
+.podcasts-page .podcast-continue-go { flex: none; display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 16px; border: 0; border-radius: 999px; background: #f5f5f7; color: #09090b; font-size: 13px; font-weight: 700; cursor: pointer; }
+.podcast-continue-go:hover { background: #fff; }
+.podcast-continue-go svg { width: 14px; height: 14px; }
+/* Episodes in the page */
+.podcasts-page .podcast-episode-list { margin: 0; padding: 0; width: 100%; max-width: 920px; }
+.podcasts-page .podcast-episode-list li + li { border-top-color: rgba(255, 255, 255, .07); }
+.podcasts-page .podcast-episode-list .pod-ep { padding: 12px 6px; }
+.podcasts-page .podcast-episode-list .pod-art { width: 48px; height: 48px; border-radius: 12px; }
+.podcasts-page .podcast-yt-art { width: 76px; height: 43px; border-radius: 8px; }
+.podcasts-page .pod-yt-play { gap: 5px; }
+.podcasts-page .pod-yt-play svg { width: 12px; height: 12px; }
+/* Search */
+.podcast-search-panel { display: flex; flex-direction: column; gap: 14px; }
+.podcast-search-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.podcast-search-source { margin: 0; flex: none; }
+.podcast-search-input { flex: 1; min-width: min(280px, 100%); height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .12); background: rgba(255, 255, 255, .06); color: #f5f5f7; font: inherit; font-size: 14px; outline: none; }
+.podcast-search-input:focus { border-color: rgba(255, 255, 255, .35); background: rgba(255, 255, 255, .085); }
+.podcast-search-types { margin: 0; }
+.podcast-search-count { margin: 0; font-size: 12px; color: rgba(255, 255, 255, .46); }
+.podcast-search-results { min-height: 40px; }
+.podcasts-page .music-hero-avatar .music-art { width: 100%; height: 100%; border-radius: inherit; }
+.podcasts-page .music-hero .music-hero-action.pod-open { text-decoration: none; }
+.podcasts-page .music-hero .pod-follow.music-hero-action { height: 42px; min-height: 42px; padding: 0 18px; font-size: 13.5px; }
+body.is-phone .podcasts-page .music-hero .pod-follow.music-hero-action { height: 36px; min-height: 36px; padding: 0 14px; font-size: 12px; }
+body.is-phone .podcasts-page .podcast-show-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+body.is-phone .podcast-show-art { border-radius: 14px; }
+body.is-phone .pod-show-row { flex-wrap: nowrap; padding: 8px; gap: 10px; }
+body.is-phone .pod-show-row-art { width: 48px; height: 48px; border-radius: 10px; }
+body.is-phone .pod-show-main b { font-size: 13.5px; }
+body.is-phone .pod-show-main small { font-size: 11.5px; }
+body.is-phone .pod-show-row-actions .pod-row-follow { display: none; }
+body.is-phone .pod-open-show { padding: 0 6px; }
+body.is-phone .pod-open-show span { display: none; }
+body.is-phone .podcast-continue-row { padding: 10px; gap: 12px; }
+body.is-phone .podcast-continue-art { width: 54px; height: 54px; border-radius: 10px; }
+body.is-phone .podcast-continue-go { padding: 0 12px; height: 36px; }
+body.is-phone .podcast-continue-go span { display: none; }
+body.is-phone .podcast-search-controls { align-items: stretch; flex-direction: column; gap: 10px; }
+body.is-phone .podcast-search-source { align-self: flex-start; }
+body.is-phone .podcast-search-input { flex: none; width: 100%; height: 46px; font-size: 16px; }
+body.is-phone .podcast-search-types { overflow-x: auto; }
+/* Phone dock title/art can open Podcasts too */
+button.pod-name { width: 100%; align-self: flex-start; max-width: 100%; padding: 0; border: 0; background: transparent; text-align: left; cursor: pointer; }
+button.pod-art { padding: 0; border: 0; cursor: pointer; }
+
+/* Podcasts page: the Music page's section-ul grid rule would otherwise turn our lists into columns. */
+.podcasts-page .music-artist-section ul.podcast-show-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 24px 20px; padding: 0; }
+.podcasts-page .music-artist-section ul.pod-show-list,
+.podcasts-page .music-artist-section ul.podcast-continue-list { display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding: 0; }
+.podcasts-page .music-artist-section ul.pod-list { display: block; grid-template-columns: none; padding: 0; }
+body.is-phone .podcasts-page .music-artist-section ul.podcast-show-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
