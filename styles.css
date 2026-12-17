@@ -5523,6 +5523,7 @@ body.is-phone .reels-search-input { font-size: 16px; }
 .radio-remove { flex: none; opacity: .7; }
 .radio-remove:hover { opacity: 1; }
 .music-now-radio.is-on { color: #f5f5f7; background: rgba(245, 245, 247, .14); border-radius: 50%; }
+.music-now-shuffle.is-on { color: #f5f5f7; background: rgba(245, 245, 247, .14); border-radius: 50%; }
 /* Inside the Music menu, "Open music" would open the menu you're in: its room goes to Radio. */
 .music-menu .music-now.is-menu .music-now-open { display: none; }
 /* Chart stations (notes/plans/chart-stations.md): Music → Charts. */
@@ -6149,6 +6150,7 @@ body.music-big-open { overflow: hidden; }
 #music-dock.is-big .music-now-controls .music-now-play svg { width: 24px; height: 24px; }
 #music-dock.is-big .music-now-controls .music-now-prev svg, #music-dock.is-big .music-now-controls .music-now-next svg { width: 23px; height: 23px; }
 #music-dock.is-big .music-now-radio.is-on { background: rgba(255, 255, 255, .16); color: #fff; }
+#music-dock.is-big .music-now-shuffle.is-on { background: rgba(255, 255, 255, .16); color: #fff; }
 #music-dock.is-big .music-now-lyrics.is-on { background: rgba(255, 255, 255, .16); color: #fff; }
 #music-dock.is-big .music-volume-wrap { position: static; display: inline-flex; align-items: center; gap: 6px; }
 #music-dock.is-big .music-volume-pop,
@@ -6859,6 +6861,16 @@ body.is-phone .music-page .music-hero-avatar .fart.is-icon .fart-name { font-siz
   box-shadow: 0 6px 16px rgba(0, 0, 0, .35); transition: background .16s ease, transform .16s ease;
 }
 .music-card-more:hover { background: rgba(8, 8, 11, .85); transform: scale(1.05); }
+.music-card-shuffle {
+  position: absolute; top: 8px; right: 8px; z-index: 3; width: 32px; height: 32px;
+  display: inline-flex; align-items: center; justify-content: center; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .2); background: rgba(8, 8, 11, .62); color: #fff;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .35); transition: background .16s ease, transform .16s ease;
+}
+.music-card-shuffle:hover, .music-card-shuffle:focus-visible { background: #f5f5f7; color: #0b0b0d; transform: scale(1.05); }
+.music-card-shuffle svg { width: 15px; height: 15px; }
+.music-card-shuffle:disabled { opacity: .45; cursor: default; transform: none; }
 .music-queue-menu { padding: 6px; min-width: 178px; z-index: 190; border-radius: 12px; background: #0c0c0f; border-color: rgba(255, 255, 255, .12); }
 .music-queue-menu-item {
   width: 100%; height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 12px;
@@ -6879,8 +6891,9 @@ body.is-phone .music-page .music-hero-avatar .fart.is-icon .fart-name { font-siz
 body.is-phone .music-page .music-hero-action { height: 36px; min-height: 36px; padding: 0 14px; font-size: 12px; }
 body.is-phone .music-page .music-track-li .music-track { padding: 8px 2px 8px 8px; gap: 8px; }
 
-/* Full-screen controls: Up next only appears in full screen. */
-#music-dock:not(.is-big) .music-now-queue { display: none !important; }
+/* Full-screen controls: Up next and Shuffle only appear in full screen. */
+#music-dock:not(.is-big) .music-now-queue,
+#music-dock:not(.is-big) .music-now-shuffle { display: none !important; }
 #music-dock.is-big .music-now-queue.is-on { background: rgba(255, 255, 255, .16); color: #fff; }
 
 /* Full-screen Up next: the dock shifts left while the panel sits on the right (like Lyrics). */

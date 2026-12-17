@@ -122,6 +122,7 @@ import { dockForSync as tiktokDockForSync, isDocked as isTikTokDocked, moveDock 
 import { ageDays as videoAge, musicVideos, recentVideos, videoSearchUrl, videoSongTitle } from './music-videos.js';
 import { QUICK_SKIP, chartLabel, creditLead, stationQueue, stationsOf, dropArtist, pickRadioVideo, songKey, markHeard, mixRadio, nextSeedArtist, radioNeedsMore, readHeard, refillRadio, removeFromRadio, roundRobin } from './song-radio.js';
 import { addTracks as queueAddTracks, cleanTrack, dragMove as queueDragMove, moveItem as queueMoveItem, readQueue, removeAt as queueRemoveAt, takeNext as queueTakeNext } from './music-queue.js';
+import { nextShuffleStep, readShuffleState, shuffleAround, shuffledIndices } from './music-shuffle.js';
 import { HISTORY_LIMIT, addPlay as historyAddPlay, historyYears, latestUnfinished, progressFraction, pruneHistory, recapOf, recentSongs } from './music-history.js';
 import { MUSIC_SEARCH_TTL, deezerArtistSearchUrl, mbAlbumSearchUrl, parseAlbumSearch, parseArtistSearch, searchLocal, youtubeSongs } from './music-search.js';
 import { MUSIC_GENRE_TTL, MUSIC_GENRES_TTL, genreListUrl, genreTracksUrl, parseGenreTracks, parseGenres } from './music-explore.js';
@@ -11721,6 +11722,36 @@ function musicToggle() {
   saveMusic();
 }
 
+/** The next or previous song in the shuffled collection, without changing it yet. */
+function musicShuffleTarget(delta) {
+  if (!musicState?.shuffle) return null;
+  const n = musicState.tracks?.length || 0;
+  if (n < 2) return null;
+  return nextShuffleStep({ order: musicState.shuffleOrder, pos: musicState.shufflePos }, n, delta);
+}
+function musicPlayShuffleTarget(target) {
+  if (!musicState || !target) return;
+  beginMusic(musicGroupFromState(), musicAlbumFromState(), musicState.tracks, target.index, 0, { shuffleState: { order: target.order, pos: target.pos } });
+}
+/** Shuffle on/off for what is playing now: current song stays put; turning it off returns to normal order. */
+function musicToggleShuffle() {
+  const state = musicState;
+  if (!state || state.radio || state.videos || state.queueItem) return;
+  const n = state.tracks?.length || 0;
+  if (n < 2) return;
+  if (state.shuffle) {
+    state.shuffle = false;
+    state.shuffleOrder = [];
+    state.shufflePos = 0;
+  } else {
+    state.shuffleOrder = shuffleAround(state.index, n);
+    state.shufflePos = 0;
+    state.shuffle = true;
+  }
+  paintMusic();
+  refreshMusicQueuePanel();
+}
+
 function musicStep(delta) {
   if (!musicState) return;
   // Songs waiting in the queue play before the album, list or radio carries on.
@@ -11734,7 +11765,12 @@ function musicStep(delta) {
     return;
   }
   if (musicState.radio && radio) { radioStep(delta); return; }
-  const button = musicState.list ? musicPlayer?.stripButtons?.[delta < 0 ? 0 : 2] : null;
+  if (musicState.shuffle) {
+    const target = musicShuffleTarget(delta);
+    if (target) musicPlayShuffleTarget(target);
+    return;
+  }
+  const button = musicState.list && !musicState.solo ? musicPlayer?.stripButtons?.[delta < 0 ? 0 : 2] : null;
   if (button && !button.hidden) { button.click(); return; }
   if (musicState.tracks.length) {
     const index = Math.max(0, Math.min(musicState.tracks.length - 1, musicState.index + delta));
@@ -11832,7 +11868,7 @@ function startMusicTimer() {
     }
     // The player's own playlist place, only when this music is a playlist (a queue of videos, like Music videos,
     // has none; the phone's ready-made player can still carry an old album's count).
-    const counter = musicState.list && !musicPlayer.stripButtons?.[1]?.hidden ? musicPlayer.stripButtons?.[1]?.textContent || '' : '';
+    const counter = musicState.list && !musicState.solo && !musicState.shuffle && !musicPlayer.stripButtons?.[1]?.hidden ? musicPlayer.stripButtons?.[1]?.textContent || '' : '';
     const shown = Number(counter.split('/')[0]);
     if (Number.isInteger(shown) && shown > 0 && musicState.tracks.length) {
       const index = shown - 1;
@@ -11916,15 +11952,25 @@ function beginMusic(group, album, tracks, index, at = 0, options = {}) {
   if (!options.keepQueue) { musicQueued = []; musicReturn = null; }
   const list = musicListOf(album);
   const queue = Array.isArray(tracks) ? tracks : [];
-  const chosen = Number.isInteger(index) ? Math.min(Math.max(0, index), Math.max(0, queue.length - 1)) : 0;
+  const canShuffle = !album.radio && !album.videos && queue.length > 1;
+  let shuffle = null;
+  if (canShuffle && options.shuffle) {
+    const order = shuffledIndices(queue.length);
+    shuffle = { order, pos: 0, index: order[0] };
+  } else if (canShuffle && options.shuffleState) {
+    const kept = readShuffleState(options.shuffleState, queue.length);
+    if (kept) shuffle = { order: kept.order, pos: kept.pos, index: kept.order[kept.pos] };
+  }
+  const chosen = shuffle ? shuffle.index : (Number.isInteger(index) ? Math.min(Math.max(0, index), Math.max(0, queue.length - 1)) : 0);
+  const useList = Boolean(list) && !shuffle;
   // A single (New from your artists) plays as one video, with no playlist.
   if (!list && !queue[chosen]?.id) { toast('This album has no YouTube playlist.'); return; }
   // Anything else chosen ends a Song radio.
   if (!album.radio) radio = null;
   const track = queue[chosen] || null;
-  const url = track
-    ? (list ? `https://www.youtube.com/watch?v=${track.id}&list=${list}&index=${chosen + 1}` : `https://www.youtube.com/watch?v=${track.id}`)
-    : `https://www.youtube.com/playlist?list=${list}`;
+  const url = useList
+    ? (track ? `https://www.youtube.com/watch?v=${track.id}&list=${list}&index=${chosen + 1}` : `https://www.youtube.com/playlist?list=${list}`)
+    : (track ? `https://www.youtube.com/watch?v=${track.id}` : `https://www.youtube.com/playlist?list=${list}`);
   const source = parseSource(url);
   if (!source.ok) { toast(source.error || "That music link can't play here."); return; }
   const volume = Number(musicState?.volume) || 100;
@@ -11953,13 +11999,20 @@ function beginMusic(group, album, tracks, index, at = 0, options = {}) {
     // Song radio (notes/plans/song-radio.md): Next/Previous and the end of a song follow the radio.
     radio: Boolean(album.radio),
     queueItem: Boolean(options.queueItem),
+    // Shuffle (notes/plans/music-shuffle.md): order of track indices and where we are in it.
+    shuffle: Boolean(shuffle),
+    shuffleOrder: shuffle ? shuffle.order : [],
+    shufflePos: shuffle ? shuffle.pos : 0,
+    // A playlist album played as one video at a time (shuffled) instead of YouTube's own playlist order.
+    solo: Boolean(list) && !useList,
   };
   // The dock shows Play until YouTube says the song is playing: the iPhone can refuse to start it,
   // and a Pause button over a silent player made the first tap do nothing (plan notes/plans/phone-music.md).
   musicPaused = true;
   musicPendingSeek = Number(at) || 0;
   if (reuse) {
-    musicPlayer.loadNow({ id: track?.id || '', list, index: track && list ? chosen : 0 }, { muted, volume });
+    const loadList = useList ? list : '';
+    musicPlayer.loadNow({ id: track?.id || '', list: loadList, index: track && loadList ? chosen : 0 }, { muted, volume });
     if (podcastAudio && !podcastAudio.paused) podcastAudio.pause();
     drawMusicDock();
   } else {
@@ -12008,12 +12061,17 @@ function musicEnded() {
   }
   if (musicState.radio && radio) { radioEnded(); return; }
   if (musicState.queueItem) { resumeMusicReturn(); return; }
-  if (!musicState.list && musicState.tracks.length > musicState.index + 1) {
-    beginMusic(musicGroupFromState(), musicAlbumFromState(), musicState.tracks, musicState.index + 1, 0);
+  if (musicState.shuffle) {
+    const target = musicShuffleTarget(1);
+    if (target) musicPlayShuffleTarget(target);
     return;
   }
   const tracks = musicState.tracks || [];
-  if (musicState.list && (tracks.length === 0 || tracks.length > musicState.index + 1)) return;
+  if ((musicState.solo || !musicState.list) && tracks.length > musicState.index + 1) {
+    beginMusic(musicGroupFromState(), musicAlbumFromState(), tracks, musicState.index + 1, 0);
+    return;
+  }
+  if (musicState.list && !musicState.solo && (tracks.length === 0 || tracks.length > musicState.index + 1)) return;
   // The album, list or single reached its last song.
   updateMusicProgress({ finished: true, force: true, at: length || undefined });
   musicPaused = true;
@@ -12031,6 +12089,15 @@ function musicAlbumForTrack(track) {
 function rememberMusicReturn() {
   if (!musicState) { musicReturn = null; return; }
   if (musicState.radio && radio) { musicReturn = { type: 'radio' }; return; }
+  if (musicState.shuffle) {
+    const target = musicShuffleTarget(1);
+    if (target && Array.isArray(musicState.tracks)) {
+      const album = musicAlbumFromState();
+      album.radio = false;
+      musicReturn = { type: 'tracks', group: musicGroupFromState(), album, tracks: musicState.tracks.slice(), next: target.index, shuffleState: { order: target.order, pos: target.pos } };
+      return;
+    }
+  }
   const next = musicState.index + 1;
   if (Array.isArray(musicState.tracks) && musicState.tracks.length > next) {
     const album = musicAlbumFromState();
@@ -12044,7 +12111,7 @@ function resumeMusicReturn() {
   if (!back) { refreshMusicQueuePanel(); return; }
   if (back.type === 'radio') { if (radio) radioPlay(radio.index + 1); return; }
   if (back.type === 'tracks' && back.tracks?.[back.next]) {
-    beginMusic(back.group, back.album, back.tracks, back.next, 0);
+    beginMusic(back.group, back.album, back.tracks, back.next, 0, back.shuffleState ? { shuffleState: back.shuffleState } : {});
   }
 }
 function startQueueItem(track) {
@@ -12255,13 +12322,38 @@ function musicSourceUpcoming() {
     });
     return { heading: radio.tuner ? `${radio.start}` : `Next on ${radioTitle()}`, rows };
   }
+  const shuffleRows = (tracksList, group, album, kept, from) => {
+    const list = [];
+    for (let at = from; at < kept.order.length && list.length < 8; at += 1) {
+      const track = tracksList[kept.order[at]];
+      if (!track) continue;
+      list.push({
+        key: `s:${at}:${track.id || ''}:${track.title || ''}:${track.artist || ''}`,
+        title: track.title || 'Song', artist: track.artist || '', cover: track.cover || '',
+        play: () => beginMusic(group, album, tracksList, kept.order[at], 0, { shuffleState: { order: kept.order.slice(), pos: at } }),
+      });
+    }
+    return list;
+  };
   if (musicState.queueItem) {
     const back = musicReturn;
     if (back?.type === 'tracks' && back.tracks?.[back.next]) {
+      const name = musicAlbumTitle(musicState.artist || '', back.album.name || 'this list') || 'this list';
+      if (back.shuffleState) {
+        const kept = readShuffleState(back.shuffleState, back.tracks.length);
+        if (kept) return { heading: `Next on ${name}`, rows: shuffleRows(back.tracks, back.group, back.album, kept, kept.pos) };
+      }
       back.tracks.slice(back.next, back.next + 8).forEach((track, offset) => addTrack(track, () => beginMusic(back.group, back.album, back.tracks, back.next + offset, 0)));
-      return { heading: `Next on ${musicAlbumTitle(musicState.artist || '', back.album.name || 'this list') || 'this list'}`, rows };
+      return { heading: `Next on ${name}`, rows };
     }
     return { heading: '', rows };
+  }
+  if (!musicState.radio && musicState.shuffle && Array.isArray(musicState.tracks) && musicState.tracks.length > 1) {
+    const kept = readShuffleState({ order: musicState.shuffleOrder, pos: musicState.shufflePos }, musicState.tracks.length);
+    if (kept) {
+      const name = musicAlbumTitle(musicState.artist || '', musicState.albumName || '');
+      return { heading: `Next on ${name || 'this list'}`, rows: shuffleRows(musicState.tracks, musicGroupFromState(), musicAlbumFromState(), kept, kept.pos + 1) };
+    }
   }
   if (!musicState.radio && Array.isArray(musicState.tracks) && musicState.tracks.length > musicState.index + 1) {
     musicState.tracks.slice(musicState.index + 1, musicState.index + 9).forEach((track, offset) => {
@@ -12276,7 +12368,7 @@ function musicUpNextSignature() {
   if (!musicState || !musicQueueOpen) return '';
   const up = musicSourceUpcoming();
   return [musicState.index, musicState.queueItem ? 'q' : '', musicState.tracks?.length || 0, musicState.list || '', musicState.radio ? 'r' : '', radio?.index ?? '', radio?.queue?.length || 0,
-    musicQueued.map((t) => t.id).join(','), up.rows.map((r) => r.key).join('|'), musicState.queueItem ? (musicReturn?.next ?? '') : '', musicState.queueItem ? (musicReturn?.type || '') : '', musicState.tracks?.[musicState.index]?.id || musicState.trackTitle || ''].join('~');
+    musicQueued.map((t) => t.id).join(','), up.rows.map((r) => r.key).join('|'), musicState.queueItem ? (musicReturn?.next ?? '') : '', musicState.queueItem ? (musicReturn?.type || '') : '', musicState.tracks?.[musicState.index]?.id || musicState.trackTitle || '', musicState.shuffle ? 'sh' : '', musicState.shufflePos ?? '', (musicState.shuffleOrder || []).join(','), musicReturn?.shuffleState ? `${musicReturn.shuffleState.pos}:${musicReturn.shuffleState.order.join(',')}` : ''].join('~');
 }
 function drawMusicUpNext() {
   if (!musicQueueOpen || !musicState) return;
@@ -12704,9 +12796,57 @@ function musicSavedSongs() {
 }
 const musicSongsGroup = () => ({ channel: { name: 'Your Songs', input: '' }, albums: [] });
 /** Plays the saved songs list from one row: the rest follow in order, like an album. */
-function musicPlaySavedSongs(songs, index = 0) {
+function musicPlaySavedSongs(songs, index = 0, options = {}) {
   if (!songs?.length) return;
-  beginMusic(musicSongsGroup(), { input: 'songs:', name: 'Songs', poster: songs[0].cover || '' }, songs, index, 0);
+  beginMusic(musicSongsGroup(), { input: 'songs:', name: 'Songs', poster: songs[0].cover || '' }, songs, index, 0, options);
+}
+/** Starts a shuffled album, playlist or known list of songs. A playlist whose songs aren't read yet is read first. */
+async function musicStartShuffle(group, album, tracks, { button = null } = {}) {
+  if (button?.disabled) return;
+  let ready = (Array.isArray(tracks) ? tracks : []).filter((track) => track?.id);
+  if (ready.length < 2) {
+    const list = musicListOf(album);
+    if (!list) { if (ready.length === 1) beginMusic(group, album, ready, 0, 0); else toast('There are no songs to shuffle here.'); return; }
+    if (button) button.disabled = true;
+    try {
+      const cached = musicTracks.get(list);
+      if (cached?.tracks?.length) ready = cached.tracks;
+      else {
+        const data = await loadYouTubePlaylist(list);
+        musicTracks.set(list, { tracks: data.tracks, title: data.title });
+        ready = data.tracks;
+      }
+    } catch {
+      toast("Couldn't load this playlist to shuffle it.");
+      return;
+    } finally {
+      if (button) button.disabled = false;
+    }
+  }
+  if (!ready.length) { toast('There are no songs to shuffle here.'); return; }
+  if (ready.length === 1) { beginMusic(group, album, ready, 0, 0); return; }
+  beginMusic(group, album, ready, 0, 0, { shuffle: true });
+}
+/** Artist page Shuffle: the artist's Top songs (Deezer), each resolved to its YouTube video, played at random. */
+async function musicShuffleArtist(group, button = null) {
+  if (button?.disabled) return;
+  const name = group.channel.name;
+  if (button) button.disabled = true;
+  try {
+    const deezer = await falDeezer(name).catch(() => null);
+    const top = deezer?.id ? await falTop(deezer.id).catch(() => null) : null;
+    if (!top?.length) { toast(`No songs found to shuffle for ${capsToTitle(name)}.`); return; }
+    const resolved = await Promise.all(top.slice(0, 8).map((track) => resolveTrackVideo({
+      title: track.title, artist: track.artist || name, album: track.album || '', cover: track.cover || '',
+    }).catch(() => null)));
+    const songs = resolved.filter(Boolean);
+    if (!songs.length) { toast(`No playable songs found to shuffle for ${capsToTitle(name)}.`); return; }
+    const album = { input: `artist:${artistKey(name)}`, name: `${capsToTitle(name)} · Top songs`, poster: songs[0].cover || '' };
+    if (songs.length < 2) beginMusic(group, album, songs, 0, 0);
+    else beginMusic(group, album, songs, 0, 0, { shuffle: true });
+  } finally {
+    if (button) button.disabled = false;
+  }
 }
 function musicSongsTab(songs) {
   if (!songs.length) {
@@ -13613,14 +13753,18 @@ function artistPlaylistsSection(group) {
     if (!playlists?.length) { section.hidden = true; return; }
     list.replaceChildren(...playlists.map((playlist) => {
       const title = capsToTitle(playlist.title);
-      return el('li', { class: 'music-cover-li' }, el('button', {
-        type: 'button', class: `music-artist-pick music-cover-card music-playlist-card music-tone-${musicTone(playlist.title)}`, title: `Play ${title}`,
-        on: { click() {
-          beginMusic(group, { input: playlist.url, name: `${group.channel.name} · ${playlist.title}`, poster: playlist.cover || '' }, [], 0, 0);
-        } },
-      },
-      el('span', { class: 'music-cover-art' }, musicArt(playlist.cover || '', playlist.title, 'music-cover'), el('span', { class: 'music-hover-play' }, icon('play', 18))),
-      el('span', { class: 'music-artist-text' }, el('b', { textContent: title }), el('small', { textContent: playlist.count || 'Playlist' }))));
+      const album = { input: playlist.url, name: `${group.channel.name} · ${playlist.title}`, poster: playlist.cover || '' };
+      return el('li', { class: 'music-cover-li music-playlist-li' },
+        el('button', {
+          type: 'button', class: `music-artist-pick music-cover-card music-playlist-card music-tone-${musicTone(playlist.title)}`, title: `Play ${title}`,
+          on: { click() { beginMusic(group, album, [], 0, 0); } },
+        },
+        el('span', { class: 'music-cover-art' }, musicArt(playlist.cover || '', playlist.title, 'music-cover'), el('span', { class: 'music-hover-play' }, icon('play', 18))),
+        el('span', { class: 'music-artist-text' }, el('b', { textContent: title }), el('small', { textContent: playlist.count || 'Playlist' }))),
+        el('button', {
+          type: 'button', class: 'music-card-shuffle', title: `Shuffle ${title}`, aria: { label: `Shuffle ${title}` },
+          on: { click(event) { event.stopPropagation(); musicStartShuffle(group, album, [], { button: event.currentTarget }); } },
+        }, icon('shuffle', 15)));
     }));
     section.hidden = false;
   };
@@ -14991,6 +15135,9 @@ function musicControls({ compact = false } = {}) {
   play.classList.add('music-now-play');
   const next = iconButton('next', 'Next song', () => musicStep(1));
   next.classList.add('music-now-next');
+  const shuffle = iconButton('shuffle', 'Shuffle off', musicToggleShuffle);
+  shuffle.classList.add('music-now-shuffle');
+  shuffle.setAttribute('aria-pressed', 'false');
   const mute = iconButton('sound', 'Volume', () => {});
   mute.classList.add('music-now-mute');
   const volumePop = el('div', { class: 'music-volume-pop', hidden: true, role: 'dialog', aria: { label: 'Music volume' } }, musicVolumeInput());
@@ -15019,7 +15166,7 @@ function musicControls({ compact = false } = {}) {
   queueButton.setAttribute('aria-expanded', String(musicQueueOpen));
   const expand = iconButton('expand', 'Full screen', musicToggleBig);
   expand.classList.add('music-now-expand');
-  return el('span', { class: 'music-now-controls' }, prev, play, next, el('span', { class: 'music-controls-break', aria: { hidden: 'true' } }), volumeWrap, lyrics, radioButton, add, queueButton, expand, open, close);
+  return el('span', { class: 'music-now-controls' }, prev, play, next, shuffle, el('span', { class: 'music-controls-break', aria: { hidden: 'true' } }), volumeWrap, lyrics, radioButton, add, queueButton, expand, open, close);
 }
 
 /* Lyrics (hand-off notes: notes/plans/lyrics.md). The words for the song playing, from LRCLIB:
@@ -15633,6 +15780,17 @@ function paintMusic() {
     node.disabled = !state;
     node.classList.toggle('is-on', Boolean(state?.radio));
   }
+  for (const node of document.querySelectorAll('.music-now-shuffle')) {
+    const usable = Boolean(state && !state.radio && !state.videos && !state.queueItem && (state.tracks?.length || 0) > 1);
+    node.hidden = !usable;
+    node.disabled = !usable;
+    const on = Boolean(usable && state.shuffle);
+    node.classList.toggle('is-on', on);
+    node.setAttribute('aria-pressed', String(on));
+    const label = on ? 'Shuffle on' : 'Shuffle off';
+    node.title = label;
+    node.setAttribute('aria-label', label);
+  }
   for (const node of document.querySelectorAll('.music-now-mute')) {
     node.replaceChildren(icon(state?.muted ? 'muted' : 'sound'));
     node.title = 'Volume';
@@ -15827,7 +15985,9 @@ function buildMusicPage({ keepScroll = false } = {}) {
     if (musicRootTab === 'artists') {
       heroActions = el('button', { type: 'button', class: 'music-hero-action music-recap-open', title: 'Listening recap', on: { click: () => openMusicHistory('recap') } }, icon('history', 16), el('span', { textContent: 'Recap' }));
     } else if (musicRootTab === 'songs' && songs.length) {
-      heroActions = el('button', { type: 'button', class: 'music-hero-action is-primary music-songs-play', title: 'Play all saved songs', on: { click: () => musicPlaySavedSongs(songs, 0) } }, icon('play', 16), el('span', { textContent: 'Play all' }));
+      heroActions = el('div', { class: 'music-hero-pills' },
+        el('button', { type: 'button', class: 'music-hero-action is-primary music-songs-play', title: 'Play all saved songs', on: { click: () => musicPlaySavedSongs(songs, 0) } }, icon('play', 16), el('span', { textContent: 'Play all' })),
+        el('button', { type: 'button', class: 'music-hero-action music-songs-shuffle', title: 'Shuffle saved songs', on: { click: () => musicPlaySavedSongs(songs, 0, { shuffle: true }) } }, icon('shuffle', 16), el('span', { textContent: 'Shuffle' })));
     } else if (musicRootTab === 'charts') {
       heroActions = el('button', { type: 'button', class: 'music-radio-start music-tuner-open', title: 'Create your own station', on: { click: () => openMusicTuner() } }, icon('tuner', 16), el('span', { textContent: 'Create a station' }));
     }
@@ -15873,6 +16033,7 @@ function buildMusicPage({ keepScroll = false } = {}) {
     heroClass = 'is-artist';
     heroActions = el('div', { class: 'music-hero-pills' },
       el('button', { type: 'button', class: 'music-radio-start', on: { click(event) { startRadio(group.channel.name, { button: event.currentTarget }); } } }, icon('radio', 16), el('span', { textContent: 'Radio' })),
+      el('button', { type: 'button', class: 'music-hero-action music-artist-shuffle', title: 'Shuffle top songs', on: { click(event) { musicShuffleArtist(group, event.currentTarget); } } }, icon('shuffle', 16), el('span', { textContent: 'Shuffle' })),
       artistSamplesButton(group));
     const albumsSection = !group.albums.length ? null : el('section', { class: 'music-artist-section music-cover-section' },
       el('h3', { class: 'music-section-title', textContent: 'Albums' }),
@@ -15949,11 +16110,6 @@ function buildMusicPage({ keepScroll = false } = {}) {
           const more = makeTrackMoreButton({ id: track.id, url: `https://www.youtube.com/watch?v=${track.id}`, title: track.title, artist: group.channel.name, album: albumName, cover });
           return el('li', { class: 'music-track-li' }, row, el('span', { class: 'music-row-actions' }, like, more));
         })));
-      const albumQueueTracks = cached.tracks.map((track) => queueTrackFromItem({ id: track.id, url: `https://www.youtube.com/watch?v=${track.id}`, title: track.title, artist: group.channel.name, album: albumName, cover: track.cover || album.poster || '' }));
-      heroActions = el('button', {
-        type: 'button', class: 'music-hero-action music-album-queue', title: 'Album queue options', aria: { label: 'Album queue options', haspopup: 'menu' },
-        on: { click(event) { event.stopPropagation(); openMusicQueueMenu(event.currentTarget, albumQueueTracks); } },
-      }, icon('more', 16), el('span', { textContent: 'Queue' }));
     } else if (cached?.error) {
       songs = musicEmpty({
         iconName: 'music',
@@ -15967,6 +16123,20 @@ function buildMusicPage({ keepScroll = false } = {}) {
       songs = musicEmpty({ iconName: 'music', title: 'Loading songs…', text: 'Reading the album track list.' });
       if (list && !musicTrackAsks.has(list) && !cached?.loading) loadMusicTracks(album, group);
     }
+    const albumQueueTracks = (cached?.tracks || []).map((track) => queueTrackFromItem({ id: track.id, url: `https://www.youtube.com/watch?v=${track.id}`, title: track.title, artist: group.channel.name, album: albumName, cover: track.cover || album.poster || '' }));
+    heroActions = el('div', { class: 'music-hero-pills' },
+      el('button', {
+        type: 'button', class: 'music-hero-action is-primary music-album-play', title: 'Play album',
+        on: { click() { beginMusic(group, album, cached?.tracks || [], 0, 0); } },
+      }, icon('play', 16), el('span', { textContent: 'Play' })),
+      el('button', {
+        type: 'button', class: 'music-hero-action music-album-shuffle', title: 'Shuffle this album',
+        on: { click(event) { musicStartShuffle(group, album, cached?.tracks || [], { button: event.currentTarget }); } },
+      }, icon('shuffle', 16), el('span', { textContent: 'Shuffle' })),
+      cached?.tracks?.length ? el('button', {
+        type: 'button', class: 'music-hero-action music-album-queue', title: 'Album queue options', aria: { label: 'Album queue options', haspopup: 'menu' },
+        on: { click(event) { event.stopPropagation(); openMusicQueueMenu(event.currentTarget, albumQueueTracks); } },
+      }, icon('more', 16), el('span', { textContent: 'Queue' })) : null);
     body = el('div', { class: 'music-stack' }, songs);
   }
   const back = mode === 'root' ? null : iconButton('back', 'Back', () => {
