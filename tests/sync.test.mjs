@@ -230,3 +230,54 @@ test('the Dock travels as one item; none from a device that never set it up', as
   assert.deepEqual(listsOf(doc, base).dock, { pins: ['a'], added: [], hidden: [] });
   assert.equal('dock' in listsOf({}, base), false);
 });
+
+
+test('Music Continue entries sync: newest 12, trimmed, and the newer change wins', () => {
+  const track = { id: 'abcdefghijk', url: 'https://www.youtube.com/watch?v=abcdefghijk', title: 'One', artist: 'Drake', album: 'Views', cover: 'https://img.test/1.jpg' };
+  const entry = (n, updatedAt, at = 30) => ({
+    key: `alb${n}`, albumInput: `alb${n}`, albumName: `Album ${n}`, artist: 'Drake', cover: 'https://img.test/a.jpg', title: 'One',
+    index: 0, at, length: 180, tracks: [track], videos: false, kind: 'list', updatedAt, finished: false,
+  });
+  const many = Object.fromEntries(Array.from({ length: 20 }, (_, i) => [`alb${i}`, entry(i, 1000 + i)]));
+  const items = itemsOf({ favorites: [], layouts: [], musicProgress: many });
+  const keys = Object.keys(items).filter((key) => key.startsWith('m:')).sort();
+  assert.equal(keys.length, 12);
+  assert.ok(keys.includes('m:alb19') && keys.includes('m:alb8') && !keys.includes('m:alb0') && !keys.includes('m:alb7'));
+  assert.deepEqual(items['m:alb19'].tracks, [track]);
+  // Round trip through the document and back, with the key restored.
+  const doc = stamp(items, {}, 5000);
+  const out = listsOf(doc, { favorites: [], layouts: [] });
+  assert.equal(Object.keys(out.musicProgress).length, 12);
+  assert.equal(out.musicProgress.alb19.key, 'alb19');
+  assert.equal(out.musicProgress.alb19.at, 30);
+  assert.equal(out.musicProgress.alb19.tracks[0].id, 'abcdefghijk');
+  // A malformed entry or one without playable tracks is skipped.
+  const bad = itemsOf({ favorites: [], layouts: [], musicProgress: { x: { tracks: [] }, y: { tracks: [{ id: 'bad' }], updatedAt: 5 } } });
+  assert.equal(Object.keys(bad).length, 0);
+  // Newer change wins, whichever device made it.
+  const laptop = { 'm:alb1': { t: 1000, v: entry(1, 1000, 30) } };
+  const phone = { 'm:alb1': { t: 2000, v: entry(1, 2000, 95) } };
+  assert.equal(merge(laptop, phone)['m:alb1'].v.at, 95);
+  assert.equal(merge(phone, laptop)['m:alb1'].v.at, 95);
+  // A doc with too many entries still gives at most 12 to the app, newest first by updatedAt.
+  const largeDoc = Object.fromEntries(Array.from({ length: 15 }, (_, i) => [`m:a${i}`, { t: 100 + i, v: entry(i, 5000 + i) }]));
+  const capped = listsOf(largeDoc, { favorites: [], layouts: [] }).musicProgress;
+  assert.equal(Object.keys(capped).length, 12);
+  assert.ok(capped.a14 && !capped.a0);
+});
+
+test('podcast progress travels as a Continue watching place', () => {
+  const places = {
+    'audio:https://cdn.test/episode.mp3': {
+      at: 620, length: 1800, saved: 77,
+      input: 'podcast:https://cdn.test/episode.mp3', name: 'Episode 1', from: 'Front Burner',
+    },
+  };
+  const items = itemsOf({ favorites: [], layouts: [], places });
+  assert.deepEqual(items['p:audio:https://cdn.test/episode.mp3'], {
+    at: 620, length: 1800, input: 'podcast:https://cdn.test/episode.mp3', name: 'Episode 1', from: 'Front Burner',
+  });
+  const out = listsOf(stamp(items, {}, 900), { favorites: [], layouts: [] });
+  assert.equal(out.places['audio:https://cdn.test/episode.mp3'].at, 620);
+  assert.equal(out.places['audio:https://cdn.test/episode.mp3'].from, 'Front Burner');
+});

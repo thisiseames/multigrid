@@ -12551,6 +12551,52 @@ function musicHistorySaveProgress(force = false) {
   if (!force && now - musicProgressWrite < 4000) return;
   musicProgressWrite = now;
   musicWriteLocal(MUSIC_PROGRESS_KEY, musicProgress);
+  try { window.dispatchEvent(new CustomEvent('multigrid:musicprogress', { detail: { force } })); } catch { /* not syncing */ }
+}
+/** Progress arriving from a paired device: newest 12 entries, their tracks and seconds. */
+function replaceMusicProgress(incoming) {
+  if (!incoming || typeof incoming !== 'object' || Array.isArray(incoming)) return false;
+  const next = {};
+  for (const [key, entry] of Object.entries(incoming)) {
+    if (!entry || typeof entry !== 'object' || !Array.isArray(entry.tracks)) continue;
+    const tracks = entry.tracks.filter((track) => track && /^[\w-]{11}$/.test(String(track.id || ''))).map((track) => ({
+      id: String(track.id),
+      url: /^https:\/\//.test(track.url || '') ? track.url : `https://www.youtube.com/watch?v=${track.id}`,
+      title: String(track.title || 'Song'),
+      artist: String(track.artist || ''),
+      album: String(track.album || ''),
+      cover: /^https:\/\//.test(track.cover || '') ? track.cover : `https://i.ytimg.com/vi/${track.id}/hqdefault.jpg`,
+    }));
+    if (!tracks.length) continue;
+    const albumInput = String(entry.albumInput || key || '');
+    if (!albumInput) continue;
+    next[albumInput] = {
+      ...entry,
+      key: albumInput,
+      albumInput,
+      albumName: String(entry.albumName || 'Music'),
+      artist: String(entry.artist || ''),
+      cover: /^https:\/\//.test(entry.cover || '') ? entry.cover : '',
+      title: String(entry.title || tracks[Math.min(tracks.length - 1, Math.max(0, Number(entry.index) || 0))]?.title || 'Music'),
+      index: Math.min(tracks.length - 1, Math.max(0, Math.floor(Number(entry.index) || 0))),
+      at: Math.max(0, Math.round(Number(entry.at) || 0)),
+      length: Math.max(0, Math.round(Number(entry.length) || 0)),
+      tracks,
+      videos: Boolean(entry.videos),
+      kind: String(entry.kind || 'single'),
+      updatedAt: Math.max(0, Number(entry.updatedAt) || 0),
+      finished: Boolean(entry.finished),
+    };
+  }
+  if (!Object.keys(next).length) {
+    if (!Object.keys(musicProgress).length) return false;
+    musicProgress = {};
+    musicHistorySaveProgress(true);
+    return true;
+  }
+  musicProgress = next;
+  musicHistorySaveProgress(true);
+  return true;
 }
 function musicProgressContext() {
   if (!musicState) return '';
@@ -24074,9 +24120,10 @@ $('today-button').addEventListener('click', () => {
 
 // Paired devices keep favorites and saved layouts the same. See sync.js.
 const syncStore = {
-  read: () => ({ ...syncedLists(), places: allPlaces(), taste: pickTaste(), tiktokDock: tiktokDockForSync(), dock: dockShared(loadDock()), artistTaste: artistTaste(), tiktokSeen: tiktokSeenMap(), shortsSeen: shortsSeenMap(), followStories: readThreads(), homeLayout: savedHomeLayout() }),
+  read: () => ({ ...syncedLists(), places: allPlaces(), musicProgress, taste: pickTaste(), tiktokDock: tiktokDockForSync(), dock: dockShared(loadDock()), artistTaste: artistTaste(), tiktokSeen: tiktokSeenMap(), shortsSeen: shortsSeenMap(), followStories: readThreads(), homeLayout: savedHomeLayout() }),
   write: (lists) => {
     replaceSynced(lists); replacePlaces(lists.places);
+    if (lists.musicProgress) replaceMusicProgress(lists.musicProgress);
     if (lists.taste) replacePickTaste(lists.taste);
     if (lists.artistTaste) replaceArtistTaste(lists.artistTaste);
     if (lists.tiktokSeen) writeTikTokSeen(mergeTikTokSeen(tiktokSeenMap(), lists.tiktokSeen));
@@ -24098,11 +24145,14 @@ const syncStore = {
     window.addEventListener('multigrid:followstories', () => watch('list'));
     window.addEventListener('multigrid:homelayout', () => watch('list'));
     onPlacesChange((now) => watch(now ? 'pause' : 'place'));
+    // Music Continue goes out quickly when you pause or close the player, and at most once a minute while playing.
+    window.addEventListener('multigrid:musicprogress', (event) => watch(event.detail?.force ? 'list' : 'place'));
   },
 };
 const syncCameIn = () => {
   ensureLiveFolder();
   refreshFavorites();
+  if (musicPageOpen) buildMusicPage({ keepScroll: true });
   if ($('sync-box').open) openSyncBox();
 };
 

@@ -21,7 +21,40 @@ const FORGET_DELETED = 90 * 24 * 3600 * 1000;
 const MAX_PLACES = 100;
 const MAX_PICKS = 200;
 const MAX_SEEN = 300;
+const MAX_MUSIC = 12;
 const PLACE_FIELDS = ['at', 'length', 'input', 'name', 'from', 'page'];
+
+/** One Music Continue entry, trimmed to what another device needs to resume it. */
+function syncMusicEntry(key, entry) {
+  if (!entry || typeof entry !== 'object' || !Array.isArray(entry.tracks)) return null;
+  const tracks = entry.tracks.filter((track) => track && /^[\w-]{11}$/.test(String(track.id || ''))).slice(0, 100).map((track) => ({
+    id: String(track.id),
+    url: /^https:\/\//.test(track.url || '') ? track.url : `https://www.youtube.com/watch?v=${track.id}`,
+    title: String(track.title || 'Song'),
+    artist: String(track.artist || ''),
+    album: String(track.album || ''),
+    cover: /^https:\/\//.test(track.cover || '') ? track.cover : '',
+  }));
+  const updatedAt = Number(entry.updatedAt);
+  if (!tracks.length || !Number.isFinite(updatedAt)) return null;
+  const albumInput = String(entry.albumInput || key || '');
+  if (!albumInput) return null;
+  return {
+    albumInput,
+    albumName: String(entry.albumName || 'Music'),
+    artist: String(entry.artist || ''),
+    cover: /^https:\/\//.test(entry.cover || '') ? entry.cover : '',
+    title: String(entry.title || ''),
+    index: Math.max(0, Math.floor(Number(entry.index) || 0)),
+    at: Math.max(0, Math.round(Number(entry.at) || 0)),
+    length: Math.max(0, Math.round(Number(entry.length) || 0)),
+    tracks,
+    videos: Boolean(entry.videos),
+    kind: String(entry.kind || 'single'),
+    updatedAt: Math.max(0, Math.round(updatedAt)),
+    finished: Boolean(entry.finished),
+  };
+}
 
 // The X folder always belongs to one device. YouTube subscriptions and TikTok follows can either
 // sync or stay local, chosen on each device (off is for setting up someone else's MG).
@@ -45,7 +78,7 @@ export function setSyncsSocial(on) {
 }
 
 /** Every favorite, saved layout and Continue watching place as keyed items. Local items stay here. */
-export function itemsOf({ favorites, layouts, places = {}, taste = null, tiktokDock = null, dock = null, artistTaste = null, tiktokSeen = null, shortsSeen = null, followStories = null, homeLayout = null }, { social = true } = {}) {
+export function itemsOf({ favorites, layouts, places = {}, taste = null, tiktokDock = null, dock = null, artistTaste = null, tiktokSeen = null, shortsSeen = null, followStories = null, homeLayout = null, musicProgress = {} }, { social = true } = {}) {
   const items = {};
   for (const { input, name, group, logo, poster, sources } of favorites) {
     if (isLocalFavorite({ input, group }, social)) continue;
@@ -62,6 +95,13 @@ export function itemsOf({ favorites, layouts, places = {}, taste = null, tiktokD
   for (const [key, point] of newest) {
     items[`p:${key}`] = Object.fromEntries(PLACE_FIELDS.filter((field) => point[field] !== undefined && point[field] !== '').map((field) => [field, point[field]]));
   }
+  // Music Continue: the newest 12 albums, playlists or singles (track, index, seconds) go to the other device.
+  const musicEntries = Object.entries(musicProgress && typeof musicProgress === 'object' ? musicProgress : {})
+    .map(([key, entry]) => [String(key), syncMusicEntry(key, entry)])
+    .filter(([, entry]) => entry)
+    .sort(([, a], [, b]) => b.updatedAt - a.updatedAt)
+    .slice(0, MAX_MUSIC);
+  for (const [key, entry] of musicEntries) items[`m:${key}`] = entry;
   // Pick One's taste (notes/plans/pick-one.md): the newest choices and Seen it marks, so The Multigrid Ten agrees
   // on every synced device.
   for (const pick of (taste?.picks ?? []).slice(-MAX_PICKS)) if (pick?.w && pick?.l) items[`tp:${pick.w}|${pick.l}|${pick.at || 0}`] = { w: pick.w, l: pick.l, at: pick.at || 0 };
@@ -128,6 +168,14 @@ export function listsOf(doc, { favorites, layouts }, { social = true } = {}) {
     .sort((x, y) => (y.savedAt || 0) - (x.savedAt || 0));
   // Places carry the time they last changed as "saved", so Continue watching keeps its order.
   const places = Object.fromEntries(live('p:').map(([key, entry]) => [key.slice(2), { ...entry.v, saved: entry.t }]));
+  // Music Continue entries: the newest 12 by when they were last played on a device.
+  const musicList = live('m:').map(([key, entry]) => {
+    const value = entry.v && typeof entry.v === 'object' ? entry.v : null;
+    if (!value) return null;
+    const progressKey = key.slice(2);
+    return [progressKey, { ...value, key: progressKey, updatedAt: Number(value.updatedAt) || entry.t || 0 }];
+  }).filter(Boolean).sort((a, b) => b[1].updatedAt - a[1].updatedAt).slice(0, MAX_MUSIC);
+  const musicProgress = Object.fromEntries(musicList);
   const taste = {
     picks: live('tp:').map(([, entry]) => entry.v).filter((pick) => pick?.w && pick?.l).sort((x, y) => (x.at || 0) - (y.at || 0)),
     seen: live('ts:').map(([key]) => key.slice(3)),
@@ -144,7 +192,7 @@ export function listsOf(doc, { favorites, layouts }, { social = true } = {}) {
   const home = doc.home?.v;
   return {
     ...(home && Array.isArray(home.order) ? { homeLayout: home } : {}),
-    favorites: [...added, ...kept], layouts: lays, places, taste, artistTaste, tiktokSeen, shortsSeen, followStories,
+    favorites: [...added, ...kept], layouts: lays, places, musicProgress, taste, artistTaste, tiktokSeen, shortsSeen, followStories,
     ...(social && Array.isArray(dock) ? { tiktokDock: dock } : {}),
     ...(shared && typeof shared === 'object' ? { dock: shared } : {}),
   };
