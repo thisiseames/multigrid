@@ -1,5 +1,5 @@
 {
- "updated": 1797467292887,
+ "updated": 1797468849690,
  "games": {
   "401873110": {
    "league": "NFL",
@@ -616,29 +616,6 @@
      "id": "0byKlahtybw",
      "title": "Hoffenheim Ends Bayern's Unbeaten Run! | HOFFENHEIM - FC BAYERN | Highlights | MD 13 – Bundesliga",
      "rank": 3
-    }
-   ]
-  },
-  "401910092": {
-   "league": "NBA",
-   "title": "76ers 100–118 Magic",
-   "start": 1797121800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "IEBLCIoFWio",
-     "title": "MAGIC at 76ERS | FULL GAME HIGHLIGHTS | December 12, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "sAJfVLkLtl4",
-     "title": "POSTGAME HIGHLIGHTS: ORLANDO MAGIC VS.PHILADELPHIA 76ERS 12.12.26 PRESENTED BY PLANET FITNESS",
-     "rank": 2
-    },
-    {
-     "id": "TTskC7a7sC4",
-     "title": "FULL GAME HIGHLIGHTS: ORLANDO MAGIC VS. PHILADELPHIA 76ERS 12.12.26",
-     "rank": 2
     }
    ]
   },
