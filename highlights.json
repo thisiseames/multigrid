@@ -1,5 +1,5 @@
 {
- "updated": 1797479793547,
+ "updated": 1797481367640,
  "games": {
   "401873110": {
    "league": "NFL",
@@ -1057,6 +1057,16 @@
      "id": "61HFtGpPtgo",
      "title": "SUNS at PISTONS | FULL GAME HIGHLIGHTS | December 16, 2026",
      "rank": 3.5
+    },
+    {
+     "id": "6cC60PY7z4E",
+     "title": "Devin Booker WENT OFF FOR 40 PTS | Player Highlights vs Detroit Pistons",
+     "rank": 0.5
+    },
+    {
+     "id": "M13ihcT3e3s",
+     "title": "Dillon Brooks went for 28 PTS | Player Highlights vs Detroit Pistons",
+     "rank": 0.5
     }
    ]
   },
@@ -1126,6 +1136,11 @@
      "rank": 3.5
     },
     {
+     "id": "uM97qtqpy1U",
+     "title": "Toronto Raptors vs. San Antonio | NBA Highlights",
+     "rank": 3
+    },
+    {
      "id": "lnmsF1ehrUc",
      "title": "Highlights: SPURS WIN SIXTH STRAIGHT WITH ROAD VICTORY IN TORONTO",
      "rank": 1.5
@@ -1152,6 +1167,11 @@
    "sources": "feeds",
    "videos": [
     {
+     "id": "YR0w7tu3xV4",
+     "title": "HEAT at GRIZZLIES | FULL GAME HIGHLIGHTS | December 16, 2026",
+     "rank": 3.5
+    },
+    {
      "id": "4B_Lw7aOPko",
      "title": "Cedric Coward Highlights vs Miami Heat",
      "rank": 1
@@ -1159,11 +1179,6 @@
     {
      "id": "_e_NFKmZwfU",
      "title": "Cam Spencer Highlights vs.  Miami Heat",
-     "rank": 1
-    },
-    {
-     "id": "Ae5T1tIxyz8",
-     "title": "Javon Small Highlights vs. Miami Heat",
      "rank": 1
     }
    ]
@@ -1173,14 +1188,49 @@
    "title": "Pelicans 113–114 Knicks",
    "start": 1797469200000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "1bL-rn-Is6E",
+     "title": "KNICKS at PELICANS | FULL GAME HIGHLIGHTS | December 16, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "jJrufNhaVxI",
+     "title": "Zion Williamson Highlights vs. New York Knicks 12/16/2026",
+     "rank": 1
+    },
+    {
+     "id": "AcC80YeuE0Q",
+     "title": "Jalen Green Highlights vs. New York Knicks 12/16/2026",
+     "rank": 1
+    }
+   ]
   },
   "401910127": {
    "league": "NBA",
    "title": "Thunder 113–102 Kings",
    "start": 1797469200000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "28dD2byA4sk",
+     "title": "KINGS at THUNDER | FULL GAME HIGHLIGHTS | December 16, 2026",
+     "rank": 3.5
+    }
+   ]
+  },
+  "401910128": {
+   "league": "NBA",
+   "title": "Rockets 122–111 Bucks",
+   "start": 1797471000000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "QFvZHenYGZg",
+     "title": "Highlights: Bucks 111 - Rockets 122 | 12.16.26",
+     "rank": 1.5
+    }
+   ]
   },
   "401932163": {
    "league": "Carabao Cup",
