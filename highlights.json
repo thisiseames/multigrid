@@ -1,55 +1,6 @@
 {
- "updated": 1797541208697,
+ "updated": 1797542789715,
  "games": {
-  "401873118": {
-   "league": "NFL",
-   "title": "Raiders 18–41 Chargers",
-   "start": 1797195900000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "nE0Zjrwqof4",
-     "title": "Los Angeles Chargers vs Las Vegas Raiders Game Highlights | 2026 NFL Season Week 14",
-     "rank": 3.5
-    },
-    {
-     "id": "NK02D5wMrtA",
-     "title": "Chargers vs. Raiders Full Game Highlights | 2026 Week 14",
-     "rank": 2
-    }
-   ]
-  },
-  "401873120": {
-   "league": "NFL",
-   "title": "49ers 27–12 Rams",
-   "start": 1797197100000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "zxG1F_ojnfU",
-     "title": "Los Angeles Rams vs. San Francisco 49ers Game Highlights | NFL 2026 Season Week 14",
-     "rank": 3.5
-    }
-   ]
-  },
-  "401873121": {
-   "league": "NFL",
-   "title": "Seahawks 38–10 Giants",
-   "start": 1797197100000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "KFD5SqnV2Aw",
-     "title": "New York Giants vs Seattle Seahawks Game Highlights | 2026 NFL Season Week 14",
-     "rank": 3.5
-    },
-    {
-     "id": "J-A9GhSLxyM",
-     "title": "Postgame Recap & Analysis: Giants vs. Seahawks | Week 14 | New York Giants",
-     "rank": 2
-    }
-   ]
-  },
   "401873122": {
    "league": "NFL",
    "title": "Packers 37–40 Bills",
@@ -1321,30 +1272,6 @@
     "title": "This Isn't Poch.... Crystal Palace 2-1 United Review",
     "published": 1797197386000,
     "source": "Stephen Howson"
-   },
-   {
-    "id": "Vb5cnBk47A4",
-    "title": "Palace pile more misery on Pochettino! | Crystal Palace 2-1 Man Utd | Premier League Highlights",
-    "published": 1797196874000,
-    "source": "Sky Sports Premier League"
-   },
-   {
-    "id": "YD9xJBS7-pA",
-    "title": "Mateta Brace Punishes United! 💥 | Crystal Palace 2-1 Man United | Premier League Highlights",
-    "published": 1797196597000,
-    "source": "TNT Sports"
-   },
-   {
-    "id": "XeZ5YHzD9J8",
-    "title": "Manchester United Are Fighting Relegation",
-    "published": 1797196457000,
-    "source": "MinaFootball"
-   },
-   {
-    "id": "bK7T7aUTv_Q",
-    "title": "Palace Secure BIG Relegation Battle Win Over Man United! 🔥",
-    "published": 1797195760000,
-    "source": "TNT Sports"
    }
   ]
  }
