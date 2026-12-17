@@ -1,37 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { SLEEP_CHOICES, parseRelatedArtists, performanceQuery, pickPerformances, pickRelatedArtists, pickRelatedSongs, sleepClock, sleepExpired, sleepLabel, sleepNote, sleepRemaining } from '../src/music-extra.js';
-
-test('sleep timer choices and clock text', () => {
-  assert.deepEqual(SLEEP_CHOICES.map((choice) => choice.id), ['off', '5', '15', '30', '60', 'track']);
-  assert.equal(sleepClock(0), '0:00');
-  assert.equal(sleepClock(59_400), '0:59');
-  assert.equal(sleepClock(14 * 60_000 + 32_000), '14:32');
-  assert.equal(sleepClock(3_600_000 + 2 * 60_000 + 5_000), '1:02:05');
-  assert.equal(sleepClock(-5), '0:00');
-  assert.equal(sleepClock('abc'), '0:00');
-});
-
-test('sleep timer remaining, expiry, label and note', () => {
-  const now = 1_000_000;
-  const timer = { type: 'minutes', minutes: 15, until: now + 900_000 };
-  assert.equal(sleepRemaining(timer, now), 900_000);
-  assert.equal(sleepRemaining(timer, now + 100_000), 800_000);
-  assert.equal(sleepRemaining(timer, now + 2_000_000), 0);
-  assert.equal(sleepExpired(timer, now), false);
-  assert.equal(sleepExpired(timer, now + 899_999), false);
-  assert.equal(sleepExpired(timer, now + 900_000), true);
-  assert.equal(sleepLabel(timer, now), '15:00 left');
-  assert.equal(sleepLabel(timer, now + 60_000), '14:00 left');
-  assert.equal(sleepNote(timer, now), 'Pauses in 15:00');
-  assert.equal(sleepRemaining({ type: 'track' }, now), 0);
-  assert.equal(sleepExpired({ type: 'track' }, now), false);
-  assert.equal(sleepLabel({ type: 'track' }, now), 'End of track');
-  assert.equal(sleepNote({ type: 'track' }, now), 'Pauses when this track ends.');
-  assert.equal(sleepLabel(null, now), '');
-  assert.equal(sleepNote(null, now), 'Off');
-  assert.equal(sleepExpired(null, now), false);
-});
+import { parseRelatedArtists, performanceQuery, pickPerformances, pickRelatedArtists, pickRelatedSongs } from '../src/music-extra.js';
 
 test('related artists are read once and filtered against your library and the artist playing', () => {
   const related = parseRelatedArtists({ data: [

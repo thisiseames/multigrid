@@ -127,7 +127,7 @@ import { MUSIC_SEARCH_TTL, deezerArtistSearchUrl, mbAlbumSearchUrl, parseAlbumSe
 import { MUSIC_GENRE_TTL, MUSIC_GENRES_TTL, genreListUrl, genreTracksUrl, parseGenreTracks, parseGenres } from './music-explore.js';
 import { SONG_MODES, TUNER_FILTERS, TUNER_KEY, TUNER_MAX, TUNER_MAX_ARTISTS, TUNER_POOL_KEY, TUNER_TTL, VARIETIES, cleanTunerStation, normalizeTunerConfig, pickTunerStation, readTunerStations, removeTunerStation, saveTunerStation, tunerSongKey } from './music-tuner.js';
 import { SAMPLE_SWIPE_PX, SAMPLE_WHEEL_MS, nextSample, prevSample, sampleAt, sampleDone, sampleFraction, sampleGesture, sampleKey } from './music-samples.js';
-import { SLEEP_CHOICES, parseRelatedArtists, performanceQuery, pickPerformances, pickRelatedArtists, pickRelatedSongs, sleepExpired, sleepLabel, sleepNote } from './music-extra.js';
+import { parseRelatedArtists, performanceQuery, pickPerformances, pickRelatedArtists, pickRelatedSongs } from './music-extra.js';
 import { ROUNDS as ARTIST_ROUNDS, artistKey, artistPool, artistsForYou, emptyArtistTaste, leadArtist, mergeArtistTaste, neighbours as artistNeighbours, nextArtistPair } from './pick-artists.js';
 import { READER_HEADERS as FAL_HEADERS, deezerRelatedUrl, deezerSearchUrl, deezerTopUrl, fansAlsoLike, fansText, forYou, forYouMix, parseSimilar, parseTop, pickDeezer, readJson as falJson, similarUrl } from './fans-also-like.js';
 import {
@@ -11392,9 +11392,7 @@ const musicPlaylistAsks = new Set();
 const musicBioCache = new Map();
 /* Samples (plan item 11): 30-second clips of an artist's official music videos in a full-screen vertical overlay. */
 let samples = null; // { group, videos, index, open, paused, ended, reduced, token, player, timer, at, length, wheelAt, swipeAt }
-/* Music extras (plan item 9): sleep timer (kept in memory only), related songs in Up next, other performances in About. */
-let musicSleep = null; // { type: 'minutes', minutes, until } | { type: 'track' }
-let musicSleepMenu = null;
+/* Music extras (plan item 9): related songs in Up next, other performances in About. */
 const musicRelatedAsks = new Map();
 const musicPerformanceAsks = new Map();
 /* Activity (plan item 12): new releases and new music videos since the last look; dot on the bell. */
@@ -11742,8 +11740,6 @@ function seekMusic(value) {
 
 function closeMusic() {
   closeLyrics();
-  closeMusicSleepPopover();
-  musicSleep = null;
   musicSetBig(false, { focus: false });
   if (musicState && !musicPaused) trackMusicTime();
   if (musicState) {
@@ -11799,7 +11795,6 @@ function startMusicTimer() {
     }
     if (!musicState.tracks.length && info.title) musicState.trackTitle = info.title;
     trackMusicTime();
-    musicSleepTick();
     if (Date.now() - musicLastSave > 10000 && !musicPaused) {
       musicLastSave = Date.now();
       saveMusic();
@@ -11955,7 +11950,6 @@ function musicEnded() {
   const ended = musicPlayEntry;
   trackMusicTime();
   if (ended) { ended.done = true; musicHistorySaveLog(true); }
-  if (musicSleepStopAtTrackEnd()) return;
   if (musicQueued.length) {
     if (!musicState.queueItem) rememberMusicReturn();
     playNextQueued();
@@ -12179,7 +12173,6 @@ function musicToggleQueue() {
   musicQueueOpen = !musicQueueOpen;
   if (musicQueueOpen) {
     if (lyr.open) closeLyrics();
-    if (typeof closeMusicSleepPopover === 'function') closeMusicSleepPopover();
   }
   syncMusicQueuePanel();
   if (musicQueueOpen) drawMusicUpNext();
@@ -13875,90 +13868,7 @@ document.addEventListener('keydown', (event) => {
   else if (action === 'toggle') samplesToggle();
 }, true);
 
-/* ---------- Music extras: sleep timer, related songs in Up next, other performances in About ---------- */
-function closeMusicSleepPopover() {
-  if (!musicSleepMenu) return;
-  musicSleepMenu.remove();
-  musicSleepMenu = null;
-  document.removeEventListener('pointerdown', musicSleepOutside, true);
-  paintMusic();
-}
-function musicSleepOutside(event) {
-  if (!musicSleepMenu) return;
-  if (musicSleepMenu.contains(event.target) || event.target.closest?.('.music-now-sleep')) return;
-  closeMusicSleepPopover();
-}
-function musicSleepPaintMenu() {
-  const note = document.getElementById('music-sleep-note');
-  if (note) note.textContent = sleepNote(musicSleep);
-  for (const item of document.querySelectorAll('#music-sleep-menu .music-sleep-item')) {
-    const choice = item.dataset.sleep;
-    const on = choice === 'off' ? !musicSleep : choice === 'track' ? musicSleep?.type === 'track' : musicSleep?.type === 'minutes' && String(musicSleep.minutes) === choice;
-    item.classList.toggle('is-on', Boolean(on));
-    item.setAttribute('aria-checked', String(Boolean(on)));
-    const check = item.querySelector('.music-sleep-check');
-    if (check) check.replaceChildren(...(on ? [icon('check', 15)] : []));
-  }
-}
-function setMusicSleep(choice) {
-  if (choice === 'off') { musicSleep = null; toast('Sleep timer off.'); }
-  else if (choice === 'track') { musicSleep = { type: 'track' }; toast('Sleep timer: pauses at the end of this track.'); }
-  else {
-    const minutes = Number(choice) || 0;
-    if (!(minutes > 0)) return;
-    musicSleep = { type: 'minutes', minutes, until: Date.now() + minutes * 60000 };
-    toast(`Sleep timer: pauses in ${minutes} minutes.`);
-  }
-  closeMusicSleepPopover();
-}
-function toggleMusicSleepPopover(anchor) {
-  if (!musicBig || !musicState || !anchor) return;
-  if (musicSleepMenu) { closeMusicSleepPopover(); return; }
-  if (musicQueueOpen) closeMusicQueuePanel();
-  if (lyr.open) closeLyrics();
-  const menu = el('div', { id: 'music-sleep-menu', class: 'popover music-sleep-menu', role: 'menu', 'aria-label': 'Sleep timer' });
-  menu.append(...SLEEP_CHOICES.map((choice) => {
-    const item = el('button', {
-      type: 'button', role: 'menuitemradio', class: 'music-sleep-item', aria: { checked: 'false' },
-      on: { click(event) { event.stopPropagation(); setMusicSleep(choice.id); } },
-    }, icon(choice.id === 'track' ? 'music' : 'timer', 15), el('span', { class: 'music-sleep-label', textContent: choice.label }), el('span', { class: 'music-sleep-check', aria: { hidden: 'true' } }));
-    item.dataset.sleep = choice.id;
-    return item;
-  }));
-  menu.append(el('small', { id: 'music-sleep-note', class: 'music-sleep-note' }));
-  document.body.append(menu);
-  musicSleepMenu = menu;
-  musicSleepPaintMenu();
-  const r = anchor.getBoundingClientRect();
-  const mr = menu.getBoundingClientRect();
-  menu.style.left = `${Math.round(Math.max(8, Math.min(window.innerWidth - mr.width - 8, r.left + r.width / 2 - mr.width / 2)))}px`;
-  menu.style.top = `${Math.round(Math.max(8, r.top - mr.height - 10))}px`;
-  document.addEventListener('pointerdown', musicSleepOutside, true);
-  menu.querySelector('.music-sleep-item.is-on')?.focus?.({ preventScroll: true });
-}
-function musicSleepTick() {
-  if (!musicSleep) return;
-  if (musicSleep.type === 'minutes' && sleepExpired(musicSleep)) {
-    musicSleep = null;
-    closeMusicSleepPopover();
-    if (musicState && !musicPaused) musicPause();
-    toast('Sleep timer ended: Music paused.');
-    return;
-  }
-  if (musicSleepMenu) musicSleepPaintMenu();
-}
-/** End of track sleep timer: pauses instead of moving on when the song finishes. */
-function musicSleepStopAtTrackEnd() {
-  if (!musicSleep || musicSleep.type !== 'track') return false;
-  musicSleep = null;
-  closeMusicSleepPopover();
-  musicPaused = true;
-  saveMusic();
-  toast('Sleep timer: paused at the end of the track.');
-  paintMusic();
-  return true;
-}
-
+/* ---------- Music extras: related songs in Up next, other performances in About ---------- */
 /** "You might also like": related artists (Deezer) and their top songs, cached with falAsk. */
 function musicRelatedSongs(artistName) {
   const key = artistKey(artistName);
@@ -14900,7 +14810,6 @@ function musicSetBig(on, { focus = true } = {}) {
     musicBig = true;
   } else {
     musicBig = false;
-    if (musicSleepMenu) closeMusicSleepPopover();
   }
   syncMusicBig();
   if (focus) requestAnimationFrame(() => $('music-dock')?.querySelector('.music-now-expand')?.focus({ preventScroll: true }));
@@ -14916,12 +14825,6 @@ document.addEventListener('keydown', (event) => {
   if (samples?.open) return; // the Samples overlay closes first (its own listener handles Esc and the arrow keys)
   // Let a dialog (phone lyrics, pickers) close first, then popovers, then full screen, then the Music page.
   if (document.querySelector('dialog[open]')) return;
-  if (musicSleepMenu) {
-    event.preventDefault();
-    event.stopPropagation();
-    closeMusicSleepPopover();
-    return;
-  }
   if (musicQueueOpen) {
     event.preventDefault();
     event.stopPropagation();
@@ -15063,13 +14966,9 @@ function musicControls({ compact = false } = {}) {
   const queueButton = iconButton('queue', 'Up next', musicToggleQueue);
   queueButton.classList.add('music-now-queue');
   queueButton.setAttribute('aria-expanded', String(musicQueueOpen));
-  const sleepButton = iconButton('timer', 'Sleep timer', () => {});
-  sleepButton.classList.add('music-now-sleep');
-  sleepButton.setAttribute('aria-haspopup', 'menu');
-  sleepButton.addEventListener('click', (event) => { event.stopPropagation(); toggleMusicSleepPopover(sleepButton); });
   const expand = iconButton('expand', 'Full screen', musicToggleBig);
   expand.classList.add('music-now-expand');
-  return el('span', { class: 'music-now-controls' }, prev, play, next, el('span', { class: 'music-controls-break', aria: { hidden: 'true' } }), volumeWrap, lyrics, radioButton, add, queueButton, sleepButton, expand, open, close);
+  return el('span', { class: 'music-now-controls' }, prev, play, next, el('span', { class: 'music-controls-break', aria: { hidden: 'true' } }), volumeWrap, lyrics, radioButton, add, queueButton, expand, open, close);
 }
 
 /* Lyrics (hand-off notes: notes/plans/lyrics.md). The words for the song playing, from LRCLIB:
@@ -15718,15 +15617,6 @@ function paintMusic() {
     const on = Boolean(musicQueueOpen && musicBig && state);
     node.classList.toggle('is-on', on);
     node.setAttribute('aria-expanded', String(on));
-  }
-  for (const node of document.querySelectorAll('.music-now-sleep')) {
-    node.disabled = !state;
-    const active = Boolean(musicSleep && state);
-    node.classList.toggle('is-on', active);
-    const label = active ? `Sleep timer: ${sleepLabel(musicSleep)}` : 'Sleep timer';
-    node.title = label;
-    node.setAttribute('aria-label', label);
-    node.setAttribute('aria-expanded', String(Boolean(musicSleepMenu)));
   }
   const button = $('music-button');
   button?.classList.toggle('is-playing', playing);

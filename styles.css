@@ -6878,11 +6878,9 @@ body.is-phone .music-page .music-hero-avatar .fart.is-icon .fart-name { font-siz
 body.is-phone .music-page .music-hero-action { height: 36px; min-height: 36px; padding: 0 14px; font-size: 12px; }
 body.is-phone .music-page .music-track-li .music-track { padding: 8px 2px 8px 8px; gap: 8px; }
 
-/* Full-screen controls: Up next & sleep timer only appear in full screen. */
-#music-dock:not(.is-big) .music-now-queue,
-#music-dock:not(.is-big) .music-now-sleep { display: none !important; }
-#music-dock.is-big .music-now-queue.is-on,
-#music-dock.is-big .music-now-sleep.is-on { background: rgba(255, 255, 255, .16); color: #fff; }
+/* Full-screen controls: Up next only appears in full screen. */
+#music-dock:not(.is-big) .music-now-queue { display: none !important; }
+#music-dock.is-big .music-now-queue.is-on { background: rgba(255, 255, 255, .16); color: #fff; }
 
 /* Full-screen Up next: the dock shifts left while the panel sits on the right (like Lyrics). */
 body:not(.is-phone).music-big-queue { --mb-queue-w: clamp(280px, 31vw, 400px); --mb-queue-gap: clamp(16px, 2vw, 32px); }
@@ -7410,20 +7408,8 @@ body.is-phone .music-samples-full { height: 40px; padding: 0 15px; font-size: 12
 #stage:has(.home:not([hidden])) .channel-overlay { display: none !important; }
 
 /* =====================================================================
-   Music extras: sleep timer menu (full screen), related songs in Up next,
-   other performances shelf in About.
+   Music extras: related songs in Up next, other performances shelf in About.
    ===================================================================== */
-.music-sleep-menu { position: fixed; z-index: 190; width: 232px; padding: 6px; border-radius: 14px; background: #0c0c0f; border: 1px solid rgba(255, 255, 255, .12); box-shadow: 0 20px 48px rgba(0, 0, 0, .6); color: #f5f5f7; display: flex; flex-direction: column; gap: 2px; }
-.music-sleep-item { width: 100%; height: 38px; display: flex; align-items: center; gap: 10px; padding: 0 10px; border: 0; border-radius: 9px; background: transparent; color: rgba(255, 255, 255, .82); font: inherit; font-size: 13px; font-weight: 600; text-align: left; cursor: pointer; }
-.music-sleep-item:hover, .music-sleep-item:focus-visible { background: rgba(255, 255, 255, .08); color: #fff; outline: none; }
-.music-sleep-item.is-on { color: #fff; }
-.music-sleep-item > svg { width: 15px; height: 15px; opacity: .7; flex: none; }
-.music-sleep-label { flex: 1; min-width: 0; }
-.music-sleep-check { flex: none; width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; }
-.music-sleep-check svg { width: 15px; height: 15px; opacity: 1; }
-.music-sleep-note { margin: 4px 8px 4px; font-size: 11.5px; font-weight: 500; color: rgba(255, 255, 255, .5); }
-.music-sleep-item.is-on .music-sleep-label { font-weight: 700; }
-
 .music-upnext-related { margin-top: 6px; padding-top: 2px; border-top: 1px solid rgba(255, 255, 255, .07); }
 .music-upnext-related .music-upnext-row { padding-right: 0; }
 .music-upnext-related .music-more-button { width: 30px; height: 30px; }

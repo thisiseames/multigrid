@@ -37,9 +37,7 @@ device except hearts (saved Singles in MUSIC, synced through favorites).
    (controls off, cropped 16:9 → 9:16), tap to pause/play, swipe / wheel / arrow keys / chevrons to step, progress bar,
    Play full → mvPlay. Auto-advances after 30 s; with prefers-reduced-motion it pauses at the end instead. Last sample
    stops at 30 s; Esc closes Samples first, then the Music page.
-9. **Now Playing extras**: Sleep timer button in full-screen controls (Off / 5 / 15 / 30 / 60 minutes / End of track;
-   in-memory only; pauses at expiry or (End of track) instead of advancing; Esc closes the menu first; cleared when
-   the player closes). Related "You might also like" in the Up next panel (Deezer related artists → their top songs,
+9. **Now Playing extras**: (Sleep timer was removed Dec 17 on the owner's ask.) Related "You might also like" in the Up next panel (Deezer related artists → their top songs,
    round-robin, cached via falAsk; tap plays fresh, ••• Play next/Add to queue). Other performances shelf in About (one
    YouTube search "<artist> live performance", `src/music-extra.js` picker drops official videos, lyrics, reactions,
    interviews and other artists; plays as an X-Ray clip via playExtra on desktop / lyrics sheet on phone).

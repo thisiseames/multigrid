@@ -1,49 +1,6 @@
 // Music extras, kept away from the page so they can be tested:
-//  · the sleep timer (choices, remaining time, "14:32" style clock text)
 //  · "You might also like": Deezer's related artists and their top songs
 //  · "Other performances": which YouTube search results are live / acoustic / cover performances
-
-/* ---------- Sleep timer ---------- */
-export const SLEEP_CHOICES = [
-  { id: 'off', label: 'Off' },
-  { id: '5', label: '5 minutes', minutes: 5 },
-  { id: '15', label: '15 minutes', minutes: 15 },
-  { id: '30', label: '30 minutes', minutes: 30 },
-  { id: '60', label: '60 minutes', minutes: 60 },
-  { id: 'track', label: 'End of track' },
-];
-
-/** "14:32" or "1:02:05" for a length of time in milliseconds. */
-export function sleepClock(ms) {
-  const total = Math.max(0, Math.round((Number(ms) || 0) / 1000));
-  const hours = Math.floor(total / 3600);
-  const minutes = Math.floor((total % 3600) / 60);
-  const seconds = total % 60;
-  return hours > 0 ? `${hours}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}` : `${minutes}:${String(seconds).padStart(2, '0')}`;
-}
-
-/** Milliseconds left on a minute timer (0 for End of track, Off or an expired timer). */
-export function sleepRemaining(timer, now = Date.now()) {
-  return timer?.type === 'minutes' ? Math.max(0, Number(timer.until) - now) : 0;
-}
-
-export function sleepExpired(timer, now = Date.now()) {
-  return timer?.type === 'minutes' && now >= Number(timer.until);
-}
-
-/** "14:32 left" or "End of track"; '' when no timer is set. */
-export function sleepLabel(timer, now = Date.now()) {
-  if (!timer) return '';
-  if (timer.type === 'track') return 'End of track';
-  return `${sleepClock(sleepRemaining(timer, now))} left`;
-}
-
-/** "Pauses in 14:32" / "Pauses when this track ends." / "Off" for the timer menu. */
-export function sleepNote(timer, now = Date.now()) {
-  if (!timer) return 'Off';
-  if (timer.type === 'track') return 'Pauses when this track ends.';
-  return `Pauses in ${sleepClock(sleepRemaining(timer, now))}`;
-}
 
 /* ---------- Related songs ("You might also like") ---------- */
 const norm = (text) => String(text ?? '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
