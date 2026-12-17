@@ -7526,3 +7526,20 @@ body.is-phone .music-activity-actions .nr-btn { padding: 0 10px; }
 .sound-menu .sound-switch-row::-webkit-scrollbar { display: none; }
 .sound-menu .sound-switch-chip { height: 38px; padding: 0 13px 0 10px; gap: 7px; font-size: 13.5px; }
 .sound-menu .sound-switch-chip svg { width: 15px; height: 15px; }
+
+/* Listening recap: This week / This month / This year, comparison line and 7-day bars. */
+.music-recap-periods { display: flex; flex-wrap: wrap; gap: 8px; }
+.music-recap-period { height: 32px; padding: 0 14px; border: 1px solid rgba(255, 255, 255, .065); border-radius: 999px; background: rgba(255, 255, 255, .065); color: rgba(255, 255, 255, .72); font-size: 13px; font-weight: 650; white-space: nowrap; cursor: pointer; }
+.music-recap-period:hover { color: #fff; background: rgba(255, 255, 255, .12); }
+.music-recap-period.is-on { background: #f5f5f7; color: #09090b; border-color: transparent; }
+.music-recap-compare { margin: -10px 0 0; font-size: 12.5px; font-weight: 600; color: rgba(255, 255, 255, .6); }
+.music-recap-week { display: flex; flex-direction: column; gap: 10px; }
+.music-recap-days { display: flex; align-items: flex-end; gap: 8px; padding: 14px 12px 10px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, .075); background: rgba(255, 255, 255, .035); }
+.music-recap-day { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.music-recap-day-bar { width: 100%; max-width: 30px; height: 74px; display: flex; align-items: flex-end; justify-content: center; }
+.music-recap-day-bar i { display: block; width: 100%; border-radius: 6px 6px 3px 3px; background: rgba(255, 255, 255, .16); }
+.music-recap-day.has-listening .music-recap-day-bar i { background: linear-gradient(180deg, #fff, rgba(255, 255, 255, .78)); }
+.music-recap-day-label { font-size: 10.5px; font-weight: 600; color: rgba(255, 255, 255, .46); }
+.music-recap-day.is-today .music-recap-day-label { color: #fff; font-weight: 750; }
+body.is-phone .music-recap-periods { gap: 6px; }
+body.is-phone .music-recap-period { flex: 1; padding: 0 8px; }

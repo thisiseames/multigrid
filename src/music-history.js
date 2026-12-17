@@ -34,8 +34,8 @@ export function recentSongs(log, limit = 60) {
 
 const top = (map, limit) => [...map.values()].sort((a, b) => b.ms - a.ms || b.plays - a.plays || String(a.name || a.title).localeCompare(String(b.name || b.title))).slice(0, limit);
 
-/** The year's listening: total time, plays, top 5 artists, songs and albums (by time, then plays). */
-export function recapOf(log, year) {
+/** Total time, plays and top 5 artists, songs and albums in a time range [start, end). */
+export function recapRange(log, start, end) {
   const artists = new Map();
   const songs = new Map();
   const albums = new Map();
@@ -43,7 +43,8 @@ export function recapOf(log, year) {
   let plays = 0;
   for (const entry of Array.isArray(log) ? log : []) {
     if (!entry || !Number.isFinite(Number(entry.at))) continue;
-    if (new Date(Number(entry.at)).getFullYear() !== Number(year)) continue;
+    const at = Number(entry.at);
+    if (at < start || at >= end) continue;
     const played = Math.max(0, Number(entry.ms) || 0);
     plays += 1;
     ms += played;
@@ -68,7 +69,95 @@ export function recapOf(log, year) {
       albums.set(albumKey, al);
     }
   }
-  return { year: Number(year), ms, plays, artists: top(artists, 5), songs: top(songs, 5), albums: top(albums, 5) };
+  return { ms, plays, artists: top(artists, 5), songs: top(songs, 5), albums: top(albums, 5) };
+}
+
+/** Start of the local day. */
+const startOfDay = (ts) => {
+  const d = new Date(Number(ts) || Date.now());
+  d.setHours(0, 0, 0, 0);
+  return d.getTime();
+};
+const shiftDays = (ts, days) => {
+  const d = new Date(Number(ts) || Date.now());
+  d.setHours(0, 0, 0, 0);
+  d.setDate(d.getDate() + days);
+  return d.getTime();
+};
+/** Monday 00:00 of the week holding ts. */
+const startOfWeek = (ts) => {
+  const day = new Date(startOfDay(ts));
+  return shiftDays(day.getTime(), -((day.getDay() + 6) % 7));
+};
+const startOfMonth = (ts) => {
+  const d = new Date(Number(ts) || Date.now());
+  return new Date(d.getFullYear(), d.getMonth(), 1).getTime();
+};
+const shiftMonths = (ts, months) => {
+  const d = new Date(Number(ts) || Date.now());
+  return new Date(d.getFullYear(), d.getMonth() + months, 1).getTime();
+};
+
+/** Calendar bounds for a period: current [start, end) and the previous period. Week starts Monday, local time. */
+export function periodBounds(period, now = Date.now()) {
+  if (period === 'month') {
+    const start = startOfMonth(now);
+    const end = shiftMonths(start, 1);
+    const prevStart = shiftMonths(start, -1);
+    return { period: 'month', start, end, prevStart, prevEnd: start };
+  }
+  if (period === 'year') {
+    const year = new Date(Number(now) || Date.now()).getFullYear();
+    return yearBounds(year);
+  }
+  const start = startOfWeek(now);
+  const end = shiftDays(start, 7);
+  return { period: 'week', start, end, prevStart: shiftDays(start, -7), prevEnd: start };
+}
+
+/** Year bounds [Jan 1, next Jan 1) and the year before. */
+export function yearBounds(year) {
+  const y = Number(year) || new Date().getFullYear();
+  const start = new Date(y, 0, 1).getTime();
+  return { period: 'year', start, end: new Date(y + 1, 0, 1).getTime(), prevStart: new Date(y - 1, 0, 1).getTime(), prevEnd: start };
+}
+
+/** The year's listening: total time, plays, top 5 artists, songs and albums (by time, then plays). */
+export function recapOf(log, year) {
+  const bounds = yearBounds(year);
+  return { year: Number(year), ...recapRange(log, bounds.start, bounds.end) };
+}
+
+/** This week / this month / this year (or a chosen year via `now`) compared with the period before it. */
+export function recapPeriod(log, period = 'week', now = Date.now()) {
+  const key = period === 'month' || period === 'year' ? period : 'week';
+  const bounds = periodBounds(key, now);
+  const current = recapRange(log, bounds.start, bounds.end);
+  const previous = recapRange(log, bounds.prevStart, bounds.prevEnd);
+  return { ...current, period: key, start: bounds.start, end: bounds.end, previousMs: previous.ms, previousPlays: previous.plays };
+}
+
+/** Listening time for each day of the current week (Monday first): [{ label, start, ms, plays }]. */
+export function weekBars(log, now = Date.now()) {
+  const labels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const start = startOfWeek(now);
+  const days = labels.map((label, index) => ({ label, start: shiftDays(start, index), ms: 0, plays: 0 }));
+  const starts = days.map((day) => day.start);
+  for (const entry of Array.isArray(log) ? log : []) {
+    if (!entry || !Number.isFinite(Number(entry.at))) continue;
+    const at = Number(entry.at);
+    const index = starts.indexOf(startOfDay(at));
+    if (index < 0) continue;
+    days[index].ms += Math.max(0, Number(entry.ms) || 0);
+    days[index].plays += 1;
+  }
+  return days;
+}
+
+/** How this period's listening time compares with the one before it. */
+export function recapTrend(currentMs, previousMs) {
+  const diff = Math.max(0, Number(currentMs) || 0) - Math.max(0, Number(previousMs) || 0);
+  return { direction: diff > 0 ? 'up' : diff < 0 ? 'down' : 'same', ms: Math.abs(diff) };
 }
 
 /** Years that have plays, newest first; the current year always comes first. */

@@ -123,7 +123,7 @@ import { ageDays as videoAge, musicVideos, recentVideos, videoSearchUrl, videoSo
 import { QUICK_SKIP, chartLabel, creditLead, stationQueue, stationsOf, dropArtist, pickRadioVideo, songKey, markHeard, mixRadio, nextSeedArtist, radioNeedsMore, readHeard, refillRadio, removeFromRadio, roundRobin } from './song-radio.js';
 import { addTracks as queueAddTracks, cleanTrack, dragMove as queueDragMove, moveItem as queueMoveItem, readQueue, removeAt as queueRemoveAt, takeNext as queueTakeNext } from './music-queue.js';
 import { nextShuffleStep, readShuffleState, shuffleAround, shuffledIndices } from './music-shuffle.js';
-import { HISTORY_LIMIT, addPlay as historyAddPlay, historyYears, latestUnfinished, progressFraction, pruneHistory, recapOf, recentSongs } from './music-history.js';
+import { HISTORY_LIMIT, addPlay as historyAddPlay, historyYears, latestUnfinished, progressFraction, pruneHistory, recapPeriod, recapTrend, recentSongs, weekBars } from './music-history.js';
 import { MUSIC_SEARCH_TTL, deezerArtistSearchUrl, mbAlbumSearchUrl, parseAlbumSearch, parseArtistSearch, searchLocal, youtubeSongs } from './music-search.js';
 import { MUSIC_GENRE_TTL, MUSIC_GENRES_TTL, genreListUrl, genreTracksUrl, parseGenreTracks, parseGenres } from './music-explore.js';
 import { SONG_MODES, TUNER_FILTERS, TUNER_KEY, TUNER_MAX, TUNER_MAX_ARTISTS, TUNER_POOL_KEY, TUNER_TTL, VARIETIES, cleanTunerStation, normalizeTunerConfig, pickTunerStation, readTunerStations, removeTunerStation, saveTunerStation, tunerSongKey } from './music-tuner.js';
@@ -11478,6 +11478,7 @@ let musicPlayMark = 0;
 let musicLogWrite = 0;
 let musicProgressWrite = 0;
 let musicRecapYear = new Date().getFullYear();
+let musicRecapPeriod = 'week'; // 'week' | 'month' | 'year'
 let musicHistoryUndo = null;
 /* Music search (plan item 6): songs from YouTube, artists from Deezer, albums from MusicBrainz, plus your library. */
 let musicSearchQuery = '';
@@ -12743,7 +12744,7 @@ function musicRecapArt(url, name, cls = '') {
   return musicArt(url || '', name, `music-recap-art ${cls}`.trim());
 }
 function openMusicHistory(tab = 'recap', year = null) {
-  if (year) musicRecapYear = Number(year) || musicRecapYear;
+  if (year) { musicRecapYear = Number(year) || musicRecapYear; musicRecapPeriod = 'year'; }
   let box = document.getElementById('music-history-box');
   if (!box) {
     box = el('dialog', { id: 'music-history-box', class: 'dialog music-history-box', aria: { label: 'Listening' } });
@@ -12766,10 +12767,26 @@ function drawMusicHistory(box, tab = 'recap') {
     iconButton('close', 'Close history', () => box.close()));
   const body = el('div', { class: 'music-history-body' });
   if (tab === 'recap') {
-    const recap = recapOf(musicLog, musicRecapYear);
+    const period = ['week', 'month', 'year'].includes(musicRecapPeriod) ? musicRecapPeriod : 'week';
+    const periodNames = { week: 'This week', month: 'This month', year: 'This year' };
+    const periodWords = { week: 'last week', month: 'last month', year: 'last year' };
+    const recap = period === 'year'
+      ? recapPeriod(musicLog, 'year', new Date(Number(musicRecapYear) || nowYear, 6, 1).getTime())
+      : recapPeriod(musicLog, period, Date.now());
+    const periodTabs = el('div', { class: 'music-recap-periods', role: 'tablist', aria: { label: 'Recap period' } },
+      ...['week', 'month', 'year'].map((key) => el('button', {
+        type: 'button', role: 'tab', class: `music-recap-period${period === key ? ' is-on' : ''}`,
+        aria: { selected: String(period === key) }, textContent: periodNames[key],
+        on: { click() { musicRecapPeriod = key; drawMusicHistory(box, 'recap'); } },
+      })));
     const stats = el('div', { class: 'music-recap-stats' },
       el('div', { class: 'music-recap-stat' }, el('b', { textContent: musicHistoryClock(recap.ms) }), el('small', { textContent: 'listened' })),
       el('div', { class: 'music-recap-stat' }, el('b', { textContent: String(recap.plays) }), el('small', { textContent: recap.plays === 1 ? 'song played' : 'songs played' })));
+    const trend = recapTrend(recap.ms, recap.previousMs);
+    const comparison = el('p', {
+      class: 'music-recap-compare',
+      textContent: trend.direction === 'same' ? `Same listening time as ${periodWords[period]}` : `${trend.direction === 'up' ? 'Up' : 'Down'} ${musicHistoryClock(trend.ms)} from ${periodWords[period]}`,
+    });
     const bar = (frac) => el('span', { class: 'music-recap-bar', aria: { hidden: 'true' } }, el('i', { style: `width:${Math.round(Math.max(4, Math.min(1, frac) * 100))}%` }));
     const topArtists = recap.artists.length ? el('section', { class: 'music-recap-section' },
       el('h3', { class: 'music-section-title', textContent: 'Top artists' }),
@@ -12796,13 +12813,31 @@ function drawMusicHistory(box, tab = 'recap') {
           musicRecapArt(item.cover, item.name),
           el('span', { class: 'music-recap-text' }, el('b', { textContent: musicAlbumTitle(item.artist, item.name) }), el('small', { textContent: `${item.artist} · ${item.plays} ${item.plays === 1 ? 'play' : 'plays'}` }), bar(item.ms / max)));
       }))) : null;
-    const yearPick = years.length > 1 ? el('select', { class: 'music-recap-year', aria: { label: 'Recap year' }, on: { change(event) { musicRecapYear = Number(event.currentTarget.value); drawMusicHistory(box, 'recap'); } } }, ...years.map((year) => el('option', { value: String(year), textContent: String(year), selected: Number(year) === Number(musicRecapYear) }))) : null;
+    const today = new Date().setHours(0, 0, 0, 0);
+    const weekChart = period === 'week' ? (() => {
+      const days = weekBars(musicLog);
+      const max = Math.max(1, ...days.map((day) => day.ms));
+      return el('section', { class: 'music-recap-week' },
+        el('h3', { class: 'music-section-title', textContent: 'Listening each day' }),
+        el('div', { class: 'music-recap-days' }, ...days.map((day) => {
+          const label = `${day.label}: ${day.ms ? musicHistoryClock(day.ms) : 'No listening'}`;
+          return el('div', { class: `music-recap-day${day.ms ? ' has-listening' : ''}${day.start === today ? ' is-today' : ''}`, title: label, aria: { label } },
+            el('span', { class: 'music-recap-day-bar', aria: { hidden: 'true' } }, el('i', { style: `height:${day.ms ? Math.max(8, Math.round((day.ms / max) * 100)) : 0}%` })),
+            el('small', { class: 'music-recap-day-label', textContent: day.label }));
+        })));
+    })() : null;
+    const yearPick = period === 'year' && years.length > 1 ? el('select', { class: 'music-recap-year', aria: { label: 'Recap year' }, on: { change(event) { musicRecapYear = Number(event.currentTarget.value); drawMusicHistory(box, 'recap'); } } }, ...years.map((year) => el('option', { value: String(year), textContent: String(year), selected: Number(year) === Number(musicRecapYear) }))) : null;
+    const heading = period === 'year' ? `Your ${musicRecapYear} in Music` : `${periodNames[period]} in Music`;
+    const periodText = period === 'year' ? `in ${musicRecapYear}` : period === 'month' ? 'this month' : 'this week';
     body.append(...[
-      el('div', { class: 'music-history-title' }, el('b', { textContent: `Your ${musicRecapYear} in Music` }), yearPick),
-      recap.plays ? stats : null,
-      recap.plays ? topArtists : musicEmpty({ iconName: 'history', title: `Nothing played in ${musicRecapYear} yet`, text: 'Songs you play in Music are counted here, on this device.' }),
+      periodTabs,
+      el('div', { class: 'music-history-title' }, el('b', { textContent: heading }), yearPick),
+      stats,
+      comparison,
+      weekChart,
+      recap.plays ? topArtists : musicEmpty({ iconName: 'history', title: `Nothing played ${periodText} yet`, text: 'Songs you play in Music are counted here, on this device.' }),
       topSongs, topAlbums,
-      recap.plays ? el('p', { class: 'music-history-note', textContent: 'Based on what played in Music on this device.' }) : null,
+      el('p', { class: 'music-history-note', textContent: 'Based on what played in Music on this device.' }),
     ].filter(Boolean));
   } else {
     const songs = recentSongs(musicLog, 80);
