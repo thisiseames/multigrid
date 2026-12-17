@@ -33,12 +33,9 @@ html, body {
 }
 
 body { display: flex; flex-direction: column; height: 100dvh; }
-/* A home-screen app can stop 100dvh at the safe areas, leaving a black strip below
-   the tab bar. In standalone there is no browser chrome, so the large viewport is
-   the whole screen: use it and let the bars' own safe-area padding do the rest. */
-@media (display-mode: standalone) {
-  body { height: 100vh; height: 100lvh; }
-}
+/* Home-screen app: without the deprecated black-translucent status-bar style the system's status bar sits
+   above the page, so 100dvh is the visible area. Do not use 100lvh here: it can include the status bar
+   and push the bottom tab bar off screen (WebKit bug 316008). */
 
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
@@ -48,6 +45,11 @@ svg { display: block; }
 /* Top bar */
 .topbar {
   flex: none;
+  /* Sticky, full-width and opaque: gives iOS 26+ Home Screen web apps a solid top edge so the system's
+     Liquid Glass scroll-pocket blur does not fade the header under the status bar. */
+  position: sticky;
+  top: 0;
+  width: 100%;
   height: calc(var(--bar) + env(safe-area-inset-top));
   padding: env(safe-area-inset-top) max(12px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
   display: flex;
