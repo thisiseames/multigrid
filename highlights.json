@@ -1,5 +1,5 @@
 {
- "updated": 1797478222342,
+ "updated": 1797479793547,
  "games": {
   "401873110": {
    "league": "NFL",
@@ -1119,11 +1119,58 @@
    "title": "Raptors 93–106 Spurs",
    "start": 1797467400000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "C32hiBVURPY",
+     "title": "SPURS at RAPTORS | FULL GAME HIGHLIGHTS | December 16, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "lnmsF1ehrUc",
+     "title": "Highlights: SPURS WIN SIXTH STRAIGHT WITH ROAD VICTORY IN TORONTO",
+     "rank": 1.5
+    }
+   ]
   },
   "401910124": {
    "league": "NBA",
    "title": "Bulls 131–96 Jazz",
+   "start": 1797469200000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "ko6YdO43sBI",
+     "title": "JAZZ at BULLS | FULL GAME HIGHLIGHTS | December 16, 2026",
+     "rank": 3.5
+    }
+   ]
+  },
+  "401910125": {
+   "league": "NBA",
+   "title": "Grizzlies 113–106 Heat",
+   "start": 1797469200000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "4B_Lw7aOPko",
+     "title": "Cedric Coward Highlights vs Miami Heat",
+     "rank": 1
+    },
+    {
+     "id": "_e_NFKmZwfU",
+     "title": "Cam Spencer Highlights vs.  Miami Heat",
+     "rank": 1
+    },
+    {
+     "id": "Ae5T1tIxyz8",
+     "title": "Javon Small Highlights vs. Miami Heat",
+     "rank": 1
+    }
+   ]
+  },
+  "401910126": {
+   "league": "NBA",
+   "title": "Pelicans 113–114 Knicks",
    "start": 1797469200000,
    "sources": "feeds",
    "videos": []
