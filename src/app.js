@@ -17308,6 +17308,8 @@ function openPopularSeeAll(data, provider, kind, favorites, trailerByTitle) {
   box.querySelector('.popular-grid')?.scrollTo?.(0, 0);
 }
 
+let popularMenuClose = null; // closes any open Popular on service menu (portaled to body)
+
 function popularRowElement(data, favorites, trailerByTitle) {
   if (!data?.providers?.length) return null;
   const row = el('section', { class: 'home-row popular-row' });
@@ -17326,10 +17328,14 @@ function popularRowElement(data, favorites, trailerByTitle) {
       if (!menu) return;
       document.removeEventListener('pointerdown', menuOutside, true);
       window.removeEventListener('keydown', menuKey);
+      window.removeEventListener('scroll', menuScroll, true);
+      window.removeEventListener('resize', closeMenu);
     };
     const closeMenu = () => {
       if (!menu) return;
       menu.hidden = true;
+      menu.remove();
+      if (popularMenuClose === closeMenu) popularMenuClose = null;
       providerButton?.setAttribute('aria-expanded', 'false');
       removeMenuListeners();
     };
@@ -17343,16 +17349,39 @@ function popularRowElement(data, favorites, trailerByTitle) {
       closeMenu();
       providerButton?.focus();
     };
+    const menuScroll = (event) => {
+      if (!menu || menu.hidden) return;
+      if (menu.contains(event.target)) return;
+      closeMenu();
+    };
+    /** Always drops down under the service button, clamped inside the viewport and scrollable if space is short. */
+    const placeMenu = () => {
+      if (!menu || !providerButton) return;
+      const anchor = providerButton.getBoundingClientRect();
+      const gap = 8;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      menu.style.maxHeight = '';
+      const width = Math.min(menu.offsetWidth || 232, Math.max(0, vw - gap * 2));
+      const left = Math.max(gap, Math.min(anchor.left, vw - gap - width));
+      const top = Math.round(anchor.bottom + gap);
+      const room = Math.max(40, Math.floor(vh - top - gap));
+      menu.style.left = `${Math.round(left)}px`;
+      menu.style.top = `${top}px`;
+      menu.style.maxHeight = `${Math.min(420, room)}px`;
+    };
     const openMenu = () => {
       if (!menu) return;
+      if (popularMenuClose && popularMenuClose !== closeMenu) popularMenuClose();
+      popularMenuClose = closeMenu;
+      document.body.append(menu);
       menu.hidden = false;
-      menu.classList.remove('is-up');
-      const anchor = providerButton?.getBoundingClientRect();
-      const panel = menu.getBoundingClientRect();
-      if (anchor && panel.height && anchor.bottom + 8 + panel.height > window.innerHeight - 8) menu.classList.add('is-up');
+      placeMenu();
       providerButton?.setAttribute('aria-expanded', 'true');
       document.addEventListener('pointerdown', menuOutside, true);
       window.addEventListener('keydown', menuKey);
+      window.addEventListener('scroll', menuScroll, true);
+      window.addEventListener('resize', closeMenu);
     };
 
     const providerMenu = el('div', { class: 'popular-menu', role: 'menu', hidden: true, aria: { label: 'Streaming service' } },
@@ -17371,7 +17400,7 @@ function popularRowElement(data, favorites, trailerByTitle) {
     }, popularProviderIcon(provider), el('span', { class: 'popular-provider-label', textContent: provider.name }), icon('chevron', 16));
     menu = providerMenu;
     providerButton = providerBtn;
-    cleanupMenu = removeMenuListeners;
+    cleanupMenu = () => { removeMenuListeners(); menu?.remove(); if (popularMenuClose === closeMenu) popularMenuClose = null; };
 
     const kinds = el('div', { class: 'popular-kinds', role: 'tablist', aria: { label: 'Movies or shows' } },
       ...POPULAR_KINDS.map((item) => el('button', {
@@ -17413,7 +17442,7 @@ function popularRowElement(data, favorites, trailerByTitle) {
       el('div', { class: 'popular-head' },
         el('div', { class: 'popular-title-group' },
           el('span', { class: 'popular-title-prefix', textContent: 'Popular on' }),
-          el('div', { class: 'popular-picker' }, providerBtn, providerMenu),
+          el('div', { class: 'popular-picker' }, providerBtn),
           kinds),
         el('div', { class: 'popular-actions' },
           seeAll,
@@ -17425,6 +17454,8 @@ function popularRowElement(data, favorites, trailerByTitle) {
 }
 
 async function drawHome() {
+  popularMenuClose?.();
+  popularMenuClose = null;
   const home = $('home');
   const asked = ++homeAsked;
   const now = Date.now();
