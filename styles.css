@@ -7509,3 +7509,20 @@ body.is-phone .music-activity-actions .nr-btn { padding: 0 10px; }
   .pick-head > button:last-child, .pick-head .pick-close { width: 44px; height: 44px; }
   .pick-head > button:last-child svg, .pick-head .pick-close svg { width: 18px; height: 18px; }
 }
+
+/* Sound switcher: a Sound on row of playing sources (Music, streams, podcast, Audio Dock).
+   One sound is on; the highlighted chip is what you hear, tapping another moves sound there. */
+.sound-switch-row { flex: none; display: flex; align-items: center; gap: 6px; min-width: 0; }
+.sound-switch-row[hidden] { display: none !important; }
+.sound-switch-label { flex: none; font-size: 10px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; color: var(--text-2); white-space: nowrap; }
+.sound-switch-chip { flex: none; height: 26px; padding: 0 9px 0 7px; display: inline-flex; align-items: center; gap: 6px; max-width: 154px; border: 1px solid transparent; border-radius: 999px; background: rgba(255, 255, 255, .07); color: var(--text-2); font-size: 12px; font-weight: 600; }
+.sound-switch-chip:hover { background: rgba(255, 255, 255, .14); color: #fff; }
+.sound-switch-chip.is-on { background: #f5f5f7; color: #0b0b0d; font-weight: 700; }
+.sound-switch-chip svg { width: 13px; height: 13px; flex: none; }
+.sound-switch-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mixer > .sound-switch-row { flex: 0 1 auto; max-width: 44%; padding-right: 8px; border-right: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
+.mixer > .sound-switch-row::-webkit-scrollbar { display: none; }
+.sound-menu .sound-switch-row { margin: -2px 0 14px; padding-bottom: 2px; overflow-x: auto; scrollbar-width: none; }
+.sound-menu .sound-switch-row::-webkit-scrollbar { display: none; }
+.sound-menu .sound-switch-chip { height: 38px; padding: 0 13px 0 10px; gap: 7px; font-size: 13.5px; }
+.sound-menu .sound-switch-chip svg { width: 15px; height: 15px; }

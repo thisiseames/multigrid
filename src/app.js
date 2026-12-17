@@ -3173,7 +3173,9 @@ function buildSoundMenu() {
       aria: { label: 'Music volume' },
       on: { input(event) { musicSetVolume(event.currentTarget.value); }, change() { buildSoundMenu(); } },
     })) : null;
-  menu.replaceChildren(head, musicCard || cards.length ? el('ul', { class: 'sa-cards' }, ...[musicCard, ...cards].filter(Boolean)) : el('p', { class: 'match-quiet is-empty', textContent: podcastState ? 'The podcast is in its dock.' : 'Nothing is playing.' }));
+  const switcher = soundSwitchChips();
+  menu.replaceChildren(...[head, switcher.hidden ? null : switcher,
+    musicCard || cards.length ? el('ul', { class: 'sa-cards' }, ...[musicCard, ...cards].filter(Boolean)) : el('p', { class: 'match-quiet is-empty', textContent: podcastState ? 'The podcast is in its dock.' : 'Nothing is playing.' })].filter(Boolean));
 }
 
 /** Makes a stream the primary one, or stops it being primary. */
@@ -3393,7 +3395,7 @@ function muteableTiles() {
 function renderSound() {
   const button = $('mixer-button');
   const streams = ws.tiles.filter((tile) => isStream(tile) && isVisible(tile) && parseSource(tile.input).kind !== 'note');
-  button.hidden = !streams.length && !audioDock;
+  button.hidden = !streams.length && !audioDock && !podcastState && !musicState;
   const anyAudible = muteableTiles().some((tile) => !tile.muted)
     || podcastAssignedSound()
     || Boolean(audioDock && !audioDock.paused && !audioDock.muted);
@@ -3407,7 +3409,17 @@ function renderSound() {
 
   const playing = streams.filter((tile) => grid.viewFor(tile.id)?.player && !grid.viewFor(tile.id).player.silent);
   const roomPlaying = (liveWs?.tiles ?? []).filter((tile) => tile.input && isVisible(tile) && liveGrid.viewFor(tile.id)?.player);
+  const chips = soundSwitchChips();
   mixer.render(open ? [...playing, ...roomPlaying] : []);
+  let switchHost = $('mixer').querySelector(':scope > .sound-switch-row');
+  if (!switchHost) {
+    switchHost = el('div', { class: 'sound-switch-row', hidden: true });
+    $('mixer').prepend(switchHost);
+  }
+  switchHost.hidden = chips.hidden;
+  switchHost.replaceChildren(...chips.childNodes);
+  // The mixer row also opens for the Sound on chips when there are no stream channels to show.
+  $('mixer').hidden = !open || (!playing.length && !roomPlaying.length && chips.hidden);
   const insetCount = document.querySelectorAll('.grid.is-pip .tile.is-pip-inset').length;
   const onPhone = document.body.classList.contains('is-phone');
   mixerSwap.hidden = insetCount !== 1 || onPhone;
@@ -3589,7 +3601,7 @@ function muteOthersForMusic() {
   }
   if (changed) commit();
   if (podcastAssignedSound()) changed = setPodcastMuted(true) || changed;
-  if (audioDock) { closeAudioDock(); changed = true; }
+  if (audioDock && !audioDock.muted) { setAudioDockMuted(true); changed = true; }
   return changed;
 }
 
@@ -3623,6 +3635,77 @@ function muteOthers(id) {
   mutePodcastForStream();
   muteAudioDockForStream();
   muteMusicForStream();
+}
+
+/** Every source that is playing right now (paused ones are left out), for the One sound switcher. */
+function soundSources() {
+  const list = [];
+  if (musicState && !musicPaused) {
+    list.push({
+      kind: 'music', label: 'Music', iconName: 'music', audible: !musicState.muted,
+      title: musicCurrentTrack()?.title || musicState.trackTitle || 'Music',
+    });
+  }
+  for (const tile of muteableTiles()) {
+    const view = grid.viewFor(tile.id);
+    if (!view?.player || view.paused) continue;
+    const name = labelOf(tile);
+    list.push({ kind: 'stream', tileId: tile.id, label: name, iconName: 'live', audible: !tile.muted, title: name });
+  }
+  if (podcastState && podcastAudio && !podcastAudio.paused) {
+    list.push({
+      kind: 'podcast', label: 'Podcast', iconName: 'headphones', audible: !podcastState.muted,
+      title: podcastState.title || podcastState.from || 'Podcast',
+    });
+  }
+  if (audioDock && !audioDock.paused) {
+    list.push({
+      kind: 'audiodock', label: 'Audio Dock', iconName: 'sound', audible: !audioDock.muted,
+      title: audioDock.title || 'Audio Dock',
+    });
+  }
+  return list;
+}
+
+/** Gives the sound to one playing source under One sound; the old source keeps playing silently. */
+function soundSwitchTo(source) {
+  if (!source || !isOneSound()) return;
+  if (source.kind === 'music') {
+    if (!musicState || musicPaused) return;
+    if (musicState.muted) setMusicMuted(false);
+    else muteOthersForMusic();
+  } else if (source.kind === 'stream') {
+    const tile = tileById(source.tileId);
+    if (!tile) return;
+    if (tile.muted) toggleMute(tile.id);
+    else { muteOthers(tile.id); commit(); }
+  } else if (source.kind === 'podcast') {
+    if (!podcastState || !podcastAudio || podcastAudio.paused) return;
+    if (podcastState.muted) togglePodcastMute();
+    else muteStreamsForPodcast();
+  } else if (source.kind === 'audiodock') {
+    if (!audioDock || audioDock.paused) return;
+    if (audioDock.muted) setAudioDockVolume(audioDock.volume || 50);
+    else muteTilesForAudioDock();
+  }
+  renderSound();
+  if (!$('sound-menu').hidden && !soundSliding) buildSoundMenu();
+}
+
+/** The "Sound on" chip row: current source highlighted; tap another chip to move audio there. */
+function soundSwitchChips() {
+  const row = el('div', { class: 'sound-switch-row', role: 'group', 'aria-label': 'Sound on' });
+  const sources = soundSources();
+  if (!isOneSound() || !sources.length) { row.hidden = true; return row; }
+  row.append(
+    el('span', { class: 'sound-switch-label', textContent: 'Sound on' }),
+    ...sources.map((source) => el('button', {
+      type: 'button', class: `sound-switch-chip${source.audible ? ' is-on' : ''}`,
+      title: source.audible ? `Sound is on ${source.title}` : `Give the sound to ${source.title}`,
+      aria: { pressed: String(source.audible) },
+      on: { click(event) { event.stopPropagation(); soundSwitchTo(source); } },
+    }, icon(source.iconName, 14), el('span', { class: 'sound-switch-name', textContent: source.label }))));
+  return row;
 }
 
 /* RedZone (laptop): with several games on the grid, the game with the biggest moment right now
