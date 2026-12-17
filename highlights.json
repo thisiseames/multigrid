@@ -1,5 +1,5 @@
 {
- "updated": 1797528524910,
+ "updated": 1797530097653,
  "games": {
   "401873110": {
    "league": "NFL",
@@ -356,24 +356,6 @@
     {
      "id": "fALXYL_nBXU",
      "title": "FOUR GOAL THRILLER 🔥 | Women's Highlights | Palace 2-2 Manchester City",
-     "rank": 2.5
-    }
-   ]
-  },
-  "401882768": {
-   "league": "LaLiga",
-   "title": "Real Sociedad 2–0 Getafe",
-   "start": 1797183000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "2TgB0dOla1I",
-     "title": "REAL SOCIEDAD 2 - 0 GETAFE CF | RESUMEN LALIGA EA SPORTS",
-     "rank": 3.5
-    },
-    {
-     "id": "6QuRd5yc3Ig",
-     "title": "HIGHLIGHTS | LaLiga 26-27 | J16 |Real Sociedad 2-0  Getafe CF",
      "rank": 2.5
     }
    ]
@@ -1626,12 +1608,6 @@
     "title": "Palace Secure BIG Relegation Battle Win Over Man United! 🔥",
     "published": 1797195760000,
     "source": "TNT Sports"
-   },
-   {
-    "id": "dpFqGV9XinY",
-    "title": "Arsenal Destroy Bournemouth 4 - 1. I Have Been Put To SHAME!",
-    "published": 1797183513000,
-    "source": "Adikastakes"
    }
   ]
  }
