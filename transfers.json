@@ -1,5 +1,5 @@
 {
- "updated": 1797468863624,
+ "updated": 1797473547162,
  "window": {
   "name": "Summer 2026",
   "playlist": "4658365"
@@ -283,22 +283,6 @@
  ],
  "league": [
   {
-   "club": "Coventry City",
-   "player": "Raphael",
-   "direction": "out",
-   "kind": "Loan out",
-   "date": 1788307620000,
-   "link": "https://www.ccfc.co.uk/news/2026/september/01/raphael-joins-burton-albion-on-loan/"
-  },
-  {
-   "club": "Tottenham Hotspur",
-   "player": "Dane Scarlett",
-   "direction": "out",
-   "kind": "Sold",
-   "date": 1788306600000,
-   "link": "https://www.tottenhamhotspur.com/news/1088060/scarlett-departs?af_xp=custom&af_dp=thfc-app%3A%2F%2F&shortlink=9x4wsddi&c=Scarlett%20departs%20|%20Content%20|%20X&source_caller=ui&pid=X&deep_link_value=news%2F1088060%2Fscarlett-departs"
-  },
-  {
    "club": "Crystal Palace",
    "player": "Quinten Timber",
    "direction": "in",
@@ -323,12 +307,12 @@
    "link": "https://www.wearehullcity.co.uk/news/2026/september/01/vaz-joins-hull-city-on-loan/"
   },
   {
-   "club": "Nottingham Forest",
-   "player": "Morato",
-   "direction": "out",
-   "kind": "Loan out",
-   "date": 1788288000000,
-   "link": "https://www.nottinghamforest.co.uk/news/2026/september/01/morato-completes-loan-move-to-west-ham/"
+   "club": "Sunderland",
+   "player": "Kevin Danso",
+   "direction": "in",
+   "kind": "Loan in",
+   "date": 1788289800000,
+   "link": "https://www.safc.com/news/2026/september/01/kevin-danso-joins-sunderland-afc-on-loan/"
   },
   {
    "club": "Man Utd",
@@ -339,36 +323,44 @@
    "link": "https://www.manutd.com/en/news/carlos-baleba-joins-united"
   },
   {
-   "club": "Aston Villa",
-   "player": "Aaron Wan-Bissaka",
+   "club": "Leeds United",
+   "player": "Ditmir Hodja",
    "direction": "in",
-   "kind": "Loan in",
-   "date": 1787306880000,
-   "link": "https://www.avfc.co.uk/news/2026/august/21/signing-villa-announce-wan-bissaka-signing/?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
+   "kind": "Signed",
+   "date": 1787323980000,
+   "link": "https://www.leedsunited.com/en/news/ditmir-hodja-joins-leeds-united?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
   },
   {
-   "club": "Sunderland",
-   "player": "Luis Semedo",
+   "club": "Aston Villa",
+   "player": "Zepiqueno Redmond",
+   "direction": "out",
+   "kind": "Loan out",
+   "date": 1786527840000,
+   "link": "https://www.avfc.co.uk/news/2026/july/07/news-redmond-joins-annecy-on-loan/"
+  },
+  {
+   "club": "Nottingham Forest",
+   "player": "Steven Benda",
+   "direction": "in",
+   "kind": "Signed",
+   "date": 1786446300000,
+   "link": "https://www.nottinghamforest.co.uk/news/2026/august/15/steven-benda-joins-forest/?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
+  },
+  {
+   "club": "Everton",
+   "player": "Dwight McNeil",
    "direction": "out",
    "kind": "Sold",
-   "date": 1786460700000,
-   "link": "https://www.safc.com/news/2026/august/31/semedo-joins-clermont-on-permanent-transfer/"
+   "date": 1786441260000,
+   "link": "https://www.evertonfc.com/news/2026/august/11/everton-sign-johnson-as-mcneil-/?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
   },
   {
    "club": "Ipswich",
-   "player": "Sam Szmodics",
-   "direction": "out",
-   "kind": "Loan out",
-   "date": 1785583800000,
-   "link": "https://www.itfc.co.uk/news/2026/august/01/szmodics-joins-derby-on-loan?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
-  },
-  {
-   "club": "Chelsea",
-   "player": "Harrison Bettoni",
+   "player": "Florentino Luis",
    "direction": "in",
    "kind": "Signed",
-   "date": 1784803980000,
-   "link": "https://www.chelseafc.com/en/news/article/harrison-bettoni-signs-for-chelsea?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
+   "date": 1785862920000,
+   "link": "https://www.itfc.co.uk/news/2026/august/04/florentino-luis-signs-for-town/?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
   },
   {
    "club": "AFC Bournemouth",
@@ -379,32 +371,40 @@
    "link": "https://www.afcb.co.uk/news/2026/august/25/michele-di-gregorio-joins-afc-bournemouth-on-loan/"
   },
   {
-   "club": "Newcastle",
-   "player": "Ousmane Diabate",
-   "direction": "out",
-   "kind": "Loan out",
-   "date": 1783592580000,
-   "link": "https://www.newcastleunited.com/en/news/newcastle-united-sign-midfielder-ousmane-diabate"
-  },
-  {
-   "club": "Everton",
-   "player": "Tyrique George",
+   "club": "Coventry City",
+   "player": "Loum Tchaouna",
    "direction": "in",
    "kind": "Signed",
-   "date": 1782484800000,
-   "link": "https://www.evertonfc.com/news/2026/july/06/george-signs-for-everton-on-permanent-deal/?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
+   "date": 1783782420000,
+   "link": "https://www.ccfc.co.uk/news/2026/july/11/loum-tchaouna-joins-coventry-city-from-burnley/?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
   },
   {
-   "club": "Leeds United",
-   "player": "Harry Gray",
+   "club": "Newcastle",
+   "player": "Afner Ca",
+   "direction": "in",
+   "kind": "Signed",
+   "date": 1783592580000,
+   "link": "https://www.newcastleunited.com/en/news/newcastle-united-sign-forward-afner-ca?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
+  },
+  {
+   "club": "Tottenham Hotspur",
+   "player": "Sandro Tonali",
+   "direction": "in",
+   "kind": "Signed",
+   "date": 1783332180000,
+   "link": "https://www.tottenhamhotspur.com/news/1076467/welcome-sandro-tonali-makes-the-move-to-n17?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
+  },
+  {
+   "club": "Brighton & Hove Albion",
+   "player": "Joel Veltman",
    "direction": "out",
-   "kind": "Loan out",
-   "date": 1781545140000,
-   "link": "https://www.leedsunited.com/en/news/harry-gray-joins-sheffield-wednesday-on-loan?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
+   "kind": "Released",
+   "date": 1781284260000,
+   "link": "https://www.brightonandhovealbion.com/media-article/mft-transfer-news-joel-veltman-departs-july-2026?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
   },
   {
    "club": "Fulham",
-   "player": "Tom Wingate",
+   "player": "Ruban Khan",
    "direction": "out",
    "kind": "Released",
    "date": 1780923060000,
@@ -412,31 +412,31 @@
   },
   {
    "club": "Arsenal",
-   "player": "Gabriel Jesus",
+   "player": "Alexei Rojas-Fedorushchenko",
    "direction": "out",
-   "kind": "Sold",
-   "date": 1770732420000,
-   "link": "https://www.arsenal.com/news/gabriel-jesus-joins-fc-barcelona-aIweE9b0CIaV"
+   "kind": "Released",
+   "date": 1780586160000,
+   "link": "https://www.arsenal.com/news/contract-updates-15-players-depart-summer?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
   },
   {
-   "club": "Brighton & Hove Albion",
-   "player": "Rodrigo Rego",
-   "direction": "in",
-   "kind": "Signed",
-   "date": 1770732420000,
-   "link": "https://www.brightonandhovealbion.com/media-article/mft-transfer-news-rodrigo-rego-benfica-june-2026?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
+   "club": "Chelsea",
+   "player": "Trevoh Chalobah",
+   "direction": "out",
+   "kind": "Sold",
+   "date": 1780483140000,
+   "link": "https://www.chelseafc.com/en/news/article/trevoh-chalobah-leaves-chelsea-for-como?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
   },
   {
    "club": "Brentford",
-   "player": "Jannik Schuster",
-   "direction": "in",
-   "kind": "Signed",
-   "date": 1770077640000,
-   "link": "https://www.brentfordfc.com/en/news/article/first-team-brentford-jannik-schuster-red-bull-salzburg-transfer?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
+   "player": "Romelle Donovan",
+   "direction": "out",
+   "kind": "Loan out",
+   "date": 1770732420000,
+   "link": "https://www.brentfordfc.com/en/news/article/first-team-romelle-donovan-sheffield-united-loan-transfer/?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
   },
   {
    "club": "Liverpool",
-   "player": "Josh Davidson",
+   "player": "DJ Bernard",
    "direction": "out",
    "kind": "Released",
    "date": 1769947380000,
