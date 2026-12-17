@@ -1,5 +1,5 @@
 {
- "updated": 1797506441903,
+ "updated": 1797508025967,
  "games": {
   "401873110": {
    "league": "NFL",
@@ -305,13 +305,6 @@
      "rank": 2.5
     }
    ]
-  },
-  "401875007": {
-   "league": "Serie A",
-   "title": "Lazio 2–1 AS Roma",
-   "start": 1797161400000,
-   "sources": "feeds",
-   "videos": []
   },
   "401875028": {
    "league": "Serie A",
