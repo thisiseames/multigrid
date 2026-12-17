@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BANNER_PARTS, DAYPARTS, HOME_ROWS, PICK_ROW_IDS, bannerShows, daypartFor, daypartOrder, homeLayout, homeRowOrder, isStandard, layoutData, moveRow, setBanner, setRow } from '../src/homelayout.js';
+import { BANNER_PARTS, DAYPARTS, HOME_ROWS, PICK_ROW_IDS, bannerShows, daypartFor, daypartOrder, homeLayout, homeRowOrder, isStandard, layoutData, moveRow, moveRowTo, setBanner, setRow } from '../src/homelayout.js';
 
 test('the Matchday row leads through the match, then drops below Trending and disappears at midnight', () => {
   const ids = ['continue', 'recent', 'teams', 'fresh', 'onnow', 'ten', 'netflix', 'trending', ...PICK_ROW_IDS, 'trailers'];
@@ -156,4 +156,28 @@ test('Home order syncs: the later change wins, an edition keeps your own order',
   assert.equal(takeSyncedHomeLayout({ ...layoutData(homeLayout(null)), savedAt: 3000 }), true);
   assert.equal(hasOwnOrder(), false);
   delete globalThis.localStorage;
+});
+
+
+test('moveRowTo drags a row to any position, clamped, on a copy', () => {
+  const layout = homeLayout(null);
+  const ids = layout.rows.map((row) => row.id);
+  const before = JSON.stringify(layout);
+  const down = moveRowTo(layout, ids[0], 4);
+  assert.equal(down.rows[4].id, ids[0]);
+  assert.deepEqual(down.rows.slice(0, 4).map((row) => row.id), ids.slice(1, 5));
+  assert.equal(down.rows.length, layout.rows.length);
+  const up = moveRowTo(layout, ids[10], 1);
+  assert.equal(up.rows[1].id, ids[10]);
+  assert.equal(up.rows[2].id, ids[1]);
+  assert.deepEqual(moveRowTo(layout, ids[3], -50).rows[0].id, ids[3]);
+  assert.deepEqual(moveRowTo(layout, ids[3], 999).rows.at(-1).id, ids[3]);
+  assert.equal(moveRowTo(layout, ids[3], 3), layout, 'dropping where it already is changes nothing');
+  assert.equal(moveRowTo(layout, 'missing', 2), layout);
+  assert.equal(JSON.stringify(layout), before, 'the original layout is untouched');
+  // Hidden rows drag like any other and keep their switch state.
+  const hidden = setRow(layout, ids[2], false);
+  const moved = moveRowTo(hidden, ids[2], 0);
+  assert.equal(moved.rows[0].id, ids[2]);
+  assert.equal(moved.rows[0].on, false);
 });

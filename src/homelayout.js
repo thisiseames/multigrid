@@ -183,6 +183,18 @@ export function moveRow(layout, id, step) {
   return { ...layout, rows };
 }
 
+/** The layout with one row dragged to position `to` (0-based, clamped to the ends). */
+export function moveRowTo(layout, id, to) {
+  const rows = [...layout.rows];
+  const at = rows.findIndex((row) => row.id === id);
+  if (at < 0) return layout;
+  const target = Math.max(0, Math.min(rows.length - 1, Math.floor(Number(to) || 0)));
+  if (target === at) return layout;
+  const [row] = rows.splice(at, 1);
+  rows.splice(target, 0, row);
+  return { ...layout, rows };
+}
+
 /** The layout with a row shown or hidden. */
 export const setRow = (layout, id, on) => ({ ...layout, rows: layout.rows.map((row) => (row.id === id ? { ...row, on } : row)) });
 

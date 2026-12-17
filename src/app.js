@@ -85,7 +85,7 @@ import {
   forgetRecentGrid, listRecentGrids, noteRecentGrid, openRecentGrid,
 } from './storage.js';
 import { linkLabel, nextName, tidyIssues } from './tidy.js';
-import { BANNER_PARTS, PICK_ROW_IDS, bannerShows, daypartFor, homeLayout, homeRowOrder, loadHomeLayout, moveRow as moveHomeRow, saveHomeLayout, savedHomeLayout, takeSyncedHomeLayout, setBanner, setRow } from './homelayout.js';
+import { BANNER_PARTS, PICK_ROW_IDS, bannerShows, daypartFor, homeLayout, homeRowOrder, loadHomeLayout, moveRow as moveHomeRow, moveRowTo as moveHomeRowTo, saveHomeLayout, savedHomeLayout, takeSyncedHomeLayout, setBanner, setRow } from './homelayout.js';
 import { atlanticTarget, topCharts, topLine } from './top10.js';
 import { basisText, catalogFresh, rankForYou, tasteOf, titleKey } from './for-you.js';
 import { ROUNDS as PICK_ROUNDS, emptyTaste, genreWeights, mergeTaste, nextPair, picksFor, poolOf, randomOf } from './pick-one.js';
@@ -18289,11 +18289,105 @@ function drawEditHome() {
   const toggle = (label, on, flip, disabled = false) => el('button', {
     type: 'button', role: 'switch', class: `eh-switch${on ? ' is-on' : ''}`, disabled, aria: { checked: String(on), label }, on: { click: flip },
   }, el('span', { class: 'eh-knob' }));
-  const rows = el('ul', { class: 'tidy-list eh-list' }, ...layout.rows.map((row, at) => el('li', { class: `tidy-row eh-row${row.on ? '' : ' is-off'}` },
-    el('span', { class: 'tidy-name' }, el('b', { textContent: row.title })),
-    el('button', { type: 'button', class: 'eh-move', disabled: at === 0, title: 'Move up', aria: { label: `Move ${row.title} up` }, on: { click: () => editHomeChange((now) => moveHomeRow(now, row.id, -1)) } }, '↑'),
-    el('button', { type: 'button', class: 'eh-move', disabled: at === layout.rows.length - 1, title: 'Move down', aria: { label: `Move ${row.title} down` }, on: { click: () => editHomeChange((now) => moveHomeRow(now, row.id, 1)) } }, '↓'),
-    toggle(`Show ${row.title}`, row.on, () => editHomeChange((now) => setRow(now, row.id, !row.on))))));
+  /** Drag a row by its grip handle: the row follows the pointer, auto-scrolls near edges, and drops in place. */
+  const startDrag = (event, li, row) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    event.preventDefault();
+    event.stopPropagation();
+    try { event.currentTarget.setPointerCapture?.(event.pointerId); } catch { /* pointer capture is a bonus */ }
+    const list = li.parentElement;
+    const body = box.querySelector('.tidy-body');
+    const rowsNow = () => [...list.children];
+    const startIndex = rowsNow().indexOf(li);
+    const startY = event.clientY;
+    const rowHeight = li.getBoundingClientRect().height || 42;
+    let pointerY = startY;
+    let targetIndex = startIndex;
+    let frame = 0;
+    let finished = false;
+    const place = () => {
+      const all = rowsNow();
+      let to = 0;
+      for (const node of all) {
+        if (node === li) continue;
+        const rect = node.getBoundingClientRect();
+        if (rect.top + rect.height / 2 < pointerY) to += 1;
+      }
+      targetIndex = Math.max(0, Math.min(all.length - 1, to));
+      const movingDown = targetIndex > startIndex;
+      all.forEach((node, index) => {
+        const target = node !== li && index === targetIndex;
+        node.classList.toggle('is-drop-target', target);
+        node.classList.toggle('is-drop-after', target && movingDown);
+      });
+      const delta = Math.max(-startIndex * rowHeight, Math.min((all.length - 1 - startIndex) * rowHeight, pointerY - startY));
+      li.style.transform = `translateY(${Math.round(delta)}px)`;
+    };
+    const step = () => {
+      if (finished) return;
+      if (body) {
+        const rect = body.getBoundingClientRect();
+        const edge = 56;
+        let scroll = 0;
+        if (pointerY < rect.top + edge) scroll = -Math.max(4, (rect.top + edge - pointerY) * 0.35);
+        else if (pointerY > rect.bottom - edge) scroll = Math.max(4, (pointerY - (rect.bottom - edge)) * 0.35);
+        if (scroll) {
+          const before = body.scrollTop;
+          body.scrollTop = Math.max(0, Math.min(body.scrollHeight - body.clientHeight, before + scroll));
+          if (body.scrollTop !== before) place();
+        }
+      }
+      frame = requestAnimationFrame(step);
+    };
+    const move = (ev) => {
+      ev.preventDefault();
+      pointerY = ev.clientY;
+      place();
+    };
+    const finish = (commit) => {
+      if (finished) return;
+      finished = true;
+      cancelAnimationFrame(frame);
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', finishUp);
+      window.removeEventListener('pointercancel', finishCancel);
+      document.body.classList.remove('eh-dragging');
+      li.classList.remove('is-dragging');
+      li.style.transform = '';
+      rowsNow().forEach((node) => node.classList.remove('is-drop-target', 'is-drop-after'));
+      if (!commit || targetIndex === startIndex) return;
+      editHomeChange((now) => moveHomeRowTo(now, row.id, targetIndex));
+    };
+    const finishUp = () => finish(true);
+    const finishCancel = () => finish(false);
+    li.classList.add('is-dragging');
+    document.body.classList.add('eh-dragging');
+    window.addEventListener('pointermove', move, { passive: false });
+    window.addEventListener('pointerup', finishUp);
+    window.addEventListener('pointercancel', finishCancel);
+    place();
+    frame = requestAnimationFrame(step);
+  };
+  const rows = el('ul', { class: 'tidy-list eh-list' }, ...layout.rows.map((row, at) => {
+    const handle = el('button', {
+      type: 'button', class: 'eh-drag', title: `Drag to reorder ${row.title}`, aria: { label: `Reorder ${row.title}: drag, or press the up and down arrow keys` },
+    }, icon('grip', 18));
+    const li = el('li', { class: `tidy-row eh-row${row.on ? '' : ' is-off'}` },
+      handle,
+      el('span', { class: 'tidy-name' }, el('b', { textContent: row.title })),
+      toggle(`Show ${row.title}`, row.on, () => editHomeChange((now) => setRow(now, row.id, !row.on))));
+    li.dataset.rowId = row.id;
+    handle.addEventListener('pointerdown', (event) => startDrag(event, li, row));
+    handle.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+      event.preventDefault();
+      const to = at + (event.key === 'ArrowUp' ? -1 : 1);
+      if (to < 0 || to >= layout.rows.length) return;
+      editHomeChange((now) => moveHomeRowTo(now, row.id, to));
+      requestAnimationFrame(() => document.querySelector(`#edit-home-box .eh-row[data-row-id="${row.id}"] .eh-drag`)?.focus?.({ preventScroll: true }));
+    });
+    return li;
+  }));
   const banner = el('ul', { class: 'tidy-list eh-list' }, ...BANNER_PARTS.map((part) => {
     const rowOn = layout.rows.some((row) => row.id === part.id && row.on);
     return el('li', { class: `tidy-row eh-row${rowOn ? '' : ' is-off'}` },
