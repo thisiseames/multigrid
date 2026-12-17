@@ -28,9 +28,17 @@ export function clearPodcastCache() {
   cache.clear();
 }
 
+export const YOUTUBE_FOLLOWED_PREFIX = 'ytpodcast:';
 export const followedShowInput = (id) => `${FOLLOWED_PREFIX}${String(id ?? '').trim()}`;
-export const isPodcastShowInput = (input) => typeof input === 'string' && input.startsWith(FOLLOWED_PREFIX);
-export const showIdFromInput = (input) => (isPodcastShowInput(input) ? input.slice(FOLLOWED_PREFIX.length) : '');
+/** A followed Apple show (stored as a hidden favorite so it syncs). */
+export const isApplePodcastShowInput = (input) => typeof input === 'string' && input.startsWith(FOLLOWED_PREFIX);
+/** A followed YouTube podcast (its playlist id), also a hidden favorite. */
+export const youTubePodcastInput = (id) => `${YOUTUBE_FOLLOWED_PREFIX}${String(id ?? '').trim()}`;
+export const isYouTubePodcastInput = (input) => typeof input === 'string' && input.startsWith(YOUTUBE_FOLLOWED_PREFIX);
+export const youTubePodcastIdFromInput = (input) => (isYouTubePodcastInput(input) ? input.slice(YOUTUBE_FOLLOWED_PREFIX.length) : '');
+/** Either kind of followed podcast show (hidden from the regular favorites lists). */
+export const isPodcastShowInput = (input) => isApplePodcastShowInput(input) || isYouTubePodcastInput(input);
+export const showIdFromInput = (input) => (isApplePodcastShowInput(input) ? input.slice(FOLLOWED_PREFIX.length) : '');
 
 /** A show name without the store's subtitle, punctuation or "podcast" filler. */
 export function showNameKey(value) {

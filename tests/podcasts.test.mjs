@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import {
   clearPodcastCache,
   followedShowInput,
+  isApplePodcastShowInput,
   isPodcastShowInput,
+  isYouTubePodcastInput,
   lookupShowEpisodes,
   normalizeEpisode,
   normalizeShow,
@@ -12,6 +14,8 @@ import {
   sameShowName,
   showIdFromInput,
   showNameKey,
+  youTubePodcastIdFromInput,
+  youTubePodcastInput,
 } from '../src/podcasts.js';
 
 const show = (over = {}) => ({
@@ -132,4 +136,22 @@ test('a followed show returns its newest episodes first and skips the show itsel
   ]);
   const items = await lookupShowEpisodes('1200361736', { fetchImpl });
   assert.deepEqual(items.map((item) => item.title), ['Newer', 'Older']);
+});
+
+
+test('Apple and YouTube podcast follows use separate hidden-favorite inputs', () => {
+  assert.equal(followedShowInput(1200361736), 'podcastshow:1200361736');
+  assert.equal(isApplePodcastShowInput('podcastshow:1200361736'), true);
+  assert.equal(isApplePodcastShowInput('ytpodcast:PL123'), false);
+  assert.equal(youTubePodcastInput('PL123'), 'ytpodcast:PL123');
+  assert.equal(isYouTubePodcastInput('ytpodcast:PL123'), true);
+  assert.equal(isYouTubePodcastInput('podcastshow:1200361736'), false);
+  assert.equal(youTubePodcastIdFromInput('ytpodcast:PL123'), 'PL123');
+  assert.equal(youTubePodcastIdFromInput('podcastshow:1200361736'), '');
+  // Both hide from regular favorites lists, but only Apple inputs carry an Apple show id.
+  assert.equal(isPodcastShowInput('podcastshow:1200361736'), true);
+  assert.equal(isPodcastShowInput('ytpodcast:PL123'), true);
+  assert.equal(isPodcastShowInput('https://www.youtube.com/channel/UC123/videos'), false);
+  assert.equal(showIdFromInput('podcastshow:1200361736'), '1200361736');
+  assert.equal(showIdFromInput('ytpodcast:PL123'), '');
 });
