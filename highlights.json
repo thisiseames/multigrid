@@ -1,5 +1,5 @@
 {
- "updated": 1797561760726,
+ "updated": 1797563341744,
  "games": {
   "401873123": {
    "league": "NFL",
@@ -609,14 +609,31 @@
    "title": "Pacers 100–108 Trail Blazers",
    "start": 1797552000000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "CoR4XSjEI_8",
+     "title": "TRAIL BLAZERS at PACERS | FULL GAME HIGHLIGHTS | December 17, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "bdazrhVXeus",
+     "title": "Game Highlights: Portland Trail Blazers 108, Indiana Pacers 100 | Dec. 17, 2026",
+     "rank": 2
+    }
+   ]
   },
   "401910131": {
    "league": "NBA",
    "title": "76ers 111–108 Mavericks",
    "start": 1797552000000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "cIuKr3mjvdw",
+     "title": "MAVERICKS at 76ERS | FULL GAME HIGHLIGHTS | December 17, 2026",
+     "rank": 3.5
+    }
+   ]
   },
   "401932163": {
    "league": "Carabao Cup",
