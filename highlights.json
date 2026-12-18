@@ -1,5 +1,5 @@
 {
- "updated": 1797623358484,
+ "updated": 1797624929963,
  "games": {
   "401873123": {
    "league": "NFL",
@@ -48,37 +48,6 @@
    "start": 1797615000000,
    "sources": "feeds",
    "videos": []
-  },
-  "401879205": {
-   "league": "Premier League",
-   "title": "Hull 2–0 Spurs",
-   "start": 1797278400000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "0NJ6p8JOFfE",
-     "title": "Hull City vs. Tottenham Hotspur | PREMIER LEAGUE HIGHLIGHTS | Week 15 | Fubo Canada",
-     "rank": 3.5
-    },
-    {
-     "id": "-H0R6mmfA80",
-     "title": "Hull City 2-0 Tottenham | Premier League Highlights",
-     "rank": 2
-    }
-   ]
-  },
-  "401882772": {
-   "league": "LaLiga",
-   "title": "Espanyol 1–1 Celta Vigo",
-   "start": 1797278400000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "juKx5iKW-Hg",
-     "title": "RCD ESPANYOL 1 - 1 CELTA | RESUMEN LALIGA EA SPORTS",
-     "rank": 3.5
-    }
-   ]
   },
   "401910104": {
    "league": "NBA",
@@ -1169,12 +1138,6 @@
     "title": "Crystal Palace 2-1 Man Utd | Extended Highlights",
     "published": 1797292821000,
     "source": "Man Utd"
-   },
-   {
-    "id": "es-ktP880_8",
-    "title": "\"Man Utd have got worse\" 📉 | Carra and Mason discuss Man Utd's form, Pochettino's approach and more",
-    "published": 1797279030000,
-    "source": "Sky Sports Premier League"
    }
   ]
  }
