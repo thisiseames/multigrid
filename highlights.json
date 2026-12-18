@@ -1,5 +1,5 @@
 {
- "updated": 1797558611852,
+ "updated": 1797560183355,
  "games": {
   "401873123": {
    "league": "NFL",
@@ -78,29 +78,6 @@
      "id": "juKx5iKW-Hg",
      "title": "RCD ESPANYOL 1 - 1 CELTA | RESUMEN LALIGA EA SPORTS",
      "rank": 3.5
-    }
-   ]
-  },
-  "401910103": {
-   "league": "NBA",
-   "title": "Kings 110–122 Pelicans",
-   "start": 1797213600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "clonUcfDs_Y",
-     "title": "PELICANS at KINGS | FULL GAME HIGHLIGHTS | December 13, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "eRCmp4qI0A0",
-     "title": "Michael Porter Jr. Highlights vs. Sacramento Kings 12/13/2026",
-     "rank": 1.5
-    },
-    {
-     "id": "2Qj82z5nUdM",
-     "title": "Zion Williamson Highlights vs. Sacramento Kings 12/13/2026",
-     "rank": 0.5
     }
    ]
   },
