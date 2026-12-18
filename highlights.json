@@ -1,5 +1,5 @@
 {
- "updated": 1797569670403,
+ "updated": 1797571242419,
  "games": {
   "401873123": {
    "league": "NFL",
@@ -30,6 +30,11 @@
    "start": 1797556500000,
    "sources": "feeds",
    "videos": [
+    {
+     "id": "8nlttlNPyX4",
+     "title": "Chargers vs. 49ers Full Game Highlights | 2026 Week 15",
+     "rank": 2.5
+    },
     {
      "id": "I7XjR4jjWFE",
      "title": "San Francisco 49ers vs Los Angeles Chargers Highlights | 2026 NFL Season Week 15",
@@ -663,6 +668,16 @@
      "id": "Afk2edhAvBk",
      "title": "HAWKS at NUGGETS | FULL GAME HIGHLIGHTS | December 17, 2026",
      "rank": 3.5
+    },
+    {
+     "id": "34qRPlXTi4w",
+     "title": "Jamal Murray 30-Point Double-Double | Game Highlights DEN vs. ATL",
+     "rank": 2.5
+    },
+    {
+     "id": "RwJtyjQCocE",
+     "title": "Nikola Jokić 29 PTS / 11 REB / 9 AST | Game Highlights DEN vs. ATL",
+     "rank": 1
     }
    ]
   },
@@ -934,6 +949,12 @@
  },
  "club": {
   "360": [
+   {
+    "id": "1_sP0ycPvKA",
+    "title": "Rivalry Explained: Arsenal v Man United",
+    "published": 1797570030000,
+    "source": "Fubo Canada"
+   },
    {
     "id": "WO-ZuSVPt1c",
     "title": "The 10 Most DISAPPOINTING Footballers This Season..",
