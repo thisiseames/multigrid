@@ -1,5 +1,5 @@
 {
- "updated": 1797613838300,
+ "updated": 1797615427452,
  "games": {
   "401873123": {
    "league": "NFL",
@@ -51,19 +51,6 @@
     {
      "id": "sY1g9Q2PDw4",
      "title": "HIGHLIGHTS Juventus-Monza 1-2 | Serie A",
-     "rank": 2.5
-    }
-   ]
-  },
-  "401875032": {
-   "league": "Serie A",
-   "title": "Atalanta 3–0 Genoa",
-   "start": 1797269400000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "dsVgAsM4Eh0",
-     "title": "3️⃣ goal e 3️⃣ punti | Atalanta-Genoa 3-0 | Highlights 15ª Serie A 2026/27",
      "rank": 2.5
     }
    ]
@@ -1194,12 +1181,6 @@
     "title": "Man City & Chelsea End In STALEMATE!",
     "published": 1797274840000,
     "source": "DR Sports"
-   },
-   {
-    "id": "qiZM39cRKm8",
-    "title": "Ayden Heaven... It's OVER.",
-    "published": 1797269287000,
-    "source": "Stephen Howson"
    }
   ]
  }
