@@ -1,5 +1,5 @@
 {
- "updated": 1797550709208,
+ "updated": 1797552300926,
  "games": {
   "401873122": {
    "league": "NFL",
@@ -101,29 +101,6 @@
      "id": "juKx5iKW-Hg",
      "title": "RCD ESPANYOL 1 - 1 CELTA | RESUMEN LALIGA EA SPORTS",
      "rank": 3.5
-    }
-   ]
-  },
-  "401910102": {
-   "league": "NBA",
-   "title": "Spurs 111–106 Clippers",
-   "start": 1797206400000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "W76rmrlQb4w",
-     "title": "CLIPPERS at SPURS | FULL GAME HIGHLIGHTS | December 13, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "C3XuYsJ6DnY",
-     "title": "EXTENDED: CLIPPERS at SPURS | FULL GAME HIGHLIGHTS | December 13, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "CNLQofoRkq0",
-     "title": "Highlights: SPURS COMPLETE 24-POINT COMEBACK IN WIN VS. CLIPPERS",
-     "rank": 2
     }
    ]
   },
@@ -961,7 +938,7 @@
    },
    {
     "id": "4O3J8BcID9Q",
-    "title": "Patrick Dorgu | Inside Carrington: S2 Ep 14",
+    "title": "Patrick Dorgu Exclusive | Inside Carrington: S2 Ep 14",
     "published": 1797534004000,
     "source": "Man Utd"
    },
@@ -1198,12 +1175,6 @@
     "title": "Can Poch FIX This To Avoid Relegation?! | Paddock Analysis | Crystal Palace 2-1 Manchester United",
     "published": 1797208964000,
     "source": "Stretford Paddock"
-   },
-   {
-    "id": "AcyoVZ-v6V4",
-    "title": "Real Madrid Destroys Osasuna 5-0. They Might Be Cursed…",
-    "published": 1797205223000,
-    "source": "Adikastakes"
    }
   ]
  }
