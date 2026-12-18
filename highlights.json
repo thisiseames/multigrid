@@ -1,29 +1,6 @@
 {
- "updated": 1797555460210,
+ "updated": 1797557039498,
  "games": {
-  "401873122": {
-   "league": "NFL",
-   "title": "Packers 37–40 Bills",
-   "start": 1797211200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "sQO1lJJYIYc",
-     "title": "Buffalo Bills vs Green Bay Packers Game Highlights | 2026 NFL Season Week 14",
-     "rank": 3.5
-    },
-    {
-     "id": "_-hBzQNp398",
-     "title": "Josh Allen's highlights from INSANE 5-TD game vs Packers | Week 14 2026",
-     "rank": 1.5
-    },
-    {
-     "id": "4RxS7PhqlFs",
-     "title": "Bills vs Packers Game of the Year?! Buffalo rallies down 17 for epic WIN | Full Highlights 2026",
-     "rank": 1.5
-    }
-   ]
-  },
   "401873123": {
    "league": "NFL",
    "title": "Jaguars 27–9 Steelers",
