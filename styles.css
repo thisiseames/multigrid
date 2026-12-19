@@ -697,7 +697,7 @@ body.is-phone .note-area { font-size: 16px; }
 /* A TikTok account is TikTok's own profile card, no bigger than this. It sits centred, and
    scrolls inside itself in a smaller tile. */
 .tile-body iframe.frame-card { color-scheme: light; max-width: 780px; max-height: 490px; margin: auto; }
-/* Daddy Live's wrapper has a 47-player bar under the clean matchora player. The crop frame
+/* Daddy Live's wrapper has a 47-player bar under the clean embedded player. The crop frame
    already clips; let the iframe run 80px past it so only the clean player shows. */
 .tile-body iframe.frame-daddy { height: calc(100% + 80px); }
 @media (max-width: 640px) { .tile-body iframe.frame-daddy { height: calc(100% + 68px); } }
@@ -2314,10 +2314,6 @@ body.is-phone .tvcal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .ppv-box { width: min(720px, calc(100vw - 16px)); }
 .ppv-sources { width: fit-content; margin-top: 10px; }
 .ppv-sources .gview { height: 30px; }
-.mora-dates { margin-top: 8px; }
-.ppv-art.mora-art { gap: 14px; }
-.ppv-art.mora-art img { position: static; inset: auto; width: 58px; height: 58px; object-fit: contain; }
-.ppv-art.mora-art .mora-vs { font-size: 13px; font-weight: 700; color: var(--text-2); }
 .dl-links { width: min(420px, calc(100vw - 24px)); }
 .dl-event { margin: 4px 0 12px; font-size: 13px; line-height: 1.4; color: var(--text-2); }
 .dl-link-list { display: grid; gap: 8px; max-height: min(52vh, 420px); overflow-y: auto; }
@@ -3977,25 +3973,23 @@ body.is-wall .topbar { background: #000; border-bottom-color: transparent; box-s
   font-size: clamp(15px, 1.9vw, 24px); font-weight: 800; letter-spacing: -.01em; line-height: 1.1; text-align: center; overflow-wrap: anywhere; color: rgba(255, 255, 255, .88);
 }
 
-/* Live events (PPV.st, Daddy Live, Matchora): one pill style for every row. Same height and shape
+/* Live events (PPV.st, Daddy Live): one pill style for every row. Same height and shape
    throughout; the chosen pill is white with dark text, the rest quiet grey. Category pills stay on
    one line and scroll sideways instead of wrapping. The card badges (LIVE, start time) match. */
-#ppv-box .ppv-sources, #ppv-box .mora-dates { display: flex; flex-wrap: nowrap; width: fit-content; max-width: 100%; gap: 2px; padding: 3px; border-radius: 999px; background: #0b0b0d; box-shadow: inset 0 0 0 1px #242427; }
-#ppv-box .mora-dates { margin-top: 10px; }
-#ppv-box .mora-dates[hidden] { display: none; }
+#ppv-box .ppv-sources { display: flex; flex-wrap: nowrap; width: fit-content; max-width: 100%; gap: 2px; padding: 3px; border-radius: 999px; background: #0b0b0d; box-shadow: inset 0 0 0 1px #242427; }
 #ppv-box .ppv-sources .gview, #ppv-box .ch-cat {
   flex: none; height: 30px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent;
   color: rgba(255, 255, 255, .7); font-size: 13px; font-weight: 600; letter-spacing: 0; white-space: nowrap; transition: background .15s ease, color .15s ease;
 }
 #ppv-box .ppv-sources .gview:hover, #ppv-box .ch-cat:hover { background: rgba(255, 255, 255, .08); color: #fff; }
-#ppv-box .ch-cats:not(.mora-dates) {
+#ppv-box .ch-cats {
   flex-wrap: nowrap; gap: 6px; margin-top: 10px; overflow-x: auto; scrollbar-width: none;
   -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
 }
-#ppv-box .ch-cats:not(.mora-dates)::-webkit-scrollbar { display: none; }
-#ppv-box .ch-cats:not(.mora-dates) .ch-cat { background: #0b0b0d; box-shadow: inset 0 0 0 1px #242427; }
-#ppv-box .ch-cats:not(.mora-dates) .ch-cat:hover { background: rgba(255, 255, 255, .1); }
-#ppv-box .ppv-sources .gview.is-on, #ppv-box .ch-cat.is-on, #ppv-box .ch-cats:not(.mora-dates) .ch-cat.is-on { background: #f5f5f7; color: #0b0b0d; box-shadow: none; }
+#ppv-box .ch-cats::-webkit-scrollbar { display: none; }
+#ppv-box .ch-cats .ch-cat { background: #0b0b0d; box-shadow: inset 0 0 0 1px #242427; }
+#ppv-box .ch-cats .ch-cat:hover { background: rgba(255, 255, 255, .1); }
+#ppv-box .ppv-sources .gview.is-on, #ppv-box .ch-cat.is-on, #ppv-box .ch-cats .ch-cat.is-on { background: #f5f5f7; color: #0b0b0d; box-shadow: none; }
 #ppv-box .ppv-badge { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px; background: rgba(0, 0, 0, .72); font-size: 10.5px; font-weight: 800; letter-spacing: .06em; backdrop-filter: blur(6px); }
 #ppv-box .ppv-badge.is-live { background: #e5484d; }
 

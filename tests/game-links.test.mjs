@@ -12,19 +12,15 @@ const sports = [{
   away: { name: 'Man Utd', full: 'Manchester United', id: '360' },
   tv: ['USA Net', 'Tele'],
 }];
-const matchora = [{
-  id: 'm1', name: 'Liverpool vs Manchester United', league: 'English Premier League', sport: 'Soccer',
-  starts: start, live: false, input: 'https://matchora.pro/embed/match/m1',
-  channels: [
-    { name: 'USA NETWORK EAST' }, { name: 'USA NETWORK' }, { name: 'MUTV' },
-    { name: 'SKY SPORTS MAIN EVENT' }, { name: 'SKY SPORTS PREMIER LEAGUE' },
-  ],
-}];
 const ppv = [{
   id: 7, name: 'Liverpool vs. Manchester United', tag: 'Premier League', category: 'Football',
   starts: start, live: false, upcoming: true, input: 'https://ppv.st/embed/7',
 }];
-const guide = [{ channel: 'Sky Sports Main Event', title: 'Live PL: Liverpool v Man Utd', start: start - 1800000, end: start + 5400000 }];
+const guide = [
+  { channel: 'Sky Sports Main Event', title: 'Live PL: Liverpool v Man Utd', start: start - 1800000, end: start + 5400000 },
+  { channel: 'USA Network', title: 'Live PL: Liverpool v Man Utd', start: start - 1800000, end: start + 5400000 },
+  { channel: 'Sky Sports Premier League', title: 'Live PL: Liverpool v Man Utd', start: start - 1800000, end: start + 5400000 },
+];
 const catalog = [];
 const zlive = [
   { name: 'USA Network', url: 'https://zlive.st/embed/usa-network', category: 'Sports', region: 'United States', quality: 'FHD' },
@@ -58,18 +54,17 @@ test('teams split from v, vs and at', () => {
   assert.deepEqual(splitTeams('NFL RedZone'), []);
 });
 
-test('the same fixture from ESPN, Matchora, PPV and the Guide becomes one game', () => {
-  const games = mergeGames({ sports, matchora, ppv, guide });
+test('the same fixture from ESPN, PPV and the Guide becomes one game', () => {
+  const games = mergeGames({ sports, ppv, guide });
   assert.equal(games.length, 1);
   const game = games[0];
   assert.equal(game.label, 'Liverpool vs Man Utd');
   assert.equal(game.starts, start);
-  assert.equal(game.aliases.includes('Liverpool vs Manchester United'), true);
+  assert.equal(game.aliases.includes('Liverpool vs. Manchester United'), true);
   assert.equal(game.channels.some((channel) => channel.key === 'usanetwork'), true);
   assert.equal(game.channels.filter((channel) => channel.key === 'usanetwork').length, 1);
   assert.equal(game.channels.some((channel) => channel.key === 'skysportsmainevent'), true);
   assert.equal(game.channels.some((channel) => channel.key === 'skysportspremierleague'), true);
-  assert.equal(game.sources.some((source) => source.kind === 'matchora'), true);
   assert.equal(game.sources.some((source) => source.kind === 'ppv'), true);
   assert.equal(game.sources.some((source) => source.kind === 'sports'), false);
 });
@@ -82,7 +77,7 @@ test('the same teams on different days are not merged', () => {
 });
 
 test('a game resolves its channels to favorites and Zlive feeds', () => {
-  const game = mergeGames({ sports, matchora, ppv, guide })[0];
+  const game = mergeGames({ sports, ppv, guide })[0];
   const sources = resolveGameSources(game, { favorites, catalog, zlive });
   const usa = sources.channels.find((channel) => channel.key === 'usanetwork');
   assert.ok(usa);
@@ -93,12 +88,11 @@ test('a game resolves its channels to favorites and Zlive feeds', () => {
   assert.equal(sky.sources[0].kind, 'favorite');
   assert.equal(sky.sources.length, 2);
   assert.equal(sky.sources[1].kind, 'zlive');
-  assert.equal(sources.providers.some((source) => source.kind === 'matchora'), true);
   assert.equal(sources.providers.some((source) => source.kind === 'ppv'), true);
 });
 
 test('a channel query finds the game on it, including the Sky Sports family', () => {
-  const games = mergeGames({ sports, matchora, ppv, guide });
+  const games = mergeGames({ sports, ppv, guide });
   assert.equal(gamesForChannel(games, 'Sky Sports').length, 1);
   assert.equal(gamesForChannel(games, 'Sky Sports Main Event').length, 1);
   assert.equal(gamesForChannel(games, 'USA Network').length, 1);
@@ -106,7 +100,7 @@ test('a channel query finds the game on it, including the Sky Sports family', ()
 });
 
 test('a tile links by game name, a specific channel and the Guide, but not a family label', () => {
-  const games = mergeGames({ sports, matchora, ppv, guide });
+  const games = mergeGames({ sports, ppv, guide });
   assert.equal(gameForTile({ name: 'Liverpool vs Man Utd', games }).label, 'Liverpool vs Man Utd');
   assert.equal(gameForTile({ name: 'Sky Sports Main Event', games, guide }).label, 'Liverpool vs Man Utd');
   assert.equal(gameForTile({ name: 'Sky Sports', games, guide }), null);
@@ -130,7 +124,7 @@ test('games on now are live first, then the next ones', () => {
 });
 
 test('a game link is small and survives only while it is current', () => {
-  const game = mergeGames({ sports, matchora, ppv, guide })[0];
+  const game = mergeGames({ sports, ppv, guide })[0];
   assert.deepEqual(gameLink(game), { key: 'sports:401', label: 'Liverpool vs Man Utd', starts: start });
   assert.equal(gameLink(null), null);
 });

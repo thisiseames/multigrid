@@ -61,7 +61,6 @@ import { daysBetween, hourText, loadWeather, weatherIcon, weatherWords } from '.
 import { loadMarkets, showMarkets } from './markets.js';
 import { isDarts, loadPPV, todayPPV } from './ppv.js';
 import { loadDaddyLive } from './daddylive.js';
-import { loadMatchora } from './matchora.js';
 import { loadZlive as loadZliveManifest, zliveEmbed } from './zlive.js';
 import { filterYouTubePodcasts, followedShowInput, isApplePodcastShowInput, isPodcastShowInput, isYouTubePodcastInput, loadPodcastCharts, loadYouTubePodcasts, lookupShowEpisodes, sameShowName, searchEpisodes, searchShows, showIdFromInput, youTubePodcastIdFromInput, youTubePodcastInput } from './podcasts.js';
 import { POPULAR_KINDS, loadPopular, popularChoice, popularList } from './popular.js';
@@ -1208,72 +1207,23 @@ function chooseDaddyLink(event, target, gameEvent = null) {
   box.focus({ preventScroll: true });
 }
 
-function addMatchora(event, target, gameEvent = null) {
-  $('ppv-box').close();
-  $('source-dialog').close();
-  const id = addStream(event.input, target, event.name, '', gameEvent);
-  if (!id) return null;
-  saveFavorite(event.input, event.name, 'Matchora');
-  toast(`Adding ${event.name}…`);
-  return id;
-}
-
-/** One clean Matchora match card. The embed is player-only, with its own Channels button. */
-function matchoraCard(event, target, eager = false, before = null) {
-  const art = el('span', { class: 'ppv-art mora-art' });
-  const badgeImage = (src) => {
-    const img = el('img', { src, alt: '', loading: eager ? 'eager' : 'lazy', decoding: 'async', referrerPolicy: 'no-referrer' });
-    img.addEventListener('error', () => {
-      img.remove();
-      if (!art.querySelector('img')) art.append(icon('play', 24));
-    }, { once: true });
-    return img;
-  };
-  const badges = [];
-  if (event.homeBadge) badges.push(badgeImage(event.homeBadge));
-  if (event.homeBadge && event.awayBadge) badges.push(el('span', { class: 'mora-vs', textContent: 'v' }));
-  if (event.awayBadge) badges.push(badgeImage(event.awayBadge));
-  if (!badges.length && event.leagueBadge) badges.push(badgeImage(event.leagueBadge));
-  art.append(...(badges.length ? badges : [icon('play', 24)]));
-  const score = event.live ? [event.score, event.minute ? `${event.minute}'` : ''].filter(Boolean).join(' ') : '';
-  const sub = [event.league, event.sport, event.channelCount ? `${event.channelCount} channel${event.channelCount === 1 ? '' : 's'}` : '', score]
-    .filter(Boolean).join(' · ');
-  const badge = event.live ? 'LIVE' : event.starts ? clock(event.starts) : '';
-  return el('button', {
-    type: 'button',
-    class: 'ppv-card',
-    title: `Add ${event.name}`,
-    on: { click() { before?.(); addMatchora(event, target); } },
-  },
-  el('span', { class: 'ppv-art-wrap' }, art,
-    badge ? el('span', { class: `ppv-badge${event.live ? ' is-live' : ''}`, textContent: badge }) : null),
-  el('span', { class: 'ppv-text' },
-    el('b', { textContent: event.name }),
-    sub ? el('small', { textContent: sub }) : null));
-}
-
-/** PPV.st, Daddy Live and Matchora's live events. Fetched only while this dialog is open. */
+/** PPV.st and Daddy Live's live events. Fetched only while this dialog is open. */
 function openPPV(target = sourceTarget) {
   const box = $('ppv-box');
   if (box.open) return;
-  const now = Date.now();
   let provider = 'ppv';
   let ppvEvents = [];
   let daddyEvents = [];
-  let matchoraEvents = [];
-  const loaded = { ppv: false, daddy: false, matchora: false };
+  const loaded = { ppv: false, daddy: false };
   let category = 'All';
-  let when = 'today';
-  let matchoraAt = 0;
   let refreshTimer = null;
   const search = el('input', { type: 'search', class: 'ch-search', placeholder: 'Search events, teams or shows', autocomplete: 'off' });
   const sources = el('div', { class: 'gviews ppv-sources', role: 'tablist', aria: { label: 'Event sources' } });
-  const dates = el('div', { class: 'ch-cats mora-dates', role: 'tablist', aria: { label: 'Match dates' } });
   const cats = el('div', { class: 'ch-cats', role: 'tablist', aria: { label: 'Categories' } });
   const count = el('p', { class: 'ch-count' });
   const results = el('div', { class: 'ppv-results' });
   const note = el('p', { class: 'ch-note' });
-  const currentEvents = () => (provider === 'daddy' ? daddyEvents : provider === 'matchora' ? matchoraEvents : ppvEvents);
+  const currentEvents = () => (provider === 'daddy' ? daddyEvents : ppvEvents);
   const eventText = (event) => [
     event.name,
     event.category,
@@ -1284,31 +1234,9 @@ function openPPV(target = sourceTarget) {
     ...(event.categories ?? []),
     ...(event.channels ?? []).map((channel) => channel.name),
   ].filter(Boolean).join(' ').toLocaleLowerCase();
-  const datePool = (event) => {
-    if (when === 'live') return event.live;
-    if (when === 'tomorrow') return Boolean(event.starts) && dayKey(event.starts) === dayKey(now + 86400000);
-    return event.live || (Boolean(event.starts) && dayKey(event.starts) === dayKey(now));
-  };
   const paint = () => {
     const query = search.value.trim().toLocaleLowerCase();
     const categoryKey = category.toLocaleLowerCase();
-    if (provider === 'matchora') {
-      const pool = matchoraEvents.filter((event) => (
-        (category === 'All' || event.sport.toLocaleLowerCase() === categoryKey)
-        && datePool(event)
-        && (!query || eventText(event).includes(query))
-      ));
-      count.textContent = `${pool.length} match${pool.length === 1 ? '' : 'es'}`;
-      results.replaceChildren(...(pool.length
-        ? [el('div', { class: 'ppv-grid' }, ...pool.map((event, index) => matchoraCard(event, target, index < 8)))]
-        : [el('p', {
-          class: 'ch-empty',
-          textContent: query
-            ? 'No matches match.'
-            : when === 'live' ? 'No live Matchora matches right now.' : 'No Matchora matches for that day.',
-        })]));
-      return;
-    }
     const pool = currentEvents().filter((event) => {
       const eventCategories = event.categories?.length ? event.categories : [event.category];
       const inCategory = category === 'All'
@@ -1335,9 +1263,7 @@ function openPPV(target = sourceTarget) {
   const drawCategories = () => {
     const byKey = new Map();
     for (const event of currentEvents()) {
-      const names = provider === 'matchora'
-        ? [event.sport]
-        : provider === 'daddy' && event.categories?.length ? event.categories : [event.category];
+      const names = provider === 'daddy' && event.categories?.length ? event.categories : [event.category];
       for (const name of names) {
         const key = String(name || '').toLocaleLowerCase();
         if (name && !byKey.has(key)) byKey.set(key, name);
@@ -1362,36 +1288,13 @@ function openPPV(target = sourceTarget) {
       },
     })));
   };
-  const drawDates = () => {
-    dates.hidden = provider !== 'matchora';
-    if (provider !== 'matchora') return;
-    const options = [['live', 'Live'], ['today', 'Today'], ['tomorrow', 'Tomorrow']];
-    if (!options.some(([value]) => value === when)) when = 'today';
-    dates.replaceChildren(...options.map(([value, label]) => el('button', {
-      type: 'button',
-      role: 'tab',
-      class: `ch-cat${when === value ? ' is-on' : ''}`,
-      aria: { selected: String(when === value) },
-      textContent: label,
-      on: {
-        click() {
-          when = value;
-          drawDates();
-          paint();
-        },
-      },
-    })));
-  };
   const sourceNote = () => (provider === 'daddy'
     ? 'Live events from Daddy Live. Links can stop working; try another link from the same event.'
-    : provider === 'matchora'
-      ? 'Live and upcoming matches from Matchora. Free, no key; the player carries their ads.'
-      : 'Live and upcoming events and posters from PPV.st.');
+    : 'Live and upcoming events and posters from PPV.st.');
   const drawSources = () => {
     sources.replaceChildren(...[
       ['ppv', 'PPV.st'],
       ['daddy', 'Daddy Live'],
-      ['matchora', 'Matchora'],
     ].map(([value, label]) => el('button', {
       type: 'button',
       role: 'tab',
@@ -1403,13 +1306,9 @@ function openPPV(target = sourceTarget) {
           if (provider === value) return;
           provider = value;
           category = 'All';
-          when = 'today';
           search.value = '';
-          search.placeholder = value === 'daddy'
-            ? 'Search Daddy Live events or teams'
-            : value === 'matchora' ? 'Search Matchora matches, teams or leagues' : 'Search events, teams or shows';
+          search.placeholder = value === 'daddy' ? 'Search Daddy Live events or teams' : 'Search events, teams or shows';
           drawSources();
-          drawDates();
           drawCategories();
           paint();
           if (!loaded[value]) load();
@@ -1420,7 +1319,7 @@ function openPPV(target = sourceTarget) {
   };
   const load = (force = false, quiet = false) => {
     const wanted = provider;
-    const label = wanted === 'daddy' ? 'Daddy Live' : wanted === 'matchora' ? 'Matchora' : 'PPV';
+    const label = wanted === 'daddy' ? 'Daddy Live' : 'PPV';
     if (!quiet) {
       count.textContent = 'Loading…';
       results.replaceChildren(el('p', {
@@ -1428,7 +1327,7 @@ function openPPV(target = sourceTarget) {
         textContent: `Loading ${label} events…`,
       }));
     }
-    const ask = wanted === 'daddy' ? loadDaddyLive(force) : wanted === 'matchora' ? loadMatchora(force) : loadPPV(force);
+    const ask = wanted === 'daddy' ? loadDaddyLive(force) : loadPPV(force);
     ask.then((list) => {
       if (!box.open || provider !== wanted) return;
       if (!list) {
@@ -1437,7 +1336,7 @@ function openPPV(target = sourceTarget) {
         results.replaceChildren(
           el('p', {
             class: 'ch-empty',
-            textContent: wanted === 'daddy' ? "Daddy Live isn't answering right now." : wanted === 'matchora' ? "Matchora isn't answering right now." : "PPV.st isn't answering right now.",
+            textContent: wanted === 'daddy' ? "Daddy Live isn't answering right now." : "PPV.st isn't answering right now.",
           }),
           el('button', { type: 'button', class: 'text-button', textContent: 'Try again', on: { click: () => load(true) } }));
         return;
@@ -1446,9 +1345,7 @@ function openPPV(target = sourceTarget) {
       // No darts from any source.
       list = list.filter((event) => !isDarts(event));
       if (wanted === 'daddy') daddyEvents = list;
-      else if (wanted === 'matchora') { matchoraEvents = list; matchoraAt = Date.now(); }
       else ppvEvents = list;
-      drawDates();
       drawCategories();
       paint();
     });
@@ -1458,24 +1355,20 @@ function openPPV(target = sourceTarget) {
     el('div', { class: 'ch-head' }, el('h2', { textContent: 'Live events' }), iconButton('close', 'Close', () => box.close())),
     sources,
     search,
-    dates,
     cats,
     count,
     results,
     note);
   drawSources();
-  drawDates();
   openDialog(box);
   if (!document.body.classList.contains('is-phone')) search.focus();
   load();
   refreshTimer = setInterval(() => {
     if (!box.open) return;
     if (provider === 'daddy') load(true, true);
-    else if (provider === 'matchora' && Date.now() - matchoraAt > 120_000) load(true, true);
   }, 60_000);
   box.addEventListener('close', () => clearInterval(refreshTimer), { once: true });
 }
-
 
 let liveSportsCache = null;
 let liveSportsAt = 0;
@@ -1565,18 +1458,16 @@ async function loadGameData() {
   if (gameDataPending) return gameDataPending;
   gameDataPending = Promise.all([
     todaysGames().catch(() => []),
-    loadMatchora().catch(() => []),
     loadPPV().catch(() => []),
     loadDaddyLive().catch(() => []),
     loadJob('live-channels.json').catch(() => null),
     loadZliveManifest().catch(() => []),
-  ]).then(async ([sportsGroups, matchora, ppv, daddy, catalog, zlive]) => {
+  ]).then(async ([sportsGroups, ppv, daddy, catalog, zlive]) => {
     const sports = (sportsGroups ?? []).flatMap((group) => group.games ?? []);
     const channels = Array.isArray(catalog?.channels) ? catalog.channels : [];
     const guide = await guideRowsNow({ catalog: channels, zlive: zlive ?? [] }).catch(() => []);
     const data = {
       sports,
-      matchora: matchora ?? [],
       ppv: ppv ?? [],
       daddy: daddy ?? [],
       guide: guide ?? [],
@@ -1632,14 +1523,12 @@ function addSource(source, target = { mode: 'add' }, game = null) {
   const tile = target.mode === 'replace' ? tileById(target.id) : null;
   const oldInput = tile?.input || '';
   const favorite = oldInput ? listFavorites().find((item) => item.input === oldInput) : null;
-  const provider = source.kind === 'matchora' || source.kind === 'ppv' || source.kind === 'daddy';
+  const provider = source.kind === 'ppv' || source.kind === 'daddy';
   const sameChannel = Boolean(favorite && !provider && source.name
     && channelKey(favoriteChannel(favorite)) === channelKey(source.name));
   const title = sameChannel ? favorite.name : source.name;
   let id = null;
-  if (source.kind === 'matchora') {
-    id = addMatchora(source.event, target, event);
-  } else if (source.kind === 'ppv') {
+  if (source.kind === 'ppv') {
     id = addPPV(source.event, target, event);
   } else if (source.kind === 'daddy') {
     const links = source.event?.channels ?? [];
@@ -1691,7 +1580,7 @@ function chooseSourceList(title, sources, target, game = null) {
     class: 'dialog dl-links',
     aria: { label: `Sources for ${title}` },
   });
-  const provider = (source) => source.kind === 'matchora' || source.kind === 'ppv' || source.kind === 'daddy';
+  const provider = (source) => source.kind === 'ppv' || source.kind === 'daddy';
   const links = rows.map((source) => el('button', {
     type: 'button',
     class: 'dl-link',
@@ -2183,7 +2072,6 @@ function openPalette(options = {}) {
   let catalog = [];
   let zlive = [];
   let daddy = [];
-  let matchora = [];
   let sports = [];
   let sportsAll = [];
   let guideRows = [];
@@ -2195,7 +2083,7 @@ function openPalette(options = {}) {
   let ytKey = '';
   let ytTimer = 0;
   let ytAsk = 0;
-  const loaded = { catalog: false, zlive: false, daddy: false, matchora: false, sports: false, sportsAll: false, guide: false };
+  const loaded = { catalog: false, zlive: false, daddy: false, sports: false, sportsAll: false, guide: false };
   let items = [];
   let active = 0;
   let lastInputAt = 0;
@@ -2353,7 +2241,6 @@ function openPalette(options = {}) {
     });
     addLive('zlive', loadZliveManifest(), (list) => { zlive = list ?? []; });
     addLive('daddy', loadDaddyLive(), (list) => { daddy = list ?? []; });
-    addLive('matchora', loadMatchora(), (list) => { matchora = list ?? []; });
     addLive('sports', loadLiveSports(), (list) => { sports = list ?? []; });
     addLive('sportsAll', todaysGames(), (list) => {
       sportsAll = (list ?? []).flatMap((group) => group.games ?? []);
@@ -2361,7 +2248,7 @@ function openPalette(options = {}) {
     addLive('guide', guideRowsNow(), (list) => { guideRows = list ?? []; });
   };
   const rebuildGames = () => {
-    games = mergeGames({ sports: sportsAll, matchora, ppv, daddy, guide: guideRows });
+    games = mergeGames({ sports: sportsAll, ppv, daddy, guide: guideRows });
   };
   // A merge touches every provider list, so never do it while the person is typing.
   const scheduleGames = () => {
@@ -2409,7 +2296,7 @@ function openPalette(options = {}) {
     let sportsItems = [];
     let gameItems = [];
     if (query.length >= 2) {
-      const live = searchLiveSources({ catalog, zlive, daddy, ppv, matchora, sports, games: repair ? games : [] }, query);
+      const live = searchLiveSources({ catalog, zlive, daddy, ppv, sports, games: repair ? games : [] }, query);
       liveChannels = live.channels.map((group) => {
         const providers = [...new Set(group.sources.map((source) => source.label))];
         const feeds = group.sources.length > providers.length ? `${group.sources.length} feeds` : '';
@@ -2436,8 +2323,7 @@ function openPalette(options = {}) {
             if (links.length > 1) chooseDaddyLink(match.event, target);
             else if (!links.length) toast('No link for this event.');
             else addDaddyLive(match.event, links[0], target);
-          } else if (match.source === 'ppv') addPPV(match.event, target);
-          else addMatchora(match.event, target);
+          } else addPPV(match.event, target);
         }),
       }));
       gameItems = (live.games ?? []).map((game) => ({
@@ -8579,7 +8465,7 @@ function refreshGoalZoneTile() {
   tag.title = `${goalDetail(goalZoneShowing.goal)} — click to ${goalZonePinned ? 'release' : 'keep'}`;
 }
 
-/** PPV/Daddy/Matchora players need the click that manual Add stream gives them. */
+/** PPV and Daddy Live players need the click that manual Add stream gives them. */
 function showGoalPrompt(goal, source) {
   const inset = goalZoneInset();
   if (!inset) {
@@ -8650,7 +8536,7 @@ async function goalZoneSources(goal) {
 /** Provider iframes need the click that manual Add stream gives them. */
 function goalSourceNeedsClick(source) {
   if (!source) return true;
-  if (source.kind === 'ppv' || source.kind === 'daddy' || source.kind === 'matchora') return true;
+  if (source.kind === 'ppv' || source.kind === 'daddy') return true;
   return parseSource(source.input).kind === 'iframe';
 }
 
@@ -8667,7 +8553,7 @@ async function chooseGoalSources(goal) {
     return;
   }
   const box = el('dialog', { class: 'dialog dl-links', aria: { label: `Sources for ${goal.game.home.name} v ${goal.game.away.name}` } });
-  const label = (source) => source.kind === 'ppv' ? 'PPV.st' : source.kind === 'daddy' ? 'Daddy Live' : source.kind === 'matchora' ? 'Matchora' : source.label || 'Source';
+  const label = (source) => source.kind === 'ppv' ? 'PPV.st' : source.kind === 'daddy' ? 'Daddy Live' : source.label || 'Source';
   const detail = (source) => {
     const name = source.kind === 'daddy'
       ? [source.event?.name || goal.game.home.name, source.name].filter(Boolean).join(' · ')

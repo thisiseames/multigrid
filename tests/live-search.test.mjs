@@ -33,22 +33,25 @@ test('channel grouping ignores spacing and punctuation differences', () => {
   assert.deepEqual(list[0].sources.map((source) => source.label), ['Catalog', 'Zlive']);
 });
 
-test('live match search puts live ahead of upcoming and keeps the source', () => {
-  const daddy = [{ id: 'd1', name: 'Collision #171', category: 'Fighting', source: 'Matchora', channels: [{ name: 'TNT' }] }];
-  const ppv = [{ name: 'Grand Prix', category: 'Motorsport', tag: 'F1', source: 'PPV', input: 'https://ppv.test/1', live: false, upcoming: true, starts: Date.now() + 3600000 }];
-  const matchora = [
-    { id: 'm1', name: 'Las Vegas Grand Prix', league: 'Formula 1', sport: 'Motorsport', live: true, score: 'Lap 10', channels: [{ name: 'Sky Sports F1' }], starts: Date.now() - 1000 },
-    { id: 'm2', name: 'Las Vegas Grand Prix Qualifying', league: 'Formula 1', sport: 'Motorsport', live: false, channels: [], starts: Date.now() + 7200000 },
+test('live match search keeps Daddy Live and PPV.st separate, live first', () => {
+  const now = Date.now();
+  const daddy = [{ id: 'd1', name: 'Collision #171', category: 'Fighting', channels: [{ name: 'TNT' }] }];
+  const ppv = [
+    { id: 1, name: 'Grand Prix', category: 'Motorsport', tag: 'F1', input: 'https://ppv.test/1', live: false, upcoming: true, starts: now + 3600000 },
+    { id: 2, name: 'Las Vegas Grand Prix', category: 'Motorsport', tag: 'F1', input: 'https://ppv.test/2', live: true, starts: now - 1000 },
   ];
-  const list = searchMatches({ daddy, ppv, matchora }, 'grand prix');
+  const list = searchMatches({ daddy, ppv }, 'grand prix');
   assert.equal(list[0].label, 'Las Vegas Grand Prix');
-  assert.equal(list[0].source, 'matchora');
+  assert.equal(list[0].source, 'ppv');
   assert.equal(list[0].live, true);
-  assert.ok(list.some((item) => item.source === 'ppv'));
-  assert.ok(list.some((item) => item.source === 'daddy') === false);
-  assert.equal(searchMatches({ daddy, ppv, matchora }, 'collision')[0].source, 'daddy');
-  const upcoming = searchMatches({ daddy: [], ppv: [], matchora }, 'las vegas qualifying')[0];
-  assert.match(upcoming.sub, /Tomorrow|Today|Nov/);
+  assert.equal(list.filter((item) => item.source === 'ppv').length, 2);
+  assert.ok(list.every((item) => item.source === 'ppv' || item.source === 'daddy'));
+  assert.ok(list.every((item) => item.source !== 'daddy'));
+  assert.equal(searchMatches({ daddy, ppv }, 'collision')[0].source, 'daddy');
+  const upcoming = searchMatches({ daddy: [], ppv }, 'las vegas')[0];
+  assert.equal(upcoming.live, true);
+  assert.equal(searchMatches({ daddy: [], ppv: [ppv[0]] }, 'grand prix')[0].label, 'Grand Prix');
+  assert.match(searchMatches({ daddy: [], ppv: [ppv[0]] }, 'grand prix')[0].sub, /Today|Tomorrow|Nov|Dec/);
 });
 
 test('sports search ranks live games first and can match the channel', () => {
@@ -81,7 +84,7 @@ test('channel sources keep their own feed names for the picker', () => {
 });
 
 test('one search returns every live group and does no work for one letter', () => {
-  const data = { catalog, zlive, daddy: [], ppv: [], matchora: [], sports: [] };
+  const data = { catalog, zlive, daddy: [], ppv: [], sports: [] };
   assert.deepEqual(searchLiveSources(data, 'T'), { channels: [], matches: [], sports: [], games: [] });
   const result = searchLiveSources(data, 'TSN');
   assert.equal(result.channels.length, 2);

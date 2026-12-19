@@ -1,7 +1,7 @@
 import { gamesForChannel } from './game-links.js';
 
 // Cross-source search for the top Search box. Pure matching and ranking; the app supplies
-// the Catalog, Zlive, Daddy Live, PPV.st, Matchora and Sports lists.
+// the Catalog, Zlive, Daddy Live, PPV.st and Sports lists.
 
 const clean = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
 
@@ -104,14 +104,11 @@ function matchSub(kind, event) {
     const links = event.channels?.length || 0;
     return ['Daddy Live', event.category, links > 1 ? `${links} links` : ''].filter(Boolean).join(' · ');
   }
-  if (kind === 'matchora') {
-    return ['Matchora', event.live ? event.score || 'Live' : startLabel(event.starts) || 'Upcoming', event.league, event.sport].filter(Boolean).join(' · ');
-  }
   return ['PPV.st', event.live ? 'Live now' : startLabel(event.starts) || 'Upcoming', event.tag || event.category].filter(Boolean).join(' · ');
 }
 
-/** Daddy Live, PPV.st and Matchora matches, live first, one row per source. */
-export function searchMatches({ daddy = [], ppv = [], matchora = [] }, query, limit = 8) {
+/** Daddy Live and PPV.st matches, live first, one row per source. */
+export function searchMatches({ daddy = [], ppv = [] }, query, limit = 8) {
   if (queryWords(query).length === 0) return [];
   const found = [];
   const add = (kind, event, values, live, starts) => {
@@ -137,12 +134,6 @@ export function searchMatches({ daddy = [], ppv = [], matchora = [] }, query, li
   }
   for (const event of Array.isArray(ppv) ? ppv : []) {
     add('ppv', event, [event.name, event.category, event.tag, event.source], event.live, event.starts);
-  }
-  for (const event of Array.isArray(matchora) ? matchora : []) {
-    add('matchora', event, [
-      event.name, event.league, event.sport,
-      ...(event.channels ?? []).map((channel) => channel.name),
-    ], event.live, event.starts);
   }
   return found.sort(order).slice(0, limit);
 }
@@ -173,7 +164,6 @@ export function searchLiveSources(data, query, limit = {}) {
     matches: searchMatches({
       daddy: data?.daddy,
       ppv: data?.ppv,
-      matchora: data?.matchora,
     }, query, limit.matches ?? 8),
     sports: searchSports(data?.sports, query, limit.sports ?? 4),
     games: gamesForChannel(data?.games, query, limit.games ?? 6),

@@ -50,12 +50,12 @@ test('a game room includes feeds already on the wall, without duplicates', () =>
   const room = roomForGame(game, data, {
     favorites: favorites.slice(0, 2),
     tiles: [
-      { input: 'https://matchora.test/one', event: { key: 'sports:1', label: game.label, starts: 1000 }, title: 'Matchora' },
+      { input: 'https://ppv.test/one', event: { key: 'sports:1', label: game.label, starts: 1000 }, title: 'PPV feed' },
       { input: 'https://usa.test/live', event: { key: 'sports:1', label: game.label, starts: 1000 }, title: 'USA' },
     ],
-    mainInput: 'https://matchora.test/one',
+    mainInput: 'https://ppv.test/one',
   });
-  assert.deepEqual(room.feeds.map((feed) => feed.name), ['Matchora', 'Sky Sports Main Event', 'USA Network']);
+  assert.deepEqual(room.feeds.map((feed) => feed.name), ['PPV feed', 'Sky Sports Main Event', 'USA Network']);
 });
 
 test('one feed is not a room', () => {

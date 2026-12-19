@@ -60,7 +60,7 @@ function makeFrame(src) {
   return frame;
 }
 
-/** Daddy Live's wrapper puts its 47-player bar under the clean matchora player. */
+/** Daddy Live's wrapper puts its 47-player bar under the clean embedded player. */
 function daddyLivePlayer(url) {
   try {
     const parsed = new URL(url);

@@ -1,6 +1,6 @@
 // Ties a stream tile to the game it is showing, so a dead channel can be repaired by the
 // game rather than by whatever the channel was called. Pure matching and grouping; the app
-// supplies the ESPN, Matchora, PPV.st, Daddy Live, Guide, Catalogue and Zlive lists.
+// supplies the ESPN, PPV.st, Daddy Live, Guide, Catalogue and Zlive lists.
 
 const clean = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
 
@@ -13,7 +13,7 @@ const keyFor = (value) => clean(value)
 const MAX_SOURCES = 6;
 const DAY = 86400000;
 
-/** ESPN's short names, Matchora's full names and the Guide's abbreviations. */
+/** ESPN's short names, PPV.st's full names and the Guide's abbreviations. */
 const TEAM_ALIASES = {
   'man utd': 'manchester united',
   'man united': 'manchester united',
@@ -308,23 +308,14 @@ const mergeInto = (games, event, kind, source = null) => {
 };
 
 /**
- * All games the app can name today, from ESPN, Matchora, PPV.st, Daddy Live and the Guide.
- * Matchora/PPV/Daddy events carry their playable input; ESPN games carry TV channel names.
+ * All games the app can name today, from ESPN, PPV.st, Daddy Live and the Guide.
+ * PPV/Daddy events carry their playable input; ESPN games carry TV channel names.
  */
-export function mergeGames({ sports = [], matchora = [], ppv = [], daddy = [], guide = [] } = {}) {
+export function mergeGames({ sports = [], ppv = [], daddy = [], guide = [] } = {}) {
   const games = [];
   for (const event of Array.isArray(sports) ? sports : []) {
     if (!eventTeams(event).length) continue;
     mergeInto(games, event, 'sports');
-  }
-  for (const event of Array.isArray(matchora) ? matchora : []) {
-    mergeInto(games, event, 'matchora', {
-      kind: 'matchora',
-      label: 'Matchora',
-      name: clean(event?.name),
-      input: event?.input,
-      event,
-    });
   }
   for (const event of Array.isArray(ppv) ? ppv : []) {
     mergeInto(games, event, 'ppv', {

@@ -66,7 +66,7 @@ export function normalizePPV(data, now = Date.now()) {
   });
 }
 
-/** Darts, from any source (PPV.st, Daddy Live, Matchora): the owner doesn't want it anywhere. */
+/** Darts, from any source (PPV.st, Daddy Live): the owner doesn't want it anywhere. */
 export const isDarts = (event) => /\bdarts?\b/i.test([event?.category, event?.sport, event?.league, event?.tag, event?.name, ...(event?.categories ?? [])].filter(Boolean).join(' '));
 
 const skipToday = (event) => isPPVSkip(event) || isDarts(event)
