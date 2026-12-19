@@ -1,29 +1,6 @@
 {
- "updated": 1797642642138,
+ "updated": 1797644219584,
  "games": {
-  "401873123": {
-   "league": "NFL",
-   "title": "Jaguars 27–9 Steelers",
-   "start": 1797297300000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "6G8pZ_RmFJI",
-     "title": "Pittsburgh Steelers vs Jacksonville Jaguars Game Highlights | 2026 NFL Season Week 14",
-     "rank": 3.5
-    },
-    {
-     "id": "uefK2KlRvRg",
-     "title": "Steelers vs. Jaguars Week 14 Highlights | Jacksonville Jaguars",
-     "rank": 2
-    },
-    {
-     "id": "UbsYiCbhgYQ",
-     "title": "Liam Coen & Travis Hunter Recap Win Over Steelers on MNF | Jacksonville Jaguars",
-     "rank": 2
-    }
-   ]
-  },
   "401873124": {
    "league": "NFL",
    "title": "Chargers 21–31 49ers",
@@ -66,29 +43,6 @@
      "id": "AQIZOXaqyMU",
      "title": "Bayern Are BACK On Track! | FC BAYERN - WERDER BREMEN | Highlights | Matchday 14 – Bundesliga",
      "rank": 3
-    }
-   ]
-  },
-  "401910111": {
-   "league": "NBA",
-   "title": "Rockets 107–113 Knicks",
-   "start": 1797298200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "6IaLF_36zWU",
-     "title": "KNICKS at ROCKETS | FULL GAME HIGHLIGHTS | December 14, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "RJ3mzso-Ys8",
-     "title": "Tari Eason (16 points) Highlights vs. New York Knicks",
-     "rank": 1
-    },
-    {
-     "id": "BB0YdRh2ya0",
-     "title": "Jabari Smith Jr. (17 points) Highlights vs. New York Knicks",
-     "rank": 1
     }
    ]
   },
