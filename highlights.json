@@ -1,5 +1,5 @@
 {
- "updated": 1797637917807,
+ "updated": 1797639483910,
  "games": {
   "401873123": {
    "league": "NFL",
@@ -66,75 +66,6 @@
      "id": "AQIZOXaqyMU",
      "title": "Bayern Are BACK On Track! | FC BAYERN - WERDER BREMEN | Highlights | Matchday 14 – Bundesliga",
      "rank": 3
-    }
-   ]
-  },
-  "401910104": {
-   "league": "NBA",
-   "title": "Hornets 110–99 Raptors",
-   "start": 1797292800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "8xT629voTIs",
-     "title": "RAPTORS at HORNETS | FULL GAME HIGHLIGHTS | December 14, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "FuSK2tSk72s",
-     "title": "Game Highlights | Hornets Get It Done Against Raptors | 12/14/2026",
-     "rank": 2.5
-    },
-    {
-     "id": "XpA-YzXwhwA",
-     "title": "Player Highlights | Brandon Miller Drops 23 Points vs. Raptors | 12/14/2026",
-     "rank": 1
-    }
-   ]
-  },
-  "401910105": {
-   "league": "NBA",
-   "title": "Pistons 106–108 Nets",
-   "start": 1797292800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "a2ucG5vLesI",
-     "title": "NETS at PISTONS | FULL GAME HIGHLIGHTS | December 14, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "8rRlcIpNPyQ",
-     "title": "EXTENDED: NETS at PISTONS | FULL GAME HIGHLIGHTS | December 14, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "qEu7Hh6XcXo",
-     "title": "HIGHLIGHTS: Julius Randle Calls GAME at the Buzzer in Detroit 🚨",
-     "rank": 1.5
-    }
-   ]
-  },
-  "401910106": {
-   "league": "NBA",
-   "title": "Magic 133–101 76ers",
-   "start": 1797292800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "FiPwHVAIS8Y",
-     "title": "76ERS at MAGIC | FULL GAME HIGHLIGHTS | December 14, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "4KbrMQmQ4Jw",
-     "title": "POSTGAME HIGHLIGHTS: PHILADELPHIA 76ERS VS.ORLANDO MAGIC 12.14.26 PRESENTED BY PLANET FITNESS",
-     "rank": 2.5
-    },
-    {
-     "id": "KP5VJCzb4rs",
-     "title": "FULL GAME HIGHLIGHTS: PHILADELPHIA 76ERS VS. ORLANDO MAGIC 12.14.26",
-     "rank": 2.5
     }
    ]
   },
@@ -1158,12 +1089,6 @@
     "title": "Patrice Evra EXPOSES Manchester United...",
     "published": 1797323426000,
     "source": "Culture Cams"
-   },
-   {
-    "id": "4q42mL8gM7I",
-    "title": "Crystal Palace 2-1 Man Utd | Extended Highlights",
-    "published": 1797292821000,
-    "source": "Man Utd"
    }
   ]
  }
