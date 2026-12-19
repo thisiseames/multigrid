@@ -1,5 +1,5 @@
 {
- "updated": 1797644219584,
+ "updated": 1797645779120,
  "games": {
   "401873124": {
    "league": "NFL",
@@ -43,42 +43,6 @@
      "id": "AQIZOXaqyMU",
      "title": "Bayern Are BACK On Track! | FC BAYERN - WERDER BREMEN | Highlights | Matchday 14 – Bundesliga",
      "rank": 3
-    }
-   ]
-  },
-  "401910112": {
-   "league": "NBA",
-   "title": "Suns 124–106 Hawks",
-   "start": 1797300000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "c2tB-88kGOI",
-     "title": "HAWKS at SUNS | FULL GAME HIGHLIGHTS | December 14, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "TDIRfRkBwkY",
-     "title": "Phoenix Suns beat Atlanta Hawks 124-106 | Game Highlights 12-14-26",
-     "rank": 2.5
-    },
-    {
-     "id": "STATq9VXNrY",
-     "title": "Devin Booker drop 33 PTS and BREAKS FRANCHISE RECORD | Player Highlights vs Atlanta Hawks",
-     "rank": 1
-    }
-   ]
-  },
-  "401910113": {
-   "league": "NBA",
-   "title": "Jazz 115–119 Timberwolves",
-   "start": 1797300000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "bMEBRLfAhIA",
-     "title": "TIMBERWOLVES at JAZZ | FULL GAME HIGHLIGHTS | December 14, 2026",
-     "rank": 3.5
     }
    ]
   },
