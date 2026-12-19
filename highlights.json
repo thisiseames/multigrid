@@ -1,5 +1,5 @@
 {
- "updated": 1797652094362,
+ "updated": 1797653687526,
  "games": {
   "401873124": {
    "league": "NFL",
@@ -428,7 +428,13 @@
    "title": "Heat 117–106 Clippers",
    "start": 1797642000000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "tHjn2MHZifU",
+     "title": "CLIPPERS at HEAT | FULL GAME HIGHLIGHTS | December 18, 2026",
+     "rank": 3.5
+    }
+   ]
   },
   "401910135": {
    "league": "NBA",
@@ -522,6 +528,11 @@
    "sources": "feeds",
    "videos": [
     {
+     "id": "Jk4svU6SwFE",
+     "title": "ROCKETS at GRIZZLIES | FULL GAME HIGHLIGHTS | December 18, 2026",
+     "rank": 3.5
+    },
+    {
      "id": "yHimq_RJo2Y",
      "title": "Scotty Pippen Jr Highlights vs Houston Rockets",
      "rank": 1
@@ -529,11 +540,6 @@
     {
      "id": "fFc8uMFpKpE",
      "title": "Memphis Grizzlies Highlights vs Houston Rockets",
-     "rank": 1
-    },
-    {
-     "id": "smY1eOgig-U",
-     "title": "Taylor Hendricks Highlights vs Houston Rockets",
      "rank": 1
     }
    ]
@@ -543,28 +549,72 @@
    "title": "Bucks 113–119 Suns",
    "start": 1797642000000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "zdv4bOtKs5w",
+     "title": "SUNS at BUCKS | FULL GAME HIGHLIGHTS | December 18, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "WPT8hkSW6yg",
+     "title": "Highlights: Bucks 113 - Suns 119 | 12.18.26",
+     "rank": 2
+    },
+    {
+     "id": "_Q8MniRGT3I",
+     "title": "Highlights: Kel'el Ware Scores 27 Points vs. Suns | 12.18.26",
+     "rank": 1
+    }
+   ]
   },
   "401910142": {
    "league": "NBA",
    "title": "Timberwolves 116–131 Lakers",
    "start": 1797642000000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "Rw7leM81txk",
+     "title": "LAKERS at TIMBERWOLVES | FULL GAME HIGHLIGHTS | December 18, 2026",
+     "rank": 3.5
+    }
+   ]
   },
   "401910143": {
    "league": "NBA",
    "title": "Pelicans 112–123 Kings",
    "start": 1797642000000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "XzUtZmJJd64",
+     "title": "KINGS at PELICANS | FULL GAME HIGHLIGHTS | December 18, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "CVEDJurh2SY",
+     "title": "Michael Porter Jr. Highlights vs. Sacramento Kings 12/18/2026",
+     "rank": 2
+    }
+   ]
   },
   "401910144": {
    "league": "NBA",
    "title": "Spurs 107–111 Bulls",
    "start": 1797642000000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "fDm9HPvflnI",
+     "title": "BULLS at SPURS | FULL GAME HIGHLIGHTS | December 18, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "S8e19jKQRhU",
+     "title": "HIGHLIGHTS: San Antonio Spurs vs Chicago Bulls",
+     "rank": 2
+    }
+   ]
   },
   "401932163": {
    "league": "Carabao Cup",
