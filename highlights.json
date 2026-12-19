@@ -1,5 +1,5 @@
 {
- "updated": 1797650511575,
+ "updated": 1797652094362,
  "games": {
   "401873124": {
    "league": "NFL",
@@ -423,6 +423,13 @@
     }
    ]
   },
+  "401910134": {
+   "league": "NBA",
+   "title": "Heat 117–106 Clippers",
+   "start": 1797642000000,
+   "sources": "feeds",
+   "videos": []
+  },
   "401910135": {
    "league": "NBA",
    "title": "Wizards 108–105 Knicks",
@@ -438,6 +445,11 @@
      "id": "cZrZU5DXH5w",
      "title": "Highlights: Washington Wizards win vs. New York Knicks",
      "rank": 2
+    },
+    {
+     "id": "UYxIIxS2xjQ",
+     "title": "Highlights: Kyshawn George drops 18 points vs. New York Knicks",
+     "rank": 1
     }
    ]
   },
@@ -446,14 +458,36 @@
    "title": "Celtics 144–129 Jazz",
    "start": 1797640200000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "WOGOX8_ptj4",
+     "title": "JAZZ at CELTICS | FULL GAME HIGHLIGHTS | December 18, 2026",
+     "rank": 3.5
+    }
+   ]
   },
   "401910137": {
    "league": "NBA",
    "title": "Nets 97–101 Magic",
    "start": 1797640200000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "58Fg6Oc-0W0",
+     "title": "MAGIC at NETS | FULL GAME HIGHLIGHTS | December 18, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "g_RgKZ56acs",
+     "title": "POSTGAME HIGHLIGHTS: ORLANDO MAGIC VS. BROOKLYN NETS 12.18.26 PRESENTED BY PLANET FITNESS",
+     "rank": 2
+    },
+    {
+     "id": "9AGj2LGPZfM",
+     "title": "FULL GAME HIGHLIGHTS: ORLANDO MAGIC VS. BROOKLYN NETS 12.18.26",
+     "rank": 2
+    }
+   ]
   },
   "401910138": {
    "league": "NBA",
@@ -480,6 +514,57 @@
      "rank": 3.5
     }
    ]
+  },
+  "401910140": {
+   "league": "NBA",
+   "title": "Grizzlies 104–131 Rockets",
+   "start": 1797642000000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "yHimq_RJo2Y",
+     "title": "Scotty Pippen Jr Highlights vs Houston Rockets",
+     "rank": 1
+    },
+    {
+     "id": "fFc8uMFpKpE",
+     "title": "Memphis Grizzlies Highlights vs Houston Rockets",
+     "rank": 1
+    },
+    {
+     "id": "smY1eOgig-U",
+     "title": "Taylor Hendricks Highlights vs Houston Rockets",
+     "rank": 1
+    }
+   ]
+  },
+  "401910141": {
+   "league": "NBA",
+   "title": "Bucks 113–119 Suns",
+   "start": 1797642000000,
+   "sources": "feeds",
+   "videos": []
+  },
+  "401910142": {
+   "league": "NBA",
+   "title": "Timberwolves 116–131 Lakers",
+   "start": 1797642000000,
+   "sources": "feeds",
+   "videos": []
+  },
+  "401910143": {
+   "league": "NBA",
+   "title": "Pelicans 112–123 Kings",
+   "start": 1797642000000,
+   "sources": "feeds",
+   "videos": []
+  },
+  "401910144": {
+   "league": "NBA",
+   "title": "Spurs 107–111 Bulls",
+   "start": 1797642000000,
+   "sources": "feeds",
+   "videos": []
   },
   "401932163": {
    "league": "Carabao Cup",
