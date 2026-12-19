@@ -1,5 +1,5 @@
 {
- "updated": 1797639483910,
+ "updated": 1797641050306,
  "games": {
   "401873123": {
    "league": "NFL",
@@ -66,24 +66,6 @@
      "id": "AQIZOXaqyMU",
      "title": "Bayern Are BACK On Track! | FC BAYERN - WERDER BREMEN | Highlights | Matchday 14 – Bundesliga",
      "rank": 3
-    }
-   ]
-  },
-  "401910107": {
-   "league": "NBA",
-   "title": "Celtics 134–103 Wizards",
-   "start": 1797294600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "vpUzueuy4Go",
-     "title": "WIZARDS at CELTICS | FULL GAME HIGHLIGHTS | December 14, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "9j54vpmZvXU",
-     "title": "Highlights: Washington Wizards at Boston Celtics",
-     "rank": 1.5
     }
    ]
   },
