@@ -1,5 +1,5 @@
 {
- "updated": 1797641050306,
+ "updated": 1797642642138,
  "games": {
   "401873123": {
    "league": "NFL",
@@ -66,65 +66,6 @@
      "id": "AQIZOXaqyMU",
      "title": "Bayern Are BACK On Track! | FC BAYERN - WERDER BREMEN | Highlights | Matchday 14 – Bundesliga",
      "rank": 3
-    }
-   ]
-  },
-  "401910108": {
-   "league": "NBA",
-   "title": "Bulls 120–125 Heat",
-   "start": 1797296400000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "zj0XlZUZNdk",
-     "title": "HEAT at BULLS | FULL GAME HIGHLIGHTS | December 14, 2026",
-     "rank": 3.5
-    }
-   ]
-  },
-  "401910109": {
-   "league": "NBA",
-   "title": "Mavericks 119–104 Bucks",
-   "start": 1797296400000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "sSw6NZKoLe0",
-     "title": "BUCKS at MAVERICKS | FULL GAME HIGHLIGHTS | December 14, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "_p6v3DgRpZQ",
-     "title": "Highlights: Bucks 104 - Mavericks 119 | 12.14.26",
-     "rank": 1.5
-    },
-    {
-     "id": "Y_sb9zl3Jc0",
-     "title": "Highlights: Ryan Rollins Scores 24 Points vs. Mavericks | 12.14.26",
-     "rank": 0.5
-    }
-   ]
-  },
-  "401910110": {
-   "league": "NBA",
-   "title": "Grizzlies 135–129 Warriors",
-   "start": 1797296400000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "2-a9nkQI-Co",
-     "title": "WARRIORS at GRIZZLIES | FULL GAME HIGHLIGHTS | December 14, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "OXC-sOcZkY4",
-     "title": "EXTENDED: WARRIORS at GRIZZLIES | FULL GAME HIGHLIGHTS | December 14, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "I3xDLaFeGB0",
-     "title": "Cedric Coward Highlights vs Golden State Warriors",
-     "rank": 1
     }
    ]
   },
