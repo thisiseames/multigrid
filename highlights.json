@@ -1,5 +1,5 @@
 {
- "updated": 1797647365637,
+ "updated": 1797648951139,
  "games": {
   "401873124": {
    "league": "NFL",
@@ -426,6 +426,39 @@
   "401910133": {
    "league": "NBA",
    "title": "Hornets 121–109 Thunder",
+   "start": 1797638400000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "QXR35hKqJG0",
+     "title": "THUNDER at HORNETS | FULL GAME HIGHLIGHTS | December 18, 2026",
+     "rank": 3.5
+    }
+   ]
+  },
+  "401910135": {
+   "league": "NBA",
+   "title": "Wizards 108–105 Knicks",
+   "start": 1797638400000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "IjUpicKKg2U",
+     "title": "KNICKS at WIZARDS | FULL GAME HIGHLIGHTS | December 18, 2026",
+     "rank": 3.5
+    }
+   ]
+  },
+  "401910136": {
+   "league": "NBA",
+   "title": "Celtics 144–129 Jazz",
+   "start": 1797640200000,
+   "sources": "feeds",
+   "videos": []
+  },
+  "401910139": {
+   "league": "NBA",
+   "title": "Raptors 115–112 Warriors",
    "start": 1797638400000,
    "sources": "feeds",
    "videos": []
