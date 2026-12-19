@@ -1,5 +1,5 @@
 {
- "updated": 1797648951139,
+ "updated": 1797650511575,
  "games": {
   "401873124": {
    "league": "NFL",
@@ -43,29 +43,6 @@
      "id": "AQIZOXaqyMU",
      "title": "Bayern Are BACK On Track! | FC BAYERN - WERDER BREMEN | Highlights | Matchday 14 – Bundesliga",
      "rank": 3
-    }
-   ]
-  },
-  "401910114": {
-   "league": "NBA",
-   "title": "Lakers 111–103 Pelicans",
-   "start": 1797303600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "oCJ2zlMeXH8",
-     "title": "PELICANS at LAKERS | FULL GAME HIGHLIGHTS | December 14, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "MbijHa2SUws",
-     "title": "Zion Williamson Highlights vs. Los Angeles Lakers 12/14/26",
-     "rank": 0.5
-    },
-    {
-     "id": "x4eUYHLoBRk",
-     "title": "Jalen Green Highlights vs. Los Angeles Lakers 12/14/26",
-     "rank": 0.5
     }
    ]
   },
@@ -433,6 +410,16 @@
      "id": "QXR35hKqJG0",
      "title": "THUNDER at HORNETS | FULL GAME HIGHLIGHTS | December 18, 2026",
      "rank": 3.5
+    },
+    {
+     "id": "efY8LVCC4YA",
+     "title": "Game Highlights | Bench Sparks Hornets Win vs. Thunder | 12/18/2026 #charlottehornets #hornets",
+     "rank": 2.5
+    },
+    {
+     "id": "Fc_LtgtpK8g",
+     "title": "Player Highlights | Grayson Allen Drops a Season High 28 PTS in Hornets Win vs. Thunder | 12/18/2026",
+     "rank": 1
     }
    ]
   },
@@ -446,6 +433,11 @@
      "id": "IjUpicKKg2U",
      "title": "KNICKS at WIZARDS | FULL GAME HIGHLIGHTS | December 18, 2026",
      "rank": 3.5
+    },
+    {
+     "id": "cZrZU5DXH5w",
+     "title": "Highlights: Washington Wizards win vs. New York Knicks",
+     "rank": 2
     }
    ]
   },
@@ -456,12 +448,38 @@
    "sources": "feeds",
    "videos": []
   },
+  "401910137": {
+   "league": "NBA",
+   "title": "Nets 97–101 Magic",
+   "start": 1797640200000,
+   "sources": "feeds",
+   "videos": []
+  },
+  "401910138": {
+   "league": "NBA",
+   "title": "Pistons 118–109 Cavaliers",
+   "start": 1797640200000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "qX1Sp_OWk5c",
+     "title": "CAVALIERS at PISTONS | FULL GAME HIGHLIGHTS | December 18, 2026",
+     "rank": 3.5
+    }
+   ]
+  },
   "401910139": {
    "league": "NBA",
    "title": "Raptors 115–112 Warriors",
    "start": 1797638400000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "swuqokC3rlc",
+     "title": "WARRIORS at RAPTORS | FULL GAME HIGHLIGHTS | December 18, 2026",
+     "rank": 3.5
+    }
+   ]
   },
   "401932163": {
    "league": "Carabao Cup",
