@@ -1,5 +1,5 @@
 {
- "updated": 1797710736217,
+ "updated": 1797712334440,
  "games": {
   "401873124": {
    "league": "NFL",
@@ -52,28 +52,57 @@
    "title": "Bournemouth 1–1 Coventry",
    "start": 1797692400000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "tIjIxcPB45A",
+     "title": "AFC Bournemouth vs. Coventry City | PREMIER LEAGUE HIGHLIGHTS | Week 16 | Fubo Canada",
+     "rank": 3.5
+    }
+   ]
   },
   "401879199": {
    "league": "Premier League",
    "title": "Man City 2–1 Hull",
    "start": 1797692400000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "tIjIxcPB45A",
+     "title": "AFC Bournemouth vs. Coventry City | PREMIER LEAGUE HIGHLIGHTS | Week 16 | Fubo Canada",
+     "rank": 3.5
+    },
+    {
+     "id": "FMk92WYD_m8",
+     "title": "Manchester City vs. Hull City | PREMIER LEAGUE HIGHLIGHTS | Week 16 | Fubo Canada",
+     "rank": 3.5
+    }
+   ]
   },
   "401879200": {
    "league": "Premier League",
    "title": "Liverpool 2–1 Spurs",
    "start": 1797701400000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "xgrx27uTCm0",
+     "title": "Liverpool FC vs. Tottenham Hotspur | PREMIER LEAGUE HIGHLIGHTS | Week 16 | Fubo Canada",
+     "rank": 3.5
+    }
+   ]
   },
   "401879201": {
    "league": "Premier League",
    "title": "Leeds 3–0 Fulham",
    "start": 1797692400000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "hz0T-hDQ09s",
+     "title": "Leeds United vs. Fulham FC | PREMIER LEAGUE HIGHLIGHTS | Week 16 | Fubo Canada",
+     "rank": 3.5
+    }
+   ]
   },
   "401879203": {
    "league": "Premier League",
