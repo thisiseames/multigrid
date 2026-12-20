@@ -1,5 +1,5 @@
 {
- "updated": 1797738076838,
+ "updated": 1797739669130,
  "games": {
   "401873124": {
    "league": "NFL",
@@ -288,29 +288,6 @@
      "id": "AQIZOXaqyMU",
      "title": "Bayern Are BACK On Track! | FC BAYERN - WERDER BREMEN | Highlights | Matchday 14 – Bundesliga",
      "rank": 3
-    }
-   ]
-  },
-  "401910116": {
-   "league": "NBA",
-   "title": "Trail Blazers 111–120 Nuggets",
-   "start": 1797393600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "pUZyUhQgXNI",
-     "title": "NUGGETS at TRAIL BLAZERS | FULL GAME HIGHLIGHTS | December 15, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "jHf69xD_ZUA",
-     "title": "Game Highlights: Portland Trail Blazers 111, Denver Nuggets 120 | Dec. 15, 2026",
-     "rank": 2.5
-    },
-    {
-     "id": "c9toMJS3p2U",
-     "title": "Nikola Jokić 30-BALL! | Game Highlights DEN vs. POR",
-     "rank": 2
     }
    ]
   },
@@ -909,7 +886,13 @@
    "title": "Mavericks 128–107 Bulls",
    "start": 1797728400000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "om1nelgtTUU",
+     "title": "BULLS at MAVERICKS | FULL GAME HIGHLIGHTS | December 19, 2026",
+     "rank": 3.5
+    }
+   ]
   },
   "401932163": {
    "league": "Carabao Cup",
