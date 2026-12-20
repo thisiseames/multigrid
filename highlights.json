@@ -1,5 +1,5 @@
 {
- "updated": 1797788787889,
+ "updated": 1797790387846,
  "games": {
   "401873124": {
    "league": "NFL",
@@ -80,7 +80,13 @@
    "title": "Fiorentina 1–3 Bologna",
    "start": 1797766200000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "Cz3Se7ZCbTc",
+     "title": "Highlights: Fiorentina - Bologna   1 - 3",
+     "rank": 2.5
+    }
+   ]
   },
   "401874973": {
    "league": "Serie A",
@@ -1321,6 +1327,24 @@
  },
  "club": {
   "360": [
+   {
+    "id": "arNuIeRQaUA",
+    "title": "'It's game on AGAIN!\": Bruno Fernandes reduces Man United's deficit to Arsenal | Premier League",
+    "published": 1797790066000,
+    "source": "NBC Sports"
+   },
+   {
+    "id": "wH23OvaW6Zg",
+    "title": "Kai Havertz fires Arsenal 3-1 ahead of Manchester United | Premier League",
+    "published": 1797789856000,
+    "source": "NBC Sports"
+   },
+   {
+    "id": "SuRhTN_PivE",
+    "title": "Bruno Fernandes' penalty gives Manchester United lifeline against Arsenal | Premier League",
+    "published": 1797788655000,
+    "source": "NBC Sports"
+   },
    {
     "id": "upNQZueOdzc",
     "title": "Piero Hincapie doubles Arsenal's lead over Manchester United | Premier League",

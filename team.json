@@ -1,5 +1,5 @@
 {
- "updated": 1797785667851,
+ "updated": 1797790449073,
  "team": "Man Utd",
  "fx": 0.83648,
  "players": [
@@ -169,10 +169,10 @@
    "status": "a",
    "news": "",
    "chance": null,
-   "minutes": 1370,
+   "minutes": 1428,
    "goals": 0,
    "assists": 0,
-   "points": 30,
+   "points": 31,
    "recent": [
     {
      "round": 12,
@@ -222,10 +222,10 @@
      "round": 16,
      "opponent": "ARS",
      "home": false,
-     "minutes": 19,
+     "minutes": 81,
      "goals": 0,
      "assists": 0,
-     "points": 1,
+     "points": 2,
      "bonus": 0,
      "date": "2026-12-20"
     }
@@ -364,7 +364,7 @@
    "status": "a",
    "news": "",
    "chance": null,
-   "minutes": 1103,
+   "minutes": 1161,
    "goals": 0,
    "assists": 1,
    "points": 24,
@@ -417,7 +417,7 @@
      "round": 16,
      "opponent": "ARS",
      "home": false,
-     "minutes": 22,
+     "minutes": 71,
      "goals": 0,
      "assists": 0,
      "points": 1,
@@ -592,10 +592,10 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 1199,
+   "minutes": 1257,
    "goals": 0,
-   "assists": 1,
-   "points": 22,
+   "assists": 2,
+   "points": 25,
    "recent": [
     {
      "round": 12,
@@ -645,10 +645,10 @@
      "round": 16,
      "opponent": "ARS",
      "home": false,
-     "minutes": 16,
+     "minutes": 80,
      "goals": 0,
-     "assists": 0,
-     "points": 1,
+     "assists": 1,
+     "points": 4,
      "bonus": 0,
      "date": "2026-12-20"
     }
@@ -744,7 +744,7 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 291,
+   "minutes": 349,
    "goals": 0,
    "assists": 1,
    "points": 11,
@@ -797,7 +797,7 @@
      "round": 16,
      "opponent": "ARS",
      "home": false,
-     "minutes": 17,
+     "minutes": 81,
      "goals": 0,
      "assists": 0,
      "points": 1,
@@ -820,7 +820,7 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 715,
+   "minutes": 773,
    "goals": 1,
    "assists": 1,
    "points": 22,
@@ -873,7 +873,7 @@
      "round": 16,
      "opponent": "ARS",
      "home": false,
-     "minutes": 16,
+     "minutes": 71,
      "goals": 0,
      "assists": 0,
      "points": 1,
@@ -1048,7 +1048,7 @@
    "status": "a",
    "news": "",
    "chance": null,
-   "minutes": 526,
+   "minutes": 571,
    "goals": 0,
    "assists": 0,
    "points": 18,
@@ -1101,7 +1101,7 @@
      "round": 16,
      "opponent": "ARS",
      "home": false,
-     "minutes": 15,
+     "minutes": 65,
      "goals": 0,
      "assists": 0,
      "points": 1,
@@ -1124,10 +1124,10 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 1280,
-   "goals": 5,
+   "minutes": 1338,
+   "goals": 7,
    "assists": 4,
-   "points": 72,
+   "points": 86,
    "recent": [
     {
      "round": 12,
@@ -1177,11 +1177,11 @@
      "round": 16,
      "opponent": "ARS",
      "home": false,
-     "minutes": 22,
-     "goals": 0,
+     "minutes": 83,
+     "goals": 2,
      "assists": 0,
-     "points": 1,
-     "bonus": 0,
+     "points": 15,
+     "bonus": 3,
      "date": "2026-12-20"
     }
    ]
@@ -1428,10 +1428,10 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 421,
+   "minutes": 454,
    "goals": 1,
    "assists": 2,
-   "points": 27,
+   "points": 28,
    "recent": [
     {
      "round": 12,
@@ -1481,10 +1481,10 @@
      "round": 16,
      "opponent": "ARS",
      "home": false,
-     "minutes": 0,
+     "minutes": 26,
      "goals": 0,
      "assists": 0,
-     "points": 0,
+     "points": 1,
      "bonus": 0,
      "date": "2026-12-20"
     }
@@ -1656,10 +1656,10 @@
    "status": "a",
    "news": "",
    "chance": null,
-   "minutes": 84,
+   "minutes": 85,
    "goals": 0,
    "assists": 0,
-   "points": 5,
+   "points": 6,
    "recent": [
     {
      "round": 12,
@@ -1732,10 +1732,10 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 879,
+   "minutes": 937,
    "goals": 0,
    "assists": 1,
-   "points": 43,
+   "points": 44,
    "recent": [
     {
      "round": 12,
@@ -1785,10 +1785,10 @@
      "round": 16,
      "opponent": "ARS",
      "home": false,
-     "minutes": 17,
+     "minutes": 78,
      "goals": 0,
      "assists": 0,
-     "points": 1,
+     "points": 2,
      "bonus": 0,
      "date": "2026-12-20"
     }
@@ -1808,10 +1808,10 @@
    "status": "a",
    "news": "",
    "chance": null,
-   "minutes": 1188,
+   "minutes": 1246,
    "goals": 5,
    "assists": 2,
-   "points": 61,
+   "points": 62,
    "recent": [
     {
      "round": 12,
@@ -1861,10 +1861,10 @@
      "round": 16,
      "opponent": "ARS",
      "home": false,
-     "minutes": 22,
+     "minutes": 78,
      "goals": 0,
      "assists": 0,
-     "points": 1,
+     "points": 2,
      "bonus": 0,
      "date": "2026-12-20"
     }
@@ -1884,10 +1884,10 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 396,
+   "minutes": 421,
    "goals": 0,
    "assists": 0,
-   "points": 15,
+   "points": 14,
    "recent": [
     {
      "round": 12,
@@ -1937,11 +1937,11 @@
      "round": 16,
      "opponent": "ARS",
      "home": false,
-     "minutes": 22,
+     "minutes": 45,
      "goals": 0,
      "assists": 0,
-     "points": 2,
-     "bonus": 1,
+     "points": 0,
+     "bonus": 0,
      "date": "2026-12-20"
     }
    ]
@@ -1960,10 +1960,10 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 417,
+   "minutes": 475,
    "goals": 0,
-   "assists": 1,
-   "points": 16,
+   "assists": 2,
+   "points": 19,
    "recent": [
     {
      "round": 12,
@@ -2013,10 +2013,10 @@
      "round": 16,
      "opponent": "ARS",
      "home": false,
-     "minutes": 16,
+     "minutes": 71,
      "goals": 0,
-     "assists": 0,
-     "points": 1,
+     "assists": 1,
+     "points": 5,
      "bonus": 0,
      "date": "2026-12-20"
     }
@@ -2036,10 +2036,10 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 1025,
+   "minutes": 1037,
    "goals": 1,
    "assists": 1,
-   "points": 46,
+   "points": 47,
    "recent": [
     {
      "round": 12,
@@ -2089,10 +2089,10 @@
      "round": 16,
      "opponent": "ARS",
      "home": false,
-     "minutes": 0,
+     "minutes": 5,
      "goals": 0,
      "assists": 0,
-     "points": 0,
+     "points": 1,
      "bonus": 0,
      "date": "2026-12-20"
     }
