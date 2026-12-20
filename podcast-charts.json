@@ -1,5 +1,5 @@
 {
-  "updated": 1797715068000,
+  "updated": 1797728295000,
   "country": "ca",
   "shows": [
     {
@@ -94,15 +94,6 @@
     },
     {
       "rank": 11,
-      "id": "1345682353",
-      "name": "Armchair Expert with Dax Shepard",
-      "author": "Armchair Umbrella",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/f0/13/8f/f0138f4b-8bc3-0a64-2c11-ef566840f60f/mza_3062409012210474882.jpeg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/armchair-expert-with-dax-shepard/id1345682353",
-      "genre": "Comedy"
-    },
-    {
-      "rank": 12,
       "id": "1646101002",
       "name": "The Mel Robbins Podcast",
       "author": "Mel Robbins",
@@ -111,16 +102,16 @@
       "genre": "Education"
     },
     {
-      "rank": 13,
-      "id": "1439621628",
-      "name": "Front Burner",
-      "author": "CBC",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b5/46/ed/b546edf2-9cd4-8464-850d-92af5b75e371/mza_1251446280715167527.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/front-burner/id1439621628",
-      "genre": "News"
+      "rank": 12,
+      "id": "1345682353",
+      "name": "Armchair Expert with Dax Shepard",
+      "author": "Armchair Umbrella",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/f0/13/8f/f0138f4b-8bc3-0a64-2c11-ef566840f60f/mza_3062409012210474882.jpeg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/armchair-expert-with-dax-shepard/id1345682353",
+      "genre": "Comedy"
     },
     {
-      "rank": 14,
+      "rank": 13,
       "id": "1536352412",
       "name": "Giggly Squad",
       "author": "Hannah Berner & Paige DeSorbo",
@@ -129,7 +120,7 @@
       "genre": "Comedy"
     },
     {
-      "rank": 15,
+      "rank": 14,
       "id": "1510240831",
       "name": "The MeidasTouch Podcast",
       "author": "MeidasTouch Network",
@@ -138,7 +129,25 @@
       "genre": "News"
     },
     {
+      "rank": 15,
+      "id": "1439621628",
+      "name": "Front Burner",
+      "author": "CBC",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b5/46/ed/b546edf2-9cd4-8464-850d-92af5b75e371/mza_1251446280715167527.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/front-burner/id1439621628",
+      "genre": "News"
+    },
+    {
       "rank": 16,
+      "id": "987967575",
+      "name": "20/20",
+      "author": "ABC News",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/81/6c/5d/816c5d57-7c3f-3df9-1557-08e17469dfe4/mza_1433648970787567135.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/20-20/id987967575",
+      "genre": "True Crime"
+    },
+    {
+      "rank": 17,
       "id": "278657031",
       "name": "World Report",
       "author": "CBC",
@@ -147,22 +156,13 @@
       "genre": "News"
     },
     {
-      "rank": 17,
+      "rank": 18,
       "id": "1379959217",
       "name": "Morbid",
       "author": "Ash Kelley & Alaina Urquhart",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/78/e9/0e/78e90ee0-567d-1ad8-17a0-17d7c988c4bd/mza_8425901783365617933.jpg/600x600bb.jpg",
       "appleUrl": "https://podcasts.apple.com/ca/podcast/morbid/id1379959217",
       "genre": "True Crime"
-    },
-    {
-      "rank": 18,
-      "id": "1478036186",
-      "name": "The Bridge with Peter Mansbridge",
-      "author": "Manscorp Media Services",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/54/3b/35/543b3570-4e5e-4faa-d860-cb5ee3ed05d0/mza_15972333512142077354.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-bridge-with-peter-mansbridge/id1478036186",
-      "genre": "News"
     },
     {
       "rank": 19,
@@ -175,12 +175,12 @@
     },
     {
       "rank": 20,
-      "id": "987967575",
-      "name": "20/20",
-      "author": "ABC News",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/81/6c/5d/816c5d57-7c3f-3df9-1557-08e17469dfe4/mza_1433648970787567135.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/20-20/id987967575",
-      "genre": "True Crime"
+      "id": "1478036186",
+      "name": "The Bridge with Peter Mansbridge",
+      "author": "Manscorp Media Services",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/54/3b/35/543b3570-4e5e-4faa-d860-cb5ee3ed05d0/mza_15972333512142077354.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-bridge-with-peter-mansbridge/id1478036186",
+      "genre": "News"
     },
     {
       "rank": 21,
@@ -220,12 +220,12 @@
     },
     {
       "rank": 25,
-      "id": "1608813794",
-      "name": "MrBallen Podcast: Strange, Dark & Mysterious Stories",
-      "author": "Ballen Studios",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/a5/9c/8a/a59c8a0a-0cb2-9862-e0d6-7b5ee4e9e157/mza_12554888833857337425.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/mrballen-podcast-strange-dark-mysterious-stories/id1608813794",
-      "genre": "True Crime"
+      "id": "1073226719",
+      "name": "Pivot",
+      "author": "New York Magazine",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/13/22/39/1322397a-976e-3c8f-7764-91cc38d0dd70/mza_12130189257448841692.jpeg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/pivot/id1073226719",
+      "genre": "News"
     }
   ],
   "episodes": [
@@ -253,17 +253,6 @@
     },
     {
       "rank": 3,
-      "id": "1000808249216",
-      "title": "Good Talk -- The 2026 Year Ender",
-      "source": "The Bridge with Peter Mansbridge",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/54/3b/35/543b3570-4e5e-4faa-d860-cb5ee3ed05d0/mza_15972333512142077354.jpg/600x600bb.jpg",
-      "audio": "https://dts.podtrac.com/redirect.mp3/pscrb.fm/rss/p/sxm.simplecastaudio.com/8320b314-54be-4799-89db-a305caaaff89/episodes/28a2a8c6-ad33-4a95-9588-44c2a173e761/audio/128/default.mp3?aid=rss_feed&awCollectionId=8320b314-54be-4799-89db-a305caaaff89&awEpisodeId=28a2a8c6-ad33-4a95-9588-44c2a173e761&feed=imTmqqal",
-      "length": 3157,
-      "time": 1797613200000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/good-talk-the-2026-year-ender/id1478036186?i=1000808249216&uo=4"
-    },
-    {
-      "rank": 4,
       "id": "1000808034201",
       "title": "300: 10 Hours of Reddit - ALL Updates",
       "source": "Two Hot Takes",
@@ -274,29 +263,18 @@
       "appleUrl": "https://podcasts.apple.com/ca/podcast/300-10-hours-of-reddit-all-updates/id1553199104?i=1000808034201&uo=4"
     },
     {
+      "rank": 4,
+      "id": "1000807106710",
+      "title": "Case 361: Gisèle Pelicot",
+      "source": "Casefile True Crime",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/24/8a/f1/248af18f-e9de-8057-01e4-46212cd08ba0/mza_11448568100249225041.jpeg/600x600bb.jpg",
+      "audio": "https://sphinx.acast.com/p/open/s/679acff465f74095106abfaa/e/6b26463e70ca419a8ab7e8b9/media.mp3",
+      "length": 6404,
+      "time": 1797671200000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/case-361-gis%C3%A8le-pelicot/id998568017?i=1000807106710&uo=4"
+    },
+    {
       "rank": 5,
-      "id": "1000808152750",
-      "title": "Trump on an (Epstein) Island",
-      "source": "Pod Save America",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ef/12/68/ef1268c8-fd69-52ed-2334-63e197bbca52/mza_7607043433578098761.jpg/600x600bb.jpg",
-      "audio": "https://clrtpod.com/m/pscrb.fm/rss/p/mgln.ai/e/284/arttrk.com/p/CRMDA/dts.podtrac.com/redirect.mp3/audioboom.com/posts/8995792.mp3?modified=1797565793&sid=5166624&source=rss",
-      "length": 4796,
-      "time": 1797591300000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/trump-on-an-epstein-island/id1192761536?i=1000808152750&uo=4"
-    },
-    {
-      "rank": 6,
-      "id": "1000808203360",
-      "title": "Defiance and Blame: The Commerce Secretary Goes Before Congress",
-      "source": "The Daily",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/f5/78/1a/f5781a19-6f27-ab03-6039-9245c8d566a1/mza_4083705914423498604.jpg/600x600bb.jpg",
-      "audio": "https://dts.podtrac.com/redirect.mp3/pdst.fm/e/pfx.vpixl.com/6qj4J/pscrb.fm/rss/p/tracking.swap.fm/track/4jdbJYYRKqK96EGqOzQb/nyt.simplecastaudio.com/03d8b493-87fc-4bd1-931f-8a8e9b945d8a/episodes/51ee7af3-86db-4af0-b6bb-8e96fb4b83cd/audio/128/default.mp3?aid=rss_feed&awCollectionId=03d8b493-87fc-4bd1-931f-8a8e9b945d8a&awEpisodeId=51ee7af3-86db-4af0-b6bb-8e96fb4b83cd&feed=Sl5CSM3S",
-      "length": 2173,
-      "time": 1797590700000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/defiance-and-blame-the-commerce-secretary-goes/id1200361736?i=1000808203360&uo=4"
-    },
-    {
-      "rank": 7,
       "id": "1000808244800",
       "title": "Giggling about fedoras, female pilots, and Italian stallions",
       "source": "Giggly Squad",
@@ -307,18 +285,29 @@
       "appleUrl": "https://podcasts.apple.com/ca/podcast/giggling-about-fedoras-female-pilots-and-italian/id1536352412?i=1000808244800&uo=4"
     },
     {
-      "rank": 8,
-      "id": "1000808206317",
-      "title": "Lutnick’s Senate Grilling, Trump’s Epstein Veto, and OpenAI’s Skydive Launch",
-      "source": "Pivot",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/13/22/39/1322397a-976e-3c8f-7764-91cc38d0dd70/mza_12130189257448841692.jpeg/600x600bb.jpg",
-      "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/257/traffic.megaphone.fm/VMP9831737062.mp3",
-      "length": 4077,
-      "time": 1797591600000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/lutnicks-senate-grilling-trumps-epstein-veto-and/id1073226719?i=1000808206317&uo=4"
+      "rank": 6,
+      "id": "1000808388614",
+      "title": "A map, a plan and cash: Canada's advice for digital shutdown",
+      "source": "The House",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/23/a1/f9/23a1f957-5124-6dae-974a-826a895c1cc3/mza_8944462211024478795.jpg/600x600bb.jpg",
+      "audio": "https://mgln.ai/e/12/cbc.mc.tritondigital.com/CBC_THEHOUSE_P/media/thehouse/thehouse-sIamNuaI-20261218.mp3",
+      "length": 3172,
+      "time": 1797678600000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/a-map-a-plan-and-cash-canadas-advice-for-digital-shutdown/id250083234?i=1000808388614&uo=4"
     },
     {
-      "rank": 9,
+      "rank": 7,
+      "id": "1000808249216",
+      "title": "Good Talk -- The 2026 Year Ender",
+      "source": "The Bridge with Peter Mansbridge",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/54/3b/35/543b3570-4e5e-4faa-d860-cb5ee3ed05d0/mza_15972333512142077354.jpg/600x600bb.jpg",
+      "audio": "https://dts.podtrac.com/redirect.mp3/pscrb.fm/rss/p/sxm.simplecastaudio.com/8320b314-54be-4799-89db-a305caaaff89/episodes/28a2a8c6-ad33-4a95-9588-44c2a173e761/audio/128/default.mp3?aid=rss_feed&awCollectionId=8320b314-54be-4799-89db-a305caaaff89&awEpisodeId=28a2a8c6-ad33-4a95-9588-44c2a173e761&feed=imTmqqal",
+      "length": 3157,
+      "time": 1797613200000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/good-talk-the-2026-year-ender/id1478036186?i=1000808249216&uo=4"
+    },
+    {
+      "rank": 8,
       "id": "1000808330823",
       "title": "Lutnick Testifies, Market Rallies, RSI Potential, Buffett's Leaked Will",
       "source": "All-In with Chamath, Jason, Sacks & Friedberg",
@@ -327,6 +316,17 @@
       "length": 4662,
       "time": 1797641100000,
       "appleUrl": "https://podcasts.apple.com/ca/podcast/lutnick-testifies-market-rallies-rsi-potential-buffetts/id1502871393?i=1000808330823&uo=4"
+    },
+    {
+      "rank": 9,
+      "id": "1000808388423",
+      "title": "Andrew Garfield Feels It All. Including in This Interview.",
+      "source": "The Daily",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/57/36/6d/57366d6f-5093-9042-44c4-8dc9c23fc558/mza_351099638278760174.jpg/600x600bb.jpg",
+      "audio": "https://dts.podtrac.com/redirect.mp3/pdst.fm/e/pfx.vpixl.com/6qj4J/pscrb.fm/rss/p/tracking.swap.fm/track/4jdbJYYRKqK96EGqOzQb/nyt.simplecastaudio.com/03d8b493-87fc-4bd1-931f-8a8e9b945d8a/episodes/bf54f59a-d80f-465a-88ca-474a8dd1e040/audio/128/default.mp3?aid=rss_feed&awCollectionId=03d8b493-87fc-4bd1-931f-8a8e9b945d8a&awEpisodeId=bf54f59a-d80f-465a-88ca-474a8dd1e040&feed=Sl5CSM3S",
+      "length": 2783,
+      "time": 1797678000000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/andrew-garfield-feels-it-all-including-in-this-interview/id1200361736?i=1000808388423&uo=4"
     },
     {
       "rank": 10,
