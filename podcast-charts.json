@@ -1,5 +1,5 @@
 {
-  "updated": 1797790902000,
+  "updated": 1797805410000,
   "country": "ca",
   "shows": [
     {
@@ -94,15 +94,6 @@
     },
     {
       "rank": 11,
-      "id": "1521578868",
-      "name": "SmartLess",
-      "author": "Jason Bateman, Sean Hayes, Will Arnett",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b1/93/5f/b1935f9f-35be-9144-e813-626bd8dabfb4/mza_4132654708551836825.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/smartless/id1521578868",
-      "genre": "Comedy"
-    },
-    {
-      "rank": 12,
       "id": "1646101002",
       "name": "The Mel Robbins Podcast",
       "author": "Mel Robbins",
@@ -111,34 +102,16 @@
       "genre": "Education"
     },
     {
-      "rank": 13,
-      "id": "679367618",
-      "name": "OverDrive",
-      "author": "TSN 1050 Radio",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/9d/ee/00/9dee00a4-00c7-fa37-67a1-df5f58449bba/mza_11985909601847748510.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/overdrive/id679367618",
-      "genre": "Sports"
-    },
-    {
-      "rank": 14,
-      "id": "998568017",
-      "name": "Casefile True Crime",
-      "author": "Casefile Presents",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/32/81/a3/3281a345-6fa5-1d0d-b0bc-f02b0850a0ae/mza_17562537467118278179.jpeg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/casefile-true-crime/id998568017",
-      "genre": "True Crime"
-    },
-    {
-      "rank": 15,
-      "id": "1345682353",
-      "name": "Armchair Expert with Dax Shepard",
-      "author": "Armchair Umbrella",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/f0/13/8f/f0138f4b-8bc3-0a64-2c11-ef566840f60f/mza_3062409012210474882.jpeg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/armchair-expert-with-dax-shepard/id1345682353",
+      "rank": 12,
+      "id": "1521578868",
+      "name": "SmartLess",
+      "author": "Jason Bateman, Sean Hayes, Will Arnett",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b1/93/5f/b1935f9f-35be-9144-e813-626bd8dabfb4/mza_4132654708551836825.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/smartless/id1521578868",
       "genre": "Comedy"
     },
     {
-      "rank": 16,
+      "rank": 13,
       "id": "1455639655",
       "name": "Les Pires Moments de l'Histoire",
       "author": "URBANIA",
@@ -147,34 +120,7 @@
       "genre": "History"
     },
     {
-      "rank": 17,
-      "id": "1536352412",
-      "name": "Giggly Squad",
-      "author": "Hannah Berner & Paige DeSorbo",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/e8/09/a6/e809a65d-03c3-82ce-383b-5586f49acc5b/mza_10887220202918113929.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/giggly-squad/id1536352412",
-      "genre": "Comedy"
-    },
-    {
-      "rank": 18,
-      "id": "1379959217",
-      "name": "Morbid",
-      "author": "Ash Kelley & Alaina Urquhart",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/78/e9/0e/78e90ee0-567d-1ad8-17a0-17d7c988c4bd/mza_8425901783365617933.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/morbid/id1379959217",
-      "genre": "True Crime"
-    },
-    {
-      "rank": 19,
-      "id": "1795483480",
-      "name": "Good Hang with Amy Poehler",
-      "author": "The Ringer",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/2b/94/bb/2b94bb6e-44f1-9d57-7748-b7456072806d/mza_1064202164981856225.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/good-hang-with-amy-poehler/id1795483480",
-      "genre": "Comedy"
-    },
-    {
-      "rank": 20,
+      "rank": 14,
       "id": "278657031",
       "name": "World Report",
       "author": "CBC",
@@ -183,16 +129,25 @@
       "genre": "News"
     },
     {
-      "rank": 21,
-      "id": "135067274",
-      "name": "Global News Podcast",
-      "author": "BBC World Service",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/f1/4f/d1/f14fd1cf-7b5c-0bb7-683d-325c83bb089e/mza_17540730169954302156.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/global-news-podcast/id135067274",
-      "genre": "News"
+      "rank": 15,
+      "id": "998568017",
+      "name": "Casefile True Crime",
+      "author": "Casefile Presents",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/32/81/a3/3281a345-6fa5-1d0d-b0bc-f02b0850a0ae/mza_17562537467118278179.jpeg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/casefile-true-crime/id998568017",
+      "genre": "True Crime"
     },
     {
-      "rank": 22,
+      "rank": 16,
+      "id": "1345682353",
+      "name": "Armchair Expert with Dax Shepard",
+      "author": "Armchair Umbrella",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/f0/13/8f/f0138f4b-8bc3-0a64-2c11-ef566840f60f/mza_3062409012210474882.jpeg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/armchair-expert-with-dax-shepard/id1345682353",
+      "genre": "Comedy"
+    },
+    {
+      "rank": 17,
       "id": "1192761536",
       "name": "Pod Save America",
       "author": "Pod Save America",
@@ -201,22 +156,67 @@
       "genre": "News"
     },
     {
-      "rank": 23,
-      "id": "1378040733",
-      "name": "Nothing much happens: bedtime stories to help you sleep",
-      "author": "Wellness Loud",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/87/f2/26/87f226c9-77ac-d4fe-6b98-4da2345de5c0/mza_5833691041544808336.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/nothing-much-happens-bedtime-stories-to-help-you-sleep/id1378040733",
-      "genre": "Health & Fitness"
+      "rank": 18,
+      "id": "679367618",
+      "name": "OverDrive",
+      "author": "TSN 1050 Radio",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/9d/ee/00/9dee00a4-00c7-fa37-67a1-df5f58449bba/mza_11985909601847748510.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/overdrive/id679367618",
+      "genre": "Sports"
     },
     {
-      "rank": 24,
+      "rank": 19,
+      "id": "1536352412",
+      "name": "Giggly Squad",
+      "author": "Hannah Berner & Paige DeSorbo",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/e8/09/a6/e809a65d-03c3-82ce-383b-5586f49acc5b/mza_10887220202918113929.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/giggly-squad/id1536352412",
+      "genre": "Comedy"
+    },
+    {
+      "rank": 20,
+      "id": "1379959217",
+      "name": "Morbid",
+      "author": "Ash Kelley & Alaina Urquhart",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/78/e9/0e/78e90ee0-567d-1ad8-17a0-17d7c988c4bd/mza_8425901783365617933.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/morbid/id1379959217",
+      "genre": "True Crime"
+    },
+    {
+      "rank": 21,
+      "id": "1795483480",
+      "name": "Good Hang with Amy Poehler",
+      "author": "The Ringer",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/2b/94/bb/2b94bb6e-44f1-9d57-7748-b7456072806d/mza_1064202164981856225.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/good-hang-with-amy-poehler/id1795483480",
+      "genre": "Comedy"
+    },
+    {
+      "rank": 22,
+      "id": "135067274",
+      "name": "Global News Podcast",
+      "author": "BBC World Service",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/f1/4f/d1/f14fd1cf-7b5c-0bb7-683d-325c83bb089e/mza_17540730169954302156.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/global-news-podcast/id135067274",
+      "genre": "News"
+    },
+    {
+      "rank": 23,
       "id": "1291423644",
       "name": "The Diary Of A CEO with Steven Bartlett",
       "author": "DOAC",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/69/af/0d/69af0ddd-1e0f-7ae3-c84b-88f18e31ad0c/mza_14445920128472365296.png/600x600bb.jpg",
       "appleUrl": "https://podcasts.apple.com/ca/podcast/the-diary-of-a-ceo-with-steven-bartlett/id1291423644",
       "genre": "Business"
+    },
+    {
+      "rank": 24,
+      "id": "1145089790",
+      "name": "Snapped: Women Who Murder",
+      "author": "Oxygen",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/d4/ef/ff/d4efff91-8a69-ba8a-b5a8-634c029af6ff/mza_14265882527940743554.jpeg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/snapped-women-who-murder/id1145089790",
+      "genre": "True Crime"
     },
     {
       "rank": 25,
@@ -231,6 +231,28 @@
   "episodes": [
     {
       "rank": 1,
+      "id": "1000808506851",
+      "title": "This List Will Make Your Life Better in 2027",
+      "source": "The Daily",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/08/4b/bf/084bbf5d-6db5-eb3c-81ba-153875f6a20c/mza_16481226938412367018.jpg/600x600bb.jpg",
+      "audio": "https://dts.podtrac.com/redirect.mp3/pdst.fm/e/pfx.vpixl.com/6qj4J/pscrb.fm/rss/p/tracking.swap.fm/track/4jdbJYYRKqK96EGqOzQb/nyt.simplecastaudio.com/03d8b493-87fc-4bd1-931f-8a8e9b945d8a/episodes/ef97835c-5fb4-4610-b38c-8524484305e8/audio/128/default.mp3?aid=rss_feed&awCollectionId=03d8b493-87fc-4bd1-931f-8a8e9b945d8a&awEpisodeId=ef97835c-5fb4-4610-b38c-8524484305e8&feed=Sl5CSM3S",
+      "length": 2559,
+      "time": 1797764400000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/this-list-will-make-your-life-better-in-2027/id1200361736?i=1000808506851&uo=4"
+    },
+    {
+      "rank": 2,
+      "id": "1000808510069",
+      "title": "Sunday's top stories in 10 minutes",
+      "source": "World Report",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/82/1b/b4/821bb4d2-2ec3-e731-9ab0-40a79f69dc43/mza_5470566313026055939.jpg/600x600bb.jpg",
+      "audio": "https://mgln.ai/e/12/cbc.mc.tritondigital.com/CBC_WR_P/media/wr/wr-2jNMsIZ8-20261220.mp3",
+      "length": 742,
+      "time": 1797786600000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/sundays-top-stories-in-10-minutes/id278657031?i=1000808510069&uo=4"
+    },
+    {
+      "rank": 3,
       "id": "1000808417410",
       "title": "Don't Come Looking for Me",
       "source": "20/20",
@@ -241,7 +263,7 @@
       "appleUrl": "https://podcasts.apple.com/ca/podcast/dont-come-looking-for-me/id987967575?i=1000808417410&uo=4"
     },
     {
-      "rank": 2,
+      "rank": 4,
       "id": "1000808153859",
       "title": "Spittin' Chiclets Episode 693: Featuring Dave Ellett",
       "source": "Spittin Chiclets",
@@ -252,37 +274,15 @@
       "appleUrl": "https://podcasts.apple.com/ca/podcast/spittin-chiclets-episode-693-featuring-dave-ellett/id1112425552?i=1000808153859&uo=4"
     },
     {
-      "rank": 3,
-      "id": "1000807106710",
-      "title": "Case 361: Gisèle Pelicot",
-      "source": "Casefile True Crime",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/24/8a/f1/248af18f-e9de-8057-01e4-46212cd08ba0/mza_11448568100249225041.jpeg/600x600bb.jpg",
-      "audio": "https://sphinx.acast.com/p/open/s/679acff465f74095106abfaa/e/6b26463e70ca419a8ab7e8b9/media.mp3",
-      "length": 6404,
-      "time": 1797671200000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/case-361-gis%C3%A8le-pelicot/id998568017?i=1000807106710&uo=4"
-    },
-    {
-      "rank": 4,
-      "id": "1000807069088",
-      "title": "Busiest Day of the Year",
-      "source": "Under the Influence with Terry O'Reilly",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/3e/34/dc/3e34dc7a-ea0e-4b17-9d90-310869c627d0/mza_10770852990803556690.jpeg/600x600bb.jpg",
-      "audio": "https://sphinx.acast.com/p/open/s/61d4ae405ad158001379010e/e/6b0dc254ad7c08b037e15768/media.mp3",
-      "length": 1624,
-      "time": 1797699360000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/busiest-day-of-the-year/id493536367?i=1000807069088&uo=4"
-    },
-    {
       "rank": 5,
-      "id": "1000808475113",
-      "title": "Sierra Jane Inscoe",
-      "source": "Snapped: Women Who Murder",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/d4/ef/ff/d4efff91-8a69-ba8a-b5a8-634c029af6ff/mza_14265882527940743554.jpeg/600x600bb.jpg",
-      "audio": "https://pdst.fm/e/dts.podtrac.com/redirect.mp3/rss.art19.com/episodes/3e581505-d832-43ab-bbb6-196b50a92335.mp3?rss_browser=BAhJIglpVE1TBjoGRVQ%3D--4577cbcc3cc5282be318e551563630a2c5c2f06f",
-      "length": 2525,
-      "time": 1797742800000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/sierra-jane-inscoe/id1145089790?i=1000808475113&uo=4"
+      "id": "1000808326091",
+      "title": "The 2026 Pundies: Whatever Suits Your Vancy",
+      "source": "Pod Save America",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/08/d6/ab/08d6ab0b-3947-8d03-a1bc-f116b4775ed4/mza_3363500866990660385.jpg/600x600bb.jpg",
+      "audio": "https://clrtpod.com/m/pscrb.fm/rss/p/mgln.ai/e/284/arttrk.com/p/CRMDA/dts.podtrac.com/redirect.mp3/audioboom.com/posts/8996410.mp3?modified=1797638578&sid=5166624&source=rss",
+      "length": 4104,
+      "time": 1797764100000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-2026-pundies-whatever-suits-your-vancy/id1192761536?i=1000808326091&uo=4"
     },
     {
       "rank": 6,
@@ -297,17 +297,28 @@
     },
     {
       "rank": 7,
-      "id": "1000808374964",
-      "title": "Selects: Sand Dunes: They Are What You Think They Are",
-      "source": "Stuff You Should Know",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/aa/82/91/aa82912f-23ee-6f6a-583c-a4e993164d0e/mza_12111158076643383507.jpg/600x600bb.jpg",
-      "audio": "https://podtrac.com/pts/redirect.mp3/pscrb.fm/rss/p/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/a91018a4-ea4f-4130-bf55-ae270180c327/72b3c6e2-2b75-4c5a-9ea4-b52100f50287/audio.mp3?utm_source=Podcast&in_playlist=44710ecc-10bb-48d1-93c7-ae270180c33e",
-      "length": 2498,
-      "time": 1797674400000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/selects-sand-dunes-they-are-what-you-think-they-are/id278981407?i=1000808374964&uo=4"
+      "id": "1000807106710",
+      "title": "Case 361: Gisèle Pelicot",
+      "source": "Casefile True Crime",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/24/8a/f1/248af18f-e9de-8057-01e4-46212cd08ba0/mza_11448568100249225041.jpeg/600x600bb.jpg",
+      "audio": "https://sphinx.acast.com/p/open/s/679acff465f74095106abfaa/e/6b26463e70ca419a8ab7e8b9/media.mp3",
+      "length": 6404,
+      "time": 1797671200000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/case-361-gis%C3%A8le-pelicot/id998568017?i=1000807106710&uo=4"
     },
     {
       "rank": 8,
+      "id": "1000808461442",
+      "title": "Jarry Sets Up OT Winner Over Mammoth, Ekholm 1K Celebrated | Got Yer Back | Edmonton Oilers Postgame",
+      "source": "Got Yer Back - Rishaug & Strudwick",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/fb/9c/d7/fb9cd7bd-3913-a037-3be9-9b3b621a2a9e/mza_6762363460299215027.jpg/600x600bb.jpg",
+      "audio": "https://traffic.omny.fm/d/clips/ef0b54d5-0945-45de-87e7-b03e0114d04c/c2b2f14c-2dd3-453f-8dc1-b06800414f59/b99ba00b-d227-4dce-96d8-b52600279310/audio.mp3?utm_source=Podcast&in_playlist=83e9a9b8-7b57-4f13-8b88-b06800414f87",
+      "length": 6695,
+      "time": 1797734021000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/jarry-sets-up-ot-winner-over-mammoth-ekholm-1k-celebrated/id1613939070?i=1000808461442&uo=4"
+    },
+    {
+      "rank": 9,
       "id": "1000808259266",
       "title": "#2599 - Lucy Biggers",
       "source": "The Joe Rogan Experience",
@@ -319,14 +330,14 @@
     },
     {
       "rank": 10,
-      "id": "1000807883050",
-      "title": "The Handaxe: Humanity’s Greatest Tool",
-      "source": "The Ancients",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/35/85/1d/35851d44-3b33-7337-a341-2e9a328d9beb/mza_4018010407199927617.jpeg/600x600bb.jpg",
-      "audio": "https://sphinx.acast.com/p/acast/s/the-ancients/e/6b22d1fc0cfc0e8ec373586d/media.mp3?tk=eyJ0ayI6ImRlZmF1bHQiLCJhZHMiOnRydWUsInNwb25zIjp0cnVlLCJzdGF0dXMiOiJwdWJsaWMifQ==&sig=ya59aee6FgO2Y1T57OPoJWEcc047pSzFkOqNojM07vk",
-      "length": 3442,
-      "time": 1797735600000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-handaxe-humanitys-greatest-tool/id1520403988?i=1000807883050&uo=4"
+      "id": "1000808475113",
+      "title": "Sierra Jane Inscoe",
+      "source": "Snapped: Women Who Murder",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/d4/ef/ff/d4efff91-8a69-ba8a-b5a8-634c029af6ff/mza_14265882527940743554.jpeg/600x600bb.jpg",
+      "audio": "https://pdst.fm/e/dts.podtrac.com/redirect.mp3/rss.art19.com/episodes/3e581505-d832-43ab-bbb6-196b50a92335.mp3?rss_browser=BAhJIglpVE1TBjoGRVQ%3D--4577cbcc3cc5282be318e551563630a2c5c2f06f",
+      "length": 2525,
+      "time": 1797742800000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/sierra-jane-inscoe/id1145089790?i=1000808475113&uo=4"
     }
   ]
 }
