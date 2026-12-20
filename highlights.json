@@ -1,5 +1,5 @@
 {
- "updated": 1797726907437,
+ "updated": 1797728493369,
  "games": {
   "401873124": {
    "league": "NFL",
@@ -18,6 +18,13 @@
      "rank": 2
     }
    ]
+  },
+  "401873125": {
+   "league": "NFL",
+   "title": "Eagles 17–25 Seahawks",
+   "start": 1797717600000,
+   "sources": "feeds",
+   "videos": []
   },
   "401874813": {
    "league": "Serie A",
@@ -275,19 +282,6 @@
      "id": "AQIZOXaqyMU",
      "title": "Bayern Are BACK On Track! | FC BAYERN - WERDER BREMEN | Highlights | Matchday 14 – Bundesliga",
      "rank": 3
-    }
-   ]
-  },
-  "401910115": {
-   "league": "NBA",
-   "title": "Cavaliers 113–117 Spurs",
-   "start": 1797382800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "vRX9vIsr50w",
-     "title": "SPURS at CAVALIERS | FULL GAME HIGHLIGHTS | December 15, 2026",
-     "rank": 3.5
     }
    ]
   },
