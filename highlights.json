@@ -1,5 +1,5 @@
 {
- "updated": 1797790387846,
+ "updated": 1797793430234,
  "games": {
   "401873124": {
    "league": "NFL",
@@ -132,6 +132,13 @@
      "rank": 2.5
     }
    ]
+  },
+  "401875045": {
+   "league": "Serie A",
+   "title": "Genoa 0–2 Udinese",
+   "start": 1797786000000,
+   "sources": "feeds",
+   "videos": []
   },
   "401875118": {
    "league": "Serie A",
@@ -269,6 +276,13 @@
     }
    ]
   },
+  "401879204": {
+   "league": "Premier League",
+   "title": "Arsenal 3–2 Man Utd",
+   "start": 1797784200000,
+   "sources": "feeds",
+   "videos": []
+  },
   "401882757": {
    "league": "LaLiga",
    "title": "Valencia 0–2 Espanyol",
@@ -373,6 +387,19 @@
    "start": 1797690600000,
    "sources": "feeds",
    "videos": []
+  },
+  "401884694": {
+   "league": "Bundesliga",
+   "title": "Union Berlin 1–5 Hoffenheim",
+   "start": 1797784200000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "X64A8mBMd3M",
+     "title": "DAGHIM Strikes Beautiful! | UNION BERLIN - HOFFENHEIM | Highlights | MD 14 – Bundesliga 2026/27",
+     "rank": 3
+    }
+   ]
   },
   "401884695": {
    "league": "Bundesliga",
@@ -1327,6 +1354,30 @@
  },
  "club": {
   "360": [
+   {
+    "id": "fZNJrmVVClI",
+    "title": "Bruno Fernandes believes Manchester United will get out of the relegation zone!",
+    "published": 1797793358000,
+    "source": "Sky Sports Premier League"
+   },
+   {
+    "id": "IsrVuBPK8pY",
+    "title": "Havertz goal decisive as Gunners leave Red Devils bottom | Arsenal 3-2 Man Utd | PL Highlights",
+    "published": 1797792754000,
+    "source": "Sky Sports Premier League"
+   },
+   {
+    "id": "Y67r4LtWUK0",
+    "title": "Manchester United Are 20th In The Premier League",
+    "published": 1797792577000,
+    "source": "MinaFootball"
+   },
+   {
+    "id": "7U3JxT5oM2M",
+    "title": "Full-time scenes as Arsenal go six points clear and Man Utd are bottom of the Premier League!",
+    "published": 1797791631000,
+    "source": "Sky Sports Premier League"
+   },
    {
     "id": "arNuIeRQaUA",
     "title": "'It's game on AGAIN!\": Bruno Fernandes reduces Man United's deficit to Arsenal | Premier League",
