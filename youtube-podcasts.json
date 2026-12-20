@@ -1,120 +1,17 @@
 {
-  "updated": 1797747572830,
+  "updated": 1797772767457,
   "region": "ca",
   "shows": [
     {
       "rank": 1,
-      "id": "PL36GQAccexbwFPOGmbf5pFE32VmyC7ui3",
-      "name": "The MeidasTouch Podcast",
-      "channel": "MeidasTouch",
-      "channelId": "UC9r9HYFxEQOBXSopFS61ZWg",
-      "verified": true,
-      "episodeCount": 4837,
-      "updatedLabel": "Updated today",
-      "art": "https://i.ytimg.com/pl_c/PL36GQAccexbwFPOGmbf5pFE32VmyC7ui3/studio_square_thumbnail.jpg?sqp=CLfGndkG-oaymwEICNAFENAFSFqi85f_AwYI_fHTqwY=&rs=AOn4CLDt5uBjBtWlxRmOQ_S-RST-aOZGuw",
-      "episodes": [
-        {
-          "id": "RaOA3_SC_q4",
-          "title": "Trump SCRAMBLES to SILENCE JACK SMITH!!",
-          "time": 1797724811000,
-          "image": "https://i3.ytimg.com/vi/RaOA3_SC_q4/hqdefault.jpg"
-        },
-        {
-          "id": "oWCdmEwwkMg",
-          "title": "🚨Vance Gets BOOED OFF STAGE!!!!",
-          "time": 1797714131000,
-          "image": "https://i4.ytimg.com/vi/oWCdmEwwkMg/hqdefault.jpg"
-        },
-        {
-          "id": "rTdg4rFn9js",
-          "title": "Trump FINALLY CRACKS after FATAL MOVE!!!",
-          "time": 1797708619000,
-          "image": "https://i3.ytimg.com/vi/rTdg4rFn9js/hqdefault.jpg"
-        },
-        {
-          "id": "5mTIocdkc_E",
-          "title": "🚨 Trump Faces CATASTROPHIC SATURDAY!!!",
-          "time": 1797703263000,
-          "image": "https://i2.ytimg.com/vi/5mTIocdkc_E/hqdefault.jpg"
-        },
-        {
-          "id": "a_M_SkZuz0s",
-          "title": "Trump Advisor WARNS WORLD WAR 3 IS HERE!!!!",
-          "time": 1797696034000,
-          "image": "https://i2.ytimg.com/vi/a_M_SkZuz0s/hqdefault.jpg"
-        },
-        {
-          "id": "zzHGMGql1EM",
-          "title": "🚨All HELL BREAKS LOOSE over CUBA WAR PLANS!!!",
-          "time": 1797688806000,
-          "image": "https://i3.ytimg.com/vi/zzHGMGql1EM/hqdefault.jpg"
-        },
-        {
-          "id": "wBdg3U2O7R8",
-          "title": "Trump LOSES IT as IMPEACHMENT HAUNTS HIM!!!",
-          "time": 1797681625000,
-          "image": "https://i4.ytimg.com/vi/wBdg3U2O7R8/hqdefault.jpg"
-        },
-        {
-          "id": "rrXaHODyJk0",
-          "title": "🚨Trump IMPLODES in LATE NIGHT DISASTER!!!",
-          "time": 1797649305000,
-          "image": "https://i3.ytimg.com/vi/rrXaHODyJk0/hqdefault.jpg"
-        },
-        {
-          "id": "nYaZJ1fWD0U",
-          "title": "Trump IMPLODES at MAR-A-LAGO DISASTER…",
-          "time": 1797636609000,
-          "image": "https://i3.ytimg.com/vi/nYaZJ1fWD0U/hqdefault.jpg"
-        },
-        {
-          "id": "3W8aaHH1cak",
-          "title": "All HELL BREAKS LOOSE as Trump and Putin PREPARE WAR!!!!",
-          "time": 1797630827000,
-          "image": "https://i4.ytimg.com/vi/3W8aaHH1cak/hqdefault.jpg"
-        },
-        {
-          "id": "pqxtO8CLV4g",
-          "title": "Trump Advisors CRASH OUT over TRUMP EXIT ODDS!!!!",
-          "time": 1797624631000,
-          "image": "https://i1.ytimg.com/vi/pqxtO8CLV4g/hqdefault.jpg"
-        },
-        {
-          "id": "NRMXQtow8wQ",
-          "title": "Trump FALLS APART ON FRIDAY!!!!",
-          "time": 1797616813000,
-          "image": "https://i3.ytimg.com/vi/NRMXQtow8wQ/hqdefault.jpg"
-        },
-        {
-          "id": "60ad00vNKzE",
-          "title": "Fox News COLLAPSES ON AIR after VETO BACKFIRES!!!",
-          "time": 1797611412000,
-          "image": "https://i3.ytimg.com/vi/60ad00vNKzE/hqdefault.jpg"
-        },
-        {
-          "id": "JOgPJjMlsgI",
-          "title": "Trump Faces MASS DEFECTIONS!!!",
-          "time": 1797606007000,
-          "image": "https://i3.ytimg.com/vi/JOgPJjMlsgI/hqdefault.jpg"
-        },
-        {
-          "id": "VW660ttdb1U",
-          "title": "🚨MAGA Mike TAPS OUT after FINAL DEFEAT!!!",
-          "time": 1797600620000,
-          "image": "https://i3.ytimg.com/vi/VW660ttdb1U/hqdefault.jpg"
-        }
-      ]
-    },
-    {
-      "rank": 2,
       "id": "PL22egh3ok4cP0T7UZRmP6TMLErZYWMN-l",
       "name": "The Diary Of A CEO",
       "channel": "The Diary Of A CEO",
       "channelId": "UCGq-a57w-aPwyi3pW7XLiHw",
       "verified": true,
       "episodeCount": 562,
-      "updatedLabel": "Updated 2 days ago",
-      "art": "https://i.ytimg.com/pl_c/PL22egh3ok4cP0T7UZRmP6TMLErZYWMN-l/studio_square_thumbnail.jpg?sqp=CN-qndkG-oaymwEICNAFENAFSFqi85f_AwYI2uy3ugY=&rs=AOn4CLB9TBMV_g610rd2oAEOcfdKm9PlNg",
+      "updatedLabel": "Updated 3 days ago",
+      "art": "https://i.ytimg.com/pl_c/PL22egh3ok4cP0T7UZRmP6TMLErZYWMN-l/studio_square_thumbnail.jpg?sqp=CO-nn9kG-oaymwEICNAFENAFSFqi85f_AwYI2uy3ugY=&rs=AOn4CLCgV-axcZ3wlyxoBTaFB14LgNKSfg",
       "episodes": [
         {
           "id": "mdYvVIWqg_8",
@@ -197,7 +94,7 @@
       ]
     },
     {
-      "rank": 3,
+      "rank": 2,
       "id": "PLk1Sqn_f33KuWf3tW9BBe_4TP7x8l0m3T",
       "name": "The Joe Rogan Experience",
       "channel": "PowerfulJRE",
@@ -205,7 +102,7 @@
       "verified": true,
       "episodeCount": 2618,
       "updatedLabel": "Updated yesterday",
-      "art": "https://i.ytimg.com/pl_c/PLk1Sqn_f33KuWf3tW9BBe_4TP7x8l0m3T/studio_square_thumbnail.jpg?sqp=CKDhndkG-oaymwEICNAFENAFSFqi85f_AwYIp_bxswY=&rs=AOn4CLCvY6s6kO6eTQPawZ8G7p91qKuRkA",
+      "art": "https://i.ytimg.com/pl_c/PLk1Sqn_f33KuWf3tW9BBe_4TP7x8l0m3T/studio_square_thumbnail.jpg?sqp=CICKn9kG-oaymwEICNAFENAFSFqi85f_AwYIp_bxswY=&rs=AOn4CLBRnp6nRRQmcZLFXfc5NTtWjDVTdQ",
       "episodes": [
         {
           "id": "BEKh_IK_lMA",
@@ -300,7 +197,7 @@
       ]
     },
     {
-      "rank": 4,
+      "rank": 3,
       "id": "PLzJVLNWKVr6ksDjycE7NpSptOlcaEP-jQ",
       "name": "Financial Audit",
       "channel": "Caleb Hammer",
@@ -308,7 +205,7 @@
       "verified": true,
       "episodeCount": 625,
       "updatedLabel": "Updated yesterday",
-      "art": "https://i.ytimg.com/pl_c/PLzJVLNWKVr6ksDjycE7NpSptOlcaEP-jQ/studio_square_thumbnail.jpg?sqp=CIXhndkG-oaymwEICNAFENAFSFqi85f_AwYI__nU1QY=&rs=AOn4CLCMm46mtC2l3ceCeoyMx-_vlcadDw",
+      "art": "https://i.ytimg.com/pl_c/PLzJVLNWKVr6ksDjycE7NpSptOlcaEP-jQ/studio_square_thumbnail.jpg?sqp=COWJn9kG-oaymwEICNAFENAFSFqi85f_AwYI__nU1QY=&rs=AOn4CLBSXM1OC6lNUiGjHe6s1zXbYuIyKg",
       "episodes": [
         {
           "id": "JXE6TwaOnGA",
@@ -397,7 +294,7 @@
       ]
     },
     {
-      "rank": 5,
+      "rank": 4,
       "id": "PLIJb_BvIJfomntBvFWx2mwOIq3fScSe7f",
       "name": "ALOFOKE RADIO SHOW PODCAST",
       "channel": "Alofokeradioshow",
@@ -405,7 +302,7 @@
       "verified": true,
       "episodeCount": 191,
       "updatedLabel": "Updated 7 days ago",
-      "art": "https://i.ytimg.com/pl_c/PLIJb_BvIJfomntBvFWx2mwOIq3fScSe7f/studio_square_thumbnail.jpg?sqp=CK7CndkG-oaymwEICNAFENAFSFqi85f_AwYI7qnboQY=&rs=AOn4CLCIyMEMOpmNdbOd7CdBrnDqbwCnFA",
+      "art": "https://i.ytimg.com/pl_c/PLIJb_BvIJfomntBvFWx2mwOIq3fScSe7f/studio_square_thumbnail.jpg?sqp=CI7rntkG-oaymwEICNAFENAFSFqi85f_AwYI7qnboQY=&rs=AOn4CLAneVv2sgAKRWKOp6NnnU_JrVtf7w",
       "episodes": [
         {
           "id": "_g9gb84174s",
@@ -494,7 +391,7 @@
       ]
     },
     {
-      "rank": 6,
+      "rank": 5,
       "id": "PLOMpnzRkbFsi3sHbR6AAUePeX_UGEt6hP",
       "name": "Brian Tyler Cohen",
       "channel": "Brian Tyler Cohen",
@@ -502,11 +399,84 @@
       "verified": true,
       "episodeCount": 2484,
       "updatedLabel": "Updated today",
-      "art": "https://i.ytimg.com/pl_c/PLOMpnzRkbFsi3sHbR6AAUePeX_UGEt6hP/studio_square_thumbnail.jpg?sqp=CPHVndkG-oaymwEICNAFENAFSFqi85f_AwYIqMGWwwY=&rs=AOn4CLBUOgQWPeNoP2IeU70-G8DxAxIzSA",
-      "episodes": []
+      "art": "https://i.ytimg.com/pl_c/PLOMpnzRkbFsi3sHbR6AAUePeX_UGEt6hP/studio_square_thumbnail.jpg?sqp=CNH-ntkG-oaymwEICNAFENAFSFqi85f_AwYIqMGWwwY=&rs=AOn4CLAd4vTy37y-jDJkJdKB0H7kniQKBg",
+      "episodes": [
+        {
+          "id": "LWMK6JonQ-0",
+          "title": "FINALLY: Epstein survivor deals BAD NEWS for Trump & Blanche",
+          "time": 1797739230000,
+          "image": "https://i1.ytimg.com/vi/LWMK6JonQ-0/hqdefault.jpg"
+        },
+        {
+          "id": "m9rKHygVq6c",
+          "title": "BOMBSHELL: Epstein law TRIGGERED with EXPLOSIVE UPDATE",
+          "time": 1797726604000,
+          "image": "https://i2.ytimg.com/vi/m9rKHygVq6c/hqdefault.jpg"
+        },
+        {
+          "id": "SOIn9d-rUwM",
+          "title": "FLASH: REPUBLICAN Attorney General SUES TODD BLANCHE",
+          "time": 1797714901000,
+          "image": "https://i4.ytimg.com/vi/SOIn9d-rUwM/hqdefault.jpg"
+        },
+        {
+          "id": "wGWRp8FZAVg",
+          "title": "OMG: Todd Blanche gets DESTROYED with SHOCK UPDATE",
+          "time": 1797697818000,
+          "image": "https://i4.ytimg.com/vi/wGWRp8FZAVg/hqdefault.jpg"
+        },
+        {
+          "id": "Xob0iroZwVE",
+          "title": "BOMBSHELL LATE-NIGHT TRUMP SCANDAL EXPOSED | Another Day",
+          "time": 1797658530000,
+          "image": "https://i1.ytimg.com/vi/Xob0iroZwVE/hqdefault.jpg"
+        },
+        {
+          "id": "_P2rR_wuOLg",
+          "title": "Todd Blanche gets the legal news he FEARED MOST",
+          "time": 1797649415000,
+          "image": "https://i4.ytimg.com/vi/_P2rR_wuOLg/hqdefault.jpg"
+        },
+        {
+          "id": "TQMLzCT0vrM",
+          "title": "Fed up prosecutor deals CRUSHING BLOW to Todd Blanche over Epstein law",
+          "time": 1797638917000,
+          "image": "https://i1.ytimg.com/vi/TQMLzCT0vrM/hqdefault.jpg"
+        },
+        {
+          "id": "PtL_6OC2gyU",
+          "title": "Howard Lutnick gets MORE BAD NEWS as walls CLOSE IN",
+          "time": 1797630289000,
+          "image": "https://i1.ytimg.com/vi/PtL_6OC2gyU/hqdefault.jpg"
+        },
+        {
+          "id": "cLbiGEd2CMQ",
+          "title": "OMG: Trump makes INSANE EXCUSE for Epstein Files veto",
+          "time": 1797619667000,
+          "image": "https://i4.ytimg.com/vi/cLbiGEd2CMQ/hqdefault.jpg"
+        },
+        {
+          "id": "uT_C3MjUgXg",
+          "title": "OMG: Trump FALLS APART amid Epstein fallout | Another Day",
+          "time": 1797571834000,
+          "image": "https://i2.ytimg.com/vi/uT_C3MjUgXg/hqdefault.jpg"
+        },
+        {
+          "id": "U6yzF7t2Gtk",
+          "title": "BREAKING: Trump & Blanche get NIGHTMARE UPDATE over new Epstein law",
+          "time": 1797564489000,
+          "image": "https://i2.ytimg.com/vi/U6yzF7t2Gtk/hqdefault.jpg"
+        },
+        {
+          "id": "ft4tgeDHo0Q",
+          "title": "Prosecutor INSTANTLY deals Blanche BAD NEWS over Epstein law",
+          "time": 1797557417000,
+          "image": "https://i3.ytimg.com/vi/ft4tgeDHo0Q/hqdefault.jpg"
+        }
+      ]
     },
     {
-      "rank": 7,
+      "rank": 6,
       "id": "PLsDkDDndB1qsQToK8Ec0E0F8x6iLHWv5O",
       "name": "Rotten Mango",
       "channel": "Rotten Mango",
@@ -514,7 +484,7 @@
       "verified": true,
       "episodeCount": 280,
       "updatedLabel": "",
-      "art": "https://i.ytimg.com/pl_c/PLsDkDDndB1qsQToK8Ec0E0F8x6iLHWv5O/studio_square_thumbnail.jpg?sqp=CJTjndkG-oaymwEICNAFENAFSFqi85f_AwYI7aC4oQY=&rs=AOn4CLD1LJhvb0GVv2fd2R40gkEZCF1deQ",
+      "art": "https://i.ytimg.com/pl_c/PLsDkDDndB1qsQToK8Ec0E0F8x6iLHWv5O/studio_square_thumbnail.jpg?sqp=CPSLn9kG-oaymwEICNAFENAFSFqi85f_AwYI7aC4oQY=&rs=AOn4CLAXjW2lIJ6D8lDRUOC-yV-VvtyN5w",
       "episodes": [
         {
           "id": "csHTGSFcQ7k",
@@ -609,7 +579,7 @@
       ]
     },
     {
-      "rank": 8,
+      "rank": 7,
       "id": "PLDMfqg5K9QTY",
       "name": "New Rockstars Breakdowns",
       "channel": "New Rockstars",
@@ -617,7 +587,7 @@
       "verified": true,
       "episodeCount": 399,
       "updatedLabel": "Updated today",
-      "art": "https://i.ytimg.com/pl_c/PLDMfqg5K9QTY/studio_square_thumbnail.jpg?sqp=CM6VndkG-oaymwEICNAFENAFSFqi85f_AwYImom_0wY=&rs=AOn4CLC2Af4WJZuXntI51L5m8D82k7FsxQ",
+      "art": "https://i.ytimg.com/pl_c/PLDMfqg5K9QTY/studio_square_thumbnail.jpg?sqp=CN6Sn9kG-oaymwEICNAFENAFSFqi85f_AwYImom_0wY=&rs=AOn4CLBe-wJC2TWMp1VvSghdgQxxdOLjmA",
       "episodes": [
         {
           "id": "1KqYJxUS9wU",
@@ -712,7 +682,7 @@
       ]
     },
     {
-      "rank": 9,
+      "rank": 8,
       "id": "PLFqNXV_mz5lTCeKU9u5efdH3WWJPuQkRT",
       "name": "Jack Cocchiarella Show",
       "channel": "Jack Cocchiarella",
@@ -720,11 +690,90 @@
       "verified": true,
       "episodeCount": 4653,
       "updatedLabel": "Updated today",
-      "art": "https://i.ytimg.com/pl_c/PLFqNXV_mz5lTCeKU9u5efdH3WWJPuQkRT/studio_square_thumbnail.jpg?sqp=CNDCndkG-oaymwEICNAFENAFSFqi85f_AwYIsq_lzgY=&rs=AOn4CLDi1Ca9uC_CmpqJgmA10edfBfrpzw",
-      "episodes": []
+      "art": "https://i.ytimg.com/pl_c/PLFqNXV_mz5lTCeKU9u5efdH3WWJPuQkRT/studio_square_thumbnail.jpg?sqp=CLDrntkG-oaymwEICNAFENAFSFqi85f_AwYIsq_lzgY=&rs=AOn4CLCuzzKHkCmVtzYzxWzahskqudPs2Q",
+      "episodes": [
+        {
+          "id": "c4OuZNUU3A8",
+          "title": "This is a f**king emergency",
+          "time": 1797736286000,
+          "image": "https://i4.ytimg.com/vi/c4OuZNUU3A8/hqdefault.jpg"
+        },
+        {
+          "id": "UkLcgkNLb5I",
+          "title": "This is f**king humiliating for Miller...",
+          "time": 1797731692000,
+          "image": "https://i2.ytimg.com/vi/UkLcgkNLb5I/hqdefault.jpg"
+        },
+        {
+          "id": "ZFBgsMLk-ak",
+          "title": "Holy Sh*t Trump Is Collapsing",
+          "time": 1797724494000,
+          "image": "https://i3.ytimg.com/vi/ZFBgsMLk-ak/hqdefault.jpg"
+        },
+        {
+          "id": "-2_lcHniUfM",
+          "title": "Holy Sh*t Vance Booed Off Stage",
+          "time": 1797715792000,
+          "image": "https://i2.ytimg.com/vi/-2_lcHniUfM/hqdefault.jpg"
+        },
+        {
+          "id": "HqmOW1Sv5vg",
+          "title": "Holy Sh*t Melania Is Finished",
+          "time": 1797709056000,
+          "image": "https://i1.ytimg.com/vi/HqmOW1Sv5vg/hqdefault.jpg"
+        },
+        {
+          "id": "FY-cz8hjoFo",
+          "title": "Holy Sh*t They Quit",
+          "time": 1797655695000,
+          "image": "https://i3.ytimg.com/vi/FY-cz8hjoFo/hqdefault.jpg"
+        },
+        {
+          "id": "piB86DvKUIM",
+          "title": "Holy Sh*t This Ends Him",
+          "time": 1797650595000,
+          "image": "https://i1.ytimg.com/vi/piB86DvKUIM/hqdefault.jpg"
+        },
+        {
+          "id": "UG2xtElBZ_Q",
+          "title": "Holy Sh*t He Lost It",
+          "time": 1797635358000,
+          "image": "https://i2.ytimg.com/vi/UG2xtElBZ_Q/hqdefault.jpg"
+        },
+        {
+          "id": "tr5j0oJg8uM",
+          "title": "Trump Can’t Stop This",
+          "time": 1797625893000,
+          "image": "https://i1.ytimg.com/vi/tr5j0oJg8uM/hqdefault.jpg"
+        },
+        {
+          "id": "SPdmhYTIixY",
+          "title": "Trump canceled everything after this",
+          "time": 1797615258000,
+          "image": "https://i4.ytimg.com/vi/SPdmhYTIixY/hqdefault.jpg"
+        },
+        {
+          "id": "HhfY_hrG_IQ",
+          "title": "He Just F**ked His Life",
+          "time": 1797565408000,
+          "image": "https://i1.ytimg.com/vi/HhfY_hrG_IQ/hqdefault.jpg"
+        },
+        {
+          "id": "53kHMYxmWzo",
+          "title": "This is a f**king emergency",
+          "time": 1797556382000,
+          "image": "https://i2.ytimg.com/vi/53kHMYxmWzo/hqdefault.jpg"
+        },
+        {
+          "id": "7QBhECCAV1A",
+          "title": "She Just F**ked His Life",
+          "time": 1797550464000,
+          "image": "https://i4.ytimg.com/vi/7QBhECCAV1A/hqdefault.jpg"
+        }
+      ]
     },
     {
-      "rank": 10,
+      "rank": 9,
       "id": "PLJaq64dKJZoqsh7PGGUi-SARV4wUz_lVa",
       "name": "A Closer Look - Late Night with Seth Meyers",
       "channel": "Late Night with Seth Meyers",
@@ -732,7 +781,7 @@
       "verified": true,
       "episodeCount": 909,
       "updatedLabel": "Updated 2 days ago",
-      "art": "https://i.ytimg.com/pl_c/PLJaq64dKJZoqsh7PGGUi-SARV4wUz_lVa/studio_square_thumbnail.jpg?sqp=CImwndkG-oaymwEICNAFENAFSFqi85f_AwYIvZbpwAY=&rs=AOn4CLBm4E6u4ft7e5sxiSnJmQboJqVlxw",
+      "art": "https://i.ytimg.com/pl_c/PLJaq64dKJZoqsh7PGGUi-SARV4wUz_lVa/studio_square_thumbnail.jpg?sqp=COnYntkG-oaymwEICNAFENAFSFqi85f_AwYIvZbpwAY=&rs=AOn4CLAYwH2g2KrXDTTVWW5OVSz-UL-0Tw",
       "episodes": [
         {
           "id": "KFHty6pjgI0",
@@ -827,7 +876,7 @@
       ]
     },
     {
-      "rank": 11,
+      "rank": 10,
       "id": "PLHcsGizlfLMWpSg7i0b9wnUyEZWI-25N3",
       "name": "The Philip DeFranco Show",
       "channel": "Philip DeFranco",
@@ -835,7 +884,7 @@
       "verified": true,
       "episodeCount": 2630,
       "updatedLabel": "Updated 2 days ago",
-      "art": "https://i.ytimg.com/pl_c/PLHcsGizlfLMWpSg7i0b9wnUyEZWI-25N3/studio_square_thumbnail.jpg?sqp=CLTWndkG-oaymwEICNAFENAFSFqi85f_AwYI_ZiOxAY=&rs=AOn4CLDNkm5Lxm2zpCXYZOaT6g_ZA94Oig",
+      "art": "https://i.ytimg.com/pl_c/PLHcsGizlfLMWpSg7i0b9wnUyEZWI-25N3/studio_square_thumbnail.jpg?sqp=CJT_ntkG-oaymwEICNAFENAFSFqi85f_AwYI_ZiOxAY=&rs=AOn4CLBQIMliNi56U7mQsuPJJFZaUhBg-A",
       "episodes": [
         {
           "id": "KGdnmedDTIk",
@@ -930,7 +979,7 @@
       ]
     },
     {
-      "rank": 12,
+      "rank": 11,
       "id": "PLGeQKoGUstRA9Zv-J_Qdc9Ldrcea-HdrD",
       "name": "The Trump Report",
       "channel": "The Trump Report with Maddie Hale",
@@ -938,7 +987,7 @@
       "verified": false,
       "episodeCount": 964,
       "updatedLabel": "Updated yesterday",
-      "art": "https://i.ytimg.com/pl_c/PLGeQKoGUstRA9Zv-J_Qdc9Ldrcea-HdrD/studio_square_thumbnail.jpg?sqp=CM6VndkG-oaymwEICNAFENAFSFqi85f_AwYI8a2NzAY=&rs=AOn4CLDeGKI_fc-viWhJBLCsCqE23s-86Q",
+      "art": "https://i.ytimg.com/pl_c/PLGeQKoGUstRA9Zv-J_Qdc9Ldrcea-HdrD/studio_square_thumbnail.jpg?sqp=CN6Sn9kG-oaymwEICNAFENAFSFqi85f_AwYI8a2NzAY=&rs=AOn4CLB-RFlJ3mTbjs8TQWX_97sSkp5JAA",
       "episodes": [
         {
           "id": "mVvVlEzQr-c",
@@ -1033,7 +1082,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 12,
       "id": "PLh6L3clEKbvCuLebFhuqMmuC-mLkNBWrE",
       "name": "Season 7",
       "channel": "The Elevate Report",
@@ -1136,7 +1185,7 @@
       ]
     },
     {
-      "rank": 14,
+      "rank": 13,
       "id": "PL80eGCksrghJNkx0jyJ5Vssue__Kd18VW",
       "name": "Just Trish",
       "channel": "JUST TRISH PODCAST",
@@ -1144,7 +1193,7 @@
       "verified": false,
       "episodeCount": 339,
       "updatedLabel": "Updated 2 days ago",
-      "art": "https://i.ytimg.com/pl_c/PL80eGCksrghJNkx0jyJ5Vssue__Kd18VW/studio_square_thumbnail.jpg?sqp=CITFndkG-oaymwEICNAFENAFSFqi85f_AwYIxsHlpQY=&rs=AOn4CLAtxHyWLuZ4Nmqj3U_lo256Kzkl2A",
+      "art": "https://i.ytimg.com/pl_c/PL80eGCksrghJNkx0jyJ5Vssue__Kd18VW/studio_square_thumbnail.jpg?sqp=COTtntkG-oaymwEICNAFENAFSFqi85f_AwYIxsHlpQY=&rs=AOn4CLBQGag8USMFRd8zY59REMJJSr-0MQ",
       "episodes": [
         {
           "id": "yz897xWL4vs",
@@ -1239,7 +1288,7 @@
       ]
     },
     {
-      "rank": 15,
+      "rank": 14,
       "id": "PLY155lJX6_wcTzyjW2sGB4sTT5ZkivwnN",
       "name": "This Past Weekend w/ Theo Von",
       "channel": "Theo Von",
@@ -1247,7 +1296,7 @@
       "verified": true,
       "episodeCount": 716,
       "updatedLabel": "Updated yesterday",
-      "art": "https://i.ytimg.com/pl_c/PLY155lJX6_wcTzyjW2sGB4sTT5ZkivwnN/studio_square_thumbnail.jpg?sqp=CLDfndkG-oaymwEICNAFENAFSFqi85f_AwYI4fLNoAY=&rs=AOn4CLADCJDoFaO-w66sV0pQHxfmh3LHVQ",
+      "art": "https://i.ytimg.com/pl_c/PLY155lJX6_wcTzyjW2sGB4sTT5ZkivwnN/studio_square_thumbnail.jpg?sqp=CJCIn9kG-oaymwEICNAFENAFSFqi85f_AwYI4fLNoAY=&rs=AOn4CLAm0huaNR7Oqwq8TXtCL9AtXvMi0g",
       "episodes": [
         {
           "id": "sRqkUKovHFA",
@@ -1336,7 +1385,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 15,
       "id": "PLq24DlPvfmfoNofpeeIJp8GHJDX-LhXtI",
       "name": "Piers Morgan Uncensored",
       "channel": "Piers Morgan Uncensored",
@@ -1344,7 +1393,7 @@
       "verified": true,
       "episodeCount": 309,
       "updatedLabel": "Updated yesterday",
-      "art": "https://i.ytimg.com/pl_c/PLq24DlPvfmfoNofpeeIJp8GHJDX-LhXtI/studio_square_thumbnail.jpg?sqp=CIaqndkG-oaymwEICPABEPABSFqi85f_AwYI6PvuxgY=&rs=AOn4CLDbmP_wJ_ALfNJsH16SkacnpOiopA",
+      "art": "https://i.ytimg.com/pl_c/PLq24DlPvfmfoNofpeeIJp8GHJDX-LhXtI/studio_square_thumbnail.jpg?sqp=CJann9kG-oaymwEICPABEPABSFqi85f_AwYI6PvuxgY=&rs=AOn4CLCe0O7b-CtHNLRMzGLKt1FnU1u4Cg",
       "episodes": [
         {
           "id": "0qYnTyNq62Y",
@@ -1439,7 +1488,7 @@
       ]
     },
     {
-      "rank": 17,
+      "rank": 16,
       "id": "PLvHEW7MQGDUUO0Zh1_f3aSVq0IcmPE6d8",
       "name": "Creepcast",
       "channel": "CreepCast",
@@ -1447,7 +1496,7 @@
       "verified": true,
       "episodeCount": 139,
       "updatedLabel": "Updated 6 days ago",
-      "art": "https://i.ytimg.com/pl_c/PLvHEW7MQGDUUO0Zh1_f3aSVq0IcmPE6d8/studio_square_thumbnail.jpg?sqp=CIXendkG-oaymwEICNAFENAFSFqi85f_AwYIidytwQY=&rs=AOn4CLBLRpGoKJZ_qS4ikysbP_ujnwvgdQ",
+      "art": "https://i.ytimg.com/pl_c/PLvHEW7MQGDUUO0Zh1_f3aSVq0IcmPE6d8/studio_square_thumbnail.jpg?sqp=COWGn9kG-oaymwEICNAFENAFSFqi85f_AwYIidytwQY=&rs=AOn4CLCTSNI7STopeJlqrnj3OLDWjDZerw",
       "episodes": [
         {
           "id": "qkXD7de5cJQ",
@@ -1542,7 +1591,7 @@
       ]
     },
     {
-      "rank": 18,
+      "rank": 17,
       "id": "PLGqzdL6u7B1s3_fwXXo--rTH_MV6ToBuc",
       "name": "The Best In Jest",
       "channel": "The Best In Jest",
@@ -1550,7 +1599,7 @@
       "verified": true,
       "episodeCount": 99,
       "updatedLabel": "Updated 2 days ago",
-      "art": "https://i.ytimg.com/pl_c/PLGqzdL6u7B1s3_fwXXo--rTH_MV6ToBuc/studio_square_thumbnail.jpg?sqp=CIylndkG-oaymwEICNAFENAFSFqi85f_AwYI2tr8swY=&rs=AOn4CLDXCyjQB2SRcLdlyUwn0680QjDS_Q",
+      "art": "https://i.ytimg.com/pl_c/PLGqzdL6u7B1s3_fwXXo--rTH_MV6ToBuc/studio_square_thumbnail.jpg?sqp=CJyin9kG-oaymwEICNAFENAFSFqi85f_AwYI2tr8swY=&rs=AOn4CLCBV-8oHslIn8eSec2mOZXjWqn0Fw",
       "episodes": [
         {
           "id": "d7b7Bzd4Zs4",
@@ -1645,16 +1694,28 @@
       ]
     },
     {
-      "rank": 19,
+      "rank": 18,
       "id": "PLCpdvYcv59AgI_UbY4C1GhwFZ5CQL3N5c",
       "name": "24 Oras and 24 Oras Weekend Express [HD]",
       "channel": "GMA News",
       "channelId": "UCqYw-CTd1dU2yGI71sEyqNw",
       "verified": true,
-      "episodeCount": 2804,
-      "updatedLabel": "Updated yesterday",
-      "art": "https://i.ytimg.com/vi/wv2LZCMPfkY/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLBwCSzmgO2cQVA376FPYInM4zcXVw",
+      "episodeCount": 2806,
+      "updatedLabel": "Updated today",
+      "art": "https://i.ytimg.com/vi/593FvleljBY/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLCnaWYvclfjYqncy6Y5V360wJ4ktQ",
       "episodes": [
+        {
+          "id": "593FvleljBY",
+          "title": "24 Oras Express Weekend: December 20, 2026 [HD]",
+          "time": 1797766816000,
+          "image": "https://i2.ytimg.com/vi/593FvleljBY/hqdefault.jpg"
+        },
+        {
+          "id": "Q5X67ui5GQw",
+          "title": "24 Oras Express Weekend: December 19, 2026 [HD]",
+          "time": 1797682216000,
+          "image": "https://i2.ytimg.com/vi/Q5X67ui5GQw/hqdefault.jpg"
+        },
         {
           "id": "wv2LZCMPfkY",
           "title": "24 Oras Express: December 18, 2026 [HD]",
@@ -1732,23 +1793,11 @@
           "title": "24 Oras Express Weekend: December 6, 2026 [HD]",
           "time": 1796563210000,
           "image": "https://i1.ytimg.com/vi/p88PKfRNexw/hqdefault.jpg"
-        },
-        {
-          "id": "gFLdL_HVZ2Y",
-          "title": "24 Oras Express: December 4, 2026 [HD]",
-          "time": 1796388805000,
-          "image": "https://i4.ytimg.com/vi/gFLdL_HVZ2Y/hqdefault.jpg"
-        },
-        {
-          "id": "dEu4Y0Wraz4",
-          "title": "24 Oras Express: December 3, 2026 [HD]",
-          "time": 1796301210000,
-          "image": "https://i1.ytimg.com/vi/dEu4Y0Wraz4/hqdefault.jpg"
         }
       ]
     },
     {
-      "rank": 20,
+      "rank": 19,
       "id": "PLD8TIVLBtrhungLkp1I27lHdG6Y4R3NBA",
       "name": "Two Hot Takes",
       "channel": "Two Hot Takes",
@@ -1756,7 +1805,7 @@
       "verified": true,
       "episodeCount": 303,
       "updatedLabel": "Updated 2 days ago",
-      "art": "https://i.ytimg.com/pl_c/PLD8TIVLBtrhungLkp1I27lHdG6Y4R3NBA/studio_square_thumbnail.jpg?sqp=CNOtndkG-oaymwEICNAFENAFSFqi85f_AwYIx9CEugY=&rs=AOn4CLCpq-QX11vpuMwRiVO78Ty8_k3_ew",
+      "art": "https://i.ytimg.com/pl_c/PLD8TIVLBtrhungLkp1I27lHdG6Y4R3NBA/studio_square_thumbnail.jpg?sqp=COOqn9kG-oaymwEICNAFENAFSFqi85f_AwYIx9CEugY=&rs=AOn4CLDghurPlvFGmaJAvusF-kgkbrvRdw",
       "episodes": [
         {
           "id": "6es1y2F6gSk",
@@ -1851,7 +1900,7 @@
       ]
     },
     {
-      "rank": 21,
+      "rank": 20,
       "id": "PLVrg5xLmCvhG93P29d04-Qu_M7-z3W_jB",
       "name": "The David Pakman Show",
       "channel": "David Pakman",
@@ -1859,7 +1908,7 @@
       "verified": true,
       "episodeCount": 4231,
       "updatedLabel": "Updated today",
-      "art": "https://i.ytimg.com/pl_c/PLVrg5xLmCvhG93P29d04-Qu_M7-z3W_jB/studio_square_thumbnail.jpg?sqp=CIvindkG-oaymwEICNAFENAFSFqi85f_AwYIw5G51AY=&rs=AOn4CLApO10Mak0FQKRFsvwR20jGbvQDeg",
+      "art": "https://i.ytimg.com/pl_c/PLVrg5xLmCvhG93P29d04-Qu_M7-z3W_jB/studio_square_thumbnail.jpg?sqp=COuKn9kG-oaymwEICNAFENAFSFqi85f_AwYIw5G51AY=&rs=AOn4CLACd1vPAveZCvNZh0iGC4BDXw8_MA",
       "episodes": [
         {
           "id": "IWeV8_yyMBg",
@@ -1954,7 +2003,7 @@
       ]
     },
     {
-      "rank": 22,
+      "rank": 21,
       "id": "PL6ndzuHRRemB1-Zn5CFQyuVy_09WQal2n",
       "name": "OverDrive",
       "channel": "TSN",
@@ -1962,7 +2011,7 @@
       "verified": true,
       "episodeCount": 3098,
       "updatedLabel": "Updated yesterday",
-      "art": "https://i.ytimg.com/pl_c/PL6ndzuHRRemB1-Zn5CFQyuVy_09WQal2n/studio_square_thumbnail.jpg?sqp=CKCwndkG-oaymwEICNAFENAFSFqi85f_AwYIzf3bxQY=&rs=AOn4CLAcbqVxA7gnn3zqJz9OILpgE9Fmbw",
+      "art": "https://i.ytimg.com/pl_c/PL6ndzuHRRemB1-Zn5CFQyuVy_09WQal2n/studio_square_thumbnail.jpg?sqp=CIDZntkG-oaymwEICNAFENAFSFqi85f_AwYIzf3bxQY=&rs=AOn4CLA3uXYADszYRCHeZGii2hCnvhYHgw",
       "episodes": [
         {
           "id": "q_1BJL1hjsI",
@@ -2033,7 +2082,7 @@
       ]
     },
     {
-      "rank": 23,
+      "rank": 22,
       "id": "PLgRgJrlop--N7lWxSC4-dYlTK859CYpfb",
       "name": "MrBallen Podcast: Strange, Dark & Mysterious Stories",
       "channel": "MrBallen",
@@ -2041,7 +2090,7 @@
       "verified": true,
       "episodeCount": 103,
       "updatedLabel": "Updated 3 days ago",
-      "art": "https://i.ytimg.com/pl_c/PLgRgJrlop--N7lWxSC4-dYlTK859CYpfb/studio_square_thumbnail.jpg?sqp=CInLndkG-oaymwEICNAFENAFSFqi85f_AwYIovOhzQY=&rs=AOn4CLCncnup0_Mux52yTIGRMdYMh8RWhw",
+      "art": "https://i.ytimg.com/pl_c/PLgRgJrlop--N7lWxSC4-dYlTK859CYpfb/studio_square_thumbnail.jpg?sqp=COnzntkG-oaymwEICNAFENAFSFqi85f_AwYIovOhzQY=&rs=AOn4CLAu4wWcb08_TOXTZ75YjAZwRu-MCw",
       "episodes": [
         {
           "id": "VKqgnG3KNAE",
@@ -2136,7 +2185,7 @@
       ]
     },
     {
-      "rank": 24,
+      "rank": 23,
       "id": "PLTQruuxnkmTzQQbauy04W-orxPtLHwOva",
       "name": "Basement Yard",
       "channel": "The Basement Yard",
@@ -2144,7 +2193,7 @@
       "verified": true,
       "episodeCount": 237,
       "updatedLabel": "Updated 2 days ago",
-      "art": "https://i.ytimg.com/pl_c/PLTQruuxnkmTzQQbauy04W-orxPtLHwOva/studio_square_thumbnail.jpg?sqp=CI6sndkG-oaymwEICNAFENAFSFqi85f_AwYI7Yzd1wY=&rs=AOn4CLAzpniHubHhabPfxgjdK1KiGqlzpQ",
+      "art": "https://i.ytimg.com/pl_c/PLTQruuxnkmTzQQbauy04W-orxPtLHwOva/studio_square_thumbnail.jpg?sqp=CJ6pn9kG-oaymwEICNAFENAFSFqi85f_AwYI7Yzd1wY=&rs=AOn4CLDpZg2TFdwnuutVgEFmO-sw7DPDiw",
       "episodes": [
         {
           "id": "1ALzxBdSCBA",
@@ -2239,7 +2288,7 @@
       ]
     },
     {
-      "rank": 25,
+      "rank": 24,
       "id": "PLN_yI86NZRaA1gI05rMcm2EBo10MqdRHf",
       "name": "The Sid Seixeiro Show | Full Episodes",
       "channel": "The Sid Seixeiro Show",
@@ -2247,7 +2296,7 @@
       "verified": false,
       "episodeCount": 239,
       "updatedLabel": "Updated yesterday",
-      "art": "https://i.ytimg.com/pl_c/PLN_yI86NZRaA1gI05rMcm2EBo10MqdRHf/studio_square_thumbnail.jpg?sqp=CPGpndkG-oaymwEICNAFENAFSFqi85f_AwYIzoekzAY=&rs=AOn4CLC31GujGyp7ApPEzu7ulR9CTcCofA",
+      "art": "https://i.ytimg.com/pl_c/PLN_yI86NZRaA1gI05rMcm2EBo10MqdRHf/studio_square_thumbnail.jpg?sqp=CIGnn9kG-oaymwEICNAFENAFSFqi85f_AwYIzoekzAY=&rs=AOn4CLDr4sKjagHrOegn7yBDq9l2_lZKkg",
       "episodes": [
         {
           "id": "wNGcSAIOxOE",
@@ -2342,110 +2391,104 @@
       ]
     },
     {
-      "rank": 26,
-      "id": "PLJNKzTkCZE9uaKfaz27yuWgFe1XnP19WL",
-      "name": "Bulwark Takes",
-      "channel": "The Bulwark",
-      "channelId": "UCG4Hp1KbGw4e02N7FpPXDgQ",
-      "verified": true,
-      "episodeCount": 2221,
+      "rank": 25,
+      "id": "PLqb_vmWT7atLQvjrTrKAOzkDphx-q1LIw",
+      "name": "Podcast - Au Parloir",
+      "channel": "CedricBergeron",
+      "channelId": "UCX7Bz848NWVNZGUzNpgNHhw",
+      "verified": false,
+      "episodeCount": 157,
       "updatedLabel": "Updated today",
-      "art": "https://i.ytimg.com/pl_c/PLJNKzTkCZE9uaKfaz27yuWgFe1XnP19WL/studio_square_thumbnail.jpg?sqp=CPnjndkG-oaymwEICNAFENAFSFqi85f_AwYI4LqJ0wY=&rs=AOn4CLAehLDK1jiIzCllxmAfCJqFwa3CQA",
+      "art": "https://i.ytimg.com/pl_c/PLqb_vmWT7atLQvjrTrKAOzkDphx-q1LIw/studio_square_thumbnail.jpg?sqp=CIykn9kG-oaymwEICNAFENAFSFqi85f_AwYImZKrzgY=&rs=AOn4CLCEmxhqZ6C6dSG6Ldm-X976b0qRbA",
       "episodes": [
         {
-          "id": "_0BkJQ7Ub5U",
-          "title": "TPUSA’s Big Weekend Is Already Going Off the Rails",
-          "time": 1797721010000,
-          "image": "https://i4.ytimg.com/vi/_0BkJQ7Ub5U/hqdefault.jpg"
+          "id": "aSpdfks5lOo",
+          "title": "(#172) Des blessures de guerre à la dépendance: l'histoire d'Étienne Aubé",
+          "time": 1797771615000,
+          "image": "https://i2.ytimg.com/vi/aSpdfks5lOo/hqdefault.jpg"
         },
         {
-          "id": "kobm2QCZ2d8",
-          "title": "The Military Is Not Ready for Trump’s Cuba Ambitions | Command Post",
-          "time": 1797706825000,
-          "image": "https://i4.ytimg.com/vi/kobm2QCZ2d8/hqdefault.jpg"
+          "id": "CVD9f2NlBqA",
+          "title": "(#171) Laissée pour morte dans un conteneur : l'histoire d'Isabelle Simpson",
+          "time": 1797166829000,
+          "image": "https://i4.ytimg.com/vi/CVD9f2NlBqA/hqdefault.jpg"
         },
         {
-          "id": "spAz3NaVvE4",
-          "title": "The Sickening Details of Cory Mills’ Relationship With a Staffer’s Daughter",
-          "time": 1797645617000,
-          "image": "https://i4.ytimg.com/vi/spAz3NaVvE4/hqdefault.jpg"
+          "id": "DDeEJFlA7Uc",
+          "title": "(#170) Au cœur du crime organisé : l'histoire de Jesska Bay",
+          "time": 1796562024000,
+          "image": "https://i1.ytimg.com/vi/DDeEJFlA7Uc/hqdefault.jpg"
         },
         {
-          "id": "UMQ_gNo3Hkk",
-          "title": "BREAKING: House Overrides Trump’s Epstein Files Veto",
-          "time": 1797525021000,
-          "image": "https://i2.ytimg.com/vi/UMQ_gNo3Hkk/hqdefault.jpg"
+          "id": "8FX0TML28ZA",
+          "title": "(#169) Le métier le plus DANGEREUX en forêt : l'histoire d'Éric Champagne",
+          "time": 1795957235000,
+          "image": "https://i1.ytimg.com/vi/8FX0TML28ZA/hqdefault.jpg"
         },
         {
-          "id": "c_abUxEDrk0",
-          "title": "Don Jr.’s Party Footage Is Almost Too Much for the Trio",
-          "time": 1797516014000,
-          "image": "https://i4.ytimg.com/vi/c_abUxEDrk0/hqdefault.jpg"
+          "id": "fVQV9Vo2DL0",
+          "title": "(#168) Du crack à la prison: l'histoire d'Amélie Germain",
+          "time": 1795352406000,
+          "image": "https://i3.ytimg.com/vi/fVQV9Vo2DL0/hqdefault.jpg"
         },
         {
-          "id": "iw04JnnhsaM",
-          "title": "Greg Bovino’s Unhinged Media Tour Is Giving the Game Away",
-          "time": 1797472812000,
-          "image": "https://i2.ytimg.com/vi/iw04JnnhsaM/hqdefault.jpg"
+          "id": "-EYICRtwswk",
+          "title": "(#167) Survivre à l'impensable : l'histoire de Stéphanie Marchand (#167)",
+          "time": 1794747635000,
+          "image": "https://i2.ytimg.com/vi/-EYICRtwswk/hqdefault.jpg"
         },
         {
-          "id": "rmqS_L-OTU8",
-          "title": "SCOTUS Just Put Trump’s Sexual Abuse Scandal Back in the Spotlight",
-          "time": 1797465751000,
-          "image": "https://i3.ytimg.com/vi/rmqS_L-OTU8/hqdefault.jpg"
+          "id": "tXFa-06YvuQ",
+          "title": "(#166) De la prostitution au crack : L'histoire d'Anthony Brown",
+          "time": 1794142816000,
+          "image": "https://i1.ytimg.com/vi/tXFa-06YvuQ/hqdefault.jpg"
         },
         {
-          "id": "9eqW6EqXbnU",
-          "title": "Adm. William McRaven on America’s Military Predicament in Iran | Command Post",
-          "time": 1797437634000,
-          "image": "https://i2.ytimg.com/vi/9eqW6EqXbnU/hqdefault.jpg"
+          "id": "lbi614F2lzo",
+          "title": "(#165) Accro aux stéroïdes pour se protéger: l'histoire de Maxime Lizotte (#165)",
+          "time": 1793538013000,
+          "image": "https://i1.ytimg.com/vi/lbi614F2lzo/hqdefault.jpg"
         },
         {
-          "id": "lxCBJvZRi9s",
-          "title": "Trump’s Arch Defense Reads Like a Seventh Grader Wrote It (w/ Elliot Williams)",
-          "time": 1797376339000,
-          "image": "https://i1.ytimg.com/vi/lxCBJvZRi9s/hqdefault.jpg"
+          "id": "OPCMXFOYh3A",
+          "title": "(#164) De la prison au marathon: l’histoire de Marco Poulin",
+          "time": 1792929603000,
+          "image": "https://i4.ytimg.com/vi/OPCMXFOYh3A/hqdefault.jpg"
         },
         {
-          "id": "q6lTggFQgxA",
-          "title": "Russia Just Released a Very Telling Photo From Mar-a-Lago (w/ Michael Weiss) | Morning Shots",
-          "time": 1797350879000,
-          "image": "https://i2.ytimg.com/vi/q6lTggFQgxA/hqdefault.jpg"
+          "id": "nKr9KUKyzX0",
+          "title": "(#163) Une famille, deux destins : l'histoire de Poney et Christine Tremblay",
+          "time": 1792324801000,
+          "image": "https://i3.ytimg.com/vi/nKr9KUKyzX0/hqdefault.jpg"
         },
         {
-          "id": "2ZSgzguLl2s",
-          "title": "President Trump Fell Asleep at His Own G20 Summit",
-          "time": 1797305409000,
-          "image": "https://i3.ytimg.com/vi/2ZSgzguLl2s/hqdefault.jpg"
+          "id": "QzvZ9amQrLA",
+          "title": "(#162) 21 ans derrière les barreaux: L'histoire de Daniel Cyr",
+          "time": 1791720035000,
+          "image": "https://i2.ytimg.com/vi/QzvZ9amQrLA/hqdefault.jpg"
         },
         {
-          "id": "ArBri_i5am0",
-          "title": "JD Vance Makes Yet Another Weird, Unfunny Joke | MAGA Mondays",
-          "time": 1797264419000,
-          "image": "https://i2.ytimg.com/vi/ArBri_i5am0/hqdefault.jpg"
+          "id": "FobIVfmxXNA",
+          "title": "Épisode #161 - Pierre St-Cyr",
+          "time": 1791115226000,
+          "image": "https://i3.ytimg.com/vi/FobIVfmxXNA/hqdefault.jpg"
         },
         {
-          "id": "0wAWIPpdhDM",
-          "title": "Stephen Miller Finally Got His Dream Job. Now Everyone’s Quitting.",
-          "time": 1797199677000,
-          "image": "https://i1.ytimg.com/vi/0wAWIPpdhDM/hqdefault.jpg"
+          "id": "gw99Y0V2TQw",
+          "title": "Épisode #160 - Priscillia Laplante",
+          "time": 1790510413000,
+          "image": "https://i4.ytimg.com/vi/gw99Y0V2TQw/hqdefault.jpg"
         },
         {
-          "id": "lTo8oc3GHFE",
-          "title": "Chaos in the White House (w/ Sarah Matthews) | Bulwark on Sunday",
-          "time": 1797183557000,
-          "image": "https://i1.ytimg.com/vi/lTo8oc3GHFE/hqdefault.jpg"
-        },
-        {
-          "id": "FWicS1oWEKw",
-          "title": "KY's New Democrat on Mitch McConnell: \"Almost Impossible to Overstate the Damage\" (w/ Zach Dembo)",
-          "time": 1797130835000,
-          "image": "https://i3.ytimg.com/vi/FWicS1oWEKw/hqdefault.jpg"
+          "id": "m6IO2yQEV_o",
+          "title": "Épisode #159 - Marie-Ève Cool",
+          "time": 1789905610000,
+          "image": "https://i2.ytimg.com/vi/m6IO2yQEV_o/hqdefault.jpg"
         }
       ]
     },
     {
-      "rank": 27,
+      "rank": 26,
       "id": "PLqI3m5_JvuQUldddU3guW4Ues6abZpBtR",
       "name": "LES HVF DE MCSKYZ !",
       "channel": "McSkyz",
@@ -2453,7 +2496,7 @@
       "verified": true,
       "episodeCount": 372,
       "updatedLabel": "Updated yesterday",
-      "art": "https://i.ytimg.com/pl_c/PLqI3m5_JvuQUldddU3guW4Ues6abZpBtR/studio_square_thumbnail.jpg?sqp=CPLDndkG-oaymwEICNAFENAFSFqi85f_AwYIyuyHugY=&rs=AOn4CLCydMH5ImHTx-uvTeMtu4dtoTs8wA",
+      "art": "https://i.ytimg.com/pl_c/PLqI3m5_JvuQUldddU3guW4Ues6abZpBtR/studio_square_thumbnail.jpg?sqp=CNLsntkG-oaymwEICNAFENAFSFqi85f_AwYIyuyHugY=&rs=AOn4CLA9k81DiBZ8x_1a0idM3OZYNTdxBA",
       "episodes": [
         {
           "id": "cQki2CakQy4",
@@ -2548,7 +2591,7 @@
       ]
     },
     {
-      "rank": 28,
+      "rank": 27,
       "id": "PLYa964dzJh1J545AyFlLepb2Prert15te",
       "name": "The Tucker Carlson Show",
       "channel": "Tucker Carlson",
@@ -2556,7 +2599,7 @@
       "verified": true,
       "episodeCount": 418,
       "updatedLabel": "Updated 2 days ago",
-      "art": "https://i.ytimg.com/pl_c/PLYa964dzJh1J545AyFlLepb2Prert15te/studio_square_thumbnail.jpg?sqp=CPDLndkG-oaymwEICNAFENAFSFqi85f_AwYIuL7EtQY=&rs=AOn4CLB3_WL60XzC7F9OyHH740lB1YBHQw",
+      "art": "https://i.ytimg.com/pl_c/PLYa964dzJh1J545AyFlLepb2Prert15te/studio_square_thumbnail.jpg?sqp=CND0ntkG-oaymwEICNAFENAFSFqi85f_AwYIuL7EtQY=&rs=AOn4CLDMOrPDXsbrDNf7rVN7CDq3bxPkcQ",
       "episodes": [
         {
           "id": "8zj8702YBRg",
@@ -2645,7 +2688,7 @@
       ]
     },
     {
-      "rank": 29,
+      "rank": 28,
       "id": "PLuT_CbT94oXKCJVXlJ1f_Mh_-ygHc4uZr",
       "name": "The Kyle Kulinski Show",
       "channel": "Secular Talk",
@@ -2653,7 +2696,7 @@
       "verified": true,
       "episodeCount": 2347,
       "updatedLabel": "Updated 2 days ago",
-      "art": "https://i.ytimg.com/pl_c/PLuT_CbT94oXKCJVXlJ1f_Mh_-ygHc4uZr/studio_square_thumbnail.jpg?sqp=CIGYndkG-oaymwEICNAFENAFSFqi85f_AwYI576uxAY=&rs=AOn4CLAG3Bj-NiKys31RB1MSDg-2LxKbPw",
+      "art": "https://i.ytimg.com/pl_c/PLuT_CbT94oXKCJVXlJ1f_Mh_-ygHc4uZr/studio_square_thumbnail.jpg?sqp=CJGVn9kG-oaymwEICNAFENAFSFqi85f_AwYI576uxAY=&rs=AOn4CLB9ypaAackepaUAznjHV4bfQYYBQQ",
       "episodes": [
         {
           "id": "wx3GtFmac1A",
@@ -2748,7 +2791,7 @@
       ]
     },
     {
-      "rank": 30,
+      "rank": 29,
       "id": "PLoW1SIeAWaWZYnw0G5vqkm7iZ-sQ_MSK8",
       "name": "On the Case with Chris Stewart",
       "channel": "Law&Crime Network",
@@ -2756,7 +2799,7 @@
       "verified": true,
       "episodeCount": 873,
       "updatedLabel": "Updated yesterday",
-      "art": "https://i.ytimg.com/pl_c/PLoW1SIeAWaWZYnw0G5vqkm7iZ-sQ_MSK8/studio_square_thumbnail.jpg?sqp=CM3jndkG-oaymwEICNAFENAFSFqi85f_AwYIpI_5vQY=&rs=AOn4CLAxaXUd2Ep0ianWxtqyf7-ix3PwvA",
+      "art": "https://i.ytimg.com/pl_c/PLoW1SIeAWaWZYnw0G5vqkm7iZ-sQ_MSK8/studio_square_thumbnail.jpg?sqp=CK2Mn9kG-oaymwEICNAFENAFSFqi85f_AwYIpI_5vQY=&rs=AOn4CLB3HmFulb1ue8v6B7oY2ARtogkGQA",
       "episodes": [
         {
           "id": "bcBF8sOiftc",
@@ -2851,15 +2894,15 @@
       ]
     },
     {
-      "rank": 31,
+      "rank": 30,
       "id": "PL3uuF0jWuXXZHdlt8Feu9QDHmqXwqP3DU",
       "name": "LEGEND",
       "channel": "LEGEND",
       "channelId": "UCIh7PDUAP226Pa_NtjN9Jqw",
       "verified": true,
       "episodeCount": 491,
-      "updatedLabel": "Updated yesterday",
-      "art": "https://i.ytimg.com/pl_c/PL3uuF0jWuXXZHdlt8Feu9QDHmqXwqP3DU/studio_square_thumbnail.jpg?sqp=CPfjndkG-oaymwEICNAFENAFSFqi85f_AwYIzYeOqgY=&rs=AOn4CLDKUvWTgm3D_7k3unYhTRgqXCIV7A",
+      "updatedLabel": "Updated 2 days ago",
+      "art": "https://i.ytimg.com/pl_c/PL3uuF0jWuXXZHdlt8Feu9QDHmqXwqP3DU/studio_square_thumbnail.jpg?sqp=CNeMn9kG-oaymwEICNAFENAFSFqi85f_AwYIzYeOqgY=&rs=AOn4CLADwks7ftHrlP9_UK1eqN-moPlqww",
       "episodes": [
         {
           "id": "Bsnf52K8Kg4",
@@ -2954,7 +2997,7 @@
       ]
     },
     {
-      "rank": 32,
+      "rank": 31,
       "id": "PLQOa26lW-uI9Ja7WDOHBJecZXTC9fm__C",
       "name": "ABC World News Tonight with David Muir Full Episodes",
       "channel": "ABC News",
@@ -2962,7 +3005,7 @@
       "verified": true,
       "episodeCount": 688,
       "updatedLabel": "Updated yesterday",
-      "art": "https://i.ytimg.com/pl_c/PLQOa26lW-uI9Ja7WDOHBJecZXTC9fm__C/studio_square_thumbnail.jpg?sqp=CN2SndkG-oaymwEICNAFENAFSFqi85f_AwYIroPyzAY=&rs=AOn4CLACq3vZkXGFUDetLvLsat6NglBGRg",
+      "art": "https://i.ytimg.com/pl_c/PLQOa26lW-uI9Ja7WDOHBJecZXTC9fm__C/studio_square_thumbnail.jpg?sqp=CO2Pn9kG-oaymwEICNAFENAFSFqi85f_AwYIroPyzAY=&rs=AOn4CLBVZvNn6ayctDhftfIkE9CdqhO1Jw",
       "episodes": [
         {
           "id": "LcV8KUNlb5M",
@@ -3045,7 +3088,7 @@
       ]
     },
     {
-      "rank": 33,
+      "rank": 32,
       "id": "PLBeZasrZ8WgHmg6YrolITaob-4WxlRukl",
       "name": "Couple Ouvert",
       "channel": "Thomas Levac",
@@ -3148,7 +3191,7 @@
       ]
     },
     {
-      "rank": 34,
+      "rank": 33,
       "id": "PL0O7kU8_T9trtELnfIlbkRRjsDEhOfL7J",
       "name": "Smosh Mouth",
       "channel": "SmoshCast",
@@ -3156,7 +3199,7 @@
       "verified": true,
       "episodeCount": 175,
       "updatedLabel": "Updated 5 days ago",
-      "art": "https://i.ytimg.com/pl_c/PL0O7kU8_T9trtELnfIlbkRRjsDEhOfL7J/studio_square_thumbnail.jpg?sqp=CPPkndkG-oaymwEICNAFENAFSFqi85f_AwYIyYrSxgY=&rs=AOn4CLBt4BWaEWSrCJlJPF_FPXUocv7SvA",
+      "art": "https://i.ytimg.com/pl_c/PL0O7kU8_T9trtELnfIlbkRRjsDEhOfL7J/studio_square_thumbnail.jpg?sqp=CNONn9kG-oaymwEICNAFENAFSFqi85f_AwYIyYrSxgY=&rs=AOn4CLB9EFAMxZu_5KTyIkiL1IDW5NtLww",
       "episodes": [
         {
           "id": "_b5aw6evhsA",
@@ -3251,7 +3294,7 @@
       ]
     },
     {
-      "rank": 35,
+      "rank": 34,
       "id": "PLLzHOgGvydCmGLt21Z_-oYAmqmtQgYdae",
       "name": "CTV National News at 5:30 Podcast",
       "channel": "CTV News",
@@ -3259,7 +3302,7 @@
       "verified": true,
       "episodeCount": 448,
       "updatedLabel": "Updated yesterday",
-      "art": "https://i.ytimg.com/pl_c/PLLzHOgGvydCmGLt21Z_-oYAmqmtQgYdae/studio_square_thumbnail.jpg?sqp=CLnhndkG-oaymwEICNAFENAFSFqi85f_AwYIuqOXvgY=&rs=AOn4CLCxDVBxwVX_lOpkspMvs0AtX6bZLA",
+      "art": "https://i.ytimg.com/pl_c/PLLzHOgGvydCmGLt21Z_-oYAmqmtQgYdae/studio_square_thumbnail.jpg?sqp=CJmKn9kG-oaymwEICNAFENAFSFqi85f_AwYIuqOXvgY=&rs=AOn4CLDH9bchh2HefjOPQXSpFaNr2OmZyw",
       "episodes": [
         {
           "id": "oXP6KhfywtA",
@@ -3354,7 +3397,7 @@
       ]
     },
     {
-      "rank": 36,
+      "rank": 35,
       "id": "PLeBO0zY8b9XkbJgjfxGlCVCGc0ve8wQj2",
       "name": "The Pat McAfee Show Live",
       "channel": "The Pat McAfee Show",
@@ -3457,7 +3500,7 @@
       ]
     },
     {
-      "rank": 37,
+      "rank": 36,
       "id": "PLvC0iydiKnCiALbjTXAIFmzcCDpNXI5Mb",
       "name": "The Lets Read Podcast",
       "channel": "Lets Read!",
@@ -3465,7 +3508,7 @@
       "verified": true,
       "episodeCount": 1382,
       "updatedLabel": "Updated 2 days ago",
-      "art": "https://i.ytimg.com/pl_c/PLvC0iydiKnCiALbjTXAIFmzcCDpNXI5Mb/studio_square_thumbnail.jpg?sqp=CLHandkG-oaymwEICNAFENAFSFqi85f_AwYI6M3_ogY=&rs=AOn4CLAsV1TCRoVoFHkKZ8XnjH1PldHt0w",
+      "art": "https://i.ytimg.com/pl_c/PLvC0iydiKnCiALbjTXAIFmzcCDpNXI5Mb/studio_square_thumbnail.jpg?sqp=CJGDn9kG-oaymwEICNAFENAFSFqi85f_AwYI6M3_ogY=&rs=AOn4CLC12PJgrK09cSFLS313nSdl8iKZ0w",
       "episodes": [
         {
           "id": "FzToQLeaTYg",
@@ -3554,7 +3597,7 @@
       ]
     },
     {
-      "rank": 38,
+      "rank": 37,
       "id": "PLyTkrBgxo5nrKQUrDWBDqrS9sJ49ia3tt",
       "name": "The Adam Mockler Show",
       "channel": "Adam Mockler",
@@ -3562,7 +3605,7 @@
       "verified": true,
       "episodeCount": 2228,
       "updatedLabel": "Updated today",
-      "art": "https://i.ytimg.com/pl_c/PLyTkrBgxo5nrKQUrDWBDqrS9sJ49ia3tt/studio_square_thumbnail.jpg?sqp=CMvYndkG-oaymwEICNAFENAFSFqi85f_AwYIqYqNwgY=&rs=AOn4CLB9uZBP_iccUjphsFbBK8FUdGGumA",
+      "art": "https://i.ytimg.com/pl_c/PLyTkrBgxo5nrKQUrDWBDqrS9sJ49ia3tt/studio_square_thumbnail.jpg?sqp=CKuBn9kG-oaymwEICNAFENAFSFqi85f_AwYIqYqNwgY=&rs=AOn4CLAZEgpnKMp-nSurA06JD-MY5eH-aw",
       "episodes": [
         {
           "id": "8Q8utiqhFtY",
@@ -3657,7 +3700,7 @@
       ]
     },
     {
-      "rank": 39,
+      "rank": 38,
       "id": "PLcLRxiEkvicM",
       "name": "EWU Bodycam",
       "channel": "EWU Bodycam",
@@ -3665,7 +3708,7 @@
       "verified": true,
       "episodeCount": 186,
       "updatedLabel": "Updated 2 days ago",
-      "art": "https://i.ytimg.com/pl_c/PLcLRxiEkvicM/studio_square_thumbnail.jpg?sqp=CKvMndkG-oaymwEICNAFENAFSFqi85f_AwYI15n-0wY=&rs=AOn4CLABDgzUYzGh6qi63aEYzZw7Wc8ARA",
+      "art": "https://i.ytimg.com/pl_c/PLcLRxiEkvicM/studio_square_thumbnail.jpg?sqp=CIv1ntkG-oaymwEICNAFENAFSFqi85f_AwYI15n-0wY=&rs=AOn4CLBxfO0BLtErR6VgPg_ks5p2sKKUgQ",
       "episodes": [
         {
           "id": "31AZ3x17Aq0",
@@ -3760,7 +3803,7 @@
       ]
     },
     {
-      "rank": 40,
+      "rank": 39,
       "id": "PLLzHOgGvydCl7-CRWuPg6Ja0bIkyNGVH_",
       "name": "CTV National News at 11 Podcast",
       "channel": "CTV News",
@@ -3768,8 +3811,14 @@
       "verified": true,
       "episodeCount": 557,
       "updatedLabel": "Updated today",
-      "art": "https://i.ytimg.com/pl_c/PLLzHOgGvydCl7-CRWuPg6Ja0bIkyNGVH_/studio_square_thumbnail.jpg?sqp=COitndkG-oaymwEICNAFENAFSFqi85f_AwYIoaOXvgY=&rs=AOn4CLBVnLY6GCySlZFEZsvqYl87sdJVDA",
+      "art": "https://i.ytimg.com/pl_c/PLLzHOgGvydCl7-CRWuPg6Ja0bIkyNGVH_/studio_square_thumbnail.jpg?sqp=CPiqn9kG-oaymwEICNAFENAFSFqi85f_AwYIoaOXvgY=&rs=AOn4CLCnzNWdXeIC3zLKLpTe4Izmf1ZHfw",
       "episodes": [
+        {
+          "id": "lVDAiJREF60",
+          "title": "More support coming to those impacted by CFB Wainwright | CTV National News for Dec. 19, 2026",
+          "time": 1797744960000,
+          "image": "https://i1.ytimg.com/vi/lVDAiJREF60/hqdefault.jpg"
+        },
         {
           "id": "6dBgUJJqIOY",
           "title": "American fugitive still at large after landing plane in Quebec | CTV National News for Dec.18, 2026",
@@ -3853,17 +3902,11 @@
           "title": "Rising HIV rates and a growing public health crisis | CTV National News for Dec. 4, 2026",
           "time": 1796446692000,
           "image": "https://i1.ytimg.com/vi/LV8-jMn1wZ4/hqdefault.jpg"
-        },
-        {
-          "id": "imZP_mAEJxQ",
-          "title": "What’s inside Canada's new climate policy? | CTV National News for Dec. 3, 2026",
-          "time": 1796359155000,
-          "image": "https://i2.ytimg.com/vi/imZP_mAEJxQ/hqdefault.jpg"
         }
       ]
     },
     {
-      "rank": 41,
+      "rank": 40,
       "id": "PLE0Jo6NF_JYO5-phess8GKafKMtPv3tfZ",
       "name": "Figuring Out With Raj Shamani",
       "channel": "Raj Shamani",
@@ -3871,7 +3914,7 @@
       "verified": true,
       "episodeCount": 606,
       "updatedLabel": "Updated today",
-      "art": "https://i.ytimg.com/pl_c/PLE0Jo6NF_JYO5-phess8GKafKMtPv3tfZ/studio_square_thumbnail.jpg?sqp=CIWlndkG-oaymwEICNAFENAFSFqi85f_AwYI8b_UswY=&rs=AOn4CLCAV7ioPHlRTPMJiUkAtewRWymMBw",
+      "art": "https://i.ytimg.com/pl_c/PLE0Jo6NF_JYO5-phess8GKafKMtPv3tfZ/studio_square_thumbnail.jpg?sqp=CJWin9kG-oaymwEICNAFENAFSFqi85f_AwYI8b_UswY=&rs=AOn4CLDoO2zWAvwfvf7z6IharDLO6tFNEg",
       "episodes": [
         {
           "id": "gHQo3UafM54",
@@ -3966,7 +4009,7 @@
       ]
     },
     {
-      "rank": 42,
+      "rank": 41,
       "id": "PLzImU_KHY9-KypTSeXTCTqTPQBBLosMPF",
       "name": "Interviews 02",
       "channel": "Dialogue Works",
@@ -3974,8 +4017,14 @@
       "verified": true,
       "episodeCount": 1702,
       "updatedLabel": "Updated today",
-      "art": "https://i.ytimg.com/pl_c/PLzImU_KHY9-KypTSeXTCTqTPQBBLosMPF/studio_square_thumbnail.jpg?sqp=CK_WndkG-oaymwEICNAFENAFSFqi85f_AwYI6-rQxwY=&rs=AOn4CLAzykj8eiR6sDJgD6KcE1nQrgtuxA",
+      "art": "https://i.ytimg.com/pl_c/PLzImU_KHY9-KypTSeXTCTqTPQBBLosMPF/studio_square_thumbnail.jpg?sqp=CI__ntkG-oaymwEICNAFENAFSFqi85f_AwYI6-rQxwY=&rs=AOn4CLCn1cgmoaKFTozfwG9A0APdgrvTyQ",
       "episodes": [
+        {
+          "id": "gyzM8M-MQEI",
+          "title": "Tel Aviv PARALYZED: Dozens Storm Rail Tracks, Netanyahu Vows Fight in the Streets-w/ Anthony Aguilar",
+          "time": 1797728377000,
+          "image": "https://i4.ytimg.com/vi/gyzM8M-MQEI/hqdefault.jpg"
+        },
         {
           "id": "m5pJfoaeY0M",
           "title": "Seyed M. Marandi: Trump's Iran Decision Now Hinges on One Meeting With Israel",
@@ -3987,12 +4036,6 @@
           "title": "Steve Hanke: China's Move Changes Everything for Iran",
           "time": 1797692193000,
           "image": "https://i4.ytimg.com/vi/cHaRyQEuBdo/hqdefault.jpg"
-        },
-        {
-          "id": "gyzM8M-MQEI",
-          "title": "Tel Aviv PARALYZED: Dozens Storm Rail Tracks, Netanyahu Vows Fight in the Streets-w/ Anthony Aguilar",
-          "time": 1797649568000,
-          "image": "https://i4.ytimg.com/vi/gyzM8M-MQEI/hqdefault.jpg"
         },
         {
           "id": "6oQb-hIqv80",
@@ -4069,7 +4112,7 @@
       ]
     },
     {
-      "rank": 43,
+      "rank": 42,
       "id": "PLhah3AydMEVA9zNHYoSf1HIUMd34Ezrxw",
       "name": "True Crime with Kendall Rae",
       "channel": "Kendall Rae",
@@ -4077,7 +4120,7 @@
       "verified": true,
       "episodeCount": 413,
       "updatedLabel": "Updated 4 days ago",
-      "art": "https://i.ytimg.com/pl_c/PLhah3AydMEVA9zNHYoSf1HIUMd34Ezrxw/studio_square_thumbnail.jpg?sqp=CJ6qndkG-oaymwEICNAFENAFSFqi85f_AwYIrcvjywY=&rs=AOn4CLDJ1PEjp76kwMhk3dxgQrWwl3BE8Q",
+      "art": "https://i.ytimg.com/pl_c/PLhah3AydMEVA9zNHYoSf1HIUMd34Ezrxw/studio_square_thumbnail.jpg?sqp=CK6nn9kG-oaymwEICNAFENAFSFqi85f_AwYIrcvjywY=&rs=AOn4CLCkJF5vx9G-5VTKqyImamH3caG4UA",
       "episodes": [
         {
           "id": "AJhwM4Jlhk8",
@@ -4172,7 +4215,7 @@
       ]
     },
     {
-      "rank": 44,
+      "rank": 43,
       "id": "PLneypbodq-jYq9a6Y8BjobC6KJOIBLCZB",
       "name": "Latest Shows",
       "channel": "Democracy Now!",
@@ -4180,7 +4223,7 @@
       "verified": true,
       "episodeCount": 1014,
       "updatedLabel": "Updated yesterday",
-      "art": "https://i.ytimg.com/pl_c/PLneypbodq-jYq9a6Y8BjobC6KJOIBLCZB/studio_square_thumbnail.jpg?sqp=CKPSndkG-oaymwEICPABEPABSFqi85f_AwYI0__OoAY=&rs=AOn4CLC3WhWw_RadRPShQUmnmuNpzv5UMg",
+      "art": "https://i.ytimg.com/pl_c/PLneypbodq-jYq9a6Y8BjobC6KJOIBLCZB/studio_square_thumbnail.jpg?sqp=CIP7ntkG-oaymwEICPABEPABSFqi85f_AwYI0__OoAY=&rs=AOn4CLBEjUVsyq5GXP9z3kZKLaLteP_n-g",
       "episodes": [
         {
           "id": "ze-7tFIMlr4",
@@ -4275,7 +4318,7 @@
       ]
     },
     {
-      "rank": 45,
+      "rank": 44,
       "id": "PLlB9QQFJExmsuJUtkFIlhsSHUJibG38fV",
       "name": "The Sick Podcast with Tony Marinaro | Full Episodes",
       "channel": "The Sick Podcast with Tony Marinaro",
@@ -4283,7 +4326,7 @@
       "verified": false,
       "episodeCount": 1067,
       "updatedLabel": "Updated yesterday",
-      "art": "https://i.ytimg.com/pl_c/PLlB9QQFJExmsuJUtkFIlhsSHUJibG38fV/studio_square_thumbnail.jpg?sqp=CO2tndkG-oaymwEICNAFENAFSFqi85f_AwYI747hpQY=&rs=AOn4CLCjhPluKG3qJ75WEXAqzL1uuTFm9A",
+      "art": "https://i.ytimg.com/pl_c/PLlB9QQFJExmsuJUtkFIlhsSHUJibG38fV/studio_square_thumbnail.jpg?sqp=CP2qn9kG-oaymwEICNAFENAFSFqi85f_AwYI747hpQY=&rs=AOn4CLBjfwSFuboLinYX81GELtgbAf7Xrw",
       "episodes": [
         {
           "id": "ZMCZJXwN63A",
@@ -4378,7 +4421,7 @@
       ]
     },
     {
-      "rank": 46,
+      "rank": 45,
       "id": "PL63mCnmmPHGKIrJy8Z0yrRlCm5fE_vHJ0",
       "name": "Chat History's Super Ultra Mega Sleepy-time Playlist",
       "channel": "Chat History Compilations",
@@ -4386,7 +4429,7 @@
       "verified": false,
       "episodeCount": 37,
       "updatedLabel": "",
-      "art": "https://i.ytimg.com/pl_c/PL63mCnmmPHGKIrJy8Z0yrRlCm5fE_vHJ0/studio_square_thumbnail.jpg?sqp=CL20ndkG-oaymwEICOADEOADSFqi85f_AwYI5P79zwY=&rs=AOn4CLCWzK1qrsSXI5t2mz8uvIv8fdTckQ",
+      "art": "https://i.ytimg.com/pl_c/PL63mCnmmPHGKIrJy8Z0yrRlCm5fE_vHJ0/studio_square_thumbnail.jpg?sqp=CJ3dntkG-oaymwEICOADEOADSFqi85f_AwYI5P79zwY=&rs=AOn4CLBacbASSb8KWF7_FJErWX4ReZbN1Q",
       "episodes": [
         {
           "id": "jiWhCg9buP8",
@@ -4481,15 +4524,15 @@
       ]
     },
     {
-      "rank": 47,
+      "rank": 46,
       "id": "PL3bAfMXyZjrPfLIHtd6Phb4R1gBswybSq",
       "name": "王局拍案",
       "channel": "王志安",
       "channelId": "UCBKDRq35-L8xev4O7ZqBeLg",
       "verified": true,
       "episodeCount": 981,
-      "updatedLabel": "Updated 2 days ago",
-      "art": "https://i.ytimg.com/pl_c/PL3bAfMXyZjrPfLIHtd6Phb4R1gBswybSq/studio_square_thumbnail.jpg?sqp=CL_VndkG-oaymwEICNAFENAFSFqi85f_AwYImOKvqwY=&rs=AOn4CLDOZh9sUs_0t7vQYvmpaVnjxOoCDg",
+      "updatedLabel": "Updated 3 days ago",
+      "art": "https://i.ytimg.com/pl_c/PL3bAfMXyZjrPfLIHtd6Phb4R1gBswybSq/studio_square_thumbnail.jpg?sqp=CJ_-ntkG-oaymwEICNAFENAFSFqi85f_AwYImOKvqwY=&rs=AOn4CLAL5bPO85aEwpMVnSSJWfo91QWLqg",
       "episodes": [
         {
           "id": "vSSnvJRKNZk",
@@ -4578,7 +4621,7 @@
       ]
     },
     {
-      "rank": 48,
+      "rank": 47,
       "id": "PLnaXrumrax3X8_6L1yL3cejSMH9oTpxiI",
       "name": "StarTalk Podcast",
       "channel": "StarTalk",
@@ -4586,7 +4629,7 @@
       "verified": true,
       "episodeCount": 514,
       "updatedLabel": "Updated yesterday",
-      "art": "https://i.ytimg.com/pl_c/PLnaXrumrax3X8_6L1yL3cejSMH9oTpxiI/studio_square_thumbnail.jpg?sqp=CM2XndkG-oaymwEICNAFENAFSFqi85f_AwYIr-yywQY=&rs=AOn4CLAwPnwT6dxsbO8RofSu02UOCyVgMA",
+      "art": "https://i.ytimg.com/pl_c/PLnaXrumrax3X8_6L1yL3cejSMH9oTpxiI/studio_square_thumbnail.jpg?sqp=CN2Un9kG-oaymwEICNAFENAFSFqi85f_AwYIr-yywQY=&rs=AOn4CLDJ9EbCDw-sgrpm-Jt7KgudJGI9Rg",
       "episodes": [
         {
           "id": "Kl-ZMbY6Px4",
@@ -4681,15 +4724,15 @@
       ]
     },
     {
-      "rank": 49,
+      "rank": 48,
       "id": "PLPNW_gerXa4Pc8S2qoUQc5e8Ir97RLuVW",
       "name": "Huberman Lab",
       "channel": "Andrew Huberman",
       "channelId": "UC2D2CMWXMOVWx7giW1n3LIg",
       "verified": true,
       "episodeCount": 456,
-      "updatedLabel": "Updated 2 days ago",
-      "art": "https://i.ytimg.com/pl_c/PLPNW_gerXa4Pc8S2qoUQc5e8Ir97RLuVW/studio_square_thumbnail.jpg?sqp=CMzbndkG-oaymwEICNAFENAFSFqi85f_AwYIkfODoAY=&rs=AOn4CLDmQwN7zLa8UV_mGDQhWWvQLa0KEg",
+      "updatedLabel": "Updated 3 days ago",
+      "art": "https://i.ytimg.com/pl_c/PLPNW_gerXa4Pc8S2qoUQc5e8Ir97RLuVW/studio_square_thumbnail.jpg?sqp=CKyEn9kG-oaymwEICNAFENAFSFqi85f_AwYIkfODoAY=&rs=AOn4CLBEfRG5JGqVKi7kzAGC6Js-KDhdLg",
       "episodes": [
         {
           "id": "U1mH5TvJCYc",
@@ -4784,7 +4827,7 @@
       ]
     },
     {
-      "rank": 50,
+      "rank": 49,
       "id": "PL1tiwbzkOjQxygnACZdKLhzTTB3CoM8gi",
       "name": "Critical Role: Campaign 4",
       "channel": "Critical Role",
@@ -4792,7 +4835,7 @@
       "verified": true,
       "episodeCount": 47,
       "updatedLabel": "Updated 2 days ago",
-      "art": "https://i.ytimg.com/pl_c/PL1tiwbzkOjQxygnACZdKLhzTTB3CoM8gi/studio_square_thumbnail.jpg?sqp=CIPPndkG-oaymwEICNAFENAFSFqi85f_AwYInKeQxwY=&rs=AOn4CLATt3bvsxWPPBOxLqAUxk9wEDc6PQ",
+      "art": "https://i.ytimg.com/pl_c/PL1tiwbzkOjQxygnACZdKLhzTTB3CoM8gi/studio_square_thumbnail.jpg?sqp=COP3ntkG-oaymwEICNAFENAFSFqi85f_AwYInKeQxwY=&rs=AOn4CLABAsawQXmIfudMM3hp8UF5ZZZTHw",
       "episodes": [
         {
           "id": "3Mbynm0pGX0",
@@ -4887,7 +4930,7 @@
       ]
     },
     {
-      "rank": 51,
+      "rank": 50,
       "id": "PLd71DYPEtbpzvap3TtMIEvViCe_Tg00o5",
       "name": "M2檔案",
       "channel": "M2 Story",
@@ -4895,7 +4938,7 @@
       "verified": false,
       "episodeCount": 485,
       "updatedLabel": "Updated 2 days ago",
-      "art": "https://i.ytimg.com/pl_c/PLd71DYPEtbpzvap3TtMIEvViCe_Tg00o5/studio_square_thumbnail.jpg?sqp=COKjndkG-oaymwEICNAFENAFSFqi85f_AwYIooTArQY=&rs=AOn4CLBoSiyn9a31BttG34f-QMUgTDJPUw",
+      "art": "https://i.ytimg.com/pl_c/PLd71DYPEtbpzvap3TtMIEvViCe_Tg00o5/studio_square_thumbnail.jpg?sqp=CPKgn9kG-oaymwEICNAFENAFSFqi85f_AwYIooTArQY=&rs=AOn4CLDjsCdlKvVCAZnUJPQGqZrPVNuIdw",
       "episodes": [
         {
           "id": "WH3RRECFYEA",
@@ -4990,6 +5033,103 @@
       ]
     },
     {
+      "rank": 51,
+      "id": "PLJNKzTkCZE9vDHDa6ejyyEO1p4_e1RMt6",
+      "name": "The Bulwark Daily with Tim Miller",
+      "channel": "The Bulwark",
+      "channelId": "UCG4Hp1KbGw4e02N7FpPXDgQ",
+      "verified": true,
+      "episodeCount": 1841,
+      "updatedLabel": "Updated today",
+      "art": "https://i.ytimg.com/pl_c/PLJNKzTkCZE9vDHDa6ejyyEO1p4_e1RMt6/studio_square_thumbnail.jpg?sqp=COHontkG-oaymwEICNAFENAFSFqi85f_AwYI1q_D0wY=&rs=AOn4CLCOUVqGtXtxhNanKnk9HErPUfSrjQ",
+      "episodes": [
+        {
+          "id": "2Vz7NL3pJXk",
+          "title": "Tim Miller Threatened With Arrest at Texas Detention Center | Bulwark Daily",
+          "time": 1797769827000,
+          "image": "https://i3.ytimg.com/vi/2Vz7NL3pJXk/hqdefault.jpg"
+        },
+        {
+          "id": "LJPLScfmyZc",
+          "title": "Trump’s Epstein Veto Made Things MUCH Worse for Him (w/ Jon Favreau) | Bulwark Daily",
+          "time": 1797628508000,
+          "image": "https://i1.ytimg.com/vi/LJPLScfmyZc/hqdefault.jpg"
+        },
+        {
+          "id": "gpKznVCUcz0",
+          "title": "Trump Dares Republicans to Defy Him (S.E. Cupp & Elliot Williams) | Bulwark Daily",
+          "time": 1797538698000,
+          "image": "https://i4.ytimg.com/vi/gpKznVCUcz0/hqdefault.jpg"
+        },
+        {
+          "id": "g2bC3bOM1aI",
+          "title": "Nancy Mace Ends Her Career Yelling in an Empty Room (Will Sommer & Troy Carter) | Bulwark Daily",
+          "time": 1797453517000,
+          "image": "https://i4.ytimg.com/vi/g2bC3bOM1aI/hqdefault.jpg"
+        },
+        {
+          "id": "ELKhc2Tb048",
+          "title": "Trump’s Presidency Is Being Swallowed by the Iran War (w/ Susan Glasser) | Bulwark Daily",
+          "time": 1797365663000,
+          "image": "https://i2.ytimg.com/vi/ELKhc2Tb048/hqdefault.jpg"
+        },
+        {
+          "id": "tZGeP9tEdx4",
+          "title": "The Astonishing Tackiness of Trump’s G20 Grift (w/ Bill Kristol) | Bulwark Daily",
+          "time": 1797280022000,
+          "image": "https://i1.ytimg.com/vi/tZGeP9tEdx4/hqdefault.jpg"
+        },
+        {
+          "id": "kq32RGrcTX0",
+          "title": "Trump’s Heirs Are Going to Tear Each Other Apart | Bulwark Daily",
+          "time": 1797096633000,
+          "image": "https://i4.ytimg.com/vi/kq32RGrcTX0/hqdefault.jpg"
+        },
+        {
+          "id": "U6Es-_JnWrk",
+          "title": "Bob Kagan Has a Dark Theory About Kash Patel’s Moscow Trip | Bulwark Daily",
+          "time": 1797019917000,
+          "image": "https://i2.ytimg.com/vi/U6Es-_JnWrk/hqdefault.jpg"
+        },
+        {
+          "id": "kXbzpVtfGnE",
+          "title": "We Need to Have a Serious Talk About Natalie Harp (w/ Jane Coaston) | Bulwark Daily",
+          "time": 1796938227000,
+          "image": "https://i4.ytimg.com/vi/kXbzpVtfGnE/hqdefault.jpg"
+        },
+        {
+          "id": "nm_6GfypwUQ",
+          "title": "Boebert’s Whole Career Ended With a Whimper (Rebecca Katz & Carlos Eduardo Espina) | Bulwark Daily",
+          "time": 1796850032000,
+          "image": "https://i3.ytimg.com/vi/nm_6GfypwUQ/hqdefault.jpg"
+        },
+        {
+          "id": "vdbxSaUeL80",
+          "title": "Microsoft Just Issued a Terrifying Warning (w/ Kevin Roose) | Bulwark Daily",
+          "time": 1796761444000,
+          "image": "https://i3.ytimg.com/vi/vdbxSaUeL80/hqdefault.jpg"
+        },
+        {
+          "id": "1EpxQFTGMrw",
+          "title": "Elon Musk Is Taking His Election Loss Very Badly (w/ Bill Kristol) | Bulwark Daily",
+          "time": 1796673987000,
+          "image": "https://i2.ytimg.com/vi/1EpxQFTGMrw/hqdefault.jpg"
+        },
+        {
+          "id": "neocXMA9WZI",
+          "title": "Haley Stevens’ Bizarre Post Is Raising Eyebrows (w/ Guy Cecil) | Bulwark Daily",
+          "time": 1796418004000,
+          "image": "https://i3.ytimg.com/vi/neocXMA9WZI/hqdefault.jpg"
+        },
+        {
+          "id": "KyDAFL6EbZA",
+          "title": "Bulwark Daily: GOP Senator Tears Apart Jensen Huang’s Spy Affair Defense (w/ Adam Kinzinger)",
+          "time": 1796332085000,
+          "image": "https://i4.ytimg.com/vi/KyDAFL6EbZA/hqdefault.jpg"
+        }
+      ]
+    },
+    {
       "rank": 52,
       "id": "PLkREg8bBi0n74OCItGPgduAGecs_Zqo5d",
       "name": "The Escape Pod Podcast",
@@ -4997,8 +5137,8 @@
       "channelId": "UCN3qdDrCmzy5xMQUObt3dhA",
       "verified": false,
       "episodeCount": 208,
-      "updatedLabel": "Updated yesterday",
-      "art": "https://i.ytimg.com/pl_c/PLkREg8bBi0n74OCItGPgduAGecs_Zqo5d/studio_square_thumbnail.jpg?sqp=CLafndkG-oaymwEICNAFENAFSFqi85f_AwYI5uGPogY=&rs=AOn4CLAK_zgWIGcXIk8hN2nrpcYDJME8oQ",
+      "updatedLabel": "Updated 2 days ago",
+      "art": "https://i.ytimg.com/pl_c/PLkREg8bBi0n74OCItGPgduAGecs_Zqo5d/studio_square_thumbnail.jpg?sqp=CMacn9kG-oaymwEICNAFENAFSFqi85f_AwYI5uGPogY=&rs=AOn4CLARfVMEQweHguYO4GRFUjepHCYysw",
       "episodes": [
         {
           "id": "DX6rJwt-dHw",
@@ -5089,7 +5229,7 @@
       "verified": false,
       "episodeCount": 498,
       "updatedLabel": "Updated today",
-      "art": "https://i.ytimg.com/pl_c/PLXRFYzcEeaXnupil1Tyko-ouvOb9EGJ3b/studio_square_thumbnail.jpg?sqp=CLa2ndkG-oaymwEICNAFENAFSFqi85f_AwYIjbDzoAY=&rs=AOn4CLDfGtruSOry3lu0X_K-dSec6uLEKw",
+      "art": "https://i.ytimg.com/pl_c/PLXRFYzcEeaXnupil1Tyko-ouvOb9EGJ3b/studio_square_thumbnail.jpg?sqp=CJbfntkG-oaymwEICNAFENAFSFqi85f_AwYIjbDzoAY=&rs=AOn4CLAtVpQNJBdn_zffvW6x7NsXtG5X3Q",
       "episodes": [
         {
           "id": "10zQt92pn2E",
@@ -5186,7 +5326,7 @@
       "verified": true,
       "episodeCount": 2183,
       "updatedLabel": "Updated yesterday",
-      "art": "https://i.ytimg.com/pl_c/PLa2mr0CgSHfgNL0ORZF2EA4tIFIYQOhYg/studio_square_thumbnail.jpg?sqp=CPPcndkG-oaymwEICNAFENAFSFqi85f_AwYIyfu31wY=&rs=AOn4CLBz82UXT53AizNLpPRtjvotRGma9A",
+      "art": "https://i.ytimg.com/pl_c/PLa2mr0CgSHfgNL0ORZF2EA4tIFIYQOhYg/studio_square_thumbnail.jpg?sqp=CNOFn9kG-oaymwEICNAFENAFSFqi85f_AwYIyfu31wY=&rs=AOn4CLBcXsPAnHdznYhgeGYs0v3NG31bvA",
       "episodes": [
         {
           "id": "T1hFt7CGuUA",
@@ -5347,7 +5487,7 @@
         },
         {
           "id": "XYDcAg7r6QE",
-          "title": "You Have Never Seen Reality: What's Actually There, and Why You Never Die | Rupert Spira",
+          "title": "You Have Never Seen Reality: Discover Who You Actually Are in Only Two Minutes | Rupert Spira",
           "time": 1790679626000,
           "image": "https://i1.ytimg.com/vi/XYDcAg7r6QE/hqdefault.jpg"
         },
@@ -5392,7 +5532,7 @@
       "verified": true,
       "episodeCount": 1645,
       "updatedLabel": "Updated today",
-      "art": "https://i.ytimg.com/pl_c/PLocc5Mp7hk0lUOsoPFqdA1IleS9oHJR2q/studio_square_thumbnail.jpg?sqp=CKSzndkG-oaymwEICNAFENAFSFqi85f_AwYItuLRugY=&rs=AOn4CLBi0ExYvBnClJeMnoaUNTxqSAJbSQ",
+      "art": "https://i.ytimg.com/pl_c/PLocc5Mp7hk0lUOsoPFqdA1IleS9oHJR2q/studio_square_thumbnail.jpg?sqp=CITcntkG-oaymwEICNAFENAFSFqi85f_AwYItuLRugY=&rs=AOn4CLBOQNYLdQ8T-ieqLrAkVM3s9SpYeA",
       "episodes": [
         {
           "id": "r956nubSl8U",
@@ -5495,7 +5635,7 @@
       "verified": true,
       "episodeCount": 451,
       "updatedLabel": "",
-      "art": "https://i.ytimg.com/pl_c/PLrAXtmErZgOdP_8GztsuKi9nrraNbKKp4/studio_square_thumbnail.jpg?sqp=CK7FndkG-oaymwEICNAFENAFSFqi85f_AwYI15SpoAY=&rs=AOn4CLCnUhqYn87SBqmVnkTSHxtt3dB9ig",
+      "art": "https://i.ytimg.com/pl_c/PLrAXtmErZgOdP_8GztsuKi9nrraNbKKp4/studio_square_thumbnail.jpg?sqp=CI7untkG-oaymwEICNAFENAFSFqi85f_AwYI15SpoAY=&rs=AOn4CLA0hkQFEXsHsXMyQL5QKOUYnaaN3Q",
       "episodes": [
         {
           "id": "69lmLakvDdE",
@@ -5598,7 +5738,7 @@
       "verified": false,
       "episodeCount": 13,
       "updatedLabel": "Updated 3 days ago",
-      "art": "https://i.ytimg.com/pl_c/PLSGr4NU3GmHo/studio_square_thumbnail.jpg?sqp=CPegndkG-oaymwEICNAFENAFSFqi85f_AwYI34z31QY=&rs=AOn4CLDDaQpeR51DTCxJVvfZxKv3NbEDwg",
+      "art": "https://i.ytimg.com/pl_c/PLSGr4NU3GmHo/studio_square_thumbnail.jpg?sqp=CIeen9kG-oaymwEICNAFENAFSFqi85f_AwYI34z31QY=&rs=AOn4CLC3LghGYKGncV3ClcYNF_CN3wslTQ",
       "episodes": [
         {
           "id": "FFSY72puNOI",
@@ -5683,7 +5823,7 @@
       "verified": true,
       "episodeCount": 59,
       "updatedLabel": "",
-      "art": "https://i.ytimg.com/pl_c/PLaScHm6Y_vhI/studio_square_thumbnail.jpg?sqp=CP3jndkG-oaymwEICNAFENAFSFqi85f_AwYIy5SF0gY=&rs=AOn4CLCgDPk-AaOUXuE_qq2M9mAccrqtIg",
+      "art": "https://i.ytimg.com/pl_c/PLaScHm6Y_vhI/studio_square_thumbnail.jpg?sqp=CN2Mn9kG-oaymwEICNAFENAFSFqi85f_AwYIy5SF0gY=&rs=AOn4CLAehqhpxikt9o9ZjhKWqjHAyU7V2g",
       "episodes": [
         {
           "id": "ktj0LVyYBhU",
@@ -5889,7 +6029,7 @@
       "verified": false,
       "episodeCount": 438,
       "updatedLabel": "Updated today",
-      "art": "https://i.ytimg.com/pl_c/PLi-HQX3CEEe-upDRMIiW86hdrdgcxqmDQ/studio_square_thumbnail.jpg?sqp=COyandkG-oaymwEICNAFENAFSFqi85f_AwYI3oDmzAY=&rs=AOn4CLAg0nEGQuW7amqGC4G-69K3jw9W7A",
+      "art": "https://i.ytimg.com/pl_c/PLi-HQX3CEEe-upDRMIiW86hdrdgcxqmDQ/studio_square_thumbnail.jpg?sqp=CPyXn9kG-oaymwEICNAFENAFSFqi85f_AwYI3oDmzAY=&rs=AOn4CLDspbY8ey0jqJCCDh3cZeI4eC3qBA",
       "episodes": [
         {
           "id": "i8jry1Bg0ZQ",
@@ -5992,7 +6132,7 @@
       "verified": true,
       "episodeCount": 77,
       "updatedLabel": "Updated 2 days ago",
-      "art": "https://i.ytimg.com/pl_c/PLqwCKO-G74xxLFLioRARemfZAoaVncySQ/studio_square_thumbnail.jpg?sqp=CIqtndkG-oaymwEICNAFENAFSFqi85f_AwYIut3NtgY=&rs=AOn4CLAtD7hhOHcXU8BKlXLuNNGcHaMwGg",
+      "art": "https://i.ytimg.com/pl_c/PLqwCKO-G74xxLFLioRARemfZAoaVncySQ/studio_square_thumbnail.jpg?sqp=CJqqn9kG-oaymwEICNAFENAFSFqi85f_AwYIut3NtgY=&rs=AOn4CLBSA_r4wpzJSulGWOFKxPC9Hr0RdQ",
       "episodes": [
         {
           "id": "X2uCDxOVdNY",
@@ -6198,7 +6338,7 @@
       "verified": true,
       "episodeCount": 214,
       "updatedLabel": "Updated today",
-      "art": "https://i.ytimg.com/pl_c/PLC3I8Rb5dhRAGpR3tKxCq5TMX2WInOksz/studio_square_thumbnail.jpg?sqp=CPWUndkG-oaymwEICNAFENAFSFqi85f_AwYI2rSy1wY=&rs=AOn4CLCSCoF0Q_CRmv6JHnYn6OkIdRGSwg",
+      "art": "https://i.ytimg.com/pl_c/PLC3I8Rb5dhRAGpR3tKxCq5TMX2WInOksz/studio_square_thumbnail.jpg?sqp=CIWSn9kG-oaymwEICNAFENAFSFqi85f_AwYI2rSy1wY=&rs=AOn4CLDud4nV4ZfSna7KyU0kpLJagtxCug",
       "episodes": [
         {
           "id": "rpMFK0rOses",
@@ -6295,7 +6435,7 @@
       "verified": false,
       "episodeCount": 245,
       "updatedLabel": "Updated 2 days ago",
-      "art": "https://i.ytimg.com/pl_c/PLibG-jX2zdRYTDo3W_rVug8LrJu-PFRJg/studio_square_thumbnail.jpg?sqp=CIibndkG-oaymwEICNAFENAFSFqi85f_AwYIouucoAY=&rs=AOn4CLBodbo7JfvJ88UkuI3H73y66MdDAg",
+      "art": "https://i.ytimg.com/pl_c/PLibG-jX2zdRYTDo3W_rVug8LrJu-PFRJg/studio_square_thumbnail.jpg?sqp=CJiYn9kG-oaymwEICNAFENAFSFqi85f_AwYIouucoAY=&rs=AOn4CLAdjjIuM6eKg5ZnPwmBJgSQYhFkwg",
       "episodes": [
         {
           "id": "KD5jXLJBe0Y",
@@ -6398,7 +6538,7 @@
       "verified": true,
       "episodeCount": 144,
       "updatedLabel": "",
-      "art": "https://i.ytimg.com/pl_c/PLO9OtUmChpP9uWVvKeAAIu84oRC9km5Iv/studio_square_thumbnail.jpg?sqp=CIDandkG-oaymwEICNAFENAFSFqi85f_AwYIvvXQzwY=&rs=AOn4CLB5YaDsjX8CIpP3HWmTOf1-cUI6_w",
+      "art": "https://i.ytimg.com/pl_c/PLO9OtUmChpP9uWVvKeAAIu84oRC9km5Iv/studio_square_thumbnail.jpg?sqp=COCCn9kG-oaymwEICNAFENAFSFqi85f_AwYIvvXQzwY=&rs=AOn4CLBmD30kGIyQKk2g7epP0YxZXZJJMQ",
       "episodes": [
         {
           "id": "D2ZFDrifcw4",
@@ -6501,7 +6641,7 @@
       "verified": false,
       "episodeCount": 113,
       "updatedLabel": "Updated 3 days ago",
-      "art": "https://i.ytimg.com/tvfilm_banner/PLdgCQwmpVIWA/16_9_.jpg?sqp=COe5ndkG-oaymwEICIAKENAFSFqi85f_AwYI07f50QY=&rs=AOn4CLCWLoXBPbG_7480F-mFhwAVHsBdkw",
+      "art": "https://i.ytimg.com/tvfilm_banner/PLdgCQwmpVIWA/16_9_.jpg?sqp=CMfintkG-oaymwEICIAKENAFSFqi85f_AwYI07f50QY=&rs=AOn4CLC_RKg5JRZc7HN0qXrTremE46aCjw",
       "episodes": [
         {
           "id": "Lq52irnwDNQ",
@@ -6604,7 +6744,7 @@
       "verified": true,
       "episodeCount": 4435,
       "updatedLabel": "Updated today",
-      "art": "https://i.ytimg.com/pl_c/PL7RsnmCYoa9ziNm7x5pyrPP9ebXLFNSDT/studio_square_thumbnail.jpg?sqp=CKG_ndkG-oaymwEICNAFENAFSFqi85f_AwYIrOWMpAY=&rs=AOn4CLCBVRKVCtyJUPsv4lxAOC9IzT0DyQ",
+      "art": "https://i.ytimg.com/pl_c/PL7RsnmCYoa9ziNm7x5pyrPP9ebXLFNSDT/studio_square_thumbnail.jpg?sqp=CIHontkG-oaymwEICNAFENAFSFqi85f_AwYIrOWMpAY=&rs=AOn4CLBSO1ddutVPj5tMjKz0slJfXuiWxg",
       "episodes": [
         {
           "id": "CoyRUxloXKo",
@@ -6707,7 +6847,7 @@
       "verified": true,
       "episodeCount": 1406,
       "updatedLabel": "Updated yesterday",
-      "art": "https://i.ytimg.com/pl_c/PLiqX0fVGs8UBpYl-0xM6opcABM_7Ojpv0/studio_square_thumbnail.jpg?sqp=COHJndkG-oaymwEICNAFENAFSFqi85f_AwYIv_udoAY=&rs=AOn4CLCVMnAXBKKID7bxWC-9FEJcOo7L9g",
+      "art": "https://i.ytimg.com/pl_c/PLiqX0fVGs8UBpYl-0xM6opcABM_7Ojpv0/studio_square_thumbnail.jpg?sqp=CMHyntkG-oaymwEICNAFENAFSFqi85f_AwYIv_udoAY=&rs=AOn4CLD7g8gxFNgKZwnsBR8VM0Cy7vP44Q",
       "episodes": [
         {
           "id": "44aZf7xXgUE",
@@ -6804,7 +6944,7 @@
       "verified": true,
       "episodeCount": 440,
       "updatedLabel": "Updated yesterday",
-      "art": "https://i.ytimg.com/pl_c/PLDVUo0d8uHhdEnaoCIbE8OmpDW6H70lGH/studio_square_thumbnail.jpg?sqp=CMnSndkG-oaymwEICOADEOADSFqi85f_AwYIxr7BvgY=&rs=AOn4CLC1TYHbPSzLAQAMyTuwIaCFFmEP9g",
+      "art": "https://i.ytimg.com/pl_c/PLDVUo0d8uHhdEnaoCIbE8OmpDW6H70lGH/studio_square_thumbnail.jpg?sqp=CKn7ntkG-oaymwEICOADEOADSFqi85f_AwYIxr7BvgY=&rs=AOn4CLC1daRzFcsj9cjw68SxWLeHQVPwhA",
       "episodes": [
         {
           "id": "bw4JFMgW8Eo",
@@ -6907,7 +7047,7 @@
       "verified": true,
       "episodeCount": 1175,
       "updatedLabel": "Updated today",
-      "art": "https://i.ytimg.com/pl_c/PLkL7BvJXiqSQu3i72hSrG4vUkDuaneHuB/studio_square_thumbnail.jpg?sqp=CPbFndkG-oaymwEICNAFENAFSFqi85f_AwYIkqiVvAY=&rs=AOn4CLAGg5NIhEgNsptYkSecutTLidsZZA",
+      "art": "https://i.ytimg.com/pl_c/PLkL7BvJXiqSQu3i72hSrG4vUkDuaneHuB/studio_square_thumbnail.jpg?sqp=CNbuntkG-oaymwEICNAFENAFSFqi85f_AwYIkqiVvAY=&rs=AOn4CLDeTQHuzha4eJCe9Vrs1-hwWu-Dlg",
       "episodes": [
         {
           "id": "Vk78JbEVfr4",
@@ -7004,12 +7144,12 @@
       "verified": true,
       "episodeCount": 893,
       "updatedLabel": "Updated today",
-      "art": "https://i.ytimg.com/pl_c/PLq9fVK72pJBIzzgr5KQkVJOo4FZrDbCxA/studio_square_thumbnail.jpg?sqp=CILOndkG-oaymwEICNAFENAFSFqi85f_AwYI573ixQY=&rs=AOn4CLBschn45YPAtuc3HoanwGm4PmirIg",
+      "art": "https://i.ytimg.com/pl_c/PLq9fVK72pJBIzzgr5KQkVJOo4FZrDbCxA/studio_square_thumbnail.jpg?sqp=COL2ntkG-oaymwEICNAFENAFSFqi85f_AwYI573ixQY=&rs=AOn4CLCn5aorGRzwZ3HiyLDWcu2NO29LlA",
       "episodes": [
         {
           "id": "IyOQYCQur5U",
           "title": "Unc, Ocho & Iso react to Bills beat Bears + Miami beats Texas Tech + Seahawks beat Eagles | Nightcap",
-          "time": 1797734371000,
+          "time": 1797753323000,
           "image": "https://i2.ytimg.com/vi/IyOQYCQur5U/hqdefault.jpg"
         },
         {
@@ -7107,7 +7247,7 @@
       "verified": false,
       "episodeCount": 60,
       "updatedLabel": "Updated yesterday",
-      "art": "https://i.ytimg.com/pl_c/PLaXnl0PtCr-Q/studio_square_thumbnail.jpg?sqp=CJqnndkG-oaymwEICOADEOADSFqi85f_AwYI3eTq1QY=&rs=AOn4CLD8hx92TSbgs8MMsyLzGoK0HsSXfw",
+      "art": "https://i.ytimg.com/pl_c/PLaXnl0PtCr-Q/studio_square_thumbnail.jpg?sqp=CKqkn9kG-oaymwEICOADEOADSFqi85f_AwYI3eTq1QY=&rs=AOn4CLCkTmuq8-QwLnSGxPimT1_2R05TBA",
       "episodes": [
         {
           "id": "f77wMNrbeNk",
@@ -7210,7 +7350,7 @@
       "verified": true,
       "episodeCount": 4966,
       "updatedLabel": "Updated yesterday",
-      "art": "https://i.ytimg.com/pl_c/PLTpcK80irdQgz9WLvn1yxFWLXbZw20aV7/studio_square_thumbnail.jpg?sqp=CJ_hndkG-oaymwEICNAFENAFSFqi85f_AwYI8IHxwgY=&rs=AOn4CLCe7cVnhuyX2VLzTN3OqQy8XDvyEw",
+      "art": "https://i.ytimg.com/pl_c/PLTpcK80irdQgz9WLvn1yxFWLXbZw20aV7/studio_square_thumbnail.jpg?sqp=CP-Jn9kG-oaymwEICNAFENAFSFqi85f_AwYI8IHxwgY=&rs=AOn4CLDTyPx2TR-yW8eoSPusXU0je9SSlw",
       "episodes": [
         {
           "id": "vLTGAHLc6uQ",
@@ -7312,8 +7452,8 @@
       "channelId": "UC37PFGlxWgx4tU6SlhPCdCw",
       "verified": true,
       "episodeCount": 32,
-      "updatedLabel": "Updated 4 days ago",
-      "art": "https://i.ytimg.com/pl_c/PL2uZhEhKQPWZdw5V4fMExWFr5lKOkXLFV/studio_square_thumbnail.jpg?sqp=CNDUndkG-oaymwEICNAFENAFSFqi85f_AwYIw6bPqwY=&rs=AOn4CLB1ICg3jYaapvwwETyHPs278sVXbQ",
+      "updatedLabel": "Updated 5 days ago",
+      "art": "https://i.ytimg.com/pl_c/PL2uZhEhKQPWZdw5V4fMExWFr5lKOkXLFV/studio_square_thumbnail.jpg?sqp=CLD9ntkG-oaymwEICNAFENAFSFqi85f_AwYIw6bPqwY=&rs=AOn4CLDSfZAqoPIECoi1lmhRAO9Xf3Ui0Q",
       "episodes": [
         {
           "id": "UTokbaPDkBM",
@@ -7416,7 +7556,7 @@
       "verified": false,
       "episodeCount": 81,
       "updatedLabel": "Updated yesterday",
-      "art": "https://i.ytimg.com/pl_c/PLIxLklgbg1gM/studio_square_thumbnail.jpg?sqp=COKjndkG-oaymwEICNAFENAFSFqi85f_AwYImomJ1wY=&rs=AOn4CLA5TnU08UIKJrj2_mxY5IMWpiI1ew",
+      "art": "https://i.ytimg.com/pl_c/PLIxLklgbg1gM/studio_square_thumbnail.jpg?sqp=CPKgn9kG-oaymwEICNAFENAFSFqi85f_AwYImomJ1wY=&rs=AOn4CLADzkCOL7Vcx_BI-04N_C_UUAxAEA",
       "episodes": [
         {
           "id": "WiZdjRbgZrI",
@@ -7519,7 +7659,7 @@
       "verified": false,
       "episodeCount": 324,
       "updatedLabel": "Updated yesterday",
-      "art": "https://i.ytimg.com/pl_c/PLlB9QQFJExms5tcnFWNaEtpvFoBX3foPk/studio_square_thumbnail.jpg?sqp=CLvgndkG-oaymwEICNAFENAFSFqi85f_AwYI0unwxgY=&rs=AOn4CLCp4e8Wji1Xor_VZb2IXl6q5CWitQ",
+      "art": "https://i.ytimg.com/pl_c/PLlB9QQFJExms5tcnFWNaEtpvFoBX3foPk/studio_square_thumbnail.jpg?sqp=CJuJn9kG-oaymwEICNAFENAFSFqi85f_AwYI0unwxgY=&rs=AOn4CLCPGk3DSLPnY0OVDvdPK35BEMgh5g",
       "episodes": [
         {
           "id": "h9UIacGCz-c",
@@ -7622,7 +7762,7 @@
       "verified": false,
       "episodeCount": 192,
       "updatedLabel": "Updated today",
-      "art": "https://i.ytimg.com/pl_c/PL16R3G6jpmqYAyAz00pSiQwyY1IpAo4Xf/studio_square_thumbnail.jpg?sqp=CPblndkG-oaymwEICOADEOADSFqi85f_AwYI2OO1wQY=&rs=AOn4CLDjkshoSDIDyozYb2lZYREos6z7dA",
+      "art": "https://i.ytimg.com/pl_c/PL16R3G6jpmqYAyAz00pSiQwyY1IpAo4Xf/studio_square_thumbnail.jpg?sqp=CNaOn9kG-oaymwEICOADEOADSFqi85f_AwYI2OO1wQY=&rs=AOn4CLDeLWuNVREhFxpY7crQKw5IGs_GjQ",
       "episodes": [
         {
           "id": "XBe3-5aE3kM",
@@ -7828,7 +7968,7 @@
       "verified": true,
       "episodeCount": 941,
       "updatedLabel": "Updated yesterday",
-      "art": "https://i.ytimg.com/pl_c/PLQ-rUC37UWfNNU4XtJhMfNzfCTaytD_RV/studio_square_thumbnail.jpg?sqp=CP_DndkG-oaymwEICNAFENAFSFqi85f_AwYI58jtzwY=&rs=AOn4CLB8HlVHSmE7QNZ9s1NHGWaCO2802A",
+      "art": "https://i.ytimg.com/pl_c/PLQ-rUC37UWfNNU4XtJhMfNzfCTaytD_RV/studio_square_thumbnail.jpg?sqp=CN_sntkG-oaymwEICNAFENAFSFqi85f_AwYI58jtzwY=&rs=AOn4CLCxSV7R2ycyi9rJNLDF_Q34Nylwvw",
       "episodes": [
         {
           "id": "hTcqcnlawuU",
@@ -7931,7 +8071,7 @@
       "verified": false,
       "episodeCount": 106,
       "updatedLabel": "Updated today",
-      "art": "https://i.ytimg.com/pl_c/PLAX7-P8xv8Xk/studio_square_thumbnail.jpg?sqp=CMTEndkG-oaymwEICNAFENAFSFqi85f_AwYIwf2x1gY=&rs=AOn4CLAP9IpXRrnA9OfCDNJk6gTYbXUfCg",
+      "art": "https://i.ytimg.com/pl_c/PLAX7-P8xv8Xk/studio_square_thumbnail.jpg?sqp=CKTtntkG-oaymwEICNAFENAFSFqi85f_AwYIwf2x1gY=&rs=AOn4CLBbPtmeQ4GN_iZASL6k3MwSh0_9_w",
       "episodes": [
         {
           "id": "XZQkl-Y3DSM",
@@ -8034,12 +8174,18 @@
       "verified": true,
       "episodeCount": 1759,
       "updatedLabel": "Updated today",
-      "art": "https://i.ytimg.com/pl_c/PL36GQAccexbzeCLQusnecQAquydGw8kBC/studio_square_thumbnail.jpg?sqp=CM2VndkG-oaymwEICOADEOADSFqi85f_AwYI5KPf1gY=&rs=AOn4CLBKEXWCdX7Mul1ewYKPJKuB-hJbYg",
+      "art": "https://i.ytimg.com/pl_c/PL36GQAccexbzeCLQusnecQAquydGw8kBC/studio_square_thumbnail.jpg?sqp=CN2Sn9kG-oaymwEICOADEOADSFqi85f_AwYI5KPf1gY=&rs=AOn4CLDiFTUvIdQi7tKazKRyEHMVfN5_fQ",
       "episodes": [
+        {
+          "id": "WlzjN8tZV1E",
+          "title": "🚨 Trump Official May Have Just ENDED His Career!!!",
+          "time": 1797739236000,
+          "image": "https://i4.ytimg.com/vi/WlzjN8tZV1E/hqdefault.jpg"
+        },
         {
           "id": "iN3HV_4SQHk",
           "title": "LIVE: Trump’s LEGAL HELL ARRIVES!! | Legal AF",
-          "time": 1797724862000,
+          "time": 1797733648000,
           "image": "https://i2.ytimg.com/vi/iN3HV_4SQHk/hqdefault.jpg"
         },
         {
@@ -8131,7 +8277,7 @@
       "verified": true,
       "episodeCount": 309,
       "updatedLabel": "Updated yesterday",
-      "art": "https://i.ytimg.com/pl_c/PLjif5bjRW6KPHWFIETJq-2KFIJxM5P_nP/studio_square_thumbnail.jpg?sqp=CMTPndkG-oaymwEICNAFENAFSFqi85f_AwYIxtPV0gY=&rs=AOn4CLBzY3UY5oI12NAemMwkYQwpAP5YXg",
+      "art": "https://i.ytimg.com/pl_c/PLjif5bjRW6KPHWFIETJq-2KFIJxM5P_nP/studio_square_thumbnail.jpg?sqp=CKT4ntkG-oaymwEICNAFENAFSFqi85f_AwYIxtPV0gY=&rs=AOn4CLB2cOj-ckXI81taIuwNqdghcMpYdg",
       "episodes": [
         {
           "id": "VuFsQDwAYD4",
@@ -8234,7 +8380,7 @@
       "verified": false,
       "episodeCount": 53,
       "updatedLabel": "Updated 2 days ago",
-      "art": "https://i.ytimg.com/pl_c/PLWXW24DeAVMA/studio_square_thumbnail.jpg?sqp=COrXndkG-oaymwEICNAFENAFSFqi85f_AwYI3YeF0wY=&rs=AOn4CLD7u-eJnhWSTKcfuDOm11mOcj0LNQ",
+      "art": "https://i.ytimg.com/pl_c/PLWXW24DeAVMA/studio_square_thumbnail.jpg?sqp=CMqAn9kG-oaymwEICNAFENAFSFqi85f_AwYI3YeF0wY=&rs=AOn4CLBYrL823var72qUlsIafiitbPovUQ",
       "episodes": [
         {
           "id": "Tq07LRft3xE",
@@ -8331,7 +8477,7 @@
       "verified": true,
       "episodeCount": 1007,
       "updatedLabel": "Updated 2 days ago",
-      "art": "https://i.ytimg.com/pl_c/PLpDZdhM6kelSlKqvKUwMGwbZj1OynPDMR/studio_square_thumbnail.jpg?sqp=CMjMndkG-oaymwEICNAFENAFSFqi85f_AwYIzt6ZyQY=&rs=AOn4CLDLocSAlDeio7OVUtB_sWjwckOqkg",
+      "art": "https://i.ytimg.com/pl_c/PLpDZdhM6kelSlKqvKUwMGwbZj1OynPDMR/studio_square_thumbnail.jpg?sqp=CKj1ntkG-oaymwEICNAFENAFSFqi85f_AwYIzt6ZyQY=&rs=AOn4CLDc1Oe834LUtYVbbzCN9pRl9eIsBQ",
       "episodes": [
         {
           "id": "Rs8EHIZFxyM",
@@ -8434,7 +8580,7 @@
       "verified": true,
       "episodeCount": 434,
       "updatedLabel": "Updated yesterday",
-      "art": "https://i.ytimg.com/pl_c/PLxEAbh-aNbMJM9aXDZC-jSEPRZCcbEALS/studio_square_thumbnail.jpg?sqp=CMalndkG-oaymwEICNAFENAFSFqi85f_AwYIpLHswgY=&rs=AOn4CLCsf5YW_FwpCgaauiKlaTEYj7Vs8g",
+      "art": "https://i.ytimg.com/pl_c/PLxEAbh-aNbMJM9aXDZC-jSEPRZCcbEALS/studio_square_thumbnail.jpg?sqp=CNain9kG-oaymwEICNAFENAFSFqi85f_AwYIpLHswgY=&rs=AOn4CLAq_VKYsXmhctL8QLcgymAnZuMbwA",
       "episodes": [
         {
           "id": "925UXw8BD7c",
@@ -8531,7 +8677,7 @@
       "verified": false,
       "episodeCount": 10,
       "updatedLabel": "Updated yesterday",
-      "art": "https://i.ytimg.com/pl_c/PLYQacLAU53-A/studio_square_thumbnail.jpg?sqp=CJ-VndkG-oaymwEICNAFENAFSFqi85f_AwYI25XC2AY=&rs=AOn4CLAElr3orlcmbkZZj_OGulcdiV5sIw",
+      "art": "https://i.ytimg.com/pl_c/PLYQacLAU53-A/studio_square_thumbnail.jpg?sqp=CK-Sn9kG-oaymwEICNAFENAFSFqi85f_AwYI25XC2AY=&rs=AOn4CLCJ2uLYi7j-gt-PBrJXenzRij3BUQ",
       "episodes": [
         {
           "id": "Yu5C5D0e-Xg",
@@ -8604,7 +8750,7 @@
       "verified": true,
       "episodeCount": 288,
       "updatedLabel": "Updated 2 days ago",
-      "art": "https://i.ytimg.com/pl_c/PLtiWkKVZkCXVu_3pkKsQviOZ7r_9b39JN/studio_square_thumbnail.jpg?sqp=CInTndkG-oaymwEICNAFENAFSFqi85f_AwYImZLEoAY=&rs=AOn4CLBjXsRYq3tz10FKhNL9Fk9na7tZcQ",
+      "art": "https://i.ytimg.com/pl_c/PLtiWkKVZkCXVu_3pkKsQviOZ7r_9b39JN/studio_square_thumbnail.jpg?sqp=COn7ntkG-oaymwEICNAFENAFSFqi85f_AwYImZLEoAY=&rs=AOn4CLDlhlUr5h0ycAqiPjSHe4yr8CFBZQ",
       "episodes": [
         {
           "id": "OTyiMadNAB8",
@@ -8707,7 +8853,7 @@
       "verified": true,
       "episodeCount": 4049,
       "updatedLabel": "Updated today",
-      "art": "https://i.ytimg.com/pl_c/PLR1ZV0OxIaCubgYNvcvh1UGMNbhbbF60t/studio_square_thumbnail.jpg?sqp=COy5ndkG-oaymwEICNAFENAFSFqi85f_AwYI55OVpQY=&rs=AOn4CLCPOO-vKpGpUetkGPexICTueaFAyQ",
+      "art": "https://i.ytimg.com/pl_c/PLR1ZV0OxIaCubgYNvcvh1UGMNbhbbF60t/studio_square_thumbnail.jpg?sqp=CMzintkG-oaymwEICNAFENAFSFqi85f_AwYI55OVpQY=&rs=AOn4CLCfwYOqr0CB1IvyvdoJDhDNwJQSUA",
       "episodes": [
         {
           "id": "ZFfDyKv1las",
@@ -8810,7 +8956,7 @@
       "verified": true,
       "episodeCount": 70,
       "updatedLabel": "Updated 5 days ago",
-      "art": "https://i.ytimg.com/pl_c/PL8z-DXj-2KsnUJcrt7WVyO-79WQlUYbB4/studio_square_thumbnail.jpg?sqp=CK3FndkG-oaymwEICNAFENAFSFqi85f_AwYI_PHszwY=&rs=AOn4CLCt-4CVMzclv0VUlyQ3lAxbOg64fQ",
+      "art": "https://i.ytimg.com/pl_c/PL8z-DXj-2KsnUJcrt7WVyO-79WQlUYbB4/studio_square_thumbnail.jpg?sqp=CI3untkG-oaymwEICNAFENAFSFqi85f_AwYI_PHszwY=&rs=AOn4CLBjc4XSPn7WzdMSEGbHgXPMrbAyIA",
       "episodes": [
         {
           "id": "BHt7KniCkvo",
@@ -8895,7 +9041,7 @@
       "verified": true,
       "episodeCount": 835,
       "updatedLabel": "Updated 4 days ago",
-      "art": "https://i.ytimg.com/pl_c/PLqc_hvRxakN6LxLzoQHA6t_1IOowMIbor/studio_square_thumbnail.jpg?sqp=CLnlndkG-oaymwEICNAFENAFSFqi85f_AwYIrq36xQY=&rs=AOn4CLBg5WCRmZ-qGeXlvOoCOXnrRrwy6Q",
+      "art": "https://i.ytimg.com/pl_c/PLqc_hvRxakN6LxLzoQHA6t_1IOowMIbor/studio_square_thumbnail.jpg?sqp=CJmOn9kG-oaymwEICNAFENAFSFqi85f_AwYIrq36xQY=&rs=AOn4CLDMoq_IE8zCqJlVS76PNTdfkgVQxQ",
       "episodes": [
         {
           "id": "JqwTNFB5JZA",
@@ -8998,7 +9144,7 @@
       "verified": true,
       "episodeCount": 341,
       "updatedLabel": "Updated yesterday",
-      "art": "https://i.ytimg.com/pl_c/PLCY3SEDjbHKRTMJw--umSoan_lPWaB6a1/studio_square_thumbnail.jpg?sqp=CMPQndkG-oaymwEICNAFENAFSFqi85f_AwYI0NXRwgY=&rs=AOn4CLDs2Gxd3fYST8SVhLm1RJlwLMJeLQ",
+      "art": "https://i.ytimg.com/pl_c/PLCY3SEDjbHKRTMJw--umSoan_lPWaB6a1/studio_square_thumbnail.jpg?sqp=CKP5ntkG-oaymwEICNAFENAFSFqi85f_AwYI0NXRwgY=&rs=AOn4CLAsCV3JtIimRacaO4COnTt58-TJqg",
       "episodes": [
         {
           "id": "YgQhcauKSwQ",
@@ -9071,7 +9217,7 @@
       "verified": true,
       "episodeCount": 2583,
       "updatedLabel": "Updated yesterday",
-      "art": "https://i.ytimg.com/pl_c/PLoW1SIeAWaWZYq0PyVsTAP7kQaPMEY810/studio_square_thumbnail.jpg?sqp=CK-XndkG-oaymwEICNAFENAFSFqi85f_AwYIiJvcugY=&rs=AOn4CLBachyBW2zUA_FFPs9wAVuxGxZZ_g",
+      "art": "https://i.ytimg.com/pl_c/PLoW1SIeAWaWZYq0PyVsTAP7kQaPMEY810/studio_square_thumbnail.jpg?sqp=CL-Un9kG-oaymwEICNAFENAFSFqi85f_AwYIiJvcugY=&rs=AOn4CLBtqXVmIadJE-TCYqPM5Y3aFbhzCQ",
       "episodes": [
         {
           "id": "IW1FnZlm2Eo",
@@ -9174,7 +9320,7 @@
       "verified": true,
       "episodeCount": 1288,
       "updatedLabel": "Updated yesterday",
-      "art": "https://i.ytimg.com/pl_c/PLxQKTUDVHEbSTt5cXhMZtWl5tyR7H5ofT/studio_square_thumbnail.jpg?sqp=CPncndkG-oaymwEICOADEOADSFqi85f_AwYIgePUsQY=&rs=AOn4CLAoF33Uc-CnlG0G3pYfUKLh5b568Q",
+      "art": "https://i.ytimg.com/pl_c/PLxQKTUDVHEbSTt5cXhMZtWl5tyR7H5ofT/studio_square_thumbnail.jpg?sqp=CNmFn9kG-oaymwEICOADEOADSFqi85f_AwYIgePUsQY=&rs=AOn4CLANUEYbkyko9W71a7d1tVd0wz-WKA",
       "episodes": [
         {
           "id": "MSIlrCA2BsQ",
@@ -9275,10 +9421,16 @@
       "channel": "NDML Our Lady Mother of Light",
       "channelId": "UCwtrfX8n-8uo2Fwhn8rMVAQ",
       "verified": false,
-      "episodeCount": 2108,
+      "episodeCount": 2109,
       "updatedLabel": "Updated today",
-      "art": "https://i.ytimg.com/pl_c/PLAkOPZWAXefVO6d9l5VY13NwaU8l6EQ3V/studio_square_thumbnail.jpg?sqp=CNbmndkG-oaymwEICNAFENAFSFqi85f_AwYIxNHNoAY=&rs=AOn4CLCX2Z4wLnxiAiwu_W9ICRqQvWAQKw",
+      "art": "https://i.ytimg.com/pl_c/PLAkOPZWAXefVO6d9l5VY13NwaU8l6EQ3V/studio_square_thumbnail.jpg?sqp=CLaPn9kG-oaymwEICNAFENAFSFqi85f_AwYIxNHNoAY=&rs=AOn4CLDYh55Z_5-MiC5fATMF6UwhlEagFQ",
       "episodes": [
+        {
+          "id": "7UWWtV-k_0A",
+          "title": "CHAPELET - NDML 🙏 Dimanche 20 Décembre",
+          "time": 1797771867000,
+          "image": "https://i4.ytimg.com/vi/7UWWtV-k_0A/hqdefault.jpg"
+        },
         {
           "id": "mIhSL1Y0fk0",
           "title": "CHAPELET - NDML 🙏 Samedi 19 Décembre",
@@ -9362,12 +9514,6 @@
           "title": "CHAPELET - NDML 🙏 Dimanche 6 Décembre",
           "time": 1796586816000,
           "image": "https://i2.ytimg.com/vi/q3HIJVBItYI/hqdefault.jpg"
-        },
-        {
-          "id": "FiCqgFAzBRc",
-          "title": "CHAPELET - NDML 🙏 Samedi 5 Décembre",
-          "time": 1796498201000,
-          "image": "https://i3.ytimg.com/vi/FiCqgFAzBRc/hqdefault.jpg"
         }
       ]
     },
@@ -9380,7 +9526,7 @@
       "verified": true,
       "episodeCount": 225,
       "updatedLabel": "Updated 2 days ago",
-      "art": "https://i.ytimg.com/pl_c/PLsbUyvZas7gKOJlfL__9F027hlETVU-vo/studio_square_thumbnail.jpg?sqp=CIC6ndkG-oaymwEICNAFENAFSFqi85f_AwYIzpyK1AY=&rs=AOn4CLCJSWr6Wg1qpsz1s7B--cp5qNoRhQ",
+      "art": "https://i.ytimg.com/pl_c/PLsbUyvZas7gKOJlfL__9F027hlETVU-vo/studio_square_thumbnail.jpg?sqp=CODintkG-oaymwEICNAFENAFSFqi85f_AwYIzpyK1AY=&rs=AOn4CLCG0JY6QHoGKmrUFBNQK3DbpHy17g",
       "episodes": [
         {
           "id": "bk7-jJmfWw8",
@@ -9471,7 +9617,7 @@
       "verified": true,
       "episodeCount": 442,
       "updatedLabel": "Updated today",
-      "art": "https://i.ytimg.com/pl_c/PLWWsKjLuK7KgANVDmCjDqUTWLYfJ6WAdY/studio_square_thumbnail.jpg?sqp=CJfRndkG-oaymwEICNAFENAFSFqi85f_AwYI1-CWxwY=&rs=AOn4CLA_cpv91ljCFepifbfxxEvDJXt4OA",
+      "art": "https://i.ytimg.com/pl_c/PLWWsKjLuK7KgANVDmCjDqUTWLYfJ6WAdY/studio_square_thumbnail.jpg?sqp=CPf5ntkG-oaymwEICNAFENAFSFqi85f_AwYI1-CWxwY=&rs=AOn4CLBWa7MD8UNXyleK-8RF49ea4xnFoA",
       "episodes": [
         {
           "id": "VbCSGcHHtsg",
@@ -9574,7 +9720,7 @@
       "verified": true,
       "episodeCount": 590,
       "updatedLabel": "Updated today",
-      "art": "https://i.ytimg.com/pl_c/PL162gfMQJjRLIRbAwLdBnPum7qj4wnXFz/studio_square_thumbnail.jpg?sqp=CPHYndkG-oaymwEICNAFENAFSFqi85f_AwYIxq_gzAY=&rs=AOn4CLA0O8eXAqGC76e5UNiGAAHLFAVhUQ",
+      "art": "https://i.ytimg.com/pl_c/PL162gfMQJjRLIRbAwLdBnPum7qj4wnXFz/studio_square_thumbnail.jpg?sqp=CNGBn9kG-oaymwEICNAFENAFSFqi85f_AwYIxq_gzAY=&rs=AOn4CLBIm1rBoZ3jWuCdJAJ4CamvYd5iSw",
       "episodes": [
         {
           "id": "dm-eULI4Ufg",
@@ -9677,7 +9823,7 @@
       "verified": true,
       "episodeCount": 354,
       "updatedLabel": "Updated today",
-      "art": "https://i.ytimg.com/pl_c/PLC3I8Rb5dhRCNbmAH-2QAMQe_YWH-2_VB/studio_square_thumbnail.jpg?sqp=CPyWndkG-oaymwEICNAFENAFSFqi85f_AwYIkMKuwQY=&rs=AOn4CLCMOXkC2PXxEzXvbwjT-jWctHvZrg",
+      "art": "https://i.ytimg.com/pl_c/PLC3I8Rb5dhRCNbmAH-2QAMQe_YWH-2_VB/studio_square_thumbnail.jpg?sqp=CIyUn9kG-oaymwEICNAFENAFSFqi85f_AwYIkMKuwQY=&rs=AOn4CLCFtC7QCu_HPLBHMFofOMOW4v24VA",
       "episodes": [
         {
           "id": "99OwaiKu0ko",
@@ -9768,7 +9914,7 @@
       "verified": true,
       "episodeCount": 444,
       "updatedLabel": "Updated 2 days ago",
-      "art": "https://i.ytimg.com/pl_c/PLegTLsaSzUZeNkkkG3-eNUDsAl51ZjPaq/studio_square_thumbnail.jpg?sqp=CPaundkG-oaymwEICNAFENAFSFqi85f_AwYIw7OtpAY=&rs=AOn4CLBY7KGcljL8obbVBDk9_zhhOR7-Tg",
+      "art": "https://i.ytimg.com/pl_c/PLegTLsaSzUZeNkkkG3-eNUDsAl51ZjPaq/studio_square_thumbnail.jpg?sqp=CNbXntkG-oaymwEICNAFENAFSFqi85f_AwYIw7OtpAY=&rs=AOn4CLBI7gjqTwFjxOm0i5_5xZqSpLGt7g",
       "episodes": [
         {
           "id": "lz_S5FecgFU",
