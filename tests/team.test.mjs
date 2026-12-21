@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  BRUNO_FERNANDES, availability, brunoAllTime, brunoGoalsRank, brunoSeasonFromOverview, brunoSeasonLabel, contractSummary, contractText, findSquadPlayer, loansFromTransfers, mergeSquad, parseFplRecent, parseTransfermarktSquad, teamNews, valueInPounds,
+  BRUNO_FERNANDES, availability, brunoAllTime, brunoBoards, brunoGoalsRank, brunoSeasonFromOverview, brunoSeasonLabel, contractSummary, contractText, findSquadPlayer, loansFromTransfers, mergeSquad, parseAllTimeGoals, parseFplRecent, parsePlGoals, parseTransfermarktSquad, teamNews, valueInPounds,
 } from '../src/team.js';
 
 const tm = `
@@ -159,8 +159,8 @@ test('Bruno all-time: current season United splits add to club history for PL an
   assert.deepEqual(brunoSeasonFromOverview(BRUNO_OVERVIEW), { pl: { goals: 7, assists: 4 }, all: { goals: 11, assists: 4 } });
   assert.equal(brunoSeasonFromOverview({ statistics: { names: ['totalGoals', 'goalAssists'], splits: [{ teamId: '482', leagueSlug: 'uefa.nations', stats: ['1', '2'] }] } }), null);
   const allTime = brunoAllTime(BRUNO_OVERVIEW);
-  assert.deepEqual(allTime.pl, { goals: 78, assists: 77, ga: 155, goalsRank: 9, assistsRank: 4 });
-  assert.deepEqual(allTime.all, { goals: 118, assists: 115, ga: 233, goalsRank: 20, assistsRank: 4 });
+  assert.deepEqual(allTime.pl, { goals: 78, assists: 77, ga: 155, goalsRank: 9, assistsRank: 4, gaRank: 4 });
+  assert.deepEqual(allTime.all, { goals: 118, assists: 115, ga: 233, goalsRank: 20, assistsRank: 4, gaRank: 4 });
   // A failed current-season read keeps the last good answer instead of wiping the card.
   assert.deepEqual(brunoAllTime(null, { fallback: allTime }), allTime);
   // Passing a rival in the assist thresholds moves the place; custom goal ranks are kept.
@@ -206,4 +206,49 @@ test('Bruno goal-scorer place: reads the club and Premier League record tables',
   assert.equal(brunoGoalsRank('9.[Fernandes, Bruno](https://example.test)![Image](x) Portugal 2020-Present 245 78'), 9);
   assert.equal(brunoGoalsRank('no row here', 9), 9);
   assert.equal(brunoGoalsRank(null, 0), 0);
+});
+
+test('Bruno rankings: goal tables parse, and the ladders show the names either side of him', () => {
+  const allTimeMarkdown = [
+    '| 1. | [Rooney, Wayne](https://x) | ![Image](x) England | 2004-2017 | forward | 559 | 253 | 0.453 |',
+    '| 19. | [Cole, Andrew](https://x) | ![Image](x) England | 1995-2002 | forward | 275 | 121 | 0.440 |',
+    '| 20. | [Fernandes, Bruno](https://x) | ![Image](x) Portugal | 2020-Present* | midfielder | 349 | 118 | 0.338 |',
+    '| 21. | [Turnbull, Sandy](https://x) | ![Image](x) Scotland | 1906-1915 | forward | 247 | 101 | 0.409 |',
+  ].join('\n');
+  assert.deepEqual(parseAllTimeGoals(allTimeMarkdown), [
+    { name: 'Wayne Rooney', value: 253 },
+    { name: 'Andrew Cole', value: 121 },
+    { name: 'Bruno Fernandes', value: 118 },
+    { name: 'Sandy Turnbull', value: 101 },
+  ]);
+  const plText = '1.[Rooney, Wayne](https://x)![Image 1: England](x) England 2004-2017 393 183 0.466 9.[Fernandes, Bruno](https://x)![Image 2: Portugal](x) Portugal 2020-Present*245 78 0.318 10.[Cantona, Eric](https://x)![Image 3: France](x) France 1992-1997 143 64 0.448';
+  assert.deepEqual(parsePlGoals(plText), [
+    { name: 'Wayne Rooney', value: 183 },
+    { name: 'Bruno Fernandes', value: 78 },
+    { name: 'Eric Cantona', value: 64 },
+  ]);
+  const allTime = brunoAllTime(BRUNO_OVERVIEW);
+  const boards = brunoBoards(allTime, {
+    allGoals: parseAllTimeGoals(allTimeMarkdown),
+    plGoals: parsePlGoals(plText),
+  });
+  assert.deepEqual(boards.all.goals, [
+    { rank: 1, name: 'Wayne Rooney', value: 253 },
+    { rank: 2, name: 'Andrew Cole', value: 121 },
+    { rank: 3, name: 'Bruno Fernandes', value: 118 },
+    { rank: 4, name: 'Sandy Turnbull', value: 101 },
+  ]);
+  assert.deepEqual(boards.pl.goals.map((row) => [row.rank, row.name, row.value]), [
+    [1, 'Wayne Rooney', 183], [2, 'Bruno Fernandes', 78], [3, 'Eric Cantona', 64],
+  ]);
+  assert.deepEqual(boards.all.assists.find((row) => row.name === 'Bruno Fernandes'), { rank: 4, name: 'Bruno Fernandes', value: 115 });
+  assert.deepEqual(boards.pl.assists.find((row) => row.name === 'Bruno Fernandes'), { rank: 4, name: 'Bruno Fernandes', value: 77 });
+  assert.deepEqual(boards.all.ga.find((row) => row.name === 'Bruno Fernandes'), { rank: 4, name: 'Bruno Fernandes', value: 233, detail: '118G 115A' });
+  assert.deepEqual(boards.pl.ga.find((row) => row.name === 'Bruno Fernandes'), { rank: 4, name: 'Bruno Fernandes', value: 155, detail: '78G 77A' });
+  assert.deepEqual(boards.all.ga.slice(0, 5).map((row) => row.name), ['Ryan Giggs', 'Wayne Rooney', 'Paul Scholes', 'Bruno Fernandes', 'Cristiano Ronaldo']);
+  assert.deepEqual(boards.pl.ga.map((row) => row.name), ['Wayne Rooney', 'Ryan Giggs', 'Paul Scholes', 'Bruno Fernandes', 'David Beckham', 'Cristiano Ronaldo']);
+  // A failed goals-page read keeps the last saved goal ladders and updates Bruno's place in them.
+  const kept = brunoBoards(allTime, { previous: boards });
+  assert.deepEqual(kept.all.goals, boards.all.goals);
+  assert.deepEqual(kept.pl.goals, boards.pl.goals);
 });

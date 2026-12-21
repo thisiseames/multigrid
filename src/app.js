@@ -21835,7 +21835,7 @@ function ordinalPlace(value) {
 }
 
 /** Bruno's all-time United numbers: Premier League and all competitions, with his place in the club lists. */
-function brunoAllTimeCard(bruno, { player = null, showHead = true } = {}) {
+function brunoAllTimeCard(bruno, { player = null, showHead = true, onOpen = null } = {}) {
   const pl = bruno?.pl;
   const all = bruno?.all;
   if (!pl || !all) return null;
@@ -21845,7 +21845,7 @@ function brunoAllTimeCard(bruno, { player = null, showHead = true } = {}) {
   const block = (title, data, scope) => el('div', { class: 'bruno-block' },
     el('div', { class: 'bruno-block-head' },
       el('b', { textContent: title }),
-      el('span', { class: 'bruno-ranks', textContent: `${ordinalPlace(data.goalsRank)} ${scope} goals · ${ordinalPlace(data.assistsRank)} ${scope} assists` })),
+      el('span', { class: 'bruno-ranks', textContent: `${ordinalPlace(data.goalsRank)} ${scope} goals · ${ordinalPlace(data.assistsRank)} ${scope} assists · ${ordinalPlace(data.gaRank)} G+A` })),
     el('div', { class: 'bruno-stats' },
       stat(data.goals, 'Goals'), stat(data.assists, 'Assists'), stat(data.ga, 'G+A')));
   const head = showHead ? el('div', { class: 'bruno-head' },
@@ -21853,12 +21853,88 @@ function brunoAllTimeCard(bruno, { player = null, showHead = true } = {}) {
     el('div', { class: 'bruno-id' },
       el('span', { class: 'bruno-kicker', textContent: 'All-time · Man Utd' }),
       el('b', { class: 'bruno-name', textContent: 'Bruno Fernandes' }),
-      el('small', { class: 'bruno-sub', textContent: 'Goals, assists & G+A' }))) : null;
-  return el('section', { class: `bruno-alltime${showHead ? '' : ' is-in-card'}`, aria: { label: 'Bruno Fernandes all-time Manchester United stats' } },
+      el('small', { class: 'bruno-sub', textContent: 'Goals, assists & G+A' })),
+    onOpen ? el('span', { class: 'bruno-open-hint', textContent: 'Rankings ›' }) : null) : null;
+  const props = {
+    class: `bruno-alltime${showHead ? '' : ' is-in-card'}${onOpen ? ' is-clickable' : ''}`,
+    aria: { label: onOpen ? 'Bruno Fernandes all-time Manchester United stats — open full rankings' : 'Bruno Fernandes all-time Manchester United stats' },
+  };
+  if (onOpen) {
+    props.role = 'button';
+    props.tabIndex = 0;
+    props.on = {
+      click: onOpen,
+      keydown(event) {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        onOpen();
+      },
+    };
+  }
+  return el('section', props,
     head,
     el('div', { class: 'bruno-grid' },
       block('Premier League', pl, 'PL'),
-      block('All competitions', all, 'club')));
+      block('All competitions', all, 'club')),
+    el('p', { class: 'bruno-foot', textContent: 'Ranks: all-time goals; assists & G+A since 1992–93.' }));
+}
+
+let brunoBoardData = null;
+let brunoBoardScope = 'all';
+
+/** The opened Bruno rankings: Goals, Assists and G+A ladders with the names around him. */
+function drawBrunoBoard() {
+  const body = $('list-body');
+  if (!body) return;
+  const data = brunoBoardData;
+  if (!data?.boards?.[brunoBoardScope]) {
+    body.replaceChildren(el('p', { class: 'xd-quiet', textContent: 'Rankings aren’t available yet.' }));
+    return;
+  }
+  const board = data.boards[brunoBoardScope];
+  const scopeButton = (key, label) => el('button', {
+    type: 'button', role: 'tab', class: `bruno-board-tab${brunoBoardScope === key ? ' is-on' : ''}`,
+    aria: { selected: String(brunoBoardScope === key) }, textContent: label,
+    on: {
+      click() {
+        if (brunoBoardScope === key) return;
+        brunoBoardScope = key;
+        drawBrunoBoard();
+      },
+    },
+  });
+  const tabs = el('div', { class: 'bruno-board-switch', role: 'tablist', aria: { label: 'Competition' } },
+    scopeButton('all', 'All competitions'), scopeButton('pl', 'Premier League'));
+  const columns = [['goals', 'Goals'], ['assists', 'Assists'], ['ga', 'G+A']].map(([key, title]) => {
+    const rows = board[key] || [];
+    const at = rows.findIndex((row) => row.name === 'Bruno Fernandes');
+    const shown = at < 0 ? rows.slice(0, 7) : rows.slice(Math.max(0, at - 3), at + 4);
+    return el('section', { class: 'bruno-board-col', aria: { label: `${title} rankings` } },
+      el('h4', { class: 'bruno-board-title', textContent: title }),
+      el('ol', { class: 'bruno-board-list' }, ...shown.map((row) => el('li', {
+        class: `bruno-board-row${row.name === 'Bruno Fernandes' ? ' is-bruno' : ''}`,
+        title: row.detail ? `${row.name} · ${row.detail}` : `${row.name} · ${row.value}`,
+      },
+      el('span', { class: 'bruno-board-rank', textContent: String(row.rank) }),
+      el('span', { class: 'bruno-board-name' },
+        el('b', { textContent: row.name }),
+        row.detail ? el('small', { textContent: row.detail }) : null),
+      el('span', { class: 'bruno-board-value', textContent: String(row.value) })))));
+  });
+  body.replaceChildren(
+    el('div', { class: 'bruno-board-top' },
+      tabs,
+      el('p', { class: 'bruno-board-note', textContent: 'Where Bruno sits, with the names either side. All competitions includes the league, cups and Europe.' })),
+    el('div', { class: 'bruno-board-grid' }, ...columns),
+    el('p', { class: 'bruno-board-foot', textContent: 'Goals: all-time club records. Assists and G+A: Premier League era (assists before 1992–93 weren’t recorded). Updated hourly from ESPN and club record pages.' }));
+  body.scrollTop = 0;
+}
+
+function openBrunoBoard(bruno) {
+  brunoBoardData = bruno || teamCache?.bruno || null;
+  brunoBoardScope = 'all';
+  openList('Bruno Fernandes · All-time', el('div', { class: 'bruno-board' }));
+  drawBrunoBoard();
 }
 
 function renderTeamDesk(body, desk) {
@@ -21871,7 +21947,10 @@ function renderTeamDesk(body, desk) {
   const shownContract = contracts.find((group) => group.year === teamYear) ?? contracts[0] ?? null;
   const next = md?.next;
   const nextLine = next ? `${next.home.name} v ${next.away.name} · ${dayLabel(next.start)} ${clock(next.start)}` : '';
-  const brunoCard = brunoAllTimeCard(desk.bruno, { player: players.find((player) => isBrunoFernandes(player)) || null });
+  const brunoCard = desk.bruno ? brunoAllTimeCard(desk.bruno, {
+    player: players.find((player) => isBrunoFernandes(player)) || null,
+    onOpen: () => openBrunoBoard(desk.bruno),
+  }) : null;
 
   body.replaceChildren(
     el('div', { class: 'tdesk-hero' },
@@ -22997,8 +23076,8 @@ function playerCard(player, context, squad) {
       facts.length ? el('div', { class: 'pc-facts' }, ...facts) : null));
 
     if (isBrunoFernandes(squad)) {
-      const allTime = brunoAllTimeCard(desk?.bruno, { showHead: false });
-      if (allTime) sections.push(playerSection('All-time', 'Man Utd', allTime));
+      const allTime = brunoAllTimeCard(desk?.bruno, { showHead: false, onOpen: () => openBrunoBoard(desk?.bruno) });
+      if (allTime) sections.push(playerSection('All-time', 'Man Utd · tap for rankings', allTime));
     }
 
     if (Array.isArray(squad.recent) && squad.recent.length) {

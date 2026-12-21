@@ -215,6 +215,33 @@ export const BRUNO_FERNANDES = {
   assistsAbove: { all: [270, 142, 121], pl: [162, 103, 80] },
 };
 
+/**
+ * Club leaderboards around Bruno, used by the opened rankings view. Goals are read live from
+ * mufcinfo; assists and G+A (Premier League era, where assists are recorded) are the settled
+ * lists around him. Each G+A row keeps its goals and assists so the split can be shown.
+ */
+export const BRUNO_LEADERBOARDS = {
+  allAssists: [
+    { name: 'Ryan Giggs', value: 270 }, { name: 'Wayne Rooney', value: 142 }, { name: 'David Beckham', value: 121 },
+    { name: 'Paul Scholes', value: 82 }, { name: 'Marcus Rashford', value: 78 }, { name: 'Bobby Charlton', value: 77 },
+    { name: 'Cristiano Ronaldo', value: 73 }, { name: 'Nani', value: 65 }, { name: 'Eric Cantona', value: 63 },
+  ],
+  plAssists: [
+    { name: 'Ryan Giggs', value: 162 }, { name: 'Wayne Rooney', value: 103 }, { name: 'David Beckham', value: 80 },
+    { name: 'Eric Cantona', value: 56 }, { name: 'Paul Scholes', value: 55 },
+  ],
+  allGa: [
+    { name: 'Ryan Giggs', goals: 168, assists: 270 }, { name: 'Wayne Rooney', goals: 253, assists: 142 },
+    { name: 'Paul Scholes', goals: 155, assists: 82 }, { name: 'Cristiano Ronaldo', goals: 145, assists: 73 },
+    { name: 'Marcus Rashford', goals: 138, assists: 78 }, { name: 'David Beckham', goals: 85, assists: 121 },
+  ],
+  plGa: [
+    { name: 'Wayne Rooney', goals: 183, assists: 103 }, { name: 'Ryan Giggs', goals: 109, assists: 162 },
+    { name: 'Paul Scholes', goals: 107, assists: 55 }, { name: 'David Beckham', goals: 62, assists: 80 },
+    { name: 'Cristiano Ronaldo', goals: 103, assists: 37 },
+  ],
+};
+
 /** Sum Bruno's current-season United splits from ESPN's athlete overview: Premier League and all comps. */
 export function brunoSeasonFromOverview(overview, teamId = BRUNO_FERNANDES.teamId) {
   const statistics = overview?.statistics;
@@ -272,6 +299,10 @@ export function brunoAllTime(overview, { allTimeGoalsRank = 20, plGoalsRank = 9,
   const pl = { goals: base.pl.goals + season.pl.goals, assists: base.pl.assists + season.pl.assists };
   const all = { goals: base.all.goals + season.all.goals, assists: base.all.assists + season.all.assists };
   const rank = (total, above) => 1 + above.filter((value) => value > total).length;
+  const gaRank = (rows, goals, assists) => 1 + rows.filter((row) => {
+    const ga = row.goals + row.assists;
+    return ga > goals + assists || (ga === goals + assists && row.goals > goals);
+  }).length;
   return {
     season: currentSeason,
     base: { pl: { ...base.pl }, all: { ...base.all } },
@@ -279,11 +310,13 @@ export function brunoAllTime(overview, { allTimeGoalsRank = 20, plGoalsRank = 9,
       ...pl, ga: pl.goals + pl.assists,
       goalsRank: Math.max(1, Number(plGoalsRank) || 9),
       assistsRank: rank(pl.assists, BRUNO_FERNANDES.assistsAbove.pl),
+      gaRank: gaRank(BRUNO_LEADERBOARDS.plGa, pl.goals, pl.assists),
     },
     all: {
       ...all, ga: all.goals + all.assists,
       goalsRank: Math.max(1, Number(allTimeGoalsRank) || 20),
       assistsRank: rank(all.assists, BRUNO_FERNANDES.assistsAbove.all),
+      gaRank: gaRank(BRUNO_LEADERBOARDS.allGa, all.goals, all.assists),
     },
   };
 }
@@ -293,4 +326,86 @@ export function brunoGoalsRank(text, fallback = 0) {
   const found = String(text || '').match(/(\d+)\.(?:\s*\|\s*|\s*)\[Fernandes,\s*Bruno\]/i);
   const value = found ? Number(found[1]) : 0;
   return Number.isFinite(value) && value > 0 ? value : fallback;
+}
+
+/** "Fernandes, Bruno" -> "Bruno Fernandes". */
+const naturalName = (value) => {
+  const parts = String(value || '').split(',').map((part) => part.trim()).filter(Boolean);
+  return parts.length > 1 ? `${parts.slice(1).join(' ')} ${parts[0]}` : parts[0] || '';
+};
+
+/** The top of mufcinfo's all-time goalscorers table → [{ name, value }] in its order. */
+export function parseAllTimeGoals(markdown, limit = 30) {
+  const rows = [];
+  const pattern = /\|\s*(\d+)\.\s*\|\s*\[([^\]]+)\]\([^)]+\)[^|]*\|[^|]*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|/g;
+  for (const found of String(markdown || '').matchAll(pattern)) {
+    rows.push({ rank: Number(found[1]), name: naturalName(found[2]), value: Number(found[6]) });
+  }
+  return rows.sort((a, b) => a.rank - b.rank).slice(0, limit).map(({ name, value }) => ({ name, value }));
+}
+
+/** The top of mufcinfo's Premier League goalscorers page (one-line rows) → [{ name, value }]. */
+export function parsePlGoals(text, limit = 20) {
+  const source = String(text || '');
+  const markers = [...source.matchAll(/(\d+)\.\[([^\]]+)\]\([^)]+\)/g)];
+  const rows = [];
+  const seen = new Set();
+  for (let index = 0; index < markers.length; index += 1) {
+    const marker = markers[index];
+    const rank = Number(marker[1]);
+    if (!rank || seen.has(rank)) continue;
+    const chunk = source.slice(marker.index + marker[0].length, markers[index + 1]?.index ?? source.length)
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ');
+    const tail = chunk.match(/(\d+)\s+(\d+)\s+([\d.]+)\s*$/);
+    if (!tail) continue;
+    seen.add(rank);
+    rows.push({ rank, name: naturalName(marker[2]), value: Number(tail[2]) });
+  }
+  return rows.sort((a, b) => a.rank - b.rank).slice(0, limit).map(({ name, value }) => ({ name, value }));
+}
+
+/**
+ * The six ladders for the opened Rankings view: all competitions and Premier League, each for
+ * Goals, Assists and G+A. Goal ladders use the mufcinfo rows (or last saved rows if that read
+ * failed); assists and G+A use the settled lists around Bruno, with Bruno's live totals inserted.
+ * G+A uses the Premier League era because pre-1992 assists weren't recorded.
+ */
+export function brunoBoards(bruno, { allGoals = [], plGoals = [], previous = null } = {}) {
+  if (!bruno?.pl || !bruno?.all) return previous || null;
+  const goalBoard = (rows, fallbackRows, live) => {
+    const source = rows?.length ? rows : (fallbackRows || []);
+    const prepared = source.map((row, index) => ({ name: row.name, value: Number(row.value) || 0, order: index }));
+    const found = prepared.find((row) => row.name === 'Bruno Fernandes');
+    if (found) found.value = live;
+    else prepared.push({ name: 'Bruno Fernandes', value: live, order: prepared.length });
+    return prepared.sort((a, b) => (b.value - a.value) || (a.order - b.order))
+      .map((row, index) => ({ rank: index + 1, name: row.name, value: row.value }));
+  };
+  const assistBoard = (rows, live) => {
+    const prepared = rows.map((row) => ({ name: row.name, value: row.value }));
+    prepared.push({ name: 'Bruno Fernandes', value: live });
+    return prepared.sort((a, b) => (b.value - a.value) || a.name.localeCompare(b.name))
+      .map((row, index) => ({ rank: index + 1, name: row.name, value: row.value }));
+  };
+  const gaBoard = (rows, liveGoals, liveAssists) => {
+    const prepared = rows.map((row) => ({ name: row.name, goals: row.goals, assists: row.assists }));
+    prepared.push({ name: 'Bruno Fernandes', goals: liveGoals, assists: liveAssists });
+    return prepared
+      .map((row) => ({ ...row, value: row.goals + row.assists }))
+      .sort((a, b) => (b.value - a.value) || (b.goals - a.goals) || a.name.localeCompare(b.name))
+      .map((row, index) => ({ rank: index + 1, name: row.name, value: row.value, detail: `${row.goals}G ${row.assists}A` }));
+  };
+  const previousGoals = (scope) => (previous?.[scope]?.goals || []).map((row) => ({ name: row.name, value: row.value }));
+  return {
+    all: {
+      goals: goalBoard(allGoals, previousGoals('all'), bruno.all.goals),
+      assists: assistBoard(BRUNO_LEADERBOARDS.allAssists, bruno.all.assists),
+      ga: gaBoard(BRUNO_LEADERBOARDS.allGa, bruno.all.goals, bruno.all.assists),
+    },
+    pl: {
+      goals: goalBoard(plGoals, previousGoals('pl'), bruno.pl.goals),
+      assists: assistBoard(BRUNO_LEADERBOARDS.plAssists, bruno.pl.assists),
+      ga: gaBoard(BRUNO_LEADERBOARDS.plGa, bruno.pl.goals, bruno.pl.assists),
+    },
+  };
 }

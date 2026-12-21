@@ -4,7 +4,7 @@
 
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { brunoAllTime, brunoGoalsRank, loansFromTransfers, mergeSquad, parseFplRecent, parseTransfermarktSquad } from '../src/team.js';
+import { brunoAllTime, brunoBoards, brunoGoalsRank, loansFromTransfers, mergeSquad, parseAllTimeGoals, parseFplRecent, parsePlGoals, parseTransfermarktSquad } from '../src/team.js';
 
 const OUT = new URL('../team.json', import.meta.url);
 const TRANSFERS = new URL('../transfers.json', import.meta.url);
@@ -55,7 +55,13 @@ async function main() {
   // keeps last hour's numbers; failed rank pages keep the last known place.
   const brunoRankAll = brunoGoalsRank(allTimeGoalsPage, previous.bruno?.all?.goalsRank || 20);
   const brunoRankPl = brunoGoalsRank(plGoalsPage, previous.bruno?.pl?.goalsRank || 9);
-  const bruno = brunoAllTime(brunoOverview, { allTimeGoalsRank: brunoRankAll, plGoalsRank: brunoRankPl, fallback: previous.bruno ?? null });
+  const brunoBase = brunoAllTime(brunoOverview, { allTimeGoalsRank: brunoRankAll, plGoalsRank: brunoRankPl, fallback: previous.bruno ?? null });
+  const brunoLadders = brunoBase ? brunoBoards(brunoBase, {
+    allGoals: parseAllTimeGoals(allTimeGoalsPage ?? ''),
+    plGoals: parsePlGoals(plGoalsPage ?? ''),
+    previous: previous.bruno?.boards ?? null,
+  }) : null;
+  const bruno = brunoBase ? { ...brunoBase, ...(brunoLadders ? { boards: brunoLadders } : {}) } : previous.bruno ?? null;
   let transfers = {};
   try { transfers = JSON.parse(fs.readFileSync(TRANSFERS, 'utf8')); } catch { /* the transfer job hasn't run yet */ }
 
