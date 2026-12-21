@@ -1,5 +1,5 @@
 {
- "updated": 1797820760592,
+ "updated": 1797822378571,
  "games": {
   "401873124": {
    "league": "NFL",
@@ -802,19 +802,6 @@
     }
    ]
   },
-  "401910129": {
-   "league": "NBA",
-   "title": "Timberwolves 118–121 Lakers",
-   "start": 1797475620000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "1spaRRJSMa0",
-     "title": "LAKERS at TIMBERWOLVES | FULL GAME HIGHLIGHTS | December 16, 2026",
-     "rank": 3.5
-    }
-   ]
-  },
   "401910130": {
    "league": "NBA",
    "title": "Pacers 100–108 Trail Blazers",
@@ -1217,13 +1204,13 @@
      "rank": 3.5
     },
     {
-     "id": "HTvdQrgezbE",
-     "title": "Fred VanVleet (22 points) Highlights vs. Toronto Raptors",
-     "rank": 0.5
+     "id": "GLlYiVXbKOg",
+     "title": "Houston Rockets vs. Toronto Raptors | NBA Highlights",
+     "rank": 3
     },
     {
-     "id": "NynQd-US6yc",
-     "title": "Tari Eason (13 points) Highlights vs. Toronto Raptors",
+     "id": "HTvdQrgezbE",
+     "title": "Fred VanVleet (22 points) Highlights vs. Toronto Raptors",
      "rank": 0.5
     }
    ]
@@ -1292,14 +1279,36 @@
    "title": "Hawks 110–120 Thunder",
    "start": 1797811200000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "RgiMXr16zQ8",
+     "title": "OKC Thunder at Atlanta Hawks | Game Highlights | December 20, 2026",
+     "rank": 2
+    }
+   ]
   },
   "401910155": {
    "league": "NBA",
    "title": "Pelicans 96–109 Spurs",
    "start": 1797811200000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "DEgEd0Gkr5w",
+     "title": "SPURS at PELICANS | FULL GAME HIGHLIGHTS | December 20, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "dVoU8TbmQOg",
+     "title": "Highlights: Spurs Win on The Road in New Orleans!",
+     "rank": 1.5
+    },
+    {
+     "id": "GSADc1qgQjk",
+     "title": "Zion Williamson Highlights vs. San Antonio Spurs 12/20/2026",
+     "rank": 1
+    }
+   ]
   },
   "401932186": {
    "league": "Carabao Cup",
