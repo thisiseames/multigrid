@@ -1,5 +1,5 @@
 {
- "updated": 1797825553379,
+ "updated": 1797827108435,
  "games": {
   "401873124": {
    "league": "NFL",
@@ -257,6 +257,13 @@
      "rank": 0.5
     }
    ]
+  },
+  "401873138": {
+   "league": "NFL",
+   "title": "Vikings 24–27 Lions",
+   "start": 1797816000000,
+   "sources": "feeds",
+   "videos": []
   },
   "401874777": {
    "league": "Serie A",
