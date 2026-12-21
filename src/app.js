@@ -62,7 +62,7 @@ import { loadMarkets, showMarkets } from './markets.js';
 import { isDarts, loadPPV, todayPPV } from './ppv.js';
 import { loadDaddyLive } from './daddylive.js';
 import { loadZlive as loadZliveManifest, zliveEmbed } from './zlive.js';
-import { filterYouTubePodcasts, followedShowInput, isApplePodcastShowInput, isPodcastShowInput, isYouTubePodcastInput, loadPodcastCharts, loadYouTubePodcasts, lookupShowEpisodes, sameShowName, searchEpisodes, searchShows, showIdFromInput, youTubePodcastIdFromInput, youTubePodcastInput } from './podcasts.js';
+import { filterYouTubePodcasts, followedShowInput, isApplePodcastShowInput, isPodcastShowInput, isYouTubePodcastInput, loadPodcastCharts, loadYouTubePodcasts, lookupShowEpisodes, sameShowName, searchEpisodes, searchShows, showIdFromInput, showNameKey, youTubePodcastIdFromInput, youTubePodcastInput } from './podcasts.js';
 import { POPULAR_KINDS, loadPopular, popularChoice, popularList } from './popular.js';
 import { audioInput, channelFavoriteInput, episodeOf, episodePage, isBlockedMixedContent, isYouTubeChannelPage, orderPlaylist, parseSource, playlistInput, PLAYLIST_LIMIT, readerInput } from './sources.js';
 import { atlanticMovieUrl, atlanticUrl, cinejoyUrl, flexUrl, movieLink, movieUrl, SERIES_SOURCE_LABELS, seriesLink, seriesSearchUrl } from './series-sources.js';
@@ -9158,7 +9158,7 @@ function refreshFavorites() {
   syncLiveButton();
   syncMusicButton();
   if ($('source-dialog').open) renderAddFavorites($('source-favorites'), () => sourceTarget);
-  if (podcastsPageOpen && !podcastsDetail && podcastsTab === 'following') buildPodcastsPage({ keepScroll: true });
+  if (podcastsPageOpen && !podcastsDetail && (podcastsTab === 'latest' || podcastsTab === 'following')) buildPodcastsPage({ keepScroll: true });
 }
 
 const REELS_FOLDER = 'REELS';
@@ -10588,9 +10588,9 @@ const YOUTUBE_PAGE_TABS = {
 const ytPageSearch = { query: '', status: 'idle', videos: [], error: '', token: 0, timer: 0 };
 const YOUTUBE_PAGE_UPLOAD_LIMIT = 100;
 
-/* ---------- Podcasts full page (like Music): Following, Continue, Charts, Search ---------- */
+/* ---------- Podcasts full page (like Music): Latest, Following, Continue, Charts, Search ---------- */
 let podcastsPageOpen = false;
-let podcastsTab = 'following';
+let podcastsTab = 'latest';
 let podcastsDetail = null; // { kind: 'apple' | 'reader' | 'youtube', show?, name? }
 let podcastsChartData = null;
 let podcastsChartLoaded = false;
@@ -10600,9 +10600,13 @@ let podcastsYtLoaded = false;
 let podcastsYtBusy = false;
 let podcastIndexBusy = false;
 let podcastIndexAsked = false;
+let podcastIndexFailed = false;
 let podcastShowTimer = 0;
+let podcastLatestRedraw = 0;
 let podcastsContinueTimer = 0;
+const PODCAST_LATEST_LIMIT = 100;
 const PODCAST_TABS = {
+  latest: { label: 'Latest', icon: 'today' },
   following: { label: 'Following', icon: 'star' },
   continue: { label: 'Continue', icon: 'history' },
   charts: { label: 'Charts', icon: 'radio' },
@@ -10648,6 +10652,7 @@ function podcastArtBox(image, cls) {
 function refreshPodcastIndex(force = false) {
   if (podcastIndexBusy) return;
   podcastIndexBusy = true;
+  podcastIndexFailed = false;
   loadIndex(force || !podcastIndexAsked).then((data) => {
     podcastIndexAsked = true;
     const episodes = (data?.items ?? []).filter((item) => item.kind === 'podcast' && item.audio).sort((a, b) => b.time - a.time);
@@ -10659,7 +10664,12 @@ function refreshPodcastIndex(force = false) {
         || (!podcastsDetail && (podcastsTab === 'following' || podcastsTab === 'continue'));
       if (affects) buildPodcastsPage({ keepScroll: true });
     }
-  }).catch(() => {}).finally(() => { podcastIndexBusy = false; });
+  }).catch(() => {
+    podcastIndexFailed = true;
+  }).finally(() => {
+    podcastIndexBusy = false;
+    if (podcastsPageOpen && !podcastsDetail && podcastsTab === 'latest') buildPodcastsPage({ keepScroll: true });
+  });
 }
 function ensurePodcastCharts(force = false) {
   if (podcastsChartBusy || (podcastsChartLoaded && !force)) return;
@@ -10688,7 +10698,7 @@ function ensurePodcastYouTube(force = false) {
     podcastsYtBusy = false;
     if (!podcastsPageOpen) return;
     if (!podcastsDetail) {
-      if (podcastsTab === 'charts' || podcastsTab === 'following') buildPodcastsPage({ keepScroll: true });
+      if (podcastsTab === 'latest' || podcastsTab === 'charts' || podcastsTab === 'following') buildPodcastsPage({ keepScroll: true });
       else if (podcastsTab === 'search' && podSearch.source === 'youtube') podcastSearchRefresh?.();
     } else if (podcastsDetail.kind === 'youtube') buildPodcastsPage({ keepScroll: true });
   });
@@ -10743,6 +10753,161 @@ function podcastShowCard({ name, art, sub, onOpen }) {
   return el('li', {}, el('button', { type: 'button', class: 'podcast-show-card', title: `Open ${name}`, on: { click: onOpen } },
     podcastArtBox(art, 'podcast-art-box podcast-show-art'),
     el('span', { class: 'podcast-show-text' }, el('b', { textContent: name, title: name }), el('small', { textContent: sub || 'Podcast' }))));
+}
+function podcastLatestFeed() {
+  const items = [];
+  const seen = new Set();
+  const titleKey = (value) => String(value || '').toLocaleLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const add = (item) => {
+    if (!item?.title) return;
+    const key = `${showNameKey(item.source)}|${titleKey(item.title)}`;
+    if (!key.startsWith('|') && seen.has(key)) return;
+    if (!key.startsWith('|')) seen.add(key);
+    items.push(item);
+  };
+  for (const show of followedShows()) {
+    const cached = itunesShows.get(show.id);
+    for (const episode of cached?.episodes || []) add({ ...episode, source: show.name || episode.source, kind: 'audio' });
+  }
+  for (const show of followedYouTubePodcasts()) {
+    const data = resolvedYouTubeShow(show.show);
+    for (const episode of data.episodes || []) {
+      if (!episode?.id || !episode?.title) continue;
+      add({
+        id: `yt:${episode.id}`, title: episode.title, source: show.name || data.name || 'YouTube', kind: 'youtube',
+        youtubeId: episode.id, image: episode.image || `https://i.ytimg.com/vi/${encodeURIComponent(episode.id)}/hqdefault.jpg`,
+        time: Number(episode.time) || 0, length: 0, audio: '',
+      });
+    }
+  }
+  for (const episode of podEpisodes) add({ ...episode, kind: 'audio' });
+  return items.sort((a, b) => (Number(b.time) || 0) - (Number(a.time) || 0)).slice(0, PODCAST_LATEST_LIMIT);
+}
+function schedulePodcastLatestRedraw() {
+  clearTimeout(podcastLatestRedraw);
+  podcastLatestRedraw = setTimeout(() => {
+    podcastLatestRedraw = 0;
+    if (podcastsPageOpen && !podcastsDetail && podcastsTab === 'latest') buildPodcastsPage({ keepScroll: true });
+  }, 180);
+}
+function ensurePodcastLatestApple() {
+  const pending = followedShows().filter((show) => {
+    const cached = itunesShows.get(show.id);
+    const fresh = cached && Date.now() - cached.at < ITUNES_SHOW_TTL;
+    if (fresh) return false;
+    const asked = itunesAsks.get(show.id);
+    return asked !== 'loading' && asked !== 'error';
+  });
+  if (!pending.length) return;
+  for (const show of pending) itunesAsks.set(show.id, 'loading');
+  let next = 0;
+  const work = async () => {
+    while (next < pending.length) {
+      const show = pending[next++];
+      try {
+        const episodes = await lookupShowEpisodes(show.id);
+        itunesShows.set(show.id, { at: Date.now(), episodes });
+        itunesAsks.delete(show.id);
+      } catch {
+        itunesAsks.set(show.id, 'error');
+      }
+      schedulePodcastLatestRedraw();
+    }
+  };
+  Promise.all(Array.from({ length: Math.min(3, pending.length) }, work));
+}
+function podcastLatestStatus() {
+  const followed = followedShows();
+  const youtube = followedYouTubePodcasts();
+  let appleLoading = 0;
+  let appleFailed = 0;
+  for (const show of followed) {
+    const cached = itunesShows.get(show.id);
+    const fresh = cached && Date.now() - cached.at < ITUNES_SHOW_TTL;
+    const asked = itunesAsks.get(show.id);
+    if (asked === 'loading') appleLoading += 1;
+    else if (asked === 'error') appleFailed += 1;
+    else if (!fresh && !asked) appleLoading += 1;
+  }
+  return {
+    followed, youtube, readerCount: readerShows().length,
+    appleLoading, appleFailed,
+    ytLoading: youtube.length > 0 && !podcastsYtLoaded,
+    ytFailed: youtube.length > 0 && podcastsYtLoaded && !podcastsYtData,
+    readerLoading: podcastIndexBusy || (!podcastIndexAsked && !podcastIndexFailed),
+    readerFailed: !podcastIndexAsked && podcastIndexFailed,
+  };
+}
+function podcastLatestRetry() {
+  for (const show of followedShows()) if (itunesAsks.get(show.id) === 'error') itunesAsks.delete(show.id);
+  if (followedYouTubePodcasts().length && (!podcastsYtLoaded || !podcastsYtData)) {
+    podcastsYtLoaded = false;
+    ensurePodcastYouTube(true);
+  }
+  if (podcastIndexFailed) {
+    podcastIndexAsked = false;
+    podcastIndexFailed = false;
+    refreshPodcastIndex(true);
+  }
+  ensurePodcastLatestApple();
+  buildPodcastsPage({ keepScroll: true });
+}
+function podcastLatestYouTubeRow(item) {
+  return el('li', {}, el('button', {
+    type: 'button', class: 'pod-ep podcast-yt-episode', title: item.title,
+    on: {
+      click() {
+        closePodcastsPage();
+        addStream(`https://www.youtube.com/watch?v=${encodeURIComponent(item.youtubeId)}`, { mode: 'add' }, item.title);
+      },
+    },
+  },
+  podcastArtBox(item.image || `https://i.ytimg.com/vi/${encodeURIComponent(item.youtubeId)}/hqdefault.jpg`, 'podcast-art-box podcast-yt-art'),
+  el('span', { class: 'pod-text' },
+    el('b', { class: 'pod-title', textContent: item.title }),
+    el('small', { class: 'pod-meta', textContent: [item.source, item.time ? dayLabel(item.time) : '', 'YouTube'].filter(Boolean).join(' · ') })),
+  el('span', { class: 'pod-state pod-yt-play' }, icon('play', 13), el('span', { textContent: 'Watch' }))));
+}
+function podcastLatestBody() {
+  ensurePodcastYouTube();
+  ensurePodcastLatestApple();
+  const status = podcastLatestStatus();
+  const items = podcastLatestFeed();
+  const loading = status.appleLoading + (status.ytLoading ? 1 : 0) + (status.readerLoading ? 1 : 0);
+  const failed = status.appleFailed + (status.ytFailed ? 1 : 0) + (status.readerFailed ? 1 : 0);
+  const emptyActions = () => el('div', { class: 'music-empty-actions' },
+    el('button', { type: 'button', class: 'music-play-album', textContent: 'Find a podcast', on: { click() { podcastsTab = 'search'; podcastsDetail = null; buildPodcastsPage(); } } }),
+    el('button', { type: 'button', class: 'music-retry', textContent: 'Browse charts', on: { click() { podcastsTab = 'charts'; podcastsDetail = null; buildPodcastsPage(); } } }));
+  if (!items.length) {
+    if (loading) return musicEmpty({ iconName: 'headphones', title: 'Loading latest episodes', text: 'Checking your followed shows and Reader feeds…' });
+    if (failed) {
+      return musicEmpty({
+        iconName: 'headphones', title: 'Couldn’t load episodes',
+        text: 'Some of your followed shows or Reader feeds didn’t answer.',
+        actions: el('div', { class: 'music-empty-actions' }, el('button', { type: 'button', class: 'music-play-album', textContent: 'Try again', on: { click: podcastLatestRetry } })),
+      });
+    }
+    if (!status.followed.length && !status.youtube.length && !status.readerCount) {
+      return musicEmpty({ iconName: 'headphones', title: 'No podcasts yet', text: 'Follow a show or search Apple Podcasts and YouTube to start listening.', actions: emptyActions() });
+    }
+    return musicEmpty({ iconName: 'headphones', title: 'No episodes yet', text: 'New episodes from your followed shows and Reader feeds will show up here.', actions: emptyActions() });
+  }
+  const notes = [];
+  if (status.appleLoading) notes.push(`Checking ${status.appleLoading} Apple show${status.appleLoading === 1 ? '' : 's'}…`);
+  if (status.ytLoading) notes.push('Checking YouTube podcasts…');
+  if (status.readerLoading) notes.push('Checking Reader feeds…');
+  if (status.appleFailed) notes.push(`${status.appleFailed} Apple show${status.appleFailed === 1 ? '' : 's'} couldn’t load`);
+  if (status.ytFailed) notes.push('YouTube podcasts couldn’t load');
+  if (status.readerFailed) notes.push('Reader feeds couldn’t load');
+  const note = notes.length ? el('div', { class: 'podcast-latest-status' },
+    el('span', { textContent: notes.join(' · ') }),
+    failed ? el('button', { type: 'button', class: 'text-button', textContent: 'Try again', on: { click: podcastLatestRetry } }) : null) : null;
+  return el('section', { class: 'music-artist-section' },
+    el('h3', { class: 'music-section-title', textContent: `Latest episodes · ${items.length}` }),
+    note,
+    el('ul', { class: 'pod-list podcast-episode-list' }, ...items.map((item) => (item.kind === 'youtube'
+      ? podcastLatestYouTubeRow(item)
+      : episodeRow(item, { art: true, show: true })))));
 }
 function podcastFollowingBody() {
   ensurePodcastCharts();
@@ -11097,14 +11262,16 @@ function buildPodcastsPage({ keepScroll = false } = {}) {
   const oldBody = page.querySelector('.music-body');
   const oldScroll = keepScroll && oldBody ? oldBody.scrollTop : 0;
   const detail = podcastsDetail;
-  const tab = PODCAST_TABS[podcastsTab] ? podcastsTab : 'following';
+  const tab = PODCAST_TABS[podcastsTab] ? podcastsTab : 'latest';
   const { followed, youtube, reader } = followedAndReaderShows();
   const followedCount = followed.length + youtube.length;
   const continueCount = podcastContinuePlaces().length;
-  const tabCount = { following: followedCount + reader.length, continue: continueCount, charts: 0, search: 0 };
-  let title = tab === 'following' ? 'Following' : tab === 'continue' ? 'Continue' : tab === 'charts' ? 'Charts' : 'Search';
-  let kicker = { following: 'YOUR PODCASTS', continue: 'KEEP LISTENING', charts: 'DISCOVER', search: 'DISCOVER' }[tab];
-  let subtitle = {
+  const latestCount = podcastLatestFeed().length;
+  const tabCount = { latest: latestCount, following: followedCount + reader.length, continue: continueCount, charts: 0, search: 0 };
+  let title = { latest: 'Latest', following: 'Following', continue: 'Continue', charts: 'Charts', search: 'Search' }[tab];
+  let kicker = { latest: 'NEW EPISODES', following: 'YOUR PODCASTS', continue: 'KEEP LISTENING', charts: 'DISCOVER', search: 'DISCOVER' }[tab];
+  const subtitle = {
+    latest: 'Newest episodes from your followed shows and Reader feeds, newest first.',
     following: `${followedCount} followed show${followedCount === 1 ? '' : 's'} · ${reader.length} from your Reader feeds`,
     continue: 'Episodes you are partway through; resume where you left off.',
     charts: 'Apple Top Shows, Trending Episodes and popular podcasts on YouTube.',
@@ -11120,6 +11287,15 @@ function buildPodcastsPage({ keepScroll = false } = {}) {
     title = detail.kind === 'reader' ? detail.name : detail.show?.name || 'Podcast';
     kicker = 'PODCAST';
     body = podcastDetailBody(detail);
+  } else if (tab === 'latest') {
+    if (!podcastIndexAsked && !podcastIndexBusy && !podcastIndexFailed) refreshPodcastIndex();
+    ensurePodcastYouTube();
+    ensurePodcastLatestApple();
+    heroGlow = podcastLatestFeed().find((item) => item.image)?.image || followed[0]?.art || youtube[0]?.art || podEpisodes[0]?.image || '';
+    heroActions = el('div', { class: 'music-hero-pills' },
+      el('button', { type: 'button', class: 'music-hero-action is-primary', title: 'Search podcasts', on: { click() { podcastsTab = 'search'; podcastsDetail = null; buildPodcastsPage(); } } }, icon('search', 16), el('span', { textContent: 'Find a podcast' })),
+      el('button', { type: 'button', class: 'music-hero-action', title: 'Followed shows', on: { click() { podcastsTab = 'following'; podcastsDetail = null; buildPodcastsPage(); } } }, icon('star', 16), el('span', { textContent: 'Following' })));
+    body = podcastLatestBody();
   } else if (tab === 'following') {
     ensurePodcastCharts();
     ensurePodcastYouTube();
@@ -11207,6 +11383,8 @@ function setPodcastsPageOpen(open, { focus = false } = {}) {
     buildPodcastsPage();
   } else {
     clearTimeout(podcastShowTimer);
+    clearTimeout(podcastLatestRedraw);
+    podcastLatestRedraw = 0;
     podcastsPageOpen = false;
     page.hidden = true;
     document.body.classList.remove('podcasts-page-open');

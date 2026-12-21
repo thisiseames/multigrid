@@ -7609,6 +7609,8 @@ body.is-phone .match-remind-button svg { width: 16px; height: 16px; }
 .pod-open-show:hover { background: rgba(255, 255, 255, .1); color: #fff; }
 .pod-open-show svg { width: 13px; height: 13px; }
 .podcast-section-note { margin: -6px 0 12px; font-size: 11.5px; color: rgba(255, 255, 255, .44); }
+.podcast-latest-status { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 10px; margin: -6px 0 12px; font-size: 11.5px; line-height: 1.45; color: rgba(255, 255, 255, .46); }
+.podcast-latest-status .text-button { font-size: 11.5px; font-weight: 650; color: #f5f5f7; }
 .podcast-muted { margin: 4px 0; font-size: 13.5px; line-height: 1.5; color: rgba(255, 255, 255, .55); }
 .podcast-load-error { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 .podcast-load-error p { margin: 0; font-size: 13.5px; color: rgba(255, 255, 255, .6); }
