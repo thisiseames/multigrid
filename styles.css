@@ -7673,3 +7673,66 @@ button.pod-art { padding: 0; border: 0; cursor: pointer; }
 .podcasts-page .music-artist-section ul.podcast-continue-list { display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding: 0; }
 .podcasts-page .music-artist-section ul.pod-list { display: block; grid-template-columns: none; padding: 0; }
 body.is-phone .podcasts-page .music-artist-section ul.podcast-show-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+
+/* =====================================================================
+   YouTube full page (same shell as Music/Podcasts: Latest, Channels,
+   Trending and Search).
+   ===================================================================== */
+#youtube-button.is-on { background: var(--hover); color: #fff; }
+.youtube-page .music-side-card b { font-size: 15px; }
+.yt-page-note { margin: -5px 0 14px; font-size: 12px; line-height: 1.45; color: rgba(255, 255, 255, .46); }
+.youtube-page ul.yt-upload-list { display: flex; flex-direction: column; align-items: stretch; gap: 8px; margin: 0; padding: 0; list-style: none; max-width: 1040px; }
+.youtube-page ul.yt-upload-list > li { list-style: none; margin: 0; padding: 0; }
+.yt-upload-main { width: 100%; display: flex; align-items: center; gap: 14px; padding: 10px 12px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, .06); background: rgba(255, 255, 255, .035); color: inherit; text-align: left; cursor: pointer; transition: background .16s ease, border-color .16s ease; }
+.yt-upload-main:hover, .yt-upload-main:focus-visible { background: rgba(255, 255, 255, .065); border-color: rgba(255, 255, 255, .13); }
+.yt-upload-art, .yt-trend-art, .yt-channel-art { position: relative; flex: none; overflow: hidden; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #25252e, #121216); color: rgba(255, 255, 255, .42); }
+.yt-upload-art { width: 168px; aspect-ratio: 16 / 9; border-radius: 12px; }
+.yt-upload-art img, .yt-trend-art img, .yt-channel-art img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s ease; }
+.yt-upload-art.is-icon svg, .yt-trend-art.is-icon svg, .yt-channel-art.is-icon svg { width: 28px; height: 28px; }
+.yt-upload-main:hover .yt-upload-art img { transform: scale(1.03); }
+.yt-upload-duration { position: absolute; right: 6px; bottom: 6px; padding: 1px 5px; border-radius: 4px; background: rgba(0, 0, 0, .78); color: #fff; font-size: 10.5px; font-weight: 700; line-height: 1.4; font-variant-numeric: tabular-nums; pointer-events: none; }
+.yt-upload-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.yt-upload-title { font-size: 15px; font-weight: 700; line-height: 1.3; color: #f5f5f7; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.yt-upload-meta { font-size: 12.5px; color: rgba(255, 255, 255, .52); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.yt-upload-go { flex: none; width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(255, 255, 255, .08); color: rgba(255, 255, 255, .8); transition: background .16s ease, color .16s ease; }
+.yt-upload-go svg { width: 14px; height: 14px; }
+.yt-upload-main:hover .yt-upload-go, .yt-upload-main:focus-visible .yt-upload-go { background: #f5f5f7; color: #09090b; }
+/* Channels */
+.youtube-page .music-artist-section ul.yt-channel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 22px 16px; margin: 0; padding: 0; list-style: none; }
+.yt-channel-card { width: 100%; display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; transition: transform .18s ease; }
+.yt-channel-card:hover, .yt-channel-card:focus-visible { transform: translateY(-3px); }
+.yt-channel-art { width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; box-shadow: 0 14px 32px rgba(0, 0, 0, .3), 0 0 0 1px rgba(255, 255, 255, .06); }
+.yt-channel-card:hover .yt-channel-art img, .yt-channel-card:focus-visible .yt-channel-art img { transform: scale(1.04); }
+.yt-channel-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 0 2px; }
+.yt-channel-text b { font-size: 14.5px; font-weight: 700; line-height: 1.25; color: #f5f5f7; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.yt-channel-text small { font-size: 12px; color: rgba(255, 255, 255, .5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Trending */
+.yt-trend-tabs { display: flex; gap: 8px; margin: 0 0 16px; padding: 0 0 4px; overflow-x: auto; scrollbar-width: none; }
+.yt-trend-tabs::-webkit-scrollbar { display: none; }
+.yt-trend-tab { flex: none; height: 34px; padding: 0 15px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .07); background: rgba(255, 255, 255, .06); color: rgba(255, 255, 255, .72); font: inherit; font-size: 12.5px; font-weight: 650; white-space: nowrap; cursor: pointer; }
+.yt-trend-tab:hover { color: #fff; background: rgba(255, 255, 255, .1); }
+.yt-trend-tab.is-on { background: #f5f5f7; color: #09090b; border-color: transparent; }
+.youtube-page .music-artist-section ul.yt-trend-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(262px, 1fr)); gap: 22px 16px; margin: 0; padding: 0; list-style: none; }
+.yt-trend-card { width: 100%; display: flex; flex-direction: column; align-items: stretch; gap: 9px; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; }
+.yt-trend-art { width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; box-shadow: 0 14px 32px rgba(0, 0, 0, .3), 0 0 0 1px rgba(255, 255, 255, .06); }
+.yt-trend-card:hover .yt-trend-art img, .yt-trend-card:focus-visible .yt-trend-art img { transform: scale(1.04); }
+.yt-trend-title { font-size: 14px; font-weight: 700; line-height: 1.3; color: #f5f5f7; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; padding: 0 2px; }
+.yt-trend-meta { font-size: 12px; color: rgba(255, 255, 255, .5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 2px; }
+/* Search reuses the Podcasts search controls; keep the results in the page list. */
+.youtube-page .podcast-search-panel { max-width: 1040px; }
+.youtube-page .podcast-search-controls { flex-wrap: nowrap; }
+.youtube-page .podcast-search-results .yt-upload-list { max-width: 1040px; }
+/* Phone */
+body.is-phone .youtube-page ul.yt-upload-list { gap: 10px; }
+body.is-phone .yt-upload-main { gap: 11px; padding: 8px; border-radius: 14px; }
+body.is-phone .yt-upload-art { width: 120px; border-radius: 10px; }
+body.is-phone .yt-upload-title { font-size: 13.5px; }
+body.is-phone .yt-upload-meta { font-size: 11.5px; }
+body.is-phone .yt-upload-go { display: none; }
+body.is-phone .youtube-page .music-artist-section ul.yt-channel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
+body.is-phone .yt-channel-art { border-radius: 12px; }
+body.is-phone .yt-channel-text b { font-size: 13.5px; }
+body.is-phone .yt-channel-text small { font-size: 11px; }
+body.is-phone .youtube-page .music-artist-section ul.yt-trend-grid { grid-template-columns: 1fr; gap: 18px; }
+body.is-phone .yt-trend-tabs { margin: 0 -16px 14px; padding: 0 16px 4px; }
+body.is-phone .youtube-page .podcast-search-controls { flex-wrap: wrap; }

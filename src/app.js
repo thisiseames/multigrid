@@ -10571,6 +10571,23 @@ function openPodcastBox(source = 'apple') {
 
 onPlacesChange(() => { if ($('source-dialog').open && addFolder === PODCASTS) fillAddFavorites($('source-favorites')); });
 
+/* ---------- YouTube full page (like Music and Podcasts): Latest, Channels, Trending, Search ---------- */
+let youtubePageOpen = false;
+let youtubePageTab = 'latest';
+let youtubePageCategory = '';
+let youtubeTrendBusy = false;
+let youtubeTrendTried = false;
+let youtubePageRedrawTimer = 0;
+let youtubeSearchRefresh = null;
+const YOUTUBE_PAGE_TABS = {
+  latest: { label: 'Latest', icon: 'youtube' },
+  channels: { label: 'Channels', icon: 'star' },
+  trending: { label: 'Trending', icon: 'compass' },
+  search: { label: 'Search', icon: 'search' },
+};
+const ytPageSearch = { query: '', status: 'idle', videos: [], error: '', token: 0, timer: 0 };
+const YOUTUBE_PAGE_UPLOAD_LIMIT = 100;
+
 /* ---------- Podcasts full page (like Music): Following, Continue, Charts, Search ---------- */
 let podcastsPageOpen = false;
 let podcastsTab = 'following';
@@ -11180,6 +11197,7 @@ function setPodcastsPageOpen(open, { focus = false } = {}) {
   if (!page) return;
   if (open) {
     if (musicPageOpen) closeMusicPage();
+    if (youtubePageOpen) closeYouTubePage();
     closePopovers();
     podcastsPageOpen = true;
     page.hidden = false;
@@ -15414,12 +15432,14 @@ async function checkFavUploads() {
       kept[ref] = { at: Date.now(), videos };
       try { localStorage.setItem(FY_KEY, JSON.stringify(kept)); } catch { /* kept for this visit */ }
       done += 1;
+      refreshYouTubePageSoon();
       if (!drawn && done >= Math.min(4, due.length)) { drawn = true; redraw(); }
       else redrawPanel();
     }
   } finally { fyChecking = false; }
   if (done && (!drawn || done > Math.min(4, due.length))) redraw();
   else redrawPanel();
+  refreshYouTubePageSoon();
   if (done && readerTab === 'Rundown' && !$('reader-menu').hidden && !readerStoryOpen) fillReader();
 }
 
@@ -15592,6 +15612,437 @@ function favUploadCards() {
     };
   });
 }
+
+/* YouTube page helpers: rows, channel cards, trending cards, search, and the page shell. */
+const ytPageDuration = (value) => {
+  if (typeof value === 'number' && Number.isFinite(value) && value > 0) {
+    const total = Math.round(value);
+    const h = Math.floor(total / 3600);
+    const m = Math.floor((total % 3600) / 60);
+    const s = total % 60;
+    return h ? `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}` : `${m}:${String(s).padStart(2, '0')}`;
+  }
+  return String(value ?? '').trim();
+};
+const ytPageViews = (views) => (Number(views) > 0 ? `${viewerCount(Number(views))} views` : '');
+function ytPageThumb(holder, id, fallbackIcon = 'play', baseClass = 'yt-upload-art') {
+  holder.className = baseClass;
+  if (!id) {
+    holder.classList.add('is-icon');
+    holder.replaceChildren(icon(fallbackIcon, 24));
+    return;
+  }
+  const img = el('img', { src: `https://i.ytimg.com/vi/${encodeURIComponent(id)}/mqdefault.jpg`, alt: '', loading: 'lazy', decoding: 'async', referrerPolicy: 'no-referrer' });
+  img.addEventListener('error', () => {
+    holder.className = `${baseClass} is-icon`;
+    holder.replaceChildren(icon(fallbackIcon, 24));
+  }, { once: true });
+  holder.append(img);
+}
+function playFromYouTubePage(video) {
+  closeYouTubePage();
+  addStream(`https://www.youtube.com/watch?v=${encodeURIComponent(video.id)}`, { mode: 'add' }, video.title || 'YouTube video');
+}
+function ytUploadRow(video, channelName, { search = false } = {}) {
+  const thumb = el('span', {});
+  ytPageThumb(thumb, video.id, 'play');
+  const badge = search ? (video.live ? 'LIVE' : '') : (uploadIsNew(video) ? 'New' : '');
+  if (badge) thumb.append(el('span', { class: 'youtube-new', textContent: badge }));
+  const duration = ytPageDuration(video.duration);
+  if (duration) thumb.append(el('span', { class: 'yt-upload-duration', textContent: duration }));
+  const name = channelName || video.channel || 'YouTube';
+  const meta = [name, search ? video.views : '', search ? video.published : uploadWhen(video)].filter(Boolean).join(' · ');
+  const title = video.title || 'YouTube video';
+  return el('li', {},
+    el('button', {
+      type: 'button', class: 'yt-upload-main', title,
+      aria: { label: `${title}${name ? ` — ${name}` : ''}` },
+      on: { click() { playFromYouTubePage(video); } },
+    },
+    thumb,
+    el('span', { class: 'yt-upload-text' },
+      el('b', { class: 'yt-upload-title', textContent: title }),
+      el('small', { class: 'yt-upload-meta', textContent: meta })),
+    el('span', { class: 'yt-upload-go', aria: { hidden: 'true' } }, icon('play', 15))));
+}
+function ytTrendCard(entry) {
+  const thumb = el('span', {});
+  ytPageThumb(thumb, entry.id, 'play', 'yt-trend-art');
+  const duration = ytPageDuration(entry.duration);
+  if (duration) thumb.append(el('span', { class: 'yt-upload-duration', textContent: duration }));
+  const whenMs = Date.parse(entry.published || '');
+  const meta = [entry.channel, ytPageViews(entry.views), Number.isFinite(whenMs) ? ago(whenMs) : ''].filter(Boolean).join(' · ');
+  return el('li', {}, el('button', {
+    type: 'button', class: 'yt-trend-card', title: entry.title,
+    on: { click() { playFromYouTubePage(entry); } },
+  },
+  thumb,
+  el('b', { class: 'yt-trend-title', textContent: entry.title || 'YouTube video' }),
+  el('small', { class: 'yt-trend-meta', textContent: meta })));
+}
+function ytChannelCard(item) {
+  const ref = favChannelRef(item);
+  const videos = fyStore()[ref]?.videos || [];
+  const latest = videos[0];
+  const thumb = el('span', {});
+  ytPageThumb(thumb, latest?.id || '', 'youtube', 'yt-channel-art');
+  const sub = latest ? `Latest ${uploadWhen(latest)}` : 'YouTube channel';
+  return el('li', {}, el('button', {
+    type: 'button', class: 'yt-channel-card', title: item.name,
+    on: {
+      click() {
+        closeYouTubePage();
+        addStream(channelFavoriteInput(item.input), { mode: 'add' }, item.name || 'YouTube channel');
+      },
+    },
+  },
+  thumb,
+  el('span', { class: 'yt-channel-text' },
+    el('b', { textContent: item.name, title: item.name }),
+    el('small', { textContent: sub }))));
+}
+function ytPageLatestBody(channels, uploads, loaded) {
+  checkFavUploads();
+  if (!uploads.length) {
+    if (fyChecking) {
+      return musicEmpty({
+        iconName: 'youtube', title: 'Loading your uploads',
+        text: 'Reading your saved channels one at a time; newest uploads appear here as they load.',
+      });
+    }
+    return musicEmpty({
+      iconName: 'youtube', title: 'No uploads loaded yet',
+      text: 'Couldn’t load uploads from your channels right now.',
+      actions: el('div', { class: 'music-empty-actions' }, el('button', {
+        type: 'button', class: 'music-play-album', textContent: 'Try again',
+        on: { click() { fyLastRun = 0; checkFavUploads(); buildYouTubePage({ keepScroll: true }); } },
+      })),
+    });
+  }
+  const loading = Math.max(0, channels.length - loaded);
+  const note = fyChecking
+    ? `Checking ${loading} more channel${loading === 1 ? '' : 's'} one at a time — new uploads appear as they load.`
+    : `${uploads.length} newest from ${loaded} loaded channel${loaded === 1 ? '' : 's'} · refreshed every 30 minutes.`;
+  return el('section', { class: 'music-artist-section yt-upload-section' },
+    el('h3', { class: 'music-section-title', textContent: 'Newest uploads' }),
+    el('p', { class: 'yt-page-note', textContent: note }),
+    el('ul', { class: 'yt-upload-list' }, ...uploads.map(({ video, channel }) => ytUploadRow(video, channel.name))));
+}
+function ytPageChannelsBody(channels) {
+  if (!channels.length) {
+    return musicEmpty({
+      iconName: 'youtube', title: 'No YouTube channels yet',
+      text: 'Add a YouTube channel to your favorites or search YouTube to play a video.',
+      actions: el('div', { class: 'music-empty-actions' }, el('button', {
+        type: 'button', class: 'music-play-album', textContent: 'Search YouTube',
+        on: { click() { goYouTubeTab('search'); } },
+      })),
+    });
+  }
+  const ordered = [...channels].sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), undefined, { sensitivity: 'base' }));
+  return el('section', { class: 'music-artist-section' },
+    el('h3', { class: 'music-section-title', textContent: `Your channels · ${ordered.length}` }),
+    el('p', { class: 'yt-page-note', textContent: 'Saved YouTube channels from your favorites. Open one to play its uploads.' }),
+    el('ul', { class: 'yt-channel-grid' }, ...ordered.map(ytChannelCard)));
+}
+function ensureYouTubeTrending(force = false) {
+  if (youtubeTrendBusy) return;
+  const cached = youtubeTrendingCache;
+  if (!force && cached && Date.now() - cached.at < 10 * 60000) return;
+  youtubeTrendBusy = true;
+  loadYouTubeTrending()
+    .catch(() => null)
+    .finally(() => {
+      youtubeTrendBusy = false;
+      youtubeTrendTried = true;
+      if (youtubePageOpen && youtubePageTab === 'trending') buildYouTubePage({ keepScroll: true });
+    });
+}
+function ytPageTrendingBody() {
+  ensureYouTubeTrending();
+  const cached = youtubeTrendingCache;
+  if (!cached?.data) {
+    if (youtubeTrendBusy || !youtubeTrendTried) return el('p', { class: 'podcast-muted', textContent: 'Loading trending videos…' });
+    return el('div', { class: 'podcast-load-error' },
+      el('p', { textContent: 'Trending on YouTube isn’t available right now.' }),
+      el('button', {
+        type: 'button', class: 'text-button', textContent: 'Try again',
+        on: { click() { youtubeTrendTried = false; ensureYouTubeTrending(true); buildYouTubePage({ keepScroll: true }); } },
+      }));
+  }
+  const categories = (Array.isArray(cached.data.categories) ? cached.data.categories : [])
+    .filter((category) => category && category.id !== 'all' && typeof category.name === 'string' && Array.isArray(category.entries) && category.entries.length);
+  if (!categories.length) return el('p', { class: 'podcast-muted', textContent: 'No trending videos right now.' });
+  const selected = categories.find((category) => category.id === youtubePageCategory) ?? categories[0];
+  youtubePageCategory = selected.id;
+  const updated = Number(cached.data.updated);
+  const updatedMs = Number.isFinite(updated) && updated > 0 ? (updated > 1e12 ? updated : updated * 1000) : 0;
+  const tabs = el('div', { class: 'yt-trend-tabs', role: 'tablist', aria: { label: 'Trending categories' } },
+    ...categories.map((category) => el('button', {
+      type: 'button', role: 'tab', class: `yt-trend-tab${category.id === selected.id ? ' is-on' : ''}`,
+      aria: { selected: String(category.id === selected.id) }, textContent: category.name,
+      on: { click() { if (youtubePageCategory === category.id) return; youtubePageCategory = category.id; buildYouTubePage({ keepScroll: true }); } },
+    })));
+  const region = cached.data.region === 'US' ? 'US' : String(cached.data.region || '').toUpperCase();
+  const note = [region ? `YouTube’s ${region} most popular chart` : 'Popular on YouTube', updatedMs ? `Updated ${ago(updatedMs)}` : ''].filter(Boolean).join(' · ');
+  return el('section', { class: 'music-artist-section' },
+    el('h3', { class: 'music-section-title', textContent: 'Trending on YouTube' }),
+    el('p', { class: 'yt-page-note', textContent: note }),
+    tabs,
+    el('ul', { class: 'yt-trend-grid' }, ...selected.entries.map(ytTrendCard)));
+}
+async function runYouTubePageSearch() {
+  const query = ytPageSearch.query.trim();
+  if (query.length < 2) {
+    ytPageSearch.status = 'idle';
+    ytPageSearch.videos = [];
+    youtubeSearchRefresh?.();
+    return;
+  }
+  const token = ++ytPageSearch.token;
+  ytPageSearch.status = 'loading';
+  ytPageSearch.error = '';
+  youtubeSearchRefresh?.();
+  try {
+    const videos = await searchYouTube(query);
+    if (token !== ytPageSearch.token) return;
+    ytPageSearch.videos = Array.isArray(videos) ? videos : [];
+    ytPageSearch.status = 'done';
+  } catch {
+    if (token !== ytPageSearch.token) return;
+    ytPageSearch.videos = [];
+    ytPageSearch.status = 'failed';
+    ytPageSearch.error = 'Couldn’t search YouTube right now.';
+  }
+  youtubeSearchRefresh?.();
+}
+function ytPageSearchBody() {
+  const wrap = el('div', { class: 'podcast-search-panel' });
+  const input = el('input', {
+    type: 'search', class: 'podcast-search-input', value: ytPageSearch.query, autocomplete: 'off', spellcheck: false,
+    placeholder: 'Search YouTube', aria: { label: 'Search YouTube' },
+  });
+  input.addEventListener('input', () => {
+    ytPageSearch.query = input.value;
+    clearTimeout(ytPageSearch.timer);
+    ytPageSearch.token += 1;
+    if (ytPageSearch.query.trim().length < 2) {
+      ytPageSearch.status = 'idle';
+      ytPageSearch.videos = [];
+      ytPageSearch.error = '';
+      youtubeSearchRefresh?.();
+      return;
+    }
+    ytPageSearch.status = 'loading';
+    ytPageSearch.error = '';
+    youtubeSearchRefresh?.();
+    ytPageSearch.timer = setTimeout(runYouTubePageSearch, 350);
+  });
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      clearTimeout(ytPageSearch.timer);
+      ytPageSearch.query = input.value;
+      runYouTubePageSearch();
+    } else if (event.key === 'Escape' && input.value) {
+      event.preventDefault();
+      event.stopPropagation();
+      input.value = '';
+      ytPageSearch.query = '';
+      ytPageSearch.token += 1;
+      clearTimeout(ytPageSearch.timer);
+      ytPageSearch.status = 'idle';
+      ytPageSearch.videos = [];
+      ytPageSearch.error = '';
+      youtubeSearchRefresh?.();
+    }
+  });
+  const count = el('p', { class: 'podcast-search-count' });
+  const results = el('div', { class: 'podcast-search-results' });
+  const draw = () => {
+    if (!wrap.isConnected) return;
+    const query = ytPageSearch.query.trim();
+    if (query.length < 2) {
+      count.textContent = '';
+      results.replaceChildren(el('p', { class: 'podcast-muted', textContent: 'Search YouTube for a video, channel or topic.' }));
+      return;
+    }
+    if (ytPageSearch.status === 'loading' || ytPageSearch.status === 'idle') {
+      count.textContent = 'Searching…';
+      results.replaceChildren(el('p', { class: 'podcast-muted', textContent: 'Searching YouTube…' }));
+      return;
+    }
+    if (ytPageSearch.status === 'failed') {
+      count.textContent = '';
+      results.replaceChildren(el('div', { class: 'podcast-load-error' },
+        el('p', { textContent: ytPageSearch.error || 'Couldn’t search YouTube right now.' }),
+        el('button', { type: 'button', class: 'text-button', textContent: 'Try again', on: { click() { runYouTubePageSearch(); } } })));
+      return;
+    }
+    if (!ytPageSearch.videos.length) {
+      count.textContent = '';
+      results.replaceChildren(el('p', { class: 'podcast-muted', textContent: 'No YouTube videos found.' }));
+      return;
+    }
+    count.textContent = `${ytPageSearch.videos.length} video${ytPageSearch.videos.length === 1 ? '' : 's'}`;
+    results.replaceChildren(el('ul', { class: 'yt-upload-list' }, ...ytPageSearch.videos.map((video) => ytUploadRow(video, null, { search: true }))));
+  };
+  youtubeSearchRefresh = draw;
+  wrap.append(el('div', { class: 'podcast-search-controls' }, input), count, results);
+  draw();
+  return wrap;
+}
+function focusYouTubeSearchInput() {
+  if (document.body.classList.contains('is-phone')) return;
+  setTimeout(() => $('youtube-page')?.querySelector('.podcast-search-input')?.focus?.(), 0);
+}
+function goYouTubeTab(key) {
+  if (!YOUTUBE_PAGE_TABS[key]) return;
+  youtubePageTab = key;
+  if (key === 'latest') fyLastRun = 0; // resuming a partly loaded channel list should continue, not wait out the 10-minute gap
+  buildYouTubePage();
+  if (key === 'search') focusYouTubeSearchInput();
+}
+function buildYouTubePage({ keepScroll = false } = {}) {
+  const page = $('youtube-page');
+  if (!page) return;
+  const oldBody = page.querySelector('.music-body');
+  const oldScroll = keepScroll && oldBody ? oldBody.scrollTop : 0;
+  const tab = YOUTUBE_PAGE_TABS[youtubePageTab] ? youtubePageTab : 'latest';
+  const channels = youtubeFavChannels();
+  const store = fyStore();
+  const refs = channels.map((item) => ({ ref: favChannelRef(item), name: item.name }));
+  const uploads = deskUploads(refs, store, { total: YOUTUBE_PAGE_UPLOAD_LIMIT });
+  const loaded = channels.filter((item) => (store[favChannelRef(item)]?.videos || []).length).length;
+  const tabCount = { latest: 0, channels: channels.length, trending: 0, search: 0 };
+  const title = YOUTUBE_PAGE_TABS[tab].label;
+  const kicker = tab === 'latest' || tab === 'channels' ? 'YOUR SUBSCRIPTIONS' : 'DISCOVER';
+  let subtitle = '';
+  if (tab === 'latest') subtitle = channels.length
+    ? `${channels.length} saved channel${channels.length === 1 ? '' : 's'} · ${uploads.length} newest upload${uploads.length === 1 ? '' : 's'} first.`
+    : 'Newest uploads from the YouTube channels in your favorites.';
+  else if (tab === 'channels') subtitle = `${channels.length} saved YouTube channel${channels.length === 1 ? '' : 's'} from your favorites.`;
+  else if (tab === 'trending') subtitle = 'What’s popular on YouTube right now, by category.';
+  else subtitle = 'Search YouTube videos and play them in a tile.';
+  let heroGlow = '';
+  if (tab === 'latest') {
+    const first = uploads[0]?.video;
+    if (first?.id) heroGlow = `https://i.ytimg.com/vi/${encodeURIComponent(first.id)}/mqdefault.jpg`;
+  } else if (tab === 'channels') {
+    const withLatest = channels.map((item) => store[favChannelRef(item)]?.videos?.[0]).find(Boolean);
+    if (withLatest?.id) heroGlow = `https://i.ytimg.com/vi/${encodeURIComponent(withLatest.id)}/mqdefault.jpg`;
+    else heroGlow = channels.map((item) => item.poster || item.logo || '').find(Boolean) || '';
+  } else if (tab === 'trending') {
+    const cats = (youtubeTrendingCache?.data?.categories || []).filter((category) => category?.id !== 'all' && category?.entries?.length);
+    const selected = cats.find((category) => category.id === youtubePageCategory) ?? cats[0];
+    heroGlow = selected?.entries?.[0]?.thumbnail || '';
+  } else if (tab === 'search') {
+    heroGlow = ytPageSearch.videos[0]?.cover || '';
+  }
+  const heroActions = tab === 'search' ? null : el('div', { class: 'music-hero-pills' },
+    el('button', { type: 'button', class: 'music-hero-action is-primary', title: 'Search YouTube', on: { click() { goYouTubeTab('search'); } } }, icon('search', 16), el('span', { textContent: 'Search YouTube' })),
+    tab === 'latest' && channels.length
+      ? el('button', { type: 'button', class: 'music-hero-action', title: 'Your channels', on: { click() { goYouTubeTab('channels'); } } }, icon('star', 16), el('span', { textContent: 'Channels' }))
+      : tab === 'channels' ? el('button', { type: 'button', class: 'music-hero-action', title: 'Newest uploads', on: { click() { goYouTubeTab('latest'); } } }, icon('youtube', 16), el('span', { textContent: 'Latest' })) : null);
+  const hero = musicHero({ kicker, title, subtitle, glow: heroGlow, actions: heroActions });
+  const body = tab === 'latest' ? ytPageLatestBody(channels, uploads, loaded)
+    : tab === 'channels' ? ytPageChannelsBody(channels)
+      : tab === 'trending' ? ytPageTrendingBody() : ytPageSearchBody();
+  const head = el('div', { class: 'music-head' },
+    el('div', { class: 'music-crumb' },
+      el('span', { class: 'music-crumb-brand' }, icon('youtube', 15), el('span', { textContent: 'YouTube' })),
+      el('span', { class: 'music-crumb-sep', textContent: '/' }),
+      el('b', { textContent: title })),
+    iconButton('close', 'Close YouTube', () => closeYouTubePage({ focus: true })));
+  const nav = el('nav', { class: 'music-nav', role: 'tablist', aria: { label: 'YouTube sections' } },
+    ...Object.entries(YOUTUBE_PAGE_TABS).map(([key, meta]) => el('button', {
+      type: 'button', role: 'tab', class: `music-nav-item${youtubePageTab === key ? ' is-on' : ''}`, aria: { selected: String(youtubePageTab === key) },
+      on: { click() { goYouTubeTab(key); } },
+    }, el('span', { class: 'music-nav-icon' }, icon(meta.icon, 18)), el('span', { class: 'music-nav-label', textContent: meta.label }), tabCount[key] ? el('small', { textContent: String(tabCount[key]) }) : null)));
+  const mobileTabs = el('div', { class: 'addp-pills music-tabs music-mobile-tabs', role: 'tablist', aria: { label: 'YouTube sections' } },
+    ...Object.entries(YOUTUBE_PAGE_TABS).map(([key, meta]) => el('button', {
+      type: 'button', role: 'tab', class: `matches-tab${youtubePageTab === key ? ' is-on' : ''}`, aria: { selected: String(youtubePageTab === key) },
+      textContent: tabCount[key] ? `${meta.label} · ${tabCount[key]}` : meta.label,
+      on: { click() { goYouTubeTab(key); } },
+    })));
+  const sideGlow = heroGlow ? (() => {
+    const img = el('img', { src: heroGlow, alt: '', decoding: 'async', referrerPolicy: 'no-referrer' });
+    img.addEventListener('error', () => img.remove(), { once: true });
+    return el('span', { class: 'music-side-glow', aria: { hidden: 'true' } }, img);
+  })() : null;
+  const sideCard = el('div', { class: 'music-side-card' },
+    el('span', { class: 'music-side-card-kicker', textContent: 'Your YouTube' }),
+    el('b', { textContent: `${channels.length} saved channel${channels.length === 1 ? '' : 's'}` }),
+    el('small', { textContent: `${loaded} of ${channels.length} channel${channels.length === 1 ? '' : 's'} loaded · ${uploads.length} recent uploads` }));
+  page.replaceChildren(
+    el('div', { class: 'music-page-shell' },
+      el('aside', { class: `music-side music-tone-${musicTone(title)}` },
+        sideGlow,
+        el('div', { class: 'music-side-head' },
+          el('span', { class: 'music-side-kicker', textContent: 'MULTIGRID' }),
+          el('h2', { textContent: 'YouTube' }),
+          el('small', { textContent: 'Your channels & discovery' })),
+        nav,
+        sideCard),
+      el('div', { class: 'music-main' },
+        head,
+        mobileTabs,
+        el('div', { class: 'music-body' }, el('div', { class: 'music-content' }, hero, body)))));
+  if (keepScroll) {
+    const nextBody = page.querySelector('.music-body');
+    if (nextBody) nextBody.scrollTop = oldScroll;
+  }
+}
+function refreshYouTubePageSoon() {
+  if (!youtubePageOpen || youtubePageTab !== 'latest') return;
+  clearTimeout(youtubePageRedrawTimer);
+  youtubePageRedrawTimer = setTimeout(() => {
+    youtubePageRedrawTimer = 0;
+    if (youtubePageOpen && youtubePageTab === 'latest') buildYouTubePage({ keepScroll: true });
+  }, 500);
+}
+function setYouTubePageOpen(open, { focus = false } = {}) {
+  const page = $('youtube-page');
+  if (!page) return;
+  if (open) {
+    if (musicPageOpen) closeMusicPage();
+    if (podcastsPageOpen) closePodcastsPage();
+    closePopovers();
+    youtubePageOpen = true;
+    page.hidden = false;
+    document.body.classList.add('youtube-page-open');
+    fyLastRun = 0; // opening the page resumes any channels left unloaded by an earlier visit
+    syncDeskAside();
+    buildYouTubePage();
+  } else {
+    youtubePageOpen = false;
+    page.hidden = true;
+    document.body.classList.remove('youtube-page-open');
+    youtubeSearchRefresh = null;
+    clearTimeout(ytPageSearch.timer);
+    ytPageSearch.token += 1;
+    clearTimeout(youtubePageRedrawTimer);
+    youtubePageRedrawTimer = 0;
+    syncDeskAside();
+  }
+  const button = $('youtube-button');
+  button?.setAttribute('aria-expanded', String(youtubePageOpen));
+  button?.classList.toggle('is-on', youtubePageOpen);
+  if (focus && !youtubePageOpen && !onPhoneScreen()) button?.focus?.({ preventScroll: true });
+}
+function openYouTubePage() { if (!youtubePageOpen) setYouTubePageOpen(true); }
+function closeYouTubePage({ focus = false } = {}) { if (youtubePageOpen) setYouTubePageOpen(false, { focus }); }
+function toggleYouTubePage() { setYouTubePageOpen(!youtubePageOpen); }
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || !youtubePageOpen || event.defaultPrevented) return;
+  if (event.target instanceof HTMLInputElement && event.target.closest('#youtube-page') && event.target.value) return;
+  if (document.querySelector('dialog[open]')) return;
+  if ([...document.querySelectorAll('.popover:not([hidden])')].some((popover) => popover.getClientRects().length > 0)) return;
+  event.preventDefault();
+  event.stopPropagation();
+  closeYouTubePage({ focus: true });
+}, true);
+
 /** The Music → New releases tab's strip of them. */
 function newVideosStrip() {
   const items = newMusicVideos({ recent: true });
@@ -16957,6 +17408,7 @@ function setMusicPageOpen(open, { focus = false } = {}) {
   if (!page) return;
   if (open) {
     if (podcastsPageOpen) closePodcastsPage();
+    if (youtubePageOpen) closeYouTubePage();
     closePopovers();
     musicPageOpen = true;
     page.hidden = false;
@@ -25935,7 +26387,7 @@ function buildSavedDrop() {
     onPhoneScreen() ? el('div', { class: 'sdrop-sep' }) : null,
     onPhoneScreen() ? phoneDropRow('phone', 'Reels', 'Vertical feeds', () => $('reels-button').click()) : null,
     onPhoneScreen() ? phoneDropRow('live', 'Live', phoneLiveNote(), () => $('live-button').click()) : null,
-    onPhoneScreen() ? phoneDropRow('youtube', 'YouTube', 'Newest uploads and search', () => $('youtube-button').click()) : null,
+    onPhoneScreen() ? phoneDropRow('youtube', 'YouTube', 'Latest, channels, trending and search', () => { closePopovers(); openYouTubePage(); }) : null,
     onPhoneScreen() ? phoneDropRow('headphones', 'Podcasts', 'Your shows, charts and search', () => { closePopovers(); openPodcastsPage(); }) : null,
     onPhoneScreen() ? phoneDropRow('sound', 'Sound', 'Mixer and mute', () => $('mixer-button').click()) : null,
     onPhoneScreen() ? phoneDropRow('remote', 'Remote', 'Control the laptop from here', () => { closePopovers(); $('remote-button').click(); }) : null,
@@ -27091,21 +27543,19 @@ $('live-button').addEventListener('click', () => {
 new ResizeObserver(() => { if (liveWs) sizeLivePanel(); }).observe($('live-room-stage'));
 window.addEventListener('resize', () => { if (liveWs) sizeLivePanel(); });
 $('tiktok-button').addEventListener('click', () => togglePopover($('tiktok-button'), $('tiktok-menu'), buildTikTokMenu));
-$('youtube-button').addEventListener('click', () => {
-  if (deskOn) { showDeskPanel('youtube'); return; }
-  togglePopover($('youtube-button'), $('youtube-menu'), buildDeskYouTube);
-  if (!$('youtube-menu').hidden && !onPhoneScreen()) $('youtube-menu').querySelector('.youtube-search-input')?.focus();
-});
+$('youtube-button').addEventListener('click', () => { closePopovers(); toggleYouTubePage(); });
 $('podcasts-button').addEventListener('click', () => { closePopovers(); togglePodcastsPage(); });
 $('music-button').addEventListener('click', () => { toggleMusicPage(); });
-// The Music and Podcasts pages cover the stage; clicking another top-bar control or another phone tab returns first.
+// The YouTube, Music and Podcasts pages cover the stage; clicking another top-bar control or another phone tab returns first.
 $('topbar')?.addEventListener('click', (event) => {
-  // The toast sits in the top bar; its Undo (a heart, a cleared history) must not leave Music or Podcasts.
+  // The toast sits in the top bar; its Undo (a heart, a cleared history) must not leave the pages.
+  if (youtubePageOpen && !event.target.closest('#youtube-button') && !event.target.closest('#toast')) closeYouTubePage();
   if (musicPageOpen && !event.target.closest('#music-button') && !event.target.closest('#toast')) closeMusicPage();
   if (podcastsPageOpen && !event.target.closest('#podcasts-button') && !event.target.closest('#toast')) closePodcastsPage();
 }, true);
 $('tabbar')?.addEventListener('click', (event) => {
   const button = event.target.closest('.tab');
+  if (youtubePageOpen && button) closeYouTubePage();
   if (musicPageOpen && button && button.dataset.tab !== 'music') closeMusicPage();
   if (podcastsPageOpen && button) closePodcastsPage();
 }, true);
@@ -27222,12 +27672,12 @@ const DESK_KEY = 'multigrid.desk.v1';
 const DESK_PANELS = new Set(['today', 'reader', 'sports', 'guide', 'youtube', 'search']);
 const DESK_SPORTS = new Set(['games', 'standings', 'transfers', 'team']);
 const deskPanels = new Set();
-let deskPaused = false; // Desk steps aside while Home or the Music page is in front, then comes back as it was.
+let deskPaused = false; // Desk steps aside while Home, YouTube, Music or Podcasts is in front, then comes back as it was.
 let deskDialogPaused = false; // A Desk Guide/Search dialog was closed to step aside, to reopen on return.
 
-/** Whether Desk should step aside for a full-page view: Music, Podcasts, or Home when it is open. */
+/** Whether Desk should step aside for a full-page view: YouTube, Music, Podcasts, or Home when it is open. */
 function deskStepsAside() {
-  return Boolean(musicPageOpen || podcastsPageOpen || homeOpen);
+  return Boolean(musicPageOpen || podcastsPageOpen || youtubePageOpen || homeOpen);
 }
 
 /** Hides or restores Desk without changing the Desk switch, so Home and Music get the whole width. */
@@ -27254,7 +27704,7 @@ function syncDeskAside() {
     if (deskDialogPaused) {
       const paused = deskPanel;
       requestAnimationFrame(() => {
-        if (!deskDialogPaused || deskPaused || !deskOn || musicPageOpen || homeOpen) return;
+        if (!deskDialogPaused || deskPaused || !deskOn || musicPageOpen || youtubePageOpen || homeOpen) return;
         deskDialogPaused = false;
         if (deskPanel === paused) showDeskPanel(paused, deskSport, { keepHome: true });
       });
