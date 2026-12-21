@@ -1,5 +1,5 @@
 {
- "updated": 1797814305754,
+ "updated": 1797815908525,
  "games": {
   "401873124": {
    "league": "NFL",
@@ -240,7 +240,13 @@
    "title": "Raiders 30–31 Broncos",
    "start": 1797801900000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "gkGh-ljz17E",
+     "title": "Denver Broncos vs Las Vegas Raiders Game Highlights | 2026 NFL Season Week 15",
+     "rank": 3.5
+    }
+   ]
   },
   "401874777": {
    "league": "Serie A",
@@ -785,83 +791,6 @@
     }
    ]
   },
-  "401910124": {
-   "league": "NBA",
-   "title": "Bulls 131–96 Jazz",
-   "start": 1797469200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "ko6YdO43sBI",
-     "title": "JAZZ at BULLS | FULL GAME HIGHLIGHTS | December 16, 2026",
-     "rank": 3.5
-    }
-   ]
-  },
-  "401910125": {
-   "league": "NBA",
-   "title": "Grizzlies 113–106 Heat",
-   "start": 1797469200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "YR0w7tu3xV4",
-     "title": "HEAT at GRIZZLIES | FULL GAME HIGHLIGHTS | December 16, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "4B_Lw7aOPko",
-     "title": "Cedric Coward Highlights vs Miami Heat",
-     "rank": 1
-    },
-    {
-     "id": "_e_NFKmZwfU",
-     "title": "Cam Spencer Highlights vs.  Miami Heat",
-     "rank": 1
-    }
-   ]
-  },
-  "401910126": {
-   "league": "NBA",
-   "title": "Pelicans 113–114 Knicks",
-   "start": 1797469200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "1bL-rn-Is6E",
-     "title": "KNICKS at PELICANS | FULL GAME HIGHLIGHTS | December 16, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "DAK4iSaG4HI",
-     "title": "Michael Porter Jr. Highlights vs. New York Knicks 12/16/2026",
-     "rank": 2
-    },
-    {
-     "id": "jJrufNhaVxI",
-     "title": "Zion Williamson Highlights vs. New York Knicks 12/16/2026",
-     "rank": 1
-    }
-   ]
-  },
-  "401910127": {
-   "league": "NBA",
-   "title": "Thunder 113–102 Kings",
-   "start": 1797469200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "28dD2byA4sk",
-     "title": "KINGS at THUNDER | FULL GAME HIGHLIGHTS | December 16, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "ttRzphFNHtc",
-     "title": "OKC Thunder vs Sacramento Kings | Game Highlights | December 16, 2026",
-     "rank": 2.5
-    }
-   ]
-  },
   "401910128": {
    "league": "NBA",
    "title": "Rockets 122–111 Bucks",
@@ -1277,13 +1206,13 @@
      "rank": 3.5
     },
     {
-     "id": "cMxPZbtRyjw",
-     "title": "Highlights: Anthony Davis hits 20K career point milestone against Brooklyn Nets",
-     "rank": 1.5
+     "id": "5VtNkYVbFmU",
+     "title": "HIGHLIGHTS: Egor Dëmin, Trey Murphy III & Mikel Brown Jr. Lead Nets to 105-102 Win Over Washington",
+     "rank": 2.5
     },
     {
-     "id": "XWNUoR3Onb4",
-     "title": "Highlights: Washington Wizards at Brooklyn Nets",
+     "id": "cMxPZbtRyjw",
+     "title": "Highlights: Anthony Davis hits 20K career point milestone against Brooklyn Nets",
      "rank": 1.5
     }
    ]
@@ -1635,22 +1564,10 @@
     "source": "NBC Sports"
    },
    {
-    "id": "6UkYwih92w0",
-    "title": "Mauricio Pochettino frustrated with Manchester United’s defending against Arsenal | Premier League",
-    "published": 1797797188000,
-    "source": "NBC Sports"
-   },
-   {
     "id": "zvyyvgw0Iyc",
     "title": "\"We HAVE To Start Better!\" Andy Tate REACTS! | Arsenal 3-2 Manchester United",
     "published": 1797796663000,
     "source": "Stretford Paddock"
-   },
-   {
-    "id": "u79qEFwx1-4",
-    "title": "Mikel Arteta: Arsenal looked ‘nervy’ in narrow win over Manchester United | Premier League",
-    "published": 1797796513000,
-    "source": "NBC Sports"
    },
    {
     "id": "of2QwBj2nso",
