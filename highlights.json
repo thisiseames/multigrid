@@ -1,5 +1,5 @@
 {
- "updated": 1797812698276,
+ "updated": 1797814305754,
  "games": {
   "401873124": {
    "league": "NFL",
@@ -78,6 +78,16 @@
      "id": "HAmST8frwbQ",
      "title": "Baltimore Ravens vs. Pittsburgh Steelers Game Highlights | 2026 NFL Season Week 15",
      "rank": 3.5
+    },
+    {
+     "id": "8Yz0HR-F4LE",
+     "title": "Jesse Minter Recaps Tie With Steelers | Baltimore Ravens",
+     "rank": 1.5
+    },
+    {
+     "id": "WQL_eR6ZNDE",
+     "title": "Full Highlights: Ravens vs. Steelers, Week 15 | Baltimore Ravens",
+     "rank": 1.5
     }
    ]
   },
@@ -199,11 +209,35 @@
    "title": "Cardinals 14–35 Jets",
    "start": 1797800700000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "T1DK0XWFrQI",
+     "title": "New York Jets vs Arizona Cardinals Game Highlights | 2026 NFL Season Week 15",
+     "rank": 3.5
+    },
+    {
+     "id": "ulUyyy6eXck",
+     "title": "Jets vs. Cardinals Full Game Highlights | NFL 2026 Season Week 15",
+     "rank": 2
+    }
+   ]
   },
   "401873136": {
    "league": "NFL",
    "title": "Rams 30–23 Cowboys",
+   "start": 1797801900000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "gPC2OFY3g_s",
+     "title": "Dallas Cowboys vs. Los Angeles Rams Game Highlights | 2026 NFL Season Week 15",
+     "rank": 3.5
+    }
+   ]
+  },
+  "401873137": {
+   "league": "NFL",
+   "title": "Raiders 30–31 Broncos",
    "start": 1797801900000,
    "sources": "feeds",
    "videos": []
@@ -748,42 +782,6 @@
      "id": "AQIZOXaqyMU",
      "title": "Bayern Are BACK On Track! | FC BAYERN - WERDER BREMEN | Highlights | Matchday 14 – Bundesliga",
      "rank": 3
-    }
-   ]
-  },
-  "401910122": {
-   "league": "NBA",
-   "title": "Nets 118–124 Mavericks",
-   "start": 1797467400000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "LFfFkrwKpYg",
-     "title": "MAVERICKS at NETS | FULL GAME HIGHLIGHTS | December 16, 2026",
-     "rank": 3.5
-    }
-   ]
-  },
-  "401910123": {
-   "league": "NBA",
-   "title": "Raptors 93–106 Spurs",
-   "start": 1797467400000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "C32hiBVURPY",
-     "title": "SPURS at RAPTORS | FULL GAME HIGHLIGHTS | December 16, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "uM97qtqpy1U",
-     "title": "Toronto Raptors vs. San Antonio Spurs | NBA Highlights",
-     "rank": 3
-    },
-    {
-     "id": "lnmsF1ehrUc",
-     "title": "Highlights: SPURS WIN SIXTH STRAIGHT WITH ROAD VICTORY IN TORONTO",
-     "rank": 1.5
     }
    ]
   },
@@ -1665,12 +1663,6 @@
     "title": "Mauricio Pochettino & Bruno Fernandes Post-Arsenal",
     "published": 1797795913000,
     "source": "Man Utd"
-   },
-   {
-    "id": "OtRBQySRoJ4",
-    "title": "Bruno Fernandes: Manchester United’s loss to Arsenal is ‘something to build on’ | Premier League",
-    "published": 1797795724000,
-    "source": "NBC Sports"
    },
    {
     "id": "0UilGRlkTKA",
