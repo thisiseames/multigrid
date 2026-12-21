@@ -1,5 +1,5 @@
 {
- "updated": 1797811093541,
+ "updated": 1797812698276,
  "games": {
   "401873124": {
    "league": "NFL",
@@ -194,6 +194,20 @@
     }
    ]
   },
+  "401873135": {
+   "league": "NFL",
+   "title": "Cardinals 14–35 Jets",
+   "start": 1797800700000,
+   "sources": "feeds",
+   "videos": []
+  },
+  "401873136": {
+   "league": "NFL",
+   "title": "Rams 30–23 Cowboys",
+   "start": 1797801900000,
+   "sources": "feeds",
+   "videos": []
+  },
   "401874777": {
    "league": "Serie A",
    "title": "Atalanta 2–2 Napoli",
@@ -337,6 +351,11 @@
      "id": "0dR25kQK8io",
      "title": "Brighton vs. Ipswich Town | PREMIER LEAGUE HIGHLIGHTS | Week 16 | Fubo Canada",
      "rank": 3.5
+    },
+    {
+     "id": "Tp4xTWFcYgs",
+     "title": "HIGHLIGHTS | BRIGHTON 4 IPSWICH 0",
+     "rank": 1.5
     }
    ]
   },
@@ -729,116 +748,6 @@
      "id": "AQIZOXaqyMU",
      "title": "Bayern Are BACK On Track! | FC BAYERN - WERDER BREMEN | Highlights | Matchday 14 – Bundesliga",
      "rank": 3
-    }
-   ]
-  },
-  "401910117": {
-   "league": "NBA",
-   "title": "Celtics 119–114 Wizards",
-   "start": 1797465600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "GVC-l24zL-c",
-     "title": "WIZARDS at CELTICS | FULL GAME HIGHLIGHTS | December 16, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "yhtpbE_39yk",
-     "title": "EXTENDED: WIZARDS at CELTICS | FULL GAME HIGHLIGHTS | December 16, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "PJ1e8g6i0Xg",
-     "title": "Highlights: Washington Wizards at Boston Celtics",
-     "rank": 1.5
-    }
-   ]
-  },
-  "401910118": {
-   "league": "NBA",
-   "title": "Hornets 109–86 Clippers",
-   "start": 1797465600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "9arHN5LJmqk",
-     "title": "CLIPPERS at HORNETS | FULL GAME HIGHLIGHTS | December 16, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "ZKykC7HoEec",
-     "title": "Game Highlights | Hornets Beat Clippers for Third Straight Win | 12/16/2026 #charlotte #hornets",
-     "rank": 2.5
-    },
-    {
-     "id": "vlP29Ma6Ba4",
-     "title": "Player Highlights | Brandon Miller Drops 23 PTS, 13 REB & 6 AST in Win vs. Clippers | 12/16/2026",
-     "rank": 1
-    }
-   ]
-  },
-  "401910119": {
-   "league": "NBA",
-   "title": "Pistons 108–120 Suns",
-   "start": 1797465600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "61HFtGpPtgo",
-     "title": "SUNS at PISTONS | FULL GAME HIGHLIGHTS | December 16, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "NfiNFUUBdaI",
-     "title": "Phoenix Suns beat Detroit Pistons 120-108 | Game Highlights 12-16-26",
-     "rank": 2
-    },
-    {
-     "id": "6cC60PY7z4E",
-     "title": "Devin Booker WENT OFF FOR 40 PTS | Player Highlights vs Detroit Pistons",
-     "rank": 0.5
-    }
-   ]
-  },
-  "401910120": {
-   "league": "NBA",
-   "title": "Pacers 129–106 Warriors",
-   "start": 1797465600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "62z9oaf2LtE",
-     "title": "WARRIORS at PACERS | FULL GAME HIGHLIGHTS | December 16, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "8xzzhJP0EGs",
-     "title": "Kelly Oubre Jr. Scores Season-High 33 PTS to Lead Pacers to Win Over Warriors | Full Game Highlights",
-     "rank": 1
-    }
-   ]
-  },
-  "401910121": {
-   "league": "NBA",
-   "title": "Magic 112–130 Cavaliers",
-   "start": 1797465600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "4UguZeBTmZ0",
-     "title": "CAVALIERS at MAGIC | FULL GAME HIGHLIGHTS | December 16, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "fw1oQN4-Fok",
-     "title": "POSTGAME HIGHLIGHTS: CLEVELAND CAVALIERS VS.ORLANDO MAGIC 12.16.26 PRESENTED BY PLANET FITNESS",
-     "rank": 2.5
-    },
-    {
-     "id": "m18xUe8PVLM",
-     "title": "FULL GAME HIGHLIGHTS: CLEVELAND CAVALIERS VS. ORLANDO MAGIC 12.16.26",
-     "rank": 2.5
     }
    ]
   },
@@ -2008,12 +1917,6 @@
     "title": "The Tactics Show: Can United Find a Way to Get Something at Arsenal?",
     "published": 1797494436000,
     "source": "No Question About That"
-   },
-   {
-    "id": "VpLgEeviVMQ",
-    "title": "LIVERPOOL IS WINNING THE QUADRUPLE!| Liverpool 4-0 Bournemouth Reaction. ",
-    "published": 1797465555000,
-    "source": "Adikastakes"
    }
   ]
  }
