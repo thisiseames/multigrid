@@ -21824,6 +21824,43 @@ function openLoansList(loans) {
     clubMarkNode(loan.club), el('b', { textContent: loan.player }), el('span', { textContent: loan.club }), el('span', { class: 'tdesk-loan-date', textContent: loan.date ? dayLabel(loan.date) : '' }))));
 }
 
+const isBrunoFernandes = (player) => /^bruno(?:\s+borges)?\s+fernandes$/i.test(String(player?.full || player?.name || '').trim());
+
+function ordinalPlace(value) {
+  const number = Number(value);
+  if (!Number.isFinite(number) || number <= 0) return '—';
+  const tens = number % 100;
+  const suffix = tens >= 11 && tens <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[number % 10] || 'th');
+  return `${number}${suffix}`;
+}
+
+/** Bruno's all-time United numbers: Premier League and all competitions, with his place in the club lists. */
+function brunoAllTimeCard(bruno, { player = null, showHead = true } = {}) {
+  const pl = bruno?.pl;
+  const all = bruno?.all;
+  if (!pl || !all) return null;
+  const stat = (value, label) => el('span', { class: 'bruno-stat' },
+    el('b', { textContent: String(value ?? 0) }),
+    el('span', { textContent: label }));
+  const block = (title, data, scope) => el('div', { class: 'bruno-block' },
+    el('div', { class: 'bruno-block-head' },
+      el('b', { textContent: title }),
+      el('span', { class: 'bruno-ranks', textContent: `${ordinalPlace(data.goalsRank)} ${scope} goals · ${ordinalPlace(data.assistsRank)} ${scope} assists` })),
+    el('div', { class: 'bruno-stats' },
+      stat(data.goals, 'Goals'), stat(data.assists, 'Assists'), stat(data.ga, 'G+A')));
+  const head = showHead ? el('div', { class: 'bruno-head' },
+    personPhoto(player, 'Bruno Fernandes', 'is-bruno'),
+    el('div', { class: 'bruno-id' },
+      el('span', { class: 'bruno-kicker', textContent: 'All-time · Man Utd' }),
+      el('b', { class: 'bruno-name', textContent: 'Bruno Fernandes' }),
+      el('small', { class: 'bruno-sub', textContent: 'Goals, assists & G+A' }))) : null;
+  return el('section', { class: `bruno-alltime${showHead ? '' : ' is-in-card'}`, aria: { label: 'Bruno Fernandes all-time Manchester United stats' } },
+    head,
+    el('div', { class: 'bruno-grid' },
+      block('Premier League', pl, 'PL'),
+      block('All competitions', all, 'club')));
+}
+
 function renderTeamDesk(body, desk) {
   const players = desk.players ?? [];
   const news = teamNews(players);
@@ -21834,6 +21871,7 @@ function renderTeamDesk(body, desk) {
   const shownContract = contracts.find((group) => group.year === teamYear) ?? contracts[0] ?? null;
   const next = md?.next;
   const nextLine = next ? `${next.home.name} v ${next.away.name} · ${dayLabel(next.start)} ${clock(next.start)}` : '';
+  const brunoCard = brunoAllTimeCard(desk.bruno, { player: players.find((player) => isBrunoFernandes(player)) || null });
 
   body.replaceChildren(
     el('div', { class: 'tdesk-hero' },
@@ -21842,6 +21880,7 @@ function renderTeamDesk(body, desk) {
         el('h3', { class: 'tdesk-name', textContent: 'Man Utd' }),
         el('p', { class: 'tdesk-sub', textContent: `${players.length} players · avg age ${avg} · ${news.length} unavailable` }),
         nextLine ? el('p', { class: 'tdesk-next', textContent: `Next: ${nextLine}` }) : null)),
+    brunoCard,
     teamSnapshot(players),
 
     el('div', { class: 'tdesk-sec-head' },
@@ -21894,7 +21933,7 @@ function renderTeamDesk(body, desk) {
       }, clubMarkNode(loan.club), el('b', { textContent: loan.player }), el('span', { textContent: loan.club }))))
       : el('p', { class: 'xd-quiet', textContent: 'No loans out.' }),
 
-    el('p', { class: 'xd-foot', textContent: 'Contracts and values from Transfermarkt; availability and form from FPL. GBP values are approximate at today’s rate.' }));
+    el('p', { class: 'xd-foot', textContent: 'Contracts and values from Transfermarkt; availability and form from FPL. Bruno all-time figures from ESPN and club record pages. GBP values are approximate at today’s rate.' }));
 }
 
 async function fillTeam() {
@@ -22956,6 +22995,11 @@ function playerCard(player, context, squad) {
         playerStatTile('Assists', squad.assists ?? 0),
         playerStatTile('Points', squad.points ?? 0)),
       facts.length ? el('div', { class: 'pc-facts' }, ...facts) : null));
+
+    if (isBrunoFernandes(squad)) {
+      const allTime = brunoAllTimeCard(desk?.bruno, { showHead: false });
+      if (allTime) sections.push(playerSection('All-time', 'Man Utd', allTime));
+    }
 
     if (Array.isArray(squad.recent) && squad.recent.length) {
       sections.push(playerSection('Last five', 'Premier League',

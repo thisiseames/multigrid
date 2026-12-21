@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  availability, contractSummary, contractText, findSquadPlayer, loansFromTransfers, mergeSquad, parseFplRecent, parseTransfermarktSquad, teamNews, valueInPounds,
+  BRUNO_FERNANDES, availability, brunoAllTime, brunoGoalsRank, brunoSeasonFromOverview, brunoSeasonLabel, contractSummary, contractText, findSquadPlayer, loansFromTransfers, mergeSquad, parseFplRecent, parseTransfermarktSquad, teamNews, valueInPounds,
 } from '../src/team.js';
 
 const tm = `
@@ -141,4 +141,69 @@ test('a line-up name finds its United squad row, without guessing between surnam
   assert.equal(findSquadPlayer('Callum Wilson', players), null);
   assert.equal(findSquadPlayer('', players), null);
   assert.equal(findSquadPlayer('Smith', [{ name: 'A', full: 'Alex Smith' }, { name: 'B', full: 'Sam Smith' }]), null);
+});
+
+const BRUNO_OVERVIEW = {
+  statistics: {
+    names: ['starts', 'totalGoals', 'goalAssists'],
+    splits: [
+      { displayName: '2026-27 UEFA Nations League', teamId: '482', leagueSlug: 'uefa.nations', stats: ['6', '1', '2'] },
+      { displayName: '2026-27 Champions League', teamId: '360', leagueSlug: 'uefa.champions', stats: ['6', '4', '0'] },
+      { displayName: '2026-27 English Premier League', teamId: '360', leagueSlug: 'eng.1', stats: ['15', '7', '4'] },
+      { displayName: '2026-27 Carabao Cup', teamId: '360', leagueSlug: 'eng.league_cup', stats: ['0', '0', '0'] },
+    ],
+  },
+};
+
+test('Bruno all-time: current season United splits add to club history for PL and all competitions', () => {
+  assert.deepEqual(brunoSeasonFromOverview(BRUNO_OVERVIEW), { pl: { goals: 7, assists: 4 }, all: { goals: 11, assists: 4 } });
+  assert.equal(brunoSeasonFromOverview({ statistics: { names: ['totalGoals', 'goalAssists'], splits: [{ teamId: '482', leagueSlug: 'uefa.nations', stats: ['1', '2'] }] } }), null);
+  const allTime = brunoAllTime(BRUNO_OVERVIEW);
+  assert.deepEqual(allTime.pl, { goals: 78, assists: 77, ga: 155, goalsRank: 9, assistsRank: 4 });
+  assert.deepEqual(allTime.all, { goals: 118, assists: 115, ga: 233, goalsRank: 20, assistsRank: 4 });
+  // A failed current-season read keeps the last good answer instead of wiping the card.
+  assert.deepEqual(brunoAllTime(null, { fallback: allTime }), allTime);
+  // Passing a rival in the assist thresholds moves the place; custom goal ranks are kept.
+  const climbed = brunoAllTime({ statistics: { names: ['totalGoals', 'goalAssists'], splits: [
+    { teamId: '360', leagueSlug: 'eng.1', stats: ['1', '8'] },
+    { teamId: '360', leagueSlug: 'uefa.champions', stats: ['1', '7'] },
+  ] } }, { allTimeGoalsRank: 19, plGoalsRank: 8 });
+  assert.equal(climbed.pl.assists, 81);
+  assert.equal(climbed.pl.assistsRank, 3);
+  assert.equal(climbed.all.assists, 126);
+  assert.equal(climbed.all.assistsRank, 3);
+  assert.equal(climbed.pl.goalsRank, 8);
+  assert.equal(climbed.all.goalsRank, 19);
+  assert.equal(BRUNO_FERNANDES.teamId, '360');
+  // The next season rolls last season's totals into history instead of adding this season twice.
+  const nextSeason = {
+    statistics: {
+      names: ['totalGoals', 'goalAssists'],
+      splits: [
+        { displayName: '2027-28 English Premier League', teamId: '360', leagueSlug: 'eng.1', stats: ['5', '2'] },
+        { displayName: '2027-28 Champions League', teamId: '360', leagueSlug: 'uefa.champions', stats: ['3', '1'] },
+      ],
+    },
+  };
+  assert.equal(brunoSeasonLabel(nextSeason), '2027-28');
+  const rolled = brunoAllTime(nextSeason, { fallback: allTime });
+  assert.equal(rolled.season, '2027-28');
+  assert.deepEqual(rolled.base.pl, { goals: 78, assists: 77 });
+  assert.equal(rolled.pl.goals, 83);
+  assert.equal(rolled.pl.assists, 79);
+  assert.equal(rolled.all.goals, 126);
+  assert.equal(rolled.all.assists, 118);
+  // Within the same season, the stored base stays fixed (this season's stats are only added once).
+  const same = brunoAllTime(nextSeason, { fallback: rolled });
+  assert.equal(same.season, '2027-28');
+  assert.deepEqual(same.base.pl, { goals: 78, assists: 77 });
+  assert.equal(same.pl.goals, 83);
+  assert.equal(same.all.goals, 126);
+});
+
+test('Bruno goal-scorer place: reads the club and Premier League record tables', () => {
+  assert.equal(brunoGoalsRank('| 20. | [Fernandes, Bruno](https://example.test) | Portugal | 2020-Present | 349 | 118 |'), 20);
+  assert.equal(brunoGoalsRank('9.[Fernandes, Bruno](https://example.test)![Image](x) Portugal 2020-Present 245 78'), 9);
+  assert.equal(brunoGoalsRank('no row here', 9), 9);
+  assert.equal(brunoGoalsRank(null, 0), 0);
 });

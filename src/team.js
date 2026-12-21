@@ -199,3 +199,98 @@ export function loansFromTransfers(transfers) {
     .map((deal) => ({ player: deal.player, club: deal.club, date: deal.date, link: deal.link }))
     .sort((a, b) => b.date - a.date);
 }
+
+/* ---------- Bruno Fernandes all-time tracker (Team desk + player card) ---------- */
+
+/**
+ * Historical United totals through 2025-26, before the live current season from ESPN is added.
+ * `assistsAbove` are the all-time assist totals ahead of him (club, then Premier League), newest
+ * list order; a rank is 1 plus how many of those are strictly above his total.
+ */
+export const BRUNO_FERNANDES = {
+  id: '124091',
+  teamId: '360',
+  historyThrough: '2025-26',
+  base: { pl: { goals: 71, assists: 73 }, all: { goals: 107, assists: 111 } },
+  assistsAbove: { all: [270, 142, 121], pl: [162, 103, 80] },
+};
+
+/** Sum Bruno's current-season United splits from ESPN's athlete overview: Premier League and all comps. */
+export function brunoSeasonFromOverview(overview, teamId = BRUNO_FERNANDES.teamId) {
+  const statistics = overview?.statistics;
+  const names = Array.isArray(statistics?.names) ? statistics.names : [];
+  const splits = Array.isArray(statistics?.splits) ? statistics.splits : [];
+  const goalIndex = names.indexOf('totalGoals');
+  const assistIndex = names.indexOf('goalAssists');
+  if (!splits.length || goalIndex < 0 || assistIndex < 0) return null;
+  const out = { pl: { goals: 0, assists: 0 }, all: { goals: 0, assists: 0 } };
+  let found = false;
+  for (const split of splits) {
+    if (String(split?.teamId ?? '') !== String(teamId)) continue;
+    found = true;
+    const goals = Math.max(0, Math.round(Number(split.stats?.[goalIndex]) || 0));
+    const assists = Math.max(0, Math.round(Number(split.stats?.[assistIndex]) || 0));
+    out.all.goals += goals;
+    out.all.assists += assists;
+    if (split.leagueSlug === 'eng.1') {
+      out.pl.goals += goals;
+      out.pl.assists += assists;
+    }
+  }
+  return found ? out : null;
+}
+
+/** The season label on ESPN's splits, e.g. "2026-27". */
+export function brunoSeasonLabel(overview) {
+  const splits = Array.isArray(overview?.statistics?.splits) ? overview.statistics.splits : [];
+  for (const split of splits) {
+    const found = String(split?.displayName || '').match(/^(\d{4}-\d{2})\b/);
+    if (found) return found[1];
+  }
+  return '';
+}
+
+/**
+ * Bruno's all-time United totals: club history through the previous season plus the live current
+ * season. In a new season the previous card's totals become the new history, so the job rolls
+ * over without a manual edit. Returns `fallback` (last good answer) when ESPN has no United splits.
+ */
+export function brunoAllTime(overview, { allTimeGoalsRank = 20, plGoalsRank = 9, fallback = null } = {}) {
+  const season = brunoSeasonFromOverview(overview);
+  if (!season) return fallback;
+  const previous = fallback && typeof fallback === 'object' && fallback.pl && fallback.all ? fallback : null;
+  const currentSeason = brunoSeasonLabel(overview) || previous?.season || '2026-27';
+  const rollover = Boolean(previous?.season && previous.season !== currentSeason);
+  const validBase = (value) => value && value.pl && value.all
+    && ['goals', 'assists'].every((key) => Number.isFinite(Number(value.pl[key])) && Number.isFinite(Number(value.all[key])));
+  const base = rollover
+    ? {
+      pl: { goals: Number(previous.pl.goals) || 0, assists: Number(previous.pl.assists) || 0 },
+      all: { goals: Number(previous.all.goals) || 0, assists: Number(previous.all.assists) || 0 },
+    }
+    : validBase(previous?.base) ? previous.base : BRUNO_FERNANDES.base;
+  const pl = { goals: base.pl.goals + season.pl.goals, assists: base.pl.assists + season.pl.assists };
+  const all = { goals: base.all.goals + season.all.goals, assists: base.all.assists + season.all.assists };
+  const rank = (total, above) => 1 + above.filter((value) => value > total).length;
+  return {
+    season: currentSeason,
+    base: { pl: { ...base.pl }, all: { ...base.all } },
+    pl: {
+      ...pl, ga: pl.goals + pl.assists,
+      goalsRank: Math.max(1, Number(plGoalsRank) || 9),
+      assistsRank: rank(pl.assists, BRUNO_FERNANDES.assistsAbove.pl),
+    },
+    all: {
+      ...all, ga: all.goals + all.assists,
+      goalsRank: Math.max(1, Number(allTimeGoalsRank) || 20),
+      assistsRank: rank(all.assists, BRUNO_FERNANDES.assistsAbove.all),
+    },
+  };
+}
+
+/** Bruno's place in a mufcinfo goalscorer list (`| 20. | [Fernandes, Bruno]` or `9.[Fernandes, Bruno]`). */
+export function brunoGoalsRank(text, fallback = 0) {
+  const found = String(text || '').match(/(\d+)\.(?:\s*\|\s*|\s*)\[Fernandes,\s*Bruno\]/i);
+  const value = found ? Number(found[1]) : 0;
+  return Number.isFinite(value) && value > 0 ? value : fallback;
+}

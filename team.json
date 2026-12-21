@@ -1,5 +1,5 @@
 {
- "updated": 1797870493276,
+ "updated": 1797875949750,
  "team": "Man Utd",
  "fx": 0.83743,
  "players": [
@@ -2414,5 +2414,32 @@
    "date": 1768407360000,
    "link": "https://www.manutd.com/en/news/ethan-wheatley-heads-out-on-loan"
   }
- ]
+ ],
+ "bruno": {
+  "season": "2026-27",
+  "base": {
+   "pl": {
+    "goals": 71,
+    "assists": 73
+   },
+   "all": {
+    "goals": 107,
+    "assists": 111
+   }
+  },
+  "pl": {
+   "goals": 78,
+   "assists": 77,
+   "ga": 155,
+   "goalsRank": 9,
+   "assistsRank": 4
+  },
+  "all": {
+   "goals": 118,
+   "assists": 115,
+   "ga": 233,
+   "goalsRank": 20,
+   "assistsRank": 4
+  }
+ }
 }
