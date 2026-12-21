@@ -1,5 +1,5 @@
 {
- "updated": 1797817519477,
+ "updated": 1797819163258,
  "games": {
   "401873124": {
    "league": "NFL",
@@ -1210,6 +1210,16 @@
      "id": "BdfxUHGos1U",
      "title": "ROCKETS at RAPTORS | FULL GAME HIGHLIGHTS | December 20, 2026",
      "rank": 3.5
+    },
+    {
+     "id": "HTvdQrgezbE",
+     "title": "Fred VanVleet (22 points) Highlights vs. Toronto Raptors",
+     "rank": 0.5
+    },
+    {
+     "id": "NynQd-US6yc",
+     "title": "Tari Eason (13 points) Highlights vs. Toronto Raptors",
+     "rank": 0.5
     }
    ]
   },
@@ -1241,14 +1251,36 @@
    "title": "Cavaliers 119–115 Jazz",
    "start": 1797807600000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "dWfqDNTc2hQ",
+     "title": "JAZZ at CAVALIERS | FULL GAME HIGHLIGHTS | December 20, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "1gERY6kXWyE",
+     "title": "Cavs vs Jazz | Game Highlights | 12.20.2026",
+     "rank": 2.5
+    },
+    {
+     "id": "Ad7t9ygP6hU",
+     "title": "Cavs vs Jazz | Donovan Mitchell Highlights | 12.20.2026",
+     "rank": 1
+    }
+   ]
   },
   "401910153": {
    "league": "NBA",
    "title": "Heat 119–107 Kings",
    "start": 1797807600000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "ec771omkfUM",
+     "title": "KINGS at HEAT | FULL GAME HIGHLIGHTS | December 20, 2026",
+     "rank": 3.5
+    }
+   ]
   },
   "401932186": {
    "league": "Carabao Cup",
