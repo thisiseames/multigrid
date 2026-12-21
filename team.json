@@ -1,5 +1,5 @@
 {
- "updated": 1797876668916,
+ "updated": 1797880452047,
  "team": "Man Utd",
  "fx": 0.83743,
  "players": [
@@ -2417,10 +2417,11 @@
  ],
  "bruno": {
   "season": "2026-27",
+  "historyThrough": "2025-26",
   "base": {
    "pl": {
     "goals": 71,
-    "assists": 73
+    "assists": 72
    },
    "all": {
     "goals": 107,
@@ -2429,8 +2430,8 @@
   },
   "pl": {
    "goals": 78,
-   "assists": 77,
-   "ga": 155,
+   "assists": 76,
+   "ga": 154,
    "goalsRank": 9,
    "assistsRank": 4,
    "gaRank": 4
@@ -2816,7 +2817,7 @@
      {
       "rank": 4,
       "name": "Bruno Fernandes",
-      "value": 77
+      "value": 76
      },
      {
       "rank": 5,
@@ -2851,8 +2852,8 @@
      {
       "rank": 4,
       "name": "Bruno Fernandes",
-      "value": 155,
-      "detail": "78G 77A"
+      "value": 154,
+      "detail": "78G 76A"
      },
      {
       "rank": 5,
@@ -2867,7 +2868,1623 @@
       "detail": "103G 37A"
      }
     ]
+   },
+   "league": {
+    "goals": [
+     {
+      "rank": 1,
+      "name": "Alan Shearer",
+      "value": 260
+     },
+     {
+      "rank": 2,
+      "name": "Harry Kane",
+      "value": 213
+     },
+     {
+      "rank": 3,
+      "name": "Wayne Rooney",
+      "value": 208
+     },
+     {
+      "rank": 4,
+      "name": "Mohamed Salah",
+      "value": 193
+     },
+     {
+      "rank": 5,
+      "name": "Andrew Cole",
+      "value": 187
+     },
+     {
+      "rank": 6,
+      "name": "Sergio Agüero",
+      "value": 184
+     },
+     {
+      "rank": 7,
+      "name": "Frank Lampard",
+      "value": 177
+     },
+     {
+      "rank": 8,
+      "name": "Thierry Henry",
+      "value": 175
+     },
+     {
+      "rank": 9,
+      "name": "Robbie Fowler",
+      "value": 163
+     },
+     {
+      "rank": 10,
+      "name": "Jermain Defoe",
+      "value": 162
+     },
+     {
+      "rank": 11,
+      "name": "Michael Owen",
+      "value": 150
+     },
+     {
+      "rank": 12,
+      "name": "Les Ferdinand",
+      "value": 149
+     },
+     {
+      "rank": 13,
+      "name": "Teddy Sheringham",
+      "value": 146
+     },
+     {
+      "rank": 14,
+      "name": "Jamie Vardy",
+      "value": 145
+     },
+     {
+      "rank": 15,
+      "name": "Robin van Persie",
+      "value": 144
+     },
+     {
+      "rank": 16,
+      "name": "Erling Haaland",
+      "value": 127
+     },
+     {
+      "rank": 16,
+      "name": "Jimmy Floyd Hasselbaink",
+      "value": 127
+     },
+     {
+      "rank": 16,
+      "name": "Son Heung-Min",
+      "value": 127
+     },
+     {
+      "rank": 19,
+      "name": "Robbie Keane",
+      "value": 126
+     },
+     {
+      "rank": 20,
+      "name": "Nicolas Anelka",
+      "value": 125
+     },
+     {
+      "rank": 21,
+      "name": "Raheem Sterling",
+      "value": 123
+     },
+     {
+      "rank": 21,
+      "name": "Dwight Yorke",
+      "value": 123
+     },
+     {
+      "rank": 23,
+      "name": "Romelu Lukaku",
+      "value": 121
+     },
+     {
+      "rank": 24,
+      "name": "Steven Gerrard",
+      "value": 120
+     },
+     {
+      "rank": 25,
+      "name": "Ian Wright",
+      "value": 113
+     },
+     {
+      "rank": 26,
+      "name": "Dion Dublin",
+      "value": 111
+     },
+     {
+      "rank": 26,
+      "name": "Sadio Mané",
+      "value": 111
+     },
+     {
+      "rank": 28,
+      "name": "Emile Heskey",
+      "value": 110
+     },
+     {
+      "rank": 29,
+      "name": "Ryan Giggs",
+      "value": 109
+     },
+     {
+      "rank": 30,
+      "name": "Peter Crouch",
+      "value": 108
+     },
+     {
+      "rank": 31,
+      "name": "Paul Scholes",
+      "value": 107
+     },
+     {
+      "rank": 32,
+      "name": "Darren Bent",
+      "value": 106
+     },
+     {
+      "rank": 33,
+      "name": "Didier Drogba",
+      "value": 104
+     },
+     {
+      "rank": 34,
+      "name": "Cristiano Ronaldo",
+      "value": 103
+     },
+     {
+      "rank": 35,
+      "name": "Matthew Le Tissier",
+      "value": 100
+     },
+     {
+      "rank": 36,
+      "name": "Emmanuel Adebayor",
+      "value": 97
+     },
+     {
+      "rank": 36,
+      "name": "Callum Wilson",
+      "value": 97
+     },
+     {
+      "rank": 38,
+      "name": "Yakubu",
+      "value": 95
+     },
+     {
+      "rank": 38,
+      "name": "Ruud van Nistelrooij",
+      "value": 95
+     },
+     {
+      "rank": 40,
+      "name": "Dimitar Berbatov",
+      "value": 94
+     },
+     {
+      "rank": 41,
+      "name": "Kevin Phillips",
+      "value": 92
+     },
+     {
+      "rank": 41,
+      "name": "Mark Viduka",
+      "value": 92
+     },
+     {
+      "rank": 41,
+      "name": "Chris Wood",
+      "value": 92
+     },
+     {
+      "rank": 44,
+      "name": "James Beattie",
+      "value": 91
+     },
+     {
+      "rank": 44,
+      "name": "Ole Gunnar Solskjær",
+      "value": 91
+     },
+     {
+      "rank": 44,
+      "name": "Ollie Watkins",
+      "value": 91
+     },
+     {
+      "rank": 47,
+      "name": "Olivier Giroud",
+      "value": 90
+     },
+     {
+      "rank": 47,
+      "name": "Danny Welbeck",
+      "value": 90
+     },
+     {
+      "rank": 49,
+      "name": "Marcus Rashford",
+      "value": 89
+     },
+     {
+      "rank": 50,
+      "name": "Kevin Davies",
+      "value": 88
+     },
+     {
+      "rank": 51,
+      "name": "Dennis Bergkamp",
+      "value": 87
+     },
+     {
+      "rank": 52,
+      "name": "Christian Benteke",
+      "value": 86
+     },
+     {
+      "rank": 53,
+      "name": "Eden Hazard",
+      "value": 85
+     },
+     {
+      "rank": 53,
+      "name": "Louis Saha",
+      "value": 85
+     },
+     {
+      "rank": 53,
+      "name": "Fernando Torres",
+      "value": 85
+     },
+     {
+      "rank": 56,
+      "name": "Carlos Tevez",
+      "value": 84
+     },
+     {
+      "rank": 57,
+      "name": "Kevin Campbell",
+      "value": 83
+     },
+     {
+      "rank": 57,
+      "name": "Chris Sutton",
+      "value": 83
+     },
+     {
+      "rank": 59,
+      "name": "Roberto Firmino",
+      "value": 82
+     },
+     {
+      "rank": 59,
+      "name": "Riyad Mahrez",
+      "value": 82
+     },
+     {
+      "rank": 61,
+      "name": "Craig Bellamy",
+      "value": 81
+     },
+     {
+      "rank": 61,
+      "name": "Dominic Calvert-Lewin",
+      "value": 81
+     },
+     {
+      "rank": 63,
+      "name": "Gary Speed",
+      "value": 80
+     },
+     {
+      "rank": 63,
+      "name": "Theo Walcott",
+      "value": 80
+     },
+     {
+      "rank": 65,
+      "name": "Gabriel Jesus",
+      "value": 79
+     },
+     {
+      "rank": 66,
+      "name": "Bruno Fernandes",
+      "value": 78
+     },
+     {
+      "rank": 66,
+      "name": "Tony Cottee",
+      "value": 78
+     },
+     {
+      "rank": 68,
+      "name": "Daniel Sturridge",
+      "value": 76
+     },
+     {
+      "rank": 69,
+      "name": "Richarlison",
+      "value": 75
+     },
+     {
+      "rank": 70,
+      "name": "Gabriel Agbonlahor",
+      "value": 74
+     },
+     {
+      "rank": 71,
+      "name": "Kevin De Bruyne",
+      "value": 72
+     },
+     {
+      "rank": 71,
+      "name": "Danny Ings",
+      "value": 72
+     },
+     {
+      "rank": 73,
+      "name": "Chris Armstrong",
+      "value": 71
+     },
+     {
+      "rank": 73,
+      "name": "Brian Deane",
+      "value": 71
+     },
+     {
+      "rank": 75,
+      "name": "Eric Cantona",
+      "value": 70
+     },
+     {
+      "rank": 76,
+      "name": "Pierre-Emerick Aubameyang",
+      "value": 69
+     },
+     {
+      "rank": 76,
+      "name": "Phil Foden",
+      "value": 69
+     },
+     {
+      "rank": 76,
+      "name": "Kevin Nolan",
+      "value": 69
+     },
+     {
+      "rank": 76,
+      "name": "Luis Suárez",
+      "value": 69
+     },
+     {
+      "rank": 80,
+      "name": "Michail Antonio",
+      "value": 68
+     },
+     {
+      "rank": 80,
+      "name": "Duncan Ferguson",
+      "value": 68
+     },
+     {
+      "rank": 80,
+      "name": "Raúl Jiménez",
+      "value": 68
+     },
+     {
+      "rank": 80,
+      "name": "Wilfried Zaha",
+      "value": 68
+     },
+     {
+      "rank": 84,
+      "name": "Gylfi Sigurdsson",
+      "value": 67
+     },
+     {
+      "rank": 85,
+      "name": "Paolo Di Canio",
+      "value": 66
+     },
+     {
+      "rank": 86,
+      "name": "Jarrod Bowen",
+      "value": 65
+     },
+     {
+      "rank": 87,
+      "name": "Harvey Barnes",
+      "value": 64
+     },
+     {
+      "rank": 87,
+      "name": "Mark Hughes",
+      "value": 64
+     },
+     {
+      "rank": 87,
+      "name": "Alexander Isak",
+      "value": 64
+     },
+     {
+      "rank": 90,
+      "name": "Dean Holdsworth",
+      "value": 63
+     },
+     {
+      "rank": 90,
+      "name": "Anthony Martial",
+      "value": 63
+     },
+     {
+      "rank": 90,
+      "name": "Bukayo Saka",
+      "value": 63
+     },
+     {
+      "rank": 90,
+      "name": "Alexis Sánchez",
+      "value": 63
+     },
+     {
+      "rank": 90,
+      "name": "Diogo Jota",
+      "value": 63
+     },
+     {
+      "rank": 95,
+      "name": "David Beckham",
+      "value": 62
+     },
+     {
+      "rank": 95,
+      "name": "Stan Collymore",
+      "value": 62
+     },
+     {
+      "rank": 95,
+      "name": "Robert Pirès",
+      "value": 62
+     },
+     {
+      "rank": 95,
+      "name": "Yaya Touré",
+      "value": 62
+     },
+     {
+      "rank": 99,
+      "name": "James Maddison",
+      "value": 60
+     },
+     {
+      "rank": 99,
+      "name": "David Silva",
+      "value": 60
+     }
+    ],
+    "assists": [
+     {
+      "rank": 1,
+      "name": "Ryan Giggs",
+      "value": 162
+     },
+     {
+      "rank": 2,
+      "name": "Kevin De Bruyne",
+      "value": 119
+     },
+     {
+      "rank": 3,
+      "name": "Cesc Fàbregas",
+      "value": 111
+     },
+     {
+      "rank": 4,
+      "name": "Wayne Rooney",
+      "value": 103
+     },
+     {
+      "rank": 5,
+      "name": "Frank Lampard",
+      "value": 102
+     },
+     {
+      "rank": 6,
+      "name": "Dennis Bergkamp",
+      "value": 94
+     },
+     {
+      "rank": 6,
+      "name": "Mohamed Salah",
+      "value": 94
+     },
+     {
+      "rank": 8,
+      "name": "David Silva",
+      "value": 93
+     },
+     {
+      "rank": 9,
+      "name": "Steven Gerrard",
+      "value": 92
+     },
+     {
+      "rank": 10,
+      "name": "James Milner",
+      "value": 90
+     },
+     {
+      "rank": 11,
+      "name": "David Beckham",
+      "value": 80
+     },
+     {
+      "rank": 12,
+      "name": "Christian Eriksen",
+      "value": 78
+     },
+     {
+      "rank": 13,
+      "name": "Bruno Fernandes",
+      "value": 76
+     },
+     {
+      "rank": 13,
+      "name": "Teddy Sheringham",
+      "value": 76
+     },
+     {
+      "rank": 15,
+      "name": "Thierry Henry",
+      "value": 74
+     },
+     {
+      "rank": 15,
+      "name": "Ashley Young",
+      "value": 74
+     },
+     {
+      "rank": 17,
+      "name": "Andrew Cole",
+      "value": 73
+     },
+     {
+      "rank": 18,
+      "name": "Son Heung-Min",
+      "value": 71
+     },
+     {
+      "rank": 19,
+      "name": "Darren Anderton",
+      "value": 68
+     },
+     {
+      "rank": 20,
+      "name": "Raheem Sterling",
+      "value": 65
+     },
+     {
+      "rank": 21,
+      "name": "Trent Alexander-Arnold",
+      "value": 64
+     },
+     {
+      "rank": 21,
+      "name": "Gareth Barry",
+      "value": 64
+     },
+     {
+      "rank": 21,
+      "name": "Andy Robertson",
+      "value": 64
+     },
+     {
+      "rank": 21,
+      "name": "Alan Shearer",
+      "value": 64
+     },
+     {
+      "rank": 25,
+      "name": "Matthew Le Tissier",
+      "value": 63
+     },
+     {
+      "rank": 26,
+      "name": "Nolberto Solano",
+      "value": 62
+     },
+     {
+      "rank": 27,
+      "name": "Riyad Mahrez",
+      "value": 61
+     },
+     {
+      "rank": 28,
+      "name": "Stewart Downing",
+      "value": 59
+     },
+     {
+      "rank": 28,
+      "name": "Steve McManaman",
+      "value": 59
+     },
+     {
+      "rank": 30,
+      "name": "Peter Crouch",
+      "value": 58
+     },
+     {
+      "rank": 30,
+      "name": "Jimmy Floyd Hasselbaink",
+      "value": 58
+     },
+     {
+      "rank": 30,
+      "name": "Jordan Henderson",
+      "value": 58
+     },
+     {
+      "rank": 33,
+      "name": "Eric Cantona",
+      "value": 56
+     },
+     {
+      "rank": 33,
+      "name": "Theo Walcott",
+      "value": 56
+     },
+     {
+      "rank": 35,
+      "name": "Kevin Davies",
+      "value": 55
+     },
+     {
+      "rank": 35,
+      "name": "Didier Drogba",
+      "value": 55
+     },
+     {
+      "rank": 35,
+      "name": "Damien Duff",
+      "value": 55
+     },
+     {
+      "rank": 35,
+      "name": "Steed Malbranque",
+      "value": 55
+     },
+     {
+      "rank": 35,
+      "name": "Danny Murphy",
+      "value": 55
+     },
+     {
+      "rank": 35,
+      "name": "Paul Scholes",
+      "value": 55
+     },
+     {
+      "rank": 41,
+      "name": "Eden Hazard",
+      "value": 54
+     },
+     {
+      "rank": 41,
+      "name": "Juan Mata",
+      "value": 54
+     },
+     {
+      "rank": 41,
+      "name": "Mesut Özil",
+      "value": 54
+     },
+     {
+      "rank": 44,
+      "name": "Leighton Baines",
+      "value": 53
+     },
+     {
+      "rank": 44,
+      "name": "Emile Heskey",
+      "value": 53
+     },
+     {
+      "rank": 44,
+      "name": "Robin van Persie",
+      "value": 53
+     },
+     {
+      "rank": 47,
+      "name": "Pascal Groß",
+      "value": 52
+     },
+     {
+      "rank": 48,
+      "name": "Roberto Firmino",
+      "value": 50
+     },
+     {
+      "rank": 48,
+      "name": "Nick Barmby",
+      "value": 50
+     },
+     {
+      "rank": 48,
+      "name": "Aaron Lennon",
+      "value": 50
+     },
+     {
+      "rank": 48,
+      "name": "Bernardo Silva",
+      "value": 50
+     },
+     {
+      "rank": 48,
+      "name": "Bukayo Saka",
+      "value": 50
+     },
+     {
+      "rank": 48,
+      "name": "Gylfi Sigurdsson",
+      "value": 50
+     },
+     {
+      "rank": 48,
+      "name": "Dwight Yorke",
+      "value": 50
+     },
+     {
+      "rank": 55,
+      "name": "Jarrod Bowen",
+      "value": 49
+     },
+     {
+      "rank": 55,
+      "name": "Chris Brunt",
+      "value": 49
+     },
+     {
+      "rank": 55,
+      "name": "Paolo Di Canio",
+      "value": 49
+     },
+     {
+      "rank": 55,
+      "name": "Les Ferdinand",
+      "value": 49
+     },
+     {
+      "rank": 59,
+      "name": "Nicolas Anelka",
+      "value": 48
+     },
+     {
+      "rank": 59,
+      "name": "James Maddison",
+      "value": 48
+     },
+     {
+      "rank": 59,
+      "name": "Jamie Vardy",
+      "value": 48
+     },
+     {
+      "rank": 59,
+      "name": "James Ward-Prowse",
+      "value": 48
+     },
+     {
+      "rank": 63,
+      "name": "Sergio Agüero",
+      "value": 47
+     },
+     {
+      "rank": 63,
+      "name": "Gary McAllister",
+      "value": 47
+     },
+     {
+      "rank": 65,
+      "name": "Harry Kane",
+      "value": 46
+     },
+     {
+      "rank": 65,
+      "name": "Aaron Ramsey",
+      "value": 46
+     },
+     {
+      "rank": 65,
+      "name": "Antonio Valencia",
+      "value": 46
+     },
+     {
+      "rank": 68,
+      "name": "Willian",
+      "value": 45
+     },
+     {
+      "rank": 68,
+      "name": "Stuart Ripley",
+      "value": 45
+     },
+     {
+      "rank": 68,
+      "name": "Trevor Sinclair",
+      "value": 45
+     },
+     {
+      "rank": 68,
+      "name": "Jason Wilcox",
+      "value": 45
+     },
+     {
+      "rank": 72,
+      "name": "Marc Albrighton",
+      "value": 44
+     },
+     {
+      "rank": 72,
+      "name": "Ruel Fox",
+      "value": 44
+     },
+     {
+      "rank": 72,
+      "name": "Graeme Le Saux",
+      "value": 44
+     },
+     {
+      "rank": 72,
+      "name": "Marcus Rashford",
+      "value": 44
+     },
+     {
+      "rank": 72,
+      "name": "Gary Speed",
+      "value": 44
+     },
+     {
+      "rank": 77,
+      "name": "Nani",
+      "value": 43
+     },
+     {
+      "rank": 77,
+      "name": "Paul Merson",
+      "value": 43
+     },
+     {
+      "rank": 79,
+      "name": "Mikel Arteta",
+      "value": 42
+     },
+     {
+      "rank": 79,
+      "name": "David Ginola",
+      "value": 42
+     },
+     {
+      "rank": 79,
+      "name": "Gianfranco Zola",
+      "value": 42
+     },
+     {
+      "rank": 82,
+      "name": "Eyal Berkovic",
+      "value": 41
+     },
+     {
+      "rank": 82,
+      "name": "Brian Deane",
+      "value": 41
+     },
+     {
+      "rank": 82,
+      "name": "Robert Pirès",
+      "value": 41
+     },
+     {
+      "rank": 82,
+      "name": "Chris Sutton",
+      "value": 41
+     },
+     {
+      "rank": 86,
+      "name": "Dimitar Berbatov",
+      "value": 40
+     },
+     {
+      "rank": 86,
+      "name": "Michael Carrick",
+      "value": 40
+     },
+     {
+      "rank": 86,
+      "name": "Gabriel Jesus",
+      "value": 40
+     },
+     {
+      "rank": 86,
+      "name": "Dion Dublin",
+      "value": 40
+     },
+     {
+      "rank": 86,
+      "name": "Samir Nasri",
+      "value": 40
+     },
+     {
+      "rank": 86,
+      "name": "Jermaine Pennant",
+      "value": 40
+     },
+     {
+      "rank": 92,
+      "name": "Robbie Fowler",
+      "value": 39
+     },
+     {
+      "rank": 92,
+      "name": "Robbie Keane",
+      "value": 39
+     },
+     {
+      "rank": 92,
+      "name": "Morten Pedersen",
+      "value": 39
+     },
+     {
+      "rank": 92,
+      "name": "Kieran Trippier",
+      "value": 39
+     },
+     {
+      "rank": 92,
+      "name": "Dennis Wise",
+      "value": 39
+     },
+     {
+      "rank": 97,
+      "name": "Lee Bowyer",
+      "value": 38
+     },
+     {
+      "rank": 97,
+      "name": "Philippe Coutinho",
+      "value": 38
+     },
+     {
+      "rank": 97,
+      "name": "Alex Iwobi",
+      "value": 38
+     },
+     {
+      "rank": 97,
+      "name": "Harry Kewell",
+      "value": 38
+     }
+    ],
+    "ga": [
+     {
+      "rank": 1,
+      "name": "Alan Shearer",
+      "value": 324,
+      "detail": "260G 64A"
+     },
+     {
+      "rank": 2,
+      "name": "Wayne Rooney",
+      "value": 311,
+      "detail": "208G 103A"
+     },
+     {
+      "rank": 3,
+      "name": "Mohamed Salah",
+      "value": 287,
+      "detail": "193G 94A"
+     },
+     {
+      "rank": 4,
+      "name": "Frank Lampard",
+      "value": 279,
+      "detail": "177G 102A"
+     },
+     {
+      "rank": 5,
+      "name": "Ryan Giggs",
+      "value": 271,
+      "detail": "109G 162A"
+     },
+     {
+      "rank": 6,
+      "name": "Andrew Cole",
+      "value": 260,
+      "detail": "187G 73A"
+     },
+     {
+      "rank": 7,
+      "name": "Harry Kane",
+      "value": 259,
+      "detail": "213G 46A"
+     },
+     {
+      "rank": 8,
+      "name": "Thierry Henry",
+      "value": 249,
+      "detail": "175G 74A"
+     },
+     {
+      "rank": 9,
+      "name": "Sergio Agüero",
+      "value": 231,
+      "detail": "184G 47A"
+     },
+     {
+      "rank": 10,
+      "name": "Teddy Sheringham",
+      "value": 222,
+      "detail": "146G 76A"
+     },
+     {
+      "rank": 11,
+      "name": "Steven Gerrard",
+      "value": 212,
+      "detail": "120G 92A"
+     },
+     {
+      "rank": 12,
+      "name": "Robbie Fowler",
+      "value": 202,
+      "detail": "163G 39A"
+     },
+     {
+      "rank": 13,
+      "name": "Les Ferdinand",
+      "value": 198,
+      "detail": "149G 49A"
+     },
+     {
+      "rank": 13,
+      "name": "Son Heung-Min",
+      "value": 198,
+      "detail": "127G 71A"
+     },
+     {
+      "rank": 15,
+      "name": "Robin van Persie",
+      "value": 197,
+      "detail": "144G 53A"
+     },
+     {
+      "rank": 16,
+      "name": "Jermain Defoe",
+      "value": 195,
+      "detail": "162G 33A"
+     },
+     {
+      "rank": 17,
+      "name": "Jamie Vardy",
+      "value": 193,
+      "detail": "145G 48A"
+     },
+     {
+      "rank": 18,
+      "name": "Kevin De Bruyne",
+      "value": 191,
+      "detail": "72G 119A"
+     },
+     {
+      "rank": 19,
+      "name": "Raheem Sterling",
+      "value": 188,
+      "detail": "123G 65A"
+     },
+     {
+      "rank": 20,
+      "name": "Jimmy Floyd Hasselbaink",
+      "value": 185,
+      "detail": "127G 58A"
+     },
+     {
+      "rank": 21,
+      "name": "Michael Owen",
+      "value": 181,
+      "detail": "150G 31A"
+     },
+     {
+      "rank": 21,
+      "name": "Dennis Bergkamp",
+      "value": 181,
+      "detail": "87G 94A"
+     },
+     {
+      "rank": 23,
+      "name": "Nicolas Anelka",
+      "value": 173,
+      "detail": "125G 48A"
+     },
+     {
+      "rank": 23,
+      "name": "Dwight Yorke",
+      "value": 173,
+      "detail": "123G 50A"
+     },
+     {
+      "rank": 25,
+      "name": "Peter Crouch",
+      "value": 166,
+      "detail": "108G 58A"
+     },
+     {
+      "rank": 26,
+      "name": "Robbie Keane",
+      "value": 165,
+      "detail": "126G 39A"
+     },
+     {
+      "rank": 27,
+      "name": "Emile Heskey",
+      "value": 163,
+      "detail": "110G 53A"
+     },
+     {
+      "rank": 27,
+      "name": "Matthew Le Tissier",
+      "value": 163,
+      "detail": "100G 63A"
+     },
+     {
+      "rank": 29,
+      "name": "Paul Scholes",
+      "value": 162,
+      "detail": "107G 55A"
+     },
+     {
+      "rank": 30,
+      "name": "Cesc Fàbregas",
+      "value": 161,
+      "detail": "50G 111A"
+     },
+     {
+      "rank": 31,
+      "name": "Didier Drogba",
+      "value": 159,
+      "detail": "104G 55A"
+     },
+     {
+      "rank": 32,
+      "name": "Romelu Lukaku",
+      "value": 156,
+      "detail": "121G 35A"
+     },
+     {
+      "rank": 33,
+      "name": "Bruno Fernandes",
+      "value": 154,
+      "detail": "78G 76A"
+     },
+     {
+      "rank": 34,
+      "name": "David Silva",
+      "value": 153,
+      "detail": "60G 93A"
+     },
+     {
+      "rank": 35,
+      "name": "Erling Haaland",
+      "value": 151,
+      "detail": "127G 24A"
+     },
+     {
+      "rank": 35,
+      "name": "Dion Dublin",
+      "value": 151,
+      "detail": "111G 40A"
+     },
+     {
+      "rank": 37,
+      "name": "Sadio Mané",
+      "value": 149,
+      "detail": "111G 38A"
+     },
+     {
+      "rank": 38,
+      "name": "James Milner",
+      "value": 146,
+      "detail": "56G 90A"
+     },
+     {
+      "rank": 39,
+      "name": "Kevin Davies",
+      "value": 143,
+      "detail": "88G 55A"
+     },
+     {
+      "rank": 39,
+      "name": "Riyad Mahrez",
+      "value": 143,
+      "detail": "82G 61A"
+     },
+     {
+      "rank": 41,
+      "name": "David Beckham",
+      "value": 142,
+      "detail": "62G 80A"
+     },
+     {
+      "rank": 42,
+      "name": "Cristiano Ronaldo",
+      "value": 140,
+      "detail": "103G 37A"
+     },
+     {
+      "rank": 43,
+      "name": "Eden Hazard",
+      "value": 139,
+      "detail": "85G 54A"
+     },
+     {
+      "rank": 44,
+      "name": "Theo Walcott",
+      "value": 136,
+      "detail": "80G 56A"
+     },
+     {
+      "rank": 45,
+      "name": "Ian Wright",
+      "value": 135,
+      "detail": "113G 22A"
+     },
+     {
+      "rank": 46,
+      "name": "Dimitar Berbatov",
+      "value": 134,
+      "detail": "94G 40A"
+     },
+     {
+      "rank": 47,
+      "name": "Emmanuel Adebayor",
+      "value": 133,
+      "detail": "97G 36A"
+     },
+     {
+      "rank": 47,
+      "name": "Marcus Rashford",
+      "value": 133,
+      "detail": "89G 44A"
+     },
+     {
+      "rank": 47,
+      "name": "Christian Eriksen",
+      "value": 133,
+      "detail": "55G 78A"
+     },
+     {
+      "rank": 50,
+      "name": "Roberto Firmino",
+      "value": 132,
+      "detail": "82G 50A"
+     },
+     {
+      "rank": 51,
+      "name": "James Beattie",
+      "value": 128,
+      "detail": "91G 37A"
+     },
+     {
+      "rank": 51,
+      "name": "Ole Gunnar Solskjær",
+      "value": 128,
+      "detail": "91G 37A"
+     },
+     {
+      "rank": 51,
+      "name": "Ollie Watkins",
+      "value": 128,
+      "detail": "91G 37A"
+     },
+     {
+      "rank": 54,
+      "name": "Eric Cantona",
+      "value": 126,
+      "detail": "70G 56A"
+     },
+     {
+      "rank": 55,
+      "name": "Chris Sutton",
+      "value": 124,
+      "detail": "83G 41A"
+     },
+     {
+      "rank": 55,
+      "name": "Gary Speed",
+      "value": 124,
+      "detail": "80G 44A"
+     },
+     {
+      "rank": 55,
+      "name": "Ashley Young",
+      "value": 124,
+      "detail": "50G 74A"
+     },
+     {
+      "rank": 58,
+      "name": "Danny Welbeck",
+      "value": 122,
+      "detail": "90G 32A"
+     },
+     {
+      "rank": 59,
+      "name": "Darren Bent",
+      "value": 121,
+      "detail": "106G 15A"
+     },
+     {
+      "rank": 59,
+      "name": "Callum Wilson",
+      "value": 121,
+      "detail": "97G 24A"
+     },
+     {
+      "rank": 59,
+      "name": "Yakubu",
+      "value": 121,
+      "detail": "95G 26A"
+     },
+     {
+      "rank": 62,
+      "name": "Mark Viduka",
+      "value": 120,
+      "detail": "92G 28A"
+     },
+     {
+      "rank": 62,
+      "name": "Carlos Tevez",
+      "value": 120,
+      "detail": "84G 36A"
+     },
+     {
+      "rank": 62,
+      "name": "Kevin Campbell",
+      "value": 120,
+      "detail": "83G 37A"
+     },
+     {
+      "rank": 65,
+      "name": "Gabriel Jesus",
+      "value": 119,
+      "detail": "79G 40A"
+     },
+     {
+      "rank": 66,
+      "name": "Olivier Giroud",
+      "value": 118,
+      "detail": "90G 28A"
+     },
+     {
+      "rank": 67,
+      "name": "Gylfi Sigurdsson",
+      "value": 117,
+      "detail": "67G 50A"
+     },
+     {
+      "rank": 67,
+      "name": "Gareth Barry",
+      "value": 117,
+      "detail": "53G 64A"
+     },
+     {
+      "rank": 69,
+      "name": "Kevin Phillips",
+      "value": 116,
+      "detail": "92G 24A"
+     },
+     {
+      "rank": 70,
+      "name": "Paolo Di Canio",
+      "value": 115,
+      "detail": "66G 49A"
+     },
+     {
+      "rank": 71,
+      "name": "Fernando Torres",
+      "value": 114,
+      "detail": "85G 29A"
+     },
+     {
+      "rank": 71,
+      "name": "Jarrod Bowen",
+      "value": 114,
+      "detail": "65G 49A"
+     },
+     {
+      "rank": 73,
+      "name": "Bukayo Saka",
+      "value": 113,
+      "detail": "63G 50A"
+     },
+     {
+      "rank": 74,
+      "name": "Craig Bellamy",
+      "value": 112,
+      "detail": "81G 31A"
+     },
+     {
+      "rank": 74,
+      "name": "Brian Deane",
+      "value": 112,
+      "detail": "71G 41A"
+     },
+     {
+      "rank": 76,
+      "name": "Nolberto Solano",
+      "value": 111,
+      "detail": "49G 62A"
+     },
+     {
+      "rank": 77,
+      "name": "Ruud van Nistelrooij",
+      "value": 109,
+      "detail": "95G 14A"
+     },
+     {
+      "rank": 77,
+      "name": "Damien Duff",
+      "value": 109,
+      "detail": "54G 55A"
+     },
+     {
+      "rank": 79,
+      "name": "Christian Benteke",
+      "value": 108,
+      "detail": "86G 22A"
+     },
+     {
+      "rank": 79,
+      "name": "Gabriel Agbonlahor",
+      "value": 108,
+      "detail": "74G 34A"
+     },
+     {
+      "rank": 79,
+      "name": "James Maddison",
+      "value": 108,
+      "detail": "60G 48A"
+     },
+     {
+      "rank": 82,
+      "name": "Juan Mata",
+      "value": 106,
+      "detail": "52G 54A"
+     },
+     {
+      "rank": 83,
+      "name": "Louis Saha",
+      "value": 105,
+      "detail": "85G 20A"
+     },
+     {
+      "rank": 83,
+      "name": "James Ward-Prowse",
+      "value": 105,
+      "detail": "57G 48A"
+     },
+     {
+      "rank": 83,
+      "name": "Danny Murphy",
+      "value": 105,
+      "detail": "50G 55A"
+     },
+     {
+      "rank": 83,
+      "name": "Darren Anderton",
+      "value": 105,
+      "detail": "37G 68A"
+     },
+     {
+      "rank": 87,
+      "name": "Phil Foden",
+      "value": 104,
+      "detail": "69G 35A"
+     },
+     {
+      "rank": 88,
+      "name": "Chris Wood",
+      "value": 103,
+      "detail": "92G 11A"
+     },
+     {
+      "rank": 88,
+      "name": "Richarlison",
+      "value": 103,
+      "detail": "75G 28A"
+     },
+     {
+      "rank": 88,
+      "name": "Robert Pirès",
+      "value": 103,
+      "detail": "62G 41A"
+     },
+     {
+      "rank": 88,
+      "name": "Nick Barmby",
+      "value": 103,
+      "detail": "53G 50A"
+     },
+     {
+      "rank": 92,
+      "name": "Michail Antonio",
+      "value": 101,
+      "detail": "68G 33A"
+     },
+     {
+      "rank": 92,
+      "name": "Gianfranco Zola",
+      "value": 101,
+      "detail": "59G 42A"
+     },
+     {
+      "rank": 94,
+      "name": "Harvey Barnes",
+      "value": 100,
+      "detail": "64G 36A"
+     },
+     {
+      "rank": 94,
+      "name": "Steve McManaman",
+      "value": 100,
+      "detail": "41G 59A"
+     },
+     {
+      "rank": 96,
+      "name": "Dominic Calvert-Lewin",
+      "value": 98,
+      "detail": "81G 17A"
+     },
+     {
+      "rank": 97,
+      "name": "Daniel Sturridge",
+      "value": 97,
+      "detail": "76G 21A"
+     },
+     {
+      "rank": 97,
+      "name": "Wilfried Zaha",
+      "value": 97,
+      "detail": "68G 29A"
+     },
+     {
+      "rank": 97,
+      "name": "Mark Hughes",
+      "value": 97,
+      "detail": "64G 33A"
+     },
+     {
+      "rank": 97,
+      "name": "Trevor Sinclair",
+      "value": 97,
+      "detail": "52G 45A"
+     }
+    ]
    }
+  },
+  "league": {
+   "goals": 78,
+   "assists": 76,
+   "ga": 154,
+   "goalsRank": 66,
+   "assistsRank": 13,
+   "gaRank": 33
   }
  }
 }
