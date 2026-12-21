@@ -523,6 +523,19 @@ export function loadYouTubeChannel(raw, { tab = 'videos', force = false, signal 
 export const DESK_UPLOAD_TOTAL = 30;
 export const DESK_UPLOAD_PER_CHANNEL = 6;
 
+/** The channel ref behind a YouTube favourite: bare UC… id, /channel/UC…, youtubechannel:UC…, uploads list UU…, or @handle. */
+export function favoriteChannelRef(input) {
+  const raw = String(input || '').trim();
+  if (!raw) return '';
+  if (/^UC[\w-]{22}$/i.test(raw)) return raw;
+  const room = raw.match(/^youtubechannel:(UC[\w-]{22})$/i)?.[1]
+    || raw.match(/\/channel\/(UC[\w-]{22})(?:[/?#]|$)/i)?.[1];
+  if (room) return room;
+  const uploads = raw.match(/[?&]list=(UU[\w-]{22})/)?.[1];
+  if (uploads) return `UC${uploads.slice(2)}`;
+  return raw.match(/youtube\.com\/(@[\w.-]{2,})(?:[/?#]|$)/i)?.[1] || '';
+}
+
 /** "31 min ago", "20h ago", "2 days ago", "Streamed 1 month ago" → age in minutes (Infinity when unknown). */
 function ageMinutes(text) {
   const found = String(text || '').toLowerCase().match(/(\d+)\s*(seconds?|secs?|minutes?|mins?|hours?|hrs?|days?|weeks?|wks?|months?|mos?|years?|yrs?|[smhdwy])\b/);
@@ -562,7 +575,19 @@ export function deskUploads(channels, store, { total = DESK_UPLOAD_TOTAL, perCha
     const minutes = ageMinutes(item.video.published);
     return Number.isFinite(minutes) ? minutes : 1e9;
   };
-  out.sort((a, b) => age(a) - age(b) || a.at - b.at);
+  // Prefer the saved publication time (it keeps ageing in the cache); fall back to the text for old entries.
+  const stamp = (item) => {
+    const at = Number(item.video.at);
+    return Number.isFinite(at) && at > 0 ? at : 0;
+  };
+  out.sort((a, b) => {
+    const sa = stamp(a);
+    const sb = stamp(b);
+    if (sa && sb && sa !== sb) return sb - sa;
+    if (sa && !sb) return -1;
+    if (!sa && sb) return 1;
+    return age(a) - age(b) || a.at - b.at;
+  });
   return out.slice(0, total);
 }
 

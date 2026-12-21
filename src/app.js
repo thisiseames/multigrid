@@ -112,7 +112,7 @@ import { PAUSE_MS, liveGame, momentOf, noteChance, pickBig } from './redzone.js'
 import { findScore, normTitle, scoreLine, shardKey, votesText } from './scores.js';
 import { musicAlbumTitle, musicArtistGroups, musicCountText } from './music.js';
 import { DAY, artistSearchUrl, coverUrl, mergeNew, newFor, nextOffset, pickArtist, pickRelease, albumSearchUrl, singleSearchUrl, releaseLine, releasesOf, releasesUrl, sameTitle } from './new-releases.js';
-import { YOUTUBE_SEARCH_MIN, deskUploads, loadYouTubeChannel, loadYouTubePlaylist, readYouTubeSearch, searchYouTube } from './youtube-channel.js';
+import { YOUTUBE_SEARCH_MIN, deskUploads, favoriteChannelRef, loadYouTubeChannel, loadYouTubePlaylist, readYouTubeSearch, searchYouTube } from './youtube-channel.js';
 import { channelHandle, highlightGame, oembedUrl, storiesFor, trailerName } from './youtube-xray.js';
 import { articleOf, articleQuery, extractOf, triviaFacts, wikiTextUrl } from './trivia.js';
 import { topicInput, topicOf } from './topic-feeds.js';
@@ -9375,8 +9375,11 @@ async function refreshLiveStatuses() {
     const wanted = new Set(accounts.map((account) => account.key));
     for (const key of [...liveStatus.keys()]) if (!wanted.has(key)) liveStatus.delete(key);
     const sound = document.documentElement.dataset.multigridSound === '1';
-    // YouTube is checked at the same time, not after (it reads two at a time through the reader).
-    refreshYouTubeStatuses(accounts.filter((account) => account.platform === 'youtube'));
+    // YouTube live checks only while the Live menu is open on its tab. Polling all saved channels in the
+    // background used the shared reader quota and starved the uploads check (75 channels: 75 reads a load).
+    if (!$('live-menu')?.hidden && liveTab === 'youtube') {
+      refreshYouTubeStatuses(accounts.filter((account) => account.platform === 'youtube'));
+    }
     // Only the Live folder decides what's checked: starred TikTok accounts are a different thing (owner, Nov 30).
     // Every account, six at a time (there used to be a cap of 20 — accounts past it were never checked).
     const quick = accounts.filter((account) => account.platform !== 'youtube');
@@ -9452,10 +9455,11 @@ async function refreshYouTubeStatuses(accounts = savedLiveAccounts('youtube'), {
   afterLiveStatuses();
   const missing = accounts.filter((account) => !liveStatus.has(account.key));
   if (missing.length && !youtubeRetryTimer) {
-    // A reader miss is not an offline channel. Try those again once, sooner than the minute poll.
+    // A reader miss is not an offline channel. Try those again once, sooner than the minute poll, while the
+    // YouTube tab is still open.
     youtubeRetryTimer = setTimeout(() => {
       youtubeRetryTimer = null;
-      refreshYouTubeStatuses(missing);
+      if (!$('live-menu')?.hidden && liveTab === 'youtube') refreshYouTubeStatuses(missing);
     }, 20000);
   }
 }
@@ -15337,18 +15341,29 @@ function newVideoCards() {
   }));
 }
 /* Latest from your YouTube favorites (owner, Dec 1): the newest uploads of the YouTube channels in your favorites
-   (Music artists have their own row), newest first. One channel at a time in the background, each kept 3 hours. */
+   (Music artists have their own row), newest first. One channel at a time in the background, each kept 30 minutes. */
 const FY_KEY = 'multigrid.favuploads.v1';
-const FY_KEEP = 3 * 60 * 60 * 1000;
+const FY_KEEP = 30 * 60 * 1000;
+const FY_GAP = 3800; // free reader allows 20 reads a minute; one every ~4 s leaves room for search and pictures
+const fyWait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 let fyChecking = false;
 let fyLastRun = 0;
 const fyStore = () => { try { return JSON.parse(localStorage.getItem(FY_KEY) || '{}') || {}; } catch { return {}; } };
-/** The channel a favorite points at: UC… id or @handle ('' for anything that isn't a YouTube channel). */
-function favChannelRef(item) {
-  const input = String(item?.input || '');
-  return input.match(/(?:\/channel\/|^youtubechannel:)(UC[\w-]{22})/)?.[1]
-    || input.match(/youtube\.com\/(@[\w.-]{2,})(?:[/?#]|$)/)?.[1] || '';
-}
+/** The channel a favorite points at: UC… id, uploads list, channel URL or @handle ('' otherwise). */
+const favChannelRef = (item) => favoriteChannelRef(item?.input);
+/** Publication time saved with a cached upload (keeps ageing while the cache sits). */
+const uploadStamp = (video) => {
+  const at = Number(video?.at);
+  return Number.isFinite(at) && at > 0 ? at : 0;
+};
+const uploadWhen = (video) => {
+  const stamp = uploadStamp(video);
+  return stamp ? ago(stamp) : video?.published || '';
+};
+const uploadIsNew = (video) => {
+  const stamp = uploadStamp(video);
+  return stamp ? Date.now() - stamp <= 24 * 60 * 60 * 1000 : videoAge(video?.published) <= 1;
+};
 function youtubeFavChannels() {
   const seen = new Set();
   return listFavorites().filter((item) => {
@@ -15375,26 +15390,33 @@ async function checkFavUploads() {
     redrawPanel();
   };
   try {
-    // Four channels at a time, a slow one given up after 15 s (asked again next run); the row shows as soon as the
-    // first four are in, then once more when all are.
-    let next = 0;
-    const worker = async () => {
-      while (next < due.length) {
-        const ref = favChannelRef(due[next++]);
-        const data = await loadYouTubeChannel(ref, { tab: 'videos', signal: AbortSignal.timeout?.(15000) }).catch(() => null);
-        if (!data?.videos) continue;
-        // 15 a channel (The Rundown reads 36 hours of them; Home's row still shows 6), each with when it went up.
-        const videos = data.videos.filter((video) => video?.id && !video.live).slice(0, 15)
-          .map(({ id, title, published, duration }) => ({ id, title, published: published || '', duration: duration || '', at: agoTime(published) || 0 }));
-        const kept = fyStore();
-        kept[ref] = { at: Date.now(), videos };
-        try { localStorage.setItem(FY_KEY, JSON.stringify(kept)); } catch { /* kept for this visit */ }
-        done += 1;
-        if (!drawn && done >= Math.min(4, due.length)) { drawn = true; redraw(); }
-        else redrawPanel();
+    // One channel at a time, with a gap: firing four at once hit the reader's 20-a-minute limit as soon as more
+    // than a handful of favourites were due, and every channel that answered 429 was skipped. A slow one is given
+    // up after 15 s and asked again next run; the panel shows each channel's uploads as they arrive.
+    for (let index = 0; index < due.length; index += 1) {
+      if (index) await fyWait(FY_GAP);
+      const ref = favChannelRef(due[index]);
+      let data = null;
+      try {
+        data = await loadYouTubeChannel(ref, { tab: 'videos', signal: AbortSignal.timeout?.(15000) });
+      } catch (error) {
+        if (/429/.test(String(error?.message || ''))) {
+          // Reader busy: let the minute window clear, then try this channel once more.
+          await fyWait(60000);
+          data = await loadYouTubeChannel(ref, { tab: 'videos', signal: AbortSignal.timeout?.(15000) }).catch(() => null);
+        }
       }
-    };
-    await Promise.all(Array.from({ length: Math.min(4, due.length) }, worker));
+      if (!data?.videos) continue;
+      // 15 a channel (The Rundown reads 36 hours of them; Home's row still shows 6), each with when it went up.
+      const videos = data.videos.filter((video) => video?.id && !video.live).slice(0, 15)
+        .map(({ id, title, published, duration }) => ({ id, title, published: published || '', duration: duration || '', at: agoTime(published) || 0 }));
+      const kept = fyStore();
+      kept[ref] = { at: Date.now(), videos };
+      try { localStorage.setItem(FY_KEY, JSON.stringify(kept)); } catch { /* kept for this visit */ }
+      done += 1;
+      if (!drawn && done >= Math.min(4, due.length)) { drawn = true; redraw(); }
+      else redrawPanel();
+    }
   } finally { fyChecking = false; }
   if (done && (!drawn || done > Math.min(4, due.length))) redraw();
   else redrawPanel();
@@ -15495,10 +15517,10 @@ function youtubeDeskRow(video, channel, { search = false } = {}) {
     thumb.className = 'fart is-icon youtube-thumb';
     thumb.replaceChildren(icon('play', 20));
   });
-  const badge = search ? (video.live ? 'LIVE' : '') : (videoAge(video.published) <= 1 ? 'New' : '');
+  const badge = search ? (video.live ? 'LIVE' : '') : (uploadIsNew(video) ? 'New' : '');
   const wrap = el('span', { class: 'youtube-thumb-wrap' }, thumb, badge ? el('span', { class: 'youtube-new', textContent: badge }) : null);
   const name = channel?.name || video.channel || '';
-  const meta = [name, search ? video.views : '', video.published].filter(Boolean).join(' · ');
+  const meta = [name, search ? video.views : '', uploadWhen(video)].filter(Boolean).join(' · ');
   const title = video.title || 'YouTube video';
   return el('li', { class: 'trow youtube-row' },
     el('button', {
@@ -15549,16 +15571,22 @@ function favUploadCards() {
   }
   // Each channel's newest first (newest first among them), then the rest by date: a channel that posts
   // ten times a day can't fill the row on its own.
-  const byAge = (a, b) => videoAge(a.video.published) - videoAge(b.video.published);
-  const ordered = [...out.filter((entry) => entry.at === 0).sort(byAge), ...out.filter((entry) => entry.at > 0).sort(byAge)];
+  const byNewest = (a, b) => {
+    const sa = uploadStamp(a.video), sb = uploadStamp(b.video);
+    if (sa && sb && sa !== sb) return sb - sa;
+    if (sa && !sb) return -1;
+    if (!sa && sb) return 1;
+    return videoAge(a.video.published) - videoAge(b.video.published);
+  };
+  const ordered = [...out.filter((entry) => entry.at === 0).sort(byNewest), ...out.filter((entry) => entry.at > 0).sort(byNewest)];
   return ordered.slice(0, 20).map(({ video, item }) => {
     const base = `https://i.ytimg.com/vi/${encodeURIComponent(video.id)}`;
-    const meta = [item.name, video.published].filter(Boolean).join(' · ');
+    const meta = [item.name, uploadWhen(video)].filter(Boolean).join(' · ');
     return {
       key: `fy:${video.id}`, label: 'From your favorites', title: video.title, meta, cardMeta: meta,
       backdrop: `${base}/maxresdefault.jpg`,
       backdropFallbacks: [`${base}/sddefault.jpg`, `${base}/hqdefault.jpg`, `${base}/mqdefault.jpg`],
-      art: () => el('span', { class: 'title-card mv-home-card' }, el('img', { src: `${base}/mqdefault.jpg`, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' }), el('span', { class: 'title-card-kind', textContent: videoAge(video.published) <= 1 ? 'New' : 'Video' }), el('span', { class: 'title-card-name', textContent: video.title })),
+      art: () => el('span', { class: 'title-card mv-home-card' }, el('img', { src: `${base}/mqdefault.jpg`, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' }), el('span', { class: 'title-card-kind', textContent: uploadIsNew(video) ? 'New' : 'Video' }), el('span', { class: 'title-card-name', textContent: video.title })),
       playLabel: 'Play',
       play: () => playFromHome(`https://www.youtube.com/watch?v=${video.id}`),
     };
@@ -26866,7 +26894,6 @@ function buildLiveMenu() {
     liveStatus.delete(account.key);
     refreshFavorites();
     refreshLiveStatuses();
-    if (account.platform === 'youtube') refreshYouTubeStatuses();
     buildLiveMenu();
     toast(`Deleted ${account.item.name}.`, {
       label: 'Undo',
@@ -27083,7 +27110,7 @@ $('tabbar')?.addEventListener('click', (event) => {
   if (podcastsPageOpen && button) closePodcastsPage();
 }, true);
 setTimeout(() => refreshLiveStatuses(), 2000);
-// TikTok, Twitch and Kick every 30 seconds (YouTube keeps its own five-minute answers).
+// TikTok, Twitch and Kick every 30 seconds; YouTube only while the Live menu's YouTube tab is open.
 setInterval(() => { if (!document.hidden) refreshLiveStatuses(); }, 30000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshLiveStatuses(); });
 

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { DESK_UPLOAD_PER_CHANNEL, DESK_UPLOAD_TOTAL, YOUTUBE_SEARCH_KEEP_MS, deskUploads, loadYouTubeChannel, loadYouTubePlaylist, readYouTubeChannel, readYouTubeFeed, readYouTubeMusicPlaylist, readYouTubePlaylist, readYouTubePlaylists, readYouTubeShorts, readYouTubeVideos, searchYouTube, youtubeSearchUrl } from '../src/youtube-channel.js';
+import { DESK_UPLOAD_PER_CHANNEL, DESK_UPLOAD_TOTAL, YOUTUBE_SEARCH_KEEP_MS, deskUploads, favoriteChannelRef, loadYouTubeChannel, loadYouTubePlaylist, readYouTubeChannel, readYouTubeFeed, readYouTubeMusicPlaylist, readYouTubePlaylist, readYouTubePlaylists, readYouTubeShorts, readYouTubeVideos, searchYouTube, youtubeSearchUrl } from '../src/youtube-channel.js';
 import { ageDays } from '../src/music-videos.js';
 
 const CHANNEL = `UC${'a'.repeat(22)}`;
@@ -157,6 +157,29 @@ test('Desk YouTube uploads: newest first, max 6 per channel, max 30, duplicates 
     c: { videos: [{ id: 'c1', title: 'C', published: '2h ago' }] },
   });
   assert.deepEqual(hourly.map((item) => item.video.id), ['b2', 'c1', 'a1', 'b1']);
+  // Saved publication times win over stale relative labels ("55 min ago" fetched an hour ago is now older than "1h ago").
+  const now = 10_000_000;
+  const stamped = deskUploads([{ ref: 'a', name: 'A' }, { ref: 'b', name: 'B' }], {
+    a: { videos: [{ id: 'a1', title: 'A old label', published: '55 min ago', at: now - 3 * 3600000 }] },
+    b: { videos: [{ id: 'b1', title: 'B newer', published: '1h ago', at: now - 90 * 60000 }] },
+  });
+  assert.deepEqual(stamped.map((item) => item.video.id), ['b1', 'a1']);
+});
+
+test('a YouTube favorite points at its channel in every saved form', () => {
+  const id = 'UCabcdefghijklmnopqrstuv';
+  assert.equal(favoriteChannelRef(id), id);
+  assert.equal(favoriteChannelRef(`https://www.youtube.com/channel/${id}`), id);
+  assert.equal(favoriteChannelRef(`https://www.youtube.com/channel/${id}/videos`), id);
+  assert.equal(favoriteChannelRef(`https://www.youtube.com/channel/${id}/live?x=1`), id);
+  assert.equal(favoriteChannelRef(`youtubechannel:${id}`), id);
+  assert.equal(favoriteChannelRef(`https://www.youtube.com/playlist?list=UU${id.slice(2)}`), id);
+  assert.equal(favoriteChannelRef('https://www.youtube.com/@Some.Handle/videos'), '@Some.Handle');
+  assert.equal(favoriteChannelRef('https://www.youtube.com/@handle'), '@handle');
+  assert.equal(favoriteChannelRef('ytpodcast:PLabcdefghijklmnop'), '');
+  assert.equal(favoriteChannelRef('https://www.youtube.com/watch?v=abcdefghijk'), '');
+  assert.equal(favoriteChannelRef(''), '');
+  assert.equal(favoriteChannelRef(null), '');
 });
 
 test('YouTube search reads results, caches each query for 10 minutes, skips short queries', async () => {
