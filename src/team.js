@@ -211,7 +211,7 @@ export const BRUNO_FERNANDES = {
   id: '124091',
   teamId: '360',
   historyThrough: '2025-26',
-  base: { pl: { goals: 71, assists: 73 }, all: { goals: 107, assists: 111 } },
+  base: { pl: { goals: 71, assists: 72 }, all: { goals: 107, assists: 111 } },
   assistsAbove: { all: [270, 142, 121], pl: [162, 103, 80] },
 };
 
@@ -290,12 +290,16 @@ export function brunoAllTime(overview, { allTimeGoalsRank = 20, plGoalsRank = 9,
   const rollover = Boolean(previous?.season && previous.season !== currentSeason);
   const validBase = (value) => value && value.pl && value.all
     && ['goals', 'assists'].every((key) => Number.isFinite(Number(value.pl[key])) && Number.isFinite(Number(value.all[key])));
+  // A base saved by the current version of the card is pinned for the rest of the season; older
+  // saved cards without the marker fall back to the corrected fixed history once.
+  const pinned = validBase(previous?.base) && Boolean(previous?.historyThrough);
   const base = rollover
     ? {
       pl: { goals: Number(previous.pl.goals) || 0, assists: Number(previous.pl.assists) || 0 },
       all: { goals: Number(previous.all.goals) || 0, assists: Number(previous.all.assists) || 0 },
     }
-    : validBase(previous?.base) ? previous.base : BRUNO_FERNANDES.base;
+    : pinned ? previous.base : BRUNO_FERNANDES.base;
+  const historyThrough = rollover ? previous.season : pinned ? previous.historyThrough : BRUNO_FERNANDES.historyThrough;
   const pl = { goals: base.pl.goals + season.pl.goals, assists: base.pl.assists + season.pl.assists };
   const all = { goals: base.all.goals + season.all.goals, assists: base.all.assists + season.all.assists };
   const rank = (total, above) => 1 + above.filter((value) => value > total).length;
@@ -305,6 +309,7 @@ export function brunoAllTime(overview, { allTimeGoalsRank = 20, plGoalsRank = 9,
   }).length;
   return {
     season: currentSeason,
+    historyThrough,
     base: { pl: { ...base.pl }, all: { ...base.all } },
     pl: {
       ...pl, ga: pl.goals + pl.assists,
@@ -364,13 +369,135 @@ export function parsePlGoals(text, limit = 20) {
   return rows.sort((a, b) => a.rank - b.rank).slice(0, limit).map(({ name, value }) => ({ name, value }));
 }
 
+/** Official Premier League ranked-stats rows from one or more API pages → [{ id, name, value }]. */
+export function parsePlLeaderboard(pages) {
+  const list = Array.isArray(pages) ? pages : [pages];
+  const rows = [];
+  const seen = new Set();
+  for (const page of list) {
+    const content = Array.isArray(page?.stats?.content) ? page.stats.content : [];
+    for (const row of content) {
+      const id = row?.owner?.playerId != null ? String(row.owner.playerId) : '';
+      const name = String(row?.owner?.name?.display || '').trim();
+      const value = Number(row?.value);
+      if (!name || !Number.isFinite(value)) continue;
+      const key = id || name.toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      rows.push({ id, name, value: Math.max(0, Math.round(value)) });
+    }
+  }
+  return rows;
+}
+
+/** Sort a ladder and give tied values the same place (e.g. 66, 66, 68). */
+function tieRanked(rows, { detail = false, order = 'source' } = {}) {
+  const sorted = rows.map((row, index) => ({ ...row, order: row.order ?? index }))
+    .sort((a, b) => (b.value - a.value)
+      || (order === 'goals' ? (b.goals - a.goals) || a.name.localeCompare(b.name) : a.order - b.order));
+  let previousValue = null;
+  let rank = 0;
+  return sorted.map((row, index) => {
+    if (row.value !== previousValue) {
+      rank = index + 1;
+      previousValue = row.value;
+    }
+    const out = { rank, name: row.name, value: row.value };
+    if (detail) out.detail = `${row.goals}G ${row.assists}A`;
+    return out;
+  });
+}
+
+/** League-wide Goals or Assists ladder from official PL rows, with live Bruno totals and tied places. */
+function leagueValueBoard(rows, live) {
+  const prepared = rows.map((row, index) => ({
+    name: row.name,
+    value: Number(row.value) || 0,
+    order: index,
+  }));
+  const found = prepared.find((row) => row.name === 'Bruno Fernandes');
+  if (found) found.value = live;
+  else prepared.push({ name: 'Bruno Fernandes', value: live, order: prepared.length });
+  return tieRanked(prepared).slice(0, 100);
+}
+
+/** League-wide G+A ladder: combine official PL goals and assists lists (both columns) and rank ties. */
+function leagueGaBoard(goalRows, assistRows, liveGoals, liveAssists) {
+  const people = new Map();
+  for (const row of goalRows) {
+    const key = row.name.toLowerCase();
+    const person = people.get(key) || { name: row.name, goals: 0, assists: 0 };
+    person.goals = Number(row.value) || 0;
+    people.set(key, person);
+  }
+  for (const row of assistRows) {
+    const key = row.name.toLowerCase();
+    const person = people.get(key) || { name: row.name, goals: 0, assists: 0 };
+    person.assists = Number(row.value) || 0;
+    people.set(key, person);
+  }
+  const bruno = people.get('bruno fernandes') || { name: 'Bruno Fernandes', goals: 0, assists: 0 };
+  bruno.name = 'Bruno Fernandes';
+  bruno.goals = liveGoals;
+  bruno.assists = liveAssists;
+  people.set('bruno fernandes', bruno);
+  const prepared = [...people.values()].map((person) => ({
+    ...person, value: person.goals + person.assists,
+  }));
+  return tieRanked(prepared, { detail: true, order: 'goals' }).slice(0, 100);
+}
+
+/** Rebuild the saved league G+A ladder on a failed PL read, updating Bruno's live totals. */
+function savedLeagueGaBoard(rows, liveGoals, liveAssists) {
+  const prepared = rows.map((row) => {
+    const found = String(row.detail || '').match(/^(\d+)G\s+(\d+)A$/);
+    return {
+      name: row.name,
+      goals: found ? Number(found[1]) : 0,
+      assists: found ? Number(found[2]) : 0,
+      value: Number(row.value) || 0,
+    };
+  });
+  const bruno = prepared.find((row) => row.name === 'Bruno Fernandes');
+  if (bruno) {
+    bruno.goals = liveGoals;
+    bruno.assists = liveAssists;
+    bruno.value = liveGoals + liveAssists;
+  } else {
+    prepared.push({ name: 'Bruno Fernandes', goals: liveGoals, assists: liveAssists, value: liveGoals + liveAssists });
+  }
+  return tieRanked(prepared, { detail: true, order: 'goals' }).slice(0, 100);
+}
+
+/** Bruno's all-time Premier League-wide totals and places from the league ladders. */
+export function brunoLeagueRanks(boards) {
+  const league = boards?.league;
+  if (!league?.goals?.length || !league?.assists?.length || !league?.ga?.length) return null;
+  const find = (rows) => rows.find((row) => row.name === 'Bruno Fernandes');
+  const goals = find(league.goals);
+  const assists = find(league.assists);
+  const ga = find(league.ga);
+  if (!goals || !assists || !ga) return null;
+  return {
+    goals: goals.value,
+    assists: assists.value,
+    ga: ga.value,
+    goalsRank: goals.rank,
+    assistsRank: assists.rank,
+    gaRank: ga.rank,
+  };
+}
+
 /**
- * The six ladders for the opened Rankings view: all competitions and Premier League, each for
- * Goals, Assists and G+A. Goal ladders use the mufcinfo rows (or last saved rows if that read
- * failed); assists and G+A use the settled lists around Bruno, with Bruno's live totals inserted.
- * G+A uses the Premier League era because pre-1992 assists weren't recorded.
+ * The nine ladders for the opened Rankings view: all competitions and Man Utd's Premier League
+ * record (both club lists), plus the whole Premier League's all-time tables, each for Goals,
+ * Assists and G+A. Goal ladders use the mufcinfo rows (or last saved rows if that read failed);
+ * assists and G+A use the settled lists around Bruno, with Bruno's live totals inserted.
+ * The league ladders come from the official Premier League tables (top scorers + every recorded
+ * assist total, so the G+A column is exact for the top of the list). G+A uses the Premier League
+ * era because pre-1992 assists weren't recorded.
  */
-export function brunoBoards(bruno, { allGoals = [], plGoals = [], previous = null } = {}) {
+export function brunoBoards(bruno, { allGoals = [], plGoals = [], leagueGoals = [], leagueAssists = [], previous = null } = {}) {
   if (!bruno?.pl || !bruno?.all) return previous || null;
   const goalBoard = (rows, fallbackRows, live) => {
     const source = rows?.length ? rows : (fallbackRows || []);
@@ -396,6 +523,21 @@ export function brunoBoards(bruno, { allGoals = [], plGoals = [], previous = nul
       .map((row, index) => ({ rank: index + 1, name: row.name, value: row.value, detail: `${row.goals}G ${row.assists}A` }));
   };
   const previousGoals = (scope) => (previous?.[scope]?.goals || []).map((row) => ({ name: row.name, value: row.value }));
+  const previousLeague = previous?.league ?? null;
+  let league = null;
+  if (leagueGoals?.length && leagueAssists?.length) {
+    league = {
+      goals: leagueValueBoard(leagueGoals, bruno.pl.goals),
+      assists: leagueValueBoard(leagueAssists, bruno.pl.assists),
+      ga: leagueGaBoard(leagueGoals, leagueAssists, bruno.pl.goals, bruno.pl.assists),
+    };
+  } else if (previousLeague?.goals?.length && previousLeague?.assists?.length && previousLeague?.ga?.length) {
+    league = {
+      goals: leagueValueBoard(previousLeague.goals, bruno.pl.goals),
+      assists: leagueValueBoard(previousLeague.assists, bruno.pl.assists),
+      ga: savedLeagueGaBoard(previousLeague.ga, bruno.pl.goals, bruno.pl.assists),
+    };
+  }
   return {
     all: {
       goals: goalBoard(allGoals, previousGoals('all'), bruno.all.goals),
@@ -407,5 +549,6 @@ export function brunoBoards(bruno, { allGoals = [], plGoals = [], previous = nul
       assists: assistBoard(BRUNO_LEADERBOARDS.plAssists, bruno.pl.assists),
       ga: gaBoard(BRUNO_LEADERBOARDS.plGa, bruno.pl.goals, bruno.pl.assists),
     },
+    ...(league ? { league } : {}),
   };
 }

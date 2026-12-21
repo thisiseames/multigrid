@@ -4682,9 +4682,10 @@ body.is-phone .prog-grid { grid-template-columns: 1fr; gap: 0; }
 .bruno-sub { font-size: 11px; color: var(--text-2); }
 .bruno-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(172px, 1fr)); gap: 6px; }
 .bruno-block { min-width: 0; padding: 8px 9px; border-radius: 9px; background: #0b0b0c; border: 1px solid var(--border); }
-.bruno-block-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 2px 6px; margin-bottom: 6px; }
+.bruno-block-head { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; margin-bottom: 6px; }
 .bruno-block-head b { font-size: 10px; font-weight: 750; letter-spacing: .055em; text-transform: uppercase; color: rgba(255, 255, 255, .74); white-space: nowrap; }
-.bruno-ranks { font-size: 10px; line-height: 1.25; color: var(--text-2); }
+.bruno-ranks { display: flex; flex-direction: column; gap: 1px; font-size: 10px; line-height: 1.3; color: var(--text-2); }
+.bruno-rank-line { display: block; }
 .bruno-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
 .bruno-stat { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .bruno-stat b { font-size: 18px; line-height: 1.1; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: #f5f5f7; }
@@ -4723,7 +4724,8 @@ body.is-phone .prog-grid { grid-template-columns: 1fr; gap: 0; }
 body.is-phone .bruno-board { gap: 12px; padding-bottom: env(safe-area-inset-bottom); }
 body.is-phone .bruno-board-grid { grid-template-columns: 1fr; gap: 10px; }
 body.is-phone .bruno-board-col { padding: 10px 10px 8px; }
-body.is-phone .bruno-board-tab { height: 36px; }
+body.is-phone .bruno-board-switch { max-width: 100%; }
+body.is-phone .bruno-board-tab { height: 36px; padding: 0 10px; font-size: 12px; }
 .tdesk-bar { display: flex; height: 6px; border-radius: 999px; overflow: hidden; background: #1c1c1f; }
 .tdesk-bar span { display: block; height: 100%; }
 .tdesk-bar .is-gk { background: #8ea6e8; }
