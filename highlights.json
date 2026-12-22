@@ -1,24 +1,6 @@
 {
- "updated": 1797901503215,
+ "updated": 1797903098268,
  "games": {
-  "401873124": {
-   "league": "NFL",
-   "title": "Chargers 21–31 49ers",
-   "start": 1797556500000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "8nlttlNPyX4",
-     "title": "Chargers vs. 49ers Full Game Highlights | 2026 Week 15",
-     "rank": 2.5
-    },
-    {
-     "id": "I7XjR4jjWFE",
-     "title": "San Francisco 49ers vs Los Angeles Chargers Highlights | 2026 NFL Season Week 15",
-     "rank": 2
-    }
-   ]
-  },
   "401873125": {
    "league": "NFL",
    "title": "Eagles 17–25 Seahawks",
