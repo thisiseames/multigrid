@@ -370,6 +370,15 @@ const mixer = createMixer($('mixer'), {
   onClose: (id) => (roomTileById(id) ? removeLivePanelTile(id) : removeStream(id)),
 });
 
+// One dropdown in the mixer row replaces the old per-source chips; the menu lists playing sources.
+let soundOnKey = '';
+const soundOnButton = el('button', {
+  type: 'button', class: 'sound-on-button', hidden: true, title: 'Sound on',
+  aria: { haspopup: 'menu', expanded: 'false' },
+  on: { click() { togglePopover(soundOnButton, $('sound-on-menu'), buildSoundOnMenu); } },
+}, icon('sound', 13), el('span', { textContent: 'Sound on' }), icon('chevron', 11));
+$('mixer').prepend(soundOnButton);
+
 // Picture in picture on a computer: Swap screens sits in the sound row.
 const mixerSwap = el('button', { type: 'button', class: 'mixer-all mixer-swap', hidden: true, title: 'Swap the big and small screens', on: { click() {
   const small = ws.tiles.find((tile) => grid.viewFor(tile.id)?.root.classList.contains('is-pip-inset'));
@@ -3036,7 +3045,8 @@ function buildSoundMenu() {
     const view = grid.viewFor(tile.id);
     const reachable = view.player.canMute;
     const name = labelOf(tile);
-    return el('li', { class: `sa-card${tile.muted ? ' is-muted' : ''}` },
+    const soundOn = reachable && isOneSound() && !tile.muted;
+    return el('li', { class: `sa-card${tile.muted ? ' is-muted' : ''}${soundOn ? ' is-sound' : ''}` },
       el('div', { class: 'sa-card-head' },
         el('div', { class: 'sa-card-name' }, el('b', { textContent: name }),
           el('small', { textContent: !reachable ? 'No sound control here' : tile.muted ? 'Muted' : `Sound on · ${tile.volume}%` })),
@@ -3047,22 +3057,35 @@ function buildSoundMenu() {
       reachable ? transportRow(tile, view, buildSoundMenu) : null,
       volumeSlider(tile, view));
   });
-  const musicCard = musicState ? el('li', { class: `sa-card is-music${musicState.muted ? ' is-muted' : ''}` },
+  const musicStatus = musicPaused ? 'Paused' : musicState?.muted ? 'Muted' : 'Sound on';
+  const musicCard = musicState ? el('li', { class: `sa-card is-music${musicState.muted ? ' is-muted' : ''}${isOneSound() && !musicState.muted && !musicPaused ? ' is-sound' : ''}` },
     el('div', { class: 'sa-card-name' },
       el('b', { textContent: musicCurrentTrack()?.title || musicState.trackTitle || 'Music' }),
-      el('small', { textContent: `Music · ${musicState.artist}` })),
+      el('small', { textContent: `${musicStatus} · Music · ${musicState.artist}` })),
     el('div', { class: 'sa-transport' },
       el('button', { type: 'button', class: 'sa-round', title: musicPaused ? 'Play music' : 'Pause music', aria: { label: musicPaused ? 'Play music' : 'Pause music' }, on: { click() { musicToggle(); buildSoundMenu(); } } }, icon(musicPaused ? 'play' : 'pause', 24)),
-      el('button', { type: 'button', class: 'sa-round', title: musicState.muted ? 'Unmute music' : 'Mute music', aria: { label: musicState.muted ? 'Unmute music' : 'Mute music' }, on: { click() { musicToggleMute(); buildSoundMenu(); } } }, icon(musicState.muted ? 'muted' : 'sound', 24))),
+      el('button', { type: 'button', class: `sa-round${!musicState.muted ? ' is-on' : ''}`, title: musicState.muted ? 'Unmute music' : 'Mute music', aria: { label: musicState.muted ? 'Unmute music' : 'Mute music' }, on: { click() { musicToggleMute(); buildSoundMenu(); } } }, icon(musicState.muted ? 'muted' : 'sound', 24))),
     el('input', {
       class: 'sa-volume', type: 'range', min: '0', max: '100', step: '1',
       value: String(musicState.muted ? 0 : musicState.volume),
       aria: { label: 'Music volume' },
       on: { input(event) { musicSetVolume(event.currentTarget.value); }, change() { buildSoundMenu(); } },
     })) : null;
-  const switcher = soundSwitchChips();
-  menu.replaceChildren(...[head, switcher.hidden ? null : switcher,
-    musicCard || cards.length ? el('ul', { class: 'sa-cards' }, ...[musicCard, ...cards].filter(Boolean)) : el('p', { class: 'match-quiet is-empty', textContent: podcastState ? 'The podcast is in its dock.' : 'Nothing is playing.' })].filter(Boolean));
+  const podcastStatus = podcastAudio?.paused ? 'Paused' : podcastState?.muted ? 'Muted' : 'Sound on';
+  const podcastCard = podcastState && podcastAudio ? el('li', { class: `sa-card is-podcast${podcastState.muted ? ' is-muted' : ''}${isOneSound() && !podcastState.muted && !podcastAudio.paused ? ' is-sound' : ''}` },
+    el('div', { class: 'sa-card-name' },
+      el('b', { textContent: podcastState.title || podcastState.from || 'Podcast' }),
+      el('small', { textContent: `${podcastStatus} · Podcast${podcastState.from ? ` · ${podcastState.from}` : ''}` })),
+    el('div', { class: 'sa-transport' },
+      el('button', {
+        type: 'button', class: `sa-round${!podcastState.muted ? ' is-on' : ''}`,
+        title: podcastState.muted ? 'Give sound to podcast' : 'Turn podcast sound off',
+        aria: { label: podcastState.muted ? 'Give sound to podcast' : 'Turn podcast sound off' },
+        on: { click() { togglePodcastMute(); buildSoundMenu(); } },
+      }, icon(podcastState.muted ? 'muted' : 'sound', 24)))) : null;
+  const rows = [musicCard, ...cards, podcastCard].filter(Boolean);
+  menu.replaceChildren(...[head,
+    rows.length ? el('ul', { class: 'sa-cards' }, ...rows) : el('p', { class: 'match-quiet is-empty', textContent: 'Nothing is playing.' })].filter(Boolean));
 }
 
 /** Makes a stream the primary one, or stops it being primary. */
@@ -3296,19 +3319,15 @@ function renderSound() {
 
   const playing = streams.filter((tile) => grid.viewFor(tile.id)?.player && !grid.viewFor(tile.id).player.silent);
   const roomPlaying = (liveWs?.tiles ?? []).filter((tile) => tile.input && isVisible(tile) && liveGrid.viewFor(tile.id)?.player);
-  const chips = soundSwitchChips();
-  mixer.render(open ? [...playing, ...roomPlaying] : []);
-  let switchHost = $('mixer').querySelector(':scope > .sound-switch-row');
-  if (!switchHost) {
-    switchHost = el('div', { class: 'sound-switch-row', hidden: true });
-    $('mixer').prepend(switchHost);
-  }
-  switchHost.hidden = chips.hidden;
-  switchHost.replaceChildren(...chips.childNodes);
-  // The mixer row also opens for the Sound on chips when there are no stream channels to show.
-  $('mixer').hidden = !open || (!playing.length && !roomPlaying.length && chips.hidden);
-  const insetCount = document.querySelectorAll('.grid.is-pip .tile.is-pip-inset').length;
   const onPhone = document.body.classList.contains('is-phone');
+  const sources = soundSources();
+  const canSwitch = !onPhone && isOneSound() && sources.length > 0;
+  soundOnButton.hidden = !canSwitch;
+  if (!$('sound-on-menu').hidden && (!open || !canSwitch || soundOnKey !== soundOnKeyOf(sources))) closePopovers();
+  mixer.render(open ? [...playing, ...roomPlaying] : []);
+  // The mixer row also opens for the Sound on dropdown when there are no stream channels to show.
+  $('mixer').hidden = !open || (!playing.length && !roomPlaying.length && !canSwitch);
+  const insetCount = document.querySelectorAll('.grid.is-pip .tile.is-pip-inset').length;
   mixerSwap.hidden = insetCount !== 1 || onPhone;
   markMixerSwaps(insetCount > 1 && !onPhone);
   if (!$('sound-menu').hidden && !soundSliding) buildSoundMenu();
@@ -3579,20 +3598,35 @@ function soundSwitchTo(source) {
   if (!$('sound-menu').hidden && !soundSliding) buildSoundMenu();
 }
 
-/** The "Sound on" chip row: current source highlighted; tap another chip to move audio there. */
-function soundSwitchChips() {
-  const row = el('div', { class: 'sound-switch-row', role: 'group', 'aria-label': 'Sound on' });
+const soundOnKeyOf = (sources) => JSON.stringify(sources.map((source) => [source.kind, source.tileId ?? source.label, source.audible]));
+
+/** The laptop's Sound on menu: every playing source once, with the audible one checked. */
+function buildSoundOnMenu() {
+  const menu = $('sound-on-menu');
   const sources = soundSources();
-  if (!isOneSound() || !sources.length) { row.hidden = true; return row; }
-  row.append(
-    el('span', { class: 'sound-switch-label', textContent: 'Sound on' }),
-    ...sources.map((source) => el('button', {
-      type: 'button', class: `sound-switch-chip${source.audible ? ' is-on' : ''}`,
-      title: source.audible ? `Sound is on ${source.title}` : `Give the sound to ${source.title}`,
-      aria: { pressed: String(source.audible) },
-      on: { click(event) { event.stopPropagation(); soundSwitchTo(source); } },
-    }, icon(source.iconName, 14), el('span', { class: 'sound-switch-name', textContent: source.label }))));
-  return row;
+  soundOnKey = soundOnKeyOf(sources);
+  if (!sources.length) {
+    menu.replaceChildren(el('p', { class: 'sound-on-empty', textContent: 'Nothing is playing.' }));
+    return;
+  }
+  menu.replaceChildren(...sources.map((source) => el('button', {
+    type: 'button',
+    class: `sound-on-item${source.audible ? ' is-on' : ''}`,
+    role: 'menuitemradio',
+    aria: { checked: String(source.audible) },
+    title: source.audible ? `Sound is on ${source.title}` : `Give the sound to ${source.title}`,
+    on: {
+      click() {
+        closePopovers();
+        soundSwitchTo(source);
+      },
+    },
+  },
+  el('span', { class: 'sound-on-icon' }, icon(source.iconName, 15)),
+  el('span', { class: 'sound-on-copy' },
+    el('b', { textContent: source.label }),
+    source.title && source.title !== source.label ? el('small', { textContent: source.title }) : null),
+  el('span', { class: 'sound-on-check' }, source.audible ? icon('check', 14) : null))));
 }
 
 /* RedZone (laptop): with several games on the grid, the game with the biggest moment right now
