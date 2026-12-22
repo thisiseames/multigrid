@@ -1,5 +1,5 @@
 {
- "updated": 1797965327828,
+ "updated": 1797966990815,
  "games": {
   "401873125": {
    "league": "NFL",
@@ -1796,6 +1796,12 @@
  "club": {
   "360": [
    {
+    "id": "ApjPW2NKokk",
+    "title": "Inside United's Academy: The Juventus Challenge",
+    "published": 1797966037000,
+    "source": "Man Utd"
+   },
+   {
     "id": "9tsl0fRUE10",
     "title": "Man Utd prioritising striker and centre-back search for January with Ivan Toney among targets",
     "published": 1797962432000,
@@ -2052,12 +2058,6 @@
     "title": "Manchester United Are 20th In The Premier League",
     "published": 1797792577000,
     "source": "MinaFootball"
-   },
-   {
-    "id": "aiofpESllyA",
-    "title": "\"Can they withstand that pressure?\" - Gary Neville discusses Man Utd ahead of Arsenal clash",
-    "published": 1797776771000,
-    "source": "Sky Sports News"
    },
    {
     "id": "A8CW-jbscOk",
