@@ -1,5 +1,5 @@
 {
- "updated": 1797917385257,
+ "updated": 1797918954389,
  "games": {
   "401873125": {
    "league": "NFL",
@@ -1511,6 +1511,13 @@
    "league": "NBA",
    "title": "Lakers 109–108 Pacers",
    "start": 1797908400000,
+   "sources": "feeds",
+   "videos": []
+  },
+  "401910168": {
+   "league": "NBA",
+   "title": "Clippers 88–126 Nuggets",
+   "start": 1797910200000,
    "sources": "feeds",
    "videos": []
   }
