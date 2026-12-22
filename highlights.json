@@ -1,5 +1,5 @@
 {
- "updated": 1797923651272,
+ "updated": 1797925231441,
  "games": {
   "401873125": {
    "league": "NFL",
@@ -1467,6 +1467,11 @@
      "id": "03rIT3C4NYs",
      "title": "BULLS at HEAT | FULL GAME HIGHLIGHTS | December 21, 2026",
      "rank": 3.5
+    },
+    {
+     "id": "pmrWqsmsuqQ",
+     "title": "EXTENDED: BULLS at HEAT | FULL GAME HIGHLIGHTS | December 21, 2026",
+     "rank": 3.5
     }
    ]
   },
@@ -1475,7 +1480,18 @@
    "title": "Timberwolves 113–119 Suns",
    "start": 1797901200000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "4viL6BiV6U8",
+     "title": "SUNS at TIMBERWOLVES | FULL GAME HIGHLIGHTS | December 21, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "8dTDdhEcSnM",
+     "title": "EXTENDED: SUNS at TIMBERWOLVES | FULL GAME HIGHLIGHTS | December 21, 2026",
+     "rank": 3.5
+    }
+   ]
   },
   "401910165": {
    "league": "NBA",
@@ -1523,14 +1539,31 @@
    "title": "Lakers 109–108 Pacers",
    "start": 1797908400000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "TWp6Wkz9DtE",
+     "title": "PACERS at LAKERS | FULL GAME HIGHLIGHTS | December 21, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "UDqRsJTSwss",
+     "title": "EXTENDED: PACERS at LAKERS | FULL GAME HIGHLIGHTS | December 21, 2026",
+     "rank": 3.5
+    }
+   ]
   },
   "401910168": {
    "league": "NBA",
    "title": "Clippers 88–126 Nuggets",
    "start": 1797910200000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "fAbyf-pmx6U",
+     "title": "NUGGETS at CLIPPERS | FULL GAME HIGHLIGHTS | December 21, 2026",
+     "rank": 3.5
+    }
+   ]
   }
  },
  "clubs": {
