@@ -7798,3 +7798,178 @@ body.is-phone .yt-channel-text small { font-size: 11px; }
 body.is-phone .youtube-page .music-artist-section ul.yt-trend-grid { grid-template-columns: 1fr; gap: 18px; }
 body.is-phone .yt-trend-tabs { margin: 0 -16px 14px; padding: 0 16px 4px; }
 body.is-phone .youtube-page .podcast-search-controls { flex-wrap: wrap; }
+
+/* Sports in Desk: the column is 300–620 px and resizable, so layout follows the Desk container
+   (not the browser window). Normal 520/560 px Sports popovers and the phone sheet are untouched. */
+.match-watch .match-watch-short { display: none; }
+.match-watch.is-compact .match-watch-short { display: inline-flex; }
+.stand-leaders-tabs { display: none; }
+.desk-league-bar { display: none; }
+.desk-body .is-desk-panel .matches-tabs { display: none; }
+.desk-body .is-desk-panel .desk-league-bar { display: block; flex: none; padding: 8px 10px; border-bottom: 1px solid var(--border); position: relative; z-index: 4; }
+.desk-picker { position: relative; min-width: 0; }
+.desk-picker-button { width: 100%; height: 34px; padding: 0 9px 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-radius: 9px; background: #0b0b0c; box-shadow: inset 0 0 0 1px var(--border-strong); color: #fff; font-size: 13px; font-weight: 650; text-align: left; }
+.desk-picker-button:hover, .desk-league-bar.is-open .desk-picker-button { background: #141416; }
+.desk-picker-button svg { width: 14px; height: 14px; flex: none; color: var(--text-2); transition: transform .15s; }
+.desk-league-bar.is-open .desk-picker-button svg { transform: rotate(180deg); }
+.desk-picker-value { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.desk-picker-menu { position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; right: 0; max-height: min(500px, 65vh); overflow-y: auto; padding: 4px; border: 1px solid var(--border-strong); border-radius: 12px; background: #000; box-shadow: 0 16px 40px rgba(0, 0, 0, .55); }
+.desk-picker-menu[hidden] { display: none; }
+.desk-picker-option { width: 100%; min-height: 36px; padding: 6px 9px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-radius: 8px; color: var(--text-2); font-size: 12.5px; font-weight: 600; text-align: left; }
+.desk-picker-option:hover, .desk-picker-option:focus-visible { background: rgba(255, 255, 255, .08); color: #fff; outline: none; }
+.desk-picker-option.is-on { background: rgba(255, 255, 255, .08); color: #fff; font-weight: 750; }
+.desk-picker-option > span:first-child { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.desk-picker-option svg { width: 14px; height: 14px; flex: none; }
+.desk-body .is-desk-panel .matches-body { padding: 0 12px 12px; }
+.desk-body .is-desk-panel .matches-updated { padding: 7px 12px 8px; }
+.desk-body .is-desk-panel .match-watch-full { display: none; }
+.desk-body .is-desk-panel .match-watch-short { display: inline; }
+.desk-body .is-desk-panel .stand-conf { padding: 8px 10px 0; justify-content: stretch; }
+.desk-body .is-desk-panel .stand-conf .gviews { flex: 1; width: 100%; display: flex; }
+.desk-body .is-desk-panel .stand-conf .gview { flex: 1; min-width: 0; height: 30px; font-size: 12px; }
+
+@container desk (max-width: 460px) {
+  .desk-body .is-desk-panel .matches-body { padding: 0 10px 12px; }
+  .desk-body .md-entry { width: auto; margin: 8px 10px 4px; padding: 9px 10px; gap: 8px; }
+  .desk-body .md-entry-tag { padding: 3px 7px; font-size: 9.5px; }
+  .desk-body .md-entry-text b { font-size: 12.5px; }
+  .desk-body .md-entry-text small { font-size: 11px; }
+
+  /* Games: team cards and fixture cards reflow instead of squeezing names and buttons. */
+  .desk-body .team-card { border-radius: 14px; }
+  .desk-body .team-head { padding: 10px 10px 4px; gap: 8px; }
+  .desk-body .team-head .crest { width: 26px; height: 26px; }
+  .desk-body .team-title { flex-wrap: wrap; gap: 2px 6px; }
+  .desk-body .team-title h3 { font-size: 16px; }
+  .desk-body .team-record { font-size: 11.5px; }
+  .desk-body .form { gap: 2px; }
+  .desk-body .form-dot { width: 16px; height: 16px; font-size: 9px; border-radius: 4px; }
+  .desk-body .hero { margin: 8px 8px 0; padding: 10px; border-radius: 11px; }
+  .desk-body .hero-top { font-size: 11px; gap: 6px; }
+  .desk-body .hero-main { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "home mid" "away mid"; align-items: center; gap: 8px 10px; padding: 10px 0 8px; }
+  .desk-body .hero-main > .hero-team:first-child { grid-area: home; }
+  .desk-body .hero-main > .hero-team:last-child { grid-area: away; }
+  .desk-body .hero-team { flex-direction: row; align-items: center; text-align: left; gap: 8px; min-width: 0; }
+  .desk-body .hero-team .crest { width: 28px; height: 28px; }
+  .desk-body .hero-name { font-size: 13px; line-height: 1.15; white-space: normal; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .desk-body .hero-mid { grid-area: mid; align-items: flex-end; text-align: right; min-width: 0; gap: 3px; }
+  .desk-body .hero-time { font-size: 22px; }
+  .desk-body .hero-score { font-size: 25px; gap: 5px; }
+  .desk-body .hero-sub { font-size: 11px; white-space: normal; line-height: 1.2; max-width: 112px; }
+  .desk-body .hero-foot { flex-direction: column; align-items: stretch; gap: 8px; padding-top: 8px; }
+  .desk-body .hero-facts { font-size: 11.5px; line-height: 1.35; }
+  .desk-body .match-actions { margin-left: 0; width: 100%; flex-wrap: wrap; gap: 6px; }
+  .desk-body .match-lineups { height: 28px; padding: 0 9px 0 7px; font-size: 12px; gap: 5px; }
+  .desk-body .match-watch { height: 28px; padding: 0 10px 0 8px; font-size: 12px; }
+  .desk-body .match-watch.is-compact { height: 27px; padding: 0 9px 0 7px; font-size: 11.5px; }
+  .desk-body .match-remind-button { width: 28px; height: 28px; }
+  .desk-body .team-rows { margin: 8px; }
+  .desk-body .team-rows-head { padding: 8px 10px 3px; font-size: 10.5px; }
+
+  /* Match rows: actions move to their own line under the teams; full names wrap. */
+  .desk-body .mrow-main { grid-template-columns: 54px minmax(0, 1fr); grid-template-areas: "status teams" "end end"; align-items: start; gap: 6px 8px; padding: 9px 8px 8px 10px; }
+  .desk-body .mrow-status { grid-area: status; padding-top: 2px; font-size: 11.5px; gap: 3px; }
+  .desk-body .mrow-teams { grid-area: teams; gap: 5px; }
+  .desk-body .mrow-team { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 7px; font-size: 13px; }
+  .desk-body .mrow-name { width: auto; flex: none; white-space: normal; line-height: 1.18; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .desk-body .mrow-score { min-width: 1.6em; }
+  .desk-body .mrow-end { grid-area: end; justify-content: flex-end; flex-wrap: wrap; gap: 5px; min-height: 28px; }
+  .desk-body .mrow-tv { display: none; }
+  .desk-body .mrow-chevron { width: 20px; justify-content: center; }
+  .desk-body .mrow-details { padding: 0 10px 10px; }
+  .desk-body .match-day { margin: 0 -10px; padding: 12px 12px 6px; font-size: 11.5px; }
+  .desk-body .match-day-toggle { padding: 12px 12px 6px; }
+  .desk-body .match-quiet { font-size: 12px; }
+
+  /* Standings: key columns only, full team names, one full-width leaders list with tabs. */
+  .desk-body .stand-card { margin-top: 10px; padding: 11px 12px 10px; border-radius: 14px; }
+  .desk-body .stand-card-main { gap: 9px; }
+  .desk-body .stand-card-main .crest { width: 34px; height: 34px; }
+  .desk-body .stand-card-text h3 { font-size: 15.5px; }
+  .desk-body .stand-card-sub { font-size: 11.5px; line-height: 1.3; }
+  .desk-body .stand-card-num { font-size: 26px; }
+  .desk-body .stand-card-note { margin-top: 9px; padding: 6px 8px; font-size: 12px; border-radius: 8px; }
+  .desk-body .stand-group { margin-top: 10px; }
+  .desk-body .stand-table { font-size: 12.5px; }
+  .desk-body .stand-table .wide, .desk-body .stand-table .pct, .desk-body .stand-table .gb { display: none; }
+  .desk-body .stand-table th { padding: 7px 4px 6px; font-size: 10.5px; letter-spacing: 0; }
+  .desk-body .stand-table td { padding: 0 4px; height: 38px; }
+  .desk-body .stand-table .pos { width: 26px; padding-left: 8px; }
+  .desk-body .stand-table th.pos { padding-left: 8px; }
+  .desk-body .stand-table .pos > span:first-child { min-width: 14px; }
+  .desk-body .stand-table .pts { padding-right: 8px; }
+  .desk-body .stand-table .strk { padding-right: 8px; }
+  .desk-body .stand-table td.team { white-space: normal; }
+  .desk-body .team-cell { gap: 6px; }
+  .desk-body .team-cell .crest { width: 18px; height: 18px; }
+  .desk-body .stand-table td.team .team-name { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.15; }
+  .desk-body .stand-table tr.cut td { padding: 0 8px; font-size: 10px; }
+  .desk-body .stand-key { gap: 6px 12px; margin: 10px 2px 0; font-size: 11.5px; }
+  .desk-body .stand-more { height: 30px; font-size: 12px; }
+  .desk-body .stand-leaders { margin-top: 14px; }
+  .desk-body .stand-leaders-head { padding: 0 2px 7px; gap: 2px 8px; }
+  .desk-body .stand-leaders-heading { font-size: 12px; }
+  .desk-body .stand-leaders-head small { font-size: 10.5px; }
+  .desk-body .stand-leaders-tabs { display: flex; gap: 4px; margin: 0 0 8px; }
+  .desk-body .stand-leaders-tab { flex: 1; height: 30px; border-radius: 8px; border: 1px solid var(--border); background: #0b0b0c; color: var(--text-2); font-size: 12px; font-weight: 650; }
+  .desk-body .stand-leaders-tab.is-on { background: #f5f5f7; color: #09090b; border-color: #f5f5f7; }
+  .desk-body .stand-leaders-grid { display: block; }
+  .desk-body .stand-leaders-col { border-radius: 11px; }
+  .desk-body .stand-leaders[data-leader="goals"] .stand-leaders-col:not([data-leader="goals"]),
+  .desk-body .stand-leaders[data-leader="assists"] .stand-leaders-col:not([data-leader="assists"]),
+  .desk-body .stand-leaders[data-leader="ga"] .stand-leaders-col:not([data-leader="ga"]) { display: none; }
+  .desk-body .stand-leader { padding: 6px 8px; gap: 6px; }
+  .desk-body .stand-leader-rank { width: 15px; }
+  .desk-body .stand-leader-name b { font-size: 12.5px; white-space: normal; line-height: 1.2; }
+  .desk-body .stand-leader-name small { font-size: 10.5px; white-space: normal; line-height: 1.25; }
+  .desk-body .stand-table.is-ga .lg { display: none; }
+
+  /* Transfers: two-line rows keep full player names; title and status stack. */
+  .desk-body .xd-titlebar { flex-direction: column; gap: 6px; padding: 10px 2px 6px; }
+  .desk-body .xd-title { font-size: 18px; }
+  .desk-body .xd-sub { font-size: 11px; }
+  .desk-body .xd-state { padding: 4px 7px; font-size: 10.5px; }
+  .desk-body .xd-lead { gap: 10px; padding: 10px; border-radius: 11px; align-items: flex-start; }
+  .desk-body .xd-lead .person-photo.is-lead, .desk-body .xd-lead .club-mark.is-lead { width: 48px; height: 48px; border-radius: 12px; font-size: 14px; }
+  .desk-body .xd-lead-name { font-size: 15.5px; white-space: normal; overflow: visible; }
+  .desk-body .xd-lead-move { font-size: 11px; line-height: 1.3; }
+  .desk-body .xd-lead-fee { font-size: 19px; }
+  .desk-body .xd-money { padding: 9px 10px; }
+  .desk-body .xd-money-top { font-size: 11px; gap: 6px; flex-wrap: wrap; }
+  .desk-body .xd-head { padding: 12px 2px 5px; gap: 4px 8px; flex-wrap: wrap; }
+  .desk-body .xd-table .xd-thead { display: none; }
+  .desk-body .xd-table .xd-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "player fee" "club club"; column-gap: 8px; row-gap: 2px; padding: 8px 9px; align-items: start; }
+  .desk-body .xd-table .xd-player { grid-area: player; align-items: flex-start; }
+  .desk-body .xd-table .xd-name { white-space: normal; overflow: visible; line-height: 1.2; font-size: 12.5px; }
+  .desk-body .xd-table .xd-club { grid-area: club; padding-left: 52px; font-size: 10.5px; white-space: normal; overflow: visible; line-height: 1.25; }
+  .desk-body .xd-table .xd-fee { grid-area: fee; font-size: 11.5px; white-space: nowrap; }
+  .desk-body .xd-dir { width: 22px; }
+  .desk-body .xd-stories { gap: 5px; }
+  .desk-body .xd-story { padding: 8px 9px; }
+  .desk-body .xd-story-title { font-size: 12px; }
+  .desk-body .xd-league { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 6px; overflow: visible; padding: 2px 0 4px; }
+  .desk-body .xd-league-card { width: auto; min-width: 0; }
+
+  /* Team: full player names, key squad columns, wrapping availability and loans. */
+  .desk-body .tdesk-hero { padding: 10px 2px 8px; gap: 8px; }
+  .desk-body .tdesk-name { font-size: 20px; }
+  .desk-body .tdesk-sub, .desk-body .tdesk-next { font-size: 11.5px; line-height: 1.35; }
+  .desk-body .tdesk-news { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 6px; overflow: visible; padding: 2px 0 4px; }
+  .desk-body .tdesk-news-card { width: auto; min-width: 0; padding: 8px; gap: 6px; }
+  .desk-body .tdesk-news-card .person-photo.is-news { width: 32px; height: 32px; }
+  .desk-body .tdesk-news-copy b { font-size: 13px; }
+  .desk-body .tdesk-news-line { font-size: 10.5px; }
+  .desk-body .tdesk-tab { font-size: 11.5px; height: 30px; }
+  .desk-body .tdesk-thead, .desk-body .tdesk-row { grid-template-columns: minmax(0, 1fr) 32px 26px 46px; gap: 6px; padding: 7px 8px; }
+  .desk-body .tdesk-thead { font-size: 10px; }
+  .desk-body .tdesk-thead > :nth-child(2), .desk-body .tdesk-thead > :nth-child(3), .desk-body .tdesk-thead > :nth-child(4),
+  .desk-body .tdesk-row > :nth-child(2), .desk-body .tdesk-row > :nth-child(3), .desk-body .tdesk-row > :nth-child(4) { display: none; }
+  .desk-body .tdesk-player { gap: 6px; }
+  .desk-body .tdesk-player .person-photo.is-row { width: 24px; height: 24px; }
+  .desk-body .tdesk-player-info b { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .desk-body .tdesk-player-info span { font-size: 9.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .desk-body .tdesk-row .tdesk-ga { text-align: right; }
+  .desk-body .tdesk-row .team-status { justify-self: end; font-size: 9.5px; padding: 2px 5px; }
+  .desk-body .tdesk-loans { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 6px; overflow: visible; padding: 2px 0 4px; }
+  .desk-body .tdesk-loan { width: auto; min-width: 0; padding: 8px 9px; }
+}

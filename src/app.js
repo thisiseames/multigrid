@@ -21263,6 +21263,7 @@ $('lineup-dialog').addEventListener('close', () => {
 
 // Standings always opens on Premier League (and a conference switch on its first side).
 let standingsLeague = LEAGUES[0];
+let standingsLeaderKey = 'goals';
 let standingsConference = 0;
 let standingsAllGroups = false;
 let standingsTimer = null;
@@ -21329,10 +21330,10 @@ function standingCard(league, rows) {
 function standingsTable(league, group) {
   const soccer = league.kind === 'soccer';
   const cols = soccer
-    ? [['#', 'pos'], ['Team', 'team'], ['P', ''], ['W', 'wide'], ['D', 'wide'], ['L', 'wide'], ['GD', ''], ['Pts', 'pts']]
+    ? [['#', 'pos'], ['Team', 'team'], ['P', 'p'], ['W', 'wide'], ['D', 'wide'], ['L', 'wide'], ['GD', 'gd'], ['Pts', 'pts']]
     : league.kind === 'nfl'
-      ? [['Seed', 'pos'], ['Team', 'team'], ['W–L', 'rec'], ['Pct', ''], ['Strk', 'strk']]
-      : [['Seed', 'pos'], ['Team', 'team'], ['W–L', 'rec'], ['GB', ''], ['L10', 'wide'], ['Strk', 'strk']];
+      ? [['Seed', 'pos'], ['Team', 'team'], ['W–L', 'rec'], ['Pct', 'pct'], ['Strk', 'strk']]
+      : [['Seed', 'pos'], ['Team', 'team'], ['W–L', 'rec'], ['GB', 'gb'], ['L10', 'wide'], ['Strk', 'strk']];
   const body = [];
   group.rows.forEach((item, index) => {
     const place = placeOf(league, item, index);
@@ -21379,18 +21380,50 @@ function standingsLeaders(league, leaders) {
     el('b', { textContent: person.name }),
     el('small', { textContent: ga ? `${person.team} · ${gaSplit(person)}` : person.team })),
   el('span', { class: 'stand-leader-value', textContent: String(person.value) }));
-  const list = (title, people, ga = false) => {
-    if (!people?.length) return null;
-    return el('section', { class: 'stand-leaders-col' },
+  const people = [
+    ['goals', 'Goals', leaders.goals, false],
+    ['assists', 'Assists', leaders.assists, false],
+    ['ga', 'G+A', leaders.ga, true],
+  ].filter(([, , list]) => list?.length);
+  const activeKey = people.some(([key]) => key === standingsLeaderKey) ? standingsLeaderKey : people[0]?.[0];
+  const columns = people.map(([key, title, list, ga]) => {
+    const column = el('section', { class: 'stand-leaders-col' },
       el('h4', { class: 'stand-leaders-title', textContent: title }),
-      el('ol', { class: 'stand-leaders-list' }, ...people.map((person, index) => personRow(title, person, index, ga))));
+      el('ol', { class: 'stand-leaders-list' }, ...list.map((person, index) => personRow(title, person, index, ga))));
+    column.dataset.leader = key;
+    return column;
+  });
+  if (!columns.length) return null;
+  const section = el('section', { class: 'stand-leaders' });
+  section.dataset.leader = activeKey;
+  const selectLeader = (key) => {
+    if (section.dataset.leader === key) return;
+    standingsLeaderKey = key;
+    section.dataset.leader = key;
+    for (const tab of tabs.children) {
+      const on = tab.dataset.leader === key;
+      tab.classList.toggle('is-on', on);
+      tab.setAttribute('aria-selected', String(on));
+    }
   };
-  const columns = [list('Goals', leaders.goals), list('Assists', leaders.assists), list('G+A', leaders.ga, true)].filter(Boolean);
-  return columns.length ? el('section', { class: 'stand-leaders' },
+  const tabs = people.length > 1 ? el('div', { class: 'stand-leaders-tabs', role: 'tablist', aria: { label: `${league.name} leaders` } },
+    ...people.map(([key, title]) => {
+      const button = el('button', {
+        type: 'button', role: 'tab', class: `stand-leaders-tab${key === activeKey ? ' is-on' : ''}`,
+        aria: { selected: String(key === activeKey) }, textContent: title,
+        on: { click() { selectLeader(key); } },
+      });
+      button.dataset.leader = key;
+      return button;
+    })) : null;
+  section.append(...[
     el('div', { class: 'stand-leaders-head' },
       el('h4', { class: 'stand-leaders-heading', textContent: 'Goals & Assists' }),
       el('small', { textContent: league.name })),
-    el('div', { class: `stand-leaders-grid is-${columns.length}` }, ...columns)) : null;
+    tabs,
+    el('div', { class: `stand-leaders-grid is-${columns.length}` }, ...columns),
+  ].filter(Boolean));
+  return section;
 }
 
 /** The Top 5 G+A tab: one table across the Premier League, LaLiga, Bundesliga, Serie A and Ligue 1. */
@@ -21554,7 +21587,7 @@ function buildStandings() {
       },
     },
   })));
-  menu.replaceChildren(sportsSwitch('standings'), tabs, conferences, el('div', { class: 'matches-body' }), el('p', { class: 'matches-updated', textContent: '' }));
+  menu.replaceChildren(sportsSwitch('standings'), tabs, deskTabPicker(tabs), conferences, el('div', { class: 'matches-body' }), el('p', { class: 'matches-updated', textContent: '' }));
   conferenceSwitch(conferences);
   requestAnimationFrame(() => tabs.querySelector('.is-on')?.scrollIntoView({ block: 'nearest', inline: 'center' }));
   fillStandings();
@@ -21721,7 +21754,7 @@ function renderTransferDesk(body, desk, readerItems, team) {
   const ins = (desk.united ?? []).filter((deal) => deal.direction === 'in').length;
   const outs = (desk.united ?? []).filter((deal) => deal.direction === 'out').length;
 
-  body.replaceChildren(
+  body.replaceChildren(...[
     el('div', { class: 'xd-titlebar' },
       el('div', {}, el('h3', { class: 'xd-title', textContent: 'Transfer desk' }), el('p', { class: 'xd-sub', textContent: `${desk.window.name} window · ${state.open ? 'open' : 'closed'}` })),
       el('span', { class: `xd-state${state.open ? ' is-open' : ''}`, textContent: status })),
@@ -21739,7 +21772,8 @@ function renderTransferDesk(body, desk, readerItems, team) {
       ...(desk.league ?? []).map((deal) => el('div', { class: 'xd-league-row' },
         clubMarkNode(deal.club), el('b', { textContent: deal.club }), el('span', { textContent: `${deal.player} · ${deal.kind}` }))))),
     transferLeague(desk),
-    el('p', { class: 'xd-foot', textContent: 'Reported fees, in pounds. Source: Premier League, Transfermarkt, FPL and the Reader.' }));
+    el('p', { class: 'xd-foot', textContent: 'Reported fees, in pounds. Source: Premier League, Transfermarkt, FPL and the Reader.' }),
+  ].filter(Boolean));
 }
 
 async function fillTransfers() {
@@ -22100,6 +22134,71 @@ function sportsSwitch(current) {
     on: { click: () => openSports(panel) },
   });
   return el('div', { class: 'sports-switch', role: 'tablist', aria: { label: 'Sports' } }, tab('Games', 'games'), tab('Standings', 'standings'), tab('Transfers', 'transfers'), tab('Team', 'team'));
+}
+
+/** In the Desk a single dropdown replaces the overflowing league pills; its options are the real tabs. */
+let closeOpenDeskPicker = null;
+document.addEventListener('pointerdown', (event) => {
+  if (closeOpenDeskPicker && !closeOpenDeskPicker.root.contains(event.target)) closeOpenDeskPicker.close();
+});
+
+function deskTabPicker(tabs) {
+  const value = el('span', { class: 'desk-picker-value' });
+  const menu = el('div', { class: 'desk-picker-menu', role: 'menu', hidden: true });
+  const button = el('button', {
+    type: 'button', class: 'desk-picker-button', aria: { haspopup: 'menu', expanded: 'false' },
+  }, value, icon('chevron', 14));
+  const root = el('div', { class: 'desk-league-bar' }, el('div', { class: 'desk-picker' }, button, menu));
+  const options = () => [...tabs.querySelectorAll('.matches-tab')];
+  let open = false;
+  const close = () => {
+    if (!open) return;
+    open = false;
+    menu.hidden = true;
+    root.classList.remove('is-open');
+    button.setAttribute('aria-expanded', 'false');
+    if (closeOpenDeskPicker?.close === close) closeOpenDeskPicker = null;
+  };
+  const sync = () => {
+    const all = options();
+    const active = all.find((tab) => tab.classList.contains('is-on')) || all[0];
+    value.textContent = active?.textContent.trim() || '';
+    menu.replaceChildren(...all.map((tab) => el('button', {
+      type: 'button', role: 'menuitemradio', class: `desk-picker-option${tab === active ? ' is-on' : ''}`,
+      aria: { checked: String(tab === active) },
+      on: {
+        click() {
+          close();
+          tab.click();
+          sync();
+          button.focus();
+        },
+      },
+    }, el('span', { textContent: tab.textContent.trim() }), tab === active ? icon('check', 14) : null)));
+  };
+  const show = () => {
+    if (closeOpenDeskPicker && closeOpenDeskPicker.close !== close) closeOpenDeskPicker.close();
+    sync();
+    open = true;
+    menu.hidden = false;
+    root.classList.add('is-open');
+    button.setAttribute('aria-expanded', 'true');
+    closeOpenDeskPicker = { root, close };
+    menu.querySelector('.is-on')?.scrollIntoView({ block: 'nearest' });
+  };
+  button.addEventListener('click', (event) => {
+    event.stopPropagation();
+    if (open) close(); else show();
+  });
+  root.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !open) return;
+    event.preventDefault();
+    event.stopPropagation();
+    close();
+    button.focus();
+  });
+  sync();
+  return root;
 }
 
 function openSports(panel) {
@@ -22749,10 +22848,12 @@ function finalText(match) {
 function watchButton(match, compact = false) {
   const favorite = match.tv.length ? favoriteForChannels(match.tv) : null;
   if (!favorite) return null;
+  const label = `Watch on ${favorite.name}`;
   return el('button', {
     type: 'button',
     class: `match-watch${compact ? ' is-compact' : ''}`,
-    title: `Watch on ${favorite.name}`,
+    title: label,
+    aria: { label },
     on: {
       click(event) {
         event.stopPropagation();
@@ -22761,7 +22862,9 @@ function watchButton(match, compact = false) {
         toast(`Added ${favorite.name}.`);
       },
     },
-  }, icon('play'), compact ? 'Watch' : `Watch on ${favorite.name}`);
+  }, icon('play'), ...(compact
+    ? [el('span', { class: 'match-watch-short', textContent: 'Watch' })]
+    : [el('span', { class: 'match-watch-full', textContent: label }), el('span', { class: 'match-watch-short', textContent: 'Watch' })]));
 }
 
 const moment = {
@@ -24553,7 +24656,7 @@ function buildMatches() {
     },
   })));
   // No match today: nothing (a bare null would print as the word "null").
-  menu.replaceChildren(sportsSwitch('games'), matchdayEntry() ?? '', tabs, el('div', { class: 'matches-body' }), el('p', { class: 'matches-updated', textContent: '' }));
+  menu.replaceChildren(sportsSwitch('games'), matchdayEntry() ?? '', tabs, deskTabPicker(tabs), el('div', { class: 'matches-body' }), el('p', { class: 'matches-updated', textContent: '' }));
   requestAnimationFrame(() => tabs.querySelector('.is-on')?.scrollIntoView({ block: 'nearest', inline: 'center' }));
   fillMatches();
   clearInterval(matchesTimer);
