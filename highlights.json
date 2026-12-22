@@ -1,5 +1,5 @@
 {
- "updated": 1797968626701,
+ "updated": 1797970216194,
  "games": {
   "401873125": {
    "league": "NFL",
@@ -345,13 +345,6 @@
      "rank": 1.5
     }
    ]
-  },
-  "401874996": {
-   "league": "Serie A",
-   "title": "Lecce 1–5 Inter Milan",
-   "start": 1797623100000,
-   "sources": "feeds",
-   "videos": []
   },
   "401875044": {
    "league": "Serie A",
