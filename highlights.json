@@ -1,5 +1,5 @@
 {
- "updated": 1797960484851,
+ "updated": 1797962109284,
  "games": {
   "401873125": {
    "league": "NFL",
@@ -350,13 +350,6 @@
    "league": "Serie A",
    "title": "Lecce 1–5 Inter Milan",
    "start": 1797623100000,
-   "sources": "feeds",
-   "videos": []
-  },
-  "401875016": {
-   "league": "Serie A",
-   "title": "Frosinone 2–6 Lazio",
-   "start": 1797615000000,
    "sources": "feeds",
    "videos": []
   },
@@ -2137,12 +2130,6 @@
     "title": "Are Manchester United Really for Sale and Who Can Afford Them?",
     "published": 1797625134000,
     "source": "No Question About That"
-   },
-   {
-    "id": "Gov2oyAcaqY",
-    "title": "Weekend Predictions - Episode 16!",
-    "published": 1797616344000,
-    "source": "Adikastakes"
    }
   ]
  }
