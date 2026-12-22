@@ -1,5 +1,5 @@
 {
- "updated": 1797904686826,
+ "updated": 1797906270998,
  "games": {
   "401873125": {
    "league": "NFL",
@@ -846,29 +846,6 @@
      "id": "AQIZOXaqyMU",
      "title": "Bayern Are BACK On Track! | FC BAYERN - WERDER BREMEN | Highlights | Matchday 14 – Bundesliga",
      "rank": 3
-    }
-   ]
-  },
-  "401910132": {
-   "league": "NBA",
-   "title": "Nuggets 115–122 Hawks",
-   "start": 1797559200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "Afk2edhAvBk",
-     "title": "HAWKS at NUGGETS | FULL GAME HIGHLIGHTS | December 17, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "34qRPlXTi4w",
-     "title": "Jamal Murray 30-Point Double-Double | Game Highlights DEN vs. ATL",
-     "rank": 2.5
-    },
-    {
-     "id": "RwJtyjQCocE",
-     "title": "Nikola Jokić 29 PTS / 11 REB / 9 AST | Game Highlights DEN vs. ATL",
-     "rank": 1
     }
    ]
   },
