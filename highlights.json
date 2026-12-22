@@ -1,5 +1,5 @@
 {
- "updated": 1797895187529,
+ "updated": 1797898321338,
  "games": {
   "401873124": {
    "league": "NFL",
@@ -534,6 +534,11 @@
      "id": "1_6V3kExYog",
      "title": "Chelsea FC vs. Aston Villa | PREMIER LEAGUE HIGHLIGHTS | Week 16 | Fubo Canada",
      "rank": 3.5
+    },
+    {
+     "id": "Bok8A8zRau0",
+     "title": "Chelsea 0-2 Aston Villa | HIGHLIGHTS | Premier League 2026/27",
+     "rank": 2.5
     }
    ]
   },
@@ -859,42 +864,6 @@
      "id": "AQIZOXaqyMU",
      "title": "Bayern Are BACK On Track! | FC BAYERN - WERDER BREMEN | Highlights | Matchday 14 – Bundesliga",
      "rank": 3
-    }
-   ]
-  },
-  "401910130": {
-   "league": "NBA",
-   "title": "Pacers 100–108 Trail Blazers",
-   "start": 1797552000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "CoR4XSjEI_8",
-     "title": "TRAIL BLAZERS at PACERS | FULL GAME HIGHLIGHTS | December 17, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "bdazrhVXeus",
-     "title": "Game Highlights: Portland Trail Blazers 108, Indiana Pacers 100 | Dec. 17, 2026",
-     "rank": 2
-    }
-   ]
-  },
-  "401910131": {
-   "league": "NBA",
-   "title": "76ers 111–108 Mavericks",
-   "start": 1797552000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "cIuKr3mjvdw",
-     "title": "MAVERICKS at 76ERS | FULL GAME HIGHLIGHTS | December 17, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "aRH7DeqXhnE",
-     "title": "EXTENDED: MAVERICKS at 76ERS | FULL GAME HIGHLIGHTS | December 17, 2026",
-     "rank": 3.5
     }
    ]
   },
@@ -1637,6 +1606,12 @@
  "club": {
   "360": [
    {
+    "id": "lXQUePhUWnk",
+    "title": "Chelsea Is In Danger Of Becoming Man United, BE WARNED ⚠️!",
+    "published": 1797895483000,
+    "source": "Adikastakes"
+   },
+   {
     "id": "ThXzVHklkNo",
     "title": "Culture Cams Runs Like DON ROBBIE & Jamie O’Hara Gets TROLLED! | Did You See?",
     "published": 1797886739000,
@@ -1832,12 +1807,6 @@
     "id": "fZNJrmVVClI",
     "title": "Bruno Fernandes believes Manchester United will get out of the relegation zone!",
     "published": 1797793358000,
-    "source": "Sky Sports Premier League"
-   },
-   {
-    "id": "IsrVuBPK8pY",
-    "title": "Havertz goal decisive as Gunners leave Red Devils bottom | Arsenal 3-2 Man Utd | PL Highlights",
-    "published": 1797792754000,
     "source": "Sky Sports Premier League"
    },
    {
