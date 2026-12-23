@@ -1,5 +1,5 @@
 {
- "updated": 1798035459064,
+ "updated": 1798037052795,
  "games": {
   "401873125": {
    "league": "NFL",
@@ -685,13 +685,6 @@
     }
    ]
   },
-  "401884692": {
-   "league": "Bundesliga",
-   "title": "Elversberg 1–1 Hamburg",
-   "start": 1797690600000,
-   "sources": "feeds",
-   "videos": []
-  },
   "401884693": {
    "league": "Bundesliga",
    "title": "Schalke 2–1 Gladbach",
@@ -728,20 +721,6 @@
     }
    ]
   },
-  "401884695": {
-   "league": "Bundesliga",
-   "title": "Mainz 2–2 Cologne",
-   "start": 1797690600000,
-   "sources": "feeds",
-   "videos": []
-  },
-  "401884696": {
-   "league": "Bundesliga",
-   "title": "Augsburg 3–2 Paderborn",
-   "start": 1797690600000,
-   "sources": "feeds",
-   "videos": []
-  },
   "401884697": {
    "league": "Bundesliga",
    "title": "Freiburg 2–1 Stuttgart",
@@ -756,19 +735,6 @@
     {
      "id": "OA_c_rJB9ls",
      "title": "LAST MINUTE-Decision in Derby! | SC FREIBURG - VFB STUTTGART | Highlights | Matchday 14 – Bundesliga",
-     "rank": 3
-    }
-   ]
-  },
-  "401884698": {
-   "league": "Bundesliga",
-   "title": "Leverkusen 4–1 Frankfurt",
-   "start": 1797690600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "qqgTYCGf1Hk",
-     "title": "Leverkusen Run Riot! | BAYER 04 LEVERKUSEN - EINTRACHT FRANKFURT | Highlights | MD 14 – Bundesliga",
      "rank": 3
     }
    ]
