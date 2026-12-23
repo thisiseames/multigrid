@@ -1,5 +1,5 @@
 {
- "updated": 1797994278701,
+ "updated": 1797995866297,
  "games": {
   "401873125": {
    "league": "NFL",
@@ -1347,7 +1347,18 @@
    "title": "Wizards 109–102 Raptors",
    "start": 1797984000000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "GSw2fMCh63I",
+     "title": "RAPTORS at WIZARDS | FULL GAME HIGHLIGHTS | December 22, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "5bneDpL6Br8",
+     "title": "Highlights: Washington Wizards win vs. Toronto Raptors",
+     "rank": 2
+    }
+   ]
   }
  },
  "clubs": {
