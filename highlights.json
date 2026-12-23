@@ -1,5 +1,5 @@
 {
- "updated": 1798030668425,
+ "updated": 1798032274898,
  "games": {
   "401873125": {
    "league": "NFL",
@@ -565,24 +565,6 @@
     {
      "id": "mZGv-N_621g",
      "title": "RESUMEN | DERROTA DEL VALENCIA CF ANTE EL RCDESPANYOL (0-2)",
-     "rank": 2.5
-    }
-   ]
-  },
-  "401882758": {
-   "league": "LaLiga",
-   "title": "Sevilla 4–0 Racing",
-   "start": 1797685200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "gyEHoBaiuxs",
-     "title": "SEVILLA FC 4 - 0 R. RACING CLUB | RESUMEN LALIGA EA SPORTS",
-     "rank": 3.5
-    },
-    {
-     "id": "z9AILGKW3AU",
-     "title": "Sevilla FC - Real Racing Club de Santander (4-0) LALIGA | Resumen",
      "rank": 2.5
     }
    ]
