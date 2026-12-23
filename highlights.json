@@ -1,5 +1,5 @@
 {
- "updated": 1798054534267,
+ "updated": 1798056128514,
  "games": {
   "401873125": {
    "league": "NFL",
@@ -302,24 +302,6 @@
     }
    ]
   },
-  "401874813": {
-   "league": "Serie A",
-   "title": "AS Roma 0–3 Juventus",
-   "start": 1797709500000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "lBJZ-dcb0yk",
-     "title": "JUVE SHINE AT THE OLIMPICO | Roma 0-3 Juventus | Highlights Serie A | Kolo, Woltemade & Chico Goals!",
-     "rank": 2
-    },
-    {
-     "id": "tr2XeOnEcKw",
-     "title": "HUGE 3 POINTS IN ROME! 🔥 ROMA - JUVENTUS | EXTENDED HIGHLIGHTS SERIE A",
-     "rank": 0.5
-    }
-   ]
-  },
   "401874836": {
    "league": "Serie A",
    "title": "Fiorentina 1–3 Bologna",
@@ -476,24 +458,6 @@
      "id": "kqgtiQ4Fnpk",
      "title": "GETAFE CF 1 - 0 LEVANTE UD | RESUMEN LALIGA EA SPORTS",
      "rank": 3.5
-    }
-   ]
-  },
-  "401882762": {
-   "league": "LaLiga",
-   "title": "Barcelona 3–0 Real Sociedad",
-   "start": 1797710400000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "y4r-IIDVqWY",
-     "title": "FC BARCELONA 3 - 0 REAL SOCIEDAD | RESUMEN LALIGA EA SPORTS",
-     "rank": 3.5
-    },
-    {
-     "id": "6739suxJUVI",
-     "title": "HIGHLIGHTS | LaLiga 26-27 | J17 | FC Barcelona 3 - 0 Real Sociedad",
-     "rank": 2
     }
    ]
   },
