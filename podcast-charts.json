@@ -1,5 +1,5 @@
 {
-  "updated": 1798019890000,
+  "updated": 1798046182000,
   "country": "ca",
   "shows": [
     {
@@ -76,33 +76,6 @@
     },
     {
       "rank": 9,
-      "id": "1521578868",
-      "name": "SmartLess",
-      "author": "Jason Bateman, Sean Hayes, Will Arnett",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b1/93/5f/b1935f9f-35be-9144-e813-626bd8dabfb4/mza_4132654708551836825.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/smartless/id1521578868",
-      "genre": "Comedy"
-    },
-    {
-      "rank": 10,
-      "id": "1536352412",
-      "name": "Giggly Squad",
-      "author": "Hannah Berner & Paige DeSorbo",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/e8/09/a6/e809a65d-03c3-82ce-383b-5586f49acc5b/mza_10887220202918113929.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/giggly-squad/id1536352412",
-      "genre": "Comedy"
-    },
-    {
-      "rank": 11,
-      "id": "679367618",
-      "name": "OverDrive",
-      "author": "TSN 1050 Radio",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/9d/ee/00/9dee00a4-00c7-fa37-67a1-df5f58449bba/mza_11985909601847748510.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/overdrive/id679367618",
-      "genre": "Sports"
-    },
-    {
-      "rank": 12,
       "id": "987967575",
       "name": "20/20",
       "author": "ABC News",
@@ -111,25 +84,16 @@
       "genre": "True Crime"
     },
     {
-      "rank": 13,
-      "id": "1332150124",
-      "name": "32 Thoughts: The Podcast",
-      "author": "Sportsnet",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/5d/c2/f4/5dc2f429-ec92-9d5b-fd79-4914a7ec8b13/mza_2796253123363471907.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/32-thoughts-the-podcast/id1332150124",
-      "genre": "Sports"
+      "rank": 10,
+      "id": "1521578868",
+      "name": "SmartLess",
+      "author": "Jason Bateman, Sean Hayes, Will Arnett",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b1/93/5f/b1935f9f-35be-9144-e813-626bd8dabfb4/mza_4132654708551836825.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/smartless/id1521578868",
+      "genre": "Comedy"
     },
     {
-      "rank": 14,
-      "id": "1379959217",
-      "name": "Morbid",
-      "author": "Ash Kelley & Alaina Urquhart",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/78/e9/0e/78e90ee0-567d-1ad8-17a0-17d7c988c4bd/mza_8425901783365617933.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/morbid/id1379959217",
-      "genre": "True Crime"
-    },
-    {
-      "rank": 15,
+      "rank": 11,
       "id": "278981407",
       "name": "Stuff You Should Know",
       "author": "iHeartPodcasts",
@@ -138,25 +102,34 @@
       "genre": "Society & Culture"
     },
     {
-      "rank": 16,
-      "id": "1646101002",
-      "name": "The Mel Robbins Podcast",
-      "author": "Mel Robbins",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ab/66/a5/ab66a5f5-b52b-c70a-227b-0721bd9dc660/mza_13546984924981879479.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-mel-robbins-podcast/id1646101002",
-      "genre": "Education"
+      "rank": 12,
+      "id": "679367618",
+      "name": "OverDrive",
+      "author": "TSN 1050 Radio",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/9d/ee/00/9dee00a4-00c7-fa37-67a1-df5f58449bba/mza_11985909601847748510.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/overdrive/id679367618",
+      "genre": "Sports"
     },
     {
-      "rank": 17,
-      "id": "1345682353",
-      "name": "Armchair Expert with Dax Shepard",
-      "author": "Armchair Umbrella",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/f0/13/8f/f0138f4b-8bc3-0a64-2c11-ef566840f60f/mza_3062409012210474882.jpeg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/armchair-expert-with-dax-shepard/id1345682353",
+      "rank": 13,
+      "id": "1536352412",
+      "name": "Giggly Squad",
+      "author": "Hannah Berner & Paige DeSorbo",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/e8/09/a6/e809a65d-03c3-82ce-383b-5586f49acc5b/mza_10887220202918113929.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/giggly-squad/id1536352412",
       "genre": "Comedy"
     },
     {
-      "rank": 18,
+      "rank": 14,
+      "id": "1439621628",
+      "name": "Front Burner",
+      "author": "CBC",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b5/46/ed/b546edf2-9cd4-8464-850d-92af5b75e371/mza_1251446280715167527.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/front-burner/id1439621628",
+      "genre": "News"
+    },
+    {
+      "rank": 15,
       "id": "1043699613",
       "name": "The Bill Simmons Podcast",
       "author": "The Ringer",
@@ -165,22 +138,49 @@
       "genre": "Sports"
     },
     {
+      "rank": 16,
+      "id": "1379959217",
+      "name": "Morbid",
+      "author": "Ash Kelley & Alaina Urquhart",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/78/e9/0e/78e90ee0-567d-1ad8-17a0-17d7c988c4bd/mza_8425901783365617933.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/morbid/id1379959217",
+      "genre": "True Crime"
+    },
+    {
+      "rank": 17,
+      "id": "278657031",
+      "name": "World Report",
+      "author": "CBC",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/82/1b/b4/821bb4d2-2ec3-e731-9ab0-40a79f69dc43/mza_5470566313026055939.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/world-report/id278657031",
+      "genre": "News"
+    },
+    {
+      "rank": 18,
+      "id": "1646101002",
+      "name": "The Mel Robbins Podcast",
+      "author": "Mel Robbins",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ab/66/a5/ab66a5f5-b52b-c70a-227b-0721bd9dc660/mza_13546984924981879479.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-mel-robbins-podcast/id1646101002",
+      "genre": "Education"
+    },
+    {
       "rank": 19,
-      "id": "1455639655",
-      "name": "Les Pires Moments de l'Histoire",
-      "author": "URBANIA",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/6a/ae/85/6aae85f6-9c24-bb07-2d9f-786b84e0f6f8/mza_15188769431757054644.jpeg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/les-pires-moments-de-lhistoire/id1455639655",
-      "genre": "History"
+      "id": "1345682353",
+      "name": "Armchair Expert with Dax Shepard",
+      "author": "Armchair Umbrella",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/f0/13/8f/f0138f4b-8bc3-0a64-2c11-ef566840f60f/mza_3062409012210474882.jpeg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/armchair-expert-with-dax-shepard/id1345682353",
+      "genre": "Comedy"
     },
     {
       "rank": 20,
-      "id": "1439621628",
-      "name": "Front Burner",
-      "author": "CBC",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b5/46/ed/b546edf2-9cd4-8464-850d-92af5b75e371/mza_1251446280715167527.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/front-burner/id1439621628",
-      "genre": "News"
+      "id": "1332150124",
+      "name": "32 Thoughts: The Podcast",
+      "author": "Sportsnet",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/5d/c2/f4/5dc2f429-ec92-9d5b-fd79-4914a7ec8b13/mza_2796253123363471907.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/32-thoughts-the-podcast/id1332150124",
+      "genre": "Sports"
     },
     {
       "rank": 21,
@@ -193,24 +193,15 @@
     },
     {
       "rank": 22,
-      "id": "1291423644",
-      "name": "The Diary Of A CEO with Steven Bartlett",
-      "author": "DOAC",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/69/af/0d/69af0ddd-1e0f-7ae3-c84b-88f18e31ad0c/mza_14445920128472365296.png/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-diary-of-a-ceo-with-steven-bartlett/id1291423644",
-      "genre": "Business"
+      "id": "1608813794",
+      "name": "MrBallen Podcast: Strange, Dark & Mysterious Stories",
+      "author": "Ballen Studios",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/a5/9c/8a/a59c8a0a-0cb2-9862-e0d6-7b5ee4e9e157/mza_12554888833857337425.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/mrballen-podcast-strange-dark-mysterious-stories/id1608813794",
+      "genre": "True Crime"
     },
     {
       "rank": 23,
-      "id": "278657031",
-      "name": "World Report",
-      "author": "CBC",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/82/1b/b4/821bb4d2-2ec3-e731-9ab0-40a79f69dc43/mza_5470566313026055939.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/world-report/id278657031",
-      "genre": "News"
-    },
-    {
-      "rank": 24,
       "id": "1510240831",
       "name": "The MeidasTouch Podcast",
       "author": "MeidasTouch Network",
@@ -219,13 +210,22 @@
       "genre": "News"
     },
     {
+      "rank": 24,
+      "id": "135067274",
+      "name": "Global News Podcast",
+      "author": "BBC World Service",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/f1/4f/d1/f14fd1cf-7b5c-0bb7-683d-325c83bb089e/mza_17540730169954302156.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/global-news-podcast/id135067274",
+      "genre": "News"
+    },
+    {
       "rank": 25,
-      "id": "1588452517",
-      "name": "Real Kyper & Bourne",
-      "author": "Sportsnet",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/e1/05/25/e10525d7-b3c2-f693-62be-906cd2ce738a/mza_8525585301678298539.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/real-kyper-bourne/id1588452517",
-      "genre": "Sports"
+      "id": "1455639655",
+      "name": "Les Pires Moments de l'Histoire",
+      "author": "URBANIA",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/6a/ae/85/6aae85f6-9c24-bb07-2d9f-786b84e0f6f8/mza_15188769431757054644.jpeg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/les-pires-moments-de-lhistoire/id1455639655",
+      "genre": "History"
     }
   ],
   "episodes": [
@@ -264,28 +264,17 @@
     },
     {
       "rank": 4,
-      "id": "1000808885771",
-      "title": "Giggling about acupuncture pens, polyamory, and parmesan cheese",
-      "source": "Giggly Squad",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/95/a1/19/95a11984-d872-9420-1370-b40354b13a65/mza_10828606105213565003.jpg/600x600bb.jpg",
-      "audio": "https://mgln.ai/e/2/dts.podtrac.com/redirect.mp3/stitcher.simplecastaudio.com/b46f75bd-4f1c-40c4-b4e8-38059bb77e29/episodes/b354d162-c7e4-442b-9980-50ad1f760de0/audio/128/default.mp3?aid=rss_feed&awCollectionId=b46f75bd-4f1c-40c4-b4e8-38059bb77e29&awEpisodeId=b354d162-c7e4-442b-9980-50ad1f760de0&feed=6J0Ivoq9",
-      "length": 3366,
-      "time": 1797953997000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/giggling-about-acupuncture-pens-polyamory-and/id1536352412?i=1000808885771&uo=4"
+      "id": "1000808948470",
+      "title": "The Pats!!! Plus: An NBA Power Poll (First Trimester Edition) With Kirk Goldsberry.",
+      "source": "The Bill Simmons Podcast",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/cc/80/7a/cc807ada-eefc-d962-fb19-514a729249ce/mza_4622982796810028676.jpg/600x600bb.jpg",
+      "audio": "https://pdst.fm/e/traffic.megaphone.fm/GLT4057728864.mp3",
+      "length": 6867,
+      "time": 1797978600000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-pats-plus-an-nba-power-poll-first-trimester/id1043699613?i=1000808948470&uo=4"
     },
     {
       "rank": 5,
-      "id": "1000808845999",
-      "title": "A Beloved College Is Closing. It Won’t Be the Last.",
-      "source": "The Daily",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/da/ad/fb/daadfbba-c870-d28f-cf93-23b8fe3c70ed/mza_2422434577787548487.jpg/600x600bb.jpg",
-      "audio": "https://dts.podtrac.com/redirect.mp3/pdst.fm/e/pfx.vpixl.com/6qj4J/pscrb.fm/rss/p/tracking.swap.fm/track/4jdbJYYRKqK96EGqOzQb/nyt.simplecastaudio.com/03d8b493-87fc-4bd1-931f-8a8e9b945d8a/episodes/4489f546-389d-462a-8bfe-1eaf12efcdf6/audio/128/default.mp3?aid=rss_feed&awCollectionId=03d8b493-87fc-4bd1-931f-8a8e9b945d8a&awEpisodeId=4489f546-389d-462a-8bfe-1eaf12efcdf6&feed=Sl5CSM3S",
-      "length": 2316,
-      "time": 1797936722000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/a-beloved-college-is-closing-it-wont-be-the-last/id1200361736?i=1000808845999&uo=4"
-    },
-    {
-      "rank": 6,
       "id": "1000808835029",
       "title": "A Philosophy of Attention That Is Changing How I Live",
       "source": "The Ezra Klein Show",
@@ -296,15 +285,26 @@
       "appleUrl": "https://podcasts.apple.com/ca/podcast/a-philosophy-of-attention-that-is-changing-how-i-live/id1548604447?i=1000808835029&uo=4"
     },
     {
+      "rank": 6,
+      "id": "1000808845999",
+      "title": "A Beloved College Is Closing. It Won’t Be the Last.",
+      "source": "The Daily",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/da/ad/fb/daadfbba-c870-d28f-cf93-23b8fe3c70ed/mza_2422434577787548487.jpg/600x600bb.jpg",
+      "audio": "https://dts.podtrac.com/redirect.mp3/pdst.fm/e/pfx.vpixl.com/6qj4J/pscrb.fm/rss/p/tracking.swap.fm/track/4jdbJYYRKqK96EGqOzQb/nyt.simplecastaudio.com/03d8b493-87fc-4bd1-931f-8a8e9b945d8a/episodes/4489f546-389d-462a-8bfe-1eaf12efcdf6/audio/128/default.mp3?aid=rss_feed&awCollectionId=03d8b493-87fc-4bd1-931f-8a8e9b945d8a&awEpisodeId=4489f546-389d-462a-8bfe-1eaf12efcdf6&feed=Sl5CSM3S",
+      "length": 2316,
+      "time": 1797936722000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/a-beloved-college-is-closing-it-wont-be-the-last/id1200361736?i=1000808845999&uo=4"
+    },
+    {
       "rank": 7,
-      "id": "1000808034201",
-      "title": "300: 10 Hours of Reddit - ALL Updates",
-      "source": "Two Hot Takes",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/c7/ad/b9/c7adb9a5-926b-6180-29ba-4f10d8a172af/mza_5101528632102505594.jpg/600x600bb.jpg",
-      "audio": "https://traffic.megaphone.fm/GLT6678966651.mp3",
-      "length": 0,
-      "time": 1797508380000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/300-10-hours-of-reddit-all-updates/id1553199104?i=1000808034201&uo=4"
+      "id": "1000808885771",
+      "title": "Giggling about acupuncture pens, polyamory, and parmesan cheese",
+      "source": "Giggly Squad",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/95/a1/19/95a11984-d872-9420-1370-b40354b13a65/mza_10828606105213565003.jpg/600x600bb.jpg",
+      "audio": "https://mgln.ai/e/2/dts.podtrac.com/redirect.mp3/stitcher.simplecastaudio.com/b46f75bd-4f1c-40c4-b4e8-38059bb77e29/episodes/b354d162-c7e4-442b-9980-50ad1f760de0/audio/128/default.mp3?aid=rss_feed&awCollectionId=b46f75bd-4f1c-40c4-b4e8-38059bb77e29&awEpisodeId=b354d162-c7e4-442b-9980-50ad1f760de0&feed=6J0Ivoq9",
+      "length": 3366,
+      "time": 1797953997000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/giggling-about-acupuncture-pens-polyamory-and/id1536352412?i=1000808885771&uo=4"
     },
     {
       "rank": 8,
@@ -319,25 +319,25 @@
     },
     {
       "rank": 9,
-      "id": "1000808732266",
-      "title": "‘Scarface’ With Bill Simmons, Chris Ryan, Sean Fennessey, and Van Lathan",
-      "source": "The Rewatchables",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/99/63/f5/9963f58d-1bc5-9bed-b1bb-254711ab4d6b/mza_11356609841155522187.jpg/600x600bb.jpg",
-      "audio": "https://traffic.megaphone.fm/GLT6244817653.mp3",
-      "length": 11039,
-      "time": 1797883200000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/scarface-with-bill-simmons-chris-ryan-sean-fennessey/id1268527882?i=1000808732266&uo=4"
+      "id": "1000805759130",
+      "title": "Pancakes: Why Are They So Popular All Around the World?",
+      "source": "Sleepy History",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/0b/31/2e/0b312e12-f113-50db-cbac-86483f4cb0e3/mza_13967339140311973835.png/600x600bb.jpg",
+      "audio": "https://pdrl.fm/57391e/traffic.megaphone.fm/SGP7455732871.mp3",
+      "length": 2638,
+      "time": 1797973200000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/pancakes-why-are-they-so-popular-all-around-the-world/id1779133177?i=1000805759130&uo=4"
     },
     {
       "rank": 10,
-      "id": "1000808650511",
-      "title": "Our Ice Our State",
-      "source": "32 Thoughts: The Podcast",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/5d/c2/f4/5dc2f429-ec92-9d5b-fd79-4914a7ec8b13/mza_2796253123363471907.jpg/600x600bb.jpg",
-      "audio": "https://rogers.simplecastaudio.com/005160cb-deeb-4cff-9d8f-0d8edaeef1e6/episodes/037827e7-eb05-4b47-a1c1-02d177f3beb6/audio/128/default.mp3?aid=rss_feed&awCollectionId=005160cb-deeb-4cff-9d8f-0d8edaeef1e6&awEpisodeId=037827e7-eb05-4b47-a1c1-02d177f3beb6&feed=fYqFr5h_",
-      "length": 6114,
-      "time": 1797847200000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/our-ice-our-state/id1332150124?i=1000808650511&uo=4"
+      "id": "1000808943231",
+      "title": "Trump's Cuba Threat Takes a DANGEROUS Turn",
+      "source": "Raging Moderates with Scott Galloway and Jessica Tarlov",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/20/86/0a/20860a44-8fdd-385a-bb6f-266739129fa4/mza_11033671194457994469.jpg/600x600bb.jpg",
+      "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/257/traffic.megaphone.fm/VMP5644907060.mp3",
+      "length": 4036,
+      "time": 1797976800000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/trumps-cuba-threat-takes-a-dangerous-turn/id1774505095?i=1000808943231&uo=4"
     }
   ]
 }
