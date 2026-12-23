@@ -47,7 +47,7 @@ export function workspaceForLiveRoom(feeds = [], presetId = '') {
     id: uid(),
     input: feed.input,
     ...(feed.name ? { title: feed.name } : {}),
-    muted: index > 0,
+    muted: true,
     volume: 100,
     place: null,
     ...(index === 0 ? { primary: true } : {}),
@@ -81,15 +81,12 @@ export function addLiveRoomFeed(ws, feed) {
 }
 
 const setMain = (ws, tile) => {
-  for (const other of liveTiles(ws)) {
-    other.primary = other === tile;
-    other.muted = other !== tile;
-  }
+  for (const other of liveTiles(ws)) other.primary = other === tile;
   tile.volume = tile.volume || 100;
   return tile.id;
 };
 
-/** Makes one live the main picture and gives it the sound. */
+/** Makes one live the main picture without changing which room tile has sound. */
 export function mainLiveRoomTile(ws, id) {
   const tile = liveTiles(ws).find((candidate) => candidate.id === id);
   return tile ? setMain(ws, tile) : '';
@@ -117,6 +114,7 @@ export function replaceLiveRoomMain(ws, feed) {
   if (feed.reels) main.reels = true;
   else delete main.reels;
   delete main.favorite;
+  main.muted = true;
   return setMain(ws, main);
 }
 

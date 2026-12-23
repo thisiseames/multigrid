@@ -15,14 +15,14 @@ test('live room: one, two beside, two stacked and 2 × 2', () => {
   assert.equal(one.liveRoom.presetId, 'single');
   assert.equal(streamCount(one), 1);
   assert.equal(one.tiles.find((tile) => tile.input).primary, true);
-  assert.equal(one.tiles.find((tile) => tile.input).muted, false);
+  assert.equal(one.tiles.find((tile) => tile.input).muted, true);
 
   const beside = workspaceForLiveRoom(feeds('a', 'b'), 'liveRow');
   assert.equal(beside.presetId, 'liveRow');
   assert.equal(beside.cols.length, 2);
   assert.equal(beside.rows.length, 1);
   assert.equal(streamCount(beside), 2);
-  assert.equal(beside.tiles[1].muted, true);
+  assert.equal(beside.tiles.every((tile) => tile.muted === true), true);
 
   const stacked = workspaceForLiveRoom(feeds('a', 'b'), 'liveStack');
   assert.equal(stacked.presetId, 'liveStack');
@@ -78,18 +78,23 @@ test('live room: a smaller format hides the extra lives instead of deleting them
   assert.equal(hiddenTiles(ws).length, 0);
 });
 
-test('live room: the main click switches the main live, keeps priority and sound', () => {
+test('live room: switching the main live keeps priority and starts muted', () => {
   const ws = workspaceForLiveRoom(feeds('a', 'b'), 'liveRow');
+  // Even if the old main was unmuted, a newly opened reel in that slot starts muted.
+  ws.tiles.find((tile) => tile.input === 'tiktoklive:a').muted = false;
   const id = replaceLiveRoomMain(ws, feed('c'));
   assert.equal(id, ws.tiles.find((tile) => tile.input === 'tiktoklive:c').id);
   assert.equal(streamCount(ws), 2);
   assert.equal(ws.tiles.filter((tile) => tile.input).every((tile) => Boolean(tile.primary) === (tile.input === 'tiktoklive:c')), true);
-  assert.equal(ws.tiles.find((tile) => tile.input === 'tiktoklive:c').muted, false);
-  assert.equal(ws.tiles.filter((tile) => tile.input && tile.input !== 'tiktoklive:c').every((tile) => tile.muted), true);
+  assert.equal(ws.tiles.filter((tile) => tile.input).every((tile) => tile.muted === true), true);
 
+  // Making a muted reel primary does not give it sound; an unmuted one keeps its sound state.
   const existing = mainLiveRoomTile(ws, ws.tiles.find((tile) => tile.input === 'tiktoklive:b').id);
   assert.equal(existing, ws.tiles.find((tile) => tile.input === 'tiktoklive:b').id);
   assert.equal(ws.tiles.find((tile) => tile.input === 'tiktoklive:b').primary, true);
+  assert.equal(ws.tiles.find((tile) => tile.input === 'tiktoklive:b').muted, true);
+  ws.tiles.find((tile) => tile.input === 'tiktoklive:b').muted = false;
+  mainLiveRoomTile(ws, ws.tiles.find((tile) => tile.input === 'tiktoklive:b').id);
   assert.equal(ws.tiles.find((tile) => tile.input === 'tiktoklive:b').muted, false);
 });
 
