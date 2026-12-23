@@ -1,19 +1,6 @@
 {
- "updated": 1798062483335,
+ "updated": 1798064054626,
  "games": {
-  "401873125": {
-   "league": "NFL",
-   "title": "Eagles 17–25 Seahawks",
-   "start": 1797717600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "NE_wLPHhCcE",
-     "title": "Seattle Seahawks vs Philadelphia Eagles Game Highlights | 2026 NFL Season Week 15",
-     "rank": 3.5
-    }
-   ]
-  },
   "401873126": {
    "league": "NFL",
    "title": "Bills 34–28 Bears",
@@ -1649,12 +1636,6 @@
     "id": "A8CW-jbscOk",
     "title": "Real Madrid Needs To Leave La Liga Immediately,  Barcelona Is Demonic!",
     "published": 1797722044000,
-    "source": "Adikastakes"
-   },
-   {
-    "id": "YvSDTGJeCz8",
-    "title": "Donnaruma Is Sabotaging Man City’s Title Race, INVESTIGATE HIM! | Man City 2-1 Hull City Reaction. ",
-    "published": 1797717011000,
     "source": "Adikastakes"
    }
   ]
