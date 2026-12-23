@@ -1,5 +1,5 @@
 {
- "updated": 1798033860602,
+ "updated": 1798035459064,
  "games": {
   "401873125": {
    "league": "NFL",
@@ -330,19 +330,6 @@
      "id": "Cz3Se7ZCbTc",
      "title": "Highlights: Fiorentina - Bologna   1 - 3",
      "rank": 2.5
-    }
-   ]
-  },
-  "401874973": {
-   "league": "Serie A",
-   "title": "Sassuolo 4–1 Parma",
-   "start": 1797688800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "BFKQ4O47m58",
-     "title": "Highlights | Sassuolo-Parma | Serie A Enilive 2026/27",
-     "rank": 1.5
     }
    ]
   },
