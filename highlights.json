@@ -1,5 +1,5 @@
 {
- "updated": 1798044976647,
+ "updated": 1798046610335,
  "games": {
   "401873125": {
    "league": "NFL",
@@ -329,24 +329,6 @@
     {
      "id": "Cz3Se7ZCbTc",
      "title": "Highlights: Fiorentina - Bologna   1 - 3",
-     "rank": 2.5
-    }
-   ]
-  },
-  "401875044": {
-   "league": "Serie A",
-   "title": "Milan 1–1 Como",
-   "start": 1797699600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "ze4D1Njacco",
-     "title": "PULISIC a segno, pari a San Siro | Milan-Como 1-1 | Highlights Serie A",
-     "rank": 2.5
-    },
-    {
-     "id": "rBnkN3yyU2g",
-     "title": "PULISIC timbra il 50° gol in rossonero | Milan-Como 1-1 | Extended Highlights Serie A",
      "rank": 2.5
     }
    ]
@@ -1715,12 +1697,6 @@
     "id": "J4G6rRo4whM",
     "title": "Christos Tzolis is buzzing after scoring his first Arsenal goal against Man Utd!",
     "published": 1797799545000,
-    "source": "Sky Sports Premier League"
-   },
-   {
-    "id": "vyaozargqF8",
-    "title": "\"Man Utd cannot concede those two goals\" Pochettino frustrated after Arsenal loss",
-    "published": 1797798651000,
     "source": "Sky Sports Premier League"
    },
    {
