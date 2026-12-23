@@ -1,5 +1,5 @@
 {
- "updated": 1798027497542,
+ "updated": 1798029082682,
  "games": {
   "401873125": {
    "league": "NFL",
@@ -530,29 +530,6 @@
      "id": "50SwZ_a-xqM",
      "title": "Chelsea 0-2 Aston Villa | HIGHLIGHTS - Extended | Premier League 2026/27",
      "rank": 2.5
-    }
-   ]
-  },
-  "401879203": {
-   "league": "Premier League",
-   "title": "Brentford 1–4 Newcastle",
-   "start": 1797683400000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "Gaq7T3wnSFg",
-     "title": "Brentford FC vs. Newcastle United | PREMIER LEAGUE HIGHLIGHTS | Week 16 | Fubo Canada",
-     "rank": 3.5
-    },
-    {
-     "id": "qIMtUIACNE4",
-     "title": "MATCH HIGHLIGHTS | Brentford 1-4 Newcastle United | Premier League",
-     "rank": 2.5
-    },
-    {
-     "id": "b1yMLYz7RPk",
-     "title": "Brentford 1 Newcastle United 4 | Premier League Highlights",
-     "rank": 2
     }
    ]
   },
