@@ -1,5 +1,5 @@
 {
- "updated": 1797984646953,
+ "updated": 1797986269566,
  "games": {
   "401873125": {
    "league": "NFL",
@@ -854,55 +854,6 @@
     {
      "id": "tHjn2MHZifU",
      "title": "CLIPPERS at HEAT | FULL GAME HIGHLIGHTS | December 18, 2026",
-     "rank": 3.5
-    }
-   ]
-  },
-  "401910136": {
-   "league": "NBA",
-   "title": "Celtics 144–129 Jazz",
-   "start": 1797640200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "WOGOX8_ptj4",
-     "title": "JAZZ at CELTICS | FULL GAME HIGHLIGHTS | December 18, 2026",
-     "rank": 3.5
-    }
-   ]
-  },
-  "401910137": {
-   "league": "NBA",
-   "title": "Nets 97–101 Magic",
-   "start": 1797640200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "58Fg6Oc-0W0",
-     "title": "MAGIC at NETS | FULL GAME HIGHLIGHTS | December 18, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "g_RgKZ56acs",
-     "title": "POSTGAME HIGHLIGHTS: ORLANDO MAGIC VS. BROOKLYN NETS 12.18.26 PRESENTED BY PLANET FITNESS",
-     "rank": 2
-    },
-    {
-     "id": "9AGj2LGPZfM",
-     "title": "FULL GAME HIGHLIGHTS: ORLANDO MAGIC VS. BROOKLYN NETS 12.18.26",
-     "rank": 2
-    }
-   ]
-  },
-  "401910138": {
-   "league": "NBA",
-   "title": "Pistons 118–109 Cavaliers",
-   "start": 1797640200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "qX1Sp_OWk5c",
-     "title": "CAVALIERS at PISTONS | FULL GAME HIGHLIGHTS | December 18, 2026",
      "rank": 3.5
     }
    ]
