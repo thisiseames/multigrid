@@ -424,7 +424,7 @@ const liveGrid = new GridView($('live-room-grid'), $('live-room-stage'), env, {
   onAccountMenu: () => {},
   onStreamMenu: () => {},
   onCast: () => {},
-  onPlayerChanged: () => {},
+  onPlayerChanged: () => renderSound(),
   onFeedSwitched: () => {},
   onPopOutFailed: () => {},
   onSwap: () => {},
@@ -3305,8 +3305,10 @@ function muteableTiles() {
 function renderSound() {
   const button = $('mixer-button');
   const streams = ws.tiles.filter((tile) => isStream(tile) && isVisible(tile) && parseSource(tile.input).kind !== 'note');
-  button.hidden = !streams.length && !audioDock && !podcastState && !musicState;
+  const roomTiles = (liveWs?.tiles ?? []).filter((tile) => tile.input && isVisible(tile));
+  button.hidden = !streams.length && !audioDock && !podcastState && !musicState && !roomTiles.length;
   const anyAudible = muteableTiles().some((tile) => !tile.muted)
+    || roomTiles.some((tile) => !tile.muted)
     || podcastAssignedSound()
     || Boolean(audioDock && !audioDock.paused && !audioDock.muted);
   const open = isMixerOpen();
@@ -3493,6 +3495,20 @@ function muteMusicForStream() {
   return setMusicMuted(true);
 }
 
+/** With One sound on, Vertical Room reels go silent when another source takes the sound. */
+function muteRoomTiles(exceptId = null) {
+  let changed = false;
+  for (const tile of liveWs?.tiles ?? []) {
+    if (!tile.input || tile.id === exceptId || tile.muted) continue;
+    tile.muted = true;
+    const view = liveGrid.viewFor(tile.id);
+    view?.setMuted(true);
+    view?.syncControls();
+    changed = true;
+  }
+  return changed;
+}
+
 /** With One sound on, playing or unmuting Music turns the streams, podcast and audio dock off (silent). */
 function muteOthersForMusic() {
   if (!isOneSound()) return false;
@@ -3505,6 +3521,7 @@ function muteOthersForMusic() {
     view?.syncControls();
     changed = true;
   }
+  if (muteRoomTiles()) changed = true;
   if (changed) commit();
   if (podcastAssignedSound()) changed = setPodcastMuted(true) || changed;
   if (audioDock && !audioDock.muted) { setAudioDockMuted(true); changed = true; }
@@ -3522,6 +3539,7 @@ function muteStreamsForPodcast() {
     view?.syncControls();
     changed = true;
   }
+  if (muteRoomTiles()) changed = true;
   if (changed) commit();
   muteMusicForStream();
   muteAudioDockForStream();
@@ -3538,6 +3556,7 @@ function muteOthers(id) {
     view?.setMuted(true);
     view?.syncControls();
   }
+  muteRoomTiles(id);
   mutePodcastForStream();
   muteAudioDockForStream();
   muteMusicForStream();
@@ -3557,6 +3576,13 @@ function soundSources() {
     if (!view?.player || view.paused) continue;
     const name = labelOf(tile);
     list.push({ kind: 'stream', tileId: tile.id, label: name, iconName: 'live', audible: !tile.muted, title: name });
+  }
+  for (const tile of liveWs?.tiles ?? []) {
+    if (!tile.input || !isVisible(tile)) continue;
+    const view = liveGrid.viewFor(tile.id);
+    if (!view?.player || view.paused) continue;
+    const name = labelOfLiveTile(tile.id);
+    list.push({ kind: 'room', tileId: tile.id, label: name, iconName: 'phone', audible: !tile.muted, title: name });
   }
   if (podcastState && podcastAudio && !podcastAudio.paused) {
     list.push({
@@ -3585,6 +3611,11 @@ function soundSwitchTo(source) {
     if (!tile) return;
     if (tile.muted) toggleMute(tile.id);
     else { muteOthers(tile.id); commit(); }
+  } else if (source.kind === 'room') {
+    const tile = roomTileById(source.tileId);
+    if (!tile) return;
+    if (tile.muted) toggleLivePanelMute(tile.id);
+    else { muteRoomTiles(tile.id); muteOthers(tile.id); commit(); }
   } else if (source.kind === 'podcast') {
     if (!podcastState || !podcastAudio || podcastAudio.paused) return;
     if (podcastState.muted) togglePodcastMute();
@@ -4084,6 +4115,7 @@ function renderLivePanel() {
     liveGrid.clear();
     grid.fit();
     remoteSync();
+    renderSound();
     return;
   }
   panel.hidden = false;
@@ -4166,6 +4198,7 @@ function closeLivePanel() {
   closePopovers();
   grid.fit();
   saveVerticalRoom();
+  renderSound();
   toast('Vertical Room closed.');
 }
 
@@ -4228,13 +4261,7 @@ function toggleLivePanelMute(id) {
   tile.muted = !tile.muted;
   if (!tile.muted) {
     if (!tile.volume) tile.volume = 50;
-    for (const other of liveWs.tiles) {
-      if (other === tile || !other.input) continue;
-      other.muted = true;
-      const view = liveGrid.viewFor(other.id);
-      view?.setMuted(true);
-      view?.syncControls();
-    }
+    muteRoomTiles(tile.id);
     // One sound (default on) also quietens the wall while this live has the sound.
     muteOthers(tile.id);
     commit();
@@ -4243,6 +4270,7 @@ function toggleLivePanelMute(id) {
   view?.setMuted(tile.muted);
   view?.setVolume?.(tile.volume);
   view?.syncControls();
+  renderSound();
 }
 
 function openLiveRoomPicker() {
@@ -8792,12 +8820,19 @@ function toggleTicker() {
 function toggleOneSound() {
   const on = !isOneSound();
   setOneSound(on);
-  // Turning it on while several are playing keeps the first source that is: streams in grid order,
-  // then a playing podcast, then the audio dock, otherwise Music.
+  // Turning it on while several are playing keeps the first source that is: wall streams in grid
+  // order, then Vertical Room reels, a playing podcast, the audio dock, otherwise Music.
   if (on) {
     const keep = muteableTiles().find((tile) => !tile.muted);
+    const keepRoom = keep ? null : (liveWs?.tiles ?? []).find((tile) => tile.input && !tile.muted && liveGrid.viewFor(tile.id)?.player);
     if (keep) muteOthers(keep.id);
-    else if (podcastHasSound()) {
+    else if (keepRoom) {
+      muteRoomTiles(keepRoom.id);
+      muteOthers(keepRoom.id);
+      const view = liveGrid.viewFor(keepRoom.id);
+      view?.setMuted(false);
+      view?.syncControls();
+    } else if (podcastHasSound()) {
       muteMusicForStream();
       muteAudioDockForStream();
     } else if (audioDock && !audioDock.paused && !audioDock.muted) {
@@ -17918,6 +17953,7 @@ function muteTilesForAudioDock() {
     view?.syncControls();
     changed = true;
   }
+  if (muteRoomTiles()) changed = true;
   if (changed) commit();
   if (podcastAssignedSound()) setPodcastMuted(true);
   muteMusicForStream();
