@@ -1,5 +1,5 @@
 {
- "updated": 1798065628578,
+ "updated": 1798067206531,
  "games": {
   "401873126": {
    "league": "NFL",
@@ -566,29 +566,6 @@
      "id": "OA_c_rJB9ls",
      "title": "LAST MINUTE-Decision in Derby! | SC FREIBURG - VFB STUTTGART | Highlights | Matchday 14 – Bundesliga",
      "rank": 3
-    }
-   ]
-  },
-  "401910145": {
-   "league": "NBA",
-   "title": "Hornets 108–119 Trail Blazers",
-   "start": 1797721200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "MA2sCf1lPzA",
-     "title": "TRAIL BLAZERS at HORNETS | FULL GAME HIGHLIGHTS | December 19, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "ndZ93msW2L0",
-     "title": "Game Highlights | Hornets Come Up Short in OT vs. Blazers | 12/19/2026",
-     "rank": 2.5
-    },
-    {
-     "id": "1YYtH6DzG78",
-     "title": "Game Highlights: Portland Trail Blazers 119, Charlotte Hornets 108 | Dec. 19, 2026",
-     "rank": 2
     }
    ]
   },
