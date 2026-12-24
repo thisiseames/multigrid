@@ -1,24 +1,6 @@
 {
- "updated": 1798075186845,
+ "updated": 1798076773403,
  "games": {
-  "401873126": {
-   "league": "NFL",
-   "title": "Bills 34–28 Bears",
-   "start": 1797729600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "V1hrKd8DQQU",
-     "title": "Chicago Bears vs Buffalo Bills Game Highlights | 2026 NFL Season Week 15",
-     "rank": 3.5
-    },
-    {
-     "id": "7Fsq7NNFa7E",
-     "title": "Buffalo Bills Take Down Bears 34-28 | Game Highlights | 2026 Regular Season Week 15",
-     "rank": 2.5
-    }
-   ]
-  },
   "401873127": {
    "league": "NFL",
    "title": "Commanders 21–22 Falcons",
