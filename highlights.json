@@ -1,42 +1,6 @@
 {
- "updated": 1798147318108,
+ "updated": 1798148967527,
  "games": {
-  "401873136": {
-   "league": "NFL",
-   "title": "Rams 30–23 Cowboys",
-   "start": 1797801900000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "gPC2OFY3g_s",
-     "title": "Dallas Cowboys vs. Los Angeles Rams Game Highlights | 2026 NFL Season Week 15",
-     "rank": 3.5
-    },
-    {
-     "id": "E753IZKf9jQ",
-     "title": "Konata Mumpfield, Xavier Smith, Blake Corum, Trent McDuffie & Braden Fiske Recap Win Over Cowboys",
-     "rank": 2
-    }
-   ]
-  },
-  "401873137": {
-   "league": "NFL",
-   "title": "Raiders 30–31 Broncos",
-   "start": 1797801900000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "gkGh-ljz17E",
-     "title": "Denver Broncos vs Las Vegas Raiders Game Highlights | 2026 NFL Season Week 15",
-     "rank": 3.5
-    },
-    {
-     "id": "334NgvsI4jo",
-     "title": "Denver Broncos Highlights vs. Las Vegas Raiders | 2026 Regular Season Week 15",
-     "rank": 0.5
-    }
-   ]
-  },
   "401873138": {
    "league": "NFL",
    "title": "Vikings 24–27 Lions",
