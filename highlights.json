@@ -1,5 +1,5 @@
 {
- "updated": 1798124720690,
+ "updated": 1798126363823,
  "games": {
   "401873127": {
    "league": "NFL",
@@ -339,24 +339,6 @@
     {
      "id": "md9r57AJI7g",
      "title": "HIGHLIGHTS | Deportivo 0-3 Real Madrid | LaLiga",
-     "rank": 2
-    }
-   ]
-  },
-  "401882764": {
-   "league": "LaLiga",
-   "title": "Celta Vigo 0–2 Atlético",
-   "start": 1797779700000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "4YJIo8-_ikU",
-     "title": "CELTA 0 - 2 ATLÉTICO DE MADRID | RESUMEN LALIGA EA SPORTS",
-     "rank": 3.5
-    },
-    {
-     "id": "hdY5MoodXn8",
-     "title": "Celta 0-2 Atlético de Madrid | ⚽ Llorente & Hancko | HIGHLIGHTS - 26/27 LaLiga, MD17",
      "rank": 2
     }
    ]
