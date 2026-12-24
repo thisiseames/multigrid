@@ -1,5 +1,5 @@
 {
- "updated": 1798136017570,
+ "updated": 1798137652330,
  "games": {
   "401873135": {
    "league": "NFL",
@@ -160,24 +160,6 @@
      "id": "th3kTsI3B20",
      "title": "RESUMEN | Athletic Club 2-1 Real Betis | LaLiga 2026/27 J17",
      "rank": 2.5
-    }
-   ]
-  },
-  "401884693": {
-   "league": "Bundesliga",
-   "title": "Schalke 2–1 Gladbach",
-   "start": 1797791400000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "8KUiQCximRs",
-     "title": "AYHAN HEADS DRAMATIC LATE WINNER! | SCHALKE 04 - M'GLADBACH | Highlights | MD 14 – Bundesliga",
-     "rank": 3
-    },
-    {
-     "id": "BEtKOwpf41s",
-     "title": "SCHALKE FINALLY SCORES AT HOME! | SCHALKE 04 - BORUSSIA M'GLADBACH | Highlights | MD 14 – Bundesliga",
-     "rank": 3
     }
    ]
   },
@@ -1151,6 +1133,12 @@
  },
  "club": {
   "360": [
+   {
+    "id": "UuEUaaXd9eI",
+    "title": "Mauricio Pochettino reveals his January plans to get Man Utd off the bottom of the PL ⏳",
+    "published": 1798135239000,
+    "source": "Sky Sports Premier League"
+   },
    {
     "id": "K65riIYYxss",
     "title": "KG's WORST Christmas EVER! Robbie Tears Man United APART! | Best of Enemies",
