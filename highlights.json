@@ -1,24 +1,6 @@
 {
- "updated": 1798145711859,
+ "updated": 1798147318108,
  "games": {
-  "401873135": {
-   "league": "NFL",
-   "title": "Cardinals 14–35 Jets",
-   "start": 1797800700000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "T1DK0XWFrQI",
-     "title": "New York Jets vs Arizona Cardinals Game Highlights | 2026 NFL Season Week 15",
-     "rank": 3.5
-    },
-    {
-     "id": "ulUyyy6eXck",
-     "title": "Jets vs. Cardinals Full Game Highlights | NFL 2026 Season Week 15",
-     "rank": 2
-    }
-   ]
-  },
   "401873136": {
    "league": "NFL",
    "title": "Rams 30–23 Cowboys",
@@ -129,29 +111,6 @@
      "id": "th3kTsI3B20",
      "title": "RESUMEN | Athletic Club 2-1 Real Betis | LaLiga 2026/27 J17",
      "rank": 2.5
-    }
-   ]
-  },
-  "401910151": {
-   "league": "NBA",
-   "title": "Grizzlies 96–105 Suns",
-   "start": 1797800400000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "Cc_jWzZAnJk",
-     "title": "SUNS at GRIZZLIES | FULL GAME HIGHLIGHTS | December 20, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "5kkuiq7JWo8",
-     "title": "Phoenix Suns Memphis Grizzlies 105-96 | Game Highlights 12-20-26",
-     "rank": 2
-    },
-    {
-     "id": "EwHlXlr7w28",
-     "title": "Isaiah Stewart Highlights vs Phoenix Suns",
-     "rank": 1
     }
    ]
   },
@@ -1325,12 +1284,6 @@
     "title": "Arsenal 3-2 Man Utd | Highlights | Premier League",
     "published": 1797804018000,
     "source": "Man Utd"
-   },
-   {
-    "id": "PaMy1gQMBpQ",
-    "title": "Arsenal FC vs. Manchester United | PREMIER LEAGUE HIGHLIGHTS | Week 16 | Fubo Canada",
-    "published": 1797801442000,
-    "source": "Fubo Canada"
    }
   ]
  }
