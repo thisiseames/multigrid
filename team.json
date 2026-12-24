@@ -1,5 +1,5 @@
 {
- "updated": 1798126382799,
+ "updated": 1798140896386,
  "team": "Man Utd",
  "fx": 0.83718,
  "players": [
@@ -2359,62 +2359,7 @@
    ]
   }
  ],
- "loans": [
-  {
-   "player": "Dan Gore",
-   "club": "Luton",
-   "date": 1788202860000,
-   "link": "https://www.manutd.com/en/news/luton-loan-for-dan-gore-31-august-2026"
-  },
-  {
-   "player": "Elyh Harrison",
-   "club": "Greenock Morton",
-   "date": 1785249000000,
-   "link": "https://www.manutd.com/en/news/loan-news-harrison-joins-greenock-morton?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
-  },
-  {
-   "player": "Sekou Kone",
-   "club": "Lausanne-Sport",
-   "date": 1784902020000,
-   "link": "https://www.manutd.com/en/news/loan-news-kone-joins-lausanne-sport-for-202627?t=y&utm_source=twitter&utm_medium=story&utm_campaign=club_news?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
-  },
-  {
-   "player": "Altay Bayindir",
-   "club": "Celta Vigo",
-   "date": 1780483140000,
-   "link": "https://www.manutd.com/en/news/altay-bayindir-joins-celta-vigo-on-loan?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
-  },
-  {
-   "player": "Andre Onana",
-   "club": "Trabzonspor",
-   "date": 1780483140000,
-   "link": "https://www.manutd.com/en/news/andre-onana-rejoins-trabzonspor-on-loan-2026?utm_source=premier-league&utm_medium=referral&utm_campaign=pl-referral&utm_term=transfer-watch"
-  },
-  {
-   "player": "Chido Obi",
-   "club": "Willem II",
-   "date": 1780483140000,
-   "link": "https://www.manutd.com/en/news/loan-news-chido-obi-set-for-eredivisie-move"
-  },
-  {
-   "player": "Jayce Fitzgerald",
-   "club": "Rotherham",
-   "date": 1780483140000,
-   "link": "https://www.manutd.com/en/news/jayce-fitzgerald-joins-rotherham-on-loan-aug-2026"
-  },
-  {
-   "player": "Jack Moorhouse",
-   "club": "Dundee",
-   "date": 1780483140000,
-   "link": "https://www.manutd.com/en/news/loan-news-moorhouse-joins-dundee-fc"
-  },
-  {
-   "player": "Ethan Wheatley",
-   "club": "Lincoln",
-   "date": 1768407360000,
-   "link": "https://www.manutd.com/en/news/ethan-wheatley-heads-out-on-loan"
-  }
- ],
+ "loans": [],
  "bruno": {
   "season": "2026-27",
   "historyThrough": "2025-26",
