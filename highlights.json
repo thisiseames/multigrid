@@ -1,5 +1,5 @@
 {
- "updated": 1798076773403,
+ "updated": 1798078354335,
  "games": {
   "401873127": {
    "league": "NFL",
@@ -548,19 +548,6 @@
      "id": "OA_c_rJB9ls",
      "title": "LAST MINUTE-Decision in Derby! | SC FREIBURG - VFB STUTTGART | Highlights | Matchday 14 – Bundesliga",
      "rank": 3
-    }
-   ]
-  },
-  "401910148": {
-   "league": "NBA",
-   "title": "Nuggets 106–114 Lakers",
-   "start": 1797732000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "8t2Hv-fwpyo",
-     "title": "LAKERS at NUGGETS | FULL GAME HIGHLIGHTS | December 19, 2026",
-     "rank": 3.5
     }
    ]
   },
