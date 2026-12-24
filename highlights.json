@@ -1,5 +1,5 @@
 {
- "updated": 1798129582224,
+ "updated": 1798131186581,
  "games": {
   "401873127": {
    "league": "NFL",
@@ -294,24 +294,6 @@
     }
    ]
   },
-  "401879204": {
-   "league": "Premier League",
-   "title": "Arsenal 3–2 Man Utd",
-   "start": 1797784200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "PaMy1gQMBpQ",
-     "title": "Arsenal FC vs. Manchester United | PREMIER LEAGUE HIGHLIGHTS | Week 16 | Fubo Canada",
-     "rank": 3.5
-    },
-    {
-     "id": "q8cYJ7AG1v8",
-     "title": "Arsenal 3-2 Man Utd | Highlights | Premier League",
-     "rank": 2
-    }
-   ]
-  },
   "401882761": {
    "league": "LaLiga",
    "title": "Getafe 1–0 Levante",
@@ -388,24 +370,6 @@
     {
      "id": "BEtKOwpf41s",
      "title": "SCHALKE FINALLY SCORES AT HOME! | SCHALKE 04 - BORUSSIA M'GLADBACH | Highlights | MD 14 – Bundesliga",
-     "rank": 3
-    }
-   ]
-  },
-  "401884694": {
-   "league": "Bundesliga",
-   "title": "Union Berlin 1–5 Hoffenheim",
-   "start": 1797784200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "X64A8mBMd3M",
-     "title": "DAGHIM Strikes Beautiful! | UNION BERLIN - HOFFENHEIM | Highlights | MD 14 – Bundesliga 2026/27",
-     "rank": 3
-    },
-    {
-     "id": "qR4RD_9RRCs",
-     "title": "No Christmas Gifts From Hoffenheim! | UNION BERLIN - HOFFENHEIM | Highlights | MD 14 – Bundesliga",
      "rank": 3
     }
    ]
