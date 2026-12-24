@@ -1,5 +1,5 @@
 {
- "updated": 1798132783282,
+ "updated": 1798134425451,
  "games": {
   "401873127": {
    "league": "NFL",
@@ -281,19 +281,6 @@
     }
    ]
   },
-  "401882761": {
-   "league": "LaLiga",
-   "title": "Getafe 1–0 Levante",
-   "start": 1797787800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "kqgtiQ4Fnpk",
-     "title": "GETAFE CF 1 - 0 LEVANTE UD | RESUMEN LALIGA EA SPORTS",
-     "rank": 3.5
-    }
-   ]
-  },
   "401882763": {
    "league": "LaLiga",
    "title": "Deportivo 0–3 Real Madrid",
@@ -327,19 +314,6 @@
      "id": "th3kTsI3B20",
      "title": "RESUMEN | Athletic Club 2-1 Real Betis | LaLiga 2026/27 J17",
      "rank": 2.5
-    }
-   ]
-  },
-  "401882766": {
-   "league": "LaLiga",
-   "title": "Alavés 2–0 Elche",
-   "start": 1797787800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "0rOsyl858kw",
-     "title": "DEPORTIVO ALAVÉS 2 - 0 ELCHE CF | RESUMEN LALIGA EA SPORTS",
-     "rank": 3.5
     }
    ]
   },
