@@ -1,5 +1,5 @@
 {
- "updated": 1798070369165,
+ "updated": 1798071978763,
  "games": {
   "401873126": {
    "league": "NFL",
@@ -566,29 +566,6 @@
      "id": "OA_c_rJB9ls",
      "title": "LAST MINUTE-Decision in Derby! | SC FREIBURG - VFB STUTTGART | Highlights | Matchday 14 – Bundesliga",
      "rank": 3
-    }
-   ]
-  },
-  "401910146": {
-   "league": "NBA",
-   "title": "Hawks 99–91 Magic",
-   "start": 1797724800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "zHFiKpiyyaQ",
-     "title": "MAGIC at HAWKS | FULL GAME HIGHLIGHTS | December 19, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "9kFqQguwkPU",
-     "title": "POSTGAME HIGHLIGHTS: ORLANDO MAGIC VS. ATLANTA HAWKS 12.19.26 PRESENTED BY PLANET FITNESS",
-     "rank": 2
-    },
-    {
-     "id": "S1KhifYGtPk",
-     "title": "FULL GAME HIGHLIGHTS: ORLANDO MAGIC VS. ATLANTA HAWKS 12.19.26",
-     "rank": 2
     }
    ]
   },
