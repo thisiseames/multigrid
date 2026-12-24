@@ -1,5 +1,5 @@
 {
- "updated": 1798152170298,
+ "updated": 1798153798796,
  "games": {
   "401873138": {
    "league": "NFL",
@@ -75,42 +75,6 @@
      "id": "th3kTsI3B20",
      "title": "RESUMEN | Athletic Club 2-1 Real Betis | LaLiga 2026/27 J17",
      "rank": 2.5
-    }
-   ]
-  },
-  "401910152": {
-   "league": "NBA",
-   "title": "Cavaliers 119–115 Jazz",
-   "start": 1797807600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "dWfqDNTc2hQ",
-     "title": "JAZZ at CAVALIERS | FULL GAME HIGHLIGHTS | December 20, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "1gERY6kXWyE",
-     "title": "Cavs vs Jazz | Game Highlights | 12.20.2026",
-     "rank": 2.5
-    },
-    {
-     "id": "Ad7t9ygP6hU",
-     "title": "Cavs vs Jazz | Donovan Mitchell Highlights | 12.20.2026",
-     "rank": 1
-    }
-   ]
-  },
-  "401910153": {
-   "league": "NBA",
-   "title": "Heat 119–107 Kings",
-   "start": 1797807600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "ec771omkfUM",
-     "title": "KINGS at HEAT | FULL GAME HIGHLIGHTS | December 20, 2026",
-     "rank": 3.5
     }
    ]
   },
