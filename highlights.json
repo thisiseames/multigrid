@@ -1,5 +1,5 @@
 {
- "updated": 1798140879677,
+ "updated": 1798142497349,
  "games": {
   "401873135": {
    "league": "NFL",
@@ -91,19 +91,6 @@
     }
    ]
   },
-  "401874777": {
-   "league": "Serie A",
-   "title": "Atalanta 2–2 Napoli",
-   "start": 1797795900000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "4qODXJUA3A4",
-     "title": "Equilibrio alla New Balance Arena | Atalanta-Napoli 2-2 | Highlights 16ª Serie A 2026/27",
-     "rank": 2.5
-    }
-   ]
-  },
   "401879202": {
    "league": "Premier League",
    "title": "Chelsea 0–2 Aston Villa",
@@ -127,24 +114,6 @@
     }
    ]
   },
-  "401882763": {
-   "league": "LaLiga",
-   "title": "Deportivo 0–3 Real Madrid",
-   "start": 1797796800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "Y4707hCQ3as",
-     "title": "RC DEPORTIVO 0 - 3 REAL MADRID | RESUMEN LALIGA EA SPORTS",
-     "rank": 3.5
-    },
-    {
-     "id": "md9r57AJI7g",
-     "title": "HIGHLIGHTS | Deportivo 0-3 Real Madrid | LaLiga",
-     "rank": 2
-    }
-   ]
-  },
   "401882765": {
    "league": "LaLiga",
    "title": "Athletic 2–1 Betis",
@@ -160,29 +129,6 @@
      "id": "th3kTsI3B20",
      "title": "RESUMEN | Athletic Club 2-1 Real Betis | LaLiga 2026/27 J17",
      "rank": 2.5
-    }
-   ]
-  },
-  "401910149": {
-   "league": "NBA",
-   "title": "Nets 105–102 Wizards",
-   "start": 1797796800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "jPYbnx_U1cU",
-     "title": "WIZARDS at NETS | FULL GAME HIGHLIGHTS | December 20, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "5VtNkYVbFmU",
-     "title": "HIGHLIGHTS: Egor Dëmin, Trey Murphy III & Mikel Brown Jr. Lead Nets to 105-102 Win Over Washington",
-     "rank": 2.5
-    },
-    {
-     "id": "cMxPZbtRyjw",
-     "title": "Highlights: Anthony Davis hits 20K career point milestone against Brooklyn Nets",
-     "rank": 1.5
     }
    ]
   },
@@ -1134,6 +1080,12 @@
  "club": {
   "360": [
    {
+    "id": "9ccVgv1bs1w",
+    "title": "Arsenal Wants Vinicius or Nusa In January, I Hate This😡!",
+    "published": 1798141266000,
+    "source": "Adikastakes"
+   },
+   {
     "id": "jPBxCKhtNbY",
     "title": "Where Do We Go From Here? | A Christmas Message",
     "published": 1798138720000,
@@ -1414,30 +1366,6 @@
     "title": "MAN UNITED ARE OFFICIALLY BOTTOM.",
     "published": 1797798515000,
     "source": "Lyes"
-   },
-   {
-    "id": "zvyyvgw0Iyc",
-    "title": "\"We HAVE To Start Better!\" Andy Tate REACTS! | Arsenal 3-2 Manchester United",
-    "published": 1797796663000,
-    "source": "Stretford Paddock"
-   },
-   {
-    "id": "of2QwBj2nso",
-    "title": "Can We Stay Up!? Arsenal 3-2 Man Utd ",
-    "published": 1797796264000,
-    "source": "Stephen Howson"
-   },
-   {
-    "id": "h40uxiXI7Co",
-    "title": "Mauricio Pochettino & Bruno Fernandes Post-Arsenal",
-    "published": 1797795913000,
-    "source": "Man Utd"
-   },
-   {
-    "id": "0UilGRlkTKA",
-    "title": "Mauricio Pochettino Post-Arsenal | Press Conference",
-    "published": 1797795696000,
-    "source": "Man Utd"
    }
   ]
  }
