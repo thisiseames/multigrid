@@ -1,5 +1,5 @@
 {
- "updated": 1798166693267,
+ "updated": 1798168268046,
  "games": {
   "401873139": {
    "league": "NFL",
@@ -57,24 +57,6 @@
      "id": "th3kTsI3B20",
      "title": "RESUMEN | Athletic Club 2-1 Real Betis | LaLiga 2026/27 J17",
      "rank": 2.5
-    }
-   ]
-  },
-  "401910158": {
-   "league": "NBA",
-   "title": "Clippers 124–132 Pacers",
-   "start": 1797822000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "blIAM2hLU1o",
-     "title": "PACERS at CLIPPERS | FULL GAME HIGHLIGHTS | December 20, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "-7GnOz_2SKY",
-     "title": "Andrew Nembhard & Ivica Zubac Double-Doubles Lead Pacers to Win Over Clippers | Full Game Highlights",
-     "rank": 2
     }
    ]
   },
