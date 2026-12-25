@@ -1,5 +1,5 @@
 {
-  "updated": 1798206334000,
+  "updated": 1798228217000,
   "country": "ca",
   "shows": [
     {
@@ -40,21 +40,21 @@
     },
     {
       "rank": 5,
-      "id": "1112425552",
-      "name": "Spittin Chiclets",
-      "author": "Barstool Sports",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/bf/ee/de/bfeedeee-11a2-6eda-c42b-e2d2abf631fd/mza_18403270500742374126.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/spittin-chiclets/id1112425552",
-      "genre": "Sports"
-    },
-    {
-      "rank": 6,
       "id": "1537788786",
       "name": "The Rest Is History",
       "author": "Goalhanger",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/12/e4/4e/12e44e6e-f250-0621-75c4-668fda6c48a3/mza_9347628783012573828.jpg/600x600bb.jpg",
       "appleUrl": "https://podcasts.apple.com/ca/podcast/the-rest-is-history/id1537788786",
       "genre": "History"
+    },
+    {
+      "rank": 6,
+      "id": "1112425552",
+      "name": "Spittin Chiclets",
+      "author": "Barstool Sports",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/bf/ee/de/bfeedeee-11a2-6eda-c42b-e2d2abf631fd/mza_18403270500742374126.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/spittin-chiclets/id1112425552",
+      "genre": "Sports"
     },
     {
       "rank": 7,
@@ -130,42 +130,6 @@
     },
     {
       "rank": 15,
-      "id": "1379959217",
-      "name": "Morbid",
-      "author": "Ash Kelley & Alaina Urquhart",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/78/e9/0e/78e90ee0-567d-1ad8-17a0-17d7c988c4bd/mza_8425901783365617933.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/morbid/id1379959217",
-      "genre": "True Crime"
-    },
-    {
-      "rank": 16,
-      "id": "1521578868",
-      "name": "SmartLess",
-      "author": "Jason Bateman, Sean Hayes, Will Arnett",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b1/93/5f/b1935f9f-35be-9144-e813-626bd8dabfb4/mza_4132654708551836825.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/smartless/id1521578868",
-      "genre": "Comedy"
-    },
-    {
-      "rank": 17,
-      "id": "201671138",
-      "name": "This American Life",
-      "author": "This American Life",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b7/73/47/b773474c-0534-4e80-480c-b00aa32f25d4/mza_3756570108403768713.png/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/this-american-life/id201671138",
-      "genre": "Society & Culture"
-    },
-    {
-      "rank": 18,
-      "id": "1378040733",
-      "name": "Nothing much happens: bedtime stories to help you sleep",
-      "author": "Wellness Loud",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/87/f2/26/87f226c9-77ac-d4fe-6b98-4da2345de5c0/mza_5833691041544808336.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/nothing-much-happens-bedtime-stories-to-help-you-sleep/id1378040733",
-      "genre": "Health & Fitness"
-    },
-    {
-      "rank": 19,
       "id": "1291423644",
       "name": "The Diary Of A CEO with Steven Bartlett",
       "author": "DOAC",
@@ -174,25 +138,25 @@
       "genre": "Business"
     },
     {
-      "rank": 20,
-      "id": "1043699613",
-      "name": "The Bill Simmons Podcast",
-      "author": "The Ringer",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/cc/80/7a/cc807ada-eefc-d962-fb19-514a729249ce/mza_4622982796810028676.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-bill-simmons-podcast/id1043699613",
-      "genre": "Sports"
+      "rank": 16,
+      "id": "1378040733",
+      "name": "Nothing much happens: bedtime stories to help you sleep",
+      "author": "Wellness Loud",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/87/f2/26/87f226c9-77ac-d4fe-6b98-4da2345de5c0/mza_5833691041544808336.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/nothing-much-happens-bedtime-stories-to-help-you-sleep/id1378040733",
+      "genre": "Health & Fitness"
     },
     {
-      "rank": 21,
-      "id": "1074507850",
-      "name": "My Favorite Murder with Karen Kilgariff and Georgia Hardstark",
-      "author": "Exactly Right and iHeartPodcasts",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/1b/80/b1/1b80b146-8608-f76f-97e7-7a2317549c35/mza_14115126871478479568.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/my-favorite-murder-with-karen-kilgariff-and/id1074507850",
+      "rank": 17,
+      "id": "1379959217",
+      "name": "Morbid",
+      "author": "Ash Kelley & Alaina Urquhart",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/78/e9/0e/78e90ee0-567d-1ad8-17a0-17d7c988c4bd/mza_8425901783365617933.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/morbid/id1379959217",
       "genre": "True Crime"
     },
     {
-      "rank": 22,
+      "rank": 18,
       "id": "135067274",
       "name": "Global News Podcast",
       "author": "BBC World Service",
@@ -201,16 +165,34 @@
       "genre": "News"
     },
     {
-      "rank": 23,
-      "id": "1779133177",
-      "name": "Sleepy History",
-      "author": "Slumber Studios",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/09/40/e9/0940e9b3-42ff-bdc2-807b-cdd888503f75/mza_10975884687951750557.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/sleepy-history/id1779133177",
-      "genre": "History"
+      "rank": 19,
+      "id": "1521578868",
+      "name": "SmartLess",
+      "author": "Jason Bateman, Sean Hayes, Will Arnett",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b1/93/5f/b1935f9f-35be-9144-e813-626bd8dabfb4/mza_4132654708551836825.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/smartless/id1521578868",
+      "genre": "Comedy"
     },
     {
-      "rank": 24,
+      "rank": 20,
+      "id": "201671138",
+      "name": "This American Life",
+      "author": "This American Life",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b7/73/47/b773474c-0534-4e80-480c-b00aa32f25d4/mza_3756570108403768713.png/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/this-american-life/id201671138",
+      "genre": "Society & Culture"
+    },
+    {
+      "rank": 21,
+      "id": "1345682353",
+      "name": "Armchair Expert with Dax Shepard",
+      "author": "Armchair Umbrella",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/f0/13/8f/f0138f4b-8bc3-0a64-2c11-ef566840f60f/mza_3062409012210474882.jpeg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/armchair-expert-with-dax-shepard/id1345682353",
+      "genre": "Comedy"
+    },
+    {
+      "rank": 22,
       "id": "1536352412",
       "name": "Giggly Squad",
       "author": "Hannah Berner & Paige DeSorbo",
@@ -219,51 +201,36 @@
       "genre": "Comedy"
     },
     {
-      "rank": 25,
+      "rank": 23,
       "id": "1608813794",
       "name": "MrBallen Podcast: Strange, Dark & Mysterious Stories",
       "author": "Ballen Studios",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/a5/9c/8a/a59c8a0a-0cb2-9862-e0d6-7b5ee4e9e157/mza_12554888833857337425.jpg/600x600bb.jpg",
       "appleUrl": "https://podcasts.apple.com/ca/podcast/mrballen-podcast-strange-dark-mysterious-stories/id1608813794",
       "genre": "True Crime"
+    },
+    {
+      "rank": 24,
+      "id": "1043699613",
+      "name": "The Bill Simmons Podcast",
+      "author": "The Ringer",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/cc/80/7a/cc807ada-eefc-d962-fb19-514a729249ce/mza_4622982796810028676.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-bill-simmons-podcast/id1043699613",
+      "genre": "Sports"
+    },
+    {
+      "rank": 25,
+      "id": "1779133177",
+      "name": "Sleepy History",
+      "author": "Slumber Studios",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/09/40/e9/0940e9b3-42ff-bdc2-807b-cdd888503f75/mza_10975884687951750557.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/sleepy-history/id1779133177",
+      "genre": "History"
     }
   ],
   "episodes": [
     {
       "rank": 1,
-      "id": "1000808751868",
-      "title": "Live to Tell: My Name is Victoria",
-      "source": "48 Hours",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c8/4f/8f/c84f8fa2-074d-6023-7f31-9c781b80dedc/mza_7616553513239265555.jpeg/600x600bb.jpg",
-      "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/serve.castfire.com/audio/8090848/8090848_2026-04-08-215148.192.mp3?rssID=5942",
-      "length": 2426,
-      "time": 1798099260000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/live-to-tell-my-name-is-victoria/id965818306?i=1000808751868&uo=4"
-    },
-    {
-      "rank": 2,
-      "id": "1000809227485",
-      "title": "A Start-Up Brought Prehistoric Wolves Back to Life. Or Did It?",
-      "source": "The Daily",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c3/91/d8/c391d8be-8986-127f-7674-2ff349d170d4/mza_11500290162211136428.jpg/600x600bb.jpg",
-      "audio": "https://dts.podtrac.com/redirect.mp3/pdst.fm/e/pfx.vpixl.com/6qj4J/pscrb.fm/rss/p/tracking.swap.fm/track/4jdbJYYRKqK96EGqOzQb/nyt.simplecastaudio.com/03d8b493-87fc-4bd1-931f-8a8e9b945d8a/episodes/a536a017-8cfe-4f6f-981e-890e7e863d0c/audio/128/default.mp3?aid=rss_feed&awCollectionId=03d8b493-87fc-4bd1-931f-8a8e9b945d8a&awEpisodeId=a536a017-8cfe-4f6f-981e-890e7e863d0c&feed=Sl5CSM3S",
-      "length": 1815,
-      "time": 1798109100000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/a-start-up-brought-prehistoric-wolves-back-to-life-or-did-it/id1200361736?i=1000809227485&uo=4"
-    },
-    {
-      "rank": 3,
-      "id": "1000809220651",
-      "title": "The 32 Christmas Spectacular",
-      "source": "32 Thoughts: The Podcast",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/5d/c2/f4/5dc2f429-ec92-9d5b-fd79-4914a7ec8b13/mza_2796253123363471907.jpg/600x600bb.jpg",
-      "audio": "https://rogers.simplecastaudio.com/005160cb-deeb-4cff-9d8f-0d8edaeef1e6/episodes/9676ede2-1469-46fe-80f6-d482608e3b62/audio/128/default.mp3?aid=rss_feed&awCollectionId=005160cb-deeb-4cff-9d8f-0d8edaeef1e6&awEpisodeId=9676ede2-1469-46fe-80f6-d482608e3b62&feed=fYqFr5h_",
-      "length": 8148,
-      "time": 1798106400000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-32-christmas-spectacular/id1332150124?i=1000809220651&uo=4"
-    },
-    {
-      "rank": 4,
       "id": "1000809275404",
       "title": "#2601 - Brian Redban",
       "source": "The Joe Rogan Experience",
@@ -274,7 +241,29 @@
       "appleUrl": "https://podcasts.apple.com/ca/podcast/2601-brian-redban/id360084272?i=1000809275404&uo=4"
     },
     {
-      "rank": 5,
+      "rank": 2,
+      "id": "1000809220651",
+      "title": "The 32 Christmas Spectacular",
+      "source": "32 Thoughts: The Podcast",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/5d/c2/f4/5dc2f429-ec92-9d5b-fd79-4914a7ec8b13/mza_2796253123363471907.jpg/600x600bb.jpg",
+      "audio": "https://rogers.simplecastaudio.com/005160cb-deeb-4cff-9d8f-0d8edaeef1e6/episodes/9676ede2-1469-46fe-80f6-d482608e3b62/audio/128/default.mp3?aid=rss_feed&awCollectionId=005160cb-deeb-4cff-9d8f-0d8edaeef1e6&awEpisodeId=9676ede2-1469-46fe-80f6-d482608e3b62&feed=fYqFr5h_",
+      "length": 8148,
+      "time": 1798106400000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-32-christmas-spectacular/id1332150124?i=1000809220651&uo=4"
+    },
+    {
+      "rank": 3,
+      "id": "1000809227485",
+      "title": "A Start-Up Brought Prehistoric Wolves Back to Life. Or Did It?",
+      "source": "The Daily",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c3/91/d8/c391d8be-8986-127f-7674-2ff349d170d4/mza_11500290162211136428.jpg/600x600bb.jpg",
+      "audio": "https://dts.podtrac.com/redirect.mp3/pdst.fm/e/pfx.vpixl.com/6qj4J/pscrb.fm/rss/p/tracking.swap.fm/track/4jdbJYYRKqK96EGqOzQb/nyt.simplecastaudio.com/03d8b493-87fc-4bd1-931f-8a8e9b945d8a/episodes/a536a017-8cfe-4f6f-981e-890e7e863d0c/audio/128/default.mp3?aid=rss_feed&awCollectionId=03d8b493-87fc-4bd1-931f-8a8e9b945d8a&awEpisodeId=a536a017-8cfe-4f6f-981e-890e7e863d0c&feed=Sl5CSM3S",
+      "length": 1815,
+      "time": 1798109100000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/a-start-up-brought-prehistoric-wolves-back-to-life-or-did-it/id1200361736?i=1000809227485&uo=4"
+    },
+    {
+      "rank": 4,
       "id": "1000808833086",
       "title": "Spittin' Chiclets Episode 694: Featuring Matt Barzal + Theo Fleury",
       "source": "Spittin Chiclets",
@@ -285,7 +274,7 @@
       "appleUrl": "https://podcasts.apple.com/ca/podcast/spittin-chiclets-episode-694-featuring-matt-barzal/id1112425552?i=1000808833086&uo=4"
     },
     {
-      "rank": 6,
+      "rank": 5,
       "id": "1000809071737",
       "title": "The Dateline Correspondents' Year in Review: Year of Family Betrayal",
       "source": "Dateline NBC",
@@ -297,6 +286,28 @@
     },
     {
       "rank": 7,
+      "id": "1000808751868",
+      "title": "Live to Tell: My Name is Victoria",
+      "source": "48 Hours",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c8/4f/8f/c84f8fa2-074d-6023-7f31-9c781b80dedc/mza_7616553513239265555.jpeg/600x600bb.jpg",
+      "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/serve.castfire.com/audio/8090848/8090848_2026-04-08-215148.192.mp3?rssID=5942",
+      "length": 2426,
+      "time": 1798099260000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/live-to-tell-my-name-is-victoria/id965818306?i=1000808751868&uo=4"
+    },
+    {
+      "rank": 8,
+      "id": "1000806611964",
+      "title": "The Hammersmith Ghost",
+      "source": "Criminal",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b9/95/32/b9953273-6130-5e73-5ecf-98b4328f94b1/mza_2923743697198343287.png/600x600bb.jpg",
+      "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/257/traffic.megaphone.fm/VMP1817452476.mp3",
+      "length": 2160,
+      "time": 1798189200000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-hammersmith-ghost/id809264944?i=1000806611964&uo=4"
+    },
+    {
+      "rank": 9,
       "id": "1000809222328",
       "title": "SYSK’s 2026 Holiday and Christmas Cheerfest Extravaganza!",
       "source": "Stuff You Should Know",
@@ -307,7 +318,7 @@
       "appleUrl": "https://podcasts.apple.com/ca/podcast/sysks-2026-holiday-and-christmas-cheerfest-extravaganza/id278981407?i=1000809222328&uo=4"
     },
     {
-      "rank": 8,
+      "rank": 10,
       "id": "1000805759413",
       "title": "The Conquest of the Inca: How Did 200 Spaniards Conquer 10 Million Inca?",
       "source": "Sleepy History",
@@ -316,28 +327,6 @@
       "length": 3180,
       "time": 1798146000000,
       "appleUrl": "https://podcasts.apple.com/ca/podcast/the-conquest-of-the-inca-how-did-200-spaniards/id1779133177?i=1000805759413&uo=4"
-    },
-    {
-      "rank": 9,
-      "id": "1000809248407",
-      "title": "How Canadian attitudes changed in 2026",
-      "source": "The Current",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/61/3a/4b/613a4b11-02fd-a9a4-7ab6-f81ea3a4ba08/mza_5432107048433823384.jpg/600x600bb.jpg",
-      "audio": "https://mgln.ai/e/12/cbc.mc.tritondigital.com/CBC_CURRENT_P/media/current/current-zCLHJYGf-20261223.mp3",
-      "length": 1193,
-      "time": 1798121400000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/how-canadian-attitudes-changed-in-2026/id151487761?i=1000809248407&uo=4"
-    },
-    {
-      "rank": 10,
-      "id": "1000809067298",
-      "title": "Lights, Camera, Christmas!",
-      "source": "This American Life",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/46/e7/77/46e77762-814d-a8db-481e-36711fbfd26c/mza_12426607301084614377.jpg/600x600bb.jpg",
-      "audio": "https://npr.simplecastaudio.com/d3081dd9-fcaf-445a-977c-4f56c28f5a6e/episodes/f5e6a4af-5a9e-4125-a988-d85eac71c8fe/audio/128/default.mp3?awCollectionId=d3081dd9-fcaf-445a-977c-4f56c28f5a6e&awEpisodeId=f5e6a4af-5a9e-4125-a988-d85eac71c8fe&nocache",
-      "length": 3518,
-      "time": 1798002000000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/lights-camera-christmas/id201671138?i=1000809067298&uo=4"
     }
   ]
 }
