@@ -1,5 +1,5 @@
 {
- "updated": 1798155418827,
+ "updated": 1798157043223,
  "games": {
   "401873138": {
    "league": "NFL",
@@ -75,47 +75,6 @@
      "id": "th3kTsI3B20",
      "title": "RESUMEN | Athletic Club 2-1 Real Betis | LaLiga 2026/27 J17",
      "rank": 2.5
-    }
-   ]
-  },
-  "401910154": {
-   "league": "NBA",
-   "title": "Hawks 110–120 Thunder",
-   "start": 1797811200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "uHfA4r4G8O8",
-     "title": "THUNDER at HAWKS | FULL GAME HIGHLIGHTS | December 20, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "RgiMXr16zQ8",
-     "title": "OKC Thunder at Atlanta Hawks | Game Highlights | December 20, 2026",
-     "rank": 2
-    }
-   ]
-  },
-  "401910155": {
-   "league": "NBA",
-   "title": "Pelicans 96–109 Spurs",
-   "start": 1797811200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "DEgEd0Gkr5w",
-     "title": "SPURS at PELICANS | FULL GAME HIGHLIGHTS | December 20, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "dVoU8TbmQOg",
-     "title": "Highlights: Spurs Win on The Road in New Orleans!",
-     "rank": 1.5
-    },
-    {
-     "id": "GSADc1qgQjk",
-     "title": "Zion Williamson Highlights vs. San Antonio Spurs 12/20/2026",
-     "rank": 1
     }
    ]
   },
@@ -1182,18 +1141,6 @@
     "title": "Roy Keane EXPLOSIVE Rant On Marcus Rashford...",
     "published": 1797841801000,
     "source": "Culture Cams"
-   },
-   {
-    "id": "XZx1NS3VeUk",
-    "title": "Raphinha RUN! Mbappe Is Coming For You! | Deportivo 0-3 Real Madrid Reaction.",
-    "published": 1797811056000,
-    "source": "Adikastakes"
-   },
-   {
-    "id": "oGiU9y5IU28",
-    "title": "Arsenal Were Robbed Against Man United, But Still Found a Way to Win! I'm Scared!!!",
-    "published": 1797810094000,
-    "source": "Adikastakes"
    }
   ]
  }
