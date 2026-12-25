@@ -1,24 +1,6 @@
 {
- "updated": 1798160323258,
+ "updated": 1798161903316,
  "games": {
-  "401873138": {
-   "league": "NFL",
-   "title": "Vikings 24–27 Lions",
-   "start": 1797816000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "y_EQCXt68iE",
-     "title": "Detroit Lions vs Minnesota Vikings Game Highlights | 2026 NFL Season Week 15",
-     "rank": 3.5
-    },
-    {
-     "id": "XtJzthNsO2Y",
-     "title": "Lions vs. Vikings Week 15 SNF Recap | NFL Daily",
-     "rank": 3
-    }
-   ]
-  },
   "401873139": {
    "league": "NFL",
    "title": "Chiefs 20–23 Patriots",
@@ -75,42 +57,6 @@
      "id": "th3kTsI3B20",
      "title": "RESUMEN | Athletic Club 2-1 Real Betis | LaLiga 2026/27 J17",
      "rank": 2.5
-    }
-   ]
-  },
-  "401910156": {
-   "league": "NBA",
-   "title": "Celtics 118–115 Pistons",
-   "start": 1797814800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "QIu0yeVk9Kg",
-     "title": "PISTONS at CELTICS | FULL GAME HIGHLIGHTS | December 20, 2026",
-     "rank": 3.5
-    }
-   ]
-  },
-  "401910157": {
-   "league": "NBA",
-   "title": "Bucks 101–116 Warriors",
-   "start": 1797814800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "dZDXqty6mD8",
-     "title": "WARRIORS at BUCKS | FULL GAME HIGHLIGHTS | December 20, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "twPzwbAOay0",
-     "title": "Highlights: Bucks 101 - Warriors 116 | 12.20.26",
-     "rank": 2
-    },
-    {
-     "id": "Ps74UgCTLv4",
-     "title": "Highlights: Ryan Rollins Scores 24 Points vs. Warriors | 12.20.26",
-     "rank": 1
     }
    ]
   },
