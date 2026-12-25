@@ -1,5 +1,5 @@
 {
- "updated": 1798227566871,
+ "updated": 1798229173663,
  "games": {
   "401873139": {
    "league": "NFL",
@@ -32,46 +32,12 @@
     }
    ]
   },
-  "401879202": {
-   "league": "Premier League",
-   "title": "Chelsea 0–2 Aston Villa",
-   "start": 1797883200000,
+  "401909097": {
+   "league": "NBA",
+   "title": "Knicks 91–93 Spurs",
+   "start": 1798218000000,
    "sources": "feeds",
-   "videos": [
-    {
-     "id": "1_6V3kExYog",
-     "title": "Chelsea FC vs. Aston Villa | PREMIER LEAGUE HIGHLIGHTS | Week 16 | Fubo Canada",
-     "rank": 3.5
-    },
-    {
-     "id": "Bok8A8zRau0",
-     "title": "Chelsea 0-2 Aston Villa | HIGHLIGHTS | Premier League 2026/27",
-     "rank": 2.5
-    },
-    {
-     "id": "50SwZ_a-xqM",
-     "title": "Chelsea 0-2 Aston Villa | HIGHLIGHTS - Extended | Premier League 2026/27",
-     "rank": 2.5
-    }
-   ]
-  },
-  "401882765": {
-   "league": "LaLiga",
-   "title": "Athletic 2–1 Betis",
-   "start": 1797883200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "4Xh2J4SzQk8",
-     "title": "ATHLETIC CLUB 2 - 1 REAL BETIS | RESUMEN LALIGA EA SPORTS",
-     "rank": 3.5
-    },
-    {
-     "id": "th3kTsI3B20",
-     "title": "RESUMEN | Athletic Club 2-1 Real Betis | LaLiga 2026/27 J17",
-     "rank": 2.5
-    }
-   ]
+   "videos": []
   },
   "401910159": {
    "league": "NBA",
@@ -1039,12 +1005,6 @@
     "id": "ThXzVHklkNo",
     "title": "Culture Cams Runs Like DON ROBBIE & Jamie O’Hara Gets TROLLED! | Did You See?",
     "published": 1797886739000,
-    "source": "DR Sports"
-   },
-   {
-    "id": "1qPxqTMrfgc",
-    "title": "Abbi Summers STORMS OFF After Spurs Reality Check!",
-    "published": 1797883202000,
     "source": "DR Sports"
    }
   ]
