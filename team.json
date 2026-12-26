@@ -1,5 +1,5 @@
 {
- "updated": 1798140896386,
+ "updated": 1798298093913,
  "team": "Man Utd",
  "fx": 0.83718,
  "players": [
@@ -3309,10 +3309,10 @@
      {
       "rank": 99,
       "name": "James Maddison",
-      "value": 60
+      "value": 61
      },
      {
-      "rank": 99,
+      "rank": 100,
       "name": "David Silva",
       "value": 60
      }
@@ -4284,27 +4284,27 @@
      },
      {
       "rank": 77,
+      "name": "James Maddison",
+      "value": 109,
+      "detail": "61G 48A"
+     },
+     {
+      "rank": 77,
       "name": "Damien Duff",
       "value": 109,
       "detail": "54G 55A"
      },
      {
-      "rank": 79,
+      "rank": 80,
       "name": "Christian Benteke",
       "value": 108,
       "detail": "86G 22A"
      },
      {
-      "rank": 79,
+      "rank": 80,
       "name": "Gabriel Agbonlahor",
       "value": 108,
       "detail": "74G 34A"
-     },
-     {
-      "rank": 79,
-      "name": "James Maddison",
-      "value": 108,
-      "detail": "60G 48A"
      },
      {
       "rank": 82,
