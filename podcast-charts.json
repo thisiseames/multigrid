@@ -1,5 +1,5 @@
 {
-  "updated": 1798308305000,
+  "updated": 1798321758000,
   "country": "ca",
   "shows": [
     {
@@ -40,21 +40,21 @@
     },
     {
       "rank": 5,
-      "id": "1537788786",
-      "name": "The Rest Is History",
-      "author": "Goalhanger",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/12/e4/4e/12e44e6e-f250-0621-75c4-668fda6c48a3/mza_9347628783012573828.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-rest-is-history/id1537788786",
-      "genre": "History"
-    },
-    {
-      "rank": 6,
       "id": "278981407",
       "name": "Stuff You Should Know",
       "author": "iHeartPodcasts",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/aa/82/91/aa82912f-23ee-6f6a-583c-a4e993164d0e/mza_12111158076643383507.jpg/600x600bb.jpg",
       "appleUrl": "https://podcasts.apple.com/ca/podcast/stuff-you-should-know/id278981407",
       "genre": "Society & Culture"
+    },
+    {
+      "rank": 6,
+      "id": "1537788786",
+      "name": "The Rest Is History",
+      "author": "Goalhanger",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/12/e4/4e/12e44e6e-f250-0621-75c4-668fda6c48a3/mza_9347628783012573828.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-rest-is-history/id1537788786",
+      "genre": "History"
     },
     {
       "rank": 7,
@@ -85,15 +85,6 @@
     },
     {
       "rank": 10,
-      "id": "1378040733",
-      "name": "Nothing much happens: bedtime stories to help you sleep",
-      "author": "Wellness Loud",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/87/f2/26/87f226c9-77ac-d4fe-6b98-4da2345de5c0/mza_5833691041544808336.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/nothing-much-happens-bedtime-stories-to-help-you-sleep/id1378040733",
-      "genre": "Health & Fitness"
-    },
-    {
-      "rank": 11,
       "id": "1510240831",
       "name": "The MeidasTouch Podcast",
       "author": "MeidasTouch Network",
@@ -102,13 +93,22 @@
       "genre": "News"
     },
     {
-      "rank": 12,
+      "rank": 11,
       "id": "1795483480",
       "name": "Good Hang with Amy Poehler",
       "author": "The Ringer",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/2b/94/bb/2b94bb6e-44f1-9d57-7748-b7456072806d/mza_1064202164981856225.jpg/600x600bb.jpg",
       "appleUrl": "https://podcasts.apple.com/ca/podcast/good-hang-with-amy-poehler/id1795483480",
       "genre": "Comedy"
+    },
+    {
+      "rank": 12,
+      "id": "1332150124",
+      "name": "32 Thoughts: The Podcast",
+      "author": "Sportsnet",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/5d/c2/f4/5dc2f429-ec92-9d5b-fd79-4914a7ec8b13/mza_2796253123363471907.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/32-thoughts-the-podcast/id1332150124",
+      "genre": "Sports"
     },
     {
       "rank": 13,
@@ -121,15 +121,6 @@
     },
     {
       "rank": 14,
-      "id": "1332150124",
-      "name": "32 Thoughts: The Podcast",
-      "author": "Sportsnet",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/5d/c2/f4/5dc2f429-ec92-9d5b-fd79-4914a7ec8b13/mza_2796253123363471907.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/32-thoughts-the-podcast/id1332150124",
-      "genre": "Sports"
-    },
-    {
-      "rank": 15,
       "id": "1345682353",
       "name": "Armchair Expert with Dax Shepard",
       "author": "Armchair Umbrella",
@@ -138,16 +129,16 @@
       "genre": "Comedy"
     },
     {
-      "rank": 16,
-      "id": "1608813794",
-      "name": "MrBallen Podcast: Strange, Dark & Mysterious Stories",
-      "author": "Ballen Studios",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/a5/9c/8a/a59c8a0a-0cb2-9862-e0d6-7b5ee4e9e157/mza_12554888833857337425.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/mrballen-podcast-strange-dark-mysterious-stories/id1608813794",
-      "genre": "True Crime"
+      "rank": 15,
+      "id": "1378040733",
+      "name": "Nothing much happens: bedtime stories to help you sleep",
+      "author": "Wellness Loud",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/87/f2/26/87f226c9-77ac-d4fe-6b98-4da2345de5c0/mza_5833691041544808336.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/nothing-much-happens-bedtime-stories-to-help-you-sleep/id1378040733",
+      "genre": "Health & Fitness"
     },
     {
-      "rank": 17,
+      "rank": 16,
       "id": "1536352412",
       "name": "Giggly Squad",
       "author": "Hannah Berner & Paige DeSorbo",
@@ -156,13 +147,22 @@
       "genre": "Comedy"
     },
     {
+      "rank": 17,
+      "id": "1608813794",
+      "name": "MrBallen Podcast: Strange, Dark & Mysterious Stories",
+      "author": "Ballen Studios",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/a5/9c/8a/a59c8a0a-0cb2-9862-e0d6-7b5ee4e9e157/mza_12554888833857337425.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/mrballen-podcast-strange-dark-mysterious-stories/id1608813794",
+      "genre": "True Crime"
+    },
+    {
       "rank": 18,
-      "id": "1779133177",
-      "name": "Sleepy History",
-      "author": "Slumber Studios",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/09/40/e9/0940e9b3-42ff-bdc2-807b-cdd888503f75/mza_10975884687951750557.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/sleepy-history/id1779133177",
-      "genre": "History"
+      "id": "1646101002",
+      "name": "The Mel Robbins Podcast",
+      "author": "Mel Robbins",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ab/66/a5/ab66a5f5-b52b-c70a-227b-0721bd9dc660/mza_13546984924981879479.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-mel-robbins-podcast/id1646101002",
+      "genre": "Education"
     },
     {
       "rank": 19,
@@ -175,15 +175,6 @@
     },
     {
       "rank": 20,
-      "id": "1379959217",
-      "name": "Morbid",
-      "author": "Ash Kelley & Alaina Urquhart",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/78/e9/0e/78e90ee0-567d-1ad8-17a0-17d7c988c4bd/mza_8425901783365617933.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/morbid/id1379959217",
-      "genre": "True Crime"
-    },
-    {
-      "rank": 21,
       "id": "1521578868",
       "name": "SmartLess",
       "author": "Jason Bateman, Sean Hayes, Will Arnett",
@@ -192,13 +183,22 @@
       "genre": "Comedy"
     },
     {
+      "rank": 21,
+      "id": "1379959217",
+      "name": "Morbid",
+      "author": "Ash Kelley & Alaina Urquhart",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/78/e9/0e/78e90ee0-567d-1ad8-17a0-17d7c988c4bd/mza_8425901783365617933.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/morbid/id1379959217",
+      "genre": "True Crime"
+    },
+    {
       "rank": 22,
-      "id": "1646101002",
-      "name": "The Mel Robbins Podcast",
-      "author": "Mel Robbins",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ab/66/a5/ab66a5f5-b52b-c70a-227b-0721bd9dc660/mza_13546984924981879479.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-mel-robbins-podcast/id1646101002",
-      "genre": "Education"
+      "id": "1779133177",
+      "name": "Sleepy History",
+      "author": "Slumber Studios",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/09/40/e9/0940e9b3-42ff-bdc2-807b-cdd888503f75/mza_10975884687951750557.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/sleepy-history/id1779133177",
+      "genre": "History"
     },
     {
       "rank": 23,
@@ -231,6 +231,28 @@
   "episodes": [
     {
       "rank": 1,
+      "id": "1000809472380",
+      "title": "Notorious: Ghislaine Maxwell (Rebroadcast)",
+      "source": "20/20",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/10/c0/27/10c02748-10f5-ac8e-3e58-4020fff57348/mza_886837791112200264.jpg/600x600bb.jpg",
+      "audio": "https://www.podtrac.com/pts/redirect.mp3/pscrb.fm/rss/p/prfx.byspotify.com/e/traffic.megaphone.fm/ESP3208709437.mp3",
+      "length": 5026,
+      "time": 1798272000000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/notorious-ghislaine-maxwell-rebroadcast/id987967575?i=1000809472380&uo=4"
+    },
+    {
+      "rank": 2,
+      "id": "1000809493082",
+      "title": "Lena Dunham Is Still Trying to Figure Out Why People Hated Her So Much [Re-Run]",
+      "source": "The Daily",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/55/59/95/55599502-65f5-5fb9-1f98-0699acebe5c3/mza_15019599771209755488.jpg/600x600bb.jpg",
+      "audio": "https://dts.podtrac.com/redirect.mp3/pdst.fm/e/pfx.vpixl.com/6qj4J/pscrb.fm/rss/p/tracking.swap.fm/track/4jdbJYYRKqK96EGqOzQb/nyt.simplecastaudio.com/03d8b493-87fc-4bd1-931f-8a8e9b945d8a/episodes/6aabd359-9414-4cf7-9846-7de81c78ebc6/audio/128/default.mp3?aid=rss_feed&awCollectionId=03d8b493-87fc-4bd1-931f-8a8e9b945d8a&awEpisodeId=6aabd359-9414-4cf7-9846-7de81c78ebc6&feed=Sl5CSM3S",
+      "length": 3851,
+      "time": 1798282800000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/lena-dunham-is-still-trying-to-figure-out-why-people/id1200361736?i=1000809493082&uo=4"
+    },
+    {
+      "rank": 4,
       "id": "1000809275404",
       "title": "#2601 - Brian Redban",
       "source": "The Joe Rogan Experience",
@@ -241,73 +263,18 @@
       "appleUrl": "https://podcasts.apple.com/ca/podcast/2601-brian-redban/id360084272?i=1000809275404&uo=4"
     },
     {
-      "rank": 2,
-      "id": "1000806611964",
-      "title": "The Hammersmith Ghost",
-      "source": "Criminal",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b9/95/32/b9953273-6130-5e73-5ecf-98b4328f94b1/mza_2923743697198343287.png/600x600bb.jpg",
-      "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/257/traffic.megaphone.fm/VMP1817452476.mp3",
-      "length": 2160,
-      "time": 1798189200000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-hammersmith-ghost/id809264944?i=1000806611964&uo=4"
-    },
-    {
-      "rank": 3,
-      "id": "1000809315070",
-      "title": "A Mother's Face",
-      "source": "Radiolab",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/82/f4/ca/82f4cad1-253f-8e6d-1466-34144fac34fb/mza_7654598638697713954.jpeg/600x600bb.jpg",
-      "audio": "https://pscrb.fm/rss/p/mgln.ai/e/14/prfx.byspotify.com/e/dts.podtrac.com/pts/redirect.mp3/waaa.wnyc.org/758af4c0-a2c3-47ec-a2d8-05f41bfbde51/episodes/e4c661cc-181c-4acd-a9c0-17c9394dfd6b/audio/128/default.mp3?aid=rss_feed&awCollectionId=758af4c0-a2c3-47ec-a2d8-05f41bfbde51&awEpisodeId=e4c661cc-181c-4acd-a9c0-17c9394dfd6b&feed=EmVW7VGp",
-      "length": 1662,
-      "time": 1798210800000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/a-mothers-face/id152249110?i=1000809315070&uo=4"
-    },
-    {
       "rank": 5,
-      "id": "1000809455410",
-      "title": "Trump and His Goons Are Entering A Year from Hell",
-      "source": "The Daily Beast Podcast",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/95/0b/26/950b261d-3741-e9f7-e075-5e905d3b0344/mza_18428683356059909118.jpeg/600x600bb.jpg",
-      "audio": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/433/claritaspod.com/measure/traffic.megaphone.fm/QCD8049249666.mp3",
-      "length": 3725,
-      "time": 1798259400000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/trump-and-his-goons-are-entering-a-year-from-hell/id1508202790?i=1000809455410&uo=4"
+      "id": "1000809493821",
+      "title": "The House’s 2026 Wrapped",
+      "source": "The House",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/6b/f9/0c/6bf90c3f-527d-cfdb-f40c-265f3a0d1066/mza_8228739761177335493.jpg/600x600bb.jpg",
+      "audio": "https://mgln.ai/e/12/cbc.mc.tritondigital.com/CBC_THEHOUSE_P/media/thehouse/thehouse-evI8jI4W-20261218.mp3",
+      "length": 3250,
+      "time": 1798283400000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-houses-2026-wrapped/id250083234?i=1000809493821&uo=4"
     },
     {
       "rank": 6,
-      "id": "1000809428241",
-      "title": "Are you on Santa's nice list? It depends on his morals",
-      "source": "Ideas",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/94/fe/a5/94fea51f-9e41-b60f-b5f2-3549407ef6fc/mza_4140352385670983274.jpg/600x600bb.jpg",
-      "audio": "https://mgln.ai/e/12/cbc.mc.tritondigital.com/CBC_IDEAS_P/media/ideas/ideas-ALY03Roc-20261225.mp3",
-      "length": 3248,
-      "time": 1798236600000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/are-you-on-santas-nice-list-it-depends-on-his-morals/id151485663?i=1000809428241&uo=4"
-    },
-    {
-      "rank": 7,
-      "id": "1000808751868",
-      "title": "Live to Tell: My Name is Victoria",
-      "source": "48 Hours",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c8/4f/8f/c84f8fa2-074d-6023-7f31-9c781b80dedc/mza_7616553513239265555.jpeg/600x600bb.jpg",
-      "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/serve.castfire.com/audio/8090848/8090848_2026-04-08-215148.192.mp3?rssID=5942",
-      "length": 2426,
-      "time": 1798099260000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/live-to-tell-my-name-is-victoria/id965818306?i=1000808751868&uo=4"
-    },
-    {
-      "rank": 8,
-      "id": "1000805759413",
-      "title": "The Conquest of the Inca: How Did 200 Spaniards Conquer 10 Million Inca?",
-      "source": "Sleepy History",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/14/7d/a0/147da016-8aac-4c36-dde4-e99ca06c252d/mza_16099514389005169419.png/600x600bb.jpg",
-      "audio": "https://pdrl.fm/57391e/traffic.megaphone.fm/SGP3578037177.mp3",
-      "length": 3180,
-      "time": 1798146000000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-conquest-of-the-inca-how-did-200-spaniards/id1779133177?i=1000805759413&uo=4"
-    },
-    {
-      "rank": 9,
       "id": "1000808833086",
       "title": "Spittin' Chiclets Episode 694: Featuring Matt Barzal + Theo Fleury",
       "source": "Spittin Chiclets",
@@ -318,7 +285,7 @@
       "appleUrl": "https://podcasts.apple.com/ca/podcast/spittin-chiclets-episode-694-featuring-matt-barzal/id1112425552?i=1000808833086&uo=4"
     },
     {
-      "rank": 10,
+      "rank": 7,
       "id": "1000809220651",
       "title": "The 32 Christmas Spectacular",
       "source": "32 Thoughts: The Podcast",
@@ -327,6 +294,39 @@
       "length": 8148,
       "time": 1798106400000,
       "appleUrl": "https://podcasts.apple.com/ca/podcast/the-32-christmas-spectacular/id1332150124?i=1000809220651&uo=4"
+    },
+    {
+      "rank": 8,
+      "id": "1000809359952",
+      "title": "Best of Friday 2026",
+      "source": "Armchair Expert with Dax Shepard",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/96/38/37/96383778-63af-9733-85f1-7ee8173aea7c/mza_15648758657895973696.jpeg/600x600bb.jpg",
+      "audio": "https://rss.art19.com/episodes/35f8d661-f8ef-48d7-8b14-c229e802eb1b.mp3?rss_browser=BAhJIglpVE1TBjoGRVQ%3D--4577cbcc3cc5282be318e551563630a2c5c2f06f",
+      "length": 8751,
+      "time": 1798187400000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/best-of-friday-2026/id1345682353?i=1000809359952&uo=4"
+    },
+    {
+      "rank": 9,
+      "id": "1000806611964",
+      "title": "The Hammersmith Ghost",
+      "source": "Criminal",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b9/95/32/b9953273-6130-5e73-5ecf-98b4328f94b1/mza_2923743697198343287.png/600x600bb.jpg",
+      "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/257/traffic.megaphone.fm/VMP1817452476.mp3",
+      "length": 2160,
+      "time": 1798189200000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-hammersmith-ghost/id809264944?i=1000806611964&uo=4"
+    },
+    {
+      "rank": 10,
+      "id": "1000809315070",
+      "title": "A Mother's Face",
+      "source": "Radiolab",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/82/f4/ca/82f4cad1-253f-8e6d-1466-34144fac34fb/mza_7654598638697713954.jpeg/600x600bb.jpg",
+      "audio": "https://pscrb.fm/rss/p/mgln.ai/e/14/prfx.byspotify.com/e/dts.podtrac.com/pts/redirect.mp3/waaa.wnyc.org/758af4c0-a2c3-47ec-a2d8-05f41bfbde51/episodes/e4c661cc-181c-4acd-a9c0-17c9394dfd6b/audio/128/default.mp3?aid=rss_feed&awCollectionId=758af4c0-a2c3-47ec-a2d8-05f41bfbde51&awEpisodeId=e4c661cc-181c-4acd-a9c0-17c9394dfd6b&feed=EmVW7VGp",
+      "length": 1662,
+      "time": 1798210800000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/a-mothers-face/id152249110?i=1000809315070&uo=4"
     }
   ]
 }
