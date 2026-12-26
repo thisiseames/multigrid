@@ -1,5 +1,5 @@
 {
- "updated": 1798261228905,
+ "updated": 1798262823874,
  "games": {
   "401873140": {
    "league": "NFL",
@@ -50,7 +50,13 @@
    "title": "Seahawks 20–13 Rams",
    "start": 1798247700000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "4S-OBlE3pSU",
+     "title": "Los Angeles Rams vs Seattle Seahawks Game Highlights | 2026 NFL Season Week 16 Christmas Day",
+     "rank": 3.5
+    }
+   ]
   },
   "401909097": {
    "league": "NBA",
@@ -103,6 +109,11 @@
      "id": "QKiTnGirLyQ",
      "title": "76ERS at LAKERS | FULL GAME HIGHLIGHTS | December 25, 2026",
      "rank": 3.5
+    },
+    {
+     "id": "q2JluYylezo",
+     "title": "EXTENDED: 76ERS at LAKERS | FULL GAME HIGHLIGHTS | December 25, 2026",
+     "rank": 3.5
     }
    ]
   },
@@ -111,7 +122,18 @@
    "title": "Timberwolves 107–114 Thunder",
    "start": 1798246800000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "z2m7bPGC6eE",
+     "title": "THUNDER at TIMBERWOLVES | FULL GAME HIGHLIGHTS | December 25, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "qNf5Z9o-dRY",
+     "title": "OKC Thunder at Minnesota Timberwolves | Game Highlights | December 25, 2026",
+     "rank": 2
+    }
+   ]
   },
   "401910169": {
    "league": "NBA",
