@@ -1,5 +1,5 @@
 {
- "updated": 1798317431822,
+ "updated": 1798322238860,
  "team": "Man Utd",
  "fx": 0.83718,
  "players": [
@@ -4020,15 +4020,15 @@
      },
      {
       "rank": 34,
+      "name": "Erling Haaland",
+      "value": 153,
+      "detail": "128G 25A"
+     },
+     {
+      "rank": 34,
       "name": "David Silva",
       "value": 153,
       "detail": "60G 93A"
-     },
-     {
-      "rank": 35,
-      "name": "Erling Haaland",
-      "value": 152,
-      "detail": "128G 24A"
      },
      {
       "rank": 36,
