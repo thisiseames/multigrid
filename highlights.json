@@ -1,5 +1,5 @@
 {
- "updated": 1798243588953,
+ "updated": 1798245196902,
  "games": {
   "401873139": {
    "league": "NFL",
@@ -83,46 +83,10 @@
      "id": "NNoLVwN4LG4",
      "title": "HEAT at CELTICS | FULL GAME HIGHLIGHTS | December 25, 2026",
      "rank": 3.5
-    }
-   ]
-  },
-  "401910162": {
-   "league": "NBA",
-   "title": "Nets 112–95 Trail Blazers",
-   "start": 1797899400000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "p6weU2YmjWk",
-     "title": "TRAIL BLAZERS at NETS | FULL GAME HIGHLIGHTS | December 21, 2026",
-     "rank": 3.5
     },
     {
-     "id": "8o9rbokWwHk",
-     "title": "Game Highlights: Portland Trail Blazers 95, Brooklyn Nets 112 | Dec. 21, 2026",
-     "rank": 2
-    },
-    {
-     "id": "MP8vQB6Zhks",
-     "title": "HIGHLIGHTS: Nets Make It Back-to-Back Wins With Team Effort Against Portland!",
-     "rank": 2
-    }
-   ]
-  },
-  "401910163": {
-   "league": "NBA",
-   "title": "Heat 128–122 Bulls",
-   "start": 1797899400000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "03rIT3C4NYs",
-     "title": "BULLS at HEAT | FULL GAME HIGHLIGHTS | December 21, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "pmrWqsmsuqQ",
-     "title": "EXTENDED: BULLS at HEAT | FULL GAME HIGHLIGHTS | December 21, 2026",
+     "id": "uwOSDhIGKWY",
+     "title": "EXTENDED: HEAT at CELTICS | FULL GAME HIGHLIGHTS | December 25, 2026",
      "rank": 3.5
     }
    ]
