@@ -1,24 +1,6 @@
 {
- "updated": 1798246793011,
+ "updated": 1798248423337,
  "games": {
-  "401873139": {
-   "league": "NFL",
-   "title": "Chiefs 20–23 Patriots",
-   "start": 1797902100000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "twapPFezhe0",
-     "title": "New England Patriots vs Kansas City Chiefs Game Highlights | 2026 NFL Season Week 15",
-     "rank": 3.5
-    },
-    {
-     "id": "9wXkmY6wV-8",
-     "title": "New England Patriots vs. Kansas City Chiefs Game Highlights | 2026 NFL Season",
-     "rank": 2
-    }
-   ]
-  },
   "401873140": {
    "league": "NFL",
    "title": "Eagles 13–17 Texans",
@@ -103,74 +85,11 @@
    "title": "Lakers 104–126 76ers",
    "start": 1798236000000,
    "sources": "feeds",
-   "videos": []
-  },
-  "401910164": {
-   "league": "NBA",
-   "title": "Timberwolves 113–119 Suns",
-   "start": 1797901200000,
-   "sources": "feeds",
    "videos": [
     {
-     "id": "4viL6BiV6U8",
-     "title": "SUNS at TIMBERWOLVES | FULL GAME HIGHLIGHTS | December 21, 2026",
+     "id": "QKiTnGirLyQ",
+     "title": "76ERS at LAKERS | FULL GAME HIGHLIGHTS | December 25, 2026",
      "rank": 3.5
-    },
-    {
-     "id": "8dTDdhEcSnM",
-     "title": "EXTENDED: SUNS at TIMBERWOLVES | FULL GAME HIGHLIGHTS | December 21, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "XpTaE6vcyIw",
-     "title": "Phoenix Suns Minnesota Timberwolves 119-113 | Game Highlights 12-21-26",
-     "rank": 2
-    }
-   ]
-  },
-  "401910165": {
-   "league": "NBA",
-   "title": "Pelicans 90–102 Grizzlies",
-   "start": 1797901200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "EMZZFmwnOYk",
-     "title": "GRIZZLIES at PELICANS | FULL GAME HIGHLIGHTS | December 21, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "rodXOEJmak4",
-     "title": "Jalen Green Highlights vs. Memphis Grizzlies 12/21/26",
-     "rank": 1
-    },
-    {
-     "id": "F5RdIhQgD-U",
-     "title": "Jeremiah Fears Highlights vs. Memphis Grizzlies 12/21/26",
-     "rank": 1
-    }
-   ]
-  },
-  "401910166": {
-   "league": "NBA",
-   "title": "Spurs 118–103 Bucks",
-   "start": 1797901200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "SnJzZXpCSDE",
-     "title": "BUCKS at SPURS | FULL GAME HIGHLIGHTS | December 21, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "laAJ44sjASA",
-     "title": "Highlights: Bucks 103 - Spurs 118 | 12.21.26",
-     "rank": 1.5
-    },
-    {
-     "id": "bsShL9gEhqQ",
-     "title": "Highlights: Dylan Harper and Steph Castle Combine for 55 Points in Spurs Win Over Bucks!",
-     "rank": 1
     }
    ]
   },
