@@ -1,5 +1,5 @@
 {
- "updated": 1798254864628,
+ "updated": 1798256461927,
  "games": {
   "401873140": {
    "league": "NFL",
@@ -99,28 +99,12 @@
     }
    ]
   },
-  "401910168": {
+  "401909100": {
    "league": "NBA",
-   "title": "Clippers 88–126 Nuggets",
-   "start": 1797910200000,
+   "title": "Timberwolves 107–114 Thunder",
+   "start": 1798246800000,
    "sources": "feeds",
-   "videos": [
-    {
-     "id": "fAbyf-pmx6U",
-     "title": "NUGGETS at CLIPPERS | FULL GAME HIGHLIGHTS | December 21, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "G9NAVl_a3fo",
-     "title": "Denver Nuggets vs. Los Angeles Clippers Full Game Highlights 📺",
-     "rank": 2
-    },
-    {
-     "id": "oKtnQvqPEMU",
-     "title": "Rui Hachimura CAREER-HIGH 21 FIRST-HALF POINTS | Game Highlights DEN vs. LAC",
-     "rank": 0.5
-    }
-   ]
+   "videos": []
   },
   "401910169": {
    "league": "NBA",
