@@ -1,5 +1,5 @@
 {
- "updated": 1798241982850,
+ "updated": 1798243588953,
  "games": {
   "401873139": {
    "league": "NFL",
@@ -83,70 +83,6 @@
      "id": "NNoLVwN4LG4",
      "title": "HEAT at CELTICS | FULL GAME HIGHLIGHTS | December 25, 2026",
      "rank": 3.5
-    }
-   ]
-  },
-  "401910159": {
-   "league": "NBA",
-   "title": "Hornets 107–96 76ers",
-   "start": 1797897600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "6iyYo27-ZUQ",
-     "title": "76ERS at HORNETS | FULL GAME HIGHLIGHTS | December 21, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "beStt1LrjYE",
-     "title": "Game Highlights | Hornets Bounce Back with Big Win Over 76ers | 12/21/2026 #hornets",
-     "rank": 2.5
-    },
-    {
-     "id": "saP4SzO_R-U",
-     "title": "Player Highlights | Naz Reid Drops a Double Double with 17 PTS & 16 REB vs. 76ers | 12/21/2026",
-     "rank": 1
-    }
-   ]
-  },
-  "401910160": {
-   "league": "NBA",
-   "title": "Cavaliers 107–100 Knicks",
-   "start": 1797897600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "pvXN4D21Nb8",
-     "title": "KNICKS at CAVALIERS | FULL GAME HIGHLIGHTS | December 21, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "Vftg553sDuA",
-     "title": "Cavs vs Knicks | Game Highlights | 12.21.2026",
-     "rank": 2.5
-    },
-    {
-     "id": "ipJJ4gPz1Lg",
-     "title": "Cavs vs Knicks | Sam Merrill Highlights | 12.21.2026",
-     "rank": 1
-    }
-   ]
-  },
-  "401910161": {
-   "league": "NBA",
-   "title": "Magic 136–103 Kings",
-   "start": 1797897600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "s0Y8qn3FwAI",
-     "title": "KINGS at MAGIC | FULL GAME HIGHLIGHTS | December 21, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "JhAm3nZadVs",
-     "title": "POSTGAME HIGHLIGHTS: SACRAMENTO KINGS VS.ORLANDO MAGIC 12.21.26 PRESENTED BY PLANET FITNESS",
-     "rank": 2.5
     }
    ]
   },
@@ -1035,12 +971,6 @@
     "title": "'This is The WORST Feeling!' Flex SAD As United BOTTOM At Christmas!",
     "published": 1797940825000,
     "source": "DR Sports"
-   },
-   {
-    "id": "hojn3cC4MvQ",
-    "title": "Arsenal 3-2 Man Utd | Extended Highlights | Premier League",
-    "published": 1797897629000,
-    "source": "Man Utd"
    }
   ]
  }
