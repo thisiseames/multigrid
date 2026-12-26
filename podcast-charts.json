@@ -1,5 +1,5 @@
 {
-  "updated": 1798243150000,
+  "updated": 1798264327000,
   "country": "ca",
   "shows": [
     {
@@ -94,51 +94,15 @@
     },
     {
       "rank": 11,
-      "id": "1510240831",
-      "name": "The MeidasTouch Podcast",
-      "author": "MeidasTouch Network",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/73/32/80/733280d2-330a-2f24-c600-bc1088f9f899/mza_17833502176263457882.jpeg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-meidastouch-podcast/id1510240831",
-      "genre": "News"
+      "id": "1536352412",
+      "name": "Giggly Squad",
+      "author": "Hannah Berner & Paige DeSorbo",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/e8/09/a6/e809a65d-03c3-82ce-383b-5586f49acc5b/mza_10887220202918113929.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/giggly-squad/id1536352412",
+      "genre": "Comedy"
     },
     {
       "rank": 12,
-      "id": "987967575",
-      "name": "20/20",
-      "author": "ABC News",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/81/6c/5d/816c5d57-7c3f-3df9-1557-08e17469dfe4/mza_1433648970787567135.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/20-20/id987967575",
-      "genre": "True Crime"
-    },
-    {
-      "rank": 13,
-      "id": "1646101002",
-      "name": "The Mel Robbins Podcast",
-      "author": "Mel Robbins",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ab/66/a5/ab66a5f5-b52b-c70a-227b-0721bd9dc660/mza_13546984924981879479.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-mel-robbins-podcast/id1646101002",
-      "genre": "Education"
-    },
-    {
-      "rank": 14,
-      "id": "1291423644",
-      "name": "The Diary Of A CEO with Steven Bartlett",
-      "author": "DOAC",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/69/af/0d/69af0ddd-1e0f-7ae3-c84b-88f18e31ad0c/mza_14445920128472365296.png/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-diary-of-a-ceo-with-steven-bartlett/id1291423644",
-      "genre": "Business"
-    },
-    {
-      "rank": 15,
-      "id": "679367618",
-      "name": "OverDrive",
-      "author": "TSN 1050 Radio",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/9d/ee/00/9dee00a4-00c7-fa37-67a1-df5f58449bba/mza_11985909601847748510.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/overdrive/id679367618",
-      "genre": "Sports"
-    },
-    {
-      "rank": 16,
       "id": "1379959217",
       "name": "Morbid",
       "author": "Ash Kelley & Alaina Urquhart",
@@ -147,13 +111,49 @@
       "genre": "True Crime"
     },
     {
-      "rank": 17,
+      "rank": 13,
+      "id": "1510240831",
+      "name": "The MeidasTouch Podcast",
+      "author": "MeidasTouch Network",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/73/32/80/733280d2-330a-2f24-c600-bc1088f9f899/mza_17833502176263457882.jpeg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-meidastouch-podcast/id1510240831",
+      "genre": "News"
+    },
+    {
+      "rank": 14,
+      "id": "1646101002",
+      "name": "The Mel Robbins Podcast",
+      "author": "Mel Robbins",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ab/66/a5/ab66a5f5-b52b-c70a-227b-0721bd9dc660/mza_13546984924981879479.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-mel-robbins-podcast/id1646101002",
+      "genre": "Education"
+    },
+    {
+      "rank": 15,
+      "id": "1291423644",
+      "name": "The Diary Of A CEO with Steven Bartlett",
+      "author": "DOAC",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/69/af/0d/69af0ddd-1e0f-7ae3-c84b-88f18e31ad0c/mza_14445920128472365296.png/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-diary-of-a-ceo-with-steven-bartlett/id1291423644",
+      "genre": "Business"
+    },
+    {
+      "rank": 16,
       "id": "1345682353",
       "name": "Armchair Expert with Dax Shepard",
       "author": "Armchair Umbrella",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/f0/13/8f/f0138f4b-8bc3-0a64-2c11-ef566840f60f/mza_3062409012210474882.jpeg/600x600bb.jpg",
       "appleUrl": "https://podcasts.apple.com/ca/podcast/armchair-expert-with-dax-shepard/id1345682353",
       "genre": "Comedy"
+    },
+    {
+      "rank": 17,
+      "id": "987967575",
+      "name": "20/20",
+      "author": "ABC News",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/81/6c/5d/816c5d57-7c3f-3df9-1557-08e17469dfe4/mza_1433648970787567135.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/20-20/id987967575",
+      "genre": "True Crime"
     },
     {
       "rank": 18,
@@ -175,12 +175,12 @@
     },
     {
       "rank": 20,
-      "id": "1536352412",
-      "name": "Giggly Squad",
-      "author": "Hannah Berner & Paige DeSorbo",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/e8/09/a6/e809a65d-03c3-82ce-383b-5586f49acc5b/mza_10887220202918113929.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/giggly-squad/id1536352412",
-      "genre": "Comedy"
+      "id": "679367618",
+      "name": "OverDrive",
+      "author": "TSN 1050 Radio",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/9d/ee/00/9dee00a4-00c7-fa37-67a1-df5f58449bba/mza_11985909601847748510.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/overdrive/id679367618",
+      "genre": "Sports"
     },
     {
       "rank": 21,
@@ -193,15 +193,6 @@
     },
     {
       "rank": 22,
-      "id": "1378040733",
-      "name": "Nothing much happens: bedtime stories to help you sleep",
-      "author": "Wellness Loud",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/87/f2/26/87f226c9-77ac-d4fe-6b98-4da2345de5c0/mza_5833691041544808336.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/nothing-much-happens-bedtime-stories-to-help-you-sleep/id1378040733",
-      "genre": "Health & Fitness"
-    },
-    {
-      "rank": 23,
       "id": "1608813794",
       "name": "MrBallen Podcast: Strange, Dark & Mysterious Stories",
       "author": "Ballen Studios",
@@ -210,22 +201,31 @@
       "genre": "True Crime"
     },
     {
-      "rank": 24,
-      "id": "1043699613",
-      "name": "The Bill Simmons Podcast",
-      "author": "The Ringer",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/cc/80/7a/cc807ada-eefc-d962-fb19-514a729249ce/mza_4622982796810028676.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-bill-simmons-podcast/id1043699613",
-      "genre": "Sports"
-    },
-    {
-      "rank": 25,
+      "rank": 23,
       "id": "1455639655",
       "name": "Les Pires Moments de l'Histoire",
       "author": "URBANIA",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/6a/ae/85/6aae85f6-9c24-bb07-2d9f-786b84e0f6f8/mza_15188769431757054644.jpeg/600x600bb.jpg",
       "appleUrl": "https://podcasts.apple.com/ca/podcast/les-pires-moments-de-lhistoire/id1455639655",
       "genre": "History"
+    },
+    {
+      "rank": 24,
+      "id": "1378040733",
+      "name": "Nothing much happens: bedtime stories to help you sleep",
+      "author": "Wellness Loud",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/87/f2/26/87f226c9-77ac-d4fe-6b98-4da2345de5c0/mza_5833691041544808336.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/nothing-much-happens-bedtime-stories-to-help-you-sleep/id1378040733",
+      "genre": "Health & Fitness"
+    },
+    {
+      "rank": 25,
+      "id": "1074507850",
+      "name": "My Favorite Murder with Karen Kilgariff and Georgia Hardstark",
+      "author": "Exactly Right and iHeartPodcasts",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/1b/80/b1/1b80b146-8608-f76f-97e7-7a2317549c35/mza_14115126871478479568.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/my-favorite-murder-with-karen-kilgariff-and/id1074507850",
+      "genre": "True Crime"
     }
   ],
   "episodes": [
@@ -275,6 +275,17 @@
     },
     {
       "rank": 5,
+      "id": "1000809296054",
+      "title": "Giggling about our favorite moments of 2026",
+      "source": "Giggly Squad",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/9f/57/25/9f572507-100d-528f-db5f-4ec8a696d1c8/mza_8084786491700710989.jpg/600x600bb.jpg",
+      "audio": "https://mgln.ai/e/2/dts.podtrac.com/redirect.mp3/stitcher.simplecastaudio.com/b46f75bd-4f1c-40c4-b4e8-38059bb77e29/episodes/7f8c3c9d-15f0-484a-b00d-19774738b035/audio/128/default.mp3?aid=rss_feed&awCollectionId=b46f75bd-4f1c-40c4-b4e8-38059bb77e29&awEpisodeId=7f8c3c9d-15f0-484a-b00d-19774738b035&feed=6J0Ivoq9",
+      "length": 3699,
+      "time": 1798203600000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/giggling-about-our-favorite-moments-of-2026/id1536352412?i=1000809296054&uo=4"
+    },
+    {
+      "rank": 6,
       "id": "1000809227485",
       "title": "A Start-Up Brought Prehistoric Wolves Back to Life. Or Did It?",
       "source": "The Daily",
@@ -286,36 +297,36 @@
     },
     {
       "rank": 7,
-      "id": "1000809371572",
-      "title": "Christmas Storm Clears, US-China Extend Trade Truce, Winter Viruses Surge",
-      "source": "Up First from NPR",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/0e/35/25/0e352569-e694-81d9-ea55-5f935981c15a/mza_1788275989855583986.png/600x600bb.jpg",
-      "audio": "https://prfx.byspotify.com/e/play.podtrac.com/npr-510318/npr.simplecastaudio.com/d52bee4a-b10a-40f8-9417-45064e6b8632/episodes/832315a9-39d3-4ad8-8a7b-a4f8c3340197/audio/128/default.mp3?awCollectionId=d52bee4a-b10a-40f8-9417-45064e6b8632&awEpisodeId=832315a9-39d3-4ad8-8a7b-a4f8c3340197&feed=HMwRVgVt&t=podcast&e=nx-s1-6091887&p=510318&d=758&size=12133817",
-      "length": 758,
-      "time": 1798194293000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/christmas-storm-clears-us-china-extend-trade-truce/id1222114325?i=1000809371572&uo=4"
+      "id": "1000809306907",
+      "title": "Pascal Cameron (feat. Mitsou) Live au Festipod à Montréal",
+      "source": "Couple Ouvert",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/53/20/07/53200731-d9e6-83b4-b336-80e599d898d1/mza_8070719720044114413.jpeg/600x600bb.jpg",
+      "audio": "https://sphinx.acast.com/p/open/s/65f89e5e4862100016bb35a8/e/6b21b22813eaae0275db6a38/media.mp3",
+      "length": 6246,
+      "time": 1798153200000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/pascal-cameron-feat-mitsou-live-au-festipod-%C3%A0-montr%C3%A9al/id1538051072?i=1000809306907&uo=4"
     },
     {
       "rank": 8,
-      "id": "1000809071737",
-      "title": "The Dateline Correspondents' Year in Review: Year of Family Betrayal",
-      "source": "Dateline NBC",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/d6/05/d8/d605d852-a4a2-7fa1-97c9-948790354728/mza_3884843785196809791.jpg/600x600bb.jpg",
-      "audio": "https://dts.podtrac.com/redirect.mp3/pdst.fm/e/tracking.swap.fm/track/WyZndMW35x3t79tHlknd/nbcnews.simplecastaudio.com/ae183fe2-c634-458a-93dd-5770f0676f77/episodes/a8dc9643-39b7-4649-9050-0261470776cd/audio/128/default.mp3?aid=rss_feed&awCollectionId=ae183fe2-c634-458a-93dd-5770f0676f77&awEpisodeId=a8dc9643-39b7-4649-9050-0261470776cd&feed=HL4TzgYC",
-      "length": 2225,
-      "time": 1798117200000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-dateline-correspondents-year-in-review-year/id1464919521?i=1000809071737&uo=4"
+      "id": "1000809359952",
+      "title": "Best of Friday 2026",
+      "source": "Armchair Expert with Dax Shepard",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/96/38/37/96383778-63af-9733-85f1-7ee8173aea7c/mza_15648758657895973696.jpeg/600x600bb.jpg",
+      "audio": "https://rss.art19.com/episodes/35f8d661-f8ef-48d7-8b14-c229e802eb1b.mp3?rss_browser=BAhJIglpVE1TBjoGRVQ%3D--4577cbcc3cc5282be318e551563630a2c5c2f06f",
+      "length": 8751,
+      "time": 1798187400000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/best-of-friday-2026/id1345682353?i=1000809359952&uo=4"
     },
     {
       "rank": 9,
-      "id": "1000809026093",
-      "title": "NFL Week 16 And Christmas Day Mega Preview, Fantasy Expert Jerry O’Connell’s Exit Interview, Tommy Cutlets And More",
-      "source": "Pardon My Take",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/59/de/ae/59deae6c-c1ba-2931-abfb-598a16f1f235/mza_776772227297117498.jpg/600x600bb.jpg",
-      "audio": "https://dts.podtrac.com/redirect.mp3/landmark-dynamic.barstoolsports.com/stream/v2/rkYtysg3tX6vAMesMPShvsB2/audio.mp3?v=2&etag=eccbc87e",
-      "length": 12759,
-      "time": 1798015093000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/nfl-week-16-and-christmas-day-mega-preview-fantasy/id1089022756?i=1000809026093&uo=4"
+      "id": "1000808847215",
+      "title": "Emma Stone",
+      "source": "Good Hang with Amy Poehler",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/2b/94/bb/2b94bb6e-44f1-9d57-7748-b7456072806d/mza_1064202164981856225.jpg/600x600bb.jpg",
+      "audio": "https://traffic.megaphone.fm/GLT6626953460.mp3",
+      "length": 4573,
+      "time": 1797937200000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/emma-stone/id1795483480?i=1000808847215&uo=4"
     },
     {
       "rank": 10,
