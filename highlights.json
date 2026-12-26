@@ -1,5 +1,5 @@
 {
- "updated": 1798264412289,
+ "updated": 1798266014330,
  "games": {
   "401873140": {
    "league": "NFL",
@@ -134,6 +134,13 @@
      "rank": 2
     }
    ]
+  },
+  "401909101": {
+   "league": "NBA",
+   "title": "Warriors 108–116 Nuggets",
+   "start": 1798255800000,
+   "sources": "feeds",
+   "videos": []
   },
   "401910169": {
    "league": "NBA",
