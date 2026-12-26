@@ -1,5 +1,5 @@
 {
- "updated": 1798298093913,
+ "updated": 1798317431822,
  "team": "Man Utd",
  "fx": 0.83718,
  "players": [
@@ -2894,15 +2894,15 @@
      {
       "rank": 16,
       "name": "Erling Haaland",
-      "value": 127
+      "value": 128
      },
      {
-      "rank": 16,
+      "rank": 17,
       "name": "Jimmy Floyd Hasselbaink",
       "value": 127
      },
      {
-      "rank": 16,
+      "rank": 17,
       "name": "Son Heung-Min",
       "value": 127
      },
@@ -4027,11 +4027,11 @@
      {
       "rank": 35,
       "name": "Erling Haaland",
-      "value": 151,
-      "detail": "127G 24A"
+      "value": 152,
+      "detail": "128G 24A"
      },
      {
-      "rank": 35,
+      "rank": 36,
       "name": "Dion Dublin",
       "value": 151,
       "detail": "111G 40A"
