@@ -1,5 +1,5 @@
 {
-  "updated": 1798334981000,
+  "updated": 1798361359000,
   "country": "ca",
   "shows": [
     {
@@ -31,15 +31,6 @@
     },
     {
       "rank": 4,
-      "id": "965818306",
-      "name": "48 Hours",
-      "author": "48 Hours",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c8/4f/8f/c84f8fa2-074d-6023-7f31-9c781b80dedc/mza_7616553513239265555.jpeg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/48-hours/id965818306",
-      "genre": "True Crime"
-    },
-    {
-      "rank": 5,
       "id": "278981407",
       "name": "Stuff You Should Know",
       "author": "iHeartPodcasts",
@@ -48,22 +39,31 @@
       "genre": "Society & Culture"
     },
     {
-      "rank": 6,
-      "id": "1537788786",
-      "name": "The Rest Is History",
-      "author": "Goalhanger",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/12/e4/4e/12e44e6e-f250-0621-75c4-668fda6c48a3/mza_9347628783012573828.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-rest-is-history/id1537788786",
-      "genre": "History"
-    },
-    {
-      "rank": 7,
+      "rank": 5,
       "id": "987967575",
       "name": "20/20",
       "author": "ABC News",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/81/6c/5d/816c5d57-7c3f-3df9-1557-08e17469dfe4/mza_1433648970787567135.jpg/600x600bb.jpg",
       "appleUrl": "https://podcasts.apple.com/ca/podcast/20-20/id987967575",
       "genre": "True Crime"
+    },
+    {
+      "rank": 6,
+      "id": "965818306",
+      "name": "48 Hours",
+      "author": "48 Hours",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c8/4f/8f/c84f8fa2-074d-6023-7f31-9c781b80dedc/mza_7616553513239265555.jpeg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/48-hours/id965818306",
+      "genre": "True Crime"
+    },
+    {
+      "rank": 7,
+      "id": "1537788786",
+      "name": "The Rest Is History",
+      "author": "Goalhanger",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/12/e4/4e/12e44e6e-f250-0621-75c4-668fda6c48a3/mza_9347628783012573828.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-rest-is-history/id1537788786",
+      "genre": "History"
     },
     {
       "rank": 8,
@@ -76,6 +76,15 @@
     },
     {
       "rank": 9,
+      "id": "1510240831",
+      "name": "The MeidasTouch Podcast",
+      "author": "MeidasTouch Network",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/73/32/80/733280d2-330a-2f24-c600-bc1088f9f899/mza_17833502176263457882.jpeg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-meidastouch-podcast/id1510240831",
+      "genre": "News"
+    },
+    {
+      "rank": 10,
       "id": "1112425552",
       "name": "Spittin Chiclets",
       "author": "Barstool Sports",
@@ -84,22 +93,13 @@
       "genre": "Sports"
     },
     {
-      "rank": 10,
+      "rank": 11,
       "id": "1795483480",
       "name": "Good Hang with Amy Poehler",
       "author": "The Ringer",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/2b/94/bb/2b94bb6e-44f1-9d57-7748-b7456072806d/mza_1064202164981856225.jpg/600x600bb.jpg",
       "appleUrl": "https://podcasts.apple.com/ca/podcast/good-hang-with-amy-poehler/id1795483480",
       "genre": "Comedy"
-    },
-    {
-      "rank": 11,
-      "id": "1510240831",
-      "name": "The MeidasTouch Podcast",
-      "author": "MeidasTouch Network",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/73/32/80/733280d2-330a-2f24-c600-bc1088f9f899/mza_17833502176263457882.jpeg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-meidastouch-podcast/id1510240831",
-      "genre": "News"
     },
     {
       "rank": 12,
@@ -112,12 +112,12 @@
     },
     {
       "rank": 13,
-      "id": "1332150124",
-      "name": "32 Thoughts: The Podcast",
-      "author": "Sportsnet",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/5d/c2/f4/5dc2f429-ec92-9d5b-fd79-4914a7ec8b13/mza_2796253123363471907.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/32-thoughts-the-podcast/id1332150124",
-      "genre": "Sports"
+      "id": "1646101002",
+      "name": "The Mel Robbins Podcast",
+      "author": "Mel Robbins",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ab/66/a5/ab66a5f5-b52b-c70a-227b-0721bd9dc660/mza_13546984924981879479.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-mel-robbins-podcast/id1646101002",
+      "genre": "Education"
     },
     {
       "rank": 14,
@@ -130,12 +130,12 @@
     },
     {
       "rank": 15,
-      "id": "1646101002",
-      "name": "The Mel Robbins Podcast",
-      "author": "Mel Robbins",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ab/66/a5/ab66a5f5-b52b-c70a-227b-0721bd9dc660/mza_13546984924981879479.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-mel-robbins-podcast/id1646101002",
-      "genre": "Education"
+      "id": "1291423644",
+      "name": "The Diary Of A CEO with Steven Bartlett",
+      "author": "DOAC",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/69/af/0d/69af0ddd-1e0f-7ae3-c84b-88f18e31ad0c/mza_14445920128472365296.png/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-diary-of-a-ceo-with-steven-bartlett/id1291423644",
+      "genre": "Business"
     },
     {
       "rank": 16,
@@ -148,21 +148,21 @@
     },
     {
       "rank": 17,
-      "id": "1291423644",
-      "name": "The Diary Of A CEO with Steven Bartlett",
-      "author": "DOAC",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/69/af/0d/69af0ddd-1e0f-7ae3-c84b-88f18e31ad0c/mza_14445920128472365296.png/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-diary-of-a-ceo-with-steven-bartlett/id1291423644",
-      "genre": "Business"
+      "id": "1379959217",
+      "name": "Morbid",
+      "author": "Ash Kelley & Alaina Urquhart",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/78/e9/0e/78e90ee0-567d-1ad8-17a0-17d7c988c4bd/mza_8425901783365617933.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/morbid/id1379959217",
+      "genre": "True Crime"
     },
     {
       "rank": 18,
-      "id": "135067274",
-      "name": "Global News Podcast",
-      "author": "BBC World Service",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/f1/4f/d1/f14fd1cf-7b5c-0bb7-683d-325c83bb089e/mza_17540730169954302156.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/global-news-podcast/id135067274",
-      "genre": "News"
+      "id": "1332150124",
+      "name": "32 Thoughts: The Podcast",
+      "author": "Sportsnet",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/5d/c2/f4/5dc2f429-ec92-9d5b-fd79-4914a7ec8b13/mza_2796253123363471907.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/32-thoughts-the-podcast/id1332150124",
+      "genre": "Sports"
     },
     {
       "rank": 19,
@@ -175,12 +175,12 @@
     },
     {
       "rank": 20,
-      "id": "1379959217",
-      "name": "Morbid",
-      "author": "Ash Kelley & Alaina Urquhart",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/78/e9/0e/78e90ee0-567d-1ad8-17a0-17d7c988c4bd/mza_8425901783365617933.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/morbid/id1379959217",
-      "genre": "True Crime"
+      "id": "135067274",
+      "name": "Global News Podcast",
+      "author": "BBC World Service",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/f1/4f/d1/f14fd1cf-7b5c-0bb7-683d-325c83bb089e/mza_17540730169954302156.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/global-news-podcast/id135067274",
+      "genre": "News"
     },
     {
       "rank": 21,
@@ -220,12 +220,12 @@
     },
     {
       "rank": 25,
-      "id": "1779133177",
-      "name": "Sleepy History",
-      "author": "Slumber Studios",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/09/40/e9/0940e9b3-42ff-bdc2-807b-cdd888503f75/mza_10975884687951750557.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/sleepy-history/id1779133177",
-      "genre": "History"
+      "id": "1074507850",
+      "name": "My Favorite Murder with Karen Kilgariff and Georgia Hardstark",
+      "author": "Exactly Right and iHeartPodcasts",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/1b/80/b1/1b80b146-8608-f76f-97e7-7a2317549c35/mza_14115126871478479568.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/my-favorite-murder-with-karen-kilgariff-and/id1074507850",
+      "genre": "True Crime"
     }
   ],
   "episodes": [
@@ -242,28 +242,6 @@
     },
     {
       "rank": 2,
-      "id": "1000809493082",
-      "title": "Lena Dunham Is Still Trying to Figure Out Why People Hated Her So Much [Re-Run]",
-      "source": "The Daily",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/55/59/95/55599502-65f5-5fb9-1f98-0699acebe5c3/mza_15019599771209755488.jpg/600x600bb.jpg",
-      "audio": "https://dts.podtrac.com/redirect.mp3/pdst.fm/e/pfx.vpixl.com/6qj4J/pscrb.fm/rss/p/tracking.swap.fm/track/4jdbJYYRKqK96EGqOzQb/nyt.simplecastaudio.com/03d8b493-87fc-4bd1-931f-8a8e9b945d8a/episodes/6aabd359-9414-4cf7-9846-7de81c78ebc6/audio/128/default.mp3?aid=rss_feed&awCollectionId=03d8b493-87fc-4bd1-931f-8a8e9b945d8a&awEpisodeId=6aabd359-9414-4cf7-9846-7de81c78ebc6&feed=Sl5CSM3S",
-      "length": 3851,
-      "time": 1798282800000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/lena-dunham-is-still-trying-to-figure-out-why-people/id1200361736?i=1000809493082&uo=4"
-    },
-    {
-      "rank": 3,
-      "id": "1000809493821",
-      "title": "The House’s 2026 Wrapped",
-      "source": "The House",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/6b/f9/0c/6bf90c3f-527d-cfdb-f40c-265f3a0d1066/mza_8228739761177335493.jpg/600x600bb.jpg",
-      "audio": "https://mgln.ai/e/12/cbc.mc.tritondigital.com/CBC_THEHOUSE_P/media/thehouse/thehouse-evI8jI4W-20261218.mp3",
-      "length": 3250,
-      "time": 1798283400000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-houses-2026-wrapped/id250083234?i=1000809493821&uo=4"
-    },
-    {
-      "rank": 4,
       "id": "1000809472380",
       "title": "Notorious: Ghislaine Maxwell (Rebroadcast)",
       "source": "20/20",
@@ -274,18 +252,29 @@
       "appleUrl": "https://podcasts.apple.com/ca/podcast/notorious-ghislaine-maxwell-rebroadcast/id987967575?i=1000809472380&uo=4"
     },
     {
-      "rank": 5,
-      "id": "1000809220651",
-      "title": "The 32 Christmas Spectacular",
-      "source": "32 Thoughts: The Podcast",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/5d/c2/f4/5dc2f429-ec92-9d5b-fd79-4914a7ec8b13/mza_2796253123363471907.jpg/600x600bb.jpg",
-      "audio": "https://rogers.simplecastaudio.com/005160cb-deeb-4cff-9d8f-0d8edaeef1e6/episodes/9676ede2-1469-46fe-80f6-d482608e3b62/audio/128/default.mp3?aid=rss_feed&awCollectionId=005160cb-deeb-4cff-9d8f-0d8edaeef1e6&awEpisodeId=9676ede2-1469-46fe-80f6-d482608e3b62&feed=fYqFr5h_",
-      "length": 8148,
-      "time": 1798106400000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-32-christmas-spectacular/id1332150124?i=1000809220651&uo=4"
+      "rank": 3,
+      "id": "1000809493082",
+      "title": "Lena Dunham Is Still Trying to Figure Out Why People Hated Her So Much [Re-Run]",
+      "source": "The Daily",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/55/59/95/55599502-65f5-5fb9-1f98-0699acebe5c3/mza_15019599771209755488.jpg/600x600bb.jpg",
+      "audio": "https://dts.podtrac.com/redirect.mp3/pdst.fm/e/pfx.vpixl.com/6qj4J/pscrb.fm/rss/p/tracking.swap.fm/track/4jdbJYYRKqK96EGqOzQb/nyt.simplecastaudio.com/03d8b493-87fc-4bd1-931f-8a8e9b945d8a/episodes/6aabd359-9414-4cf7-9846-7de81c78ebc6/audio/128/default.mp3?aid=rss_feed&awCollectionId=03d8b493-87fc-4bd1-931f-8a8e9b945d8a&awEpisodeId=6aabd359-9414-4cf7-9846-7de81c78ebc6&feed=Sl5CSM3S",
+      "length": 3851,
+      "time": 1798282800000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/lena-dunham-is-still-trying-to-figure-out-why-people/id1200361736?i=1000809493082&uo=4"
     },
     {
-      "rank": 6,
+      "rank": 4,
+      "id": "1000809519021",
+      "title": "Timothée Chalamet, Erika Kirk, & A Look Back From Outer Space",
+      "source": "The Tim Dillon Show",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/36/a2/04/36a20404-9d09-70d9-69b5-b5340a3b0c1a/mza_9968184436256410459.jpg/600x600bb.jpg",
+      "audio": "https://clrtpod.com/m/pscrb.fm/rss/p/dts.podtrac.com/redirect.mp3/audioboom.com/posts/8998541.mp3?modified=1798264352&sid=5093219&source=rss",
+      "length": 4270,
+      "time": 1798304400000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/timoth%C3%A9e-chalamet-erika-kirk-a-look-back-from-outer-space/id1135137367?i=1000809519021&uo=4"
+    },
+    {
+      "rank": 5,
       "id": "1000809275404",
       "title": "#2601 - Brian Redban",
       "source": "The Joe Rogan Experience",
@@ -294,6 +283,17 @@
       "length": 9793,
       "time": 1798135200000,
       "appleUrl": "https://podcasts.apple.com/ca/podcast/2601-brian-redban/id360084272?i=1000809275404&uo=4"
+    },
+    {
+      "rank": 6,
+      "id": "1000809493821",
+      "title": "The House’s 2026 Wrapped",
+      "source": "The House",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/6b/f9/0c/6bf90c3f-527d-cfdb-f40c-265f3a0d1066/mza_8228739761177335493.jpg/600x600bb.jpg",
+      "audio": "https://mgln.ai/e/12/cbc.mc.tritondigital.com/CBC_THEHOUSE_P/media/thehouse/thehouse-evI8jI4W-20261218.mp3",
+      "length": 3250,
+      "time": 1798283400000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-houses-2026-wrapped/id250083234?i=1000809493821&uo=4"
     },
     {
       "rank": 7,
@@ -308,28 +308,17 @@
     },
     {
       "rank": 8,
-      "id": "1000809359952",
-      "title": "Best of Friday 2026",
-      "source": "Armchair Expert with Dax Shepard",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/96/38/37/96383778-63af-9733-85f1-7ee8173aea7c/mza_15648758657895973696.jpeg/600x600bb.jpg",
-      "audio": "https://rss.art19.com/episodes/35f8d661-f8ef-48d7-8b14-c229e802eb1b.mp3?rss_browser=BAhJIglpVE1TBjoGRVQ%3D--4577cbcc3cc5282be318e551563630a2c5c2f06f",
-      "length": 8751,
-      "time": 1798187400000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/best-of-friday-2026/id1345682353?i=1000809359952&uo=4"
+      "id": "1000809220651",
+      "title": "The 32 Christmas Spectacular",
+      "source": "32 Thoughts: The Podcast",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/5d/c2/f4/5dc2f429-ec92-9d5b-fd79-4914a7ec8b13/mza_2796253123363471907.jpg/600x600bb.jpg",
+      "audio": "https://rogers.simplecastaudio.com/005160cb-deeb-4cff-9d8f-0d8edaeef1e6/episodes/9676ede2-1469-46fe-80f6-d482608e3b62/audio/128/default.mp3?aid=rss_feed&awCollectionId=005160cb-deeb-4cff-9d8f-0d8edaeef1e6&awEpisodeId=9676ede2-1469-46fe-80f6-d482608e3b62&feed=fYqFr5h_",
+      "length": 8148,
+      "time": 1798106400000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-32-christmas-spectacular/id1332150124?i=1000809220651&uo=4"
     },
     {
       "rank": 9,
-      "id": "1000809519021",
-      "title": "Timothée Chalamet, Erika Kirk, & A Look Back From Outer Space",
-      "source": "The Tim Dillon Show",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/36/a2/04/36a20404-9d09-70d9-69b5-b5340a3b0c1a/mza_9968184436256410459.jpg/600x600bb.jpg",
-      "audio": "https://clrtpod.com/m/pscrb.fm/rss/p/dts.podtrac.com/redirect.mp3/audioboom.com/posts/8998541.mp3?modified=1798264352&sid=5093219&source=rss",
-      "length": 4270,
-      "time": 1798304400000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/timoth%C3%A9e-chalamet-erika-kirk-a-look-back-from-outer-space/id1135137367?i=1000809519021&uo=4"
-    },
-    {
-      "rank": 10,
       "id": "1000808847215",
       "title": "Emma Stone",
       "source": "Good Hang with Amy Poehler",
@@ -338,6 +327,17 @@
       "length": 4573,
       "time": 1797937200000,
       "appleUrl": "https://podcasts.apple.com/ca/podcast/emma-stone/id1795483480?i=1000808847215&uo=4"
+    },
+    {
+      "rank": 10,
+      "id": "1000809359952",
+      "title": "Best of Friday 2026",
+      "source": "Armchair Expert with Dax Shepard",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/96/38/37/96383778-63af-9733-85f1-7ee8173aea7c/mza_15648758657895973696.jpeg/600x600bb.jpg",
+      "audio": "https://rss.art19.com/episodes/35f8d661-f8ef-48d7-8b14-c229e802eb1b.mp3?rss_browser=BAhJIglpVE1TBjoGRVQ%3D--4577cbcc3cc5282be318e551563630a2c5c2f06f",
+      "length": 8751,
+      "time": 1798187400000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/best-of-friday-2026/id1345682353?i=1000809359952&uo=4"
     }
   ]
 }
