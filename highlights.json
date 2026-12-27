@@ -1,5 +1,5 @@
 {
- "updated": 1798341564756,
+ "updated": 1798343130287,
  "games": {
   "401873140": {
    "league": "NFL",
@@ -293,24 +293,6 @@
     {
      "id": "PcyRxqBy4Ag",
      "title": "EXTENDED: NUGGETS at WARRIORS | FULL GAME HIGHLIGHTS | December 25, 2026",
-     "rank": 3.5
-    }
-   ]
-  },
-  "401910171": {
-   "league": "NBA",
-   "title": "Warriors 118–128 Mavericks",
-   "start": 1797996600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "73exliMSYmA",
-     "title": "MAVERICKS at WARRIORS | FULL GAME HIGHLIGHTS | December 22, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "ibcnQzGi3fQ",
-     "title": "EXTENDED: MAVERICKS at WARRIORS | FULL GAME HIGHLIGHTS | December 22, 2026",
      "rank": 3.5
     }
    ]
@@ -698,6 +680,20 @@
      "rank": 2.5
     }
    ]
+  },
+  "401910192": {
+   "league": "NBA",
+   "title": "Bulls 106–115 Pistons",
+   "start": 1798333200000,
+   "sources": "feeds",
+   "videos": []
+  },
+  "401910193": {
+   "league": "NBA",
+   "title": "Mavericks 117–109 Suns",
+   "start": 1798333200000,
+   "sources": "feeds",
+   "videos": []
   }
  },
  "clubs": {
