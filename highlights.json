@@ -1,5 +1,5 @@
 {
- "updated": 1798333536860,
+ "updated": 1798335144337,
  "games": {
   "401873140": {
    "league": "NFL",
@@ -650,7 +650,18 @@
    "title": "Jazz 114–118 Pacers",
    "start": 1798322400000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "fcqQCzqwxOo",
+     "title": "PACERS at JAZZ | FULL GAME HIGHLIGHTS | December 26, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "e9BIszjFJxU",
+     "title": "Pascal Siakam Scores 20 PTS to Lead Pacers to Tough Road Win Over Jazz | Full Game Highlights",
+     "rank": 0.5
+    }
+   ]
   }
  },
  "clubs": {
