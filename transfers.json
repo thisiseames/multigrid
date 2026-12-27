@@ -1,5 +1,5 @@
 {
- "updated": 1798382225921,
+ "updated": 1798395201959,
  "window": {
   "name": "January 2026-27",
   "playlist": "4802633"
@@ -11,6 +11,14 @@
  },
  "united": [],
  "league": [
+  {
+   "club": "AFC Bournemouth",
+   "player": "Julian Araujo",
+   "direction": "out",
+   "kind": "Loan out",
+   "date": 1798391880000,
+   "link": "https://www.afcb.co.uk/news/2026/december/27/araujo-to-make-monterrey-switch/"
+  },
   {
    "club": "Tottenham Hotspur",
    "player": "Richarlison",
