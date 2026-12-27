@@ -1,5 +1,5 @@
 {
- "updated": 1798399987201,
+ "updated": 1798404786591,
  "team": "Man Utd",
  "fx": 0.83718,
  "players": [
@@ -1479,9 +1479,9 @@
    "contract": "2030-06-30",
    "value": "€35.00M",
    "photo": "https://resources.premierleague.com/premierleague/photos/players/110x140/p596777.png",
-   "status": "a",
-   "news": "",
-   "chance": 100,
+   "status": "d",
+   "news": "Knock - 75% chance of playing",
+   "chance": 75,
    "minutes": 534,
    "goals": 1,
    "assists": 2,
@@ -3821,23 +3821,23 @@
       "value": 39
      },
      {
-      "rank": 97,
+      "rank": 92,
+      "name": "Martin Ødegaard",
+      "value": 39
+     },
+     {
+      "rank": 98,
       "name": "Lee Bowyer",
       "value": 38
      },
      {
-      "rank": 97,
+      "rank": 98,
       "name": "Philippe Coutinho",
       "value": 38
      },
      {
-      "rank": 97,
+      "rank": 98,
       "name": "Alex Iwobi",
-      "value": 38
-     },
-     {
-      "rank": 97,
-      "name": "Harry Kewell",
       "value": 38
      }
     ],
