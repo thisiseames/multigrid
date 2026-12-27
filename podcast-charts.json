@@ -1,18 +1,9 @@
 {
-  "updated": 1798387828000,
+  "updated": 1798404181000,
   "country": "ca",
   "shows": [
     {
       "rank": 1,
-      "id": "1464919521",
-      "name": "Dateline NBC",
-      "author": "NBC News",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/8c/00/7a/8c007a42-e550-0214-d4cb-b59cd7edf194/mza_5305664083935674472.jpeg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/dateline-nbc/id1464919521",
-      "genre": "True Crime"
-    },
-    {
-      "rank": 2,
       "id": "1200361736",
       "name": "The Daily",
       "author": "The New York Times",
@@ -21,22 +12,31 @@
       "genre": "News"
     },
     {
-      "rank": 3,
-      "id": "278981407",
-      "name": "Stuff You Should Know",
-      "author": "iHeartPodcasts",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/aa/82/91/aa82912f-23ee-6f6a-583c-a4e993164d0e/mza_12111158076643383507.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/stuff-you-should-know/id278981407",
-      "genre": "Society & Culture"
+      "rank": 2,
+      "id": "1464919521",
+      "name": "Dateline NBC",
+      "author": "NBC News",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/8c/00/7a/8c007a42-e550-0214-d4cb-b59cd7edf194/mza_5305664083935674472.jpeg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/dateline-nbc/id1464919521",
+      "genre": "True Crime"
     },
     {
-      "rank": 4,
+      "rank": 3,
       "id": "360084272",
       "name": "The Joe Rogan Experience",
       "author": "Joe Rogan",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/ed/2c/28/ed2c28d6-d22d-e888-f961-03c8f0e54998/mza_14998430693762801306.jpg/600x600bb.jpg",
       "appleUrl": "https://podcasts.apple.com/ca/podcast/the-joe-rogan-experience/id360084272",
       "genre": "Comedy"
+    },
+    {
+      "rank": 4,
+      "id": "278981407",
+      "name": "Stuff You Should Know",
+      "author": "iHeartPodcasts",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/aa/82/91/aa82912f-23ee-6f6a-583c-a4e993164d0e/mza_12111158076643383507.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/stuff-you-should-know/id278981407",
+      "genre": "Society & Culture"
     },
     {
       "rank": 5,
@@ -85,12 +85,12 @@
     },
     {
       "rank": 10,
-      "id": "1378040733",
-      "name": "Nothing much happens: bedtime stories to help you sleep",
-      "author": "Wellness Loud",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/87/f2/26/87f226c9-77ac-d4fe-6b98-4da2345de5c0/mza_5833691041544808336.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/nothing-much-happens-bedtime-stories-to-help-you-sleep/id1378040733",
-      "genre": "Health & Fitness"
+      "id": "1112425552",
+      "name": "Spittin Chiclets",
+      "author": "Barstool Sports",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/bf/ee/de/bfeedeee-11a2-6eda-c42b-e2d2abf631fd/mza_18403270500742374126.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/spittin-chiclets/id1112425552",
+      "genre": "Sports"
     },
     {
       "rank": 11,
@@ -103,30 +103,30 @@
     },
     {
       "rank": 12,
-      "id": "1112425552",
-      "name": "Spittin Chiclets",
-      "author": "Barstool Sports",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/bf/ee/de/bfeedeee-11a2-6eda-c42b-e2d2abf631fd/mza_18403270500742374126.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/spittin-chiclets/id1112425552",
-      "genre": "Sports"
-    },
-    {
-      "rank": 13,
-      "id": "1536352412",
-      "name": "Giggly Squad",
-      "author": "Hannah Berner & Paige DeSorbo",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/e8/09/a6/e809a65d-03c3-82ce-383b-5586f49acc5b/mza_10887220202918113929.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/giggly-squad/id1536352412",
-      "genre": "Comedy"
-    },
-    {
-      "rank": 14,
       "id": "135067274",
       "name": "Global News Podcast",
       "author": "BBC World Service",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/f1/4f/d1/f14fd1cf-7b5c-0bb7-683d-325c83bb089e/mza_17540730169954302156.jpg/600x600bb.jpg",
       "appleUrl": "https://podcasts.apple.com/ca/podcast/global-news-podcast/id135067274",
       "genre": "News"
+    },
+    {
+      "rank": 13,
+      "id": "1646101002",
+      "name": "The Mel Robbins Podcast",
+      "author": "Mel Robbins",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ab/66/a5/ab66a5f5-b52b-c70a-227b-0721bd9dc660/mza_13546984924981879479.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-mel-robbins-podcast/id1646101002",
+      "genre": "Education"
+    },
+    {
+      "rank": 14,
+      "id": "1536352412",
+      "name": "Giggly Squad",
+      "author": "Hannah Berner & Paige DeSorbo",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/e8/09/a6/e809a65d-03c3-82ce-383b-5586f49acc5b/mza_10887220202918113929.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/giggly-squad/id1536352412",
+      "genre": "Comedy"
     },
     {
       "rank": 15,
@@ -139,12 +139,12 @@
     },
     {
       "rank": 16,
-      "id": "1646101002",
-      "name": "The Mel Robbins Podcast",
-      "author": "Mel Robbins",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ab/66/a5/ab66a5f5-b52b-c70a-227b-0721bd9dc660/mza_13546984924981879479.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-mel-robbins-podcast/id1646101002",
-      "genre": "Education"
+      "id": "1378040733",
+      "name": "Nothing much happens: bedtime stories to help you sleep",
+      "author": "Wellness Loud",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/87/f2/26/87f226c9-77ac-d4fe-6b98-4da2345de5c0/mza_5833691041544808336.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/nothing-much-happens-bedtime-stories-to-help-you-sleep/id1378040733",
+      "genre": "Health & Fitness"
     },
     {
       "rank": 17,
@@ -157,30 +157,30 @@
     },
     {
       "rank": 18,
-      "id": "1608813794",
-      "name": "MrBallen Podcast: Strange, Dark & Mysterious Stories",
-      "author": "Ballen Studios",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/a5/9c/8a/a59c8a0a-0cb2-9862-e0d6-7b5ee4e9e157/mza_12554888833857337425.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/mrballen-podcast-strange-dark-mysterious-stories/id1608813794",
+      "id": "1145089790",
+      "name": "Snapped: Women Who Murder",
+      "author": "Oxygen",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/d4/ef/ff/d4efff91-8a69-ba8a-b5a8-634c029af6ff/mza_14265882527940743554.jpeg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/snapped-women-who-murder/id1145089790",
       "genre": "True Crime"
     },
     {
       "rank": 19,
-      "id": "1779133177",
-      "name": "Sleepy History",
-      "author": "Slumber Studios",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/09/40/e9/0940e9b3-42ff-bdc2-807b-cdd888503f75/mza_10975884687951750557.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/sleepy-history/id1779133177",
-      "genre": "History"
-    },
-    {
-      "rank": 20,
       "id": "1291423644",
       "name": "The Diary Of A CEO with Steven Bartlett",
       "author": "DOAC",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/69/af/0d/69af0ddd-1e0f-7ae3-c84b-88f18e31ad0c/mza_14445920128472365296.png/600x600bb.jpg",
       "appleUrl": "https://podcasts.apple.com/ca/podcast/the-diary-of-a-ceo-with-steven-bartlett/id1291423644",
       "genre": "Business"
+    },
+    {
+      "rank": 20,
+      "id": "1608813794",
+      "name": "MrBallen Podcast: Strange, Dark & Mysterious Stories",
+      "author": "Ballen Studios",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/a5/9c/8a/a59c8a0a-0cb2-9862-e0d6-7b5ee4e9e157/mza_12554888833857337425.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/mrballen-podcast-strange-dark-mysterious-stories/id1608813794",
+      "genre": "True Crime"
     },
     {
       "rank": 21,
@@ -193,15 +193,6 @@
     },
     {
       "rank": 22,
-      "id": "1145089790",
-      "name": "Snapped: Women Who Murder",
-      "author": "Oxygen",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/d4/ef/ff/d4efff91-8a69-ba8a-b5a8-634c029af6ff/mza_14265882527940743554.jpeg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/snapped-women-who-murder/id1145089790",
-      "genre": "True Crime"
-    },
-    {
-      "rank": 23,
       "id": "1332150124",
       "name": "32 Thoughts: The Podcast",
       "author": "Sportsnet",
@@ -210,27 +201,47 @@
       "genre": "Sports"
     },
     {
+      "rank": 23,
+      "id": "1779133177",
+      "name": "Sleepy History",
+      "author": "Slumber Studios",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/09/40/e9/0940e9b3-42ff-bdc2-807b-cdd888503f75/mza_10975884687951750557.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/sleepy-history/id1779133177",
+      "genre": "History"
+    },
+    {
       "rank": 24,
+      "id": "278657031",
+      "name": "World Report",
+      "author": "CBC",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/82/1b/b4/821bb4d2-2ec3-e731-9ab0-40a79f69dc43/mza_5470566313026055939.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/world-report/id278657031",
+      "genre": "News"
+    },
+    {
+      "rank": 25,
       "id": "1455639655",
       "name": "Les Pires Moments de l'Histoire",
       "author": "URBANIA",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/6a/ae/85/6aae85f6-9c24-bb07-2d9f-786b84e0f6f8/mza_15188769431757054644.jpeg/600x600bb.jpg",
       "appleUrl": "https://podcasts.apple.com/ca/podcast/les-pires-moments-de-lhistoire/id1455639655",
       "genre": "History"
-    },
-    {
-      "rank": 25,
-      "id": "201671138",
-      "name": "This American Life",
-      "author": "This American Life",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b7/73/47/b773474c-0534-4e80-480c-b00aa32f25d4/mza_3756570108403768713.png/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/this-american-life/id201671138",
-      "genre": "Society & Culture"
     }
   ],
   "episodes": [
     {
       "rank": 1,
+      "id": "1000809603914",
+      "title": "Play This Episode",
+      "source": "The Daily",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/2f/23/7a/2f237a92-6fb1-a8fd-231e-1c006549da34/mza_1514733659631935672.jpeg/600x600bb.jpg",
+      "audio": "https://dts.podtrac.com/redirect.mp3/pdst.fm/e/pfx.vpixl.com/6qj4J/pscrb.fm/rss/p/tracking.swap.fm/track/4jdbJYYRKqK96EGqOzQb/nyt.simplecastaudio.com/03d8b493-87fc-4bd1-931f-8a8e9b945d8a/episodes/1f5aee9d-7dc2-407e-ba64-8b19726a2d51/audio/128/default.mp3?aid=rss_feed&awCollectionId=03d8b493-87fc-4bd1-931f-8a8e9b945d8a&awEpisodeId=1f5aee9d-7dc2-407e-ba64-8b19726a2d51&feed=Sl5CSM3S",
+      "length": 2427,
+      "time": 1798369200000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/play-this-episode/id1200361736?i=1000809603914&uo=4"
+    },
+    {
+      "rank": 3,
       "id": "1000809472380",
       "title": "Notorious: Ghislaine Maxwell (Rebroadcast)",
       "source": "20/20",
@@ -241,73 +252,18 @@
       "appleUrl": "https://podcasts.apple.com/ca/podcast/notorious-ghislaine-maxwell-rebroadcast/id987967575?i=1000809472380&uo=4"
     },
     {
-      "rank": 2,
-      "id": "1000809493082",
-      "title": "Lena Dunham Is Still Trying to Figure Out Why People Hated Her So Much [Re-Run]",
-      "source": "The Daily",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/55/59/95/55599502-65f5-5fb9-1f98-0699acebe5c3/mza_15019599771209755488.jpg/600x600bb.jpg",
-      "audio": "https://dts.podtrac.com/redirect.mp3/pdst.fm/e/pfx.vpixl.com/6qj4J/pscrb.fm/rss/p/tracking.swap.fm/track/4jdbJYYRKqK96EGqOzQb/nyt.simplecastaudio.com/03d8b493-87fc-4bd1-931f-8a8e9b945d8a/episodes/6aabd359-9414-4cf7-9846-7de81c78ebc6/audio/128/default.mp3?aid=rss_feed&awCollectionId=03d8b493-87fc-4bd1-931f-8a8e9b945d8a&awEpisodeId=6aabd359-9414-4cf7-9846-7de81c78ebc6&feed=Sl5CSM3S",
-      "length": 3851,
-      "time": 1798282800000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/lena-dunham-is-still-trying-to-figure-out-why-people/id1200361736?i=1000809493082&uo=4"
-    },
-    {
-      "rank": 3,
-      "id": "1000809481565",
-      "title": "Selects: How the Titanic Worked: Part Two",
-      "source": "Stuff You Should Know",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/aa/82/91/aa82912f-23ee-6f6a-583c-a4e993164d0e/mza_12111158076643383507.jpg/600x600bb.jpg",
-      "audio": "https://podtrac.com/pts/redirect.mp3/pscrb.fm/rss/p/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/a91018a4-ea4f-4130-bf55-ae270180c327/ee1666c5-85e6-4b44-8e77-b5140158aa74/audio.mp3?utm_source=Podcast&in_playlist=44710ecc-10bb-48d1-93c7-ae270180c33e",
-      "length": 2954,
-      "time": 1798279500000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/selects-how-the-titanic-worked-part-two/id278981407?i=1000809481565&uo=4"
-    },
-    {
       "rank": 4,
-      "id": "1000807906015",
-      "title": "Brand Envy Encore",
-      "source": "Under the Influence with Terry O'Reilly",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/11/9b/df/119bdfce-a731-d795-b4a8-7a31beb99b0e/mza_7144199490019842776.jpeg/600x600bb.jpg",
-      "audio": "https://sphinx.acast.com/p/open/s/61d4ae405ad158001379010e/e/6b22c44e98415c8790553efc/media.mp3",
-      "length": 1617,
-      "time": 1798304160000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/brand-envy-encore/id493536367?i=1000807906015&uo=4"
+      "id": "1000809574246",
+      "title": "Kathleen Witte",
+      "source": "Snapped: Women Who Murder",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/d4/ef/ff/d4efff91-8a69-ba8a-b5a8-634c029af6ff/mza_14265882527940743554.jpeg/600x600bb.jpg",
+      "audio": "https://pdst.fm/e/dts.podtrac.com/redirect.mp3/rss.art19.com/episodes/7c2c8e49-72b5-48bc-b197-811760501611.mp3?rss_browser=BAhJIglpVE1TBjoGRVQ%3D--4577cbcc3cc5282be318e551563630a2c5c2f06f",
+      "length": 2524,
+      "time": 1798347600000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/kathleen-witte/id1145089790?i=1000809574246&uo=4"
     },
     {
       "rank": 5,
-      "id": "1000809481784",
-      "title": "Selects: How the Titanic Worked: Part One",
-      "source": "Stuff You Should Know",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/aa/82/91/aa82912f-23ee-6f6a-583c-a4e993164d0e/mza_12111158076643383507.jpg/600x600bb.jpg",
-      "audio": "https://podtrac.com/pts/redirect.mp3/pscrb.fm/rss/p/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/a91018a4-ea4f-4130-bf55-ae270180c327/1090bf52-0a9a-4290-b645-b514014ed862/audio.mp3?utm_source=Podcast&in_playlist=44710ecc-10bb-48d1-93c7-ae270180c33e",
-      "length": 2893,
-      "time": 1798279200000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/selects-how-the-titanic-worked-part-one/id278981407?i=1000809481784&uo=4"
-    },
-    {
-      "rank": 6,
-      "id": "1000807871617",
-      "title": "Saint George & the Dragon",
-      "source": "The Ancients",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/c4/aa/d9/c4aad92f-a84f-969c-c335-568358bbf45a/mza_11706128420988423696.jpeg/600x600bb.jpg",
-      "audio": "https://sphinx.acast.com/p/acast/s/the-ancients/e/6b22bf470cfc0e8ec3689cd0/media.mp3?tk=eyJ0ayI6ImRlZmF1bHQiLCJhZHMiOnRydWUsInNwb25zIjp0cnVlLCJzdGF0dXMiOiJwdWJsaWMifQ==&sig=wdvwDmE20fQpFEK-1CNZeI6wAo4GHpLyzbGHfGhNME4",
-      "length": 4419,
-      "time": 1798340400000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/saint-george-the-dragon/id1520403988?i=1000807871617&uo=4"
-    },
-    {
-      "rank": 7,
-      "id": "1000809519021",
-      "title": "Timothée Chalamet, Erika Kirk, & A Look Back From Outer Space",
-      "source": "The Tim Dillon Show",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/36/a2/04/36a20404-9d09-70d9-69b5-b5340a3b0c1a/mza_9968184436256410459.jpg/600x600bb.jpg",
-      "audio": "https://clrtpod.com/m/pscrb.fm/rss/p/dts.podtrac.com/redirect.mp3/audioboom.com/posts/8998541.mp3?modified=1798264352&sid=5093219&source=rss",
-      "length": 4270,
-      "time": 1798304400000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/timoth%C3%A9e-chalamet-erika-kirk-a-look-back-from-outer-space/id1135137367?i=1000809519021&uo=4"
-    },
-    {
-      "rank": 8,
       "id": "1000808833086",
       "title": "Spittin' Chiclets Episode 694: Featuring Matt Barzal + Theo Fleury",
       "source": "Spittin Chiclets",
@@ -318,26 +274,59 @@
       "appleUrl": "https://podcasts.apple.com/ca/podcast/spittin-chiclets-episode-694-featuring-matt-barzal/id1112425552?i=1000808833086&uo=4"
     },
     {
+      "rank": 6,
+      "id": "1000809481565",
+      "title": "Selects: How the Titanic Worked: Part Two",
+      "source": "Stuff You Should Know",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/aa/82/91/aa82912f-23ee-6f6a-583c-a4e993164d0e/mza_12111158076643383507.jpg/600x600bb.jpg",
+      "audio": "https://podtrac.com/pts/redirect.mp3/pscrb.fm/rss/p/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/a91018a4-ea4f-4130-bf55-ae270180c327/ee1666c5-85e6-4b44-8e77-b5140158aa74/audio.mp3?utm_source=Podcast&in_playlist=44710ecc-10bb-48d1-93c7-ae270180c33e",
+      "length": 2954,
+      "time": 1798279500000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/selects-how-the-titanic-worked-part-two/id278981407?i=1000809481565&uo=4"
+    },
+    {
+      "rank": 7,
+      "id": "1000807906015",
+      "title": "Brand Envy Encore",
+      "source": "Under the Influence with Terry O'Reilly",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/11/9b/df/119bdfce-a731-d795-b4a8-7a31beb99b0e/mza_7144199490019842776.jpeg/600x600bb.jpg",
+      "audio": "https://sphinx.acast.com/p/open/s/61d4ae405ad158001379010e/e/6b22c44e98415c8790553efc/media.mp3",
+      "length": 1617,
+      "time": 1798304160000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/brand-envy-encore/id493536367?i=1000807906015&uo=4"
+    },
+    {
+      "rank": 8,
+      "id": "1000807871617",
+      "title": "Saint George & the Dragon",
+      "source": "The Ancients",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/c4/aa/d9/c4aad92f-a84f-969c-c335-568358bbf45a/mza_11706128420988423696.jpeg/600x600bb.jpg",
+      "audio": "https://sphinx.acast.com/p/acast/s/the-ancients/e/6b22bf470cfc0e8ec3689cd0/media.mp3?tk=eyJ0ayI6ImRlZmF1bHQiLCJhZHMiOnRydWUsInNwb25zIjp0cnVlLCJzdGF0dXMiOiJwdWJsaWMifQ==&sig=wdvwDmE20fQpFEK-1CNZeI6wAo4GHpLyzbGHfGhNME4",
+      "length": 4419,
+      "time": 1798340400000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/saint-george-the-dragon/id1520403988?i=1000807871617&uo=4"
+    },
+    {
       "rank": 9,
-      "id": "1000809546101",
-      "title": "Technology, AI, and other life-changing advancements: a holiday special edition",
-      "source": "Your World Tonight",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/90/06/07/9006079e-740f-7df5-9282-9831720e2787/mza_9368552318938823240.jpg/600x600bb.jpg",
-      "audio": "https://mgln.ai/e/12/cbc.mc.tritondigital.com/CBC_W6_P/media/w6/w6-pjlFSmDJ-20261224.mp3",
-      "length": 1509,
-      "time": 1798324800000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/technology-ai-and-other-life-changing-advancements/id250083757?i=1000809546101&uo=4"
+      "id": "1000809275404",
+      "title": "#2601 - Brian Redban",
+      "source": "The Joe Rogan Experience",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/76/5a/22/765a22c5-eeda-1528-80d6-dcb6317bb30e/mza_9325324481587048085.jpg/600x600bb.jpg",
+      "audio": "https://traffic.megaphone.fm/GLT8727673595.mp3",
+      "length": 9793,
+      "time": 1798135200000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/2601-brian-redban/id360084272?i=1000809275404&uo=4"
     },
     {
       "rank": 10,
-      "id": "1000809574246",
-      "title": "Kathleen Witte",
-      "source": "Snapped: Women Who Murder",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/d4/ef/ff/d4efff91-8a69-ba8a-b5a8-634c029af6ff/mza_14265882527940743554.jpeg/600x600bb.jpg",
-      "audio": "https://pdst.fm/e/dts.podtrac.com/redirect.mp3/rss.art19.com/episodes/7c2c8e49-72b5-48bc-b197-811760501611.mp3?rss_browser=BAhJIglpVE1TBjoGRVQ%3D--4577cbcc3cc5282be318e551563630a2c5c2f06f",
-      "length": 2524,
-      "time": 1798347600000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/kathleen-witte/id1145089790?i=1000809574246&uo=4"
+      "id": "1000809493082",
+      "title": "Lena Dunham Is Still Trying to Figure Out Why People Hated Her So Much [Re-Run]",
+      "source": "The Daily",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/55/59/95/55599502-65f5-5fb9-1f98-0699acebe5c3/mza_15019599771209755488.jpg/600x600bb.jpg",
+      "audio": "https://dts.podtrac.com/redirect.mp3/pdst.fm/e/pfx.vpixl.com/6qj4J/pscrb.fm/rss/p/tracking.swap.fm/track/4jdbJYYRKqK96EGqOzQb/nyt.simplecastaudio.com/03d8b493-87fc-4bd1-931f-8a8e9b945d8a/episodes/6aabd359-9414-4cf7-9846-7de81c78ebc6/audio/128/default.mp3?aid=rss_feed&awCollectionId=03d8b493-87fc-4bd1-931f-8a8e9b945d8a&awEpisodeId=6aabd359-9414-4cf7-9846-7de81c78ebc6&feed=Sl5CSM3S",
+      "length": 3851,
+      "time": 1798282800000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/lena-dunham-is-still-trying-to-figure-out-why-people/id1200361736?i=1000809493082&uo=4"
     }
   ]
 }
