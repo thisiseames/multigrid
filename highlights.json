@@ -1,5 +1,5 @@
 {
- "updated": 1798425951593,
+ "updated": 1798427551484,
  "games": {
   "401873140": {
    "league": "NFL",
@@ -524,42 +524,6 @@
     {
      "id": "PcyRxqBy4Ag",
      "title": "EXTENDED: NUGGETS at WARRIORS | FULL GAME HIGHLIGHTS | December 25, 2026",
-     "rank": 3.5
-    }
-   ]
-  },
-  "401910184": {
-   "league": "NBA",
-   "title": "Lakers 110–132 Nuggets",
-   "start": 1798081200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "VMRihtoiFz8",
-     "title": "NUGGETS at LAKERS | FULL GAME HIGHLIGHTS | December 23, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "QjL64pVs4C0",
-     "title": "FIRST Team To Beat The Lakers By 20+ Points | DEN vs. LAL Full Game Highlights",
-     "rank": 2
-    },
-    {
-     "id": "LL_bACG5gvI",
-     "title": "Jamal Murray WAS ON ONE 39 Points | Game Highlights DEN vs. LAL",
-     "rank": 0.5
-    }
-   ]
-  },
-  "401910185": {
-   "league": "NBA",
-   "title": "Kings 111–117 Mavericks",
-   "start": 1798081200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "Ey_qw1NoLEo",
-     "title": "MAVERICKS at KINGS | FULL GAME HIGHLIGHTS | December 23, 2026",
      "rank": 3.5
     }
    ]
