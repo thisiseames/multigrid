@@ -1,5 +1,5 @@
 {
- "updated": 1798427551484,
+ "updated": 1798429125177,
  "games": {
   "401873140": {
    "league": "NFL",
@@ -528,24 +528,6 @@
     }
    ]
   },
-  "401910186": {
-   "league": "NBA",
-   "title": "Clippers 114–109 Warriors",
-   "start": 1798083000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "5nzFeW3CKwE",
-     "title": "WARRIORS at CLIPPERS | FULL GAME HIGHLIGHTS | December 23, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "jBb9FHgGk1E",
-     "title": "LA Clippers Take Down the Golden State Warriors | Full Game Highlights",
-     "rank": 2.5
-    }
-   ]
-  },
   "401910187": {
    "league": "NBA",
    "title": "Wizards 123–113 Trail Blazers",
@@ -839,6 +821,13 @@
    "league": "NBA",
    "title": "Spurs 132–96 Hawks",
    "start": 1798416000000,
+   "sources": "feeds",
+   "videos": []
+  },
+  "401910203": {
+   "league": "NBA",
+   "title": "Nuggets 125–102 Pacers",
+   "start": 1798419600000,
    "sources": "feeds",
    "videos": []
   }
