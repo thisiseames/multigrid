@@ -1,5 +1,5 @@
 {
- "updated": 1798421121872,
+ "updated": 1798422715533,
  "games": {
   "401873140": {
    "league": "NFL",
@@ -779,6 +779,11 @@
      "id": "Y89QGCP7iwo",
      "title": "OKC Thunder at Houston Rockets | Game Highlights | December 27, 2026",
      "rank": 2
+    },
+    {
+     "id": "KQW6FRzSlf0",
+     "title": "Houston Rockets Highlights vs. Oklahoma City Thunder",
+     "rank": 1
     }
    ]
   },
@@ -787,14 +792,79 @@
    "title": "Cavaliers 123–104 Wizards",
    "start": 1798412400000,
    "sources": "feeds",
+   "videos": [
+    {
+     "id": "6zIS7QzvWIk",
+     "title": "WIZARDS at CAVALIERS | FULL GAME HIGHLIGHTS | December 27, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "z1Cs3ocrv0Y",
+     "title": "Cavs vs Wizards | Game Highlights | 12.27.2026",
+     "rank": 2.5
+    },
+    {
+     "id": "yp4S7YZWosc",
+     "title": "Cavs vs Wizards | Donovan Mitchell Highlights | 12.27.2026",
+     "rank": 1
+    }
+   ]
+  },
+  "401910197": {
+   "league": "NBA",
+   "title": "Heat 123–129 Hornets",
+   "start": 1798412400000,
+   "sources": "feeds",
    "videos": []
+  },
+  "401910198": {
+   "league": "NBA",
+   "title": "Knicks 115–106 Nets",
+   "start": 1798412400000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "Vb-1gsZCPd8",
+     "title": "NETS at KNICKS | FULL GAME HIGHLIGHTS | December 27, 2026",
+     "rank": 3.5
+    }
+   ]
   },
   "401910199": {
    "league": "NBA",
    "title": "Magic 113–92 Bucks",
    "start": 1798412400000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "NVrpLc-ofVU",
+     "title": "BUCKS at MAGIC | FULL GAME HIGHLIGHTS | December 27, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "YseQ-onIgVQ",
+     "title": "POSTGAME HIGHLIGHTS: MILWAUKEE BUCKS VS.ORLANDO MAGIC 12.27.26 PRESENTED BY PLANET FITNESS",
+     "rank": 2.5
+    },
+    {
+     "id": "y2HKsvN7WY4",
+     "title": "FULL GAME HIGHLIGHTS: MILWAUKEE BUCKS VS. ORLANDO MAGIC 12.27.26",
+     "rank": 2.5
+    }
+   ]
+  },
+  "401910200": {
+   "league": "NBA",
+   "title": "Kings 117–122 Jazz",
+   "start": 1798412400000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "rgHIX5XOlx8",
+     "title": "JAZZ at KINGS | FULL GAME HIGHLIGHTS | December 27, 2026",
+     "rank": 3.5
+    }
+   ]
   }
  },
  "clubs": {
@@ -1004,6 +1074,12 @@
  "club": {
   "360": [
    {
+    "id": "dd9eTaOkook",
+    "title": "Palace spoil Arsenal’s Christmas; Man United out of relegation zone | The 2 Robbies Podcast (FULL)",
+    "published": 1798421823000,
+    "source": "NBC Sports"
+   },
+   {
     "id": "A5NMwuC-sAQ",
     "title": "This Is One Of The Worst Premier League Seasons Ever!",
     "published": 1798414154000,
@@ -1151,12 +1227,6 @@
     "id": "oTfnsUeENJY",
     "title": "'A ROCKET FROM RASHFORD!' Marcus Rashford doubles Manchester United's lead | Premier League",
     "published": 1798395849000,
-    "source": "NBC Sports"
-   },
-   {
-    "id": "HK7rhQvTOxc",
-    "title": "Youri Tielemans finishes from tight angle to open scoring for Manchester United | Premier League",
-    "published": 1798395832000,
     "source": "NBC Sports"
    },
    {
