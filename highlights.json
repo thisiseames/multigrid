@@ -1,5 +1,5 @@
 {
- "updated": 1798417840120,
+ "updated": 1798419471861,
  "games": {
   "401873140": {
    "league": "NFL",
@@ -235,7 +235,18 @@
    "title": "Chiefs 20–9 49ers",
    "start": 1798406700000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "PcIhkFSZA_k",
+     "title": "San Francisco 49ers vs. Kansas City Chiefs Game Highlights | NFL 2026 Season Week 16",
+     "rank": 3.5
+    },
+    {
+     "id": "xHUIyw9FYVw",
+     "title": "San Francisco 49ers vs. Kansas City Chiefs Game Highlights | NFL 2026 Season - Week 16",
+     "rank": 2.5
+    }
+   ]
   },
   "401878731": {
    "league": "Premier League",
