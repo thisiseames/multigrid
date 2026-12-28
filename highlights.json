@@ -1,5 +1,5 @@
 {
- "updated": 1798432337742,
+ "updated": 1798433958772,
  "games": {
   "401873140": {
    "league": "NFL",
@@ -247,6 +247,13 @@
      "rank": 2.5
     }
    ]
+  },
+  "401873154": {
+   "league": "NFL",
+   "title": "Cowboys 24–30 Jaguars",
+   "start": 1798420800000,
+   "sources": "feeds",
+   "videos": []
   },
   "401878731": {
    "league": "Premier League",
@@ -892,14 +899,26 @@
    "title": "Clippers 117–119 76ers",
    "start": 1798423200000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "9BGDAuHr2FI",
+     "title": "76ERS at CLIPPERS | FULL GAME HIGHLIGHTS | December 27, 2026",
+     "rank": 3.5
+    }
+   ]
   },
   "401910206": {
    "league": "NBA",
    "title": "Lakers 110–98 Grizzlies",
    "start": 1798423200000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "bQ8o8fLQUL4",
+     "title": "GRIZZLIES at LAKERS | FULL GAME HIGHLIGHTS | December 27, 2026",
+     "rank": 3.5
+    }
+   ]
   }
  },
  "clubs": {
