@@ -1,5 +1,5 @@
 {
- "updated": 1798404786591,
+ "updated": 1798448406194,
  "team": "Man Utd",
  "fx": 0.83718,
  "players": [
@@ -2397,16 +2397,16 @@
   },
   "pl": {
    "goals": 78,
-   "assists": 76,
-   "ga": 154,
+   "assists": 77,
+   "ga": 155,
    "goalsRank": 9,
    "assistsRank": 4,
    "gaRank": 4
   },
   "all": {
    "goals": 118,
-   "assists": 115,
-   "ga": 233,
+   "assists": 116,
+   "ga": 234,
    "goalsRank": 20,
    "assistsRank": 4,
    "gaRank": 4
@@ -2584,7 +2584,7 @@
      {
       "rank": 4,
       "name": "Bruno Fernandes",
-      "value": 115
+      "value": 116
      },
      {
       "rank": 5,
@@ -2639,8 +2639,8 @@
      {
       "rank": 4,
       "name": "Bruno Fernandes",
-      "value": 233,
-      "detail": "118G 115A"
+      "value": 234,
+      "detail": "118G 116A"
      },
      {
       "rank": 5,
@@ -2784,7 +2784,7 @@
      {
       "rank": 4,
       "name": "Bruno Fernandes",
-      "value": 76
+      "value": 77
      },
      {
       "rank": 5,
@@ -2819,8 +2819,8 @@
      {
       "rank": 4,
       "name": "Bruno Fernandes",
-      "value": 154,
-      "detail": "78G 76A"
+      "value": 155,
+      "detail": "78G 77A"
      },
      {
       "rank": 5,
@@ -3403,10 +3403,10 @@
      {
       "rank": 13,
       "name": "Bruno Fernandes",
-      "value": 76
+      "value": 77
      },
      {
-      "rank": 13,
+      "rank": 14,
       "name": "Teddy Sheringham",
       "value": 76
      },
@@ -4037,8 +4037,8 @@
      {
       "rank": 33,
       "name": "Bruno Fernandes",
-      "value": 154,
-      "detail": "78G 76A"
+      "value": 155,
+      "detail": "78G 77A"
      },
      {
       "rank": 34,
@@ -4447,8 +4447,8 @@
   },
   "league": {
    "goals": 78,
-   "assists": 76,
-   "ga": 154,
+   "assists": 77,
+   "ga": 155,
    "goalsRank": 66,
    "assistsRank": 13,
    "gaRank": 33
