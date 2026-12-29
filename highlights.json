@@ -1,5 +1,5 @@
 {
- "updated": 1798581451824,
+ "updated": 1798583018818,
  "games": {
   "401873143": {
    "league": "NFL",
@@ -366,12 +366,31 @@
    "title": "Spurs 1–1 Brighton",
    "start": 1798572600000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "_RcAi7cEMXE",
+     "title": "Tottenham Hotspur vs. Brighton | PREMIER LEAGUE HIGHLIGHTS | Week 18 | Fubo Canada",
+     "rank": 3.5
+    }
+   ]
   },
   "401879190": {
    "league": "Premier League",
    "title": "Hull 0–5 Leeds",
    "start": 1798572600000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "68IHP3aT8JQ",
+     "title": "Hull City vs. Leeds United | PREMIER LEAGUE HIGHLIGHTS | Week 18 | Fubo Canada",
+     "rank": 3.5
+    }
+   ]
+  },
+  "401879192": {
+   "league": "Premier League",
+   "title": "Everton 0–0 Man City",
+   "start": 1798575300000,
    "sources": "feeds",
    "videos": []
   },
@@ -431,24 +450,6 @@
      "id": "uu24vJMDNr4",
      "title": "Sadiki Rocket 🚀 | Everton 0-2 Sunderland AFC | Premier League Highlights",
      "rank": 2
-    }
-   ]
-  },
-  "401909099": {
-   "league": "NBA",
-   "title": "Lakers 104–126 76ers",
-   "start": 1798236000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "QKiTnGirLyQ",
-     "title": "76ERS at LAKERS | FULL GAME HIGHLIGHTS | December 25, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "q2JluYylezo",
-     "title": "EXTENDED: 76ERS at LAKERS | FULL GAME HIGHLIGHTS | December 25, 2026",
-     "rank": 3.5
     }
    ]
   },
@@ -1380,12 +1381,6 @@
     "id": "hlJkZMvIHo0",
     "title": "Harry Maguire & Youri Tielemans react to Man Utd's huge win over Nottingham Forest",
     "published": 1798397153000,
-    "source": "Sky Sports Premier League"
-   },
-   {
-    "id": "zAGtb7-0RB8",
-    "title": "Rashford stunner as Man Utd out of bottom three! 🔥 | Man Utd 2-0 Forest | Premier League Highlights",
-    "published": 1798397064000,
     "source": "Sky Sports Premier League"
    },
    {
