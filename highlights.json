@@ -1,24 +1,6 @@
 {
- "updated": 1798565652732,
+ "updated": 1798568788297,
  "games": {
-  "401873141": {
-   "league": "NFL",
-   "title": "Bears 21–19 Packers",
-   "start": 1798221600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "Axi2ZDD1OlE",
-     "title": "Green Bay Packers vs. Chicago Bears Game Highlights | 2026 NFL Season Week 16",
-     "rank": 3.5
-    },
-    {
-     "id": "_xCB0Ii3mJU",
-     "title": "Chicago Bears Highlights vs. Green Bay Packers | 2026 Regular Season Week 16",
-     "rank": 1
-    }
-   ]
-  },
   "401873142": {
    "league": "NFL",
    "title": "Broncos 20–24 Bills",
@@ -1212,6 +1194,12 @@
  },
  "club": {
   "360": [
+   {
+    "id": "CqOFTAF1O9Y",
+    "title": "BIG WINNERS, LOSERS & CONTROVERSY OF 2026 IN BOXING...",
+    "published": 1798567200000,
+    "source": "DR Sports"
+   },
    {
     "id": "d6lBVbLYJxc",
     "title": "Can We Ever ACTUALLY Get Excited As Manchester United Fans?! | Uncensored",
