@@ -1,19 +1,6 @@
 {
- "updated": 1798505578238,
+ "updated": 1798507849658,
  "games": {
-  "401873140": {
-   "league": "NFL",
-   "title": "Eagles 13–17 Texans",
-   "start": 1798161300000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "RgYkDUNpU20",
-     "title": "Houston Texans vs Philadelphia Eagles Game Highlights | 2026 NFL Season Week 16",
-     "rank": 3.5
-    }
-   ]
-  },
   "401873141": {
    "league": "NFL",
    "title": "Bears 21–19 Packers",
@@ -1165,7 +1152,7 @@
   "360": [
    {
     "id": "c02o4xiBRKk",
-    "title": "Man Utd 2-0 Nott’m Forest | Extended Highlights",
+    "title": "Man Utd 2-0 Nottingham Forest | Extended Highlights",
     "published": 1798502411000,
     "source": "Man Utd"
    },
@@ -1273,7 +1260,7 @@
    },
    {
     "id": "ndTP6hbgmmY",
-    "title": "Man Utd 2-0 Nott'm Forest | Highlights",
+    "title": "Man Utd 2-0 Nottingham Forest | Highlights",
     "published": 1798408835000,
     "source": "Man Utd"
    },
@@ -1291,7 +1278,7 @@
    },
    {
     "id": "FLGEfNKk4l4",
-    "title": "Mauricio Pochettino Post-Nott’m Forest | Press Conference",
+    "title": "Mauricio Pochettino Post-Nottingham Forest | Press Conference",
     "published": 1798403469000,
     "source": "Man Utd"
    },
