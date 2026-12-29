@@ -1,5 +1,5 @@
 {
- "updated": 1798562476631,
+ "updated": 1798573575838,
  "team": "Man Utd",
  "fx": 0.83415,
  "players": [
@@ -3135,17 +3135,17 @@
      },
      {
       "rank": 59,
+      "name": "Dominic Calvert-Lewin",
+      "value": 82
+     },
+     {
+      "rank": 59,
       "name": "Riyad Mahrez",
       "value": 82
      },
      {
-      "rank": 61,
+      "rank": 62,
       "name": "Craig Bellamy",
-      "value": 81
-     },
-     {
-      "rank": 61,
-      "name": "Dominic Calvert-Lewin",
       "value": 81
      },
      {
@@ -4415,8 +4415,8 @@
      {
       "rank": 96,
       "name": "Dominic Calvert-Lewin",
-      "value": 98,
-      "detail": "81G 17A"
+      "value": 99,
+      "detail": "82G 17A"
      },
      {
       "rank": 97,

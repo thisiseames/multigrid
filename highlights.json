@@ -1,5 +1,5 @@
 {
- "updated": 1798571973538,
+ "updated": 1798573565564,
  "games": {
   "401873142": {
    "league": "NFL",
@@ -435,24 +435,6 @@
      "id": "uu24vJMDNr4",
      "title": "Sadiki Rocket 🚀 | Everton 0-2 Sunderland AFC | Premier League Highlights",
      "rank": 2
-    }
-   ]
-  },
-  "401909098": {
-   "league": "NBA",
-   "title": "Celtics 131–85 Heat",
-   "start": 1798227000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "NNoLVwN4LG4",
-     "title": "HEAT at CELTICS | FULL GAME HIGHLIGHTS | December 25, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "uwOSDhIGKWY",
-     "title": "EXTENDED: HEAT at CELTICS | FULL GAME HIGHLIGHTS | December 25, 2026",
-     "rank": 3.5
     }
    ]
   },
