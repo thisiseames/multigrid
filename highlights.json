@@ -1,5 +1,5 @@
 {
- "updated": 1798518998560,
+ "updated": 1798520574537,
  "games": {
   "401873141": {
    "league": "NFL",
@@ -955,21 +955,39 @@
    "title": "Raptors 108–95 Pelicans",
    "start": 1798504200000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "FBU8gL_wagc",
+     "title": "PELICANS at RAPTORS | FULL GAME HIGHLIGHTS | December 28, 2026",
+     "rank": 3.5
+    }
+   ]
   },
   "401910208": {
    "league": "NBA",
    "title": "Celtics 134–120 Cavaliers",
    "start": 1798506000000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "OQNqbLw-ufE",
+     "title": "CAVALIERS at CELTICS | FULL GAME HIGHLIGHTS | December 28, 2026",
+     "rank": 3.5
+    }
+   ]
   },
   "401910209": {
    "league": "NBA",
    "title": "Suns 110–107 Warriors",
    "start": 1798509600000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "jdubmMyv2v4",
+     "title": "WARRIORS at SUNS | FULL GAME HIGHLIGHTS | December 28, 2026",
+     "rank": 3.5
+    }
+   ]
   }
  },
  "clubs": {
