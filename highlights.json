@@ -1,5 +1,5 @@
 {
- "updated": 1798528454072,
+ "updated": 1798530015208,
  "games": {
   "401873141": {
    "league": "NFL",
@@ -988,14 +988,14 @@
      "rank": 3.5
     },
     {
+     "id": "ZFcFWPrkXK4",
+     "title": "EXTENDED: WARRIORS at SUNS | FULL GAME HIGHLIGHTS | December 28, 2026",
+     "rank": 3.5
+    },
+    {
      "id": "uCy0oKN3rF4",
      "title": "Phoenix Suns beat Golden State Warriors 110-107 | Game Highlights 12-28-26",
      "rank": 2.5
-    },
-    {
-     "id": "l8aYjiAF-3o",
-     "title": "Devin Booker DROPS 32 PTS in a Suns Win | Player Highlights vs Golden State Warriors",
-     "rank": 1
     }
    ]
   },
@@ -1004,7 +1004,18 @@
    "title": "Nuggets 101–113 Timberwolves",
    "start": 1798515000000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "2gYxDCWaUQs",
+     "title": "TIMBERWOLVES at NUGGETS | FULL GAME HIGHLIGHTS | December 28, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "uv860NUgHhQ",
+     "title": "Nikola Jokić 32 Points | Game Highlights DEN vs. MIN",
+     "rank": 1
+    }
+   ]
   }
  },
  "clubs": {
