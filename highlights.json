@@ -1,24 +1,6 @@
 {
- "updated": 1798592549501,
+ "updated": 1798594131251,
  "games": {
-  "401873143": {
-   "league": "NFL",
-   "title": "Seahawks 20–13 Rams",
-   "start": 1798247700000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "4S-OBlE3pSU",
-     "title": "Los Angeles Rams vs Seattle Seahawks Game Highlights | 2026 NFL Season Week 16 Christmas Day",
-     "rank": 3.5
-    },
-    {
-     "id": "qPtm5VQ7nVI",
-     "title": "Myles Garrett, Trent McDuffie, Matthew Stafford, Blake Corum & Kobie Turner Recap Seahawks Matchup",
-     "rank": 1.5
-    }
-   ]
-  },
   "401873144": {
    "league": "NFL",
    "title": "Steelers 6–16 Panthers",
