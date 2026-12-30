@@ -1,5 +1,5 @@
 {
- "updated": 1798656187987,
+ "updated": 1798661001834,
  "team": "Man Utd",
  "fx": 0.83448,
  "players": [
@@ -23,17 +23,6 @@
    "points": 0,
    "recent": [
     {
-     "round": 13,
-     "opponent": "NEW",
-     "home": false,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-12-02"
-    },
-    {
      "round": 14,
      "opponent": "COV",
      "home": true,
@@ -76,6 +65,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-27"
+    },
+    {
+     "round": 18,
+     "opponent": "SUN",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-12-30"
     }
    ]
   },
@@ -99,17 +99,6 @@
    "points": 0,
    "recent": [
     {
-     "round": 13,
-     "opponent": "NEW",
-     "home": false,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-12-02"
-    },
-    {
      "round": 14,
      "opponent": "COV",
      "home": true,
@@ -152,6 +141,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-27"
+    },
+    {
+     "round": 18,
+     "opponent": "SUN",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-12-30"
     }
    ]
   },
@@ -169,22 +169,11 @@
    "status": "a",
    "news": "",
    "chance": null,
-   "minutes": 1530,
+   "minutes": 1559,
    "goals": 0,
    "assists": 0,
-   "points": 38,
+   "points": 39,
    "recent": [
-    {
-     "round": 13,
-     "opponent": "NEW",
-     "home": false,
-     "minutes": 90,
-     "goals": 0,
-     "assists": 0,
-     "points": 1,
-     "bonus": 0,
-     "date": "2026-12-02"
-    },
     {
      "round": 14,
      "opponent": "COV",
@@ -228,6 +217,17 @@
      "points": 7,
      "bonus": 0,
      "date": "2026-12-27"
+    },
+    {
+     "round": 18,
+     "opponent": "SUN",
+     "home": true,
+     "minutes": 25,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-12-30"
     }
    ]
   },
@@ -250,17 +250,6 @@
    "assists": 0,
    "points": 0,
    "recent": [
-    {
-     "round": 13,
-     "opponent": "NEW",
-     "home": false,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-12-02"
-    },
     {
      "round": 14,
      "opponent": "COV",
@@ -304,6 +293,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-27"
+    },
+    {
+     "round": 18,
+     "opponent": "SUN",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-12-30"
     }
    ]
   },
@@ -358,6 +358,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-27"
+    },
+    {
+     "round": 18,
+     "opponent": "SUN",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-12-30"
     }
    ]
   },
@@ -380,17 +391,6 @@
    "assists": 1,
    "points": 27,
    "recent": [
-    {
-     "round": 13,
-     "opponent": "NEW",
-     "home": false,
-     "minutes": 15,
-     "goals": 0,
-     "assists": 0,
-     "points": 1,
-     "bonus": 0,
-     "date": "2026-12-02"
-    },
     {
      "round": 14,
      "opponent": "COV",
@@ -434,6 +434,17 @@
      "points": 1,
      "bonus": 0,
      "date": "2026-12-27"
+    },
+    {
+     "round": 18,
+     "opponent": "SUN",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-12-30"
     }
    ]
   },
@@ -456,17 +467,6 @@
    "assists": 0,
    "points": 7,
    "recent": [
-    {
-     "round": 13,
-     "opponent": "NEW",
-     "home": false,
-     "minutes": 80,
-     "goals": 0,
-     "assists": 0,
-     "points": 3,
-     "bonus": 0,
-     "date": "2026-12-02"
-    },
     {
      "round": 14,
      "opponent": "COV",
@@ -510,6 +510,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-27"
+    },
+    {
+     "round": 18,
+     "opponent": "SUN",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-12-30"
     }
    ]
   },
@@ -532,17 +543,6 @@
    "assists": 0,
    "points": 6,
    "recent": [
-    {
-     "round": 13,
-     "opponent": "NEW",
-     "home": false,
-     "minutes": 9,
-     "goals": 0,
-     "assists": 0,
-     "points": 1,
-     "bonus": 0,
-     "date": "2026-12-02"
-    },
     {
      "round": 14,
      "opponent": "COV",
@@ -586,6 +586,17 @@
      "points": 1,
      "bonus": 0,
      "date": "2026-12-27"
+    },
+    {
+     "round": 18,
+     "opponent": "SUN",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-12-30"
     }
    ]
   },
@@ -603,22 +614,11 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 1359,
+   "minutes": 1388,
    "goals": 0,
    "assists": 2,
-   "points": 30,
+   "points": 31,
    "recent": [
-    {
-     "round": 13,
-     "opponent": "NEW",
-     "home": false,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-12-02"
-    },
     {
      "round": 14,
      "opponent": "COV",
@@ -662,6 +662,17 @@
      "points": 5,
      "bonus": 0,
      "date": "2026-12-27"
+    },
+    {
+     "round": 18,
+     "opponent": "SUN",
+     "home": true,
+     "minutes": 23,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-12-30"
     }
    ]
   },
@@ -684,17 +695,6 @@
    "assists": 0,
    "points": 10,
    "recent": [
-    {
-     "round": 13,
-     "opponent": "NEW",
-     "home": false,
-     "minutes": 74,
-     "goals": 0,
-     "assists": 0,
-     "points": 2,
-     "bonus": 0,
-     "date": "2026-12-02"
-    },
     {
      "round": 14,
      "opponent": "COV",
@@ -738,6 +738,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-27"
+    },
+    {
+     "round": 18,
+     "opponent": "SUN",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-12-30"
     }
    ]
   },
@@ -755,22 +766,11 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 436,
+   "minutes": 465,
    "goals": 0,
    "assists": 1,
-   "points": 18,
+   "points": 19,
    "recent": [
-    {
-     "round": 13,
-     "opponent": "NEW",
-     "home": false,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-12-02"
-    },
     {
      "round": 14,
      "opponent": "COV",
@@ -814,6 +814,17 @@
      "points": 8,
      "bonus": 2,
      "date": "2026-12-27"
+    },
+    {
+     "round": 18,
+     "opponent": "SUN",
+     "home": true,
+     "minutes": 21,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-12-30"
     }
    ]
   },
@@ -857,6 +868,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-27"
+    },
+    {
+     "round": 18,
+     "opponent": "SUN",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-12-30"
     }
    ]
   },
@@ -874,22 +896,11 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 875,
+   "minutes": 904,
    "goals": 1,
    "assists": 1,
-   "points": 28,
+   "points": 29,
    "recent": [
-    {
-     "round": 13,
-     "opponent": "NEW",
-     "home": false,
-     "minutes": 90,
-     "goals": 1,
-     "assists": 0,
-     "points": 7,
-     "bonus": 0,
-     "date": "2026-12-02"
-    },
     {
      "round": 14,
      "opponent": "COV",
@@ -933,6 +944,17 @@
      "points": 6,
      "bonus": 0,
      "date": "2026-12-27"
+    },
+    {
+     "round": 18,
+     "opponent": "SUN",
+     "home": true,
+     "minutes": 29,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-12-30"
     }
    ]
   },
@@ -956,17 +978,6 @@
    "points": 12,
    "recent": [
     {
-     "round": 13,
-     "opponent": "NEW",
-     "home": false,
-     "minutes": 90,
-     "goals": 0,
-     "assists": 0,
-     "points": 3,
-     "bonus": 0,
-     "date": "2026-12-02"
-    },
-    {
      "round": 14,
      "opponent": "COV",
      "home": true,
@@ -1009,6 +1020,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-27"
+    },
+    {
+     "round": 18,
+     "opponent": "SUN",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-12-30"
     }
    ]
   },
@@ -1032,17 +1054,6 @@
    "points": 13,
    "recent": [
     {
-     "round": 13,
-     "opponent": "NEW",
-     "home": false,
-     "minutes": 60,
-     "goals": 0,
-     "assists": 0,
-     "points": 2,
-     "bonus": 0,
-     "date": "2026-12-02"
-    },
-    {
      "round": 14,
      "opponent": "COV",
      "home": true,
@@ -1085,6 +1096,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-27"
+    },
+    {
+     "round": 18,
+     "opponent": "SUN",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-12-30"
     }
    ]
   },
@@ -1102,22 +1124,11 @@
    "status": "a",
    "news": "",
    "chance": null,
-   "minutes": 582,
+   "minutes": 611,
    "goals": 0,
    "assists": 0,
-   "points": 19,
+   "points": 20,
    "recent": [
-    {
-     "round": 13,
-     "opponent": "NEW",
-     "home": false,
-     "minutes": 15,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-12-02"
-    },
     {
      "round": 14,
      "opponent": "COV",
@@ -1161,6 +1172,17 @@
      "points": 1,
      "bonus": 0,
      "date": "2026-12-27"
+    },
+    {
+     "round": 18,
+     "opponent": "SUN",
+     "home": true,
+     "minutes": 30,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-12-30"
     }
    ]
   },
@@ -1178,22 +1200,11 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 1440,
+   "minutes": 1469,
    "goals": 7,
    "assists": 5,
-   "points": 92,
+   "points": 91,
    "recent": [
-    {
-     "round": 13,
-     "opponent": "NEW",
-     "home": false,
-     "minutes": 90,
-     "goals": 0,
-     "assists": 0,
-     "points": 1,
-     "bonus": 0,
-     "date": "2026-12-02"
-    },
     {
      "round": 14,
      "opponent": "COV",
@@ -1237,6 +1248,17 @@
      "points": 6,
      "bonus": 1,
      "date": "2026-12-27"
+    },
+    {
+     "round": 18,
+     "opponent": "SUN",
+     "home": true,
+     "minutes": 30,
+     "goals": 0,
+     "assists": 0,
+     "points": -1,
+     "bonus": 0,
+     "date": "2026-12-30"
     }
    ]
   },
@@ -1260,17 +1282,6 @@
    "points": 8,
    "recent": [
     {
-     "round": 13,
-     "opponent": "NEW",
-     "home": false,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-12-02"
-    },
-    {
      "round": 14,
      "opponent": "COV",
      "home": true,
@@ -1313,6 +1324,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-27"
+    },
+    {
+     "round": 18,
+     "opponent": "SUN",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-12-30"
     }
    ]
   },
@@ -1336,17 +1358,6 @@
    "points": 0,
    "recent": [
     {
-     "round": 13,
-     "opponent": "NEW",
-     "home": false,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-12-02"
-    },
-    {
      "round": 14,
      "opponent": "COV",
      "home": true,
@@ -1389,6 +1400,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-27"
+    },
+    {
+     "round": 18,
+     "opponent": "SUN",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-12-30"
     }
    ]
   },
@@ -1411,17 +1433,6 @@
    "assists": 4,
    "points": 63,
    "recent": [
-    {
-     "round": 13,
-     "opponent": "NEW",
-     "home": false,
-     "minutes": 29,
-     "goals": 0,
-     "assists": 0,
-     "points": 1,
-     "bonus": 0,
-     "date": "2026-12-02"
-    },
     {
      "round": 14,
      "opponent": "COV",
@@ -1465,6 +1476,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-27"
+    },
+    {
+     "round": 18,
+     "opponent": "SUN",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-12-30"
     }
    ]
   },
@@ -1482,22 +1504,11 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 534,
+   "minutes": 563,
    "goals": 1,
    "assists": 2,
-   "points": 33,
+   "points": 34,
    "recent": [
-    {
-     "round": 13,
-     "opponent": "NEW",
-     "home": false,
-     "minutes": 45,
-     "goals": 0,
-     "assists": 0,
-     "points": 1,
-     "bonus": 0,
-     "date": "2026-12-02"
-    },
     {
      "round": 14,
      "opponent": "COV",
@@ -1541,6 +1552,17 @@
      "points": 5,
      "bonus": 0,
      "date": "2026-12-27"
+    },
+    {
+     "round": 18,
+     "opponent": "SUN",
+     "home": true,
+     "minutes": 20,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-12-30"
     }
    ]
   },
@@ -1564,17 +1586,6 @@
    "points": 0,
    "recent": [
     {
-     "round": 13,
-     "opponent": "NEW",
-     "home": false,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-12-02"
-    },
-    {
      "round": 14,
      "opponent": "COV",
      "home": true,
@@ -1617,6 +1628,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-27"
+    },
+    {
+     "round": 18,
+     "opponent": "SUN",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-12-30"
     }
    ]
   },
@@ -1640,17 +1662,6 @@
    "points": 0,
    "recent": [
     {
-     "round": 13,
-     "opponent": "NEW",
-     "home": false,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-12-02"
-    },
-    {
      "round": 14,
      "opponent": "COV",
      "home": true,
@@ -1693,6 +1704,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-27"
+    },
+    {
+     "round": 18,
+     "opponent": "SUN",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-12-30"
     }
    ]
   },
@@ -1715,17 +1737,6 @@
    "assists": 0,
    "points": 7,
    "recent": [
-    {
-     "round": 13,
-     "opponent": "NEW",
-     "home": false,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-12-02"
-    },
     {
      "round": 14,
      "opponent": "COV",
@@ -1769,6 +1780,17 @@
      "points": 1,
      "bonus": 0,
      "date": "2026-12-27"
+    },
+    {
+     "round": 18,
+     "opponent": "SUN",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-12-30"
     }
    ]
   },
@@ -1786,22 +1808,11 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 1027,
+   "minutes": 1056,
    "goals": 0,
    "assists": 1,
-   "points": 49,
+   "points": 50,
    "recent": [
-    {
-     "round": 13,
-     "opponent": "NEW",
-     "home": false,
-     "minutes": 90,
-     "goals": 0,
-     "assists": 0,
-     "points": 5,
-     "bonus": 1,
-     "date": "2026-12-02"
-    },
     {
      "round": 14,
      "opponent": "COV",
@@ -1845,6 +1856,17 @@
      "points": 5,
      "bonus": 0,
      "date": "2026-12-27"
+    },
+    {
+     "round": 18,
+     "opponent": "SUN",
+     "home": true,
+     "minutes": 30,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-12-30"
     }
    ]
   },
@@ -1862,22 +1884,11 @@
    "status": "a",
    "news": "",
    "chance": null,
-   "minutes": 1324,
+   "minutes": 1353,
    "goals": 5,
-   "assists": 2,
-   "points": 65,
+   "assists": 3,
+   "points": 70,
    "recent": [
-    {
-     "round": 13,
-     "opponent": "NEW",
-     "home": false,
-     "minutes": 45,
-     "goals": 0,
-     "assists": 1,
-     "points": 4,
-     "bonus": 0,
-     "date": "2026-12-02"
-    },
     {
      "round": 14,
      "opponent": "COV",
@@ -1921,6 +1932,17 @@
      "points": 3,
      "bonus": 0,
      "date": "2026-12-27"
+    },
+    {
+     "round": 18,
+     "opponent": "SUN",
+     "home": true,
+     "minutes": 30,
+     "goals": 0,
+     "assists": 1,
+     "points": 5,
+     "bonus": 2,
+     "date": "2026-12-30"
     }
    ]
   },
@@ -1935,25 +1957,14 @@
    "contract": "2028-06-30",
    "value": "€20.00M",
    "photo": "https://resources.premierleague.com/premierleague/photos/players/110x140/p184341.png",
-   "status": "d",
-   "news": "Unspecified injury - 75% chance of playing",
-   "chance": 75,
+   "status": "i",
+   "news": "Unspecified injury - Unknown return date",
+   "chance": 0,
    "minutes": 511,
    "goals": 0,
    "assists": 1,
    "points": 20,
    "recent": [
-    {
-     "round": 13,
-     "opponent": "NEW",
-     "home": false,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-12-02"
-    },
     {
      "round": 14,
      "opponent": "COV",
@@ -1997,6 +2008,17 @@
      "points": 6,
      "bonus": 0,
      "date": "2026-12-27"
+    },
+    {
+     "round": 18,
+     "opponent": "SUN",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-12-30"
     }
    ]
   },
@@ -2014,22 +2036,11 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 574,
-   "goals": 1,
+   "minutes": 603,
+   "goals": 2,
    "assists": 2,
-   "points": 30,
+   "points": 39,
    "recent": [
-    {
-     "round": 13,
-     "opponent": "NEW",
-     "home": false,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-12-02"
-    },
     {
      "round": 14,
      "opponent": "COV",
@@ -2073,6 +2084,17 @@
      "points": 11,
      "bonus": 3,
      "date": "2026-12-27"
+    },
+    {
+     "round": 18,
+     "opponent": "SUN",
+     "home": true,
+     "minutes": 30,
+     "goals": 1,
+     "assists": 0,
+     "points": 9,
+     "bonus": 3,
+     "date": "2026-12-30"
     }
    ]
   },
@@ -2090,22 +2112,11 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 1136,
+   "minutes": 1165,
    "goals": 2,
    "assists": 1,
-   "points": 56,
+   "points": 57,
    "recent": [
-    {
-     "round": 13,
-     "opponent": "NEW",
-     "home": false,
-     "minutes": 74,
-     "goals": 0,
-     "assists": 0,
-     "points": 3,
-     "bonus": 1,
-     "date": "2026-12-02"
-    },
     {
      "round": 14,
      "opponent": "COV",
@@ -2149,6 +2160,17 @@
      "points": 9,
      "bonus": 1,
      "date": "2026-12-27"
+    },
+    {
+     "round": 18,
+     "opponent": "SUN",
+     "home": true,
+     "minutes": 30,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2026-12-30"
     }
    ]
   },
@@ -2172,17 +2194,6 @@
    "points": 0,
    "recent": [
     {
-     "round": 13,
-     "opponent": "NEW",
-     "home": false,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-12-02"
-    },
-    {
      "round": 14,
      "opponent": "COV",
      "home": true,
@@ -2225,6 +2236,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-27"
+    },
+    {
+     "round": 18,
+     "opponent": "SUN",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-12-30"
     }
    ]
   },
@@ -2248,17 +2270,6 @@
    "points": 8,
    "recent": [
     {
-     "round": 13,
-     "opponent": "NEW",
-     "home": false,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-12-02"
-    },
-    {
      "round": 14,
      "opponent": "COV",
      "home": true,
@@ -2301,6 +2312,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-27"
+    },
+    {
+     "round": 18,
+     "opponent": "SUN",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-12-30"
     }
    ]
   },
@@ -2323,17 +2345,6 @@
    "assists": 0,
    "points": 19,
    "recent": [
-    {
-     "round": 13,
-     "opponent": "NEW",
-     "home": false,
-     "minutes": 90,
-     "goals": 0,
-     "assists": 0,
-     "points": 3,
-     "bonus": 1,
-     "date": "2026-12-02"
-    },
     {
      "round": 14,
      "opponent": "COV",
@@ -2377,6 +2388,17 @@
      "points": 1,
      "bonus": 0,
      "date": "2026-12-27"
+    },
+    {
+     "round": 18,
+     "opponent": "SUN",
+     "home": true,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2026-12-30"
     }
    ]
   }
@@ -3060,6 +3082,11 @@
      },
      {
       "rank": 44,
+      "name": "Marcus Rashford",
+      "value": 91
+     },
+     {
+      "rank": 44,
       "name": "Ole Gunnar Solskjær",
       "value": 91
      },
@@ -3069,17 +3096,12 @@
       "value": 91
      },
      {
-      "rank": 47,
+      "rank": 48,
       "name": "Olivier Giroud",
       "value": 90
      },
      {
-      "rank": 47,
-      "name": "Marcus Rashford",
-      "value": 90
-     },
-     {
-      "rank": 47,
+      "rank": 48,
       "name": "Danny Welbeck",
       "value": 90
      },
@@ -3260,26 +3282,26 @@
      },
      {
       "rank": 85,
+      "name": "Harvey Barnes",
+      "value": 66
+     },
+     {
+      "rank": 85,
       "name": "Paolo Di Canio",
       "value": 66
      },
      {
-      "rank": 86,
+      "rank": 87,
       "name": "Jarrod Bowen",
       "value": 65
      },
      {
-      "rank": 87,
-      "name": "Harvey Barnes",
-      "value": 64
-     },
-     {
-      "rank": 87,
+      "rank": 88,
       "name": "Mark Hughes",
       "value": 64
      },
      {
-      "rank": 87,
+      "rank": 88,
       "name": "Alexander Isak",
       "value": 64
      },
@@ -4113,16 +4135,16 @@
       "detail": "113G 22A"
      },
      {
-      "rank": 46,
+      "rank": 45,
+      "name": "Marcus Rashford",
+      "value": 135,
+      "detail": "91G 44A"
+     },
+     {
+      "rank": 47,
       "name": "Dimitar Berbatov",
       "value": 134,
       "detail": "94G 40A"
-     },
-     {
-      "rank": 46,
-      "name": "Marcus Rashford",
-      "value": 134,
-      "detail": "90G 44A"
      },
      {
       "rank": 48,
@@ -4390,24 +4412,24 @@
      },
      {
       "rank": 92,
+      "name": "Harvey Barnes",
+      "value": 102,
+      "detail": "66G 36A"
+     },
+     {
+      "rank": 93,
       "name": "Michail Antonio",
       "value": 101,
       "detail": "68G 33A"
      },
      {
-      "rank": 92,
+      "rank": 93,
       "name": "Gianfranco Zola",
       "value": 101,
       "detail": "59G 42A"
      },
      {
-      "rank": 94,
-      "name": "Harvey Barnes",
-      "value": 100,
-      "detail": "64G 36A"
-     },
-     {
-      "rank": 94,
+      "rank": 95,
       "name": "Steve McManaman",
       "value": 100,
       "detail": "41G 59A"

@@ -1,5 +1,5 @@
 {
- "updated": 1798659331022,
+ "updated": 1798660958621,
  "games": {
   "401873144": {
    "league": "NFL",
@@ -218,24 +218,6 @@
     {
      "id": "rx1GOtYjOzI",
      "title": "New York Giants vs Detroit Lions Game Highlights | 2026 NFL Season Week 16",
-     "rank": 3.5
-    }
-   ]
-  },
-  "401878732": {
-   "league": "Premier League",
-   "title": "Newcastle 1–2 Man City",
-   "start": 1798315200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "uIzFETLtqDA",
-     "title": "Newcastle United vs. Manchester City | PREMIER LEAGUE HIGHLIGHTS | Week 17 | Fubo Canada",
-     "rank": 3.5
-    },
-    {
-     "id": "Be7AU9Lz2UI",
-     "title": "Manchester United vs. Nottingham Forest | PREMIER LEAGUE HIGHLIGHTS | Week 17 | Fubo Canada",
      "rank": 3.5
     }
    ]
@@ -1176,6 +1158,12 @@
  },
  "club": {
   "360": [
+   {
+    "id": "Xi9T7xC1nMc",
+    "title": "‘THAT’S HOW YOU DO IT!’: Marcus Rashford blasts Man United in front of Sunderland | Premier League",
+    "published": 1798660306000,
+    "source": "NBC Sports"
+   },
    {
     "id": "DzafJiXlCEA",
     "title": "Gary Neville discusses Marcus Rashford's future & reflects on Man Utd 2-0 Nottingham Forest",
