@@ -1,5 +1,5 @@
 {
-  "updated": 1798570170000,
+  "updated": 1798591050000,
   "country": "ca",
   "shows": [
     {
@@ -31,6 +31,15 @@
     },
     {
       "rank": 4,
+      "id": "1112425552",
+      "name": "Spittin Chiclets",
+      "author": "Barstool Sports",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/bf/ee/de/bfeedeee-11a2-6eda-c42b-e2d2abf631fd/mza_18403270500742374126.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/spittin-chiclets/id1112425552",
+      "genre": "Sports"
+    },
+    {
+      "rank": 5,
       "id": "1537788786",
       "name": "The Rest Is History",
       "author": "Goalhanger",
@@ -39,7 +48,7 @@
       "genre": "History"
     },
     {
-      "rank": 5,
+      "rank": 6,
       "id": "1332150124",
       "name": "32 Thoughts: The Podcast",
       "author": "Sportsnet",
@@ -48,31 +57,22 @@
       "genre": "Sports"
     },
     {
-      "rank": 6,
+      "rank": 7,
+      "id": "1439621628",
+      "name": "Front Burner",
+      "author": "CBC",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b5/46/ed/b546edf2-9cd4-8464-850d-92af5b75e371/mza_1251446280715167527.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/front-burner/id1439621628",
+      "genre": "News"
+    },
+    {
+      "rank": 8,
       "id": "360084272",
       "name": "The Joe Rogan Experience",
       "author": "Joe Rogan",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/ed/2c/28/ed2c28d6-d22d-e888-f961-03c8f0e54998/mza_14998430693762801306.jpg/600x600bb.jpg",
       "appleUrl": "https://podcasts.apple.com/ca/podcast/the-joe-rogan-experience/id360084272",
       "genre": "Comedy"
-    },
-    {
-      "rank": 7,
-      "id": "1521578868",
-      "name": "SmartLess",
-      "author": "Jason Bateman, Sean Hayes, Will Arnett",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b1/93/5f/b1935f9f-35be-9144-e813-626bd8dabfb4/mza_4132654708551836825.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/smartless/id1521578868",
-      "genre": "Comedy"
-    },
-    {
-      "rank": 8,
-      "id": "987967575",
-      "name": "20/20",
-      "author": "ABC News",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/81/6c/5d/816c5d57-7c3f-3df9-1557-08e17469dfe4/mza_1433648970787567135.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/20-20/id987967575",
-      "genre": "True Crime"
     },
     {
       "rank": 9,
@@ -85,30 +85,30 @@
     },
     {
       "rank": 10,
-      "id": "278981407",
-      "name": "Stuff You Should Know",
-      "author": "iHeartPodcasts",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/aa/82/91/aa82912f-23ee-6f6a-583c-a4e993164d0e/mza_12111158076643383507.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/stuff-you-should-know/id278981407",
-      "genre": "Society & Culture"
+      "id": "1521578868",
+      "name": "SmartLess",
+      "author": "Jason Bateman, Sean Hayes, Will Arnett",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b1/93/5f/b1935f9f-35be-9144-e813-626bd8dabfb4/mza_4132654708551836825.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/smartless/id1521578868",
+      "genre": "Comedy"
     },
     {
       "rank": 11,
-      "id": "1439621628",
-      "name": "Front Burner",
-      "author": "CBC",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b5/46/ed/b546edf2-9cd4-8464-850d-92af5b75e371/mza_1251446280715167527.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/front-burner/id1439621628",
-      "genre": "News"
+      "id": "987967575",
+      "name": "20/20",
+      "author": "ABC News",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/81/6c/5d/816c5d57-7c3f-3df9-1557-08e17469dfe4/mza_1433648970787567135.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/20-20/id987967575",
+      "genre": "True Crime"
     },
     {
       "rank": 12,
-      "id": "1112425552",
-      "name": "Spittin Chiclets",
-      "author": "Barstool Sports",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/bf/ee/de/bfeedeee-11a2-6eda-c42b-e2d2abf631fd/mza_18403270500742374126.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/spittin-chiclets/id1112425552",
-      "genre": "Sports"
+      "id": "1795483480",
+      "name": "Good Hang with Amy Poehler",
+      "author": "The Ringer",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/2b/94/bb/2b94bb6e-44f1-9d57-7748-b7456072806d/mza_1064202164981856225.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/good-hang-with-amy-poehler/id1795483480",
+      "genre": "Comedy"
     },
     {
       "rank": 13,
@@ -121,21 +121,21 @@
     },
     {
       "rank": 14,
+      "id": "278981407",
+      "name": "Stuff You Should Know",
+      "author": "iHeartPodcasts",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/aa/82/91/aa82912f-23ee-6f6a-583c-a4e993164d0e/mza_12111158076643383507.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/stuff-you-should-know/id278981407",
+      "genre": "Society & Culture"
+    },
+    {
+      "rank": 15,
       "id": "965818306",
       "name": "48 Hours",
       "author": "48 Hours",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c8/4f/8f/c84f8fa2-074d-6023-7f31-9c781b80dedc/mza_7616553513239265555.jpeg/600x600bb.jpg",
       "appleUrl": "https://podcasts.apple.com/ca/podcast/48-hours/id965818306",
       "genre": "True Crime"
-    },
-    {
-      "rank": 15,
-      "id": "1510240831",
-      "name": "The MeidasTouch Podcast",
-      "author": "MeidasTouch Network",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/73/32/80/733280d2-330a-2f24-c600-bc1088f9f899/mza_17833502176263457882.jpeg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-meidastouch-podcast/id1510240831",
-      "genre": "News"
     },
     {
       "rank": 16,
@@ -148,12 +148,12 @@
     },
     {
       "rank": 17,
-      "id": "201671138",
-      "name": "This American Life",
-      "author": "This American Life",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b7/73/47/b773474c-0534-4e80-480c-b00aa32f25d4/mza_3756570108403768713.png/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/this-american-life/id201671138",
-      "genre": "Society & Culture"
+      "id": "278657031",
+      "name": "World Report",
+      "author": "CBC",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/82/1b/b4/821bb4d2-2ec3-e731-9ab0-40a79f69dc43/mza_5470566313026055939.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/world-report/id278657031",
+      "genre": "News"
     },
     {
       "rank": 18,
@@ -166,42 +166,24 @@
     },
     {
       "rank": 19,
-      "id": "1795483480",
-      "name": "Good Hang with Amy Poehler",
-      "author": "The Ringer",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/2b/94/bb/2b94bb6e-44f1-9d57-7748-b7456072806d/mza_1064202164981856225.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/good-hang-with-amy-poehler/id1795483480",
-      "genre": "Comedy"
-    },
-    {
-      "rank": 20,
-      "id": "278657031",
-      "name": "World Report",
-      "author": "CBC",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/82/1b/b4/821bb4d2-2ec3-e731-9ab0-40a79f69dc43/mza_5470566313026055939.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/world-report/id278657031",
+      "id": "1510240831",
+      "name": "The MeidasTouch Podcast",
+      "author": "MeidasTouch Network",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/73/32/80/733280d2-330a-2f24-c600-bc1088f9f899/mza_17833502176263457882.jpeg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-meidastouch-podcast/id1510240831",
       "genre": "News"
     },
     {
-      "rank": 21,
-      "id": "1378040733",
-      "name": "Nothing much happens: bedtime stories to help you sleep",
-      "author": "Wellness Loud",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/87/f2/26/87f226c9-77ac-d4fe-6b98-4da2345de5c0/mza_5833691041544808336.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/nothing-much-happens-bedtime-stories-to-help-you-sleep/id1378040733",
-      "genre": "Health & Fitness"
-    },
-    {
-      "rank": 22,
-      "id": "1345682353",
-      "name": "Armchair Expert with Dax Shepard",
-      "author": "Armchair Umbrella",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/f0/13/8f/f0138f4b-8bc3-0a64-2c11-ef566840f60f/mza_3062409012210474882.jpeg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/armchair-expert-with-dax-shepard/id1345682353",
+      "rank": 20,
+      "id": "1536352412",
+      "name": "Giggly Squad",
+      "author": "Hannah Berner & Paige DeSorbo",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/e8/09/a6/e809a65d-03c3-82ce-383b-5586f49acc5b/mza_10887220202918113929.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/giggly-squad/id1536352412",
       "genre": "Comedy"
     },
     {
-      "rank": 23,
+      "rank": 21,
       "id": "1379959217",
       "name": "Morbid",
       "author": "Ash Kelley & Alaina Urquhart",
@@ -210,27 +192,100 @@
       "genre": "True Crime"
     },
     {
-      "rank": 24,
-      "id": "1608813794",
-      "name": "MrBallen Podcast: Strange, Dark & Mysterious Stories",
-      "author": "Ballen Studios",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/a5/9c/8a/a59c8a0a-0cb2-9862-e0d6-7b5ee4e9e157/mza_12554888833857337425.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/mrballen-podcast-strange-dark-mysterious-stories/id1608813794",
-      "genre": "True Crime"
+      "rank": 22,
+      "id": "201671138",
+      "name": "This American Life",
+      "author": "This American Life",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b7/73/47/b773474c-0534-4e80-480c-b00aa32f25d4/mza_3756570108403768713.png/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/this-american-life/id201671138",
+      "genre": "Society & Culture"
     },
     {
-      "rank": 25,
+      "rank": 23,
+      "id": "1345682353",
+      "name": "Armchair Expert with Dax Shepard",
+      "author": "Armchair Umbrella",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/f0/13/8f/f0138f4b-8bc3-0a64-2c11-ef566840f60f/mza_3062409012210474882.jpeg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/armchair-expert-with-dax-shepard/id1345682353",
+      "genre": "Comedy"
+    },
+    {
+      "rank": 24,
       "id": "1438054347",
       "name": "Conan O’Brien Needs A Friend",
       "author": "Team Coco & Earwolf",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c6/02/8a/c6028ab7-bffd-db83-53e4-34a4ea9bef21/mza_16944101310108746053.jpg/600x600bb.jpg",
       "appleUrl": "https://podcasts.apple.com/ca/podcast/conan-obrien-needs-a-friend/id1438054347",
       "genre": "Comedy"
+    },
+    {
+      "rank": 25,
+      "id": "1608813794",
+      "name": "MrBallen Podcast: Strange, Dark & Mysterious Stories",
+      "author": "Ballen Studios",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/a5/9c/8a/a59c8a0a-0cb2-9862-e0d6-7b5ee4e9e157/mza_12554888833857337425.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/mrballen-podcast-strange-dark-mysterious-stories/id1608813794",
+      "genre": "True Crime"
     }
   ],
   "episodes": [
     {
       "rank": 1,
+      "id": "1000809940990",
+      "title": "The U.S. Attack on Cuba",
+      "source": "The Daily",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/59/6e/ab/596eabbd-9842-af71-374f-ea0c86e7d058/mza_12636091433894979260.jpg/600x600bb.jpg",
+      "audio": "https://dts.podtrac.com/redirect.mp3/pdst.fm/e/pfx.vpixl.com/6qj4J/pscrb.fm/rss/p/tracking.swap.fm/track/4jdbJYYRKqK96EGqOzQb/nyt.simplecastaudio.com/03d8b493-87fc-4bd1-931f-8a8e9b945d8a/episodes/436e4766-d350-49aa-95e6-15472cd3602e/audio/128/default.mp3?aid=rss_feed&awCollectionId=03d8b493-87fc-4bd1-931f-8a8e9b945d8a&awEpisodeId=436e4766-d350-49aa-95e6-15472cd3602e&feed=Sl5CSM3S",
+      "length": 1526,
+      "time": 1798541100000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-u-s-attack-on-cuba/id1200361736?i=1000809940990&uo=4"
+    },
+    {
+      "rank": 2,
+      "id": "1000809947850",
+      "title": "Spittin' Chiclets Episode 695: Featuring Sean Avery + Jake Neighbours",
+      "source": "Spittin Chiclets",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/bf/ee/de/bfeedeee-11a2-6eda-c42b-e2d2abf631fd/mza_18403270500742374126.jpg/600x600bb.jpg",
+      "audio": "https://dts.podtrac.com/redirect.mp3/landmark-dynamic.barstoolsports.com/stream/v2/aqQJ3wAYuMSjyvgHhiHtaSc2/audio.mp3?v=2&etag=eccbc87e",
+      "length": 12059,
+      "time": 1798544592000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/spittin-chiclets-episode-695-featuring-sean-avery-jake/id1112425552?i=1000809947850&uo=4"
+    },
+    {
+      "rank": 3,
+      "id": "1000809257177",
+      "title": "The Ultimate Betrayal",
+      "source": "Dateline NBC",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/8c/00/7a/8c007a42-e550-0214-d4cb-b59cd7edf194/mza_5305664083935674472.jpeg/600x600bb.jpg",
+      "audio": "https://dts.podtrac.com/redirect.mp3/pdst.fm/e/tracking.swap.fm/track/WyZndMW35x3t79tHlknd/nbcnews.simplecastaudio.com/ae183fe2-c634-458a-93dd-5770f0676f77/episodes/49414138-ff09-47bf-9e68-52ae0e79f826/audio/128/default.mp3?aid=rss_feed&awCollectionId=ae183fe2-c634-458a-93dd-5770f0676f77&awEpisodeId=49414138-ff09-47bf-9e68-52ae0e79f826&feed=HL4TzgYC",
+      "length": 2449,
+      "time": 1798538400000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-ultimate-betrayal/id1464919521?i=1000809257177&uo=4"
+    },
+    {
+      "rank": 4,
+      "id": "1000809937461",
+      "title": "Tuesday's top stories in 10 minutes",
+      "source": "World Report",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/82/1b/b4/821bb4d2-2ec3-e731-9ab0-40a79f69dc43/mza_5470566313026055939.jpg/600x600bb.jpg",
+      "audio": "https://mgln.ai/e/12/cbc.mc.tritondigital.com/CBC_WR_P/media/wr/wr-UCpnqoPu-20261229.mp3",
+      "length": 608,
+      "time": 1798557000000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/tuesdays-top-stories-in-10-minutes/id278657031?i=1000809937461&uo=4"
+    },
+    {
+      "rank": 5,
+      "id": "1000809926924",
+      "title": "The U.S. strikes Cuba",
+      "source": "Front Burner",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/cc/9a/e7/cc9ae722-2da7-58a5-7baa-628febd02ba3/mza_12956118686167172457.jpg/600x600bb.jpg",
+      "audio": "https://mgln.ai/e/12/cbc.mc.tritondigital.com/CBC_FRONTBURNER_P/media/frontburner/frontburner-NUmgPnj6-20261228.mp3",
+      "length": 2546,
+      "time": 1798535400000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-u-s-strikes-cuba/id1439621628?i=1000809926924&uo=4"
+    },
+    {
+      "rank": 6,
       "id": "1000809752350",
       "title": "Hiller Out",
       "source": "32 Thoughts: The Podcast",
@@ -241,7 +296,7 @@
       "appleUrl": "https://podcasts.apple.com/ca/podcast/hiller-out/id1332150124?i=1000809752350&uo=4"
     },
     {
-      "rank": 2,
+      "rank": 7,
       "id": "1000808685547",
       "title": "MURDERED: Cathy Swartz",
       "source": "Crime Junkie",
@@ -252,29 +307,7 @@
       "appleUrl": "https://podcasts.apple.com/ca/podcast/murdered-cathy-swartz/id1322200189?i=1000808685547&uo=4"
     },
     {
-      "rank": 3,
-      "id": "1000809855488",
-      "title": "Breaking: Trump Attacks Cuba",
-      "source": "Pod Save America",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/5a/a5/b4/5aa5b423-9aa3-da24-9426-1ea53d4d1148/mza_9210908348917432105.jpg/600x600bb.jpg",
-      "audio": "https://clrtpod.com/m/pscrb.fm/rss/p/mgln.ai/e/284/arttrk.com/p/CRMDA/dts.podtrac.com/redirect.mp3/audioboom.com/posts/8999218.mp3?modified=1798498019&sid=5166624&source=rss",
-      "length": 2808,
-      "time": 1798498800000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/breaking-trump-attacks-cuba/id1192761536?i=1000809855488&uo=4"
-    },
-    {
-      "rank": 4,
-      "id": "1000809843864",
-      "title": "OverDrive is at the World Juniors! + Jim Hiller is out | OverDrive: Dec. 28, 2026 - Hour 1",
-      "source": "OverDrive",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/9d/ee/00/9dee00a4-00c7-fa37-67a1-df5f58449bba/mza_11985909601847748510.jpg/600x600bb.jpg",
-      "audio": "https://dts.podtrac.com/redirect.mp3/traffic.omny.fm/d/clips/4809bc8a-e41a-405c-93da-a8cf011df2f4/0a0a57aa-0de9-46be-928b-aa1b013cb0dd/01eed218-ac78-4973-87a5-b52e016173c7/audio.mp3?utm_source=Podcast&in_playlist=dc7170e7-d575-4beb-a090-aa1b013cb0eb",
-      "length": 1574,
-      "time": 1798493290000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/overdrive-is-at-the-world-juniors-jim-hiller-is-out/id679367618?i=1000809843864&uo=4"
-    },
-    {
-      "rank": 5,
+      "rank": 8,
       "id": "1000809741313",
       "title": "NFL Week 16, Fastest 2 Minutes, Christmas Day Games And Huge Wins For The Bears, Bills, and Seahawks, Will Howard's Debut, Chiefs Beat The Niners Plus Who's Back Of The Week",
       "source": "Pardon My Take",
@@ -285,59 +318,26 @@
       "appleUrl": "https://podcasts.apple.com/ca/podcast/nfl-week-16-fastest-2-minutes-christmas-day-games-and/id1089022756?i=1000809741313&uo=4"
     },
     {
-      "rank": 6,
-      "id": "1000809849642",
-      "title": "Leafs Hour: New Beginnings Behind the Bench ft. Doug MacLean",
-      "source": "Real Kyper & Bourne",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/e1/05/25/e10525d7-b3c2-f693-62be-906cd2ce738a/mza_8525585301678298539.jpg/600x600bb.jpg",
-      "audio": "https://rogers.simplecastaudio.com/ca56cc7b-feb6-4153-a5d8-5e47151a9386/episodes/0047dd82-1063-413e-a0dd-c6b5120e15d6/audio/128/default.mp3?aid=rss_feed&awCollectionId=ca56cc7b-feb6-4153-a5d8-5e47151a9386&awEpisodeId=0047dd82-1063-413e-a0dd-c6b5120e15d6&feed=4jXBOWgY",
-      "length": 2994,
-      "time": 1798495236000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/leafs-hour-new-beginnings-behind-the-bench-ft-doug-maclean/id1588452517?i=1000809849642&uo=4"
-    },
-    {
-      "rank": 7,
-      "id": "1000809853490",
-      "title": "Jason Strudwick joins! + Hockey Canada at the World Juniors | OverDrive: Dec. 28, 2026 - Hour 2",
-      "source": "OverDrive",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/9d/ee/00/9dee00a4-00c7-fa37-67a1-df5f58449bba/mza_11985909601847748510.jpg/600x600bb.jpg",
-      "audio": "https://dts.podtrac.com/redirect.mp3/traffic.omny.fm/d/clips/4809bc8a-e41a-405c-93da-a8cf011df2f4/0a0a57aa-0de9-46be-928b-aa1b013cb0dd/02ea6521-4863-49c3-a9f4-b52e016eb656/audio.mp3?utm_source=Podcast&in_playlist=dc7170e7-d575-4beb-a090-aa1b013cb0eb",
-      "length": 2840,
-      "time": 1798496290000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/jason-strudwick-joins-hockey-canada-at-the-world/id679367618?i=1000809853490&uo=4"
-    },
-    {
-      "rank": 8,
-      "id": "1000809741265",
-      "title": "2026’s QB Poop-ocalypse, Purdy Vs. Josh, Pittsburgh Vs. Klondike Mike, Minnesota Vs. Suffering, and Guess the Lines With Cousin Sal",
-      "source": "The Bill Simmons Podcast",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/cc/80/7a/cc807ada-eefc-d962-fb19-514a729249ce/mza_4622982796810028676.jpg/600x600bb.jpg",
-      "audio": "https://pdst.fm/e/traffic.megaphone.fm/GLT7286075899.mp3",
-      "length": 6311,
-      "time": 1798445160000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/2026s-qb-poop-ocalypse-purdy-vs-josh-pittsburgh-vs/id1043699613?i=1000809741265&uo=4"
-    },
-    {
       "rank": 9,
-      "id": "1000809802259",
-      "title": "TRUMP STRIKES CUBA: What Happens Next?",
-      "source": "The Rest Is Politics: US",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/53/1a/29/531a2976-0236-e081-c2e9-af98cd4f0485/mza_17238438660105690910.png/600x600bb.jpg",
-      "audio": "https://pdst.fm/e/traffic.megaphone.fm/GLT5296827446.mp3",
-      "length": 2709,
-      "time": 1798482000000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/trump-strikes-cuba-what-happens-next/id1743030473?i=1000809802259&uo=4"
+      "id": "1000809943607",
+      "title": "Pivot Predictions: Big Tech Stocks, OpenAI vs. Anthropic, and President Scaramucci?",
+      "source": "Pivot",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/13/22/39/1322397a-976e-3c8f-7764-91cc38d0dd70/mza_12130189257448841692.jpeg/600x600bb.jpg",
+      "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/257/traffic.megaphone.fm/VMP5728503080.mp3",
+      "length": 2853,
+      "time": 1798542000000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/pivot-predictions-big-tech-stocks-openai-vs-anthropic/id1073226719?i=1000809943607&uo=4"
     },
     {
       "rank": 10,
-      "id": "1000809797361",
-      "title": "Trump Attacks Cuba: Rory and Alastair React",
-      "source": "The Rest Is Politics",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/be/11/1d/be111d0e-c217-98ae-5555-6c60462f59c0/mza_4635441528246175024.jpg/600x600bb.jpg",
-      "audio": "https://pdst.fm/e/traffic.megaphone.fm/GLT9406997124.mp3",
-      "length": 3300,
-      "time": 1798484640000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/trump-attacks-cuba-rory-and-alastair-react/id1611374685?i=1000809797361&uo=4"
+      "id": "1000809855488",
+      "title": "Breaking: Trump Attacks Cuba",
+      "source": "Pod Save America",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/5a/a5/b4/5aa5b423-9aa3-da24-9426-1ea53d4d1148/mza_9210908348917432105.jpg/600x600bb.jpg",
+      "audio": "https://clrtpod.com/m/pscrb.fm/rss/p/mgln.ai/e/284/arttrk.com/p/CRMDA/dts.podtrac.com/redirect.mp3/audioboom.com/posts/8999218.mp3?modified=1798498019&sid=5166624&source=rss",
+      "length": 2808,
+      "time": 1798498800000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/breaking-trump-attacks-cuba/id1192761536?i=1000809855488&uo=4"
     }
   ]
 }
