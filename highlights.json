@@ -1,5 +1,5 @@
 {
- "updated": 1798590981685,
+ "updated": 1798592549501,
  "games": {
   "401873143": {
    "league": "NFL",
@@ -465,29 +465,6 @@
     {
      "id": "uu24vJMDNr4",
      "title": "Sadiki Rocket 🚀 | Everton 0-2 Sunderland AFC | Premier League Highlights",
-     "rank": 2
-    }
-   ]
-  },
-  "401909100": {
-   "league": "NBA",
-   "title": "Timberwolves 107–114 Thunder",
-   "start": 1798246800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "z2m7bPGC6eE",
-     "title": "THUNDER at TIMBERWOLVES | FULL GAME HIGHLIGHTS | December 25, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "1rMXHm_4B68",
-     "title": "EXTENDED: THUNDER at TIMBERWOLVES | FULL GAME HIGHLIGHTS | December 25, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "qNf5Z9o-dRY",
-     "title": "OKC Thunder at Minnesota Timberwolves | Game Highlights | December 25, 2026",
      "rank": 2
     }
    ]
