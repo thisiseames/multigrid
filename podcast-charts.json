@@ -1,5 +1,5 @@
 {
-  "updated": 1798646723000,
+  "updated": 1798668304000,
   "country": "ca",
   "shows": [
     {
@@ -31,21 +31,21 @@
     },
     {
       "rank": 4,
-      "id": "1322200189",
-      "name": "Crime Junkie",
-      "author": "Audiochuck",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/8c/35/04/8c350430-2fbf-98d0-0a25-00b76550ffeb/mza_13445204151221888086.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/crime-junkie/id1322200189",
-      "genre": "True Crime"
-    },
-    {
-      "rank": 5,
       "id": "360084272",
       "name": "The Joe Rogan Experience",
       "author": "Joe Rogan",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/ed/2c/28/ed2c28d6-d22d-e888-f961-03c8f0e54998/mza_14998430693762801306.jpg/600x600bb.jpg",
       "appleUrl": "https://podcasts.apple.com/ca/podcast/the-joe-rogan-experience/id360084272",
       "genre": "Comedy"
+    },
+    {
+      "rank": 5,
+      "id": "1322200189",
+      "name": "Crime Junkie",
+      "author": "Audiochuck",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/8c/35/04/8c350430-2fbf-98d0-0a25-00b76550ffeb/mza_13445204151221888086.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/crime-junkie/id1322200189",
+      "genre": "True Crime"
     },
     {
       "rank": 6,
@@ -85,21 +85,21 @@
     },
     {
       "rank": 10,
-      "id": "278981407",
-      "name": "Stuff You Should Know",
-      "author": "iHeartPodcasts",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/aa/82/91/aa82912f-23ee-6f6a-583c-a4e993164d0e/mza_12111158076643383507.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/stuff-you-should-know/id278981407",
-      "genre": "Society & Culture"
-    },
-    {
-      "rank": 11,
       "id": "1795483480",
       "name": "Good Hang with Amy Poehler",
       "author": "The Ringer",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/2b/94/bb/2b94bb6e-44f1-9d57-7748-b7456072806d/mza_1064202164981856225.jpg/600x600bb.jpg",
       "appleUrl": "https://podcasts.apple.com/ca/podcast/good-hang-with-amy-poehler/id1795483480",
       "genre": "Comedy"
+    },
+    {
+      "rank": 11,
+      "id": "278981407",
+      "name": "Stuff You Should Know",
+      "author": "iHeartPodcasts",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/aa/82/91/aa82912f-23ee-6f6a-583c-a4e993164d0e/mza_12111158076643383507.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/stuff-you-should-know/id278981407",
+      "genre": "Society & Culture"
     },
     {
       "rank": 12,
@@ -121,21 +121,21 @@
     },
     {
       "rank": 14,
-      "id": "1521578868",
-      "name": "SmartLess",
-      "author": "Jason Bateman, Sean Hayes, Will Arnett",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b1/93/5f/b1935f9f-35be-9144-e813-626bd8dabfb4/mza_4132654708551836825.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/smartless/id1521578868",
-      "genre": "Comedy"
-    },
-    {
-      "rank": 15,
       "id": "1332150124",
       "name": "32 Thoughts: The Podcast",
       "author": "Sportsnet",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/5d/c2/f4/5dc2f429-ec92-9d5b-fd79-4914a7ec8b13/mza_2796253123363471907.jpg/600x600bb.jpg",
       "appleUrl": "https://podcasts.apple.com/ca/podcast/32-thoughts-the-podcast/id1332150124",
       "genre": "Sports"
+    },
+    {
+      "rank": 15,
+      "id": "1521578868",
+      "name": "SmartLess",
+      "author": "Jason Bateman, Sean Hayes, Will Arnett",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b1/93/5f/b1935f9f-35be-9144-e813-626bd8dabfb4/mza_4132654708551836825.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/smartless/id1521578868",
+      "genre": "Comedy"
     },
     {
       "rank": 16,
@@ -148,21 +148,21 @@
     },
     {
       "rank": 17,
-      "id": "1646101002",
-      "name": "The Mel Robbins Podcast",
-      "author": "Mel Robbins",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ab/66/a5/ab66a5f5-b52b-c70a-227b-0721bd9dc660/mza_13546984924981879479.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-mel-robbins-podcast/id1646101002",
-      "genre": "Education"
-    },
-    {
-      "rank": 18,
       "id": "278657031",
       "name": "World Report",
       "author": "CBC",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/82/1b/b4/821bb4d2-2ec3-e731-9ab0-40a79f69dc43/mza_5470566313026055939.jpg/600x600bb.jpg",
       "appleUrl": "https://podcasts.apple.com/ca/podcast/world-report/id278657031",
       "genre": "News"
+    },
+    {
+      "rank": 18,
+      "id": "1646101002",
+      "name": "The Mel Robbins Podcast",
+      "author": "Mel Robbins",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ab/66/a5/ab66a5f5-b52b-c70a-227b-0721bd9dc660/mza_13546984924981879479.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-mel-robbins-podcast/id1646101002",
+      "genre": "Education"
     },
     {
       "rank": 19,
@@ -184,12 +184,12 @@
     },
     {
       "rank": 21,
-      "id": "1378040733",
-      "name": "Nothing much happens: bedtime stories to help you sleep",
-      "author": "Wellness Loud",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/87/f2/26/87f226c9-77ac-d4fe-6b98-4da2345de5c0/mza_5833691041544808336.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/nothing-much-happens-bedtime-stories-to-help-you-sleep/id1378040733",
-      "genre": "Health & Fitness"
+      "id": "1089022756",
+      "name": "Pardon My Take",
+      "author": "Barstool Sports",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/35/74/6a/35746a0c-7687-7dde-ff04-338d93e78303/mza_10377078556009223546.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/pardon-my-take/id1089022756",
+      "genre": "Sports"
     },
     {
       "rank": 22,
@@ -202,15 +202,6 @@
     },
     {
       "rank": 23,
-      "id": "1608813794",
-      "name": "MrBallen Podcast: Strange, Dark & Mysterious Stories",
-      "author": "Ballen Studios",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/a5/9c/8a/a59c8a0a-0cb2-9862-e0d6-7b5ee4e9e157/mza_12554888833857337425.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/mrballen-podcast-strange-dark-mysterious-stories/id1608813794",
-      "genre": "True Crime"
-    },
-    {
-      "rank": 24,
       "id": "1379959217",
       "name": "Morbid",
       "author": "Ash Kelley & Alaina Urquhart",
@@ -219,29 +210,27 @@
       "genre": "True Crime"
     },
     {
+      "rank": 24,
+      "id": "1608813794",
+      "name": "MrBallen Podcast: Strange, Dark & Mysterious Stories",
+      "author": "Ballen Studios",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/a5/9c/8a/a59c8a0a-0cb2-9862-e0d6-7b5ee4e9e157/mza_12554888833857337425.jpg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/mrballen-podcast-strange-dark-mysterious-stories/id1608813794",
+      "genre": "True Crime"
+    },
+    {
       "rank": 25,
-      "id": "1779133177",
-      "name": "Sleepy History",
-      "author": "Slumber Studios",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/09/40/e9/0940e9b3-42ff-bdc2-807b-cdd888503f75/mza_10975884687951750557.jpg/600x600bb.jpg",
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/sleepy-history/id1779133177",
-      "genre": "History"
+      "id": "1345682353",
+      "name": "Armchair Expert with Dax Shepard",
+      "author": "Armchair Umbrella",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/f0/13/8f/f0138f4b-8bc3-0a64-2c11-ef566840f60f/mza_3062409012210474882.jpeg/600x600bb.jpg",
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/armchair-expert-with-dax-shepard/id1345682353",
+      "genre": "Comedy"
     }
   ],
   "episodes": [
     {
       "rank": 1,
-      "id": "1000809257177",
-      "title": "The Ultimate Betrayal",
-      "source": "Dateline NBC",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/8c/00/7a/8c007a42-e550-0214-d4cb-b59cd7edf194/mza_5305664083935674472.jpeg/600x600bb.jpg",
-      "audio": "https://dts.podtrac.com/redirect.mp3/pdst.fm/e/tracking.swap.fm/track/WyZndMW35x3t79tHlknd/nbcnews.simplecastaudio.com/ae183fe2-c634-458a-93dd-5770f0676f77/episodes/49414138-ff09-47bf-9e68-52ae0e79f826/audio/128/default.mp3?aid=rss_feed&awCollectionId=ae183fe2-c634-458a-93dd-5770f0676f77&awEpisodeId=49414138-ff09-47bf-9e68-52ae0e79f826&feed=HL4TzgYC",
-      "length": 2449,
-      "time": 1798538400000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-ultimate-betrayal/id1464919521?i=1000809257177&uo=4"
-    },
-    {
-      "rank": 2,
       "id": "1000809947850",
       "title": "Spittin' Chiclets Episode 695: Featuring Sean Avery + Jake Neighbours",
       "source": "Spittin Chiclets",
@@ -252,15 +241,26 @@
       "appleUrl": "https://podcasts.apple.com/ca/podcast/spittin-chiclets-episode-695-featuring-sean-avery-jake/id1112425552?i=1000809947850&uo=4"
     },
     {
+      "rank": 2,
+      "id": "1000810099807",
+      "title": "Wednesday's top stories in 10 minutes",
+      "source": "World Report",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/82/1b/b4/821bb4d2-2ec3-e731-9ab0-40a79f69dc43/mza_5470566313026055939.jpg/600x600bb.jpg",
+      "audio": "https://mgln.ai/e/12/cbc.mc.tritondigital.com/CBC_WR_P/media/wr/wr-5p45vNJE-20261230.mp3",
+      "length": 605,
+      "time": 1798643400000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/wednesdays-top-stories-in-10-minutes/id278657031?i=1000810099807&uo=4"
+    },
+    {
       "rank": 3,
-      "id": "1000809940990",
-      "title": "The U.S. Attack on Cuba",
-      "source": "The Daily",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/59/6e/ab/596eabbd-9842-af71-374f-ea0c86e7d058/mza_12636091433894979260.jpg/600x600bb.jpg",
-      "audio": "https://dts.podtrac.com/redirect.mp3/pdst.fm/e/pfx.vpixl.com/6qj4J/pscrb.fm/rss/p/tracking.swap.fm/track/4jdbJYYRKqK96EGqOzQb/nyt.simplecastaudio.com/03d8b493-87fc-4bd1-931f-8a8e9b945d8a/episodes/436e4766-d350-49aa-95e6-15472cd3602e/audio/128/default.mp3?aid=rss_feed&awCollectionId=03d8b493-87fc-4bd1-931f-8a8e9b945d8a&awEpisodeId=436e4766-d350-49aa-95e6-15472cd3602e&feed=Sl5CSM3S",
-      "length": 1526,
-      "time": 1798541100000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-u-s-attack-on-cuba/id1200361736?i=1000809940990&uo=4"
+      "id": "1000809257177",
+      "title": "The Ultimate Betrayal",
+      "source": "Dateline NBC",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/8c/00/7a/8c007a42-e550-0214-d4cb-b59cd7edf194/mza_5305664083935674472.jpeg/600x600bb.jpg",
+      "audio": "https://dts.podtrac.com/redirect.mp3/pdst.fm/e/tracking.swap.fm/track/WyZndMW35x3t79tHlknd/nbcnews.simplecastaudio.com/ae183fe2-c634-458a-93dd-5770f0676f77/episodes/49414138-ff09-47bf-9e68-52ae0e79f826/audio/128/default.mp3?aid=rss_feed&awCollectionId=ae183fe2-c634-458a-93dd-5770f0676f77&awEpisodeId=49414138-ff09-47bf-9e68-52ae0e79f826&feed=HL4TzgYC",
+      "length": 2449,
+      "time": 1798538400000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-ultimate-betrayal/id1464919521?i=1000809257177&uo=4"
     },
     {
       "rank": 4,
@@ -275,50 +275,39 @@
     },
     {
       "rank": 5,
-      "id": "1000809926924",
-      "title": "The U.S. strikes Cuba",
-      "source": "Front Burner",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/cc/9a/e7/cc9ae722-2da7-58a5-7baa-628febd02ba3/mza_12956118686167172457.jpg/600x600bb.jpg",
-      "audio": "https://mgln.ai/e/12/cbc.mc.tritondigital.com/CBC_FRONTBURNER_P/media/frontburner/frontburner-NUmgPnj6-20261228.mp3",
-      "length": 2546,
-      "time": 1798535400000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-u-s-strikes-cuba/id1439621628?i=1000809926924&uo=4"
+      "id": "1000809940990",
+      "title": "The U.S. Attack on Cuba",
+      "source": "The Daily",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/59/6e/ab/596eabbd-9842-af71-374f-ea0c86e7d058/mza_12636091433894979260.jpg/600x600bb.jpg",
+      "audio": "https://dts.podtrac.com/redirect.mp3/pdst.fm/e/pfx.vpixl.com/6qj4J/pscrb.fm/rss/p/tracking.swap.fm/track/4jdbJYYRKqK96EGqOzQb/nyt.simplecastaudio.com/03d8b493-87fc-4bd1-931f-8a8e9b945d8a/episodes/436e4766-d350-49aa-95e6-15472cd3602e/audio/128/default.mp3?aid=rss_feed&awCollectionId=03d8b493-87fc-4bd1-931f-8a8e9b945d8a&awEpisodeId=436e4766-d350-49aa-95e6-15472cd3602e&feed=Sl5CSM3S",
+      "length": 1526,
+      "time": 1798541100000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-u-s-attack-on-cuba/id1200361736?i=1000809940990&uo=4"
     },
     {
       "rank": 6,
-      "id": "1000808685547",
-      "title": "MURDERED: Cathy Swartz",
-      "source": "Crime Junkie",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/e0/81/ed/e081ed34-c2fd-9443-aa10-ebed8866a429/mza_4046537058753586811.jpeg/600x600bb.jpg",
-      "audio": "https://dts.podtrac.com/redirect.mp3/pscrb.fm/rss/p/rsv.simplecastaudio.com/ec74d48c-cbf1-4764-923e-7d584dce50fa/episodes/453ec243-6ec5-4e65-ae13-9a26ffec804c/audio/128/default.mp3?aid=rss_feed&awCollectionId=ec74d48c-cbf1-4764-923e-7d584dce50fa&awEpisodeId=453ec243-6ec5-4e65-ae13-9a26ffec804c&feed=qm_9xx0g",
-      "length": 4024,
-      "time": 1798444800000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/murdered-cathy-swartz/id1322200189?i=1000808685547&uo=4"
+      "id": "1000810089496",
+      "title": "It’s been a year: How America changed in 2026",
+      "source": "Two Blocks from the White House",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/6c/73/13/6c7313de-fbbe-277c-7600-22a1f876e8e3/mza_12594243520034549322.jpg/600x600bb.jpg",
+      "audio": "https://mgln.ai/e/12/cbc.mc.tritondigital.com/CBC_TWOBLOCKS_P/media/twoblocks/twoblocks-EYsJhSWM-20261218.mp3",
+      "length": 2166,
+      "time": 1798621800000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/its-been-a-year-how-america-changed-in-2026/id1866939902?i=1000810089496&uo=4"
     },
     {
       "rank": 7,
-      "id": "1000809935637",
-      "title": "How Ideas Spread",
-      "source": "Stuff You Should Know",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/aa/82/91/aa82912f-23ee-6f6a-583c-a4e993164d0e/mza_12111158076643383507.jpg/600x600bb.jpg",
-      "audio": "https://podtrac.com/pts/redirect.mp3/pscrb.fm/rss/p/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/a91018a4-ea4f-4130-bf55-ae270180c327/ce344d4e-5833-4ce4-8de3-b5210133792a/audio.mp3?utm_source=Podcast&in_playlist=44710ecc-10bb-48d1-93c7-ae270180c33e",
-      "length": 2989,
-      "time": 1798538400000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/how-ideas-spread/id278981407?i=1000809935637&uo=4"
+      "id": "1000810102322",
+      "title": "Trump Says U.S. Is ‘Not Finished’ With Cuba, and Meta A.I. Chief’s Controversial Comments",
+      "source": "The Headlines",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/fc/8a/52/fc8a527d-8979-adf2-977b-06304a816969/mza_684749869280596722.jpg/600x600bb.jpg",
+      "audio": "https://dts.podtrac.com/redirect.mp3/pdst.fm/e/pfx.vpixl.com/6qj4J/pscrb.fm/rss/p/tracking.swap.fm/track/4jdbJYYRKqK96EGqOzQb/nyt.simplecastaudio.com/6be9f004-3e81-4fb7-9ff7-a70c01563962/episodes/bdf4e7d6-6b26-4f86-9d81-bd6fb04b85b4/audio/128/default.mp3?aid=rss_feed&awCollectionId=6be9f004-3e81-4fb7-9ff7-a70c01563962&awEpisodeId=bdf4e7d6-6b26-4f86-9d81-bd6fb04b85b4&feed=ydACIPHO",
+      "length": 610,
+      "time": 1798627597000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/trump-says-u-s-is-not-finished-with-cuba-and-meta-a/id1758855019?i=1000810102322&uo=4"
     },
     {
       "rank": 8,
-      "id": "1000809982650",
-      "title": "The Evidence Room - Part 1",
-      "source": "48 Hours",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c8/4f/8f/c84f8fa2-074d-6023-7f31-9c781b80dedc/mza_7616553513239265555.jpeg/600x600bb.jpg",
-      "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/serve.castfire.com/audio/8090844/8090844_2026-04-08-215044.192.mp3?rssID=5942",
-      "length": 2154,
-      "time": 1798562668000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/the-evidence-room-part-1/id965818306?i=1000809982650&uo=4"
-    },
-    {
-      "rank": 9,
       "id": "1000809989480",
       "title": "Giggling about short nails, spelling bees, and shrimp cocktail",
       "source": "Giggly Squad",
@@ -329,15 +318,15 @@
       "appleUrl": "https://podcasts.apple.com/ca/podcast/giggling-about-short-nails-spelling-bees-and-shrimp/id1536352412?i=1000809989480&uo=4"
     },
     {
-      "rank": 10,
-      "id": "1000810011361",
-      "title": "John Heilemann: POTUS Remains a Menace",
-      "source": "The Bulwark Daily",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/93/4f/85/934f8542-7a14-cf77-7d0e-63604579de3c/mza_4576536635025194283.jpg/600x600bb.jpg",
-      "audio": "https://clrtpod.com/m/pscrb.fm/rss/p/prfx.byspotify.com/e/dts.podtrac.com/redirect.mp3/audioboom.com/posts/8999478.mp3?modified=1798575740&sid=5114286&source=rss",
-      "length": 4579,
-      "time": 1798575584000,
-      "appleUrl": "https://podcasts.apple.com/ca/podcast/john-heilemann-potus-remains-a-menace/id1447684472?i=1000810011361&uo=4"
+      "rank": 9,
+      "id": "1000810102433",
+      "title": "Trump’s Case For Attacking Cuba, UN Meeting On Cuba Strikes, Future Of TPS",
+      "source": "Up First from NPR",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/0e/35/25/0e352569-e694-81d9-ea55-5f935981c15a/mza_1788275989855583986.png/600x600bb.jpg",
+      "audio": "https://prfx.byspotify.com/e/play.podtrac.com/npr-510318/npr.simplecastaudio.com/d52bee4a-b10a-40f8-9417-45064e6b8632/episodes/28d0507c-34fe-4529-9072-6f37d40a6baa/audio/128/default.mp3?awCollectionId=d52bee4a-b10a-40f8-9417-45064e6b8632&awEpisodeId=28d0507c-34fe-4529-9072-6f37d40a6baa&feed=HMwRVgVt&t=podcast&e=nx-s1-6095995&p=510318&d=749&size=11994637",
+      "length": 749,
+      "time": 1798628180000,
+      "appleUrl": "https://podcasts.apple.com/ca/podcast/trumps-case-for-attacking-cuba-un-meeting-on-cuba/id1222114325?i=1000810102433&uo=4"
     }
   ]
 }
