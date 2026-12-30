@@ -1,5 +1,5 @@
 {
- "updated": 1798651347029,
+ "updated": 1798652959207,
  "games": {
   "401873144": {
    "league": "NFL",
@@ -236,19 +236,6 @@
     {
      "id": "Be7AU9Lz2UI",
      "title": "Manchester United vs. Nottingham Forest | PREMIER LEAGUE HIGHLIGHTS | Week 17 | Fubo Canada",
-     "rank": 3.5
-    }
-   ]
-  },
-  "401878733": {
-   "league": "Premier League",
-   "title": "Hull 1–1 Liverpool",
-   "start": 1798306200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "HH8qT2F780Y",
-     "title": "Hull City vs. Liverpool FC | PREMIER LEAGUE HIGHLIGHTS | Week 17 | Fubo Canada",
      "rank": 3.5
     }
    ]
