@@ -1,5 +1,5 @@
 {
- "updated": 1798641785772,
+ "updated": 1798643379827,
  "games": {
   "401873144": {
    "league": "NFL",
@@ -222,19 +222,6 @@
     }
    ]
   },
-  "401878731": {
-   "league": "Premier League",
-   "title": "Spurs 1–0 Bournemouth",
-   "start": 1798297200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "5f0jWnOYoXo",
-     "title": "Tottenham Hotspur vs. AFC Bournemouth | PREMIER LEAGUE HIGHLIGHTS | Week 17 | Fubo Canada",
-     "rank": 3.5
-    }
-   ]
-  },
   "401878732": {
    "league": "Premier League",
    "title": "Newcastle 1–2 Man City",
@@ -263,24 +250,6 @@
      "id": "HH8qT2F780Y",
      "title": "Hull City vs. Liverpool FC | PREMIER LEAGUE HIGHLIGHTS | Week 17 | Fubo Canada",
      "rank": 3.5
-    }
-   ]
-  },
-  "401878734": {
-   "league": "Premier League",
-   "title": "Fulham 0–4 Brighton",
-   "start": 1798297200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "Hg_f2V9qnPY",
-     "title": "Fulham FC vs. Brighton | PREMIER LEAGUE HIGHLIGHTS | Week 17 | Fubo Canada",
-     "rank": 3.5
-    },
-    {
-     "id": "wVg7yKaaRjM",
-     "title": "Defeat at the Cottage | Fulham 0-4 Brighton | Premier League Highlights",
-     "rank": 2.5
     }
    ]
   },
@@ -384,47 +353,6 @@
      "id": "ndTP6hbgmmY",
      "title": "Man Utd 2-0 Nott'm Forest | Highlights",
      "rank": 2.5
-    }
-   ]
-  },
-  "401879196": {
-   "league": "Premier League",
-   "title": "Ipswich 0–0 Brentford",
-   "start": 1798297200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "fzuFEOC8VWs",
-     "title": "Ipswich Town vs. Brentford FC | PREMIER LEAGUE HIGHLIGHTS | Week 17 | Fubo Canada",
-     "rank": 3.5
-    },
-    {
-     "id": "hLfoV9c_xtw",
-     "title": "Ipswich Town 0-0 Brentford | Balcombe keeps clean sheet on PL debut 👏 | Premier League Highlights",
-     "rank": 2
-    },
-    {
-     "id": "CZv7TVfER7Y",
-     "title": "HIGHLIGHTS | TOWN 0 BRENTFORD 0",
-     "rank": 2
-    }
-   ]
-  },
-  "401879197": {
-   "league": "Premier League",
-   "title": "Everton 0–2 Sunderland",
-   "start": 1798297200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "Io4i3s8QGKc",
-     "title": "Everton FC vs. Sunderland AFC | PREMIER LEAGUE HIGHLIGHTS | Week 17 | Fubo Canada",
-     "rank": 3.5
-    },
-    {
-     "id": "uu24vJMDNr4",
-     "title": "Sadiki Rocket 🚀 | Everton 0-2 Sunderland AFC | Premier League Highlights",
-     "rank": 2
     }
    ]
   },
