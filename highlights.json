@@ -1,5 +1,5 @@
 {
- "updated": 1798608427836,
+ "updated": 1798610014483,
  "games": {
   "401873144": {
    "league": "NFL",
@@ -978,7 +978,23 @@
    "title": "Grizzlies 104–123 Spurs",
    "start": 1798592400000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "_UKoaJuLVFw",
+     "title": "Cedric Coward Highlights vs San Antonio Spurs",
+     "rank": 1
+    },
+    {
+     "id": "eg3wHlBbImo",
+     "title": "Zach Edey Highlights vs San Antonio Spurs",
+     "rank": 1
+    },
+    {
+     "id": "kvVw9AMjov0",
+     "title": "Isaiah Stewart Highlights vs San Antonio Spurs",
+     "rank": 1
+    }
+   ]
   },
   "401910216": {
    "league": "NBA",
