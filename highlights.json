@@ -1,5 +1,5 @@
 {
- "updated": 1798600518999,
+ "updated": 1798602119211,
  "games": {
   "401873144": {
    "league": "NFL",
@@ -448,24 +448,6 @@
      "id": "uu24vJMDNr4",
      "title": "Sadiki Rocket 🚀 | Everton 0-2 Sunderland AFC | Premier League Highlights",
      "rank": 2
-    }
-   ]
-  },
-  "401909101": {
-   "league": "NBA",
-   "title": "Warriors 108–116 Nuggets",
-   "start": 1798255800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "IScVljQGVzg",
-     "title": "NUGGETS at WARRIORS | FULL GAME HIGHLIGHTS | December 25, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "PcyRxqBy4Ag",
-     "title": "EXTENDED: NUGGETS at WARRIORS | FULL GAME HIGHLIGHTS | December 25, 2026",
-     "rank": 3.5
     }
    ]
   },
@@ -976,6 +958,20 @@
    "league": "NBA",
    "title": "Pacers 120–118 Clippers",
    "start": 1798588800000,
+   "sources": "feeds",
+   "videos": []
+  },
+  "401910215": {
+   "league": "NBA",
+   "title": "Grizzlies 104–123 Spurs",
+   "start": 1798592400000,
+   "sources": "feeds",
+   "videos": []
+  },
+  "401910216": {
+   "league": "NBA",
+   "title": "Thunder 116–104 Bucks",
+   "start": 1798592400000,
    "sources": "feeds",
    "videos": []
   }
