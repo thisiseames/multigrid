@@ -1,5 +1,5 @@
 {
- "updated": 1798662556428,
+ "updated": 1798664133550,
  "games": {
   "401873144": {
    "league": "NFL",
@@ -322,29 +322,6 @@
      "id": "ndTP6hbgmmY",
      "title": "Man Utd 2-0 Nott'm Forest | Highlights",
      "rank": 2.5
-    }
-   ]
-  },
-  "401910188": {
-   "league": "NBA",
-   "title": "Hawks 107–111 Hornets",
-   "start": 1798317000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "jw9p7UbDqVU",
-     "title": "HORNETS at HAWKS | FULL GAME HIGHLIGHTS | December 26, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "RyTJWPMIhKM",
-     "title": "Game Highlights | Hornets Handle Business on the Road vs. Hawks | 12/26/2026 #charlottehornets #nba",
-     "rank": 2
-    },
-    {
-     "id": "ggCCxEe8Zms",
-     "title": "Player Highlights | Naz Reid Goes Off! 31 PTS & 10 REB in Win vs. Hawks | 12/26/2026 #hornets #nba",
-     "rank": 0.5
     }
    ]
   },
@@ -1421,12 +1398,6 @@
     "title": "Isak Cost Liverpool 3 Points! We Paid £130M for This? I'M FED UP!",
     "published": 1798319115000,
     "source": "Adikastakes"
-   },
-   {
-    "id": "XyOWO-k1cPU",
-    "title": "Worst Manchester United Defence in 20 Years?",
-    "published": 1798317558000,
-    "source": "No Question About That"
    }
   ]
  }
