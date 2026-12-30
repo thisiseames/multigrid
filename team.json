@@ -1,5 +1,5 @@
 {
- "updated": 1798661001834,
+ "updated": 1798665751341,
  "team": "Man Utd",
  "fx": 0.83448,
  "players": [
@@ -169,10 +169,10 @@
    "status": "a",
    "news": "",
    "chance": null,
-   "minutes": 1559,
+   "minutes": 1620,
    "goals": 0,
    "assists": 0,
-   "points": 39,
+   "points": 44,
    "recent": [
     {
      "round": 14,
@@ -222,10 +222,10 @@
      "round": 18,
      "opponent": "SUN",
      "home": true,
-     "minutes": 25,
+     "minutes": 90,
      "goals": 0,
      "assists": 0,
-     "points": 1,
+     "points": 6,
      "bonus": 0,
      "date": "2026-12-30"
     }
@@ -386,10 +386,10 @@
    "status": "a",
    "news": "",
    "chance": null,
-   "minutes": 1194,
+   "minutes": 1198,
    "goals": 0,
    "assists": 1,
-   "points": 27,
+   "points": 28,
    "recent": [
     {
      "round": 14,
@@ -439,10 +439,10 @@
      "round": 18,
      "opponent": "SUN",
      "home": true,
-     "minutes": 0,
+     "minutes": 1,
      "goals": 0,
      "assists": 0,
-     "points": 0,
+     "points": 1,
      "bonus": 0,
      "date": "2026-12-30"
     }
@@ -614,10 +614,10 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 1388,
+   "minutes": 1449,
    "goals": 0,
    "assists": 2,
-   "points": 31,
+   "points": 38,
    "recent": [
     {
      "round": 14,
@@ -667,10 +667,10 @@
      "round": 18,
      "opponent": "SUN",
      "home": true,
-     "minutes": 23,
+     "minutes": 90,
      "goals": 0,
      "assists": 0,
-     "points": 1,
+     "points": 8,
      "bonus": 0,
      "date": "2026-12-30"
     }
@@ -766,10 +766,10 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 465,
+   "minutes": 526,
    "goals": 0,
    "assists": 1,
-   "points": 19,
+   "points": 26,
    "recent": [
     {
      "round": 14,
@@ -819,11 +819,11 @@
      "round": 18,
      "opponent": "SUN",
      "home": true,
-     "minutes": 21,
+     "minutes": 90,
      "goals": 0,
      "assists": 0,
-     "points": 1,
-     "bonus": 0,
+     "points": 8,
+     "bonus": 2,
      "date": "2026-12-30"
     }
    ]
@@ -896,10 +896,10 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 904,
+   "minutes": 965,
    "goals": 1,
    "assists": 1,
-   "points": 29,
+   "points": 33,
    "recent": [
     {
      "round": 14,
@@ -949,10 +949,10 @@
      "round": 18,
      "opponent": "SUN",
      "home": true,
-     "minutes": 29,
+     "minutes": 89,
      "goals": 0,
      "assists": 0,
-     "points": 1,
+     "points": 5,
      "bonus": 0,
      "date": "2026-12-30"
     }
@@ -1048,7 +1048,7 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 474,
+   "minutes": 498,
    "goals": 0,
    "assists": 0,
    "points": 13,
@@ -1101,7 +1101,7 @@
      "round": 18,
      "opponent": "SUN",
      "home": true,
-     "minutes": 0,
+     "minutes": 18,
      "goals": 0,
      "assists": 0,
      "points": 0,
@@ -1121,13 +1121,13 @@
    "contract": "2031-06-30",
    "value": "€40.00M",
    "photo": "https://resources.premierleague.com/premierleague/photos/players/110x140/p532605.png",
-   "status": "a",
-   "news": "",
-   "chance": null,
-   "minutes": 611,
+   "status": "s",
+   "news": "Suspended until 7 Jan",
+   "chance": 0,
+   "minutes": 672,
    "goals": 0,
    "assists": 0,
-   "points": 20,
+   "points": 23,
    "recent": [
     {
      "round": 14,
@@ -1177,10 +1177,10 @@
      "round": 18,
      "opponent": "SUN",
      "home": true,
-     "minutes": 30,
+     "minutes": 90,
      "goals": 0,
      "assists": 0,
-     "points": 1,
+     "points": 4,
      "bonus": 0,
      "date": "2026-12-30"
     }
@@ -1200,10 +1200,10 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 1469,
-   "goals": 7,
+   "minutes": 1530,
+   "goals": 8,
    "assists": 5,
-   "points": 91,
+   "points": 102,
    "recent": [
     {
      "round": 14,
@@ -1253,11 +1253,11 @@
      "round": 18,
      "opponent": "SUN",
      "home": true,
-     "minutes": 30,
-     "goals": 0,
+     "minutes": 90,
+     "goals": 1,
      "assists": 0,
-     "points": -1,
-     "bonus": 0,
+     "points": 10,
+     "bonus": 2,
      "date": "2026-12-30"
     }
    ]
@@ -1504,10 +1504,10 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 563,
+   "minutes": 624,
    "goals": 1,
    "assists": 2,
-   "points": 34,
+   "points": 35,
    "recent": [
     {
      "round": 14,
@@ -1557,10 +1557,10 @@
      "round": 18,
      "opponent": "SUN",
      "home": true,
-     "minutes": 20,
+     "minutes": 87,
      "goals": 0,
      "assists": 0,
-     "points": 1,
+     "points": 2,
      "bonus": 0,
      "date": "2026-12-30"
     }
@@ -1808,10 +1808,10 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 1056,
+   "minutes": 1117,
    "goals": 0,
    "assists": 1,
-   "points": 50,
+   "points": 54,
    "recent": [
     {
      "round": 14,
@@ -1861,10 +1861,10 @@
      "round": 18,
      "opponent": "SUN",
      "home": true,
-     "minutes": 30,
+     "minutes": 90,
      "goals": 0,
      "assists": 0,
-     "points": 1,
+     "points": 5,
      "bonus": 0,
      "date": "2026-12-30"
     }
@@ -1884,7 +1884,7 @@
    "status": "a",
    "news": "",
    "chance": null,
-   "minutes": 1353,
+   "minutes": 1389,
    "goals": 5,
    "assists": 3,
    "points": 70,
@@ -1937,11 +1937,11 @@
      "round": 18,
      "opponent": "SUN",
      "home": true,
-     "minutes": 30,
+     "minutes": 65,
      "goals": 0,
      "assists": 1,
      "points": 5,
-     "bonus": 2,
+     "bonus": 0,
      "date": "2026-12-30"
     }
    ]
@@ -2036,10 +2036,10 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 603,
+   "minutes": 664,
    "goals": 2,
-   "assists": 2,
-   "points": 39,
+   "assists": 3,
+   "points": 44,
    "recent": [
     {
      "round": 14,
@@ -2089,10 +2089,10 @@
      "round": 18,
      "opponent": "SUN",
      "home": true,
-     "minutes": 30,
+     "minutes": 90,
      "goals": 1,
-     "assists": 0,
-     "points": 9,
+     "assists": 1,
+     "points": 14,
      "bonus": 3,
      "date": "2026-12-30"
     }
@@ -2112,10 +2112,10 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 1165,
+   "minutes": 1221,
    "goals": 2,
    "assists": 1,
-   "points": 57,
+   "points": 59,
    "recent": [
     {
      "round": 14,
@@ -2165,10 +2165,10 @@
      "round": 18,
      "opponent": "SUN",
      "home": true,
-     "minutes": 30,
+     "minutes": 83,
      "goals": 0,
      "assists": 0,
-     "points": 1,
+     "points": 3,
      "bonus": 0,
      "date": "2026-12-30"
     }
@@ -3704,6 +3704,11 @@
      },
      {
       "rank": 68,
+      "name": "Marcus Rashford",
+      "value": 45
+     },
+     {
+      "rank": 68,
       "name": "Stuart Ripley",
       "value": 45
      },
@@ -3718,27 +3723,22 @@
       "value": 45
      },
      {
-      "rank": 72,
+      "rank": 73,
       "name": "Marc Albrighton",
       "value": 44
      },
      {
-      "rank": 72,
+      "rank": 73,
       "name": "Ruel Fox",
       "value": 44
      },
      {
-      "rank": 72,
+      "rank": 73,
       "name": "Graeme Le Saux",
       "value": 44
      },
      {
-      "rank": 72,
-      "name": "Marcus Rashford",
-      "value": 44
-     },
-     {
-      "rank": 72,
+      "rank": 73,
       "name": "Gary Speed",
       "value": 44
      },
@@ -4124,21 +4124,21 @@
      },
      {
       "rank": 44,
+      "name": "Marcus Rashford",
+      "value": 136,
+      "detail": "91G 45A"
+     },
+     {
+      "rank": 44,
       "name": "Theo Walcott",
       "value": 136,
       "detail": "80G 56A"
      },
      {
-      "rank": 45,
+      "rank": 46,
       "name": "Ian Wright",
       "value": 135,
       "detail": "113G 22A"
-     },
-     {
-      "rank": 45,
-      "name": "Marcus Rashford",
-      "value": 135,
-      "detail": "91G 44A"
      },
      {
       "rank": 47,
