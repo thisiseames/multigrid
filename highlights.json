@@ -1,5 +1,5 @@
 {
- "updated": 1798616278021,
+ "updated": 1798617853733,
  "games": {
   "401873144": {
    "league": "NFL",
@@ -964,14 +964,36 @@
    "title": "Pacers 120–118 Clippers",
    "start": 1798588800000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "WYnvjIrU5BE",
+     "title": "CLIPPERS at PACERS | FULL GAME HIGHLIGHTS | December 29, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "ujgwGW0EHK8",
+     "title": "Kelly Oubre Jr. Hits GAME-WINNER To Complete 23-Point Comeback vs. Clippers | FULL Game Highlights",
+     "rank": 2.5
+    }
+   ]
   },
   "401910214": {
    "league": "NBA",
    "title": "Mavericks 115–99 Heat",
    "start": 1798592400000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "Rhvhyjy2BzE",
+     "title": "HEAT at MAVERICKS | FULL GAME HIGHLIGHTS | December 29, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "SOWZJ7esEbk",
+     "title": "EXTENDED: HEAT at MAVERICKS | FULL GAME HIGHLIGHTS | December 29, 2026",
+     "rank": 3.5
+    }
+   ]
   },
   "401910215": {
    "league": "NBA",
@@ -980,18 +1002,18 @@
    "sources": "feeds",
    "videos": [
     {
+     "id": "5SHSHMKjrSw",
+     "title": "SPURS at GRIZZLIES | FULL GAME HIGHLIGHTS | December 29, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "xXPiWGu4tTE",
+     "title": "Highlights: Spurs Win Sixth Straight and Eight On the Road vs. Memphis",
+     "rank": 1.5
+    },
+    {
      "id": "_UKoaJuLVFw",
      "title": "Cedric Coward Highlights vs San Antonio Spurs",
-     "rank": 1
-    },
-    {
-     "id": "eg3wHlBbImo",
-     "title": "Zach Edey Highlights vs San Antonio Spurs",
-     "rank": 1
-    },
-    {
-     "id": "kvVw9AMjov0",
-     "title": "Isaiah Stewart Highlights vs San Antonio Spurs",
      "rank": 1
     }
    ]
@@ -1001,28 +1023,77 @@
    "title": "Thunder 116–104 Bucks",
    "start": 1798592400000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "_c_VjCpbtSc",
+     "title": "BUCKS at THUNDER | FULL GAME HIGHLIGHTS | December 29, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "aAOyCzF3mWs",
+     "title": "OKC Thunder vs Milwaukee Bucks | Game Highlights | December 29, 2026",
+     "rank": 2.5
+    },
+    {
+     "id": "xixJDTb-03g",
+     "title": "Highlights: Bucks 104 - Thunder 116 | 12.27.26",
+     "rank": 1.5
+    }
+   ]
   },
   "401910217": {
    "league": "NBA",
    "title": "Trail Blazers 132–118 Nets",
    "start": 1798599600000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "Igk2zBxQPgw",
+     "title": "NETS at TRAIL BLAZERS | FULL GAME HIGHLIGHTS | December 29, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "6yrGukqGdRk",
+     "title": "Game Highlights: Portland Trail Blazers 132, Brooklyn Nets 118 | Dec. 29, 2026",
+     "rank": 2.5
+    },
+    {
+     "id": "XB_F_j9rV5Q",
+     "title": "Deni Avdija Highlights (34 PTS, 9 REB) | Trail Blazers 132, Brooklyn Nets 118 | Dec. 29, 2026",
+     "rank": 1
+    }
+   ]
   },
   "401910218": {
    "league": "NBA",
    "title": "Kings 85–128 76ers",
    "start": 1798599600000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "DWuukpjQWaQ",
+     "title": "76ERS at KINGS | FULL GAME HIGHLIGHTS | December 29, 2026",
+     "rank": 3.5
+    }
+   ]
   },
   "401910219": {
    "league": "NBA",
    "title": "Lakers 131–113 Rockets",
    "start": 1798601400000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "4G3BT_HMTNs",
+     "title": "ROCKETS at LAKERS | FULL GAME HIGHLIGHTS | December 29, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "zU4W0A4xFEs",
+     "title": "EXTENDED: ROCKETS at LAKERS | FULL GAME HIGHLIGHTS | December 29, 2026",
+     "rank": 3.5
+    }
+   ]
   }
  },
  "clubs": {
@@ -1232,10 +1303,46 @@
  "club": {
   "360": [
    {
+    "id": "YA-8bVwWW1U",
+    "title": "What's Stopping Manchester United from Spending This Winter?",
+    "published": 1798617619000,
+    "source": "No Question About That"
+   },
+   {
+    "id": "_w3xxYegiZ8",
+    "title": "£50M To Save Man Utd! Should Arsenal Break The Bank For Vini Jr?",
+    "published": 1798617608000,
+    "source": "Rio Ferdinand Presents"
+   },
+   {
     "id": "hDwP5wfmIKU",
     "title": "Arsenal Is Going To Win The Premier League No Matter What. I GIVE UP!",
     "published": 1798587418000,
     "source": "Adikastakes"
+   },
+   {
+    "id": "CqOFTAF1O9Y",
+    "title": "BIG WINNERS, LOSERS & CONTROVERSY OF 2026 IN BOXING...",
+    "published": 1798567200000,
+    "source": "DR Sports"
+   },
+   {
+    "id": "d6lBVbLYJxc",
+    "title": "Can We Ever ACTUALLY Get Excited As Manchester United Fans?! | Uncensored",
+    "published": 1798563636000,
+    "source": "Stretford Paddock"
+   },
+   {
+    "id": "4cDV4mMt8bg",
+    "title": "Mount Injured AGAIN! Chances RUNNING OUT For Mbeumo...",
+    "published": 1798545619000,
+    "source": "Stephen Howson"
+   },
+   {
+    "id": "CequDyaZ408",
+    "title": "My Journey To The First Team | Shea Lacey Exclusive",
+    "published": 1798537922000,
+    "source": "Man Utd"
    },
    {
     "id": "KB6f2d0AdFM",
@@ -1244,10 +1351,76 @@
     "source": "No Question About That"
    },
    {
+    "id": "c02o4xiBRKk",
+    "title": "Man Utd 2-0 Nottingham Forest | Extended Highlights",
+    "published": 1798502411000,
+    "source": "Man Utd"
+   },
+   {
+    "id": "7YBxzUscHqA",
+    "title": "Is keeping Marcus Rashford at Manchester United the key to helping them avoid relegation?",
+    "published": 1798479647000,
+    "source": "Sky Sports News"
+   },
+   {
+    "id": "DctE34lE-Ng",
+    "title": "United Might Have SOMETHING With Dorgu At LB...",
+    "published": 1798477217000,
+    "source": "Stephen Howson"
+   },
+   {
+    "id": "e4HAk8greWk",
+    "title": "Rashford CANNOT Leave! Why Rio Disagrees With Gary Neville",
+    "published": 1798477213000,
+    "source": "Rio Ferdinand Presents"
+   },
+   {
     "id": "oQpX9oOeDPA",
     "title": "Midweek Predictions - Episode 18!",
     "published": 1798475092000,
     "source": "Adikastakes"
+   },
+   {
+    "id": "nw3esbXHEqc",
+    "title": "Brighton TITLE CHALLENGERS... Really?!",
+    "published": 1798471828000,
+    "source": "DR Sports"
+   },
+   {
+    "id": "hvawLWow-ek",
+    "title": "Rashford SILENCES Doubters! We're Going To LOSE Bruno...",
+    "published": 1798464608000,
+    "source": "Stephen Howson"
+   },
+   {
+    "id": "rRt2eoKhU2A",
+    "title": "\"Step In The Right Direction!\" | Stephen Howson REACTS | Manchester United 2-0 Nottingham Forest",
+    "published": 1798462847000,
+    "source": "Stretford Paddock"
+   },
+   {
+    "id": "V2i_4MYm2gQ",
+    "title": "Amad can GO!",
+    "published": 1798458037000,
+    "source": "Stephen Howson"
+   },
+   {
+    "id": "rjp_worppSM",
+    "title": "Is this the turning point? Man Utd climb out of the drop zone with 2-0 Win over Nottingham Forest",
+    "published": 1798457423000,
+    "source": "Sky Sports News"
+   },
+   {
+    "id": "mIqTMcisj0c",
+    "title": "Rashford Transfer TWIST! Amad OUT, Left-Back IN?! | Man United News",
+    "published": 1798454739000,
+    "source": "Stretford Paddock"
+   },
+   {
+    "id": "jUN2wj_CjgM",
+    "title": "Erling Haaland Is The Most UNDERRATED Player In The Premier League..",
+    "published": 1798446621000,
+    "source": "Culture Cams"
    },
    {
     "id": "NCT4i_Soxos",
@@ -1262,16 +1435,106 @@
     "source": "Adikastakes"
    },
    {
+    "id": "rDRubOo28Nw",
+    "title": "“I feared the worst!” 🫣 | Gary Neville reacts to Man Utd’s 2-0 win over Forest & first clean sheet",
+    "published": 1798410639000,
+    "source": "Sky Sports Premier League"
+   },
+   {
+    "id": "qa5sl7H18b4",
+    "title": "Mauricio Pochettino reveals Man Utd's transfer stance on Marcus Rashford after Nottingham Forest win",
+    "published": 1798410536000,
+    "source": "Sky Sports News"
+   },
+   {
+    "id": "ndTP6hbgmmY",
+    "title": "Man Utd 2-0 Nottingham Forest | Highlights",
+    "published": 1798408835000,
+    "source": "Man Utd"
+   },
+   {
+    "id": "hjGYNo2o9Xw",
+    "title": "WHAT'S GOING ON WITH ISAK?! Liverpool Need MORE!",
+    "published": 1798407003000,
+    "source": "DR Sports"
+   },
+   {
     "id": "2xk0mPNQ_to",
     "title": "Man United Escape The Relegation Zone With Their Best Performance of The Season, Are They Back?😳",
     "published": 1798406257000,
     "source": "Adikastakes"
    },
    {
+    "id": "FLGEfNKk4l4",
+    "title": "Mauricio Pochettino Post-Nottingham Forest | Press Conference",
+    "published": 1798403469000,
+    "source": "Man Utd"
+   },
+   {
+    "id": "BVR8PqvwEWM",
+    "title": "MAN UNITED ARE OUT OF THE RELEGATION ZONE!",
+    "published": 1798402465000,
+    "source": "Lyes"
+   },
+   {
+    "id": "qFYUejOi94c",
+    "title": "\"We Still Need MORE In January!\" Andy Tate REACTS! | Manchester United 2-0 Nottingham Forest",
+    "published": 1798401629000,
+    "source": "Stretford Paddock"
+   },
+   {
+    "id": "XwR0mcDdqI8",
+    "title": "Mauricio Pochettino, Youri Tielemans & Harry Maguire Post-Forest",
+    "published": 1798401553000,
+    "source": "Man Utd"
+   },
+   {
+    "id": "wOAX0CJURlQ",
+    "title": "WHERE HAS THIS RASHFORD BEEN?! Culture Cams DEMANDS MORE!",
+    "published": 1798401368000,
+    "source": "DR Sports"
+   },
+   {
+    "id": "u1hOJEDGQQQ",
+    "title": "Finally! Clean Sheet 🤩 United 2-0 Forest ",
+    "published": 1798400160000,
+    "source": "Stephen Howson"
+   },
+   {
+    "id": "Nws3XdyvruE",
+    "title": "Mauricio Pochettino says Man Utd must 'keep calm' after big win over Forest moves them off bottom",
+    "published": 1798399176000,
+    "source": "Sky Sports Premier League"
+   },
+   {
+    "id": "TAmKV4A_2MI",
+    "title": "Manchester United Win & Keep A Clean Sheet!",
+    "published": 1798398299000,
+    "source": "MinaFootball"
+   },
+   {
+    "id": "MCuyWV8sjdo",
+    "title": "17TH PLACE FEELS LIKE HEAVEN! | Man United 2-0 Nottingham Forest",
+    "published": 1798397466000,
+    "source": "Culture Cams"
+   },
+   {
+    "id": "Be7AU9Lz2UI",
+    "title": "Manchester United vs. Nottingham Forest | PREMIER LEAGUE HIGHLIGHTS | Week 17 | Fubo Canada",
+    "published": 1798396746000,
+    "source": "Fubo Canada"
+   },
+   {
     "id": "y8sgpCSTmoI",
     "title": "Joao Pedro Is One Of The Best Strikers In the World, I’m Scared!",
     "published": 1798395894000,
     "source": "Adikastakes"
+   },
+   {
+    "id": "ExDmzOy8mz4",
+    "title": "Rashford to Bayern Munich 🧐",
+    "published": 1798370761000,
+    "source": "Stephen Howson"
    },
    {
     "id": "odJmYV7X2wU",
@@ -1290,6 +1553,30 @@
     "title": "Worst Manchester United Defence in 20 Years?",
     "published": 1798317558000,
     "source": "No Question About That"
+   },
+   {
+    "id": "nalblcY60zY",
+    "title": "Could Ivan Toney be Man Utd's key to Premier League survival? | Soccer Saturday",
+    "published": 1798294524000,
+    "source": "Sky Sports News"
+   },
+   {
+    "id": "-S4AzL9s0N8",
+    "title": "\"Biggest games in 20 years\" | How serious is Man Utd's threat of relegation? | Soccer Saturday",
+    "published": 1798292266000,
+    "source": "Sky Sports News"
+   },
+   {
+    "id": "sdJSIh9lUxE",
+    "title": "Marcus Rashford STARTS… United Must Deliver",
+    "published": 1798280119000,
+    "source": "Stephen Howson"
+   },
+   {
+    "id": "BQbFedodO6M",
+    "title": "WE NEED THE POINTS! Manchester United Vs Nottingham Forest | Premier League Match Preview",
+    "published": 1798277420000,
+    "source": "Stretford Paddock"
    }
   ]
  }
