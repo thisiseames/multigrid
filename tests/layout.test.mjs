@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  PRESETS, MAX_STREAMS, applyPreset, emptyWorkspace, enterCustom, findDividers, fitLiveStage, fitStage, hiddenTiles,
+  PRESETS, MAX_STREAMS, applyPreset, coverBox, emptyWorkspace, enterCustom, findDividers, fitLiveStage, fitStage, hiddenTiles,
   isPipPreset, isScreenLives, isStream, makeRoom, moveLine, phoneColumn, phoneTile, pipInsetCount, presetById, removeTile, resizeTile, canResize, screenLivesColumns, showHidden, streamCount, swapTiles, visualOrder,
 } from '../src/layout.js';
 
@@ -421,6 +421,28 @@ test('picture in picture ×3: one big cell with all four screens in it, the rest
 });
 
 import { fitToStreams } from '../src/layout.js';
+
+test('fill wall cover box: a tall cell gets a 16:9 frame as tall as the cell, cropped evenly at the sides', () => {
+  const cell = coverBox(1343, 914);
+  assert.equal(cell.height, 914);
+  assert.ok(Math.abs(cell.width - 914 * 16 / 9) < 1e-9);
+  assert.ok(Math.abs(cell.left + (cell.width - 1343) / 2) < 1e-9);
+  assert.equal(cell.top, 0);
+  assert.ok(cell.width >= 1343, 'covers the full width');
+});
+
+test('fill wall cover box: a wide cell gets a 16:9 frame as wide as the cell, cropped at the top, controls kept at the bottom', () => {
+  const cell = coverBox(1845, 914);
+  assert.equal(cell.width, 1845);
+  assert.ok(Math.abs(cell.height - 1845 * 9 / 16) < 1e-9);
+  assert.equal(cell.left, 0);
+  assert.ok(Math.abs((cell.top + cell.height) - 914) < 1e-9, 'bottom edge stays on the cell bottom');
+  assert.ok(cell.top < 0, 'crops the top');
+});
+
+test('fill wall cover box: a 16:9 cell needs no offset and no crop', () => {
+  assert.deepEqual(coverBox(1600, 900), { width: 1600, height: 900, left: 0, top: 0 });
+});
 
 test('saving 2 streams from a 5-box layout keeps just the 2, side by side, and leaves the screen alone', () => {
   const ws = withStreams(2, 'duo');

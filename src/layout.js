@@ -744,6 +744,24 @@ export function fitStage(ws, width, height, stripHeight, cinema = null) {
 }
 
 /**
+ * Where a 16:9 picture (its own viewport) sits over a cell so it covers the cell without
+ * stretching: fit the width and crop the top when the cell is wider than 16:9 (bottom
+ * stays put, keeping player controls), otherwise fit the height and crop the sides evenly.
+ * Giving the player a 16:9 viewport matters: a site that letterboxes 16:9 video inside a
+ * taller viewport would otherwise keep its own black bar inside the cell, however much the
+ * iframe is scaled.
+ */
+export function coverBox(width, height, picture = 16 / 9) {
+  if (!width || !height) return { width, height, left: 0, top: 0 };
+  if (width / height > picture) {
+    const pictureHeight = width / picture;
+    return { width, height: pictureHeight, left: 0, top: height - pictureHeight };
+  }
+  const pictureWidth = height * picture;
+  return { width: pictureWidth, height, left: (width - pictureWidth) / 2, top: 0 };
+}
+
+/**
  * A wall made only of TikTok lives: each live is a 9:16 body plus its strip. Fill the stage
  * height first; if the columns would be wider than the stage, fit the width and leave the
  * spare height above and below. Returns null for every other wall or a picture-in-picture grid.

@@ -3,7 +3,7 @@
 // saving in storage.js and drawing in grid-view.js.
 
 import {
-  MAX_STREAMS, PRESETS, applyPreset, primaryTile, emptyWorkspace, enterCustom, fitToStreams, forgetPrevious, hiddenTiles, isPhoneLayout, isPipPreset, isStream, isVisible, makeRoom,
+  MAX_STREAMS, PRESETS, applyPreset, coverBox, primaryTile, emptyWorkspace, enterCustom, fitToStreams, forgetPrevious, hiddenTiles, isPhoneLayout, isPipPreset, isStream, isVisible, makeRoom,
   phoneColumn, phoneTile, pipInsetCount, presetById, presetDiagram, reflowPhone, removeTile, resizeTile, setPrimary, showHidden, streamCount, swapTiles, visualOrder,
 } from './layout.js';
 import { openFavoriteBox } from './favorite-box.js';
@@ -27048,62 +27048,71 @@ function openLayoutsMenu() {
   togglePopover($('wordmark'), $('layouts-menu'), buildLayoutsMenu);
 }
 
-/** In TV mode the cells are not 16:9, so scale the iframe until the 16:9 picture
-    covers the cell; the tile's overflow clips the player's black side/top bars.
-    Bottom-aligned, so a cropped player keeps its play/pause controls. */
+/** Clears the fill-frame sizing on one iframe, back to the tile's normal 100% box. */
+function clearCoverFrame(frame) {
+  for (const prop of ['inset', 'left', 'top', 'width', 'height', 'transform', 'transform-origin']) {
+    frame.style.removeProperty(prop);
+  }
+}
+
+/** Lays a 16:9 iframe over its cell as a cover picture. The site inside must get a 16:9
+    viewport of its own — scaling a taller/wider one leaves the site's own letterbox bars
+    inside the cell. The tile's crop frame clips what runs past the cell. */
+function coverFrame(frame, box) {
+  const { width, height, left, top } = coverBox(box.width, box.height);
+  Object.assign(frame.style, {
+    inset: 'auto',
+    left: `${left}px`,
+    top: `${top}px`,
+    width: `${width}px`,
+    height: `${height}px`,
+    transform: 'none',
+    transformOrigin: '',
+  });
+}
+
+/** In TV mode the cells are not 16:9, so lay each iframe over its cell as a 16:9 cover
+    picture; the tile's overflow clips the sides or top. Bottom-aligned, so a cropped
+    player keeps its play/pause controls. */
 function fitTvTiles() {
   const on = tvMode && !document.body.classList.contains('is-phone');
   for (const frame of document.querySelectorAll('.tile-body iframe, .tile-body video')) {
     if (!on) {
-      frame.style.transform = '';
-      frame.style.transformOrigin = '';
+      clearCoverFrame(frame);
       if (frame.tagName === 'VIDEO') frame.style.objectFit = '';
       continue;
     }
     if (frame.tagName === 'VIDEO') {
-      frame.style.transform = '';
-      frame.style.transformOrigin = '';
+      clearCoverFrame(frame);
       frame.style.objectFit = 'cover';
       continue;
     }
     if (frame.matches('.frame-card, .frame-feed, .frame-post, .frame-daddy, .reader-real')) {
-      frame.style.transform = '';
-      frame.style.transformOrigin = '';
+      clearCoverFrame(frame);
       continue;
     }
     const box = frame.parentElement?.getBoundingClientRect();
     if (!box?.width || !box.height) continue;
-    const cell = box.width / box.height;
-    const picture = 16 / 9;
-    // Round up, so no hairline of the player's black shows beside a seam.
-    const scale = Math.ceil((cell > picture ? cell / picture : picture / cell) * 1000) / 1000;
-    frame.style.transform = `scale(${scale})`;
-    frame.style.transformOrigin = 'center bottom';
+    coverFrame(frame, box);
   }
 }
 
-/** Wall-only fill. Same cover scaling as TV mode, but only for #grid; #live-room is never touched. */
+/** Wall-only fill. Same cover layout as TV mode, but only for #grid; #live-room is never touched. */
 function fitWallFillTiles() {
   if (!wallFill || tvMode || document.body.classList.contains('is-phone')) return;
   for (const frame of document.querySelectorAll('#grid .tile-body iframe, #grid .tile-body video')) {
     if (frame.tagName === 'VIDEO') {
-      frame.style.transform = '';
-      frame.style.transformOrigin = '';
+      clearCoverFrame(frame);
       frame.style.objectFit = 'cover';
       continue;
     }
     if (frame.matches('.frame-card, .frame-feed, .frame-post, .frame-daddy, .reader-real')) {
-      frame.style.transform = '';
-      frame.style.transformOrigin = '';
+      clearCoverFrame(frame);
       continue;
     }
     const box = frame.parentElement?.getBoundingClientRect();
     if (!box?.width || !box.height) continue;
-    const cell = box.width / box.height;
-    const picture = 16 / 9;
-    const scale = Math.ceil((cell > picture ? cell / picture : picture / cell) * 1000) / 1000;
-    frame.style.transform = `scale(${scale})`;
-    frame.style.transformOrigin = 'center bottom';
+    coverFrame(frame, box);
   }
 }
 
