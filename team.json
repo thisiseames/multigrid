@@ -1,5 +1,5 @@
 {
- "updated": 1798691274425,
+ "updated": 1798707032966,
  "team": "Man Utd",
  "fx": 0.83448,
  "players": [
@@ -2418,17 +2418,17 @@
    }
   },
   "pl": {
-   "goals": 78,
+   "goals": 79,
    "assists": 77,
-   "ga": 155,
+   "ga": 156,
    "goalsRank": 9,
    "assistsRank": 4,
    "gaRank": 4
   },
   "all": {
-   "goals": 118,
+   "goals": 119,
    "assists": 116,
-   "ga": 234,
+   "ga": 235,
    "goalsRank": 20,
    "assistsRank": 4,
    "gaRank": 4
@@ -2534,7 +2534,7 @@
      {
       "rank": 20,
       "name": "Bruno Fernandes",
-      "value": 118
+      "value": 119
      },
      {
       "rank": 21,
@@ -2661,8 +2661,8 @@
      {
       "rank": 4,
       "name": "Bruno Fernandes",
-      "value": 234,
-      "detail": "118G 116A"
+      "value": 235,
+      "detail": "119G 116A"
      },
      {
       "rank": 5,
@@ -2729,7 +2729,7 @@
      {
       "rank": 9,
       "name": "Bruno Fernandes",
-      "value": 78
+      "value": 79
      },
      {
       "rank": 10,
@@ -2841,8 +2841,8 @@
      {
       "rank": 4,
       "name": "Bruno Fernandes",
-      "value": 155,
-      "detail": "78G 77A"
+      "value": 156,
+      "detail": "79G 77A"
      },
      {
       "rank": 5,
@@ -3182,16 +3182,16 @@
      },
      {
       "rank": 65,
+      "name": "Bruno Fernandes",
+      "value": 79
+     },
+     {
+      "rank": 65,
       "name": "Gabriel Jesus",
       "value": 79
      },
      {
-      "rank": 66,
-      "name": "Bruno Fernandes",
-      "value": 78
-     },
-     {
-      "rank": 66,
+      "rank": 67,
       "name": "Tony Cottee",
       "value": 78
      },
@@ -4057,10 +4057,10 @@
       "detail": "121G 35A"
      },
      {
-      "rank": 33,
+      "rank": 32,
       "name": "Bruno Fernandes",
-      "value": 155,
-      "detail": "78G 77A"
+      "value": 156,
+      "detail": "79G 77A"
      },
      {
       "rank": 34,
@@ -4468,12 +4468,12 @@
    }
   },
   "league": {
-   "goals": 78,
+   "goals": 79,
    "assists": 77,
-   "ga": 155,
-   "goalsRank": 66,
+   "ga": 156,
+   "goalsRank": 65,
    "assistsRank": 13,
-   "gaRank": 33
+   "gaRank": 32
   }
  }
 }
