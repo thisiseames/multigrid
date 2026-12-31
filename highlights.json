@@ -1,5 +1,5 @@
 {
- "updated": 1798678528870,
+ "updated": 1798680146940,
  "games": {
   "401873144": {
    "league": "NFL",
@@ -34,19 +34,6 @@
      "id": "lGys2LQ26CU",
      "title": "Sean Tucker Highlights vs. Falcons",
      "rank": 0.5
-    }
-   ]
-  },
-  "401873147": {
-   "league": "NFL",
-   "title": "Vikings 10–17 Commanders",
-   "start": 1798333200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "Und6KgNjUcM",
-     "title": "Washington Commanders vs Minnesota Vikings Game Highlights | 2026 NFL Season Week 16",
-     "rank": 3.5
     }
    ]
   },
@@ -389,6 +376,11 @@
      "id": "OTKZ67gtpCk",
      "title": "Crystal Palace vs. AFC Bournemouth | PREMIER LEAGUE HIGHLIGHTS | Week 18 | Fubo Canada",
      "rank": 3.5
+    },
+    {
+     "id": "LGvhfiv0jSA",
+     "title": "Crystal Palace 0-2 Bournemouth | Premier League Highlights",
+     "rank": 2.5
     }
    ]
   },
@@ -425,37 +417,6 @@
      "id": "ndTP6hbgmmY",
      "title": "Man Utd 2-0 Nott'm Forest | Highlights",
      "rank": 2.5
-    }
-   ]
-  },
-  "401910192": {
-   "league": "NBA",
-   "title": "Bulls 106–115 Pistons",
-   "start": 1798333200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "PAxT9EJV5UQ",
-     "title": "PISTONS at BULLS | FULL GAME HIGHLIGHTS | December 26, 2026",
-     "rank": 3.5
-    }
-   ]
-  },
-  "401910193": {
-   "league": "NBA",
-   "title": "Mavericks 117–109 Suns",
-   "start": 1798333200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "QZ5JUqKW35U",
-     "title": "SUNS at MAVERICKS | FULL GAME HIGHLIGHTS | December 26, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "6mh5-DZuIFE",
-     "title": "EXTENDED: SUNS at MAVERICKS | FULL GAME HIGHLIGHTS | December 26, 2026",
-     "rank": 3.5
     }
    ]
   },
