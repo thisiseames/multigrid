@@ -1,19 +1,6 @@
 {
- "updated": 1798750370037,
+ "updated": 1798751965599,
  "games": {
-  "401873152": {
-   "league": "NFL",
-   "title": "Raiders 16–10 Titans",
-   "start": 1798405500000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "BKL-vXPyBV0",
-     "title": "Tennessee Titans vs Las Vegas Raiders Game Highlights | 2026 NFL Season Week 16",
-     "rank": 3.5
-    }
-   ]
-  },
   "401873153": {
    "league": "NFL",
    "title": "Chiefs 20–9 49ers",
@@ -823,6 +810,11 @@
      "id": "OdMI3lB5rRE",
      "title": "SPURS at HORNETS | FULL GAME HIGHLIGHTS | December 31, 2026",
      "rank": 3.5
+    },
+    {
+     "id": "Ur3Yp_T3zYc",
+     "title": "Game Highlights | Hornets Come Up Short vs. Spurs on New Year’s Eve | 12/31/2026",
+     "rank": 2.5
     }
    ]
   }
@@ -1053,7 +1045,7 @@
    },
    {
     "id": "GJQ3872xpd4",
-    "title": "BREAKING: Real Madrid agree deal with Manchester United to sign 16-year-old JJ Gabriel",
+    "title": "Real Madrid agree deal with Manchester United to sign 16-year-old JJ Gabriel",
     "published": 1798734259000,
     "source": "Sky Sports News"
    },
@@ -1350,12 +1342,6 @@
     "title": "WHAT'S GOING ON WITH ISAK?! Liverpool Need MORE!",
     "published": 1798407003000,
     "source": "DR Sports"
-   },
-   {
-    "id": "2xk0mPNQ_to",
-    "title": "Man United Escape The Relegation Zone With Their Best Performance of The Season, Are They Back?😳",
-    "published": 1798406257000,
-    "source": "Adikastakes"
    }
   ]
  }
