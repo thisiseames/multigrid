@@ -1,5 +1,5 @@
 {
- "updated": 1798737529226,
+ "updated": 1798743974466,
  "window": {
   "name": "January 2026-27",
   "playlist": "4802633"
@@ -9,7 +9,17 @@
   "opens": 1798761600000,
   "closes": 1801522800000
  },
- "united": [],
+ "united": [
+  {
+   "player": "JJ Gabriel",
+   "direction": "out",
+   "kind": "Sold",
+   "club": "Real Madrid",
+   "date": 1798114260000,
+   "link": "https://www.manutd.com/en/news/jj-gabriel-departs",
+   "fee": ""
+  }
+ ],
  "league": [
   {
    "club": "AFC Bournemouth",
@@ -18,6 +28,14 @@
    "kind": "Loan out",
    "date": 1798391880000,
    "link": "https://www.afcb.co.uk/news/2026/december/27/araujo-to-make-monterrey-switch/"
+  },
+  {
+   "club": "Man Utd",
+   "player": "JJ Gabriel",
+   "direction": "out",
+   "kind": "Sold",
+   "date": 1798114260000,
+   "link": "https://www.manutd.com/en/news/jj-gabriel-departs"
   },
   {
    "club": "Tottenham Hotspur",
