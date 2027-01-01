@@ -1,29 +1,6 @@
 {
- "updated": 1798764824011,
+ "updated": 1798766446224,
  "games": {
-  "401873154": {
-   "league": "NFL",
-   "title": "Cowboys 24–30 Jaguars",
-   "start": 1798420800000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "NedkF2zVDsE",
-     "title": "Jacksonville Jaguars vs Dallas Cowboys Game Highlights | 2026 NFL Season Week 16",
-     "rank": 3.5
-    },
-    {
-     "id": "TpU9VlhFA5c",
-     "title": "Jaguars vs. Cowboys Week 16 SNF Recap | NFL Daily",
-     "rank": 3
-    },
-    {
-     "id": "3jRyOcyRY6g",
-     "title": "George Pickens' 2 Touchdown Game vs Jacksonville Jaguars | Highlights",
-     "rank": 2
-    }
-   ]
-  },
   "401873155": {
    "league": "NFL",
    "title": "Lions 17–10 Giants",
@@ -203,29 +180,6 @@
     {
      "id": "LF7igwAX98g",
      "title": "Villa 2-5 Liverpool | Premier League Highlights",
-     "rank": 2.5
-    }
-   ]
-  },
-  "401910203": {
-   "league": "NBA",
-   "title": "Nuggets 125–102 Pacers",
-   "start": 1798419600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "RwWGkJF5S_8",
-     "title": "PACERS at NUGGETS | FULL GAME HIGHLIGHTS | December 27, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "c4IxzhTj-Ho",
-     "title": "Throwback Night Debut Dominance | DEN vs. IND Full Game Highlights",
-     "rank": 2.5
-    },
-    {
-     "id": "KI2OHIVAMVk",
-     "title": "Another Nikola Jokić and Jamal Murray MASTERCLASS! | DEN vs. IND Game Highlights",
      "rank": 2.5
     }
    ]
