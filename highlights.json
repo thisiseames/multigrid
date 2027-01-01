@@ -1,5 +1,5 @@
 {
- "updated": 1798760001776,
+ "updated": 1798761592457,
  "games": {
   "401873154": {
    "league": "NFL",
@@ -756,6 +756,19 @@
      "id": "5YI7uGP3izY",
      "title": "FULL GAME HIGHLIGHTS: ORLANDO MAGIC VS. INDIANA PACERS 12.31.26",
      "rank": 2
+    }
+   ]
+  },
+  "401910230": {
+   "league": "NBA",
+   "title": "Timberwolves 114–123 Nuggets",
+   "start": 1798750800000,
+   "sources": "feeds",
+   "videos": [
+    {
+     "id": "esloJAdDv8s",
+     "title": "NUGGETS at TIMBERWOLVES | FULL GAME HIGHLIGHTS | December 31, 2026",
+     "rank": 3.5
     }
    ]
   }
