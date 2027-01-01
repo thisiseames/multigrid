@@ -1,5 +1,5 @@
 {
- "updated": 1798830474304,
+ "updated": 1798835258838,
  "window": {
   "name": "January 2026-27",
   "playlist": "4802633"
@@ -10,6 +10,15 @@
   "closes": 1801522800000
  },
  "united": [
+  {
+   "player": "Chido Obi",
+   "direction": "out",
+   "kind": "Recalled",
+   "club": "Willem II",
+   "date": 1798114260000,
+   "link": "https://www.manutd.com/en/news/chido-obi-recalled-from-loan-spell",
+   "fee": ""
+  },
   {
    "player": "JJ Gabriel",
    "direction": "out",
@@ -31,11 +40,11 @@
   },
   {
    "club": "Man Utd",
-   "player": "JJ Gabriel",
+   "player": "Chido Obi",
    "direction": "out",
-   "kind": "Sold",
+   "kind": "Recalled",
    "date": 1798114260000,
-   "link": "https://www.manutd.com/en/news/jj-gabriel-departs"
+   "link": "https://www.manutd.com/en/news/chido-obi-recalled-from-loan-spell"
   },
   {
    "club": "Tottenham Hotspur",

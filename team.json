@@ -1,5 +1,5 @@
 {
- "updated": 1798729484185,
+ "updated": 1798835259874,
  "team": "Man Utd",
  "fx": 0.833,
  "players": [
@@ -4430,15 +4430,15 @@
      },
      {
       "rank": 95,
+      "name": "Dominic Calvert-Lewin",
+      "value": 100,
+      "detail": "82G 18A"
+     },
+     {
+      "rank": 95,
       "name": "Steve McManaman",
       "value": 100,
       "detail": "41G 59A"
-     },
-     {
-      "rank": 96,
-      "name": "Dominic Calvert-Lewin",
-      "value": 99,
-      "detail": "82G 17A"
      },
      {
       "rank": 97,
