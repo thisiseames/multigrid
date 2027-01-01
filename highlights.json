@@ -1,5 +1,5 @@
 {
- "updated": 1798768041691,
+ "updated": 1798769656485,
  "games": {
   "401873155": {
    "league": "NFL",
@@ -181,42 +181,6 @@
      "id": "LF7igwAX98g",
      "title": "Villa 2-5 Liverpool | Premier League Highlights",
      "rank": 2.5
-    }
-   ]
-  },
-  "401910205": {
-   "league": "NBA",
-   "title": "Clippers 117–119 76ers",
-   "start": 1798423200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "9BGDAuHr2FI",
-     "title": "76ERS at CLIPPERS | FULL GAME HIGHLIGHTS | December 27, 2026",
-     "rank": 3.5
-    }
-   ]
-  },
-  "401910206": {
-   "league": "NBA",
-   "title": "Lakers 110–98 Grizzlies",
-   "start": 1798423200000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "bQ8o8fLQUL4",
-     "title": "GRIZZLIES at LAKERS | FULL GAME HIGHLIGHTS | December 27, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "wrad37vpeEw",
-     "title": "Memphis Grizzlies Highlights vs. Los Angeles Lakers",
-     "rank": 0.5
-    },
-    {
-     "id": "A32u6GWMZsE",
-     "title": "Cam Spencer Highlights vs Los Angeles Lakers",
-     "rank": 0.5
     }
    ]
   },
@@ -682,7 +646,13 @@
    "title": "Kings 105–129 Nets",
    "start": 1798758000000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "HAVCUI_CBn8",
+     "title": "NETS at KINGS | FULL GAME HIGHLIGHTS | December 31, 2026",
+     "rank": 3.5
+    }
+   ]
   }
  },
  "clubs": {
