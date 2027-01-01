@@ -1,5 +1,5 @@
 {
- "updated": 1798766446224,
+ "updated": 1798768041691,
  "games": {
   "401873155": {
    "league": "NFL",
@@ -181,24 +181,6 @@
      "id": "LF7igwAX98g",
      "title": "Villa 2-5 Liverpool | Premier League Highlights",
      "rank": 2.5
-    }
-   ]
-  },
-  "401910204": {
-   "league": "NBA",
-   "title": "Warriors 105–104 Timberwolves",
-   "start": 1798421400000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "ho7P1UOvl8E",
-     "title": "TIMBERWOLVES at WARRIORS | FULL GAME HIGHLIGHTS | December 27, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "YS3ue4Of69c",
-     "title": "EXTENDED: TIMBERWOLVES at WARRIORS | FULL GAME HIGHLIGHTS | December 27, 2026",
-     "rank": 3.5
     }
    ]
   },
@@ -694,6 +676,13 @@
      "rank": 2
     }
    ]
+  },
+  "401910231": {
+   "league": "NBA",
+   "title": "Kings 105–129 Nets",
+   "start": 1798758000000,
+   "sources": "feeds",
+   "videos": []
   }
  },
  "clubs": {
