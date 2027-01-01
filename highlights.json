@@ -1,5 +1,5 @@
 {
- "updated": 1798780787478,
+ "updated": 1798782377009,
  "games": {
   "401873155": {
    "league": "NFL",
@@ -671,21 +671,44 @@
    "title": "Pelicans 111–116 Lakers",
    "start": 1798765200000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "tA9avSXDVsw",
+     "title": "LAKERS at PELICANS | FULL GAME HIGHLIGHTS | December 31, 2026",
+     "rank": 3.5
+    }
+   ]
   },
   "401910233": {
    "league": "NBA",
    "title": "Thunder 114–109 Heat",
    "start": 1798765200000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "41ILWtIry6g",
+     "title": "HEAT at THUNDER | FULL GAME HIGHLIGHTS | December 31, 2026",
+     "rank": 3.5
+    },
+    {
+     "id": "418jPa-v7Cg",
+     "title": "EXTENDED: HEAT at THUNDER | FULL GAME HIGHLIGHTS | December 31, 2026",
+     "rank": 3.5
+    }
+   ]
   },
   "401910234": {
    "league": "NBA",
    "title": "Suns 121–102 Knicks",
    "start": 1798768800000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "qIK1OXaz9Kw",
+     "title": "KNICKS at SUNS | FULL GAME HIGHLIGHTS | December 31, 2026",
+     "rank": 3.5
+    }
+   ]
   }
  },
  "clubs": {
