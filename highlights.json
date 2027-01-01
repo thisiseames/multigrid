@@ -1,5 +1,5 @@
 {
- "updated": 1798761592457,
+ "updated": 1798763216572,
  "games": {
   "401873154": {
    "league": "NFL",
@@ -204,47 +204,6 @@
      "id": "LF7igwAX98g",
      "title": "Villa 2-5 Liverpool | Premier League Highlights",
      "rank": 2.5
-    }
-   ]
-  },
-  "401910201": {
-   "league": "NBA",
-   "title": "Pistons 104–97 Trail Blazers",
-   "start": 1798416000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "0mYloJXTpYE",
-     "title": "TRAIL BLAZERS at PISTONS | FULL GAME HIGHLIGHTS | December 27, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "okNfoY2MckY",
-     "title": "Game Highlights: Portland Trail Blazers 97, Detroit Pistons 104 | Dec. 27, 2026",
-     "rank": 2
-    },
-    {
-     "id": "gpK2e4LG2RA",
-     "title": "Toumani Camara Highlights (24 PTS, 11 REB) | Trail Blazers 97, Detroit Pistons 104 | Dec. 27, 2026",
-     "rank": 0.5
-    }
-   ]
-  },
-  "401910202": {
-   "league": "NBA",
-   "title": "Spurs 132–96 Hawks",
-   "start": 1798416000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "3DsdyNGYTAw",
-     "title": "HAWKS at SPURS | FULL GAME HIGHLIGHTS | December 27, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "Z57opOnJ8IA",
-     "title": "Highlights: Spurs DOMINATE In Home Game Against Atlanta Hawks",
-     "rank": 2
     }
    ]
   },
@@ -769,6 +728,16 @@
      "id": "esloJAdDv8s",
      "title": "NUGGETS at TIMBERWOLVES | FULL GAME HIGHLIGHTS | December 31, 2026",
      "rank": 3.5
+    },
+    {
+     "id": "jwlJHl5XAEg",
+     "title": "NUGGETS END THE YEAR STRONG | DEN vs. MIN Full Game Highlights",
+     "rank": 2
+    },
+    {
+     "id": "QA1nWuLviI8",
+     "title": "LAST MURRAY FLURRY OF 2026 | Game Highlights DEN vs. MIN",
+     "rank": 2
     }
    ]
   }
