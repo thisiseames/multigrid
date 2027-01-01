@@ -1,5 +1,5 @@
 {
- "updated": 1798835259874,
+ "updated": 1798840110202,
  "team": "Man Utd",
  "fx": 0.833,
  "players": [
@@ -3142,6 +3142,11 @@
      },
      {
       "rank": 57,
+      "name": "Dominic Calvert-Lewin",
+      "value": 83
+     },
+     {
+      "rank": 57,
       "name": "Kevin Campbell",
       "value": 83
      },
@@ -3151,17 +3156,12 @@
       "value": 83
      },
      {
-      "rank": 59,
+      "rank": 60,
       "name": "Roberto Firmino",
       "value": 82
      },
      {
-      "rank": 59,
-      "name": "Dominic Calvert-Lewin",
-      "value": 82
-     },
-     {
-      "rank": 59,
+      "rank": 60,
       "name": "Riyad Mahrez",
       "value": 82
      },
@@ -4418,6 +4418,12 @@
      },
      {
       "rank": 93,
+      "name": "Dominic Calvert-Lewin",
+      "value": 101,
+      "detail": "83G 18A"
+     },
+     {
+      "rank": 93,
       "name": "Michail Antonio",
       "value": 101,
       "detail": "68G 33A"
@@ -4429,13 +4435,7 @@
       "detail": "59G 42A"
      },
      {
-      "rank": 95,
-      "name": "Dominic Calvert-Lewin",
-      "value": 100,
-      "detail": "82G 18A"
-     },
-     {
-      "rank": 95,
+      "rank": 96,
       "name": "Steve McManaman",
       "value": 100,
       "detail": "41G 59A"
