@@ -1,5 +1,5 @@
 {
- "updated": 1798840110202,
+ "updated": 1798889694952,
  "team": "Man Utd",
  "fx": 0.833,
  "players": [
@@ -687,9 +687,9 @@
    "contract": "2027-06-30",
    "value": "€35.00M",
    "photo": "https://resources.premierleague.com/premierleague/photos/players/110x140/p221820.png",
-   "status": "d",
-   "news": "Unspecified injury - 75% chance of playing",
-   "chance": 75,
+   "status": "a",
+   "news": "",
+   "chance": 100,
    "minutes": 791,
    "goals": 0,
    "assists": 0,
