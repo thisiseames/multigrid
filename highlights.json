@@ -1,5 +1,5 @@
 {
- "updated": 1798854561890,
+ "updated": 1798856168025,
  "games": {
   "401873156": {
    "league": "NFL",
@@ -208,29 +208,6 @@
     {
      "id": "LF7igwAX98g",
      "title": "Villa 2-5 Liverpool | Premier League Highlights",
-     "rank": 2.5
-    }
-   ]
-  },
-  "401910209": {
-   "league": "NBA",
-   "title": "Suns 110–107 Warriors",
-   "start": 1798509600000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "jdubmMyv2v4",
-     "title": "WARRIORS at SUNS | FULL GAME HIGHLIGHTS | December 28, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "ZFcFWPrkXK4",
-     "title": "EXTENDED: WARRIORS at SUNS | FULL GAME HIGHLIGHTS | December 28, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "uCy0oKN3rF4",
-     "title": "Phoenix Suns beat Golden State Warriors 110-107 | Game Highlights 12-28-26",
      "rank": 2.5
     }
    ]
