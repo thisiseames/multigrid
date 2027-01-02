@@ -1,5 +1,5 @@
 {
- "updated": 1798859374681,
+ "updated": 1798860961506,
  "games": {
   "401873156": {
    "league": "NFL",
@@ -209,24 +209,6 @@
      "id": "LF7igwAX98g",
      "title": "Villa 2-5 Liverpool | Premier League Highlights",
      "rank": 2.5
-    }
-   ]
-  },
-  "401910210": {
-   "league": "NBA",
-   "title": "Nuggets 101–113 Timberwolves",
-   "start": 1798515000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "2gYxDCWaUQs",
-     "title": "TIMBERWOLVES at NUGGETS | FULL GAME HIGHLIGHTS | December 28, 2026",
-     "rank": 3.5
-    },
-    {
-     "id": "uv860NUgHhQ",
-     "title": "Nikola Jokić 32 Points | Game Highlights DEN vs. MIN",
-     "rank": 1
     }
    ]
   },
@@ -736,6 +718,13 @@
    "league": "NBA",
    "title": "Raptors 130–95 Clippers",
    "start": 1798849800000,
+   "sources": "feeds",
+   "videos": []
+  },
+  "401910238": {
+   "league": "NBA",
+   "title": "Bucks 101–113 76ers",
+   "start": 1798851600000,
    "sources": "feeds",
    "videos": []
   }
