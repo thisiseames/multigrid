@@ -1,19 +1,6 @@
 {
- "updated": 1798851388504,
+ "updated": 1798852966441,
  "games": {
-  "401873155": {
-   "league": "NFL",
-   "title": "Lions 17–10 Giants",
-   "start": 1798506900000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "rx1GOtYjOzI",
-     "title": "New York Giants vs Detroit Lions Game Highlights | 2026 NFL Season Week 16",
-     "rank": 3.5
-    }
-   ]
-  },
   "401873156": {
    "league": "NFL",
    "title": "Bengals 37–30 Ravens",
@@ -222,19 +209,6 @@
      "id": "LF7igwAX98g",
      "title": "Villa 2-5 Liverpool | Premier League Highlights",
      "rank": 2.5
-    }
-   ]
-  },
-  "401910208": {
-   "league": "NBA",
-   "title": "Celtics 134–120 Cavaliers",
-   "start": 1798506000000,
-   "sources": "feeds",
-   "videos": [
-    {
-     "id": "OQNqbLw-ufE",
-     "title": "CAVALIERS at CELTICS | FULL GAME HIGHLIGHTS | December 28, 2026",
-     "rank": 3.5
     }
    ]
   },
@@ -761,6 +735,16 @@
      "id": "JXFEXD3R8-M",
      "title": "SPURS at WIZARDS | FULL GAME HIGHLIGHTS | January 1, 2027",
      "rank": 3.5
+    },
+    {
+     "id": "0jcRrtzIt_4",
+     "title": "Highlights: Washington Wizards vs. San Antonio Spurs",
+     "rank": 2
+    },
+    {
+     "id": "2GlqUj__spY",
+     "title": "Highlights: SPURS WIN THEIR 8TH IN A ROW VS. WIZARDS",
+     "rank": 1.5
     }
    ]
   }
