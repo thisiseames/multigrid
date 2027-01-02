@@ -1,5 +1,5 @@
 {
- "updated": 1798849804433,
+ "updated": 1798851388504,
  "games": {
   "401873155": {
    "league": "NFL",
@@ -756,7 +756,13 @@
    "title": "Wizards 101–120 Spurs",
    "start": 1798840800000,
    "sources": "feeds",
-   "videos": []
+   "videos": [
+    {
+     "id": "JXFEXD3R8-M",
+     "title": "SPURS at WIZARDS | FULL GAME HIGHLIGHTS | January 1, 2027",
+     "rank": 3.5
+    }
+   ]
   }
  },
  "clubs": {
