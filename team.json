@@ -1,5 +1,5 @@
 {
- "updated": 1798889694952,
+ "updated": 1798894449307,
  "team": "Man Utd",
  "fx": 0.833,
  "players": [
@@ -23,17 +23,6 @@
    "points": 0,
    "recent": [
     {
-     "round": 14,
-     "opponent": "COV",
-     "home": true,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-12-05"
-    },
-    {
      "round": 15,
      "opponent": "CRY",
      "home": false,
@@ -76,6 +65,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-30"
+    },
+    {
+     "round": 19,
+     "opponent": "BHA",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2027-01-02"
     }
    ]
   },
@@ -99,17 +99,6 @@
    "points": 0,
    "recent": [
     {
-     "round": 14,
-     "opponent": "COV",
-     "home": true,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-12-05"
-    },
-    {
      "round": 15,
      "opponent": "CRY",
      "home": false,
@@ -152,6 +141,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-30"
+    },
+    {
+     "round": 19,
+     "opponent": "BHA",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2027-01-02"
     }
    ]
   },
@@ -169,22 +169,11 @@
    "status": "a",
    "news": "",
    "chance": null,
-   "minutes": 1620,
+   "minutes": 1640,
    "goals": 0,
    "assists": 0,
-   "points": 44,
+   "points": 45,
    "recent": [
-    {
-     "round": 14,
-     "opponent": "COV",
-     "home": true,
-     "minutes": 90,
-     "goals": 0,
-     "assists": 0,
-     "points": 4,
-     "bonus": 0,
-     "date": "2026-12-05"
-    },
     {
      "round": 15,
      "opponent": "CRY",
@@ -228,6 +217,17 @@
      "points": 6,
      "bonus": 0,
      "date": "2026-12-30"
+    },
+    {
+     "round": 19,
+     "opponent": "BHA",
+     "home": false,
+     "minutes": 22,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2027-01-02"
     }
    ]
   },
@@ -250,17 +250,6 @@
    "assists": 0,
    "points": 0,
    "recent": [
-    {
-     "round": 14,
-     "opponent": "COV",
-     "home": true,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-12-05"
-    },
     {
      "round": 15,
      "opponent": "CRY",
@@ -304,6 +293,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-30"
+    },
+    {
+     "round": 19,
+     "opponent": "BHA",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2027-01-02"
     }
    ]
   },
@@ -369,6 +369,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-30"
+    },
+    {
+     "round": 19,
+     "opponent": "BHA",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2027-01-02"
     }
    ]
   },
@@ -386,22 +397,11 @@
    "status": "a",
    "news": "",
    "chance": null,
-   "minutes": 1198,
+   "minutes": 1218,
    "goals": 0,
    "assists": 1,
-   "points": 28,
+   "points": 29,
    "recent": [
-    {
-     "round": 14,
-     "opponent": "COV",
-     "home": true,
-     "minutes": 90,
-     "goals": 0,
-     "assists": 1,
-     "points": 5,
-     "bonus": 0,
-     "date": "2026-12-05"
-    },
     {
      "round": 15,
      "opponent": "CRY",
@@ -445,6 +445,17 @@
      "points": 1,
      "bonus": 0,
      "date": "2026-12-30"
+    },
+    {
+     "round": 19,
+     "opponent": "BHA",
+     "home": false,
+     "minutes": 22,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2027-01-02"
     }
    ]
   },
@@ -467,17 +478,6 @@
    "assists": 0,
    "points": 7,
    "recent": [
-    {
-     "round": 14,
-     "opponent": "COV",
-     "home": true,
-     "minutes": 86,
-     "goals": 0,
-     "assists": 0,
-     "points": 2,
-     "bonus": 0,
-     "date": "2026-12-05"
-    },
     {
      "round": 15,
      "opponent": "CRY",
@@ -521,6 +521,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-30"
+    },
+    {
+     "round": 19,
+     "opponent": "BHA",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2027-01-02"
     }
    ]
   },
@@ -535,25 +546,14 @@
    "contract": "2029-06-30",
    "value": "€22.00M",
    "photo": "https://resources.premierleague.com/premierleague/photos/players/110x140/p606745.png",
-   "status": "a",
-   "news": "",
-   "chance": 100,
+   "status": "d",
+   "news": "Illness - 75% chance of playing",
+   "chance": 75,
    "minutes": 352,
    "goals": 0,
    "assists": 0,
    "points": 6,
    "recent": [
-    {
-     "round": 14,
-     "opponent": "COV",
-     "home": true,
-     "minutes": 45,
-     "goals": 0,
-     "assists": 0,
-     "points": 1,
-     "bonus": 0,
-     "date": "2026-12-05"
-    },
     {
      "round": 15,
      "opponent": "CRY",
@@ -597,6 +597,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-30"
+    },
+    {
+     "round": 19,
+     "opponent": "BHA",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2027-01-02"
     }
    ]
   },
@@ -614,22 +625,11 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 1449,
+   "minutes": 1469,
    "goals": 0,
    "assists": 2,
-   "points": 40,
+   "points": 41,
    "recent": [
-    {
-     "round": 14,
-     "opponent": "COV",
-     "home": true,
-     "minutes": 76,
-     "goals": 0,
-     "assists": 0,
-     "points": 2,
-     "bonus": 0,
-     "date": "2026-12-05"
-    },
     {
      "round": 15,
      "opponent": "CRY",
@@ -673,6 +673,17 @@
      "points": 10,
      "bonus": 2,
      "date": "2026-12-30"
+    },
+    {
+     "round": 19,
+     "opponent": "BHA",
+     "home": false,
+     "minutes": 22,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2027-01-02"
     }
    ]
   },
@@ -690,22 +701,11 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 791,
+   "minutes": 811,
    "goals": 0,
    "assists": 0,
-   "points": 10,
+   "points": 11,
    "recent": [
-    {
-     "round": 14,
-     "opponent": "COV",
-     "home": true,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-12-05"
-    },
     {
      "round": 15,
      "opponent": "CRY",
@@ -749,6 +749,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-30"
+    },
+    {
+     "round": 19,
+     "opponent": "BHA",
+     "home": false,
+     "minutes": 22,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2027-01-02"
     }
    ]
   },
@@ -766,22 +777,11 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 526,
+   "minutes": 546,
    "goals": 0,
    "assists": 1,
-   "points": 24,
+   "points": 25,
    "recent": [
-    {
-     "round": 14,
-     "opponent": "COV",
-     "home": true,
-     "minutes": 14,
-     "goals": 0,
-     "assists": 0,
-     "points": 1,
-     "bonus": 0,
-     "date": "2026-12-05"
-    },
     {
      "round": 15,
      "opponent": "CRY",
@@ -825,6 +825,17 @@
      "points": 6,
      "bonus": 0,
      "date": "2026-12-30"
+    },
+    {
+     "round": 19,
+     "opponent": "BHA",
+     "home": false,
+     "minutes": 22,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2027-01-02"
     }
    ]
   },
@@ -879,6 +890,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-30"
+    },
+    {
+     "round": 19,
+     "opponent": "BHA",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2027-01-02"
     }
    ]
   },
@@ -893,25 +915,14 @@
    "contract": "2027-06-30",
    "value": "€6.50M",
    "photo": "https://resources.premierleague.com/premierleague/photos/players/110x140/p106760.png",
-   "status": "a",
-   "news": "",
-   "chance": 100,
+   "status": "d",
+   "news": "Illness - 75% chance of playing",
+   "chance": 75,
    "minutes": 965,
    "goals": 1,
    "assists": 1,
    "points": 35,
    "recent": [
-    {
-     "round": 14,
-     "opponent": "COV",
-     "home": true,
-     "minutes": 45,
-     "goals": 0,
-     "assists": 0,
-     "points": 1,
-     "bonus": 0,
-     "date": "2026-12-05"
-    },
     {
      "round": 15,
      "opponent": "CRY",
@@ -955,6 +966,17 @@
      "points": 7,
      "bonus": 0,
      "date": "2026-12-30"
+    },
+    {
+     "round": 19,
+     "opponent": "BHA",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2027-01-02"
     }
    ]
   },
@@ -977,17 +999,6 @@
    "assists": 0,
    "points": 12,
    "recent": [
-    {
-     "round": 14,
-     "opponent": "COV",
-     "home": true,
-     "minutes": 3,
-     "goals": 0,
-     "assists": 0,
-     "points": 1,
-     "bonus": 0,
-     "date": "2026-12-05"
-    },
     {
      "round": 15,
      "opponent": "CRY",
@@ -1031,6 +1042,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-30"
+    },
+    {
+     "round": 19,
+     "opponent": "BHA",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2027-01-02"
     }
    ]
   },
@@ -1053,17 +1075,6 @@
    "assists": 0,
    "points": 13,
    "recent": [
-    {
-     "round": 14,
-     "opponent": "COV",
-     "home": true,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-12-05"
-    },
     {
      "round": 15,
      "opponent": "CRY",
@@ -1107,6 +1118,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-30"
+    },
+    {
+     "round": 19,
+     "opponent": "BHA",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2027-01-02"
     }
    ]
   },
@@ -1129,17 +1151,6 @@
    "assists": 0,
    "points": 23,
    "recent": [
-    {
-     "round": 14,
-     "opponent": "COV",
-     "home": true,
-     "minutes": 90,
-     "goals": 0,
-     "assists": 0,
-     "points": 4,
-     "bonus": 0,
-     "date": "2026-12-05"
-    },
     {
      "round": 15,
      "opponent": "CRY",
@@ -1183,6 +1194,17 @@
      "points": 4,
      "bonus": 0,
      "date": "2026-12-30"
+    },
+    {
+     "round": 19,
+     "opponent": "BHA",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2027-01-02"
     }
    ]
   },
@@ -1200,22 +1222,11 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 1530,
+   "minutes": 1550,
    "goals": 8,
    "assists": 5,
-   "points": 100,
+   "points": 101,
    "recent": [
-    {
-     "round": 14,
-     "opponent": "COV",
-     "home": true,
-     "minutes": 90,
-     "goals": 1,
-     "assists": 2,
-     "points": 16,
-     "bonus": 3,
-     "date": "2026-12-05"
-    },
     {
      "round": 15,
      "opponent": "CRY",
@@ -1259,6 +1270,17 @@
      "points": 8,
      "bonus": 2,
      "date": "2026-12-30"
+    },
+    {
+     "round": 19,
+     "opponent": "BHA",
+     "home": false,
+     "minutes": 22,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2027-01-02"
     }
    ]
   },
@@ -1282,17 +1304,6 @@
    "points": 8,
    "recent": [
     {
-     "round": 14,
-     "opponent": "COV",
-     "home": true,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-12-05"
-    },
-    {
      "round": 15,
      "opponent": "CRY",
      "home": false,
@@ -1335,6 +1346,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-30"
+    },
+    {
+     "round": 19,
+     "opponent": "BHA",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2027-01-02"
     }
    ]
   },
@@ -1358,17 +1380,6 @@
    "points": 0,
    "recent": [
     {
-     "round": 14,
-     "opponent": "COV",
-     "home": true,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-12-05"
-    },
-    {
      "round": 15,
      "opponent": "CRY",
      "home": false,
@@ -1411,6 +1422,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-30"
+    },
+    {
+     "round": 19,
+     "opponent": "BHA",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2027-01-02"
     }
    ]
   },
@@ -1433,17 +1455,6 @@
    "assists": 4,
    "points": 63,
    "recent": [
-    {
-     "round": 14,
-     "opponent": "COV",
-     "home": true,
-     "minutes": 68,
-     "goals": 2,
-     "assists": 0,
-     "points": 14,
-     "bonus": 2,
-     "date": "2026-12-05"
-    },
     {
      "round": 15,
      "opponent": "CRY",
@@ -1487,6 +1498,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-30"
+    },
+    {
+     "round": 19,
+     "opponent": "BHA",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2027-01-02"
     }
    ]
   },
@@ -1504,22 +1526,11 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 624,
+   "minutes": 644,
    "goals": 1,
    "assists": 2,
-   "points": 35,
+   "points": 36,
    "recent": [
-    {
-     "round": 14,
-     "opponent": "COV",
-     "home": true,
-     "minutes": 21,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-12-05"
-    },
     {
      "round": 15,
      "opponent": "CRY",
@@ -1563,6 +1574,17 @@
      "points": 2,
      "bonus": 0,
      "date": "2026-12-30"
+    },
+    {
+     "round": 19,
+     "opponent": "BHA",
+     "home": false,
+     "minutes": 22,
+     "goals": 0,
+     "assists": 0,
+     "points": 2,
+     "bonus": 1,
+     "date": "2027-01-02"
     }
    ]
   },
@@ -1585,17 +1607,6 @@
    "assists": 0,
    "points": 1,
    "recent": [
-    {
-     "round": 14,
-     "opponent": "COV",
-     "home": true,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-12-05"
-    },
     {
      "round": 15,
      "opponent": "CRY",
@@ -1639,6 +1650,17 @@
      "points": 1,
      "bonus": 0,
      "date": "2026-12-30"
+    },
+    {
+     "round": 19,
+     "opponent": "BHA",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2027-01-02"
     }
    ]
   },
@@ -1661,17 +1683,6 @@
    "assists": 0,
    "points": 0,
    "recent": [
-    {
-     "round": 14,
-     "opponent": "COV",
-     "home": true,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-12-05"
-    },
     {
      "round": 15,
      "opponent": "CRY",
@@ -1715,6 +1726,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-30"
+    },
+    {
+     "round": 19,
+     "opponent": "BHA",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2027-01-02"
     }
    ]
   },
@@ -1737,17 +1759,6 @@
    "assists": 0,
    "points": 7,
    "recent": [
-    {
-     "round": 14,
-     "opponent": "COV",
-     "home": true,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-12-05"
-    },
     {
      "round": 15,
      "opponent": "CRY",
@@ -1791,6 +1802,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-30"
+    },
+    {
+     "round": 19,
+     "opponent": "BHA",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2027-01-02"
     }
    ]
   },
@@ -1808,22 +1830,11 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 1117,
+   "minutes": 1137,
    "goals": 0,
    "assists": 1,
-   "points": 54,
+   "points": 55,
    "recent": [
-    {
-     "round": 14,
-     "opponent": "COV",
-     "home": true,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-12-05"
-    },
     {
      "round": 15,
      "opponent": "CRY",
@@ -1867,6 +1878,17 @@
      "points": 5,
      "bonus": 0,
      "date": "2026-12-30"
+    },
+    {
+     "round": 19,
+     "opponent": "BHA",
+     "home": false,
+     "minutes": 22,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2027-01-02"
     }
    ]
   },
@@ -1884,22 +1906,11 @@
    "status": "a",
    "news": "",
    "chance": null,
-   "minutes": 1389,
+   "minutes": 1409,
    "goals": 5,
    "assists": 3,
-   "points": 70,
+   "points": 71,
    "recent": [
-    {
-     "round": 14,
-     "opponent": "COV",
-     "home": true,
-     "minutes": 75,
-     "goals": 0,
-     "assists": 0,
-     "points": 2,
-     "bonus": 0,
-     "date": "2026-12-05"
-    },
     {
      "round": 15,
      "opponent": "CRY",
@@ -1943,6 +1954,17 @@
      "points": 5,
      "bonus": 0,
      "date": "2026-12-30"
+    },
+    {
+     "round": 19,
+     "opponent": "BHA",
+     "home": false,
+     "minutes": 22,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2027-01-02"
     }
    ]
   },
@@ -1965,17 +1987,6 @@
    "assists": 1,
    "points": 20,
    "recent": [
-    {
-     "round": 14,
-     "opponent": "COV",
-     "home": true,
-     "minutes": 90,
-     "goals": 0,
-     "assists": 0,
-     "points": 4,
-     "bonus": 0,
-     "date": "2026-12-05"
-    },
     {
      "round": 15,
      "opponent": "CRY",
@@ -2019,6 +2030,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-30"
+    },
+    {
+     "round": 19,
+     "opponent": "BHA",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2027-01-02"
     }
    ]
   },
@@ -2036,22 +2058,11 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 664,
+   "minutes": 684,
    "goals": 2,
    "assists": 3,
-   "points": 44,
+   "points": 45,
    "recent": [
-    {
-     "round": 14,
-     "opponent": "COV",
-     "home": true,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-12-05"
-    },
     {
      "round": 15,
      "opponent": "CRY",
@@ -2095,6 +2106,17 @@
      "points": 14,
      "bonus": 3,
      "date": "2026-12-30"
+    },
+    {
+     "round": 19,
+     "opponent": "BHA",
+     "home": false,
+     "minutes": 22,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2027-01-02"
     }
    ]
   },
@@ -2112,22 +2134,11 @@
    "status": "a",
    "news": "",
    "chance": 100,
-   "minutes": 1221,
+   "minutes": 1241,
    "goals": 2,
    "assists": 1,
-   "points": 59,
+   "points": 60,
    "recent": [
-    {
-     "round": 14,
-     "opponent": "COV",
-     "home": true,
-     "minutes": 90,
-     "goals": 0,
-     "assists": 0,
-     "points": 4,
-     "bonus": 0,
-     "date": "2026-12-05"
-    },
     {
      "round": 15,
      "opponent": "CRY",
@@ -2171,6 +2182,17 @@
      "points": 3,
      "bonus": 0,
      "date": "2026-12-30"
+    },
+    {
+     "round": 19,
+     "opponent": "BHA",
+     "home": false,
+     "minutes": 22,
+     "goals": 0,
+     "assists": 0,
+     "points": 1,
+     "bonus": 0,
+     "date": "2027-01-02"
     }
    ]
   },
@@ -2194,17 +2216,6 @@
    "points": 0,
    "recent": [
     {
-     "round": 14,
-     "opponent": "COV",
-     "home": true,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-12-05"
-    },
-    {
      "round": 15,
      "opponent": "CRY",
      "home": false,
@@ -2247,6 +2258,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-30"
+    },
+    {
+     "round": 19,
+     "opponent": "BHA",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2027-01-02"
     }
    ]
   },
@@ -2270,17 +2292,6 @@
    "points": 8,
    "recent": [
     {
-     "round": 14,
-     "opponent": "COV",
-     "home": true,
-     "minutes": 0,
-     "goals": 0,
-     "assists": 0,
-     "points": 0,
-     "bonus": 0,
-     "date": "2026-12-05"
-    },
-    {
      "round": 15,
      "opponent": "CRY",
      "home": false,
@@ -2323,6 +2334,17 @@
      "points": 0,
      "bonus": 0,
      "date": "2026-12-30"
+    },
+    {
+     "round": 19,
+     "opponent": "BHA",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2027-01-02"
     }
    ]
   },
@@ -2345,17 +2367,6 @@
    "assists": 0,
    "points": 20,
    "recent": [
-    {
-     "round": 14,
-     "opponent": "COV",
-     "home": true,
-     "minutes": 14,
-     "goals": 0,
-     "assists": 0,
-     "points": 1,
-     "bonus": 0,
-     "date": "2026-12-05"
-    },
     {
      "round": 15,
      "opponent": "CRY",
@@ -2399,6 +2410,17 @@
      "points": 1,
      "bonus": 0,
      "date": "2026-12-30"
+    },
+    {
+     "round": 19,
+     "opponent": "BHA",
+     "home": false,
+     "minutes": 0,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "bonus": 0,
+     "date": "2027-01-02"
     }
    ]
   }
